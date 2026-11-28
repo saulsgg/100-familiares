@@ -299,6 +299,11 @@ function playMsg(topic,m){
   if(m.t==='askresume'){askResume(m.a,+m.sec,+m.end);return}
   if(m.t==='chat'){if(m.on)chatOpen(m);else chatClose(m);return}
   if(m.t==='pe'){onPe(m);return}
+  if(m.t==='arb'){arbShow(m);return}
+  if(m.t==='arbx'){if(ARBID===m.id){ARBID='';$('#arbm')&&($('#arbm').hidden=true)}return}
+  if(m.t==='phk'){phxGot(m.pk);return}
+  if(m.t==='wphoto'){phGot(m.img,m.by);return}
+  if(m.t==='wph'){phIn(m);return}
   if(m.t==='wphok'){$('#finphnote').textContent='¡Ya sale en la pantalla grande!';return}
   if(m.t==='wphno'){$('#finphnote').textContent='No se pudo abrir en la pantalla grande (¿entraste con el QR de esta partida?).';return}
   if(m.t==='fl'){flpMsg(m);return}
@@ -466,7 +471,7 @@ $('#chatt').addEventListener('click',()=>{if($('#chat').classList.contains('min'
 
 /* final: tus medallas y el premio */
 let FINT=0;
-function finMe(m){if(!P.found||(P.team<0&&!P.spec))return;FPH=m;clearTimeout(FINT);loadOne('med');loadOne('medf');
+function finMe(m){if(!P.found||(P.team<0&&!P.spec))return;FPH=m;phxStart();clearTimeout(FINT);loadOne('med');loadOne('medf');
   /* en modo celulares primero se ve la ceremonia completa en la pantalla del juego */
   const wait=gvOn()?2700+(+m.n||0)*1300+3500:2600;
   FINT=later(wait,()=>{const won=m.w===P.team,tie=m.w<0,mine=Array.isArray(m.mine)?m.mine:[];
@@ -477,7 +482,7 @@ function finMe(m){if(!P.found||(P.team<0&&!P.spec))return;FPH=m;clearTimeout(FIN
     $('#finphph').hidden=!(won||tie||(AD&&AD.ok));$('#finphpic').hidden=true;$('#finphcam').hidden=false;$('#finphnote').textContent='';
     const s=$('#finph');s.className='finph'+(won?' won':tie?' tie':'');s.hidden=false;
     if(!RM()){s.animate([{opacity:0},{opacity:1}],{duration:300});$$('.finph-med',s).forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(40px) scale(.9)'},{opacity:1,transform:'none'}],{duration:480,delay:500+k*450,fill:'backwards',easing:'cubic-bezier(.2,.9,.3,1)'}))}
-    vib(won?[60,40,60,40,200]:[60]);if(!gvOn()||!$('#gvf').offsetParent){sf(mine.length?'med':'medf',.8);if(won)later(500,()=>sf('medf',.8))}
+    vib(won?[60,40,60,40,200]:[60]);if(!gvOn()||!$('#gvf').offsetParent){sf(mine.length?'med':'medf',.45);if(won)later(500,()=>sf('medf',.45))}
     $$('.finph-med',s).forEach((e,k)=>later(600+k*450,()=>spk($('.dk',e),14,['#fff','#fff3c4','#ffc42e'])))})}
 $('#finphok').addEventListener('click',()=>{$('#finph').hidden=true});
 
@@ -770,7 +775,14 @@ async function phFrame(im,m){try{await document.fonts.load('60px "Lilita One"')}
   x.font='bold 26px Rubik,sans-serif';x.fillStyle='#b9c1f5';x.fillText('100 Familiares Dijeron · '+new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),W/2,H-34);
   return c.toDataURL('image/jpeg',.9)}
 /* sin conexión directa: la foto va cifrada con la clave del QR, en pedazos, por el servidor (el servidor solo ve letras revueltas) */
-async function phRelay(img){const kk=LS.get('bt-key',null);if(!kk||kk.code!==P.code||!kk.k){$('#finphnote').textContent='Para mandarla a la pantalla grande, entra escaneando el QR (ahí viene la clave para mandarla cifrada). Aquí sí la puedes guardar.';return}
+/* clave propia con la pantalla (ECDH), para mandar y recibir la foto aunque hayas entrado escribiendo el código */
+let PHX=null;async function phxStart(){try{if(PHX)return;const kp=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveKey']);PHX={kp,key:null};psend({t:'phk',pk:nubeB64(new Uint8Array(await crypto.subtle.exportKey('raw',kp.publicKey)))},1)}catch(e){}}
+async function phxGot(pk){try{if(!PHX||typeof pk!=='string'||pk.length>200)return;const pub=await crypto.subtle.importKey('raw',nubeU8(pk),{name:'ECDH',namedCurve:'P-256'},false,[]);PHX.key=await crypto.subtle.deriveKey({name:'ECDH',public:pub},PHX.kp.privateKey,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}catch(e){}}
+/* la foto de los ganadores que llega de la pantalla */
+const PHIN={};function phGot(img,by){if(typeof img!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img)||img.length>450000)return;$('#finphgimg').src=img;$('#finphgby').textContent=`📸 Foto de ${String(by||'los ganadores').slice(0,14)}`;$('#finphgot').hidden=false;if($('#finph').hidden)$('#finph').hidden=false;sf('rec',.6)}
+async function phIn(m){const id=String(m.id||''),n=m.n|0,i=m.i|0;if(!id||n<1||n>80||i<0||i>=n||typeof m.d!=='string'||m.d.length>20000||!PHX||!PHX.key)return;const b=PHIN[id]||(PHIN[id]={n,iv:String(m.iv||''),parts:[],got:0});if(b.parts[i]==null){b.parts[i]=m.d;b.got++}if(b.got<b.n)return;delete PHIN[id];
+  try{phGot(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:nubeU8(b.iv)},PHX.key,nubeU8(b.parts.join('')))),m.by)}catch(e){}}
+async function phRelay(img){const kk=LS.get('bt-key',null);if(PHX&&PHX.key)return phRelayX(img);if(!kk||kk.code!==P.code||!kk.k){$('#finphnote').textContent='Para mandarla a la pantalla grande, entra escaneando el QR (ahí viene la clave para mandarla cifrada). Aquí sí la puedes guardar.';return}
   $('#finphnote').textContent='Mandando a la pantalla grande…';
   try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('100f-foto:'+kk.k)),key=await crypto.subtle.importKey('raw',h,'AES-GCM',false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
     const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(img)));let bin='';for(let i=0;i<ct.length;i+=8192)bin+=String.fromCharCode.apply(null,ct.subarray(i,i+8192));
@@ -778,6 +790,9 @@ async function phRelay(img){const kk=LS.get('bt-key',null);if(!kk||kk.code!==P.c
     for(let i=0;i<n;i++){psend({t:'wph',id,i,n,iv:iv64,d:b64.slice(i*CH,(i+1)*CH)},1);await new Promise(r=>setTimeout(r,60))}
     later(15000,()=>{if($('#finphnote').textContent==='Mandando a la pantalla grande…')$('#finphnote').textContent='No llegó a la pantalla grande. Aquí sí la puedes guardar.'})}
   catch(e){$('#finphnote').textContent='No se pudo mandar a la pantalla grande, pero aquí la puedes guardar.'}}
+async function phRelayX(img){$('#finphnote').textContent='Mandando a la pantalla grande…';try{const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},PHX.key,new TextEncoder().encode(img))),b=nubeB64(ct),iv64=nubeB64(iv),CH=12000,n=Math.ceil(b.length/CH),id=Date.now().toString(36);
+    for(let i=0;i<n;i++){psend({t:'wph',e:'x',id,i,n,iv:iv64,d:b.slice(i*CH,(i+1)*CH)},1);await new Promise(r=>setTimeout(r,60))}
+    later(15000,()=>{if($('#finphnote').textContent==='Mandando a la pantalla grande…')$('#finphnote').textContent='No llegó a la pantalla grande. Aquí sí la puedes guardar.'})}catch(e){$('#finphnote').textContent='No se pudo mandar a la pantalla grande, pero aquí la puedes guardar.'}}
 $('#finphcam').addEventListener('click',()=>$('#finphf').click());$('#finphre').addEventListener('click',()=>$('#finphf').click());
 $('#finphf').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!FPH)return;
   try{const im=await phLoad(f);const fr=await phFrame(im,FPH);$('#finphimg').src=fr;$('#finphpic').hidden=false;$('#finphcam').hidden=true;
@@ -1057,5 +1072,10 @@ $('#psmk').addEventListener('click',()=>{if(!PSY){psNew(nubeCode(),PF,P.av,true)
 $('#psin').addEventListener('click',()=>{psBox(`<form id="psf" autocomplete="off"><input id="psi" placeholder="palabra-palabra-palabra-palabra-12" spellcheck="false"><button class="ghost sm" type="submit">Juntar</button></form><small>Lo que tienes en este aparato se suma con lo del otro.</small><p class="err" id="pserr"></p>`);
   $('#psf').addEventListener('submit',e=>{e.preventDefault();const c=nubeNorm($('#psi').value);if(!nubeValid(c)){$('#pserr').textContent='Son 4 palabras y un número, como aparecen en el otro aparato.';return}
     if(PSY&&PSY.m===c){$('#pserr').textContent='Ya están juntos.';return}psLink(c);sf('rec',.7);psBox('<p>✔ ¡Listo! En unos segundos se junta con lo del otro aparato.</p>')})});
+/* ===================== árbitro: ¿cuenta o no cuenta? ===================== */
+let ARBID='';function arbShow(m){if(typeof m.id!=='string')return;let d=$('#arbm');if(!d){d=document.createElement('div');d.id='arbm';d.className='arbm';d.setAttribute('role','dialog');document.body.appendChild(d);
+    d.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!ARBID)return;psend({t:'arbv',id:ARBID,v:b.dataset.v==='1'?1:0},1);ARBID='';d.hidden=true;vib(20);toast('¡Listo, ya votaste!')})}
+  ARBID=m.id;d.innerHTML=`<div class="arbm-in"><b>🧑‍⚖️ ¿Cuenta?</b><p>«${esc(String(m.txt||''))}» como <em>«${esc(String(m.ans||''))}»</em></p><small>${m.adm?'Eres el admin: tú decides.':'Vota. El admin tiene la última palabra.'}</small><div><button type="button" class="big" data-v="1">✅ Sí cuenta</button><button type="button" class="ghost" data-v="0">❌ No cuenta</button></div></div>`;
+  d.hidden=false;sf('peg',.5);vib([40,30,40]);later(12500,()=>{if(ARBID===m.id){ARBID='';d.hidden=true}})}
 window.__bt={H,P,WP,UPD,updCheck,AD};
 }

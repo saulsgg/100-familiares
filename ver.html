@@ -1216,6 +1216,14 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .j-grh{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:8px}.j-grh b{font-size:24px;font-size:clamp(18px,2.4vw,24px)}.j-grh small{color:#c9cdf2}
 .j-grlk{text-align:center;margin-top:16px}
 
+/* celular de pantalla: el reloj va dentro del cuadro de la pregunta, en la esquina, y el texto le deja lugar */
+@media (max-width:600px){.j-wrap .l3-clk{top:6px;right:4px;transform:scale(.62);transform-origin:top right}.j-wrap .j-saytx,.j-wrap .l3-qb{padding-right:52px}}
+svg.l3-svg{clip-path:circle(50% at 50% 50%)}
+
+.j-arbm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:95;width:560px;width:min(560px,92vw);padding:20px 22px;border-radius:22px;background:#171c55;box-shadow:0 0 0 4px #ffd23f,0 24px 60px rgba(0,0,0,.6);color:#fff;text-align:center;display:grid;gap:10px}
+.j-arbm b{font:400 34px var(--disp);font:400 clamp(24px,3.4vw,34px) var(--disp);color:#ffd23f}.j-arbm p{margin:0;font-size:24px;font-size:clamp(18px,2.4vw,24px)}.j-arbm em{font-style:normal;color:#5fe06a;font-weight:800}.j-arbm small{color:#c9cdf2}
+.j-arbm div{display:flex;gap:10px;justify-content:center}.j-arbt{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.j-arbt i{display:block;height:100%;background:#ffd23f;transform-origin:left}
+
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
   background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 26%,transparent 80%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#24813f 0 34px,#2b9049 34px 68px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
@@ -1304,6 +1312,16 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .hr-h.hz-fant{opacity:.85;filter:drop-shadow(0 0 6px #9cc0ff)}
 .hr.run .hr-lane:not(.fin) .hr-h.hz-fant{animation:hrBob .36s linear infinite,hrGhost 1.2s ease-in-out infinite}
 @keyframes hrGhost{50%{opacity:.45}}
+
+/* aura en la carrera: una estela detrás del caballo (ya no un aro dando vueltas) */
+.hr-aur{display:none}
+.hra .hr-aur{display:block;position:absolute;right:62%;top:18%;width:150%;height:52%;border-radius:99px;background:linear-gradient(90deg,transparent,var(--a2) 40%,var(--a1));filter:blur(5px);opacity:.75;z-index:0;pointer-events:none}
+.hra .hr-aur::before,.hra .hr-aur::after{content:'';position:absolute;top:30%;width:14%;aspect-ratio:1;border-radius:50%;background:var(--a1);box-shadow:0 0 8px var(--a1);opacity:.9}
+.hra .hr-aur::before{left:30%}.hra .hr-aur::after{left:62%;top:58%;background:var(--a2)}
+.hr.run .hra .hr-aur{animation:hrAur .5s ease-in-out infinite alternate}
+@keyframes hrAur{to{opacity:.45;transform:scaleX(1.12)}}
+.hra svg.hr-h{filter:drop-shadow(0 0 6px var(--a1))}
+.lite .hra .hr-aur{animation:none!important}
 
 /* ===== comodines: fichas redondas de concurso ===== */
 .ctk{--s:40px;--k1:#ffe680;--k2:#ef9200;--kg:255,186,40;position:relative;display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -1717,7 +1735,7 @@ body.ver{overflow-x:hidden}
 
 <script>
 {
-const APPV='botones-v49';
+const APPV='botones-v50';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={mute:false,music:'baja',gm:'j1',anime:true,order:'orden'};const view=()=>'tablero';let introOn=false;let flowTok=0;
@@ -2136,7 +2154,7 @@ function horseSVG(i,hz){const[c,m]=HSKIN[hz]||COATS[i%COATS.length];const fr=(k,
 function raceHTML(L,av,col,me){const A=p=>p.av&&AVM[p.av]?p.av:av[p.team];
   return `<div class="hr" role="img" aria-label="Carrera: ${L.map((p,i)=>`${i+1}. ${String(p.name).replace(/[<>"&]/g,'')}`).join(', ')}">`+
   L.map((p,i)=>`<div class="hr-lane${me&&p.uid===me?' me':''}" style="--c:${col[p.team]}"><span class="hr-nm">${avSVG(A(p),'hr-av')}<span>${String(p.name).replace(/[<>&]/g,'')}</span></span>`+
-    `<span class="hr-trk"><i class="hr-gate"></i><span class="hr-go"><i class="hr-tr"></i><span class="hr-run"><i class="hr-dust"></i>${horseSVG(i,p.hz)}<i class="hr-jk${(()=>{try{return typeof auraCls==='function'}catch(e){return false}})()?auraCls(p.au==null?-1:p.au):''}">${avSVG(A(p),'hr-avj')}</i></span></span><u class="hr-meta"></u></span>`+
+    `<span class="hr-trk"><i class="hr-gate"></i><span class="hr-go"><i class="hr-tr"></i><span class="hr-run${(()=>{try{const c=p.au!=null&&p.au!==-1&&auraCol(p.au);return c?` hra" style="--a1:${c[0]};--a2:${c[1]}`:''}catch(e){return ''}})()}"><i class="hr-dust"></i><i class="hr-aur"></i>${horseSVG(i,p.hz)}<i class="hr-jk">${avSVG(A(p),'hr-avj')}</i></span></span><u class="hr-meta"></u></span>`+
     `<span class="hr-t"><em>${i+1}°</em>${(p.rt/1000).toFixed(2)} s</span></div>`).join('')+`<span class="hr-flash"></span><span class="hr-slowt">📸 FOTO FINISH</span><span class="hr-photo">¡Por una nariz!</span></div>`}
 /* arranca la carrera (el: ms que ya pasaron, para seguirla si llega alguien tarde); regresa {first,total} en ms */
 function raceRun(box,L,anim,onFirst,el){const lanes=[...box.querySelectorAll('.hr-lane')],hr=box.querySelector('.hr');if(!hr||!L.length||lanes.length!==L.length)return{first:0,total:0};el=isFinite(el)&&el>0?el:0;
@@ -2339,6 +2357,12 @@ function nmCheck(s){s=String(s||'').replace(/\s+/g,' ').trim();if(s.length<2)ret
   let ok=true;try{ok=new RegExp('^[\\p{L}\\p{N} ._\'-]+$','u').test(s)}catch(e){ok=/^[A-Za-zÀ-ÿ0-9 ._'-]+$/.test(s)}if(!ok)return['Solo letras, números y espacios.'];
   const w=nmNorm(s),wj=w.replace(/[^a-zñ]/g,''),ws=w.split(/[^a-zñ]+/);
   if(NMB.some(b=>b.length>=5?wj.includes(b):ws.includes(b)||wj===b))return['Ese nombre no se vale, ponte otro.'];return[null,s]}
+
+/* colores de cada aura: la carrera de caballos los usa para la estela */
+const AUCOL={au_menta:['#3fe0cc','#c8fbeb'],au_neon:['#ff2bd6','#00e5ff'],au_hielo:['#bfe9ff','#7fd4ff'],au_corazon:['#ff5c9a','#ffc2d9'],au_galaxia:['#6a3cff','#c9a8ff'],au_oro:['#ffd23f','#ffb020'],
+  au_fantasma:['#dce6ff','#9fb2ff'],au_prisma:['#ff5ce1','#3fe0cc'],au_sol:['#ffb020','#ff8a00'],au_selva:['#22c55e','#5fe06a'],au_fuego:['#ff5a00','#ffb020'],au_tormenta:['#6a3cff','#ffffff'],au_oceano:['#1e9bff','#3fd0ff'],au_sombra:['#5b3c88','#2a1f3d']};
+function auraCol(a){try{if(typeof a==='string'){if(a===CRE.a)return['#ffd23f','#ff5ce1'];if(a.slice(0,3)==='lg_'&&LGAU[a.slice(3)])return LGAU[a.slice(3)].c;return AUCOL[a]||null}
+  if(a>=0&&a<RAR.length)return[RAR[a].c,'#ffffff']}catch(e){}return null}
 
 /* cuánto da cada cosa en fichas 🪙: una partida normal deja como 55–70 (lo usan el celular y la pantalla del juego) */
 const COIN={game:20,win:25,tie:10,day:15,streak:10,hit:3,one:3,steal:6,bz:2,flMax:20,ach:[10,20,40,70,120,200,300],tp:[300,150,75]};
@@ -2588,7 +2612,7 @@ var FINPICF=null;function finShow(f){const run=++FINRUN,box=$('#fin'),w=f.w,[a,b
   const list=$('#meds');list.innerHTML='';$('#finmt').hidden=!f.meds.length;
   if(!RM()){$('.j-fin-in',box).animate([{opacity:0,transform:'scale(.85) translateY(30px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.9,.3,1.1)'});
     $('#finav').animate([{transform:'scale(0) rotate(-30deg)'},{transform:'scale(1.25) rotate(8deg)',offset:.6},{transform:'none'}],{duration:800,delay:200,fill:'backwards',easing:'cubic-bezier(.3,1.5,.5,1)'})}
-  sfr('medf',.8);
+  sfr('medf',.45);
   if(f.prize&&w>=0)later(900,()=>{if(run!==FINRUN)return;if(!RM())pz.animate([{opacity:0,transform:'scale(.4) rotate(-6deg)'},{opacity:1,transform:'scale(1.12) rotate(2deg)',offset:.6},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.3,1.5,.5,1)'});sparks(pz,18,true);sfr('pts',.7)});
   $('#finmo').hidden=true;$('#mos').innerHTML='';const mo=Array.isArray(f.mo)?f.mo:[];
   if(mo.length)later(1500+f.meds.length*1300+500,()=>{if(run!==FINRUN)return;$('#finmo').hidden=false;mo.forEach((x,k)=>later(k*700,()=>{if(run!==FINRUN)return;const el=document.createElement('div');el.className='j-mo';
@@ -2596,11 +2620,11 @@ var FINPICF=null;function finShow(f){const run=++FINRUN,box=$('#fin'),w=f.w,[a,b
     if(!RM())el.animate([{opacity:0,transform:'translateY(20px) scale(.95)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.9,.3,1)'})}))});
   f.meds.forEach((m,k)=>later(1500+k*1300,()=>{if(run!==FINRUN)return;const el=document.createElement('div');el.className='l2-med on';
     el.innerHTML=`<div class="l2-md" style="--mc:${m.c}"><i class="rb"></i><span class="dk">${m.ic}</span></div><div class="l2-mt"><b>${esc(m.t)}</b><small>${esc(m.d)}</small></div><span class="j-mav">${m.av&&AVM[m.av]?avSVG(m.av):m.tm>=0?avSVG(AV[m.tm]):''}</span>`;
-    list.appendChild(el);sfr('med',.85);el.style.opacity=1;el.scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'});
+    list.appendChild(el);sfr('med',.5);el.style.opacity=1;el.scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'});
     if(!RM()){el.animate([{opacity:0,transform:'translateX(60px) scale(.9)'},{opacity:1,transform:'translateX(-6px) scale(1.02)',offset:.6},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.9,.3,1)'});
       $('.dk',el).animate([{transform:'translateY(-40px) rotateY(900deg) scale(.6)'},{transform:'translateY(4px) rotateY(60deg) scale(1.1)',offset:.75},{transform:'none'}],{duration:900,easing:'cubic-bezier(.2,.8,.3,1)'})}
     later(700,()=>sparks($('.dk',el),12,true))}));
-  later(1700+f.meds.length*1300,()=>{if(run!==FINRUN)return;sfr('medf',.9);confetti();stage('win',{ms:5000});if(!RM())$('#finav').animate([{transform:'rotate(0)'},{transform:'rotate(360deg) scale(1.15)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,1.4,.5,1)'})})}
+  later(1700+f.meds.length*1300,()=>{if(run!==FINRUN)return;sfr('medf',.5);confetti();stage('win',{ms:5000});if(!RM())$('#finav').animate([{transform:'rotate(0)'},{transform:'rotate(360deg) scale(1.15)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,1.4,.5,1)'})})}
 function finHide(){FINRUN++;$('#fin').hidden=true}
 
 
