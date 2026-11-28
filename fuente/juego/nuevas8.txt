@@ -1,0 +1,137 @@
+# ===== v50: preguntas mexicanas de la vida diaria (estilo 100 Mexicanos Dijeron) =====
+Algo que ves en un camión o micro || Gente parada:24:gente,pasajeros | Vendedores:20:vendedor | Música fuerte:16:musica | Letreros:12:letrero | Una virgencita:10:virgen | Gente dormida:8:
+Algo que grita el chofer del camión || ¡Súbale!:30:subale | ¡Hay lugar atrás!:24:hay lugar,recorranse | ¡Bájale!:14:bajale | El nombre de la ruta:12:la ruta | ¡No hay cambio!:10:sin cambio | ¡Pásele!:8:pasele
+Algo que haces cuando hay mucho tráfico || Escuchar música:26:musica,radio | Ver el celular:20:celular | Enojarte:16:desesperarte | Tocar el claxon:14:pitar,claxon | Buscar otra ruta:10:otra ruta | Cantar:6:
+Un lugar donde te piden tu INE || El banco:32:banco | Para votar:22:casilla,votar | El aeropuerto:16:aeropuerto | El antro:12:antro,bar | Al pagar con tarjeta:10:tarjeta | Al recoger un paquete:6:paqueteria
+Algo que venden en el tianguis || Ropa:30: | Fruta y verdura:20:fruta,verdura | Películas piratas:14:peliculas,discos | Zapatos:12:tenis | Comida:10:garnachas,quesadillas | Juguetes:8:
+Algo que se pide en la taquería además de tacos || Refresco:30:refrescos | Gringas:18:gringa | Quesadillas:16:quesadilla | Agua de horchata:12:horchata,agua | Cebollitas:10:cebollas | Consomé:8:
+Un tipo de taco || Pastor:38:al pastor | Suadero:16: | Carnitas:14: | Bistec:12: | Barbacoa:10: | Tripa:6:
+Una salsa que se le pone a los tacos || Verde:34:salsa verde | Roja:28:salsa roja | Guacamole:16: | Pico de gallo:10:mexicana | Habanero:6: | Valentina:4:
+Una marca de refresco || Coca-Cola:46:coca,coca cola | Pepsi:18: | Fanta:10: | Sprite:10: | Jarritos:8: | Squirt:4:
+Algo que te preguntan en el Oxxo al pagar || ¿Algo más?:26:algo mas | ¿Quiere redondear?:24:redondear | ¿Junta puntos?:16:puntos | ¿Le doy su ticket?:12:ticket | ¿Efectivo o tarjeta?:10:tarjeta | ¿Quiere bolsa?:8:bolsa
+Algo que hace la gente en la fila del banco || Ver el celular:34:celular | Desesperarse:22:enojarse | Platicar:14: | Llenar fichas:12:fichas | Bostezar:8: | Quejarse:6:
+Algo que no sirve en la casa y nadie arregla || La llave que gotea:24:llave,gotea | La puerta que rechina:20:puerta | Un foco fundido:16:foco | El control de la tele:12:control | Un cajón:10: | La regadera:8:
+Algo que se va cuando llueve fuerte || La luz:42:electricidad,se va la luz | El internet:24:internet,wifi | La señal del celular:12:señal | La gente de la calle:8:gente | El agua:6: | El cable:4:
+Algo que tiene toda cocina mexicana || Molcajete:24: | Comal:22: | Tortillero:16: | Olla de frijoles:14:olla,frijoles | Licuadora:12: | Chiles:8:
+Algo que tomas cuando tienes gripa || Té:30:te de limon,te de canela | Caldo de pollo:24:caldo,sopa | Medicina:18:pastillas,jarabe | Jugo de naranja:14:jugo | Vaporub:10:vick | Agua:4:
+Un remedio casero mexicano || Vaporub:32:vick,vaporu | Té de manzanilla:22:te,manzanilla | Limón con miel:16:miel | Una sobada:12:sobar | Ajo:10: | Una limpia con huevo:8:limpia,huevo
+Algo que te dice tu mamá cuando vas a salir || ¡Abrígate!:24:abrigate,ponte sueter | ¿A qué hora regresas?:22:a que hora | ¡Cuídate!:18:cuidate | ¿Con quién vas?:14:con quien | ¡Me avisas cuando llegues!:12:avisas | ¡Llévate la llave!:6:llave
+Una telenovela mexicana famosa || María la del Barrio:24:maria | Rebelde:22: | Cuna de lobos:12: | Teresa:12: | La usurpadora:10:usurpadora | Carrusel:8:
+Un cantante de música mexicana || Vicente Fernández:30:chente,vicente | Pedro Infante:16: | Peso Pluma:16: | Christian Nodal:12:nodal | Antonio Aguilar:8: | Pepe Aguilar:6:
+Un platillo de las fiestas patrias || Pozole:42: | Chiles en nogada:22:chile en nogada | Tostadas:12: | Enchiladas:10: | Tamales:8: | Sopes:6:
+Algo que ves la noche del Grito || Banderas:30:bandera | Cohetes:20:fuegos artificiales | Gente gritando:16:gritos | Pozole:12: | Sombreros:10: | Mariachi:8:
+Un deporte que se juega en la calle || Futbol:50:cascarita,fut | Básquetbol:14:basket | Béisbol:10:beis | Andar en bici:10:bici | Patineta:8:skate | Frontón:4:
+Un equipo de futbol mexicano || América:30:aguilas | Chivas:28:guadalajara | Pumas:14: | Cruz Azul:12: | Tigres:8: | Monterrey:6:rayados
+Algo que grita la gente en el estadio || ¡Gol!:46:gol | ¡Sí se puede!:18:si se puede | ¡Ole!:12: | ¡Uy!:10:uy | ¡Pásala!:8:pasala | Groserías:6:
+Un futbolista famoso || Messi:30: | Cristiano Ronaldo:26:cristiano,cr7 | Chicharito:14:javier hernandez | Hugo Sánchez:10:hugo sanchez | Memo Ochoa:10:ochoa | Neymar:6:
+Algo que llevas al estadio || Playera del equipo:30:playera,jersey | Dinero:20: | Boletos:16:boleto | Gorra:12: | Bandera:10: | Matraca:8:
+Un lugar de México para ir de vacaciones || Cancún:34: | Acapulco:20: | Puerto Vallarta:14:vallarta | Los Cabos:12:cabos | Oaxaca:10: | Veracruz:6:
+Algo que compras de recuerdo en un viaje || Llavero:26:llaveros | Playera:20: | Imán:16:iman | Taza:12: | Dulces típicos:12:dulces | Artesanías:8:
+Algo que se lleva en un viaje por carretera || Botana:28:botanas,comida | Música:20:musica | Agua:16: | Almohada:12: | Cargador:10: | Cobija:6:
+Algo que te revisan en el aeropuerto || Maleta:30:equipaje,maletas | Pasaporte:26: | Boleto:16:pase de abordar | Zapatos:10: | Celular:8: | Cinturón:6:
+Algo que haces al llegar al cuarto de hotel || Aventarte a la cama:30:cama,brincar en la cama | Revisar el cuarto:20:ver el cuarto | Ir a la alberca:16:alberca | Prender el aire:12:aire | Bañarte:10: | Tomarle foto a la vista:8:fotos
+Una palabra que dicen mucho los mexicanos || Güey:36:wey | Chido:20: | ¿Mande?:14:mande | Órale:12:orale | Neta:10: | Ahorita:8:
+Algo que dices cuando algo te sorprende || ¡No manches!:34:no manches | ¡Órale!:20:orale | ¡Ay, Dios mío!:16:dios mio | ¡A poco!:12:a poco | ¡No inventes!:10:no inventes | ¡Wow!:6:
+Lo que en realidad significa «ahorita» || Al rato:30: | Nunca:24: | En un momento:18:luego | Mañana:12: | Ya mero:10: | Cuando quiera:6:
+Algo que le pones a una quesadilla || Queso:40: | Salsa:20: | Champiñones:12:hongos | Flor de calabaza:12:flor | Huitlacoche:8: | Papa:8:
+Algo que pides en una fonda || Comida corrida:30:comida del dia | Sopa:20:caldo | Agua del día:16:agua | Arroz:14: | Tortillas:12: | Postre:8:
+Una marca de papitas || Sabritas:40:papas sabritas | Doritos:22: | Ruffles:14: | Cheetos:12: | Takis:8: | Tostitos:4:
+Algo que haces cuando hace mucho calor || Prender el ventilador:30:ventilador,abanico | Tomar agua:22:agua | Bañarte:16: | Comer nieve:12:helado,nieve | Prender el aire:12:aire acondicionado | Quejarte:8:
+Algo que se paga cada mes || La luz:28:electricidad | La renta:24:renta | El internet:16:wifi | El agua:14: | El celular:10:plan | El gas:8:
+Algo que haces con tu primer sueldo || Comprarte algo:30:comprar | Invitar a tu familia:20:invitar | Ahorrar:16: | Pagar deudas:14: | Salir con amigos:12:salir | Darle a tu mamá:8:mama
+Algo que da miedo hacer por primera vez || Manejar:28: | Subirte a un avión:20:avion,volar | Hablar en público:18:exposicion | Una entrevista de trabajo:14:entrevista | Ir al dentista:10:dentista | Declararte:10:
+Algo que te preguntan en una entrevista de trabajo || ¿Por qué quieres trabajar aquí?:26:por que aqui | ¿Cuánto quieres ganar?:20:sueldo | ¿Tienes experiencia?:18:experiencia | ¿Dónde vives?:14: | ¿Cuáles son tus defectos?:12:defectos | ¿Cuándo puedes empezar?:10:
+Algo que hacen los godínez en la oficina || Tomar café:26:cafe | Comer en su escritorio:20:comer | Ver el reloj:16:ver la hora | Chismear:14:platicar | Ver el celular:12: | Esperar la quincena:8:quincena
+Algo que haces el viernes en la noche || Salir con amigos:30:salir | Ver una película:20:pelicula | Dormir:16: | Ir al cine:12:cine | Pedir comida:12:pedir pizza | Jugar videojuegos:6:
+Algo que se pide a domicilio || Pizza:40: | Hamburguesas:16: | Tacos:14: | Sushi:12: | Pollo:10:pollo asado | Comida china:8:
+Una app que todos tienen en el celular || WhatsApp:44:whats | Facebook:18:face | TikTok:14: | Instagram:12:insta | YouTube:8: | Uber:4:
+Algo que haces apenas abres los ojos en la mañana || Ver el celular:34:celular | Apagar la alarma:24:alarma | Estirarte:14: | Ir al baño:12: | Volverte a dormir:10:dormir mas | Rezar:6:
+Algo que se le acaba al celular en el peor momento || La batería:56:pila,bateria | Los datos:20:datos,megas | El saldo:12:saldo | La memoria:8:espacio | La señal:4:
+Algo que dices al contestar el teléfono || ¿Bueno?:56:bueno | ¿Diga?:16:diga | ¿Sí?:10:si | ¿Quién habla?:10:quien | ¿Qué pasó?:8:que paso
+Algo que hay en la cajuela del carro || Llanta de refacción:30:llanta,refaccion | Herramienta:20:gato | Bolsas del súper:16:bolsas | Cables:12: | Una cobija:10: | Botellas de agua:6:
+Algo que se le descompone a un carro || Las llantas:24:llanta ponchada,llantas | La batería:22:bateria | El motor:18: | Los frenos:14: | El aire acondicionado:12:aire | Las luces:8:
+Un síntoma de la gripa || Mocos:30:nariz tapada,escurrimiento | Tos:24: | Fiebre:18:calentura | Dolor de garganta:14:garganta | Estornudos:8: | Dolor de cabeza:6:
+Algo que te dice el doctor || ¿Qué le duele?:28:que le duele | Diga «ah»:20:diga ah,abra la boca | Tome mucha agua:16:agua | Reposo:14:descanse | Respire hondo:12:respire | Le voy a recetar:6:receta
+Un regalo típico de Navidad || Ropa:28: | Juguetes:22: | Perfume:14: | Celular:12: | Dinero:12:efectivo | Calcetines:8:
+Algo que se cena en Navidad || Pavo:30: | Bacalao:22: | Romeritos:16: | Pierna:14:pierna adobada | Ensalada de manzana:10:ensalada | Ponche:8:
+Algo que le toca hacer a quien le sale el muñeco de la rosca || Pagar los tamales:56:tamales,invitar los tamales | Aguantar la burla:16:lo molestan | Ser padrino del niño Dios:12:padrino | Tener suerte:10:suerte | Esconderlo:6:
+Algo que se hace el 14 de febrero || Regalar flores:30:flores,rosas | Salir a cenar:22:cenar | Dar chocolates:16:chocolates | Dar una carta:12:carta | Regalar un peluche:12:peluche | Llorar:8:
+Algo que se le regala a una mamá el 10 de mayo || Flores:34: | Ropa:18: | Una comida:14:invitarla a comer | Una tarjeta:12:carta | Algo para la cocina:12:licuadora,plancha | Perfume:10:
+Una materia de la escuela || Matemáticas:38:mate | Español:22: | Historia:14: | Ciencias:12:biologia | Inglés:8:ingles | Educación física:6:deportes
+Algo que se te olvida llevar a la escuela || La tarea:34:tarea | El lonche:20:lonche | Un libro:16:libros | La pluma:12:lapiz | El suéter:10:sueter | La credencial:8:
+Algo que hacía tu maestra de primaria || Dejar tarea:28:tarea | Regañar:22: | Poner examen:18:examen | Escribir en el pizarrón:14:pizarron | Pasar lista:12:lista | Mandarte a la dirección:6:direccion
+Algo que se hace en la escuela los lunes || Honores a la bandera:52:honores,bandera | Entregar la tarea:14:tarea | Dormirse en clase:12:dormir | Platicar del fin de semana:10:platicar | Examen:8: | Uniforme de gala:4:
+Algo que venden en la tiendita de la escuela || Papitas:28:sabritas | Tortas:20:torta | Dulces:16: | Refrescos:14: | Fruta picada:12:fruta | Galletas:10:
+Una carrera universitaria || Medicina:28:doctor | Derecho:22:abogado | Ingeniería:18:ingeniero | Contaduría:12:contador | Arquitectura:10: | Psicología:10:
+Algo que hay en una graduación || Toga y birrete:30:toga,birrete | Diplomas:22:diploma | Fotos:16: | Discursos:12:discurso | Vals:12:baile | Lágrimas:8:llorar
+Algo que haces con las tortillas duras || Chilaquiles:44: | Tostadas:24: | Totopos:14:nachos | Sopa de tortilla:10:sopa | Dárselas a los animales:8:animales
+Algo que se le pone a los tacos al pastor || Piña:32: | Cebolla:22: | Cilantro:18: | Salsa:14: | Limón:10: | Queso:4:
+Algo que hay en un puesto de tacos || Trompo:26:trompo de pastor | Salsas:22:salsa | Tortillas:18: | Taquero:14: | Bancos:10: | Servilletas:8:
+Un pan dulce || Concha:40:conchas | Cuernito:16:cuerno | Oreja:14:orejas | Dona:12:donas | Polvorón:10: | Puerquito:8:cochinito
+Algo que ves en el Metro || Mucha gente:30:gente,personas | Vagoneros:20:vendedores | Músicos:14:musicos | Gente dormida:12: | Mapas:12:mapa | Policías:8:policia
+Algo que pasa en el transporte en hora pico || Te empujan:32:empujones | No cabes:22:apretados | Hace calor:16:calor | Te roban:12:robo | Te pisan:10: | Se descompone:8:
+Algo que hace la gente en la plaza del pueblo el domingo || Pasear:30:caminar | Comer antojitos:22:antojitos,comer | Ir a misa:16:misa | Comer nieve:14:nieve,helado | Platicar:10: | Ver bailar a la gente:8:baile
+Algo que vende el señor que pasa por la calle || Tamales:30:tamal | Camotes:18:camote | Elotes:16:elote | Pan:14: | Gas:12: | Paletas:10:nieve,helados
+Algo que se oye en la calle en la mañana || El del gas:30:gas | Los pájaros:20:pajaros | Los tamales:16:tamales | Los perros:14:perros | Los carros:12:trafico | El camión de la basura:8:basura
+Algo que haces en un puente vacacional || Viajar:30: | Dormir:24: | Ir a la playa:16:playa | Ver series:12:peliculas | Hacer carne asada:10:carne asada | Visitar a la familia:8:familia
+Algo que no puede faltar en una carne asada || Carne:34: | Tortillas:18: | Salsa:14: | Cebollitas:12:cebollas | Guacamole:12: | Refrescos:10:
+Algo que haces si llueve y no traes paraguas || Correr:34: | Mojarte:20: | Esperar a que pase:16:esperar | Taparte con algo:14:taparte | Pedir un Uber:10:uber,taxi | Comprar uno:6:
+Algo que se vende en la playa || Cocos:24:coco | Collares:20:artesanias | Raspados:16:raspado | Pulseras:14: | Mangos con chile:14:mango | Lentes:12:
+Algo que se lleva a la alberca || Traje de baño:36:traje,bikini | Toalla:24: | Bloqueador:16:protector solar | Goggles:10:lentes de natacion | Flotador:8: | Chanclas:6:sandalias
+Algo que haces en una tormenta eléctrica || Desconectar las cosas:30:desconectar | Encerrarte:20: | Contar los segundos:16:contar | Asustarte:14:miedo | Rezar:12: | Ver por la ventana:8:
+Algo que tiene un perro || Cola:28: | Collar:22: | Pulgas:16: | Croquetas:12: | Correa:12: | Su camita:10:cama
+Un nombre de perro || Firulais:30: | Max:16: | Rocky:14: | Canela:14: | Chispa:14: | Toby:12:
+Un nombre de gato || Michi:28:mishi | Pelusa:18: | Garfield:14: | Bigotes:14: | Manchas:14: | Luna:12:
+Algo que hace un gato || Dormir:36: | Maullar:20:miau | Rasguñar:16:arañar | Comer:12: | Lamerse:10:bañarse | Tirar cosas:6:
+Un animal de granja || Vaca:30: | Gallina:24:pollo | Cerdo:16:puerco | Caballo:12: | Borrego:10:oveja | Pato:8:
+Un animal que es símbolo de México || Águila:52:aguila real | Ajolote:18: | Xoloitzcuintle:12:xolo | Jaguar:10: | Serpiente:8:vibora
+Algo que se hace en el cine || Ver la película:30:pelicula | Comer palomitas:28:palomitas | Dormir:12: | Besarse:10: | Reír:10:reirse | Llorar:10:
+Una película mexicana famosa || Nosotros los Nobles:20: | Coco:20: | Amores perros:14: | No se aceptan devoluciones:14: | Roma:12: | Y tu mamá también:6: | Como agua para chocolate:6:
+Un comediante mexicano || Cantinflas:34: | Chespirito:24: | Eugenio Derbez:16:derbez | Capulina:10: | Polo Polo:8: | Franco Escamilla:8:
+Un personaje de El Chavo del 8 || El Chavo:30:chavo | Don Ramón:20:don ramon | Quico:16:kiko | La Chilindrina:14:chilindrina | Doña Florinda:12: | El Profesor Jirafales:8:jirafales
+Un juego de la calle de cuando eras niño || Escondidas:28: | Las traes:20:atrapadas,correteadas | Futbol:16: | Canicas:14: | Trompo:12: | Avión:10:avioncito,bebeleche
+Algo que hacías en el recreo || Comer:28:lonche | Jugar futbol:24:futbol | Correr:16: | Comprar en la tiendita:14:tiendita | Platicar:10: | Jugar a las traes:8:las traes
+Algo que gritan los niños cuando juegan || ¡Las traes!:28:las traes | ¡Pido!:20:pido | ¡Un, dos, tres por mí!:18:por mi | ¡Ya no juego!:14:ya no juego | ¡Tramposo!:12: | ¡Tiempo!:8:pido tiempo
+Un programa de la tele mexicana || La Rosa de Guadalupe:30:rosa de guadalupe | Hoy:18: | Venga la Alegría:14: | La Academia:12: | 100 Mexicanos Dijeron:12:100 mexicanos | Sabadazo:6:
+Algo que pasa en La Rosa de Guadalupe || Sopla el viento:30:viento,aire | Aparece la rosa:28:rosa | Alguien le reza a la virgen:16:rezar | Problemas familiares:12:problemas | Bullying:8: | Todo se arregla:6:
+Algo que hace la gente en el Buen Fin || Comprar:36: | Endeudarse:22:meses sin intereses,tarjeta | Comprar una pantalla:16:pantalla,tele | Hacer filas:12:filas | Buscar ofertas:10:ofertas | Pelearse:4:
+Algo que se compra a meses sin intereses || Celular:28: | Pantalla:24:tele | Refrigerador:14:refri | Computadora:12:laptop | Lavadora:12: | Muebles:10:
+Algo que da pena que te pase en la calle || Caerte:36:tropezarte | Saludar a alguien que no te saludaba:18:saludar | Que se te rompa el pantalón:16:pantalon | Que te persiga un perro:10:perro | Hablar solo:10: | Que te griten tu nombre:10:
+Algo que te quita el sueño || El celular:28: | Las preocupaciones:22:preocupacion,estres | El café:18:cafe | El calor:14: | Los ruidos:10:ruido | Los mosquitos:8:
+Una fruta de tiempo de calor || Mango:32: | Sandía:24: | Melón:16: | Piña:12: | Papaya:10: | Ciruela:6:
+Algo que se hace con un mango || Comerlo con chile:34:chile | Agua de mango:22:agua | Licuado:14: | Paleta:14:helado,nieve | Mangonada:10: | Ensalada:6:
+Un sabor de paleta o nieve || Limón:26: | Fresa:22: | Chocolate:18: | Mango:14: | Vainilla:12: | Coco:8:
+Algo que se pone en las tostadas || Frijoles:28: | Pollo:22:tinga | Lechuga:16: | Crema:14: | Queso:12: | Salsa:8:
+Un guisado para tacos || Chicharrón en salsa verde:24:chicharron | Papa con chorizo:20:papa | Tinga:18: | Rajas con crema:14:rajas | Mole:12: | Picadillo:12:
+Un tipo de mole || Mole poblano:40:poblano | Mole negro:22:negro | Mole verde:16:verde | Mole rojo:12:rojo | Mole de olla:10:
+Algo que comes en la calle en la noche || Tacos:40: | Hot dogs:20:jochos,dogos | Elotes:14:esquites | Hamburguesas:12: | Tamales:8: | Pan:6:
+Algo que se le pone a un hot dog || Salchicha:30: | Catsup:20:ketchup | Mostaza:16: | Cebolla:14: | Tocino:12: | Jalapeños:8:
+Algo que compras en la panadería || Bolillos:30:bolillo | Conchas:24:concha | Pastel:16: | Donas:12: | Galletas:10: | Teleras:8:telera
+Algo que se hace con el pan duro || Budín:28:pudin | Pan molido:24:molerlo | Dárselo a los pájaros:18:pajaros | Tirarlo:14: | Capirotada:10: | Tostarlo:6:
+Algo que se hace el Día del Padre || Comer con él:30:comida,invitarlo | Regalarle algo:24:regalo | Hacer carne asada:16:carne asada | Ver futbol:12: | Felicitarlo:12: | Llamarle:6:
+Algo que se le regala a un papá || Ropa:26:camisa | Loción:20:perfume | Cinturón:14: | Herramientas:14: | Corbata:12: | Cartera:8:
+Algo que se presta y nunca te regresan || Plumas:30:pluma | Dinero:22: | Encendedor:14: | Libros:12: | Ropa:12: | Cargador:10:
+Algo que siempre se pierde en la casa || El control de la tele:34:control | Las llaves:24:llaves | El celular:14: | Los lentes:12: | Calcetines:10: | Tijeras:6:
+Algo que haces cuando no encuentras las llaves || Buscar en todos lados:32:buscar | Preguntar:20: | Enojarte:16: | Usar las de repuesto:12:repuesto | Llamar al cerrajero:10:cerrajero | Echarle la culpa a alguien:10:culpa
+Algo que se hace en el baño además de lo obvio || Ver el celular:42: | Pensar:20: | Cantar:12: | Leer:10: | Peinarse:10: | Llorar:6:
+Algo que haces cuando tienes hambre y no hay comida || Pedir a domicilio:30:pedir comida | Ir a la tienda:22:tienda | Comer pan:16:pan | Hacer quesadillas:14:quesadillas | Comer cereal:10:cereal | Dormirte:8:dormir
+Algo que nunca falta en el refri || Agua:24: | Leche:22: | Huevos:18: | Tortillas:14: | Salsa:12: | Refresco:10:
+Algo que se calienta en el microondas || Comida:32:sobras | Café:20: | Palomitas:16: | Leche:14: | Tortillas:10: | Pizza:8:
+Algo que se hace los domingos en México || Ir a misa:26:misa | Comer barbacoa:22:barbacoa | Visitar a la familia:16:familia | Descansar:14:dormir | Ver futbol:12: | Lavar el carro:10:
+Algo que usas para no mojarte || Paraguas:50:sombrilla | Impermeable:24: | Botas:10: | Gorra:8: | Bolsa de plástico:8:bolsa
+Algo que tiene una casa de ricos || Alberca:28: | Jardín:22: | Muchos cuartos:16:cuartos | Cochera grande:14:garaje,cochera | Terraza:12: | Gimnasio:8:
+Algo que hay en la sala de una casa || Sillón:36:sofa | Tele:24:television | Mesa de centro:14:mesa | Cuadros:12:fotos | Tapete:8: | Lámpara:6:
+Algo que se hace el día de limpieza en la casa || Barrer:28: | Trapear:24: | Lavar los trastes:16:trastes | Sacudir:14: | Lavar la ropa:10:ropa | Poner música:8:
+Algo que se usa para limpiar la casa || Escoba:30: | Trapeador:22: | Cloro:16: | Jerga:12:trapo | Fabuloso:12:pinol | Recogedor:8:
+Algo que hace la gente cuando le dan una mala noticia || Llorar:40: | Gritar:16: | Abrazar a alguien:14:abrazar | Sentarse:10: | Rezar:10: | Quedarse callada:10:callado
+Algo que haces si te llega dinero que no esperabas || Gastarlo:30:comprar | Ahorrarlo:22: | Pagar deudas:18: | Invitar a todos:14:invitar | Viajar:10: | Presumirlo:6:
+Algo que comprarías si te sacas la lotería || Una casa:36: | Un carro:30:coche | Un viaje:14: | Un negocio:10: | Ropa:6: | Un celular:4:
+Algo que hace la gente para ahorrar || Entrar a una tanda:24:tanda | Usar una alcancía:22:alcancia,cochinito | No salir:16: | Llevar comida de la casa:14:cocinar | Abrir una cuenta:14:banco | Vender cosas:10:
+Algo que hacen los novios cuando se pelean || Dejarse de hablar:30:no hablarse | Gritarse:20:gritar | Llorar:16: | Bloquearse:14:bloquear | Pedir perdón:12:perdon | Dormir separados:8:
+Algo que hace la gente cuando le gusta alguien || Ponerse nerviosa:28:nervios,nervioso | Quedársele viendo:20:verlo,mirarlo | Arreglarse:16: | Mandarle mensaje:14:mensaje | Sonreír:12: | Stalkearle:10:stalkear
+Una señal de que tu pareja está enojada || No te habla:34:no habla | Te contesta «nada»:24:nada | Te deja en visto:16:visto | Azota la puerta:12:puerta | Te dice «haz lo que quieras»:10:haz lo que quieras | Suspira:4:
+Algo que haces cuando te aburres en la casa || Ver la tele:28:tele | Ver el celular:24: | Dormir:16: | Comer:14: | Limpiar:10: | Salir a caminar:8:
+Algo que haces cuando no puedes dormir || Ver el celular:32: | Contar borregos:22:borregos | Tomar leche o té:14:leche,te | Ver la tele:12: | Dar vueltas en la cama:12:vueltas | Leer:8:
+Algo que trae un policía || Placa:26: | Gorra:20: | Pistola:16:arma | Radio:14: | Esposas:14: | Chaleco:10:
+Algo que ves en un hospital || Doctores:28: | Enfermeras:22: | Camillas:16: | Ambulancias:14: | Silla de ruedas:12: | Gente esperando:8:
+Algo que un mexicano lleva a la playa || Hielera:30: | Comida:22:tortas | Toallas:16: | Bloqueador:12: | Pelota:10: | Bocina:10:musica

@@ -1,0 +1,166 @@
+<div class="bgstage" id="bgstage" aria-hidden="true"><div class="flash" id="flash"></div></div>
+<div class="vign" aria-hidden="true"></div>
+<div class="redflash" id="redflash" aria-hidden="true"></div>
+<div class="l3-hotv" id="hotv" aria-hidden="true"></div>
+<div class="j-wrap" id="game">
+  <header class="j-top">
+    <a class="j-logo" href="./" aria-label="Volver al inicio"><b>100</b><span>Familiares</span></a>
+    <span class="l3-rnd">Ronda <b id="rn">1</b></span>
+    <span class="l3-mult" id="mult" hidden>Vale <b id="multv">×2</b></span>
+    <span class="j-pz" id="pzchip" hidden>🎁 <b id="pzt"></b></span>
+    <span class="j-sp"></span>
+    <button type="button" class="j-sala" id="salab"><i class="j-dot" id="saladot"></i><span>Sala <b id="salacode">····</b></span><small id="salan">0 jugadores</small></button>
+    <button type="button" class="j-ico" id="musb" aria-pressed="true" aria-label="Música">♪</button>
+  </header>
+
+  <div class="l2-score">
+    <div class="l2-tw"><div class="l2-team a" id="tm0"><span class="l2-turn" id="turn0">¡Contestan!</span><span class="l2-ava j-ava" id="av0"></span><span><span class="l2-tn">Turquesas</span><b class="l2-ts" id="ts0" data-v="0">0</b></span></div><div class="l2-cmds" data-t="0"></div></div>
+    <div class="l2-bank"><small>En juego</small><b id="bv" data-v="0">0</b><span class="j-bm" id="bm"></span></div>
+    <div class="l2-tw"><div class="l2-team b" id="tm1"><span class="l2-turn" id="turn1">¡Contestan!</span><span class="l2-ava j-ava" id="av1"></span><span><span class="l2-tn">Dorados</span><b class="l2-ts" id="ts1" data-v="0">0</b></span></div><div class="l2-cmds" data-t="1"></div></div>
+  </div>
+
+  <section class="l3-qp" id="qp" aria-label="Pregunta">
+    <div class="l3-qhead" id="qhead"></div>
+    <div class="l3-qb" id="qb" aria-live="polite"></div>
+    <div class="j-say" id="say" hidden aria-live="polite">
+      <p class="j-sayq" id="sayq"></p>
+      <div class="j-sayw"><span class="j-sayav" id="sayav"></span><b id="sayn"></b><span id="sayst"></span><span class="j-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="l3-qb j-saytx" id="saytx"></div>
+      <div class="j-saybar" id="saybar" aria-hidden="true"><i></i></div>
+      <form class="j-myans" id="myans" hidden autocomplete="off"><b id="myanst">Escribe tu respuesta</b><div><input id="myansi" maxlength="40" enterkeyhint="send" placeholder="Escribe aquí…" aria-label="Tu respuesta"><button type="submit" class="l2-b l2-gd">¡Contestar!</button></div></form>
+    </div>
+    <div class="l3-shine" aria-hidden="true"></div>
+    <button class="l3-clk idle" type="button" id="clk" aria-label="Iniciar el reloj de 15 segundos">
+      <span class="l3-cg">
+        <span class="l3-crown"></span><span class="l3-side"></span>
+        <span class="l3-cface"></span>
+        <span class="l3-bulbs" id="cbulbs"></span>
+        <span class="l3-chand" id="chand"></span>
+        <b class="l3-cn" id="cn">15</b>
+        <em class="l3-cs" id="cs">seg</em>
+      </span>
+    </button>
+    <div class="l3-stamp" id="stamp" aria-hidden="true">¡TIEMPO!</div>
+  </section>
+
+  <div class="marq" id="marq"><div class="board" id="board"></div></div>
+  <div class="xslots" id="xslots" aria-label="Errores"><div class="xslot"></div><div class="xslot"></div><div class="xslot"></div></div>
+  <div class="l3-xbig" id="xbig" aria-hidden="true">✕</div>
+
+  <div class="l3-ctl" id="ctl"></div>
+  <div class="j-fixrow"><button type="button" class="l2-b l3-x" id="nocb" hidden>↩ No contaba</button><button type="button" class="l2-b l2-gh j-fixb" id="fixb" aria-label="Correcciones">🛠 Corregir</button></div>
+  <p class="j-admb" id="admb" hidden>📱 Controla <b></b></p>
+  <p class="l3-note" id="note"></p>
+</div>
+
+<!-- sala: código, QR, jugadores y animalitos -->
+<div class="j-lobby" id="lobby" hidden role="dialog" aria-modal="true" aria-labelledby="lobt">
+  <div class="j-lin">
+    <header><h2 id="lobt">Sala de la partida</h2><button type="button" class="pill j-grpb" id="grpb" title="Con quién se juega en esta pantalla">Grupo…</button><span class="pill" id="lobstat">Conectando…</span></header>
+    <div class="j-saved" id="saved" hidden>
+      <b id="savedh">💾 Hay una partida guardada</b><p id="savedtx"></p><small id="savedat"></small>
+      <div><button type="button" class="l2-b l2-gd big" id="cont">▶ Continuar</button><button type="button" class="l2-b" id="fresh">Empezar de nuevo</button></div>
+    </div>
+    <div class="j-tabs" role="tablist"><button type="button" role="tab" data-tab="eq" aria-selected="true">👥 Equipos</button><button type="button" role="tab" data-tab="aj" aria-selected="false">⚙ Ajustes</button><button type="button" role="tab" data-tab="fama" aria-selected="false">🏆 Fama</button></div>
+    <section class="j-tab" id="tab-eq" role="tabpanel">
+      <div class="l3-rule j-me" id="mebox"><span>¿Juegas desde esta pantalla?</span><input id="mename" maxlength="14" placeholder="Tu nombre" autocomplete="off" aria-label="Tu nombre"><button type="button" data-t="0" aria-pressed="false" class="mt0">Equipo 1</button><button type="button" data-t="1" aria-pressed="false" class="mt1">Equipo 2</button><button type="button" data-t="-1" aria-pressed="true">No</button><small class="j-mehint" id="mehint" hidden>¿Tú también juegas desde este celular? Escribe tu nombre aquí y elige equipo. No abras la app de jugador aparte: esta pantalla se congela y todos se quedan «Reconectando».</small></div>
+      <div class="j-lgrid">
+        <div class="j-qr"><div id="qr"></div><p>Escaneen con la cámara del celular<br><b id="qrlink"></b></p><div class="j-code">Código <b id="lobcode">····</b></div></div>
+        <div class="j-teams" id="lteams"></div>
+      </div>
+      <div class="j-tbtns"><button type="button" class="l2-b" id="shuffle">🔀 Revolver equipos</button></div>
+    </section>
+    <section class="j-tab" id="tab-aj" role="tabpanel" hidden>
+      <div class="j-set">
+        <div class="l3-rule" id="vmode"><span>¿Dónde ven el juego?</span><button type="button" data-v="tv" aria-pressed="true">En una pantalla grande</button><button type="button" data-v="cel" aria-pressed="false">Cada quien en su celular</button></div>
+        <div class="l3-rule j-cfg" data-k="secs"><span>Segundos para contestar</span><button type="button" data-v="15">15</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button></div>
+        <div class="l3-rule j-cfg" data-k="rounds"><span>Rondas por partida</span><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="7">7</button><button type="button" data-v="0">Sin límite</button></div>
+        <div class="l3-rule j-prz"><span>🎁 Premio para el equipo ganador</span><input id="prize" maxlength="40" placeholder="Ej. escogen la película" autocomplete="off" aria-label="Premio">
+          <div class="j-przs" id="przs"><button type="button" data-pz="Escogen la película">🎬 Escogen la película</button><button type="button" data-pz="No lavan trastes">🧽 No lavan trastes</button><button type="button" data-pz="La última rebanada de pastel">🍰 La última rebanada</button><button type="button" data-pz="Escogen qué cenar">🍕 Escogen qué cenar</button></div></div>
+        <div class="l3-rule j-cfg" data-k="wheel"><span>Ruleta que multiplica los puntos</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
+        <div class="l3-rule j-cfg" data-k="gamer"><span>🎮 Preguntas de anime y videojuegos</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
+        <div class="l3-rule j-cfg" data-k="flash"><span>⚡ Ronda Relámpago al final (puntos dobles)</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
+        <div class="l3-rule j-cfg" data-k="ans"><span>¿Quién escribe la respuesta?</span><button type="button" data-v="turnos">Por turnos</button><button type="button" data-v="equipo">Cualquiera del equipo</button></div>
+        <div class="l3-rule" id="rule"><span>Si alguien toca antes del ¡YA!</span><button type="button" data-r="foul" aria-pressed="true">Pierde el turno</button><button type="button" data-r="soft" aria-pressed="false">Solo espera tantito</button></div>
+        <div class="l3-rule j-lite"><span>🐢 Modo ligero (en esta pantalla, si se ve lenta)</span><button type="button" data-lite="auto">Auto</button><button type="button" data-lite="on">Sí</button><button type="button" data-lite="off">No</button></div>
+      </div>
+    </section>
+    <section class="j-tab" id="tab-fama" role="tabpanel" hidden><div class="j-fame" id="fame"></div></section>
+    <p class="j-hint" id="lobhint"></p>
+    <div class="j-lbtns"><button type="button" class="l2-b l2-gd big" id="lobok">¡Listo, a jugar!</button></div>
+  </div>
+</div>
+<div class="j-sheet" id="avsheet" hidden><div class="j-sin"><h2 id="avtitle">Animalito</h2><div class="l3-avg" id="avgrid"></div><button type="button" class="l2-b" id="avclose">Listo</button></div></div>
+
+<!-- ruleta -->
+<div class="l3-wov" id="wov" hidden role="dialog" aria-modal="true" aria-labelledby="wtit">
+  <p class="l3-wt" id="wtit">¡Avienta la ruleta!</p>
+  <p class="j-wsub" id="wsub"></p>
+  <div class="l3-wst" id="wst">
+    <div class="l3-rim" id="wrim" data-ph="0"></div>
+    <div class="l3-wsw" id="wsw">
+      <div class="l3-wspin" id="wspin"><canvas id="wcv"></canvas><canvas id="wbl"></canvas><canvas id="wglow"></canvas></div>
+    </div>
+    <svg class="l3-ptr" id="ptr" viewBox="0 0 40 60" aria-hidden="true"><defs><linearGradient id="pg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff6fb4"/><stop offset="1" stop-color="#d4116b"/></linearGradient></defs><path d="M20 58 4 17a16 16 0 1 1 32 0z" fill="url(#pg)" stroke="#ffd76a" stroke-width="3.5" stroke-linejoin="round"/><circle cx="20" cy="16" r="6.5" fill="#fff3c4"/></svg>
+    <div class="l3-arc" id="warc" aria-hidden="true"><span><svg viewBox="0 0 60 80"><path d="M22 44 V12 a7 7 0 0 1 14 0 V34 l4 -1 a6 6 0 0 1 7 4 l1 2 a6 6 0 0 1 8 4 v16 c0 10 -7 18 -18 18 h-6 c-8 0 -13 -4 -17 -10 L5 54 a6 6 0 0 1 9 -7z" fill="#fff4e0" stroke="#2b1840" stroke-width="3.5" stroke-linejoin="round"/><path d="M36 40 v8 M47 42 v7" stroke="#2b1840" stroke-width="3" stroke-linecap="round"/></svg></span></div>
+    <p class="j-wfx" id="wfx" aria-live="polite"></p>
+    <div class="l3-med" id="wmed" aria-hidden="true"><i class="l3-rays"></i><i class="l3-rays r2"></i><b id="wmedv">×2</b></div>
+  </div>
+  <p class="l3-wres" id="wres" aria-live="polite"></p>
+  <div class="l3-wbtns"><button type="button" class="l2-b l2-gh" id="wauto">Girar por mí</button><button type="button" class="l2-b l2-gd" id="wok" hidden>¡Continuar!</button></div>
+</div>
+
+<!-- botones: en esta pantalla (sin celulares) o mostrando lo que pasa en los celulares -->
+<div class="l3-bz" id="bz" hidden>
+  <div class="l3-half h0" data-t="0"><div class="l3-hin">
+    <p class="l3-bq"></p>
+    <span class="l3-dome"><span class="l3-ring"></span><span class="l3-ring r2"></span><span class="l3-base"></span><span class="l3-cap"><span class="l3-av"></span></span></span>
+    <b class="l3-bn">Turquesas</b><small class="l3-bs">Esperen el ¡YA!</small>
+    <span class="l3-fs" aria-hidden="true">¡SE ADELANTÓ!</span>
+  </div></div>
+  <div class="l3-half h1" data-t="1"><div class="l3-hin">
+    <p class="l3-bq"></p>
+    <span class="l3-dome"><span class="l3-ring"></span><span class="l3-ring r2"></span><span class="l3-base"></span><span class="l3-cap"><span class="l3-av"></span></span></span>
+    <b class="l3-bn">Dorados</b><small class="l3-bs">Esperen el ¡YA!</small>
+    <span class="l3-fs" aria-hidden="true">¡SE ADELANTÓ!</span>
+  </div></div>
+  <div class="l3-card" id="bzc" hidden aria-live="polite"></div>
+  <div class="l3-sem" id="sem"><div class="l3-lamps"><i></i><i></i><i></i></div><b id="semt">Prepárense…</b></div>
+  <button type="button" class="l3-bzx" id="bzx" aria-label="Cerrar los botones">✕</button>
+</div>
+<div class="j-hud" id="jhud" hidden aria-live="polite">
+  <div class="j-hudh"><b id="jhudn">🕵️ Se ponen de acuerdo</b><span class="ring" id="jhudr" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="rg-bg" cx="18" cy="18" r="15.5"/><circle class="rg-fg" cx="18" cy="18" r="15.5" pathLength="100"/></svg><b></b></span></div>
+  <div class="j-tks" id="jhudav"></div>
+  <p class="j-hudx" id="jhudx"></p>
+</div>
+<div class="j-chat" id="jchat" hidden role="dialog" aria-labelledby="jchn">
+  <div class="j-chh"><b id="jchn">💬 Junta</b><span class="ring" id="jchr" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="rg-bg" cx="18" cy="18" r="15.5"/><circle class="rg-fg" cx="18" cy="18" r="15.5" pathLength="100"/></svg><b></b></span></div>
+  <div class="j-tks" id="jchav"></div>
+  <p class="j-chx" id="jchx">Están platicando en sus celulares… el reloj está en pausa ⏸</p>
+  <div class="j-chm" id="jchm"></div>
+  <form class="j-chf" id="jchf" autocomplete="off"><input id="jchi" maxlength="80" placeholder="Escribe a tu equipo…" aria-label="Mensaje"><button class="l2-b l2-tl">Enviar</button></form>
+  <button type="button" class="l2-b l2-gd" id="jchok">¡Ya sabemos! Seguir</button>
+</div>
+<div class="j-fin" id="fin" hidden role="dialog" aria-modal="true" aria-labelledby="finw">
+  <div class="j-fin-in">
+    <div class="j-fincr" id="fincr"></div>
+    <div class="j-finav" id="finav"></div>
+    <h2 id="finw">¡Ganaron!</h2>
+    <p class="j-finsc" id="finsc"></p>
+    <div class="j-finpz" id="finpz" hidden>🎁 Se llevan: <b id="finpzt"></b></div>
+    <p class="j-finmt" id="finmt">Medallas de la partida</p>
+    <div class="l2-meds j-meds" id="meds"></div>
+    <p class="j-finmt" id="finmo" hidden>✨ Momentos de la partida</p><div class="j-mos" id="mos"></div>
+    <figure class="j-finpic" id="finpic" hidden><img id="finpicimg" alt="Foto de los ganadores"><figcaption><b>¡Los campeones!</b><small id="finpicby"></small></figcaption></figure>
+    <div class="j-fin-btns"><button type="button" class="l2-b l2-gd big" id="finagain">🎉 Otra partida</button><button type="button" class="l2-b" id="fincl">Ver el tablero</button></div>
+  </div>
+</div>
+<div class="ban" id="ban" aria-hidden="true"><div class="dim"></div><div class="rib" id="rib"><b id="ribB"></b><small id="ribS"></small></div></div>
+<div class="j-fixs" id="fixs" hidden role="dialog" aria-modal="true" aria-labelledby="fixt"><div class="j-fixp">
+  <header><b id="fixt">🛠 Correcciones</b><button type="button" class="l2-b l2-gh" id="fixx" aria-label="Cerrar">✕</button></header>
+  <div class="j-fixg"><button type="button" class="l2-b" data-f="undox" id="fixux">Quitar la última ✕</button><button type="button" class="l2-b" data-f="cover" id="fixcv">Tapar una ficha</button>
+  <button type="button" class="l2-b" data-f="redo" id="fixre">Repetir la ronda</button><button type="button" class="l2-b" data-f="skip" id="fixsk">Cambiar la pregunta</button>
+  <button type="button" class="l2-b l3-x" data-f="black" id="fixbl">👎 Quitar esta pregunta para siempre</button></div>
+  <div class="j-fixpts" id="fixpts"></div></div></div>
+<div class="j-sndg" id="sndg" hidden><button type="button" class="l2-b l2-gd big" id="sndgb" autofocus>🔊 Activar el sonido</button><small>Con el control de la tele: presiona OK</small></div>
+<div class="toast" id="toast" role="status"></div>

@@ -1,0 +1,79 @@
+# 100 Familiares Dijeron — instrucciones para Claude Code
+
+Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una PWA publicada con GitHub Pages
+(la raíz de este repo es el sitio) más un servidor propio en Cloudflare (`servidor/`).
+
+## Reglas del dueño (siempre)
+- **Habla en español** y explica sin tecnicismos. El dueño **no escribe comandos**: tú corres todo.
+- **Avisa antes de trabajos grandes** (más de ~1 hora o ~1M de tokens) para que aproveche el tiempo en otra cosa.
+- **Nada de datos personales** en el repo ni en el juego: ni nombres reales, ni ciudad, ni usuarios de cuentas.
+  El repo es **público**. Si una herramienta pone algo personal (por ejemplo un subdominio), avisa antes de usarlo.
+- El **PIN del anfitrión** y el **código del creador** solo existen como hash (`ADM_KH` en `fuente/juego/j_adm.js`,
+  `CRE_KH` en `app.js`). Nunca los escribas en claro en ningún archivo. Las pruebas leen el PIN de la variable `PIN100`.
+- **Commits**: autor `100 Familiares <saulsgg@users.noreply.github.com>`, mensaje corto en español,
+  **sin** líneas `Co-Authored-By` ni menciones de IA.
+  `git -c user.name="100 Familiares" -c user.email="saulsgg@users.noreply.github.com" commit -m "vNN: …"`
+- **Nada de personajes con dueño** (Minion, Godzilla, personajes de anime, etc.): solo diseños **originales inspirados**,
+  que no se confundan con el original. Un caballo real de carreras (p. ej. Daitaku Helios) sí puede dar nombre a una skin,
+  pero sin copiar el diseño del personaje de Umamusume.
+- El juego tiene que seguir funcionando en teles viejas (LG con Chrome 79): nada de sintaxis/APIs nuevas sin respaldo
+  (`fuente/juego/errbox.js` trae los parches) y el modo ligero (`lite.css`) apaga animaciones pesadas.
+
+## Cómo está armado
+- `index.html` + `app.js` (+ `app.css`): app del **celular** (unirse, botón, perfil, tienda, logros, chat). El código va
+  dentro de un bloque `{ … }`: lo nuevo se pega antes de `window.__bt={H,P,WP,UPD,updCheck,AD};\n}`.
+- `juego.html` y `ver.html` **se generan**: no los edites a mano. Fuentes en `fuente/juego/` (`j_*.js`, `body.html`,
+  `juego.css`…). Orden de `j_*.js` en `build.py`; ojo con usar un `const` de un archivo posterior al cargar (TDZ).
+- Compartidos por celular y pantalla: `avatars.js`, `logros.js`, `tienda.js`, `flash_ui.js`, `cfmq.js`, `nube.js`.
+- Preguntas: `fuente/juego/preguntas_base.json` + `alias_old.txt` + `nuevas*.txt` (formato
+  `Pregunta || Respuesta:puntos:otras,formas | …`, puntos de mayor a menor, suma ≤ 100, mínimo 5 respuestas)
+  + `nucleo.txt` + `arreglos.txt` − `quitar.txt` → `merge.py` → `preguntas.json`.
+  `nuevas9_gamer.txt` y `gamer.txt` = categoría anime/videojuegos (se apaga en Ajustes).
+  Validar un archivo: `python3 fuente/juego/valq.py fuente/juego/nuevasN.txt`.
+- Red: el juego manda mensajes por «temas» tipo MQTT. Primero el **servidor propio** (`cfmq.js`, `CFURL`) y si falla
+  los servidores públicos (Paho). Además conexión directa WebRTC entre pantalla y celulares cuando se puede.
+- **Grupos** (Familia / Amigos): temporada, tabla de siempre, salón de la fama, historial, preguntas vistas y encuestas
+  son por grupo y se sincronizan cifrados entre pantallas (`nube.js` + `fuente/juego/j_temp.js`, `j_enc.js`).
+- **Perfil en varios aparatos** (`nube.js`, `psSaved/psMerge`): cada aparato guarda su parte y se suman.
+- **Servidor propio** (`servidor/src/index.js`): Durable Object `Relevo` (relevo de mensajes + mensajes retenidos
+  guardados) y `Cuentas` (nombres únicos, PIN con sal, aprobar aparatos nuevos). Se publica solo con
+  `.github/workflows/servidor.yml` al cambiar `servidor/` (usa los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`).
+
+## Armar, probar y publicar
+1. Cambia fuentes. Si tocaste preguntas: `python3 fuente/juego/merge.py`.
+2. Arma: `python3 fuente/juego/build.py` (escribe `juego.html` y `ver.html` en la raíz).
+3. Pruebas (Python + Playwright + Chrome; node para el servidor de mensajes de prueba):
+   - Una vez: `pip install playwright` y `(cd fuente/pruebas/broker && npm install)`.
+   - `fuente/pruebas/servidores.sh` (página en 127.0.0.1:8790 y mensajes en 8883).
+   - Una prueba: `PIN100=<pin> CHROME=<ruta de chrome, opcional> python3 fuente/pruebas/tf4.py`.
+     Falla si imprime `NO PASÓ`, `MAL`, `Traceback` o `errores [...]` con algo dentro.
+   - Todas (~60 min): `fuente/pruebas/correr_todas.sh`.
+   - Las de servidor propio (`tacc`, `tcf`, `tcf2`): `cd servidor && npx wrangler dev --port 8787` y las pruebas
+     ponen `localStorage cf-local=1`.
+4. Publica: sube la versión en `sw.js` (`const V='botones-vNN'`) y agrega la novedad arriba en `news.js`
+   (`NEWS[0].v` debe ser igual a esa versión). Commit con el autor de arriba y push a `main`. GitHub Pages publica solo.
+
+## Lo que sigue (lo pidió el dueño, en este orden: primero lo que molesta, al final lo estético)
+1. **Logros, rarezas y cosméticos**
+   - Cada cosmético dice su origen: logro (con explicación), tienda o premio de temporada. Ninguno sin explicación.
+   - Rarezas: legendario = animación leve; mítico = difícil y bien animado; **secreto** = muy difícil, con historia y la
+     mejor animación. Debe haber **menos secretos que míticos**. ~40 logros (≈4 secretos, 6 míticos, 8 legendarios).
+   - El juego debe **contar solo** qué logros tienen los jugadores para bajar de rareza lo que salga fácil; a quien se
+     le quite algo, compensación según la dificultad.
+   - Títulos con efectos desde legendario (más raro = más efecto). Cada estilo de letras con **su propia animación** al
+     aparecer en el tablero (hoy todas usan la misma «ola»). El globo de «está escribiendo» del tablero usa la burbuja del jugador.
+   - Set de temporada de un **kaiju original** (inspirado, no copiado): aura, letras tipo rayo, burbuja y efecto al ganar
+     el botón. Del 1° al 3° una pieza distinta cada uno; el 1° se lleva todo.
+   - Icono mítico de un **ayudante travieso original** (inspirado en el estilo de los Minions, sin parecerse).
+   - Skin de caballo «Daitaku Helios» (colores parecidos a la del anime, diseño propio) que se gana con un **acertijo de
+     3 pasos** con pistas, explicado en su logro.
+2. **Modo «Cara a cara como en la tele»** (opción en Ajustes): pasa uno de cada equipo (rotando), toca el botón, el primero
+   contesta; si no es la #1 contesta el otro; gana el control quien tenga la respuesta más alta; si ninguno atina, pasan los
+   siguientes dos. Además, compensar el retraso de red en el botón (quien juega desde la pantalla siempre gana).
+3. **Ruleta**: el «rompe ruletas» casi nunca sale; que salga ~1 de cada 30–40 partidas. El súper giro está bien.
+4. **Rediseño** (primero mandar **muestras en imagen** para aprobar):
+   barra de navegación abajo en el celular (Inicio, Jugar, Tienda, Perfil); perfil con pestañas (Mi perfil / Vestidor /
+   Logros); tienda tipo vitrina con colecciones como álbum; inicio con tarjetas grandes; tablero, botón tipo arcade, reloj,
+   ruleta y **carrera de caballos** rehechos (aura como estela, galope, foto final); auras secretas y míticas mucho más
+   trabajadas; **todos los animales** rediseñados (mandar 3 estilos de muestra con 4 animales cada uno para escoger).
+5. Conexión: si alguien sigue viendo mucho ping, revisar con el registro de red de la sala (tocar el estado de conexión).

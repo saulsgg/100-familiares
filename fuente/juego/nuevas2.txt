@@ -1,0 +1,100 @@
+# ===== cotidianas =====
+Algo que haces mientras esperas el camión || Ver el celular:34:celular,el cel,revisar el celular | Escuchar música:18:musica,audifonos,oir musica | Platicar:12:hablar,chismear | Ver la hora:10:checar la hora,el reloj | Comer algo:8:comer,botana | Sentarte:6:sentarse | Desesperarte:5:enojarse,impacientarse
+Algo que siempre se acaba en la casa || Papel de baño:30:papel,papel higienico | Leche:20:la leche | Tortillas:14:tortilla | Garrafón de agua:11:agua,garrafon | Huevo:9:huevos | Pan:7:pan bimbo | Gas:5:el gas
+Algo que la gente revisa antes de salir de su casa || Llaves:32:las llaves | Cartera:20:dinero,monedero | Celular:18:el cel,telefono | Que esté apagada la estufa:10:estufa,el gas | Puertas cerradas:8:puerta,cerrar la puerta | Luces apagadas:6:luz,la luz
+Algo que haces en cuanto llegas a tu casa || Quitarte los zapatos:28:zapatos,descalzarse,tenis | Acostarte:18:echarse,la cama,descansar | Comer:15:abrir el refri,cenar | Prender el ventilador:12:ventilador,aire,clima,abanico | Ir al baño:10:baño | Cambiarte de ropa:8:cambiarse,ropa comoda | Saludar a la familia:5:saludar
+Algo que la gente hace cuando se va la luz || Prender velas:30:velas,vela | Usar la lámpara del celular:22:lampara,linterna,celular | Abrirse las ventanas:12:abrir ventanas,salir afuera | Quejarse:10:enojarse | Dormir:9:acostarse | Platicar en familia:7:platicar | Reportar a la CFE:5:cfe,llamar a la luz
+Algo que se ensucia muy rápido || Ropa blanca:26:ropa,la ropa,camisa blanca | Piso:20:el piso,suelo | Tenis blancos:15:tenis,zapatos | Carro:12:coche,el carro | Platos:10:trastes | Ventanas:7:vidrios | Manos:5:las manos
+Algo que tienes en tu buró || Lámpara:28:lampara | Celular:20:cargador,el cel | Reloj despertador:14:despertador,reloj | Lentes:10:anteojos | Agua:9:vaso con agua,botella | Libro:7:libros | Medicinas:5:pastillas
+Algo que compras en la farmacia || Medicina:34:medicinas,pastillas,medicamento | Curitas:16:curita,banditas | Pañales:12:panal | Vitaminas:10:vitamina | Alcohol:9:alcohol en gel,gel | Suero:7:electrolitos | Termómetro:5:termometro
+Algo que usas para limpiar la casa || Escoba:30:la escoba | Trapeador:22:trapear,mechudo | Cloro:14:cloro,pinol,fabuloso | Trapo:12:franela,jerga | Recogedor:9:cogedor | Aspiradora:6:aspirar
+Algo que haces en el baño además de bañarte || Lavarte los dientes:30:cepillarte,dientes | Ver el celular:20:celular,cel | Peinarte:14:peinarse | Cantar:12:canto | Lavarte la cara:10:cara | Rasurarte:7:rasurarse,afeitarse
+Algo que siempre está en la bolsa de una mamá || Cartera:24:dinero,monedero | Pañuelos:18:kleenex,servilletas,toallitas | Llaves:14:las llaves | Dulces:12:chicles,mentas | Maquillaje:11:labial,pintura | Medicinas:8:pastillas | Celular:6:cel
+Algo que se descompone en la casa || Lavadora:24:la lavadora | Refrigerador:18:refri,el refri | Tele:14:television | Ventilador:12:abanico | Clima:10:aire acondicionado,minisplit | Licuadora:8:la licuadora | Llave del agua:6:la llave,regadera
+Algo que la gente hace los domingos || Descansar:28:dormir,dormir tarde,no hacer nada | Ir a misa:20:misa,iglesia | Comer en familia:16:comida familiar,visitar a la familia | Ver futbol:12:futbol,partido | Salir a pasear:9:pasear,ir al parque | Lavar ropa:7:lavar
+Algo que haces si no puedes dormir || Ver el celular:30:celular,cel,redes | Contar borregos:18:contar ovejas,borregos | Ver la tele:14:tele,ver series | Leer:10:leer un libro | Tomar algo:9:leche tibia,te | Dar vueltas en la cama:8:dar vueltas,moverse | Escuchar música:6:musica
+Algo que se pierde en el sillón || Control de la tele:36:control,el control | Monedas:20:dinero,monedas,cambio | Celular:14:cel | Llaves:10:las llaves | Calcetines:7:calcetin | Comida:6:migajas,palomitas
+Algo que se le pone a un café || Azúcar:34:azucar,endulzante | Leche:28:crema,lechita | Canela:12:canela en raja | Chocolate:8:cocoa | Hielo:6:hielos | Nada:5:solo,negro
+Algo que puede tener un vecino molesto || Perro que ladra:32:perro,perros,ladridos | Música a todo volumen:26:musica,bocina,ruido | Carro estacionado en tu entrada:14:carro,cochera,estacionarse | Gallo:9:gallos | Chismes:8:chismoso,chisme | Fiestas:6:fiesta
+Una tarea de la casa que nadie quiere hacer || Lavar los trastes:34:trastes,platos | Limpiar el baño:24:baño,lavar el baño | Planchar:14:la plancha | Sacar la basura:12:basura | Barrer:8:trapear | Tender la cama:5:la cama
+Algo que haces en una fila larga || Ver el celular:34:celular,cel | Quejarte:18:enojarse,desesperarse | Platicar:14:hablar | Ver la hora:10:reloj | Rendirte e irte:8:irse | Comer algo:6:botana
+Algo que siempre olvidas cargar || Celular:40:el cel,telefono | Audífonos:16:audifonos | Laptop:12:compu,computadora | Reloj:10:smartwatch | Bocina:8:la bocina | Control del videojuego:6:control
+Algo que la gente tiene en la cocina y casi nunca usa || Batidora:24:la batidora | Wafflera:16:waflera | Sandwichera:14:sandwichera | Olla exprés:12:olla express,olla de presion | Horno:10:el horno | Freidora de aire:9:freidora | Exprimidor:6:exprimidor
+Algo que se te mete en el zapato || Piedrita:38:piedra,piedras | Arena:28:la arena | Agua:12:charco | Tierra:8:polvo | Hormiga:6:hormigas
+Algo que venden en los cruceros || Chicles:24:chicle | Agua:20:botellas de agua | Flores:14:rosas | Cargadores:12:cargador | Periódico:10:periodico | Limpiar parabrisas:8:limpiaparabrisas
+Algo que te piden en un banco || Identificación:36:ine,credencial,identificacion | Comprobante de domicilio:20:comprobante | Firma:14:firmar | Número de cuenta:10:cuenta | Paciencia:8:esperar,turno | Tarjeta:6:la tarjeta
+Algo que se hace en una carne asada || Asar carne:34:asar,carne | Platicar:16:chisme,convivir | Tomar refresco:12:refresco,tomar | Poner música:10:musica | Hacer salsa:9:salsa,guacamole | Jugar futbol:7:futbol | Prender el carbón:6:carbon,prender el asador
+
+# ===== obvias con trampa =====
+Un animal que tiene rayas (que no sea la cebra) || Tigre:46:tigres | Mapache:12:mapaches | Abeja:10:abejas | Zorrillo:9:zorrillos | Gato:8:gatos | Pez payaso:6:pez | Ardilla:4:ardillas
+Algo que es rojo (que no sea un jitomate) || Fresa:26:fresas | Manzana:18:manzanas | Sangre:14:la sangre | Corazón:10:corazon | Carro de bomberos:9:bomberos | Rosa:8:rosas | Cereza:6:cerezas
+Además del perro, un animal que la gente pasea || Gato:30:gatos | Caballo:20:caballos | Conejo:12:conejos | Hurón:10:huron | Puerco:8:cerdo,mini puerco | Cabra:6:chivo | Tortuga:5:tortugas
+Algo que se puede abrir además de una puerta || Ventana:30:ventanas | Libro:18:libros | Regalo:14:regalos | Botella:12:refresco,lata | Caja:10:cajas | Ojos:8:los ojos | Cuenta del banco:5:cuenta
+Algo blanco que no es la leche || Nieve:30:la nieve | Nubes:18:nube | Papel:14:hoja,hojas | Arroz:10:el arroz | Sal:9:azucar | Diente:8:dientes | Algodón:6:algodon
+Algo que vuela y no es un pájaro ni un avión || Papalote:26:cometa | Globo:20:globos | Helicóptero:16:helicoptero | Dron:12:drones | Mariposa:10:insectos,abeja | Superman:8:superheroes | Hojas:4:hoja
+Una fruta que no es dulce || Limón:46:limon,limones | Aguacate:22:aguacates | Jitomate:12:tomate | Toronja:9:pomelo | Pepino:6:pepinos
+Además de las vacas, un animal que da leche || Cabra:40:chiva,chivo | Oveja:18:borrego,ovejas | Burra:10:burro | Camella:9:camello | Búfala:8:bufalo | Yegua:6:caballo
+Algo que tienes que romper antes de usar || Huevo:58:huevos | Piñata:14:la piñata | Sello:10:sellos | Alcancía:8:cochinito | Hielo:5:hielos
+Además del sol, algo que da luz || Foco:32:focos,lampara | Vela:22:velas | Luna:14:la luna | Celular:10:pantalla | Luciérnaga:8:luciernagas | Fuego:6:fogata
+Algo amarillo que no es un plátano || Sol:30:el sol | Limón:16:limon | Pollito:14:pollo | Mostaza:10:mostaza | Queso:9:quesos | Taxi:7:camion escolar | Girasol:5:flores
+
+# ===== México =====
+Algo que haces para no sufrir con los mosquitos || Ponerte repelente:40:repelente,off | Prender un ventilador:16:ventilador,abanico | Pastilla o espiral:14:espiral,raidolito,pastilla | Usar mosquitero:12:mosquitero,pabellon | Usar ropa larga:8:pantalon,manga larga | Matarlos:6:matar,aplaudir
+Un dulce mexicano || Mazapán:24:mazapan,de la rosa | Pulparindo:18:tamarindo | Duvalín:14:duvalin | Glorias:12:gloria | Pelón Pelo Rico:10:pelon | Cocada:8:cocadas | Obleas:6:oblea
+Algo que se le pone a un elote || Mayonesa:30:mayo | Chile en polvo:24:chile,tajin,chilito | Queso:18:queso rallado | Limón:12:limon | Mantequilla:8:mantequilla | Sal:5:sal
+Un sabor de agua fresca || Horchata:30:horchata | Jamaica:26:jamaica | Limón:14:limonada,limon | Tamarindo:12:tamarindo | Piña:8:pina | Pepino:6:pepino con limon
+Algo que se hace en una posada || Romper la piñata:32:piñata | Cantar para pedir posada:20:pedir posada,cantar,villancicos | Tomar ponche:16:ponche | Repartir aguinaldos:12:aguinaldo,bolsitas | Comer tamales:8:tamales | Rezar:6:rezar,rosario
+Algo que se compra en el tianguis || Ropa:26:ropa de paca,paca | Fruta:18:frutas,verdura | Tenis:12:zapatos | Comida:11:garnachas,quesadillas | Juguetes:9:juguete | Películas pirata:8:peliculas,discos | Accesorios para celular:6:fundas,cargador
+Algo que vende el señor de los tamales || Tamales:40:tamal | Atole:30:atole,champurrado | Guajolotas:12:torta de tamal,guajolota | Café:8:cafe | Pan:5:pan dulce
+Una bebida típica de México || Horchata:24:agua de horchata | Atole:18:champurrado | Tequila:14:tequila | Jamaica:12:agua de jamaica | Chocolate caliente:10:chocolate | Tepache:8:tepache | Pozol:6:pozol
+Algo que haces cuando tiembla || Salir corriendo:34:salir,correr,salir de la casa | Rezar:18:persignarse,rezar | Quedarte quieto:12:no moverse,congelarse | Agarrar el celular:10:celular,grabar | Gritar:9:gritar | Taparte en una mesa:8:mesa,meterse abajo de la mesa
+Algo que pides con tus tacos al pastor || Piña:28:pinita,pina | Cebolla y cilantro:24:cebolla,cilantro,con todo | Salsa:18:salsa verde,salsa roja | Limón:12:limon | Refresco:8:coca,refresco | Queso:5:gringas
+Algo que dice la gente cuando hace mucho calor || ¡Qué calor!:42:que calor,hace calor | Me estoy derritiendo:18:me derrito | Ni el aire sirve:12:el aire no sirve | Está como horno:10:es un horno,horno | Ya quiero que llueva:8:que llueva | Ni con la alberca:5:alberca
+
+# ===== familia y fiestas =====
+Algo que hacen los primos cuando se juntan || Jugar:30:jugar futbol,jugar videojuegos | Hacer travesuras:18:travesuras,desastre | Pelearse:14:pelear | Ver videos:12:celular,tiktok | Platicar:10:chismear | Correr:6:correr por la casa
+Algo que pasa en la mesa en Navidad || Cenar mucho:30:comer,cenar | Hablar de política:16:politica,discutir | Brindar:14:brindis | Repetir el recalentado:12:recalentado | Contar historias:10:anecdotas,platicar | Tirar algo:8:derramar,tirar el refresco
+Algo que la familia hace en Año Nuevo || Comer uvas:34:uvas,12 uvas | Abrazarse:20:abrazos | Ver los cohetes:14:cohetes,fuegos artificiales | Pedir deseos:12:deseos,propositos | Salir con una maleta:8:maleta | Cenar:6:cena
+Algo que nunca falta en una boda mexicana || Vals:24:baile,bailar | Pastel:20:el pastel | Mariachi:16:mariachis | La víbora de la mar:14:vibora de la mar | Lazo:10:lazo,arras | Recuerditos:8:recuerdos
+Algo que se hace en un bautizo || Ir a la iglesia:30:misa,iglesia | Fiesta:24:convivio | Ropa blanca:14:vestir de blanco | Bolo:12:bolos,monedas | Fotos:10:fotografias | Comer:6:comida
+Algo que se hace en una pijamada familiar || Ver películas:34:peliculas,pelis | Comer palomitas:20:palomitas,botana | Jugar:16:juegos de mesa | Contar historias de miedo:12:historias de miedo | Pelea de almohadas:9:almohadazos | Desvelarse:5:no dormir
+Un juego de mesa que se juega en familia || Lotería:30:loteria | Turista:18:monopoly,turista mundial | Uno:16:uno,cartas | Serpientes y escaleras:12:serpientes | Jenga:9:jenga | Dominó:8:domino,domino
+Algo que la familia hace en las vacaciones || Ir a la playa:34:playa | Viajar:20:viaje,salir de viaje | Visitar a la familia:14:visitar | Ir al cine:10:cine | Descansar:9:dormir | Ir a un parque:6:parque,parque de diversiones
+Algo que hace la familia en Día de las Madres || Darle regalos:30:regalos,flores | Llevarla a comer:24:comer fuera,restaurante | Cantarle las mañanitas:16:mañanitas,serenata | Festival de la escuela:12:festival,bailable | Abrazarla:8:abrazos | Hacerle de comer:6:cocinar
+Algo que hacen los hermanos en un viaje largo || Pelear:34:pelearse | Dormir:22:dormirse | Preguntar si ya llegamos:16:ya llegamos | Jugar en el celular:12:celular,tablet | Comer:8:botana | Cantar:5:cantar
+Algo que la familia hace en Semana Santa || Ir a la playa:36:playa,progreso | Ir a misa:20:iglesia,procesion | Comer pescado:16:pescado,mariscos | Vacacionar:12:viajar | Visitar a la familia:8:familia | Descansar:6:dormir
+
+# ===== nostalgia =====
+Un juguete de antes que todos tenían || Trompo:24:trompos | Yoyo:20:yo-yo | Canicas:16:canica | Balero:14:baleros | Tamagotchi:10:tamagochi | Tazos:8:tazo
+Algo que había en las tienditas de antes || Chicles de a peso:22:chicles | Tazos:18:papas con tazos | Pan Bimbo:14:pan | Dulces sueltos:12:dulces | Refresco de vidrio:10:refrescos de vidrio,coca de vidrio | Teléfono público:8:telefono publico | Paletas Payaso:6:paleta payaso
+Algo que usabas antes del celular || Teléfono de casa:30:telefono,telefono fijo | Walkman:16:discman,walkman | Mapa:14:mapas | Reloj:12:reloj de pulsera | Cámara de rollo:10:camara | Directorio telefónico:8:directorio,agenda
+Un programa de tele que veías de niño || El Chavo del 8:34:chavo,chavo del ocho | Plaza Sésamo:16:plaza sesamo | Dragon Ball:14:dragon ball z | Bob Esponja:12:bob esponja | Los Simpson:10:simpson | Pokémon:8:pokemon
+Algo que se hacía en el recreo antes || Jugar al avión:24:avion,avioncito | Saltar la cuerda:20:cuerda,reata | Jugar canicas:16:canicas | Jugar a las escondidas:14:escondidas | Intercambiar estampas:10:estampas,tazos | Jugar trompo:8:trompo
+Un juego de mesa de antes || Lotería:30:loteria | Turista:20:turista mundial,monopoly | Serpientes y escaleras:16:serpientes | Damas chinas:12:damas,ajedrez | Maratón:10:maraton | Adivina quién:6:adivina quien
+Una golosina que extrañas || Chocoroles:24:chocorol | Tamborines:18:tamborin | Submarinos:14:submarino | Bubulubu:12:bubulubu | Gansito:10:gansitos | Kranky:8:kranky | Paletas Payaso:6:payaso
+Un videojuego de los de antes || Mario Bros:34:mario,super mario | Pac-Man:18:pacman | Tetris:14:tetris | Street Fighter:12:street fighter | Pokémon:10:pokemon | Crash:7:crash bandicoot
+Algo que se usaba para escuchar música antes || Radio:30:la radio | Casete:22:casetes,cassette | CD:18:discos,disco compacto | Walkman:12:discman | Tocadiscos:8:discos de vinil,vinil | iPod:6:ipod
+Algo que se hacía con un casete || Regresarlo con un lápiz:40:lapiz,rebobinar | Grabar canciones de la radio:22:grabar,grabar canciones | Escucharlo en el walkman:16:escuchar musica | Sacarle la cinta:10:cinta | Hacer un mix:6:mix
+Un juego de la calle de antes || Las escondidas:26:escondidas | Bote pateado:20:bote | Stop:16:stop | Encantados:14:congelados | Policías y ladrones:10:policias y ladrones | Quemados:8:quemados
+Algo que hacías cuando se acababa la tarde y te llamaban a cenar || Decir "ya voy":34:ya voy,cinco minutos | Seguir jugando:24:jugar | Correr a la casa:14:correr | Lavarte las manos:12:lavarse | Despedirte de tus amigos:10:despedirse | Hacer berrinche:4:berrinche
+Algo que coleccionabas de niño || Estampas:30:album,estampas del mundial | Tazos:22:tazo | Canicas:14:canica | Cartas de Pokémon:12:cartas,pokemon | Monedas:10:monedas | Carritos:6:hot wheels
+
+# ===== gamer, anime e internet =====
+Un videojuego que casi todos han jugado || Mario Bros:24:mario,super mario | Minecraft:22:minecraft | Fortnite:16:fortnite | FIFA:14:fifa | Pokémon:10:pokemon | Free Fire:8:free fire
+Algo que dice un gamer cuando pierde || ¡Hay lag!:34:lag,fue el lag | ¡Me hicieron trampa!:18:trampa,tramposo | Fue el control:16:el control,control | ¡Otra!:12:revancha,otra vez | Estaba distraído:8:distraido | No es justo:6:injusto
+Algo que hace un youtuber || Subir videos:30:videos | Pedir que te suscribas:24:suscribete,like,dale like | Hacer retos:14:retos | Jugar videojuegos:12:gameplays,jugar | Hacer unboxing:8:abrir cajas | Saludar a sus seguidores:6:saludar
+Una red social || TikTok:30:tiktok | Facebook:24:face | Instagram:20:insta | WhatsApp:12:whats,wasap | YouTube:8:youtube | X:4:twitter
+Algo que la gente hace en TikTok || Bailar:34:bailes,bailar | Ver videos:22:videos | Hacer retos:14:retos,trends | Hacer lip sync:10:cantar,playback | Recetas:8:cocinar | Chismear:6:chisme
+Un anime que mucha gente conoce || Dragon Ball:34:dragon ball z,dbz | Naruto:22:naruto | Pokémon:16:pokemon | One Piece:12:one piece | Demon Slayer:8:kimetsu no yaiba | Ataque a los Titanes:6:shingeki,attack on titan
+Un personaje de Dragon Ball || Goku:46:goku | Vegeta:22:vegeta | Gohan:10:gohan | Piccolo:8:picoro,piccolo | Krilin:6:krilin | Bulma:4:bulma
+Un Pokémon famoso || Pikachu:52:pikachu | Charmander:14:charizard | Bulbasaur:10:bulbasaur | Squirtle:8:squirtle | Mewtwo:6:mewtwo | Eevee:4:eevee
+Algo que hay en Minecraft || Creeper:28:creepers | Zombis:16:zombies | Bloques:14:bloque,cubos | Diamantes:12:diamante | Steve:10:steve | Cerdos:8:puercos,vacas
+Algo que pasa cuando se cae el internet || Desesperarse:28:enojarse,gritar | Reiniciar el módem:24:modem,reiniciar,desconectar | Usar datos:14:datos,datos moviles | Salir de la casa:10:salir | Hablarle a la compañía:9:reportar,llamar | Dormir:6:dormirse
+Algo que se ve en un video de gatos en internet || Tirar cosas de la mesa:34:tirar cosas,tirar | Asustarse con un pepino:18:pepino | Meterse en cajas:16:cajas,caja | Dormir:12:dormirse | Saltar y caerse:9:caerse,saltar | Maullar:5:maullar
+Algo que hace la gente cuando juega en línea || Gritar:28:gritos,enojarse | Hablar con sus amigos:20:platicar,audifonos | Comprar skins:14:skins,pavos,diamantes | Hacer equipo:12:jugar en equipo | Quejarse del lag:10:lag | Desvelarse:8:no dormir
+Un personaje de videojuego que es un animal || Sonic:36:sonic | Crash:16:crash bandicoot | Pikachu:14:pikachu | Yoshi:12:yoshi | Donkey Kong:9:donkey | Spyro:6:spyro
+Algo que te dice tu mamá cuando juegas videojuegos || ¡Ya apágalo!:36:apagalo,ya apaga | Ya ponte a hacer la tarea:22:tarea | Vas a quedar ciego:14:te vas a quedar ciego,ojos | Ya es muy tarde:12:tarde,a dormir | Ven a comer:10:comer | Baja el volumen:4:volumen
+Un emoji que se usa mucho || Risa con lágrimas:30:😂,risa,carita riendo | Corazón:24:❤️,corazon | Pulgar arriba:14:👍,like | Carita llorando:12:llorando | Fuego:10:🔥,fuego | Carita enamorada:6:enamorado
+Algo que hace un personaje de anime antes de pelear || Gritar:30:grita | Transformarse:22:transformacion | Decir su ataque:16:nombre del ataque,ataque | Hablar mucho:12:discurso | Concentrar energía:10:energia,kamehameha | Sonreír:6:sonreir
+Algo que necesitas para hacer streaming || Internet:30:buen internet | Cámara:22:camara,webcam | Micrófono:18:microfono | Computadora:16:compu,pc | Juego:8:videojuego | Luces:6:luces led
+Una consola de videojuegos || PlayStation:36:play,ps5,ps4,playstation | Nintendo Switch:24:switch,nintendo | Xbox:22:xbox | Game Boy:8:gameboy | Wii:5:wii

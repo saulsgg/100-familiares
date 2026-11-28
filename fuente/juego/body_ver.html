@@ -1,0 +1,73 @@
+<div class="bgstage" id="bgstage" aria-hidden="true"><div class="flash" id="flash"></div></div>
+<div class="vign" aria-hidden="true"></div>
+<div class="redflash" id="redflash" aria-hidden="true"></div>
+<div class="l3-hotv" id="hotv" aria-hidden="true"></div>
+<div class="j-wrap" id="game">
+  <header class="j-top">
+    <div class="j-logo"><b>100</b><span>Familiares</span></div>
+    <span class="l3-rnd">Ronda <b id="rn">1</b></span>
+    <span class="l3-mult" id="mult" hidden>Vale <b id="multv">×2</b></span>
+    <span class="j-pz" id="pzchip" hidden>🎁 <b id="pzt"></b></span>
+    <span class="j-sp"></span>
+  </header>
+
+  <div class="l2-score">
+    <div class="l2-tw"><div class="l2-team a" id="tm0"><span class="l2-turn" id="turn0">¡Contestan!</span><span class="l2-ava j-ava" id="av0"></span><span><span class="l2-tn">Turquesas</span><b class="l2-ts" id="ts0" data-v="0">0</b></span></div><div class="l2-cmds" data-t="0"></div></div>
+    <div class="l2-bank"><small>En juego</small><b id="bv" data-v="0">0</b><span class="j-bm" id="bm"></span></div>
+    <div class="l2-tw"><div class="l2-team b" id="tm1"><span class="l2-turn" id="turn1">¡Contestan!</span><span class="l2-ava j-ava" id="av1"></span><span><span class="l2-tn">Dorados</span><b class="l2-ts" id="ts1" data-v="0">0</b></span></div><div class="l2-cmds" data-t="1"></div></div>
+  </div>
+
+  <section class="l3-qp" id="qp" aria-label="Pregunta">
+    <div class="l3-qhead" id="qhead"></div>
+    <div class="l3-qb" id="qb" aria-live="polite"></div>
+    <div class="j-say" id="say" hidden aria-live="polite">
+      <p class="j-sayq" id="sayq"></p>
+      <div class="j-sayw"><span class="j-sayav" id="sayav"></span><b id="sayn"></b><span id="sayst"></span><span class="j-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="l3-qb j-saytx" id="saytx"></div>
+      <div class="j-saybar" id="saybar" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="l3-shine" aria-hidden="true"></div>
+    <div class="l3-clk idle" id="clk" aria-label="Iniciar el reloj de 15 segundos">
+      <span class="l3-cg">
+        <span class="l3-crown"></span><span class="l3-side"></span>
+        <span class="l3-cface"></span>
+        <span class="l3-bulbs" id="cbulbs"></span>
+        <span class="l3-chand" id="chand"></span>
+        <b class="l3-cn" id="cn">15</b>
+        <em class="l3-cs" id="cs">seg</em>
+      </span>
+    </div>
+    <div class="l3-stamp" id="stamp" aria-hidden="true">¡TIEMPO!</div>
+  </section>
+
+  <div class="marq" id="marq"><div class="board" id="board"></div></div>
+  <div class="xslots" id="xslots" aria-label="Errores"><div class="xslot"></div><div class="xslot"></div><div class="xslot"></div></div>
+  <div class="l3-xbig" id="xbig" aria-hidden="true">✕</div>
+
+</div>
+<div class="j-hud" id="jhud" hidden aria-live="polite">
+  <div class="j-hudh"><b id="jhudn">🕵️ Se ponen de acuerdo</b><span class="ring" id="jhudr" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="rg-bg" cx="18" cy="18" r="15.5"/><circle class="rg-fg" cx="18" cy="18" r="15.5" pathLength="100"/></svg><b></b></span></div>
+  <div class="j-tks" id="jhudav"></div>
+  <p class="j-hudx" id="jhudx"></p>
+</div>
+<div class="j-chat" id="jchat" hidden role="dialog" aria-labelledby="jchn">
+  <div class="j-chh"><b id="jchn">💬 Junta</b><span class="ring" id="jchr" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="rg-bg" cx="18" cy="18" r="15.5"/><circle class="rg-fg" cx="18" cy="18" r="15.5" pathLength="100"/></svg><b></b></span></div>
+  <div class="j-tks" id="jchav"></div>
+  <p class="j-chx" id="jchx">Están platicando en sus celulares… el reloj está en pausa ⏸</p>
+  <div class="j-chm" id="jchm"></div>
+</div>
+<div class="j-fin" id="fin" hidden role="dialog" aria-modal="true" aria-labelledby="finw">
+  <div class="j-fin-in">
+    <div class="j-fincr" id="fincr"></div>
+    <div class="j-finav" id="finav"></div>
+    <h2 id="finw">¡Ganaron!</h2>
+    <p class="j-finsc" id="finsc"></p>
+    <div class="j-finpz" id="finpz" hidden>🎁 Se llevan: <b id="finpzt"></b></div>
+    <p class="j-finmt" id="finmt">Medallas de la partida</p>
+    <div class="l2-meds j-meds" id="meds"></div>
+    <p class="j-finmt" id="finmo" hidden>✨ Momentos de la partida</p><div class="j-mos" id="mos"></div>
+    <figure class="j-finpic" id="finpic" hidden><img id="finpicimg" alt="Foto de los ganadores"><figcaption><b>¡Los campeones!</b><small id="finpicby"></small></figcaption></figure>
+  </div>
+</div>
+<div class="ban" id="ban" aria-hidden="true"><div class="dim"></div><div class="rib" id="rib"><b id="ribB"></b><small id="ribS"></small></div></div>
+<div class="toast" id="toast" role="status"></div>

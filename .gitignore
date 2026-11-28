@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+fuente/pruebas/*.png
+fuente/pruebas/*.log
+servidor/.wrangler/
+.wrangler/

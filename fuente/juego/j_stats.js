@@ -1,0 +1,116 @@
+/* ===================== LO QUE HIZO CADA QUIEN (para las medallas del final) ===================== */
+function stNew(){return{p:{},t:[0,1].map(()=>({hits:0,ones:0,steals:0,streak:0,cur:0}))}}
+if(!G.st||!Array.isArray(G.st.t))G.st=stNew();
+function stP(uid,name,team){if(!uid)return null;const s=G.st.p[uid]||(G.st.p[uid]={name:name||'',team:team,wins:0,best:null,fouls:0,hits:0,ones:0,steals:0});if(name)s.name=name;if(team===0||team===1)s.team=team;const pl=NH.P.get(uid);if(pl&&pl.av)s.av=pl.av;return s}
+/* botones: quién ganó, el tiempo más rápido y quién se adelantó */
+{const r0=NH.on.result;NH.on.result=res=>{try{
+  if(res.kind==='ok'&&res.list&&res.list.length){const w=res.list[0],s=stP(w.uid,w.name,w.team);if(s)s.wins++;res.list.forEach(x=>{const q=stP(x.uid,x.name,x.team);if(q&&x.rt>=0&&(q.best==null||x.rt<q.best))q.best=x.rt})}
+  else if(res.kind==='foul'&&res.foul){const s=stP(res.foul.uid,res.foul.name,res.foul.team);if(s)s.fouls++}saveG()}catch(e){}r0(res)}}
+/* respuestas destapadas: el equipo (y quién la escribió, si fue desde un celular) */
+function stReveal(i){if(!R)return;const steal=R.phase==='steal',t=steal?1-R.ctl:R.ctl;if(t!==0&&t!==1)return;const T=G.st.t[t];
+  T.hits++;if(i===0)T.ones++;T.cur++;if(T.cur>T.streak)T.streak=T.cur;if(steal)T.steals++;
+  if(R.by){const s=stP(R.by.uid,R.by.name,t);if(s){s.hits++;if(i===0)s.ones++;if(steal)s.steals++}}R.by=null;saveG()}
+function stStrike(){if(R&&R.phase==='play'&&(R.ctl===0||R.ctl===1))G.st.t[R.ctl].cur=0;if(R&&(R.ctl===0||R.ctl===1)){const t=R.phase==='steal'?1-R.ctl:R.ctl;G.st.t[t].xx=(G.st.t[t].xx||0)+1}R&&(R.hive=null)}
+/* las medallas: se las lleva quien más hizo cada cosa (si empatan, todos) */
+function finMeds(){const P=Object.entries(G.st.p).map(([uid,s])=>Object.assign({uid},s)),T=G.st.t,out=[];
+  const top=(key,min,lower)=>{let b=null;P.forEach(x=>{const v=x[key];if(v==null||v<min)return;if(!b||(lower?v<b[0][key]:v>b[0][key]))b=[x];else if(v===b[0][key])b.push(x)});return b};
+  const who=l=>l.map(x=>x.name).join(' y '),n=(v,a,b)=>`${v} ${v===1?a:b}`,tm=l=>l[0].team;let x;
+  if((x=top('best',1,true)))out.push({ic:'⚡',t:'Dedo más rápido',d:`${who(x)} · ${(x[0].best/1000).toFixed(2)} s`,c:'#3fe0cc',tm:tm(x),who:x.map(p=>p.uid),av:x.length===1?x[0].av:null});
+  if((x=top('wins',2)))out.push({ic:'🔔',t:'Rey del botón',d:`${who(x)} · ganó ${n(x[0].wins,'vez','veces')}`,c:'#a77bff',tm:tm(x),who:x.map(p=>p.uid),av:x.length===1?x[0].av:null});
+  if((x=top('hits',1)))out.push({ic:'🎯',t:'Ojo de águila',d:`${who(x)} · ${n(x[0].hits,'respuesta atinada','respuestas atinadas')}`,c:'#22c55e',tm:tm(x),who:x.map(p=>p.uid),av:x.length===1?x[0].av:null});
+  else{const t=T[0].hits===T[1].hits?-1:T[0].hits>T[1].hits?0:1;if(t>=0&&T[t].hits)out.push({ic:'🎯',t:'Ojo de águila',d:`${NAMES[t]} · ${n(T[t].hits,'respuesta','respuestas')}`,c:'#22c55e',tm:t,team:t})}
+  if((x=top('ones',1)))out.push({ic:'⭐',t:'Cazador de la #1',d:`${who(x)} · ${n(x[0].ones,'vez','veces')}`,c:'#ffc42e',tm:tm(x),who:x.map(p=>p.uid),av:x.length===1?x[0].av:null});
+  else{const t=T[0].ones===T[1].ones?-1:T[0].ones>T[1].ones?0:1;if(t>=0&&T[t].ones)out.push({ic:'⭐',t:'Cazadores de la #1',d:`${NAMES[t]} · ${n(T[t].ones,'vez','veces')}`,c:'#ffc42e',tm:t,team:t})}
+  if((x=top('steals',1)))out.push({ic:'🕵️',t:'Ladrón estrella',d:`${who(x)} · ${n(x[0].steals,'robo','robos')}`,c:'#ff2e88',tm:tm(x),who:x.map(p=>p.uid),av:x.length===1?x[0].av:null});
+  else{const t=T[0].steals===T[1].steals?-1:T[0].steals>T[1].steals?0:1;if(t>=0&&T[t].steals)out.push({ic:'🕵️',t:'Reyes del robo',d:`${NAMES[t]} · ${n(T[t].steals,'robo','robos')}`,c:'#ff2e88',tm:t,team:t})}
+  {const t=T[0].streak===T[1].streak?-1:T[0].streak>T[1].streak?0:1;if(t>=0&&T[t].streak>=2)out.push({ic:'🔥',t:'Mejor racha',d:`${NAMES[t]} · ${T[t].streak} seguidas sin fallar`,c:'#ff8a00',tm:t,team:t})}
+  if((x=top('arm',20000)))out.push({ic:'💪',t:'Brazo de hierro',d:`${who(x)} · ${WLV[Math.min(4,Math.floor(x[0].arm/10000))].s}`,c:'#ff4d6d',tm:tm(x),who:x.map(p=>p.uid),av:x.length===1?x[0].av:null});
+  if((x=top('fouls',1)))out.push({ic:'😅',t:'El más ansioso',d:`${who(x)} · se adelantó ${n(x[0].fouls,'vez','veces')}`,c:'#9cc0ff',tm:tm(x),who:x.map(p=>p.uid),av:x.length===1?x[0].av:null});
+  return out}
+/* al terminar: ceremonia en la pantalla y a cada celular sus medallas */
+function finStart(){if(!R)return;const[a,b]=G.sc,w=a===b?-1:a>b?0:1,meds=finMeds();R.fin={w,sc:[a,b],prize:CFG.prize||'',meds,mo:finMoments(meds)};
+  later(2700,()=>{if(R&&R.phase==='end'){finShow(R.fin);ctl('end')}});
+  NH.P.forEach(p=>{if(p.local)return;const mine=meds.filter(m=>(m.who&&m.who.includes(p.uid))||(m.team!=null&&m.team===p.team)).map(({ic,t,d,c,team})=>({ic,t,d,c,team:team!=null}));
+    nhTo(p,{t:'fin',w,sc:[a,b],prize:CFG.prize||'',mine,cel:CEL,n:meds.length,names:NAMES,meds:meds.map(({ic,t,d,c})=>({ic,t,d,c})),mo:R.fin.mo},1)})}
+/* premio en la cabecera */
+function drawPrize(){const pz=CFG.prize||'';$('#pzchip').hidden=!pz;$('#pzt').textContent=pz;if(document.activeElement!==$('#prize'))$('#prize').value=pz}
+$('#prize').addEventListener('input',e=>{CFG.prize=e.target.value.trim().slice(0,40);saveCfg();drawPrize()});
+$('#przs').addEventListener('click',e=>{const b=e.target.closest('[data-pz]');if(!b)return;CFG.prize=b.dataset.pz;saveCfg();$('#prize').value=CFG.prize;drawPrize();play(SY.pick)});
+$('#finagain').addEventListener('click',()=>{finHide();const b=$('#ctl [data-a=again]');if(b)b.click()});
+$('#fincl').addEventListener('click',finHide);
+drawPrize();
+
+/* ===================== LOGROS: la pantalla avisa a cada celular lo que hizo (el celular lleva la cuenta y los desbloquea) ===================== */
+let PEN=0;
+function pe(p,e,v,x){if(!p)return;if(p.local){if(window.__mePe)try{window.__mePe(e,v||{},x||{})}catch(er){}return}nhTo(p,Object.assign({t:'pe',e,v:v||null,n:++PEN},x||{}),1)}
+const teamPe=(t,e,v)=>NH.P.forEach(p=>{if(p.team===t)pe(p,e,v)});
+/* cada celular recuerda las preguntas que ya vio */
+{const q0=qReveal;qReveal=function(){const r=q0.apply(this,arguments);try{if(R&&R.q&&!R.qSent){R.qSent=1;const id=qid(R.q.q);NH.P.forEach(p=>pe(p,'q',null,{id}));
+    grSeen(id)}}catch(e){}return r}}
+/* respuestas atinadas: quién, si fue la #1, en un robo, justo después de una junta, o en el último segundo */
+{const r0=stReveal;stReveal=function(i){const by=R&&R.by,steal=R&&R.phase==='steal',t=R?(steal?1-R.ctl:R.ctl):-1,hive=!!(R&&R.hive===t);
+  r0.apply(this,arguments);try{if(!by)return;const p=NH.P.get(by.uid);if(!p)return;pe(p,'hit',{i,steal,hive});if(R)R.hive=null;
+    if(steal){const s=G.st.p[p.uid];if(s&&s.steals>=3&&!s.st3){s.st3=1;pe(p,'steal3')}}
+    if(lastRound()&&by.left!=null&&by.left<=1)R.edge={uid:p.uid,team:t}}catch(e){}}}
+/* después de una junta, la siguiente que atine ese equipo cuenta para "Mente colmena" */
+{const c0=chatEnd;chatEnd=function(resume){const t=R&&R.chat?R.chat.t:-1;const r=c0.apply(this,arguments);if(resume&&R&&t>=0)R.hive=t;return r}}
+{const h0=hudEnd;hudEnd=function(why){const t=R&&R.hud?R.hud.t:-1,st=R&&R.phase==='steal';const r=h0.apply(this,arguments);if(st&&R&&t>=0)R.hive=t;return r}}
+/* tablero limpio: el equipo destapa todo sin ninguna ✕ */
+{const a0=award;award=function(t){try{if(R&&!R.cleanSent&&R.phase==='play'&&t===R.ctl&&!(R.x>0)&&R.rev.slice(0,R.n).every(Boolean)){R.cleanSent=1;teamPe(t,'clean')}}catch(e){}return a0.apply(this,arguments)}}
+/* antes de la última ronda: ¿quién iba perdiendo por cuánto? (para "Remontada imposible") */
+{const s0=startRound;startRound=function(){const r=s0.apply(this,arguments);try{if(lastRound()&&G.st.cbRi!==G.ri&&!G.sd){G.st.cbRi=G.ri;G.st.cb=G.sc[0]-G.sc[1];saveG()}}catch(e){}return r}}
+/* al terminar la partida: a cada celular cómo le fue */
+function peGameEnd(w,a,b){if(G.st.gend)return;G.st.gend=1;saveG();const diff=Math.abs(a-b),cb=G.st.cb;
+  [0,1].forEach(t=>{const c=G.cmd&&G.cmd[t]||{};if(c.p&&c.s&&c.c)teamPe(t,'cmd3')});
+  NH.P.forEach(p=>{if(p.team<0)return;const won=w===p.team;
+    pe(p,'gend',{rd:(G.ri|0)+1,won,tie:w<0,diff,perfect:won&&!(G.st.t[p.team].xx>0),comeback:won&&cb!=null&&(p.team===0?cb<=-200:cb>=200),edge:won&&!!(R&&R.edge&&R.edge.uid===p.uid)})})}
+{const f0=finStart;finStart=function(){try{if(R){const[a,b]=G.sc;peGameEnd(a===b?-1:a>b?0:1,a,b)}}catch(e){}return f0.apply(this,arguments)}}
+
+/* ===================== SALÓN DE LA FAMA (es del grupo: se arma con lo de todas sus pantallas, ver j_temp) ===================== */
+const FAME={fast:[]};
+const hoy=()=>new Date().toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
+function fameSave(){}
+const grU=x=>{if(!x)return null;if(x.uid==='me'||x.local){const m=NH.P.get('me');return m&&m.puid||null}return x.uid||null};
+function fameFast(list){const id=GR.cur;if(!id)return;const o=GD[id].own,top=FAME.fast[0];let nu=null;
+  list.forEach(x=>{if(!(x.rt>=0&&x.rt<15000)||!x.name)return;const u=grU(x);if(!u)return;const c=o.fast[u];if(!c||x.rt<c[0]){o.fast[u]=[x.rt,Date.now()];grNm(id,u,NH.P.get(x.uid)||x)}if(!nu||x.rt<nu.rt)nu=x});
+  if(nu&&grU(nu)&&(!top||nu.rt<top.rt)){G.st.newRec={k:'fast',d:`${nu.name} · ${(nu.rt/1000).toFixed(2)} s`};saveG()}grSave(id,0);grView()}
+{const r1=NH.on.result;NH.on.result=res=>{try{if(res.kind==='ok'&&res.list)fameFast(res.list)}catch(e){}r1(res)}}
+function fameRec(k,obj,better){const id=GR.cur;if(!id)return;const o=GD[id].own,nw=Object.assign({},obj,{ts:Date.now()}),cur=o.rec[k];if(!cur||better(nw,cur)){o.rec[k]=nw;grSave(id,0)}
+  const mg=FAME[k];if(!mg||better(nw,mg)){G.st.newRec=G.st.newRec||{k};saveG()}grView()}
+function fameDraw(){const f=FAME,row=(i,t,d)=>`<div class="j-fr"><span>${i}</span><div><b>${t}</b><small>${d}</small></div></div>`;
+  const all=new Set(DB.r.map(q=>qid(q.q))),gx=grExcl(),pl=DB.r.filter(q=>gx.has(qid(q.q))).length;
+  let h=`<p class="j-qc">📚 <b>${DB.r.length}</b> preguntas en el juego · <b>${pl}</b> ya salieron (o ya no se usan) · faltan <b>${Math.max(0,DB.r.length-pl)}</b></p>`+'<h3>⚡ Los dedos más rápidos</h3>'+(f.fast.length?'<ol class="j-fl">'+f.fast.map((x,k)=>`<li${k===0?' class="top"':''}><b>${esc(x.n)}</b><span>${(x.rt/1000).toFixed(3)} s</span><small>${esc(x.d||'')}</small></li>`).join('')+'</ol>':'<p class="j-fe">Todavía nadie. ¡El primero que toque el botón entra!</p>');
+  h+='<h3>🏅 Récords</h3>';
+  h+=row('🕵️','El robo más grande',f.steal?`${esc(f.steal.who)} se robaron ${f.steal.pts} puntos · ${esc(f.steal.d)}`:'Todavía no hay');
+  h+=row('💯','Más puntos en una partida',f.score?`${esc(f.score.who)} · ${f.score.pts} puntos · ${esc(f.score.d)}`:'Todavía no hay');
+  h+=row('🔥','La racha más larga',f.streak?`${esc(f.streak.who)} · ${f.streak.n} seguidas sin fallar · ${esc(f.streak.d)}`:'Todavía no hay');
+  $('#fame').innerHTML=h}
+/* ===================== MOMENTOS DE LA PARTIDA ===================== */
+const moN=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9ñ ]/g,' ').replace(/\s+/g,' ').trim();
+const tri=s=>{s=' '+moN(s)+' ';const o=new Set();for(let i=0;i<s.length-2;i++)o.add(s.slice(i,i+3));return o};
+const jac=(a,b)=>{let n=0;a.forEach(x=>{if(b.has(x))n++});return n/Math.max(1,a.size+b.size-n)};
+function G_mo(){return G.st.mo||(G.st.mo={stars:[]})}
+/* la respuesta más "random": la que menos se parece a todas las del tablero */
+function stMiss(A){const t=moN(A.text);if(!R||t.length<4||new Set(t.replace(/ /g,'')).size<3)return;const T=tri(t);let best=0;
+  R.q.a.forEach(a=>{[a[0]].concat(a[2]||[]).forEach(x=>{best=Math.max(best,jac(T,tri(x)))})});if(best>.3)return;
+  const mo=G_mo(),c=mo.rnd;if(c&&(c.sim<best||(c.sim===best&&c.txt.length>=A.text.length)))return;mo.rnd={by:A.by||NAMES[A.t]||'',txt:String(A.text).slice(0,60),q:R.q.q,sim:best};saveG()}
+/* el robo más grande (y récord) */
+{const r2=stReveal;stReveal=function(i){if(R&&R.phase==='steal'&&R.by)R.stealBy=R.by.name;return r2.apply(this,arguments)}}
+{const a2=award;award=function(t){try{if(R&&R.phase==='steal'&&t!==R.ctl&&!R.stealRec){R.stealRec=1;const pts=(R.bank||0)*(R.m||1),who=R.stealBy?`${R.stealBy} (${NAMES[t]})`:losN(t,1),mo=G_mo();
+    if(pts>0&&(!mo.steal||pts>mo.steal.pts)){mo.steal={who,pts,q:R.q.q};saveG()}if(pts>0)fameRec('steal',{who,pts},(a,b)=>a.pts>b.pts)}}catch(e){}return a2.apply(this,arguments)}}
+/* ⭐ desde el celular del anfitrión: "esto hay que recordarlo" */
+function moStar(){if(!R)return;const mo=G_mo(),txt=R.lastHit&&Date.now()-R.lastHit.at<45000?R.lastHit.txt:mo.lastMiss&&Date.now()-mo.lastMiss.at<45000?mo.lastMiss.txt:`Pregunta: ${R.q.q}`;
+  mo.stars.push({txt,q:R.q.q});mo.stars=mo.stars.slice(-3);saveG();toast('⭐ ¡Momento guardado para el final!');try{pop($('#say').hidden?$('#board'):$('#say'),'⭐ ¡Momento!','l2-gd')}catch(e){}}
+{const j0=stMiss;stMiss=function(A){try{G_mo().lastMiss={txt:`${A.by||''} dijo «${String(A.text).slice(0,60)}»`,at:Date.now()}}catch(e){}return j0(A)}}
+function finMoments(meds){const mo=G.st.mo||{},out=[];let b=null;Object.values(G.st.p).forEach(x=>{if(x.best!=null&&(!b||x.best<b.best))b=x});
+  if(mo.steal)out.push({ic:'🕵️',t:'El robo más grande',d:`${mo.steal.who} se robaron ${mo.steal.pts} puntos en «${mo.steal.q}»`});
+  if(b){const d=`${b.name} · ${(b.best/1000).toFixed(2)} s`;if(!(meds||[]).some(m=>m.d===d))out.push({ic:'⚡',t:'El botón más rápido',d})}
+  if(mo.rnd)out.push({ic:'🤪',t:'La respuesta más random',d:`${mo.rnd.by} dijo «${mo.rnd.txt}» en «${mo.rnd.q}»`});
+  (mo.stars||[]).forEach(s=>out.push({ic:'⭐',t:'Momento estrella',d:s.txt}));
+  if(G.st.newRec)out.push({ic:'🏆',t:'¡Nuevo récord en el Salón de la fama!',d:G.st.newRec.d||{steal:'El robo más grande',score:'Más puntos en una partida',streak:'La racha más larga'}[G.st.newRec.k]||''});
+  return out}
+/* récords de puntos y racha al terminar */
+{const f1=finStart;finStart=function(){try{const[a,b]=G.sc,w=a===b?-1:a>b?0:1;if(w>=0)fameRec('score',{who:NAMES[w],pts:G.sc[w]},(x,y)=>x.pts>y.pts);
+    const T=G.st.t,k=T[0].streak>=T[1].streak?0:1;if(T[k].streak>=3)fameRec('streak',{who:NAMES[k],n:T[k].streak},(x,y)=>x.n>y.n)}catch(e){}
+  return f1.apply(this,arguments)}}
+window.__j.moStar=()=>moStar();window.__j.fame=()=>FAME;

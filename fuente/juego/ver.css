@@ -1,0 +1,81 @@
+/* pantalla del jugador: sin botones de quien dirige y pensada para celular */
+body.ver{overflow-x:hidden}
+.ver .j-wrap{padding:6px 8px 20px}
+.ver .l3-clk{pointer-events:none}
+.ver .tile{cursor:default}
+.ver .j-chm{display:none}
+.ver .j-chat{left:50%;right:auto;bottom:12px;transform:translateX(-50%)}
+.ver .l2-cmd{cursor:default}
+/* el marcador siempre a la vista (pantallas medianas) */
+.ver .l2-score{position:sticky;top:0;z-index:30;margin-left:-8px;margin-right:-8px;padding:6px 8px;background:linear-gradient(180deg,rgba(7,10,36,.96) 75%,rgba(7,10,36,0))}
+
+/* ===== celular vertical: todo en una sola pantalla, sin scroll =====
+   arriba: ronda · vale · ✕✕✕ · reloj — marcador — pregunta — tablero (se ajusta al alto que quede) */
+@media (max-width:600px){
+  html,body.ver{height:100%}
+  body.ver{overflow:hidden}
+  .ver .j-wrap{display:flex;flex-direction:column;gap:7px;height:100dvh;max-height:100dvh;padding:6px 8px 8px;overflow:hidden}
+  /* barra de arriba */
+  .ver .j-top{flex:none;min-height:46px;margin:0!important;padding-right:134px;gap:5px;flex-wrap:nowrap;overflow:hidden}
+  .ver .j-logo{display:none}
+  .ver .l3-rnd,.ver .j-pz{flex:none;font-size:12px;padding:4px 9px;white-space:nowrap}
+  .ver .l3-mult{display:none!important}
+  .ver .j-pz{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .ver .xslots{position:fixed;top:14px;right:60px;z-index:9;margin:0;gap:3px}
+  .ver .xslot{width:22px;border-radius:7px;border-width:2px}
+  .ver .xslot.next{box-shadow:0 0 10px rgba(255,77,102,.8)}
+  .ver .l3-clk{position:fixed;top:4px!important;right:6px;transform:scale(.62);transform-origin:100% 0}
+  /* marcador */
+  .ver .l2-score{flex:none;position:relative;top:auto;margin:0;padding:0;background:none;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
+  .ver .l2-bank{grid-column:auto;grid-row:auto;min-width:62px;padding:4px 6px;border-radius:14px;align-self:stretch;align-content:center}
+  .ver .l2-bank small{font-size:10px}.ver .l2-bank b{font-size:26px}.ver .j-bm{font-size:10px}
+  .ver .l2-team{grid-template-columns:auto minmax(0,1fr);gap:5px;padding:5px 6px;border-radius:14px}
+  .ver .l2-ava{width:32px}.ver .l2-ts{font-size:24px}.ver .l2-tn{display:block;overflow:hidden;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+  .ver .l2-team .l2-turn{top:-11px;font-size:10px;padding:1px 7px}
+  /* comodines de cada equipo: fichitas sin nombre (los tuyos se usan abajo, en tu celular) */
+  .ver .l2-tw{gap:4px}
+  .ver .l2-cmds{gap:5px}
+  .ver .l2-cmds .ctk{--s:20px}
+  .ver .l2-cmds .ctk-t{display:none}
+  .ver .l2-cmds .ctk-d{box-shadow:inset 0 -2px 0 rgba(0,0,0,.22),0 0 0 1.5px #fff,0 2px 4px rgba(0,0,0,.4)}
+  .ver .l2-cmds .ctk.used .ctk-d{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+  .ver .l2-cmds .ctk.used .ctk-d::after{height:2px;margin-top:-1px}
+  /* pregunta */
+  .ver .j-wrap .l3-qp{flex:none;margin:0!important;padding:8px 8px 9px;border-radius:16px}
+  .ver .l3-qhead{display:none}
+  .ver .l3-qb{min-height:0;gap:.26em .42em;font-size:clamp(14px,4.4vw,21px)}
+  .ver #qb.long{font-size:clamp(12px,3.6vw,17px)}
+  .ver #qb.xlong{font-size:clamp(11px,3.1vw,15px)}
+  .ver .l3-qb .l2-w{gap:2px}
+  .ver .j-say{min-height:0;padding:8px 10px;gap:4px}
+  .ver .j-sayq{margin:0;padding-right:0;font-size:12px;text-align:center}
+  .ver .j-sayw{padding-right:0;justify-content:center;flex-wrap:wrap;font-size:clamp(18px,5.4vw,24px)}
+  .ver .j-sayav{width:36px;height:36px}
+  .ver .j-saytx{min-height:0;margin-top:4px}
+  /* tablero: las fichas se reparten el alto que queda */
+  .ver .marq{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:9px;border-radius:18px}
+  .ver .board{flex:1 1 0;min-height:0;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:minmax(0,62px);align-content:center;gap:5px;padding:5px;border-radius:12px}
+  .ver .tile{height:auto;min-height:0}
+  .ver .num{font-size:clamp(16px,5vw,24px);height:1.45em}
+  .ver #board .l2-c{font-size:clamp(11px,3.5vw,16px)}
+  .ver #board .back .l2-flw{gap:3px 5px;padding:0 6px}
+  .ver .ap{min-width:2.1em;font-size:clamp(18px,5.4vw,26px)}
+  .ver #board .tile .l2-hint{font-size:16px;right:6px}
+}
+/* celulares muy bajitos: un poco más compacto */
+@media (max-width:600px) and (max-height:620px){
+  .ver .j-top{min-height:40px}
+  .ver .l3-clk{transform:scale(.54)}
+  .ver .xslots{top:10px;right:58px}
+  .ver .l2-ava{width:26px}.ver .l2-ts{font-size:20px}
+  .ver .l2-cmds{display:none}
+  .ver .board{gap:4px;padding:4px}
+}
+.ver .j-hud{left:0;right:0;margin:0 auto;bottom:12px;width:min(94vw,330px)}
+@media (max-width:600px){
+  .ver .j-hud{grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:7px 10px;bottom:6px;border-radius:16px;opacity:.96}
+  .ver .j-hudh{grid-column:1/-1;gap:8px}.ver .j-hudh>b{font-size:15px}.ver .j-hud .ring{width:34px;height:34px}.ver .j-hud .ring b{font-size:15px}
+  .ver .j-hud .j-tks{justify-content:flex-start;gap:6px}.ver .j-hud .tk{width:auto}.ver .j-hud .tk>i{width:28px;height:28px;box-shadow:0 0 0 2px var(--tc)}.ver .j-hud .tk small{display:none}
+  .ver .j-hud .tk-c{top:12px;right:-8px;font-size:14px}.ver .j-hud .tk-d{top:-5px;right:-6px;padding:2px 3px}.ver .j-hud .tk-d i{width:4px;height:4px}
+  .ver .j-hudx{font-size:12px;text-align:right}
+}

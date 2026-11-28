@@ -1,0 +1,117 @@
+# formas cortas que sí cuentan solas: «pregunta» ## número de respuesta (desde 0) ## +formas,separadas
+Algo que hacen los personajes de anime que sería rarísimo en la vida real ## 0 ## +ataque,gritar ataques
+Algo que hacen los personajes de anime que sería rarísimo en la vida real ## 5 ## +sangrado de nariz,sangrar nariz
+Algo que tienen en común Blancanieves y Cenicienta ## 2 ## +hadas
+Algo que haría un niño en la mesa y que lo metería en problemas ## 0 ## +aventar,aventar comida
+Algo que haría un niño en la mesa y que lo metería en problemas ## 2 ## +jugar
+Algo que come un personaje de anime ## 6 ## +semillas,ermitano,senzu
+Algo que un pirata se tiene que quitar antes de dormir ## 3 ## +pata
+Una criatura legendaria que sería un éxito si la tuvieran en el zoológico ## 5 ## +ness,nessie,lago ness
+Algo que los niños dicen que harán de grandes, pero que casi ningún adulto hace ## 3 ## +dormir mucho
+Un poder de anime que te gustaría tener en la vida real ## 6 ## +agua
+Un poder de anime que te gustaría tener en la vida real ## 7 ## +mentes,telepatia
+Un personaje de caricatura que nunca envejece ## 0 ## +mickey
+Un personaje de caricatura que nunca envejece ## 1 ## +charlie
+Un personaje de caricatura que nunca envejece ## 4 ## +daniel,travieso
+Algo que hace un niño y que hace que su mamá le eche “la mirada” ## 6 ## +pelear
+Un personaje de anime que todo el mundo conoce ## 7 ## +sailor
+Algo que siempre hacen los villanos de caricatura para que sepas que son malos ## 0 ## +reirse,risa malvada
+Algo que siempre hacen los villanos de caricatura para que sepas que son malos ## 4 ## +dominar,dominar el mundo
+Algo que ves en todas las películas de Star Wars ## 0 ## +darth
+Algo que ves en todas las películas de Star Wars ## 1 ## +sables,sable
+Una comida que podrías comer aunque perdieras todos los dientes ## 1 ## +gelatina
+Una comida que podrías comer aunque perdieras todos los dientes ## 3 ## +papa
+Una comida que podrías comer aunque perdieras todos los dientes ## 4 ## +manzana
+El personaje de caricatura que menos querrías de vecino ## 0 ## +pato,lucas
+El personaje de caricatura que menos querrías de vecino ## 1 ## +taz,tasmania,demonio
+El personaje de caricatura que menos querrías de vecino ## 2 ## +bob,esponja
+El personaje de caricatura que menos querrías de vecino ## 3 ## +sam,bigotes
+Una razón por la que los papás mandarían a su hijo a dormir temprano ## 1 ## +actitud
+Una razón por la que los papás mandarían a su hijo a dormir temprano ## 3 ## +quehaceres
+Una razón por la que los papás mandarían a su hijo a dormir temprano ## 5 ## +calificaciones
+Una razón por la que los papás mandarían a su hijo a dormir temprano ## 6 ## +temprano,madrugar
+Algo que te dice que una fruta ya se echó a perder ## 2 ## +huele,olor
+Algo que te dice que una fruta ya se echó a perder ## 4 ## +moho
+Algo que haces para aguantarte la risa ## 0 ## +respiracion,respirar
+Algo que haces para aguantarte la risa ## 1 ## +boca
+Algo que haces para aguantarte la risa ## 2 ## +labio,morder
+Algo que haces para aguantarte la risa ## 3 ## +triste
+Algo que no quieres que pase en un minuto de silencio ## 4 ## +bebe,llorar
+Algo que no quieres que pase en un minuto de silencio ## 5 ## +celular
+Algo que a un granjero le daría pena decir que no sabe hacer ## 3 ## +arreglar
+Algo que a un granjero le daría pena decir que no sabe hacer ## 6 ## +caballo,montar
+Algo que hay en el fondo del mar ## 4 ## +barco
+Una señal de que te estás convirtiendo en marciano ## 0 ## +verde
+Una señal de que te estás convirtiendo en marciano ## 1 ## +orejas
+Una señal de que te estás convirtiendo en marciano ## 3 ## +ojos
+Algo que tiembla ## 6 ## +carro
+Además de la ropa, algo que tiene cierre ## 5 ## +dormir
+Algo de lo que se quejaría un pez dorado ## 0 ## +sucia
+Algo de lo que se quejaría un pez dorado ## 2 ## +pecera
+Algo de lo que se quejaría un pez dorado ## 3 ## +poca
+Una comida que quisieras que fuera sana para comerla diario ## 5 ## +francesa
+Algo que algunos niños necesitan para poder dormirse ## 2 ## +lucecita
+Algo que hace la gente cuando miente y que la delata ## 3 ## +nervioso,risa nerviosa
+Algo que hace la gente cuando miente y que la delata ## 4 ## +rojo
+Una razón por la que un niño es popular en la escuela ## 3 ## +ropa,moda
+Cuando te duele la cabeza, algo que te duele hacer ## 0 ## +hablar
+Algo que descubres de una casa y que haría que ya no la quieras comprar ## 3 ## +precio
+Una comida que te da mucha sed ## 4 ## +galletas,saladas
+Algo a lo que la gente le pega cuando no funciona ## 3 ## +maquina
+Una raza de perro que a un hombre le daría pena decir que le tiene miedo ## 2 ## +shih,tzu
+Una película de Disney que no tiene una villana ## 1 ## +peter
+Una película de Disney que no tiene una villana ## 5 ## +sapo,princesa y el sapo
+Una forma en que la gente consiente a sus mascotas ## 2 ## +duermen,dormir
+Algo que hace alguien de campamento y que no haría en su casa ## 4 ## +bano,afuera
+Si un niño chiquito tuviera su propio restaurante, algo que habría en el menú ## 6 ## +papas
+Algo que puede ser peligroso cruzar ## 0 ## +tren
+Algo que pondría Superman en un anuncio para buscar novia ## 3 ## +rayos x,vision
+Algo que puede pasar si te ríes muchísimo ## 2 ## +panza
+Algo que puede pasar si te ríes muchísimo ## 3 ## +respirar
+Algo que los adolescentes pueden hacer por horas ## 1 ## +hablar
+Algo que hacen los niños en el kínder para regalarles a sus papás ## 3 ## +sopa,pasta,macarrones
+Algo que llevas a la playa ## 2 ## +traje
+Algo que hacen los perros que te da risa ## 6 ## +panza
+Algo que hace la gente cuando hace mucho calor ## 4 ## +desvestirse,encuerarse,sin camisa,quitarse la camisa
+Algo que hacen las mamás que te da pena enfrente de tus amigos ## 4 ## +peinar,peinarte
+Un superhéroe ## 4 ## +iron
+Un superhéroe ## 5 ## +capitan
+Un superhéroe ## 6 ## +maravilla,wonder woman
+Algo que tiene rayas ## 3 ## +peatonal,paso de cebra
+Algo que le dices al doctor en la consulta ## 3 ## +mal
+Algo que le dices al doctor en la consulta ## 4 ## +hola,buenos,buenas,buenas tardes
+Algo que se hace en Día de Muertos ## 2 ## +pan
+Algo que hay en un parque de diversiones ## 0 ## +montana,rusa
+Algo que hay en un parque de diversiones ## 2 ## +carritos
+Algo que hay en un parque de diversiones ## 6 ## +juegos,mecanicos
+Algo que hacen los futbolistas cuando meten gol ## 4 ## +camiseta
+Algo que hacen los futbolistas cuando meten gol ## 6 ## +escudo
+Algo que da mucha flojera hacer ## 1 ## +temprano,madrugar
+Algo que da mucha flojera hacer ## 3 ## +tender
+Algo que tiene pantalla ## 4 ## +videojuegos
+Algo que la gente hace en el celular ## 5 ## +redes,facebook,instagram
+Algo que se hace con huevo ## 3 ## +panqueques
+Algo que dicen los papás todo el tiempo ## 4 ## +porque lo digo,lo digo yo,porque si
+Algo que dicen los papás todo el tiempo ## 3 ## +cuarto
+Algo que hay en una fiesta mexicana ## 3 ## +picado
+Algo que hay en una fiesta mexicana ## 5 ## +aguas,horchata,jamaica
+Algo que hace un mesero ## 2 ## +mesa
+Algo que haces en la mañana antes de ir a la escuela ## 6 ## +cama,tender,hacer la cama
+Algo que hace la gente en un concierto ## 4 ## +celular
+Algo que lleva chile ## 5 ## +dulces,enchilados
+Un lugar de México a donde la gente va de vacaciones ## 2 ## +cdmx,df
+Un lugar de México a donde la gente va de vacaciones ## 6 ## +carmen
+Algo que hace un bombero ## 3 ## +camion,manejar
+Algo que se hace con agua ## 5 ## +plantas
+Algo que usas para cuidarte del sol ## 4 ## +manga,mangas largas,camisa larga
+Algo que hace un niño cuando está enojado ## 4 ## +portazo
+Algo que haces si te encuentras dinero en la calle ## 2 ## +dueno,devolverlo,regresarlo
+Algo que tiene que hacer un niño si tiene una mascota ## 3 ## +popo,recoger
+Algo que hace que un niño llore ## 5 ## +pelicula,triste
+Algo que los adolescentes pueden hacer por horas ## 2 ## +series,netflix
+Algo que haces antes de dormir ## 0 ## +cepillarse,cepillarme los dientes
+Algo que tiene que hacer un niño si tiene una mascota ## 0 ## +alimentar,alimentarla
+Algo que tiene que hacer un niño si tiene una mascota ## 5 ## +vet
+Una comida que quisieras que fuera sana para comerla diario ## 2 ## +nieve
+Una comida que te da mucha sed ## 5 ## +nieve
+Si un niño chiquito tuviera su propio restaurante, algo que habría en el menú ## 3 ## +nieve

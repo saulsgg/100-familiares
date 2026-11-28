@@ -67,7 +67,7 @@ export class Relevo extends DurableObject {
 
 /* ===================== CUENTAS Y NOMBRES ÚNICOS =====================
    Un solo lugar que guarda: nombre → dueño, y por cada cuenta su PIN (con sal) y su código de perfil.
-   - Nadie puede tomar un nombre que ya es de otro ("Saúl" y "saul" cuentan igual).
+   - Nadie puede tomar un nombre que ya es de otro ("Ana" y "ana" cuentan igual).
    - Entrar desde otro aparato: nombre + PIN, y uno de tus aparatos lo tiene que aprobar.
    - 5 PIN malos seguidos: se bloquea 15 minutos. */
 const nmKey = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ]/g, '');

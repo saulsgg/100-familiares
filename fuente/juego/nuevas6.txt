@@ -1,0 +1,28 @@
+# ===== mezcla final =====
+Algo que se le dice a alguien que cumple 50 || ¡Felicidades!:30:felicidades | ¡Estás igualito!:22:no se te notan,estas igual | Medio siglo:16:ya medio siglo | Que cumplas muchos más:14:muchos mas | Ya eres abuelo:8:abuelo | Bienvenido a los cincuenta:6:cincuenta
+Algo que haces cuando te encuentras a alguien que no quieres ver || Hacerte el que no lo viste:38:ignorarlo,no verlo | Esconderte:22:esconderse | Cambiarte de banqueta:14:cruzar la calle | Ver el celular:12:celular | Saludar rápido:10:saludar | Correr:4:correr
+Algo de la feria a lo que da miedo subirse || Montaña rusa:40:montaña rusa | Rueda de la fortuna:20:rueda | Martillo:14:el martillo | Casa del terror:12:casa de sustos | Barco pirata:8:barco | Tazas locas:4:tazas
+Algo que haces cuando ganas algo || Gritar:28:gritar,festejar | Brincar:22:saltar | Presumir:16:presumir | Bailar:12:baile | Abrazar a alguien:10:abrazar | Llorar de felicidad:8:llorar
+Algo que se te mete en la ropa en la playa || Arena:56:arena | Agua:16:agua salada | Conchitas:12:conchas | Algas:8:sargazo,algas | Cangrejito:4:cangrejo
+Algo que hacen los gatos que da miedo en la noche || Maullar:28:maullidos | Brincar encima de ti:22:brincar,saltar | Correr por la casa:18:correr | Mirarte fijamente:14:mirar,ojos brillantes | Tirar cosas:10:tirar | Pelear con otros gatos:6:pelear
+Algo que hace una enfermera || Inyectar:28:inyecciones,poner inyecciones | Tomar la presión:22:presion | Cuidar pacientes:18:cuidar,atender | Dar medicinas:14:medicina,pastillas | Tomar la temperatura:10:temperatura | Poner suero:6:suero
+Algo que se ve en una tienda de ropa || Probadores:24:vestidores | Ropa colgada:20:ganchos,ropa | Maniquíes:18:maniquies | Espejos:14:espejo | Ofertas:12:rebajas,descuentos | Cajas:8:caja
+Algo que hace un perro cuando llegas a casa || Mover la cola:40:la cola,colita | Brincar:24:saltar | Ladrar:14:ladridos | Lamerte:12:lamer,besos | Traerte un juguete:6:juguete
+Algo que se pone en una ensalada || Lechuga:34:lechugas | Jitomate:22:tomate | Pepino:14:pepinos | Zanahoria:10:zanahorias | Aderezo:10:aderezo | Queso:6:queso
+Algo que se te puede atorar en los dientes || Carne:30:pedazo de carne | Palomitas:20:cascara de palomitas | Elote:16:granos de elote | Espinaca:12:verdura | Semillas:10:fresas | Hilo de la fresa:6:chicle
+Algo que tienen los superhéroes || Capa:30:capas | Poderes:24:superpoderes,poder | Máscara:18:antifaz,mascara | Traje:14:disfraz | Guarida secreta:8:escondite | Fans:4:seguidores
+Algo que se pone en las uñas || Esmalte:46:pintura,barniz | Uñas postizas:20:acrilicas,postizas | Decoraciones:14:piedritas,brillos | Crema:10:crema | Lima:6:limar
+Algo que se puede hacer con un plátano || Comerlo:34:comer | Licuado:24:licuado de platano | Pan de plátano:14:panque | Plátanos fritos:12:fritos | Resbalarte con la cáscara:10:resbalar
+Algo que tiene un buen sándwich || Jamón:30:jamon | Queso:26:queso | Lechuga:14:lechugas | Jitomate:12:tomate | Mayonesa:10:mayo | Aguacate:6:aguacate
+Algo que hace una persona cuando se enamora || Sonreír todo el tiempo:28:sonreir | Suspirar:20:suspiros | Escribir cartas:16:cartas,poemas | Ver el celular:14:celular | Ponerse nervioso:12:nervios | Arreglarse más:6:arreglarse
+Algo que se hace en un campamento || Fogata:32:hacer fogata,fuego | Asar bombones:22:bombones,malvaviscos | Contar historias de miedo:18:historias | Poner la casa de campaña:14:casa de campaña,tienda | Cantar:8:canciones | Ver estrellas:4:estrellas
+Algo que hace la gente en un parque || Caminar:26:pasear | Correr:20:hacer ejercicio | Jugar:18:columpios | Pasear al perro:14:perro | Sentarse en una banca:10:sentarse | Comer helado:8:helado
+Un sabor de gomitas || Fresa:30:fresa | Limón:18:limon | Uva:16:uva | Naranja:14:naranja | Cereza:10:cereza | Piña:8:pina
+Algo que haces cuando se te cae el celular || Gritar:28:grito,ay | Revisar la pantalla:26:revisar,checar | Rezar:16:persignarse | Recogerlo rápido:14:levantarlo | Limpiarlo:10:limpiar
+Algo que hay en el escritorio de un maestro || Libros:22:libro | Plumas:20:pluma,boligrafo | Lista de asistencia:16:lista | Exámenes:14:examenes | Manzana:12:manzanas | Café:8:taza
+Algo que se compra en una papelería || Cuadernos:28:libretas | Lápices:20:lapiz | Plumas:16:pluma | Hojas:12:papel | Monografías:10:monografia | Pegamento:8:resistol,pritt
+Algo que puede ser muy ruidoso || Concierto:24:musica | Bebé llorando:20:bebe | Tráfico:16:claxon | Avión:14:aviones | Construcción:12:obra,taladro | Fiesta:10:fiesta
+Algo que se hace en la clase de educación física || Correr:34:correr | Jugar futbol:22:futbol | Calentar:16:estiramientos | Saltar la cuerda:12:cuerda | Abdominales:10:sentadillas | Jugar quemados:4:quemados
+Algo que pasa cuando hay tormenta || Se va la luz:30:sin luz,apagon | Truenos:24:trueno,relampagos | Se inunda la calle:18:inundacion,charcos | Se caen árboles:12:arboles | Los perros tienen miedo:10:perros | Cancelan clases:4:no hay clases
+Algo que siempre trae un turista || Cámara:34:camara,fotos | Mapa:18:mapas | Sombrero:16:gorra | Mochila:14:mochila | Bloqueador:10:protector | Lentes de sol:6:lentes
+Algo que se hace en un avión || Dormir:30:dormirse | Ver películas:20:peliculas | Comer:16:botana,comida | Ver por la ventana:14:ventana,ver las nubes | Ir al baño:10:baño | Ponerse el cinturón:6:cinturon

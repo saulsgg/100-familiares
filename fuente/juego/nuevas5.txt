@@ -1,0 +1,38 @@
+# ===== cotidianas (4) =====
+Algo que se hace en una tintorería || Lavar ropa:30:lavar | Planchar:26:planchado | Quitar manchas:16:manchas | Lavar trajes:12:trajes,vestidos | Arreglar ropa:8:costura | Entregar a domicilio:4:domicilio
+Algo que la gente hace con una caja de cartón vacía || Guardar cosas:34:guardar | Tirarla:18:basura,reciclar | Mudanza:14:mudarse | Casita para el gato:12:gato,mascota | Juguete para niños:10:jugar | Hacer manualidades:6:manualidades
+Algo que se hace con un periódico viejo || Limpiar vidrios:28:vidrios,ventanas | Envolver cosas:22:envolver | Ponerlo en el piso:16:piso,mascota | Hacer manualidades:12:barquitos,gorritos | Prender el carbón:10:fuego,carbon | Reciclar:6:reciclar
+Algo que haces si te quedas encerrado afuera de tu casa || Llamar a alguien:32:llamar,marcar | Buscar llave escondida:18:llave escondida,maceta | Meterte por la ventana:16:ventana | Llamar al cerrajero:14:cerrajero | Esperar:10:sentarse | Pedir ayuda al vecino:6:vecino
+Algo que haces para quitarte el hipo || Tomar agua:40:agua,vaso de agua | Aguantar la respiración:24:respiracion,no respirar | Que te asusten:14:susto,asustarse | Comer azúcar:8:azucar,cucharada | Ponerte un hilo rojo:8:hilito rojo,hilo
+Algo que la gente hace para no dormirse en el carro || Tomar café:30:cafe | Poner música fuerte:24:musica,cantar | Abrir la ventana:16:ventana,aire | Platicar:12:hablar | Comer algo:8:chicle,botana | Parar a descansar:6:descansar
+Algo que haces cuando no hay agua en la casa || Llenar cubetas:28:cubetas,cubeta | Comprar garrafones:20:garrafon,pipa | Bañarte con jícara:16:jicara,bañarse a jicarazos | No bañarte:12:no bañarse | Ir con un familiar:10:familia | Quejarte:8:quejarse
+
+# ===== obvias con trampa (4) =====
+Algo que tiene puntos (que no sea un dominó) || Dados:30:dado | Mariquita:22:catarina | Leopardo:14:jaguar,dalmata | Ropa de bolitas:12:bolitas | Fresa:10:fresas | Teléfono:6:numeros
+Algo que es negro (que no sea el carbón) || Noche:28:la noche | Pelo:18:cabello | Gato negro:14:gato | Café:12:cafe | Llanta:10:llantas | Cuervo:8:cuervos
+Algo que se tira al agua que no es una piedra || Moneda:30:monedas,deseo | Anzuelo:20:caña de pescar | Ancla:16:barco | Pelota:14:balon | Clavado:12:aventarse,brincar
+
+# ===== México (4) =====
+Algo de la comida mexicana que se hace con maíz || Tortillas:38:tortilla | Tamales:20:tamal | Atole:12:atole | Pozole:10:pozole | Elote:10:esquites | Totopos:6:tostadas
+Algo que se hace en un día de campo || Comer:30:picnic | Jugar futbol:20:futbol,pelota | Platicar:16:convivir | Acostarse en el pasto:14:descansar | Volar papalote:10:papalote | Andar en bici:6:bici
+Algo que se compra para Día de Muertos || Flores de cempasúchil:36:cempasuchil,flores | Pan de muerto:24:pan | Velas:16:veladoras | Calaveritas de azúcar:12:calaveritas | Papel picado:8:papel picado
+Algo que se festeja en septiembre en México || Independencia:46:dia de la independencia,15 de septiembre,16 de septiembre | El Grito:24:grito | Desfile:14:desfile militar | Fiestas patrias:10:mes patrio | Niños Héroes:4:niños heroes
+
+# ===== familia y fiestas (4) =====
+Algo que hacen los niños el Día de Reyes || Partir la rosca:34:rosca,rosca de reyes | Abrir regalos:28:regalos | Dejar el zapato:14:zapato | Buscar el niño Dios:12:muñequito,el niño | Escribir la carta:8:carta
+Algo que pasa cuando te sale el muñequito en la rosca || Te toca hacer los tamales:56:tamales,pagar tamales | Te echan porras:14:gritar | Hacer fiesta el 2 de febrero:12:candelaria,2 de febrero | Esconderlo:10:esconder | Tomar foto:4:foto
+Algo que la familia hace el 24 de diciembre en la noche || Cenar:34:cena | Abrir regalos:22:regalos | Ir a misa:14:misa de gallo | Abrazarse a las 12:12:abrazos | Cantar:8:villancicos | Ver películas:6:peliculas
+
+# ===== nostalgia (4) =====
+Algo que hacías con un teléfono de casa || Hablar con amigos:30:platicar,llamar | Bromas por teléfono:24:bromas | Esperar que se desocupe:16:esperar | Hablar en secreto:12:secreto | Contestar diciendo bueno:10:bueno | Marcar números de memoria:6:memorizar numeros
+Algo que hacías con Messenger || Chatear:34:platicar | Mandar zumbidos:22:zumbido | Poner un estado:16:nick,estado | Conectarte invisible:12:invisible | Mandar emoticones:10:emoticonos | Mandar archivos:4:archivos
+Algo que hacías en una tienda de videos || Rentar películas:46:rentar,peliculas | Rentar videojuegos:20:videojuegos | Rebobinar la película:14:rebobinar | Pagar multa:10:multa,recargo | Escoger en los estantes:6:buscar
+Un juguete que usaba pilas || Carrito de control:34:carro a control,control remoto | Tamagotchi:20:tamagochi | Game Boy:16:gameboy | Robot:12:robots | Muñeca que habla:10:muñeca | Furby:6:furby
+
+# ===== gamer, anime e internet (4) =====
+Algo que pasa en Roblox || Jugar con amigos:24:amigos | Comprar Robux:22:robux | Obby:16:obby,parkour | Adopt Me:14:adopt me,mascotas | Brookhaven:12:brookhaven | Chatear:8:chat
+Un personaje de Pokémon que no es un Pokémon || Ash:46:ash ketchum,ash | Misty:18:misty | Brock:14:brock | Equipo Rocket:12:jessie,james,team rocket | Profesor Oak:6:oak
+Algo que tiene un control de videojuego || Botones:36:boton | Palancas:22:joystick,palanca | Gatillos:14:gatillo | Cable:12:baterias,pilas | Cruceta:8:flechas | Vibración:4:vibracion
+Algo que pasa cuando juegas con tu hermano chiquito || Pierde y llora:30:llorar,berrinche | Lo dejas ganar:24:dejarlo ganar | Te pide el control:16:control | Hace trampa:14:trampa | Se aburre:10:aburrirse | Le dice a tu mamá:6:acusar
+Algo que se ve en una transmisión en vivo || Chat:30:comentarios | Donaciones:20:donar | Videojuegos:16:jugando | Cámara del streamer:14:camara | Sorteos:10:sorteo | Emotes:6:emotes,stickers
+Algo que hace la gente cuando ve un meme || Reírse:42:risa,reir | Compartirlo:28:compartir,mandarlo | Guardarlo:12:guardar | Comentarlo:10:comentar,etiquetar | No entenderlo:6:no entender

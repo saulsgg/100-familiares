@@ -1,0 +1,122 @@
+# ===== v48: preguntas nuevas estilo 100 Mexicanos Dijeron (respuestas que cualquiera diría) =====
+Una excusa para no ir a una fiesta || Estoy enfermo:30:me siento mal,enfermo,me duele la cabeza | Tengo que trabajar:20:trabajo,tengo chamba | No tengo dinero:14:no tengo lana,sin dinero | Tengo otro compromiso:12:otro compromiso,ya tenia planes | Estoy cansado:10:cansado,tengo sueño | No tengo con quién dejar a los niños:6:los niños | Se me descompuso el carro:5:el carro
+Una mentira que casi todos han dicho || Ya voy en camino:30:voy en camino,ya voy,ya casi llego | Estoy bien:18:todo bien | Ya leí los términos y condiciones:14:terminos y condiciones,acepto los terminos | No vi tu mensaje:12:no lo vi,no vi el mensaje | Me encantó el regalo:10:me gusto el regalo | Solo cinco minutos más:8:cinco minutos mas,un capitulo mas
+Algo que las mamás guardan por si acaso || Bolsas del súper:36:bolsas,bolsas de plastico | Tuppers:20:topers,recipientes | Frascos:14:frascos vacios | Cajas:10:cajas vacias | Papel de regalo:8:papel | Ligas:6:
+Algo que hace la gente cuando se aburre en una junta || Ver el celular:36:celular | Dibujar en la libreta:18:dibujar,garabatear,rayar | Bostezar:14: | Ver la hora:12:ver el reloj | Hacerse el que pone atención:10:fingir,asentir | Dormirse:6:cabecear
+Algo que se te olvida cuando vas al súper || La lista:24:lista del super | Las bolsas:22:bolsas | Lo que ibas a comprar:20:a lo que ibas,lo principal | La cartera:12:dinero,tarjeta | El carrito:8: | A los niños:6:los niños
+Algo que le pides al mesero || La cuenta:32: | Más tortillas:18:tortillas | Agua:14:mas agua | Salsa:12:salsas | Servilletas:10: | Hielo:6:
+Algo que hace la gente el primer día de su dieta || Comer ensalada:30:ensalada,verduras | Tomar mucha agua:20:agua | Ir al gimnasio:16:ejercicio,gym | Pesarse:12:bascula | Quejarse del hambre:10:hambre | Romperla:8:dejarla,comer pan
+Algo que hace un adolescente encerrado en su cuarto || Usar el celular:34:celular | Jugar videojuegos:20:videojuegos | Dormir:16: | Escuchar música:12:musica | Ver series:8:series,netflix | Hacer la tarea:6:tarea
+Algo que le da miedo a un adulto || Las deudas:22:deudas,no tener dinero | Las arañas:18:arañas | Quedarse sin trabajo:16:perder el trabajo,desempleo | Envejecer:12:la vejez | La muerte:10:morir | Ir al dentista:8:dentista,doctor | La oscuridad:6:
+Algo que revisas antes de comprar fruta || Que no esté golpeada:30:golpes,machucada | El color:22: | Que esté madura:16:madura | Que esté firme:12:apretarla,dura,blanda | El precio:10: | El olor:6:
+Algo que haces cuando te pagan la quincena || Pagar deudas:28:pagar,pagar cuentas | Ir de compras:22:comprar,gastar | Salir a comer:16:comer fuera | Ahorrar:12: | Hacer el súper:10:super,despensa | Darte un gustito:8:gusto,capricho
+Algo que se compra en la ferretería || Clavos:26: | Tornillos:22: | Pintura:16: | Herramientas:14:martillo,desarmador | Focos:10:foco | Cinta:6:cinta de aislar
+Algo que nunca falta en la casa de los abuelos || Fotos de la familia:24:fotos,retratos | Un sillón o mecedora:20:sillon,mecedora | La tele:14:television | Un radio:12:radio | Medicinas:10:pastillas | Plantas:8: | Galletas:6:
+Algo que hace la gente cuando no encuentra dónde estacionarse || Dar vueltas:34:dar la vuelta,vueltas | Enojarse:20:desesperarse | Estacionarse en doble fila:14:doble fila | Pagar estacionamiento:12:pension | Irse a otro lugar:10:irse | Esperar a que alguien salga:8:esperar
+Algo que provoca pleitos en el grupo de WhatsApp de la familia || La política:26:politica | Las cadenas:18:cadenas,noticias falsas | Los chismes:16:chisme | El dinero:12:herencias | El futbol:10: | Dejar en visto:8:no contestar | Los niños:6:
+Algo que hace la gente en el baño de una fiesta || Arreglarse:28:maquillarse,peinarse,retocarse | Ver el celular:20: | Hacer pipí:18:ir al baño | Platicar:12:chismear | Tomarse fotos en el espejo:10:selfie,fotos | Esconderse:6:
+Un lugar donde siempre hay fila || El banco:34:banco | La tortillería:18:tortillas | El súper:16:super,la caja | El baño:10:baños | El cajero:10:cajero automatico | La clínica:8:imss,hospital,seguro
+Algo que puedes ver desde la ventana de un avión || Nubes:36: | Casas:18:ciudad,ciudades | El mar:14:oceano | Montañas:12:cerros | Carros:8: | El sol:6:
+Algo que se le regala a la maestra || Flores:24:ramo | Una manzana:20:manzana | Chocolates:16:chocolate | Una taza:12:taza | Una tarjeta:10:carta | Un perfume:8:
+Algo que hace un perro cuando se queda solo en la casa || Dormir:30: | Ladrar:22:aullar,llorar | Romper cosas:18:morder cosas,destruir | Esperarte en la puerta:12:esperar | Subirse a la cama:8:sillon | Comer:6:
+Algo que nunca debes hacer en una primera cita || Llegar tarde:26:impuntual | Hablar de tu ex:24:tu ex | Ver el celular:16:celular | Comer con la boca abierta:12:comer feo | Hacer que la otra persona pague todo:10:no pagar | Ir sucio:6:no bañarse
+Algo que la gente toma en la mañana || Café:46:cafecito | Jugo de naranja:18:jugo | Agua:12: | Leche:10: | Té:8: | Licuado:4:
+Un lugar donde la gente se queda dormida sin querer || El camión:28:transporte,metro | El cine:20: | La escuela:16:clase,salon | La iglesia:12:misa | El sillón:10:sofa | El trabajo:8:oficina
+Algo que puede arruinar unas vacaciones || La lluvia:28:mal clima | Enfermarse:22:enfermedad | Perder las maletas:14:maletas | Que te roben:12:robo | Quedarte sin dinero:10:dinero | Pelearte con alguien:8:peleas
+Algo que hay en la guantera del carro || Los papeles del carro:30:tarjeta de circulacion,papeles,seguro | Servilletas:16: | Lentes de sol:14:lentes | Monedas:12: | Cargador:10: | El manual:8:manual
+Algo que hace la gente al despertar un sábado || Seguir dormido:34:dormir mas,quedarse en la cama | Desayunar:22: | Ver el celular:14: | Hacer el aseo:12:limpiar la casa,aseo | Ver la tele:8: | Hacer ejercicio:6:
+Algo que cambia cuando tienes un bebé || Duermes menos:34:no duermes,sueño | Gastas más:22:dinero,gastos | Tienes menos tiempo:16:tiempo | Ya no sales:12:no salir,fiestas | Tienes más responsabilidades:10:responsabilidad
+Un trabajo que nadie quiere hacer || Limpiar baños:26:baños | Recoger la basura:20:basurero | Limpiar el drenaje:12:drenaje | Albañil:10:construccion | Cuidar niños ajenos:8:niñera | Cobrador:6:cobrar
+Algo que hace la gente cuando le toman una foto || Sonreír:42: | Posar:16: | Arreglarse el pelo:12:peinarse | Hacer caras chistosas:10:caras | Taparse la cara:8: | Meter la panza:8:sumir la panza
+Algo que sale en los comerciales de Navidad || Santa Claus:34:santa | Un árbol de Navidad:20:arbolito,arbol | Regalos:16: | Nieve:12: | Una familia cenando:10:cena | Renos:6:
+Algo que se le da a un niño chiquito para que deje de llorar || Un dulce:28:dulces,paleta | Un abrazo:22:abrazarlo,cargarlo | El celular:16: | Un juguete:12: | Leche:10:biberon,mamila | Un beso:6:
+Algo que hay en una pizzería || Horno:28: | Pizzas:22:pizza | Mesas:14: | Repartidores:12:motos | Refrescos:10: | Queso:8:
+Algo que nunca le dirías a tu mamá || ¡Cállate!:30:callate | No sabes cocinar:22:tu comida no me gusta | Te ves vieja:16:vieja | Ya no te quiero:12: | Eres aburrida:10: | No me importa:8:
+Algo que compras en la gasolinera || Gasolina:40: | Agua:16: | Refresco:14: | Papitas:12: | Café:8: | Aceite:6:
+Algo que haces si ves a tu amigo comiendo algo rico || Pedirle:34:dame,pedir | Quitarle:20:robarle | Sentarte con él:14: | Preguntar dónde lo compró:10:preguntar | Se te antoja:10:antojarte | Nada:6:
+Algo que haces cuando ves una cucaracha en la casa || Gritar:28: | Matarla con la chancla:26:chanclazo,chancla,pisarla | Echarle insecticida:18:raid,veneno | Correr:12:huir | Pedir ayuda:8: | Subirte a una silla:6:
+Algo que se te puede quemar en la cocina || La comida:28: | Las tortillas:20: | El arroz:16: | Tus dedos:12:mano,dedos | Los frijoles:10: | Un trapo:8:
+Un apodo cariñoso para tu pareja || Amor:32:mi amor | Bebé:22:bebe,baby | Gordo:14:gorda,gordito | Cielo:10:mi cielo | Corazón:10: | Vida:6:mi vida
+Algo que hace un papá cuando se pierde en carretera || No pedir direcciones:30:no preguntar | Decir que sabe dónde está:22:no estamos perdidos | Ver el GPS:16:gps,google maps,mapa | Enojarse:14: | Preguntar en una gasolinera:10:preguntar | Dar la vuelta:6:
+Algo que pegas en la puerta del refri || Imanes:40:iman | Fotos:20: | Dibujos de los niños:14:dibujos | Recados:12:notas,lista | Calendario:8: | Teléfonos de emergencia:4:telefonos
+Algo que se hace en un velorio || Rezar:30:rosario | Llorar:24: | Dar el pésame:16:pesame | Tomar café:12:cafe | Platicar:10: | Comer pan:6:
+Algo que se hace con un limón || Agua de limón:30:limonada | Ponerle a los tacos:22:tacos,exprimirlo | Ponerle a la sopa:12:sopa,caldo | Ponerle a las papitas:10:papitas | Limpiar:10: | Ponerle al pescado:8:pescado,mariscos
+Un deporte que la gente ve en la tele || Futbol:46:fut | Box:14:boxeo | Futbol americano:12:americano | Béisbol:10:beis | Fórmula 1:8:carreras | Básquetbol:6:basket
+Algo que hace la gente en Año Nuevo para tener suerte || Comer las 12 uvas:36:uvas | Salir con una maleta:20:maleta | Ropa interior amarilla:16:calzones amarillos,ropa amarilla | Barrer hacia afuera:10:barrer | Pedir deseos:10:deseos | Tirar agua a la calle:6:tirar agua
+Algo que haces al salir de bañarte || Secarte:36:secarse | Vestirte:22: | Peinarte:16: | Ponerte crema:12:crema | Ponerte desodorante:8: | Enredarte la toalla:4:
+Algo que le preguntas a alguien que regresa de viaje || ¿Cómo te fue?:40:como te fue | ¿Qué me trajiste?:24:que me trajiste,mi regalo | ¿Qué conociste?:12: | ¿Qué comiste?:10:la comida | ¿Tomaste fotos?:8:fotos | ¿Cuánto gastaste?:4:
+Algo que la gente le grita al árbitro || ¡Vendido!:34:vendido | ¡Ciego!:22: | ¡Ratero!:14: | ¡Marca!:12:falta | ¡Fuera!:10: | Groserías:6:
+Algo que encuentras en la bolsa del pantalón al lavarlo || Dinero:32:billete,monedas | Papeles:20:tickets,recibos | Servilletas:14:pañuelos | Chicle:12: | Llaves:10: | Una pluma:6:pluma
+Una fruta que se come con chile || Mango:36: | Pepino:16: | Jícama:16: | Sandía:10: | Piña:10: | Naranja:6:
+Algo que la gente presume en redes sociales || Sus viajes:30:viajes,vacaciones | Comida:20: | Su pareja:16:novio,novia | Ropa nueva:12:compras | Su carro:10: | Sus mascotas:6:
+Algo que haces para quitarte el estrés || Dormir:24: | Hacer ejercicio:22: | Escuchar música:16: | Comer:12: | Salir a caminar:10: | Llorar:8: | Gritar:4:
+Algo que llevas a un concierto || El celular:30:celular | El boleto:26:entrada | Dinero:14: | Chamarra:10: | Agua:8: | Pulsera:6:
+Algo que haces si junto a ti hay alguien que huele mal || Taparte la nariz:34:nariz | Cambiarte de lugar:30:moverte | Aguantarte:14: | Hacer caras:10: | Abrir la ventana:8:
+Algo que tienen casi todos los niños en su cuarto || Juguetes:36: | Una cama:22:cama | Peluches:14: | Ropa tirada:10: | Pósters:8: | Una lámpara:6:
+Algo que haces cuando ves una estrella fugaz || Pedir un deseo:58:deseo | Señalarla:14: | Gritar:10: | Tomarle foto:8: | Avisarle a alguien:6:
+Algo que se lleva para jugar en la playa || Pelota:30:balon | Cubeta y pala:24:cubeta,pala | Flotador:16:salvavidas | Tabla:12: | Raquetas:8: | Frisbee:6:
+Algo que se toma con el pan dulce || Café:40: | Chocolate:26: | Leche:20: | Atole:8: | Té:4:
+Algo que cuida mucho un adolescente || Su celular:38:celular | Su pelo:20:peinado | Su ropa:14:tenis | Su privacidad:10:su cuarto | Su imagen:8: | Su contraseña:6:
+Algo que pasa en una mudanza || Empacar cajas:34:empacar,cajas | Cargar muebles:22:cargar | Tirar cosas:14: | Contratar un flete:12:flete,camion | Romper algo:10: | Limpiar:6:
+Algo que hace la gente con el aguinaldo || Gastarlo:30:comprar | Pagar deudas:22: | Comprar regalos:16:regalos | Ahorrarlo:12: | Viajar:10: | Comprar ropa:6:
+Algo que necesitas para hacer tacos || Tortillas:40: | Carne:28: | Salsa:12: | Cebolla:8: | Cilantro:6: | Limón:4:
+Algo que pasa en una clase en línea || Se va el internet:32:se cae el internet | Nadie prende la cámara:18:camara apagada | Se oye ruido:14:ruido | Alguien no apaga el micrófono:12:microfono | Alguien se duerme:10: | El maestro no sabe usarla:8:
+Algo que haces cuando mandas un mensaje al chat equivocado || Borrarlo:42:borrar,eliminar | Pedir perdón:16:disculparte | Hacerte el loco:14: | Echarle la culpa a alguien más:10:echarle la culpa | Apagar el celular:8: | Morirte de pena:6:
+Algo que se le pone al pozole || Lechuga:26:col | Rábano:22:rabanos | Orégano:16: | Chile:12:chile en polvo,piquin | Limón:12: | Cebolla:8: | Tostadas:4:
+Algo que la gente hace en el Oxxo además de comprar || Pagar servicios:28:pagar la luz,pagar | Depositar:22:deposito | Recargar el celular:16:recargas | Sacar dinero:12:cajero | Usar el baño:10: | Calentar comida:8:microondas
+Un postre mexicano || Flan:28: | Arroz con leche:22: | Gelatina:16: | Pastel de tres leches:12:tres leches | Churros:10: | Pay de limón:6:
+Algo que piden en la escuela al empezar el año || Útiles:34:lista de utiles | Uniforme:20: | Cuota:16:inscripcion,colegiatura | Papel de baño:12: | Fotos:8: | Acta de nacimiento:6:acta
+Algo que te dicen en el dentista || Abre la boca:38:abre | Tienes caries:20:caries | Usa hilo dental:14:hilo dental | ¿Te duele?:12:te duele | Escupe:10:enjuagate | Regresa en seis meses:4:
+Algo que se le pone a las palomitas || Mantequilla:32: | Sal:24: | Chile:18:valentina,salsa | Limón:12: | Caramelo:8: | Queso:4:
+Una razón por la que te regañaban de niño || Pelear con tus hermanos:26:pelear,hermanos | No hacer la tarea:22:tarea | Contestar:16:responder | Romper algo:14: | Llegar tarde:10: | Malas calificaciones:8:calificaciones
+Algo que te hace sentir viejo || Que te digan señor o señora:26:señor,señora,don | Que te duela la espalda:22:dolor de espalda | La música de ahora:16:musica | Las canas:14: | Cumplir años:10:cumpleaños | No aguantar una desvelada:8:desvelarte
+Algo que se hace en un autolavado || Lavar el carro:36:lavar | Aspirar:20: | Encerar:14:cera | Secar:12: | Limpiar los vidrios:10:vidrios | Esperar:6:
+Algo que hace la gente en la playa además de nadar || Asolearse:30:broncearse,tomar el sol | Comer:20: | Caminar:14: | Jugar:12: | Tomar fotos:10: | Dormir:8:
+Algo que usa la gente para despertarse || Alarma:46:despertador | Café:18: | Que alguien la despierte:12:mama | La luz del sol:10:sol | Música:8: | La mascota:4:
+Algo que hay debajo de la cama || Polvo:30:pelusas | Calcetines:22: | Zapatos:16: | Juguetes:12: | Monstruos:10:monstruo | Cajas:6:
+Algo que haces en el cine antes de que empiece la película || Ver los avances:28:cortos,comerciales | Comer palomitas:24:palomitas | Platicar:16: | Ver el celular:14: | Buscar tu asiento:10:asiento | Ir al baño:6:
+Algo que le enseñas a tu perro || Sentarse:40:sientate | Dar la pata:26:pata | Echarse:12:acostarse | Hacer del baño afuera:10:baño | Traer la pelota:8: | Hacerse el muerto:4:
+Algo que tiene un buen hotel || Alberca:30: | Restaurante:20: | Gimnasio:14: | Bar:12: | Spa:10: | Elevador:8:
+Algo que se hace en la clase de música || Cantar:34: | Tocar la flauta:30:flauta | Tocar instrumentos:16:instrumentos | Aprender las notas:10:notas | Bailar:6:
+Algo que no puede faltar en un altar de muertos || Fotos:30:foto del difunto | Flores de cempasúchil:24:cempasuchil,flores | Velas:16: | Pan de muerto:14:pan | Su comida favorita:10:comida | Papel picado:4:
+Algo que se le pone a una torta || Jamón:26: | Aguacate:22: | Frijoles:16: | Jitomate:12: | Chiles en vinagre:10:jalapeños,chiles | Queso:8:
+Algo que haces cuando estás triste || Llorar:32: | Comer:20: | Dormir:16: | Escuchar música:14:musica | Hablar con alguien:10:platicar | Ver películas:6:
+Algo que haces antes de un examen || Estudiar:42: | Rezar:18: | Ponerte nervioso:14:nervios | Hacer acordeón:12:acordeon | Desvelarte:8: | Repasar:6:
+Una mascota que un niño quiere y sus papás no lo dejan tener || Un perro:30:perrito | Un caballo:18: | Una víbora:14:serpiente | Un mono:12:changuito | Un tigre:10: | Un dinosaurio:8:
+Algo que le pides a un taxista || Que te lleve:30:llevar | Que baje la música:16:musica,volumen | Que vaya más rápido:16:rapido | Cambio:14:feria | Que prenda el aire:12:aire | Que se pare:8:
+Algo que es redondo || Pelota:32:balon | El sol:18:sol | Pizza:14: | Rueda:12: | Plato:10: | Moneda:8:
+Algo que hace la gente en la regadera además de bañarse || Cantar:42: | Pensar:24: | Llorar:10: | Hacer pipí:10: | Hablar sola:8:hablar solo | Lavarse los dientes:6:
+Algo que hace la gente cuando pierde su celular || Buscarlo:30: | Marcarle:26:llamarle,llamar | Desesperarse:16:asustarse | Rastrearlo:12:gps | Comprar otro:10: | Llorar:6:
+Algo que se lleva en la pañalera || Pañales:42: | Biberón:18:mamila | Toallitas:16: | Ropa:10:cambio de ropa | Chupón:8: | Juguete:6:
+Algo que hay en la feria del pueblo || Juegos mecánicos:34:juegos | Antojitos:20:comida | Algodón de azúcar:14: | Cohetes:12:toritos | Tiro al blanco:10:tiro | Lotería:6:
+Algo que se hace con una hoja de papel || Escribir:30: | Un avión de papel:20:avioncito | Dibujar:16: | Origami:12:figuras | Envolver regalos:10: | Limpiar:8:
+Algo que te da cuando comes mucho || Sueño:34: | Dolor de panza:26:panza | Flojera:14: | Sed:10: | Agruras:10:acidez | Gases:6:
+Algo que se cae de los árboles || Hojas:58: | Frutas:18:mangos | Ramas:10: | Pájaros:6:nidos | Niños:4:
+Algo que haces si te quedas atorado en el elevador || Apretar el botón de emergencia:38:boton,alarma | Gritar:22:pedir ayuda | Llamar por celular:16:llamar | Esperar:12: | Rezar:6: | Llorar:6:
+Algo que siempre llevas al gimnasio || Agua:32:botella | Toalla:24: | Audífonos:16: | Tenis:12: | Celular:10: | Proteína:6:
+Algo que se dice cuando alguien estornuda || ¡Salud!:70:salud | ¡Jesús!:16:jesus | ¡Dios te bendiga!:8:bendiciones | ¡Que te mejores!:4: | Nada:2:
+Algo que hay en una oficina || Computadoras:30:compu | Escritorios:22: | Sillas:14: | Impresora:12: | Cafetera:10:cafe | El jefe:8:jefe
+Algo que hace la gente que llega tarde al trabajo || Correr:30: | Inventar una excusa:24:excusas,mentir | Entrar sin que la vean:16:escondido | Checar rápido:12:checar | Disculparse:10: | Echarle la culpa al tráfico:6:trafico
+Algo que se celebra con pastel || Cumpleaños:52: | Boda:16: | Graduación:12: | Aniversario:10: | Bautizo:6:
+Un animal que da miedo || Víbora:28:serpiente | Araña:22: | Tiburón:16: | León:12: | Cocodrilo:10: | Alacrán:8:escorpion
+Algo que no te gusta prestar || Comida:34: | Cepillo de dientes:20: | Celular:14: | Cama:12: | Ropa:10: | Dinero:6:
+Algo que haces cuando llega visita a tu casa || Ofrecer algo de tomar:30:dar de tomar,agua,refresco | Recoger rápido:22:limpiar,recoger | Saludar:16: | Platicar:14: | Dar de comer:10:comida | Esconder el desorden:4:
+Algo que hacen los novios || Besarse:30: | Salir a comer:20:ir a comer,cenar | Ir al cine:16: | Agarrarse de la mano:14:mano | Pelear:12: | Mandarse mensajes:6:
+Algo que se usa para pagar || Efectivo:40:dinero,billetes | Tarjeta:34:tarjeta de credito,debito | Transferencia:12: | Monedas:8: | Vales:4:
+Algo que la gente le pone a su celular || Funda:42: | Mica:24:protector | Fondo de pantalla:12:fondo | Contraseña:10: | Stickers:6: | Anillo:4:
+Algo que da envidia || Que alguien tenga mucho dinero:26:dinero | Un carro nuevo:20:carro | Que viaje mucho:16:viajes | Un celular nuevo:12:celular | Que tenga pareja:10:novio,novia | Que coma y no engorde:8:
+Algo que se rompe seguido en la casa || Vasos:32: | Platos:24: | Focos:14:foco | Llaves del agua:10: | Sillas:8: | Ventanas:6:
+Algo que la gente lleva a la oficina para comer || Un tupper:32:topper,comida | Un sándwich:20:torta | Fruta:16: | Galletas:12: | Café:10: | Agua:6:
+Algo que hace la gente cuando ve un perrito en la calle || Acariciarlo:36:tocarlo | Hablarle:18: | Darle comida:16: | Alejarse:12:miedo | Tomarle foto:8: | Silbarle:6:
+Algo que se le pone a los chilaquiles || Crema:30: | Queso:24: | Cebolla:14: | Pollo:12: | Huevo:12: | Frijoles:6:
+Algo que te pide el doctor que dejes || Refresco:26:refrescos | Comida chatarra:22:chatarra | Fumar:16:cigarro | Azúcar:12:dulces | Sal:10: | Desvelarte:8:
+Algo que hay en todos los mercados || Fruta:28:frutas | Verdura:22: | Carne:16:carniceria | Fondas:12:comida | Flores:10: | Gente:6:
+Algo que hace la gente para festejar un gol en su casa || Gritar:44: | Brincar:20: | Abrazar a alguien:14: | Aplaudir:10: | Bailar:6: | Romper algo:4:
+Algo que pasa en una noche de juegos de mesa || Alguien hace trampa:24:trampa | Se pelean:22:pelear | Se ríen:18:reirse | Comen botana:14:botana | Hacen equipos:10:equipos | Apuestan:6:
+Algo que haces cuando el mesero se tarda || Hacerle señas:30:señas,llamarlo,levantar la mano | Quejarte:22: | Esperar:16: | Irte:12: | Comer tortillas o pan:8:botana | Ver el celular:6:
+Algo que siempre se pierde en una mudanza || Tornillos:24: | Llaves:20: | El control de la tele:16:control | Cargadores:14: | Calcetines:12: | Papeles:8:
+Un ruido que da miedo en la noche || Perros aullando:26:aullidos | Pasos:22: | Una puerta rechinando:16:puerta | Gritos:14: | Un gato:10: | El viento:6:viento
+Algo que se lava cada semana || Ropa:42: | Sábanas:22: | Toallas:14: | El carro:10: | Los baños:8:
+Algo que ve la gente en Netflix || Series:40: | Películas:28: | Documentales:12: | Caricaturas:8: | Anime:6: | Novelas:4:
+Algo que hacen los vecinos chismosos || Asomarse por la ventana:34:asomarse,espiar | Hablar de los demás:24:chismear | Preguntar de todo:14:preguntar | Contarle a todos:12: | Escuchar detrás de la pared:8:escuchar | Salir a barrer:6:
+Algo que te hace estornudar || Polvo:34: | Pimienta:20: | Gripa:16:resfriado | Alergia:12:polen | El sol:8: | Gatos:6:

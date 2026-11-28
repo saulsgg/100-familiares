@@ -1,0 +1,106 @@
+0: gritar su ataque,gritar el ataque,decir el nombre del ataque,gritar su poder,gritar sus poderes | pelo de colores,pelo pintado,pelo azul,pelo rosa,pelo raro,pelos de colores | correr como naruto,correr raro,correr con los brazos atras | hablar peleando,platicar peleando,hablar en la pelea,hablar mientras pelean | transformacion,cambiar de forma,convertirse,super saiyajin | sangrar la nariz,sangre de la nariz,les sale sangre | comer mucho,comer demasiado,tragar mucho,comer un monton | desmayarse,caerse desmayado
+1: eructo,repetir | estornudo,achu | ronquido,ronquidos | pedo,pedos,gases,tirarse un pedo,peerse,flatulencia | tener hipo | tos,tosido
+2: suelta,dejame,dejame en paz,ya sueltame | cargame,dame pila,tengo poca pila,ponme a cargar,bateria baja,tengo hambre | hola,que onda,buenos dias | contesta,me estan llamando,llamada | deja de escribirme,ya no escribas,deja de teclear | callate,silencio,ya callate
+3: principe azul | madrastra,madrastra mala,bruja | cuentos,son cuentos | bonitas,hermosas,lindas | chicas,muchachas | princesas | dibujos animados,son de disney,disney
+4: aventar comida,tirar la comida,lanzar comida,arrojar la comida | eructo,repetir | jugar con la comida | no comerse todo,dejar comida,no acabarse la comida | escupir | tirar el vaso,derramar,tirar el plato,tirar el agua | comer con los dedos,agarrar con las manos
+5: sopa,fideos | arroz | onigiri,bolitas | carne | sushi | dango | semillas senzu,semilla del ermitano
+6: parche del ojo | gancho | gorro | pata de palo | espada | loro
+7: bigfoot,sasquatch | kong,gorila gigante | godzilla | dragon,dragones | unicornio | nessie,monstruo del lago
+8: desvelarse,dormir tarde,no dormir | fiestas,salir de fiesta,parrandear | ser rico,ser millonario,tener dinero | levantarse tarde,dormir mucho | hacer lo que quieran,sin reglas,hacer lo que quiera | comer chatarra,comer dulces,comer pizza | viajar por el mundo,conocer el mundo
+9: shrek | toy story | rey leon | et | bambi | cenicienta | nemo
+10: kamehameha | teletransportacion | clones,multiplicarse | volar | ser elastico,estirarse | sharingan | controlar el agua | leer la mente,telepatia
+11: ropa | chamarra,gabardina | sombrero | pintarse | lentes | maquillarse
+12: cocina | carro | cuarto,recamara,habitacion | sala | ropero | patio
+13: raton mickey | charlie brown | bart | bugs,conejo de la suerte | daniel el travieso | lisa | scooby
+14: llorar | malas palabras,decir malas palabras,majaderias | berrinche,pataleta,rabieta | contestarle feo,responderle,responder | decir mentiras | romper cosas,quebrar algo | pelearse con sus hermanos,pegarle a su hermano
+15: goku | pikachu | naruto | luffy | vegeta | tanjiro | ash ketchum | sailor moon
+16: risa malvada,reirse como malo,jajaja | robar | pelear | lastimar,hacer dano | conquistar el mundo,dominar el mundo | ropa negra,de negro
+17: comer | television | sanitario,escusado | lavaplatos,trastes | horno | agua,refresco | dormir
+18: corte de pelo | vacaciones | pantalones | su estatura,ser chaparro | recreo | cuento
+19: vader | sable de luz,espadas de luz | naves | r2d2 | c3po | jedi
+20: fantasma | monstruos | cuco | ruido | lo oscuro | mascaras,payasos
+21: caldo | pudin,flan | helado,nieve | pure | papilla | avena
+22: reina,esposa | corona | castillo | trono | servidumbre | bufon | pueblo
+23: caballo | canguro | chita | perro | jirafa | conejo | gacela
+24: pato lucas | taz | bob esponja | correcaminos | sam bigotes | bugs | homero
+25: altura,crecer,tamano | voz | apariencia,la cara | caracter | cabello | edad | talla
+26: estar castigado | portarse mal | hay clases,ir a la escuela | no hizo la tarea | estar solos | reprobar | madrugar
+27: bici,montar bici | agujetas,amarrarse los zapatos,cordones | conducir | caminar | cocinar | hablar
+28: principe | duque | rey | princesa | reina | duquesa
+29: globos | pastel | flores | trompeta,claxon | pelota | sombrilla | panuelos
+30: burro | toro | moto | troca | tren | caballo | bici
+31: ropa | comida | dinero | cobija | juguetes | mochila | bici
+32: cambia de color,se pone negra,se pone cafe | blanda | huele mal,olor | arrugada | hongos
+33: dinero | superpoderes,poderes | pelo bonito,cabello | ser bonito | ojos azules,ojos de color | listo
+34: leon | elefante | jirafa | tigre | cebra | chango
+35: elefante | perro | puerco | leon | vaca | caballo | oso
+36: momia | vampiro | zombie | huesos | murcielago | guardian | fantasma | aranas
+37: abc,letras | leer | sumar,numeros,contar | escribir | ortografia | su nombre
+38: no respirar,aguantar el aire | taparse la boca | morderse el labio | pensar en algo triste | voltear,ver para otro lado | pellizcarse
+39: pedo,tirarse un gas | tos | que te cachen,hablar | reirse,carcajada,risa | bebe llorando | celular sonando,que suene el telefono
+40: caminar | correr | manejar | patinar | bici | leer
+41: ordenar,ordenar vacas | plantar | tractor | arreglar tractor | computadora | leer | montar caballo,andar a caballo
+42: frutas | vegetales | torta | manzana | zanahoria
+43: arena | pescados | conchas | rocas | barco hundido,tesoro | corales | algas
+44: pizza | correo | periodico | leche | comida | muebles | flores
+45: piel verde | orejas grandes | antenas | ojos grandes | brillar | no hablar
+46: gelatina | bailar,frio | temblor,sismo | sonaja | hojas | perro | carro viejo
+47: bolso | mochila | bolsitas,ziploc | cojines | botas | sleeping
+48: puerquito,cochinito | oveja,ovejita | pollito | cabrita | conejo
+49: dinero | ropa | dulces | juguetes | libros
+50: pecera sucia | comida,hambre | pecera chica,pecera pequena | poca agua | otros peces
+51: canciones | libro | videojuegos | snacks | pelis
+52: pizza | dulces | helado | pastel | sabritas | papas fritas | galletas
+53: flauta | armonica | trompeta | clarinete | sax
+54: trompo | lavadora | el planeta | secadora | ruedas
+55: cobija | osito | luz prendida,lamparita | biberon,mamila | cuento | chupon
+56: carrito | carriola | carretilla | cortadora de pasto | maleta | aspiradora
+57: no mira a los ojos | tartamudear | sudar | risa nerviosa | sonrojarse
+58: bonito | deportes,bueno en futbol | dinero | ropa bonita | buena onda,simpatico
+59: galletas | fruta | sabritas | pizza | torta
+60: tijeras | secadora | peine | plancha,rizador | laca | shampoo
+61: pistola | binoculares | camara | telefono | lupa | portafolio | lampara
+62: cabello,vellos | sangre | huesos | celulas | agua
+63: estudiantes | paciencia | lapices | titulo | libros | humor | pluma
+64: gritando | agua | sacudiendo | brincando | despertador
+65: lentes | sombrero | gabardina | peluca | placa | pistola
+66: gritar | pensar | reir | agacharse | toser | luz
+67: gripa,gripe,resfriado | malas palabras | tarea | libros | piojos
+68: elefante | leon | tigre | chango | caballo | oso
+69: ropa | tenis | libros | comida | revistas | discos | basura
+70: fantasmas | termitas | moho | muy cara | goteras | cimientos
+71: sabritas | palomitas | cacahuates | pizza | galletas saladas | helado
+72: nariz | ojos | manos | cabello | boca | pies
+73: gato | hiena | pajaro | chango | jirafa
+74: nieve | globos | piedras | almohadas | lodo
+75: control,tele | computadora | carro | maquina de dulces | radio
+76: jaula | sombrero | vela | brazo | timon | lo mas alto | mastil
+77: callejon | cementerio | bosque | parque | casa
+78: comida | mosquitos,insectos | extranar su casa | calor | piquetes | solo
+79: french | chihuahua | shih tzu | pitbull | yorkshire | pekines
+80: aladdin | peter pan | bambi | toy story | pinocho | princesa y el sapo
+81: premios,croquetas | mucha comida | dormir con ellos | ropa | juguetes
+82: hablar | pedo | fuego | telefono | besarse
+83: fogata | caminar | cantar | casa de campana | bano afuera
+84: cables | zapatos | tapete | juguetes | mascotas | escalones
+85: ropa | puertas,techo | cama | novia | lavabo | regadera
+86: pizza | dulces | hotdogs | helado | hamburguesa | sandwich | papas a la francesa
+87: vias | calle | carretera | rio | gente | puente
+88: gritar | llorar | brincar | sonreir | desmayarse | reirse | asustarse
+89: feria | concierto | juegos | cine | estadio | casa embrujada
+90: pizza | pan | pay | queso | pastel | sandia
+91: fruta | pez | cereal | sopa | pasta | ensalada
+92: volar | capa | kriptonita | rayos x | fuerte | heroe
+93: tarea | calificaciones | como te fue | que aprendiste | examen
+94: oso | zorrillo | leon | mapache | rata | tigre
+95: nopal | erizo | puercoespin | peinado | tacones
+96: pipi,orinarse | llorar | dolor de panza | no respirar | pedo
+97: berrinche | dormir | enfermo | correr | esconderse
+98: videojuegos,compu | telefono | tele,peliculas | bailar | musica | comprar
+99: deportes,futbol | bici | manejar | pescar | pasto
+100: bombero | payaso | granjero | albanil | pescador | peluquero | lenador
+101: bigote | sombrero | lentes | mascara | barba | peluca | pasamontanas
+102: caras,muecas | lengua | cuernitos | meterse | disfrazarse
+103: mascota | cama | familia | tele | computadora
+104: habla | camisa | amarillo | miel | personas | tranquilo
+105: huella,mano | tarjeta | pintura | macarrones,sopa de pasta | dibujo | flor

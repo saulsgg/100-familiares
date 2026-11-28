@@ -1,0 +1,15 @@
+# ===== v50: categoría anime y videojuegos (se puede apagar en Ajustes) =====
+Un videojuego de futbol || FIFA:56:ea sports fc,fc | PES:22:pro evolution soccer,efootball | Rocket League:10: | Supercampeones:8:captain tsubasa | Mario Strikers:4:
+Un personaje de Nintendo || Mario:40: | Link:16:zelda | Pikachu:16: | Kirby:12: | Donkey Kong:10: | Luigi:6:
+Un anime de peleas || Dragon Ball:40:dragon ball z | Naruto:22: | One Piece:14: | Demon Slayer:10:kimetsu | Jujutsu Kaisen:8: | Los Caballeros del Zodiaco:6:caballeros
+Algo que tienen los personajes de anime || Ojos grandes:34: | Pelo de colores:24:pelo | Poderes:16: | Gritan el nombre de su ataque:12:ataques | Una espada:8: | Un rival:6:
+Algo que hace un gamer cuando gana || Gritar:32: | Presumir:24: | Celebrar:16:bailar | Grabar el clip:12:clip | Burlarse del otro:10:burlarse | Subirlo a redes:6:
+Algo que se compra en una consola || Juegos:40: | Skins:20: | Membresía:16:suscripcion,game pass,ps plus | Monedas del juego:12:v-bucks,robux | Controles:12:
+Un juego para jugar con amigos en el celular || Free Fire:30: | Roblox:20: | Clash Royale:16: | Among Us:14: | Minecraft:12: | Call of Duty Mobile:8:cod
+Algo que pasa cuando juegas en línea || Lag:34: | Te insultan:20:insultos | Te desconectas:16:desconexion | Ganas:12: | Hay tramposos:10:hackers | Se cae el internet:8:
+Un tipo de Pokémon || Fuego:28: | Agua:26: | Planta:18:hierba | Eléctrico:16:electrico | Psíquico:6: | Dragón:6:
+Algo que dice un streamer || ¡Suscríbanse!:30:suscribanse | ¡Gracias por el follow!:22:follow | ¡Qué onda, banda!:16:que onda | ¡Denle like!:14:like | ¡Ya casi!:10: | ¡No puede ser!:8:
+Algo que hay en un torneo de videojuegos || Gamers:30:jugadores | Pantallas gigantes:22:pantallas | Público:16:gente | Premios:14:trofeo | Narradores:10:comentaristas | Audífonos:8:
+Un juego de peleas || Street Fighter:30: | Mortal Kombat:28: | Smash Bros:16:smash | Tekken:14: | King of Fighters:8: | Dragon Ball FighterZ:4:
+Un personaje de Minecraft || Steve:44: | Creeper:24: | Enderman:14: | Zombie:10:zombi | Alex:8:
+Algo que tiene un cuarto gamer || Luces LED:30:luces,led | Silla gamer:22:silla | Computadora:18:pc | Audífonos:12: | Dos pantallas:10:monitores | Figuras de anime:8:figuras

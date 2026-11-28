@@ -1,0 +1,63 @@
+# ===== cotidianas (2) =====
+Algo que haces cuando te despiertas || Ver el celular:30:celular,cel | Ir al baño:22:baño | Estirarte:14:estirarse,bostezar | Apagar la alarma:12:alarma,posponer | Lavarte la cara:10:cara | Tomar agua:6:agua
+Algo que se lava a mano || Trastes:30:platos | Ropa interior:20:calzones,calcetines | Manos:16:las manos | Carro:12:coche | Suéter:9:sueter,ropa delicada | Tenis:7:zapatos
+Algo que la gente compra en el Oxxo || Refresco:28:coca,refrescos | Papitas:18:sabritas,papas | Hielo:12:bolsa de hielo | Recargas:10:saldo,recarga | Agua:9:botella de agua | Cigarros:7:cigarro | Pan:6:gansito,pan
+Algo que pagas cada mes || Luz:28:recibo de luz,la luz | Agua:18:el agua | Internet:16:wifi,internet | Celular:12:plan,telefono | Renta:10:casa,renta | Tarjeta:8:tarjeta de credito | Gas:5:el gas
+Algo que tiene una cocina || Estufa:28:la estufa | Refrigerador:24:refri | Microondas:14:micro | Fregadero:12:tarja,lavadero | Licuadora:9:licuadora | Alacena:7:gabinete
+Algo que se hace en una lavandería || Lavar ropa:44:lavar | Secar ropa:22:secar | Doblar ropa:14:doblar | Esperar:10:sentarse | Planchar:5:planchar
+Algo que te hace llegar tarde || Tráfico:40:trafico | Quedarte dormido:24:dormirse,la alarma | No encontrar las llaves:12:llaves | Bañarse:9:arreglarse,vestirse | Lluvia:8:llover | El camión:4:camion
+Algo que haces en tu hora de comida || Comer:42:comer | Ver el celular:22:celular | Platicar:12:chismear | Descansar:10:dormir,siesta | Salir a caminar:6:caminar | Hacer pendientes:4:pendientes
+Algo que la gente guarda en el carro || Lentes de sol:24:lentes | Monedas:20:dinero,cambio | Agua:14:botella de agua | Cargador:12:cable | Paraguas:10:sombrilla | Servilletas:8:kleenex,toallitas
+Algo que se pierde seguido en la escuela || Lápiz:28:lapices | Goma:22:borrador | Suéter:16:sueter,chamarra | Tupper:12:lonchera,tupperware | Sacapuntas:10:sacapuntas | Botella de agua:6:termo,cilindro
+Algo que haces antes de un viaje || Hacer la maleta:36:maleta,empacar | Revisar el carro:16:gasolina,carro | Dormir temprano:12:dormir | Cargar el celular:12:cargar | Encargar la casa:10:mascotas,encargar | Comprar botanas:8:botanas
+Algo que se oye en la noche || Grillos:32:grillo | Perros ladrando:24:perros | Carros:12:trafico | Música del vecino:10:musica,fiesta | Ventilador:8:aire,clima | Gatos:6:gato
+Algo que tienes en el refri que nunca se acaba || Salsa:26:salsas,chile | Mostaza:18:catsup,mayonesa | Hielo:16:hielos | Limones:12:limon | Mantequilla:10:margarina | Agua:8:jarra de agua
+Algo que se hace con una cubeta || Lavar el carro:30:carro | Trapear:22:trapeador | Cargar agua:18:agua | Jugar en la arena:12:arena,castillos | Bañar al perro:8:perro | Lavar ropa:5:ropa
+Algo que es difícil de abrir || Frasco:44:frascos,tapa | Paquete de papitas:16:bolsa de papas,sabritas | Lata de atún:12:lata | Empaques de plástico:12:empaques | Coco:8:coco
+Algo que te da sueño || Comer mucho:30:comer,despues de comer | Clase aburrida:20:clase,escuela | Película lenta:14:pelicula | Lluvia:12:llover | Calor:10:el calor | Leer:6:libro
+
+# ===== obvias con trampa (2) =====
+Además del gallo, un animal que despierta temprano || Perro:24:perros | Pájaros:22:pajaros,aves | Vaca:14:vacas | Gato:12:gatos | Gallina:10:gallinas | Bebé:8:los bebes
+Algo que es verde (que no sea el pasto) || Árbol:24:arboles,hojas | Lechuga:16:lechugas | Rana:14:ranas | Aguacate:12:aguacates | Limón:10:limones | Billete:8:billete de 20 | Brócoli:6:brocoli
+Algo que tiene corona además de un rey || Reina:40:princesa | Muela:20:diente | Piña:16:pina | Cerveza Corona:6:corona | Virgen:6:santos | Pastel de reyes:5:rosca
+Algo que se pela antes de comer (que no sea un plátano) || Naranja:32:naranjas,mandarina | Papa:18:papas | Huevo cocido:14:huevo | Mango:12:mangos | Manzana:10:manzanas | Cacahuates:6:cacahuate
+Algo que tiene escamas (que no sea un pez) || Serpiente:34:vibora,culebra | Cocodrilo:22:caimanes,lagarto | Dragón:14:dragon | Iguana:12:iguanas,lagartija | Tortuga:8:tortugas | Mariposa:4:alas de mariposa
+Algo que se apaga con un botón || Tele:30:television | Luz:22:foco,apagador | Computadora:16:compu | Celular:12:cel | Ventilador:10:abanico | Licuadora:6:licuadora
+
+# ===== México (2) =====
+Algo que se come en el desayuno en México || Huevos:28:huevo,huevos rancheros | Chilaquiles:22:chilaquiles | Tamales:14:tamal | Molletes:12:mollete | Pan dulce:10:conchas,pan | Hot cakes:8:hotcakes
+Un chile mexicano || Jalapeño:28:jalapeno | Habanero:24:habanero | Serrano:16:serrano | Chipotle:12:chipotle | Poblano:10:poblano | Guajillo:6:guajillo
+Algo que se le pone a un sope || Frijoles:28:frijol | Queso:22:queso fresco | Crema:18:crema | Lechuga:12:lechuga | Salsa:10:salsa verde | Carne:6:pollo,chorizo
+Un luchador mexicano famoso || El Santo:42:santo | Blue Demon:20:blue demon | Rey Mysterio:16:rey misterio | Místico:10:mistico | Octagón:6:octagon
+Algo que se grita en un partido de la Selección || ¡Gol!:40:gol | ¡México!:22:mexico | ¡Sí se puede!:16:si se puede | ¡Árbitro vendido!:10:arbitro | ¡Cielito lindo!:6:cielito lindo
+Una canción que se canta en las fiestas mexicanas || Las Mañanitas:32:mañanitas | Cielito Lindo:18:cielito lindo | El Rey:16:el rey | La Bamba:12:la bamba | Payaso de Rodeo:10:payaso de rodeo | Caballo Dorado:6:caballo dorado
+Algo que hay en una plaza de pueblo || Kiosco:30:kiosko | Iglesia:22:la iglesia | Bancas:16:banca | Árboles:12:arboles | Paleterías:10:paletas,helados | Palomas:6:palomas
+Algo que venden en la playa los vendedores || Cocos:24:coco | Marquesitas:20:marquesita | Elotes:14:esquites | Raspados:12:raspado,nieve | Pulseras:10:collares,artesanias | Mangos con chile:8:mango
+
+# ===== familia y fiestas (2) =====
+Algo que pasa en un viaje familiar en carro || Alguien se marea:26:marearse,vomitar | Se pelean por la ventana:20:pelear,ventana | Se pierden:16:perderse | Paran a comer:14:comer,parar | Ponen música:10:cantar | Paran al baño:8:baño
+Algo que se hace en una fiesta de XV años || Bailar el vals:36:vals | Cambio de zapatillas:16:zapatillas | Brindis:12:brindar | Baile sorpresa:12:baile | La última muñeca:10:muñeca | Partir el pastel:8:pastel
+Algo que la familia hace en Navidad además de cenar || Abrir regalos:34:regalos | Poner el árbol:18:arbol,adornar | Intercambio:16:intercambio,santa secreto | Ir a misa:12:misa | Cantar villancicos:10:villancicos | Ver películas:6:peliculas
+Algo que se le dice a alguien que se va de viaje || ¡Buen viaje!:38:buen viaje | Cuídate:22:cuidate | Avisa cuando llegues:16:avisa,avisame | Tráeme algo:12:traeme un recuerdo,regalo | Te voy a extrañar:8:extrañar
+Algo que hacen los niños en Navidad || Abrir regalos:40:regalos | Jugar con sus juguetes:20:jugar | Escribir la carta:14:carta | Comer dulces:10:dulces | No dormir:8:emocionarse | Pedir más regalos:6:pedir
+Algo que se regala en el Día del Padre || Corbata:24:corbatas | Loción:20:perfume,colonia | Camisa:16:ropa | Herramientas:12:herramienta | Cartera:10:billetera | Playera de futbol:8:jersey
+
+# ===== nostalgia (2) =====
+Algo que hacías en el cíber || Jugar en línea:30:jugar,videojuegos | Hacer la tarea:22:tarea | Chatear en Messenger:18:messenger,chatear | Imprimir:12:imprimir | Ver videos:10:youtube | Revisar el correo:6:correo
+Una caricatura de los 90 || Los Simpson:24:simpson | Dragon Ball:20:dragon ball | Pokémon:16:pokemon | Los Picapiedra:12:picapiedra | Tom y Jerry:10:tom y jerry | Las Chicas Superpoderosas:8:chicas superpoderosas
+Algo que llevabas a la escuela antes || Lonchera:28:lonchera metalica | Estuche:20:lapicera,estuche | Monografías:16:monografia,estampas | Diccionario:12:diccionario | Juego de geometría:10:escuadras,compas | Cuaderno forrado:8:forro
+Algo que pasaba en la tele los domingos || Futbol:30:partido | Caricaturas:22:caricaturas | En familia con Chabelo:20:chabelo | Películas:12:peliculas | Lucha libre:8:luchas | Noticias:4:noticiero
+Algo que hacías en las vacaciones de verano de niño || Jugar en la calle:28:jugar | Ver caricaturas:20:tele | Ir a la playa:16:playa | Ir con los abuelos:12:abuelos | Curso de verano:10:curso | Dormir tarde:8:desvelarse
+Un aparato que ya casi nadie usa || Fax:24:fax | Videocasetera:20:vhs,betamax | Discman:14:walkman | Bíper:12:biper,beeper | Teléfono de disco:10:telefono | Máquina de escribir:8:maquina
+Algo que veías en el periódico || Noticias:28:noticia | Clasificados:18:anuncios | Horóscopo:14:horoscopo | Tiras cómicas:12:monitos,comics | Deportes:12:futbol | Crucigramas:8:crucigrama
+
+# ===== gamer, anime e internet (2) =====
+Un personaje de Mario Bros || Mario:30:mario | Luigi:22:luigi | Bowser:14:bowser | Princesa Peach:12:peach,princesa | Yoshi:10:yoshi | Toad:6:honguito,toad
+Algo que se compra en un videojuego || Skins:34:skins,trajes | Monedas:20:pavos,diamantes,gemas,dinero | Pase de batalla:14:pase | Armas:12:armas | Vidas:8:vidas extra | Personajes:6:personaje
+Un juego de celular famoso || Candy Crush:24:candy crush | Free Fire:20:free fire | Clash Royale:16:clash | Subway Surfers:14:subway | Roblox:12:roblox | Among Us:8:among us
+Algo que hace la gente en videollamada || Hablar:26:platicar | Saludar:18:saludar | Apagar la cámara:16:camara apagada | Silenciarse:12:mute,silenciar | Hacer caras:10:caras | Se congela la imagen:8:se traba,lag
+Algo que pasa en una partida de Among Us || Votar:26:votar | Matar:22:matan | Hacer tareas:16:tareas | Acusar:14:sospechar,acusar | Mentir:10:mentir | Esconderse:6:ventilas
+Algo que dicen los gamers || GG:28:gg,good game | ¡Noob!:22:noob,manco | Lag:16:hay lag | Otra:12:una mas | ¡Pásame!:10:ayudame | ¡No me maten!:6:no me maten
+Algo que la gente hace en YouTube || Ver videos:34:videos | Escuchar música:24:musica | Ver tutoriales:16:tutoriales | Suscribirse:10:suscribirse,dar like | Comentar:8:comentarios | Subir videos:6:subir
+Un personaje de Naruto || Naruto:40:naruto | Sasuke:24:sasuke | Kakashi:12:kakashi | Sakura:10:sakura | Itachi:8:itachi | Hinata:4:hinata
+Algo que hacen los fans del anime || Ver anime:30:ver,maratones | Hacer cosplay:20:cosplay,disfrazarse | Comprar figuras:16:figuras,muñecos | Leer manga:14:manga | Ir a convenciones:10:convencion,conven | Dibujar:6:dibujos

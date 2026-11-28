@@ -1,0 +1,42 @@
+# ===== cotidianas (3) =====
+Algo que la gente hace en una sala de espera || Ver el celular:38:celular,cel | Leer revistas:16:revistas,leer | Platicar:12:hablar | Dormirse:10:dormir | Ver la tele:9:tele | Mover la pierna:7:desesperarse
+Algo que se le cae a la gente en la calle || Celular:28:cel,telefono | Llaves:22:las llaves | Monedas:16:dinero,cambio | Lentes:12:anteojos | Helado:10:nieve,paleta | Bolsa:6:mandado
+Algo que haces cuando estás enfermo || Dormir:32:descansar,acostarse | Tomar medicina:24:medicina,pastillas | Ir al doctor:16:doctor,medico | Tomar caldo:10:caldo de pollo,sopa | Ver la tele:8:series | Quejarte:6:quejarse
+Algo que siempre está sucio en el carro || Tapetes:28:tapete,piso | Vidrios:20:parabrisas,ventanas | Asientos:16:asiento | Llantas:12:rines | Volante:8:tablero | Cajuela:6:cajuela
+Algo que haces cuando se te olvida el nombre de alguien || Decirle amigo:28:amigo,carnal,hermano | Evitarlo:20:no hablarle | Preguntarle a otro:16:preguntar | Saludar sin decir el nombre:14:saludar | Disculparte:10:pedir perdon | Inventar:6:inventar un nombre
+Algo que se hace en la peluquería || Cortarse el pelo:46:cortar,corte | Lavarse el pelo:16:lavar | Pintarse el pelo:12:tinte,pintar | Rasurarse:10:barba | Platicar:8:chismear | Peinarse:5:peinado
+Algo que la gente hace en el elevador || Ver el celular:28:celular | Ver los números:22:numeros,pisos | Quedarse callado:16:silencio | Verse en el espejo:14:espejo | Saludar:10:saludar | Apretar todos los botones:6:botones
+Algo que pones en la lista del súper || Leche:26:la leche | Huevo:20:huevos | Pan:14:tortillas | Papel de baño:12:papel | Fruta:10:verduras | Jabón:8:detergente | Carne:6:pollo
+
+# ===== obvias con trampa (3) =====
+Algo con lo que puedes escribir además de un lápiz || Pluma:46:bolígrafo,boligrafo | Plumón:18:plumones,marcador | Gis:14:tiza | Crayola:10:crayones | Celular:6:teclado,computadora
+Algo que es dulce (que no sea un dulce) || Miel:28:la miel | Fruta:20:frutas,mango | Pastel:16:postre | Chocolate:14:chocolates | Azúcar:10:azucar | Refresco:8:coca
+Algo que flota (que no sea un barco) || Pelota:24:balon,pelotas | Salvavidas:20:flotador | Madera:14:tronco | Hielo:12:hielos | Patito de hule:12:patito | Corcho:8:corchos
+Algo que se pone en la cabeza (que no sea una gorra) || Sombrero:32:sombreros | Casco:20:cascos | Corona:14:diadema | Lentes:12:lentes de sol | Peluca:10:pelucas | Moño:6:liga,pasador
+Además del pan, algo que se hornea || Pastel:38:pasteles | Galletas:22:galleta | Pizza:16:pizzas | Pollo:10:carne,pavo | Papas:8:papa | Pay:4:pays
+
+# ===== México (3) =====
+Algo que se come en una cocina económica || Sopa:26:sopa de fideo,caldo | Arroz:20:arroz rojo | Guisado:16:guisos,comida corrida | Frijoles:14:frijol | Agua del día:10:agua fresca | Tortillas:8:tortilla
+Algo que se le pone a los esquites || Mayonesa:30:mayo | Chile en polvo:22:chile,chilito | Limón:18:limon | Queso:14:queso | Sal:8:sal
+Una comida que pica mucho || Chile habanero:34:habanero,chiles | Salsa:22:salsa verde,salsa roja | Tacos con salsa:12:tacos | Mole:10:mole | Pozole:8:pozole | Sopa de chipotle:6:chipotle
+Algo que se encuentra en una cantina de antes || Botana:28:botanas | Rocola:20:rockola,musica | Mesas de dominó:16:domino | Mariachis:12:mariachi | Meseros:10:mesero | Tele con futbol:8:futbol
+
+# ===== familia y fiestas (3) =====
+Algo que pasa en la piñata || Le pegan con un palo:30:pegar,palo | Se rompe:22:romper | Caen dulces:18:dulces | Vendan los ojos:12:venda | Se avientan por los dulces:10:empujones | Cantan dale dale dale:4:cantar
+Algo que se hace en un baby shower || Juegos:30:jugar | Abrir regalos:24:regalos | Comer:16:comida,pastel | Adivinar si es niño o niña:14:revelacion,sexo del bebe | Tomar fotos:10:fotos | Dar consejos:6:consejos
+Algo que hacen los papás cuando los hijos llegan tarde || Regañarlos:36:regañar,gritar | Llamarles:22:marcarles,celular | Esperarlos despiertos:16:esperar | Castigarlos:12:castigo | Preocuparse:10:preocupacion | Quitarles el celular:4:celular
+Algo que se sirve en una fiesta mexicana || Tacos:24:taqueada | Pozole:18:pozole | Tamales:14:tamal | Cochinita:14:cochinita pibil | Mole:12:mole | Arroz:8:frijoles
+
+# ===== nostalgia (3) =====
+Un sabor de Boing || Mango:36:mango | Guayaba:24:guayaba | Fresa:14:fresa | Uva:12:uva | Tamarindo:8:tamarindo | Durazno:4:durazno
+Algo que había en los salones de antes || Pizarrón verde:28:pizarron,pizarra | Gises:20:gis | Pupitres de madera:16:pupitres,bancas | Mapas:12:mapa | Bandera:10:bandera | Borrador:6:borrador
+Algo que se compraba en la tiendita de la escuela || Papitas:28:sabritas,papas | Tortas:18:torta | Dulces:14:dulces | Jugos:12:jugo,boing | Chicharrones:10:duros,chicharron | Tostadas:8:tostitos
+Algo que hacías para que el canal de la tele se viera bien || Mover la antena:48:antena,mover la antena | Pegarle a la tele:22:pegarle,golpear | Ponerle papel aluminio:14:aluminio | Cambiar de canal:8:cambiar | Pedirle a alguien que se quede parado:4:quedarse quieto
+
+# ===== gamer, anime e internet (3) =====
+Algo que pasa en Fortnite || Bailar:26:bailes | Construir:22:construccion | Disparar:18:pelear | Saltar del autobús:12:autobus,saltar | Ganar la victoria magistral:10:victoria magistral,ganar | Abrir cofres:8:cofres
+Algo que buscas en Google || Tareas:24:tarea | Recetas:18:receta | Direcciones:14:mapas,como llegar | Síntomas:12:enfermedades | Significados:10:que significa | Videos:8:imagenes
+Algo que hace la gente en WhatsApp || Mandar mensajes:30:mensajes,chatear | Mandar audios:24:audios,notas de voz | Mandar stickers:14:stickers,memes | Hacer llamadas:12:llamar | Ver estados:10:estados | Dejar en visto:6:visto
+Algo que hace un personaje de videojuego || Saltar:32:brincar | Correr:20:correr | Pelear:16:pegar | Recolectar monedas:12:monedas | Subir de nivel:10:nivel | Morir:6:perder vidas
+Un youtuber o creador famoso || Luisito Comunica:26:luisito | Fernanfloo:18:fernanfloo | Juan Guarnizo:12:guarnizo | Mr. Beast:12:mrbeast | Rubius:10:rubius | AuronPlay:8:auron
+Algo que hace la gente para ganar seguidores || Subir fotos:30:fotos | Hacer bailes:20:bailar,tiktoks | Seguir a otros:14:seguir | Hacer retos:12:retos | Hacer sorteos:10:sorteo,giveaway | Comprar seguidores:6:comprar

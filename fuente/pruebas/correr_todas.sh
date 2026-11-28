@@ -1,0 +1,12 @@
+#!/bin/bash
+# Corre todas las pruebas (unos 60 min). Antes: ./servidores.sh  ·  PIN100=<pin del anfitrión> para las que usan el PIN
+cd "$(dirname "$0")"
+for t in tj ta tb1 tc tm ts tv tw tq tx tfin tcmd tlag tsync tsp trace tsave3 tsync2 tf1 tupd tadm tdup tlite tlite2 thud twl tf3 tf4 tsd tfl tfl2 trx tnarrow tshop1 tshop2 tshop3 tshop4 tsolo tsame tredo tme tme2 tcre tme3 told told2 tme4 tfam tdrop taul taul2 tnm tgrp tps tarb tenc; do
+  a=""; [ $t = tj ] && a="1280 720 r"; out=$(timeout 300 python3 $t.py $a 2>&1 | grep -v proxy)
+  rc=$?
+  bad=$(echo "$out" | grep -E "NO PASÓ|Traceback|Error:|FALLA|errores \[[^]]" | head -3)
+  if [ -n "$bad" ]; then echo "== $t: FALLA"; echo "$bad"; echo "$out" | tail -4; else echo "== $t: ok"; fi
+done
+out=$(timeout 300 python3 thud.py celulares 2>&1 | grep -v proxy); bad=$(echo "$out" | grep -E "NO PASÓ|Traceback|errores \[[^]]" | head -3); if [ -n "$bad" ]; then echo "== thud-cel: FALLA"; echo "$bad"; else echo "== thud-cel: ok"; fi
+out=$(timeout 300 python3 tapp.py 2>&1 | grep -v proxy); bad=$(echo "$out" | grep -iE "NO PASÓ|Traceback|FALLA|errores \[[^]]" | head -3); if [ -n "$bad" ]; then echo "== tapp: FALLA"; echo "$bad"; else echo "== tapp: ok"; fi
+echo FIN
