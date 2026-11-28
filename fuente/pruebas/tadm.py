@@ -1,7 +1,8 @@
 import os,sys
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(os.path.join(HERE,'..','..'))+'/';sys.path.insert(0,HERE)
 CHROME={'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else {}
-PIN=os.environ.get('PIN100','')
+from pinprueba import PIN,CRE
+import pinprueba
 import asyncio,sys
 from playwright.async_api import async_playwright
 from tapp import until as _u,hit
@@ -29,7 +30,7 @@ async def main():
         k1=await S.evaluate('[...document.querySelectorAll("#pinpad .pin-k")].map(b=>b.dataset.d).join("")')
         await S.click('#pinx'); await S.click('#admk'); k2=await S.evaluate('[...document.querySelectorAll("#pinpad .pin-k")].map(b=>b.dataset.d).join("")')
         await pin(S,PIN); await until(S,'__bt.AD.ok',6000)
-        print('PIN bueno → anfitrión ✓ | teclado revuelto cada vez:',k1!=k2,'| en el código no está el PIN:', PIN not in open(ROOT+'app.js').read() and PIN not in open(ROOT+'juego.html').read())
+        print('PIN bueno → anfitrión ✓ | teclado revuelto cada vez:',k1!=k2,'| el juego publicado no acepta el PIN de prueba:', pinprueba.ADM_T not in open(ROOT+'app.js').read() and pinprueba.ADM_T not in open(ROOT+'juego.html').read())
         await g.wait_for_timeout(1700); print('pantalla limpia:',await g.evaluate('document.body.classList.contains("admon")'),'| botón empezar oculto:',await g.evaluate('getComputedStyle(document.querySelector("#lobok")).display==="none"'),'| letrero:',await g.evaluate('document.querySelector("#admb").innerText'))
         await S.click('#admt'); await S.wait_for_timeout(400); await S.click('.adm-tabs [data-tab="a"]'); await adm(S,'[data-c="cfg"][data-k="wheel"][data-v="0"]')
         print('ruleta desde el panel:',await g.evaluate('__j.CFG.wheel'))

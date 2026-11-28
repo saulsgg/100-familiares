@@ -1,7 +1,7 @@
 import os,sys
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(os.path.join(HERE,'..','..'))+'/';sys.path.insert(0,HERE)
 CHROME={'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else {}
-PIN=os.environ.get('PIN100','')
+from pinprueba import PIN,CRE
 import asyncio,sys
 from playwright.async_api import async_playwright
 from tapp import until as _u,hit

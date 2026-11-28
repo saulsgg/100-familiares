@@ -9,7 +9,10 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 - **Nada de datos personales** en el repo ni en el juego: ni nombres reales, ni ciudad, ni usuarios de cuentas.
   El repo es **público**. Si una herramienta pone algo personal (por ejemplo un subdominio), avisa antes de usarlo.
 - El **PIN del anfitrión** y el **código del creador** solo existen como hash (`ADM_KH` en `fuente/juego/j_adm.js`,
-  `CRE_KH` en `app.js`). Nunca los escribas en claro en ningún archivo. Las pruebas leen el PIN de la variable `PIN100`.
+  `CRE_KH` en `app.js`). Nunca los escribas en claro en ningún archivo (tampoco en las pruebas) y **no le pidas el PIN al dueño**.
+  Las pruebas usan un PIN y un código **inventados** (`fuente/pruebas/pinprueba.py`): al abrir el navegador de prueba,
+  Playwright cambia `ADM_KH` y `CRE_KH` por las huellas de prueba cuando carga `app.js` y `juego.html`. Los archivos del
+  repo no se tocan: el juego publicado sigue aceptando solo el PIN real.
 - **Commits**: autor `100 Familiares <saulsgg@users.noreply.github.com>`, mensaje corto en español,
   **sin** líneas `Co-Authored-By` ni menciones de IA.
   `git -c user.name="100 Familiares" -c user.email="saulsgg@users.noreply.github.com" commit -m "vNN: …"`
@@ -43,9 +46,12 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 1. Cambia fuentes. Si tocaste preguntas: `python3 fuente/juego/merge.py`.
 2. Arma: `python3 fuente/juego/build.py` (escribe `juego.html` y `ver.html` en la raíz).
 3. Pruebas (Python + Playwright + Chrome; node para el servidor de mensajes de prueba):
-   - Una vez: `pip install playwright` y `(cd fuente/pruebas/broker && npm install)`.
+   - Una vez: `pip install playwright==<la versión del Playwright de node que ya trae la máquina>` (para usar su Chrome)
+     y `(cd fuente/pruebas/broker && npm install)`.
    - `fuente/pruebas/servidores.sh` (página en 127.0.0.1:8790 y mensajes en 8883).
-   - Una prueba: `PIN100=<pin> CHROME=<ruta de chrome, opcional> python3 fuente/pruebas/tf4.py`.
+   - Una prueba: `CHROME=<ruta de chrome, opcional> python3 fuente/pruebas/tf4.py`. No hace falta ningún PIN: cada prueba
+     hace `from pinprueba import PIN,CRE` (PIN y código de prueba) y con eso todos sus navegadores ya traen el cambio.
+     Las pruebas nuevas deben empezar igual.
      Falla si imprime `NO PASÓ`, `MAL`, `Traceback` o `errores [...]` con algo dentro.
    - Todas (~60 min): `fuente/pruebas/correr_todas.sh`.
    - Las de servidor propio (`tacc`, `tcf`, `tcf2`): `cd servidor && npx wrangler dev --port 8787` y las pruebas

@@ -1,7 +1,7 @@
 import os,sys
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(os.path.join(HERE,'..','..'))+'/';sys.path.insert(0,HERE)
 CHROME={'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else {}
-PIN=os.environ.get('PIN100','')
+from pinprueba import PIN,CRE
 import asyncio,sys,json
 from playwright.async_api import async_playwright
 from tapp import until as _u,hit
@@ -18,9 +18,9 @@ async def main():
         await A.click('#v-home [data-prof]'); await A.wait_for_timeout(300)
         for i in range(5): await A.click('#proft')
         await until(A,'!!document.querySelector("#crepin")',3000); await A.fill('#crepin',PIN); await A.click('#creok'); await A.wait_for_timeout(600)
-        print('el PIN ya no sirve → creador:',await A.evaluate('__shop.PF.cre'))
+        print('el PIN de anfitrión no sirve como código → creador:',await A.evaluate('__shop.PF.cre'))
         for i in range(5): await A.click('#proft')
-        await A.fill('#crepin','Guitarra Coco Trueno 45'); await A.click('#creok'); await until(A,'__shop.PF.cre===1',8000); await A.wait_for_timeout(900)
+        await A.fill('#crepin',CRE); await A.click('#creok'); await until(A,'__shop.PF.cre===1',8000); await A.wait_for_timeout(900)
         print('equipado:',await A.evaluate('JSON.stringify(__shop.PF.eq)')); print('tarjeta:',await A.text_content('#unlr'),'/',await A.text_content('#unln'))
         await A.screenshot(path='cre_unl.png'); await A.wait_for_timeout(4500)
         try: await A.click('#unlok')
