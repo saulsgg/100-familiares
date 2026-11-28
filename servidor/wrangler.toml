@@ -1,0 +1,15 @@
+name = "cien-familiares"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[[durable_objects.bindings]]
+name = "RELEVO"
+class_name = "Relevo"
+
+[[durable_objects.bindings]]
+name = "CUENTAS"
+class_name = "Cuentas"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Relevo", "Cuentas"]

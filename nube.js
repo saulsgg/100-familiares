@@ -3,7 +3,7 @@
    (el servidor se queda con el último) y lee la de los demás. Todo va cifrado con la clave del grupo: sin la
    clave nadie puede leer los nombres. Si un servidor borra algo, cada aparato vuelve a subir lo que tiene. */
 const NUBE={cs:[],sp:{},up:0,ok:0,at:0};
-const nubeBrokers=()=>typeof BROKERS!=='undefined'?BROKERS:/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?['ws://127.0.0.1:8883/mqtt']:['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const nubeBrokers=()=>typeof BROKERS!=='undefined'?BROKERS:/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?(CFLOCAL?['cf:ws://127.0.0.1:8787/mq']:['ws://127.0.0.1:8883/mqtt']):(CFURL?['cf:'+CFURL]:[]).concat(['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt']);
 const nubeB64=u=>{let s='';for(let i=0;i<u.length;i+=4096)s+=String.fromCharCode.apply(null,u.subarray(i,i+4096));return btoa(s)};
 const nubeU8=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
 async function nubeHex(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -14,7 +14,7 @@ async function nubeDec(key,t){const u=nubeU8(t);return JSON.parse(new TextDecode
 const nubeTopic=(S,slot)=>'fam100dijeron/nube/'+S.tid+'/'+slot;
 function nubeConnect(){if(NUBE.cs.length||typeof Paho==='undefined')return;
   nubeBrokers().forEach((u,i)=>{const B={u,i,c:null,up:false,wait:2000};NUBE.cs.push(B);
-    const go=()=>{let c;try{c=new Paho.Client(u,'n'+Math.random().toString(36).slice(2,10))}catch(e){return}B.c=c;
+    const go=()=>{let c;try{c=mqClient(u,'n'+Math.random().toString(36).slice(2,10))}catch(e){return}B.c=c;
       c.onMessageArrived=m=>{try{nubeIn(m.destinationName,m.payloadString)}catch(e){}};
       c.onConnectionLost=()=>{B.up=false;nubeCount();setTimeout(go,B.wait=Math.min(B.wait*2,60000))};
       try{c.connect({timeout:8,keepAliveInterval:50,cleanSession:true,mqttVersion:4,useSSL:/^wss/.test(u),
@@ -56,7 +56,7 @@ let PSY=psLS.get('bt-psync',null);if(!(PSY&&nubeValid(PSY.m||'')&&PSY.own))PSY=n
 function psCur(){const c=psLS.get('bt-psync',null);if(c&&PSY&&c.m===PSY.m&&c.dev===PSY.dev&&c.own){PSY.own=c.own;PSY.oth=psO(c.oth)}}
 const psStore=()=>psLS.set('bt-psync',{m:PSY.m,dev:PSY.dev,own:PSY.own,oth:PSY.oth});
 let PSH=null;
-function psNew(code,p,av,keep){const own={c:{},coin:0,lt:Date.now(),u:psLS.get('bt-uid','')};PSSETS.forEach(k=>own[k]={});
+function psNew(code,p,av,keep){const own={c:{},coin:0,lt:Date.now(),u:psLS.get('bt-uid',''),ak:(psLS.get('bt-acct',{})||{}).k||''};PSSETS.forEach(k=>own[k]={});
   if(keep){own.c=Object.assign({},psO(p.c));own.coin=+p.coin||0;PSSETS.forEach(k=>own[k]=Object.assign({},psO(p[k])));own.best=p.best;own.eq=p.eq;own.nm=p.nm||'';own.av=av||'';own.t=Date.now();own.cre=p.cre?1:0;own.day=p.day||''}
   PSY={m:code,dev:Math.random().toString(36).slice(2,10),own,last:psSnap(p,av),oth:{}};psStore()}
 /* después de cambiar algo en este aparato: se anota en su parte y se sube */
@@ -75,6 +75,7 @@ function psMerge(p,av){if(!PSY)return null;psCur();const L=[PSY.own].concat(Obje
   const day=L.reduce((a,o)=>(o.day||'')>a?o.day:a,'');if(day)p.day=day;
   if(lw){if(lw.eq)p.eq=typeof eqClean==='function'?eqClean(lw.eq):lw.eq;if(typeof lw.nm==='string'&&lw.nm)p.nm=lw.nm;if(lw.av)av=lw.av}
   if(first&&typeof first.u==='string'&&first.u&&psLS.get('bt-uid','')!==first.u)psLS.set('bt-uid',first.u);
+  if(first&&typeof first.ak==='string'&&first.ak.length>=20){const ac=psLS.get('bt-acct',{})||{};if(ac.k!==first.ak){ac.k=first.ak;psLS.set('bt-acct',ac)}}
   PSY.last=psSnap(p,av);psStore();return{p,av}}
 /* conectarse: hooks = {get:()=>perfil, av:()=>animalito, put:(perfil,animalito)=>guardar sin volver a subir, changed:()=>redibujar} */
 async function psStart(h){PSH=h;if(!PSY)return;if(!PSY.last)PSY.last=psSnap(h.get(),h.av());try{await nubeJoin('perfil',PSY.m+'|perfil','p_'+PSY.dev,(slot,d)=>{if(!/^p_[a-z0-9]{6,12}$/.test(slot)||slot==='p_'+PSY.dev)return;psCur();PSY.oth[slot]=d;psStore();

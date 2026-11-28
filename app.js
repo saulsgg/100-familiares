@@ -17,7 +17,7 @@ const losN=(t,cap)=>{const n=NAMES[t];return /^(los|las|el|la)\s/i.test(n)?n:(ca
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 /* servidores públicos de mensajes; si uno falla, se usa el siguiente */
-const BROKERS=LOCAL?['ws://127.0.0.1:8883/mqtt']:['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const BROKERS=LOCAL?(CFLOCAL?['cf:ws://127.0.0.1:8787/mq']:['ws://127.0.0.1:8883/mqtt']):(CFURL?['cf:'+CFURL]:[]).concat(['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt']);
 const NS='fam100dijeron/v1/';
 const sec=ms=>(Math.max(0,ms)/1000).toFixed(2)+' s';
 const yaWait=()=>{const r=Math.random();return r<.3?600+Math.random()*700:r<.7?1600+Math.random()*1400:3300+Math.random()*2200};
@@ -36,7 +36,7 @@ function Net(o){
     pub(t,m,q,ret){if(!N.up||!N.c)return false;try{N.c.send(t,JSON.stringify(m),q||0,!!ret);return true}catch(e){return false}},
     close(){N.closed=true;N.up=false;try{N.c&&N.c.isConnected()&&N.c.disconnect()}catch(e){}}};
   function go(){if(N.closed)return;const uri=BROKERS[N.bi%BROKERS.length];let c;
-    try{c=new Paho.Client(uri,(o.id+'-'+Math.random().toString(36).slice(2,8)).slice(0,23))}catch(e){fail();return}
+    try{c=mqClient(uri,(o.id+'-'+Math.random().toString(36).slice(2,8)).slice(0,23))}catch(e){fail();return}
     N.c=c;N.note('conectando…');
     c.onMessageArrived=msg=>{if(N.c!==c)return;let m;try{m=JSON.parse(msg.payloadString)}catch(e){return}if(m&&typeof m==='object')o.onMsg(msg.destinationName,m)};
     /* si se cae seguido justo después de conectarse, ese servidor anda mal: se prueba otro */
@@ -71,7 +71,7 @@ const KIND={casa:'directo por Wi-Fi',internet:'directo por internet',relevo:'por
 /* busca el servidor de mensajes que responde más rápido desde aquí */
 function fastestBroker(){if(BROKERS.length<2)return Promise.resolve(0);return new Promise(ok=>{let done=false;const cs=[];
   const fin=i=>{if(done)return;done=true;ok(i);cs.forEach(c=>{try{c.isConnected()&&c.disconnect()}catch(e){}})};
-  BROKERS.forEach((u,i)=>{try{const c=new Paho.Client(u,'t'+Math.random().toString(36).slice(2,10));cs.push(c);c.connect({timeout:5,keepAliveInterval:30,cleanSession:true,mqttVersion:4,useSSL:u.startsWith('wss'),onSuccess:()=>{if(i===BROKERS.length-1)later(1500,()=>fin(i));else fin(i)},onFailure:()=>{}})}catch(e){}});
+  BROKERS.forEach((u,i)=>{try{const c=mqClient(u,'t'+Math.random().toString(36).slice(2,10));cs.push(c);c.connect({timeout:5,keepAliveInterval:30,cleanSession:true,mqttVersion:4,useSSL:u.startsWith('wss'),onSuccess:()=>{if(i===BROKERS.length-1)later(1500,()=>fin(i));else fin(i)},onFailure:()=>{}})}catch(e){}});
   later(5500,()=>fin(LS.get('bt-bi',0)))})}
 
 /* ===================== SONIDO ===================== */
@@ -299,6 +299,8 @@ function playMsg(topic,m){
   if(m.t==='askresume'){askResume(m.a,+m.sec,+m.end);return}
   if(m.t==='chat'){if(m.on)chatOpen(m);else chatClose(m);return}
   if(m.t==='pe'){onPe(m);return}
+  if(m.t==='enc'){encShow(m);return}
+  if(ENCID!=null&&/^(arm|ask|wspin|view|fl|ev|chat|cancel|res|fin)$/.test(m.t)){const d=$('#encb');if(d)d.hidden=true;ENCID=null}
   if(m.t==='arb'){arbShow(m);return}
   if(m.t==='arbx'){if(ARBID===m.id){ARBID='';$('#arbm')&&($('#arbm').hidden=true)}return}
   if(m.t==='phk'){phxGot(m.pk);return}
@@ -311,7 +313,7 @@ function playMsg(topic,m){
   if(m.t==='chtyp'){if(m.id===CH.id&&m.uid!==P.uid)CH.ty[m.uid]={name:String(m.name||''),at:performance.now()};return}
   if(m.t==='chclaim'){if(m.id===CH.id){CH.claim={u:m.uid,name:String(m.name||'')};chatClaimDraw();if(m.uid===P.uid)vib([30,30,60])}return}
   if(m.t==='chatclk'){if(m.id===CH.id){chatClk(m.end||null,+m.sec||0);$('#chatok').hidden=CH.kind==='robo'&&!CH.end;if(!$('#chat').classList.contains('min'))chatOpenSub();if(CH.end){vib([60,40,60]);sf('cmd',.8);chatMin(false)}}return}
-  if(m.t==='ren'){const v=nmCheck(m.n);if(!v[0]){nmSet(v[1],1);toast(`El anfitrión te cambió el nombre a «${v[1]}»`)}return}
+  if(m.t==='ren'){const v=nmCheck(m.n);if(!v[0])nmClaim(v[1]).then(r=>{if(r){toast(`El anfitrión te quiso poner «${v[1]}», pero ese nombre ya es de alguien más.`);meSend();return}nmSet(v[1],1);toast(`El anfitrión te cambió el nombre a «${v[1]}»`)});return}
   if(m.t==='kick'){playStop();toast('La pantalla del juego te sacó de la sala.');return}
   if(m.t==='ask'){showAsk(m);return}if(m.t==='asked'||m.t==='judged'||m.t==='close'||m.t==='lock'){askMsg(m);return}
   if(m.t==='arm'){hideAsk();arm(m)}else if(m.t==='res')onRes(m);else if(m.t==='cancel'){clearPT();P.phase='idle';hideRes();showPad();padState('idle','Esperen la siguiente ronda','')}}
@@ -617,9 +619,10 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',()=>{ac();loadSounds();con
   $('#modes').hidden=true;$('#joinf').hidden=false;($('#code').value&&!PF.nm?$('#pname'):$('#code')).focus()}));
 $('#code').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4)});
 let LINKBI=-1;
-$('#joinf').addEventListener('submit',e=>{e.preventDefault();const code=$('#code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+$('#joinf').addEventListener('submit',async e=>{e.preventDefault();const code=$('#code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(code.length!==4){$('#joinerr').textContent='El código tiene 4 letras o números.';return}
-  if(!PF.nm){const v=nmCheck($('#pname').value);if(v[0]){$('#joinerr').textContent=v[0];$('#pname').focus();return}nmSet(v[1],1)}const name=PF.nm;$('#joinerr').textContent='';
+  if(!PF.nm){const v=nmCheck($('#pname').value);if(v[0]){$('#joinerr').textContent=v[0];$('#pname').focus();return}
+    const r=await nmClaim(v[1]);if(r){$('#joinerr').textContent=r;$('#pname').focus();return}nmSet(v[1],1)}const name=PF.nm;$('#joinerr').textContent='';
   /* ¿este mismo aparato es la pantalla de esa partida? (cambiarse de app la congela) */
   const al=LS.get('j-alive',null);if(!SAMEOK&&al&&al.code===code&&Date.now()-al.ts<432e5){$('#samehost').hidden=false;$('#samehost').scrollIntoView({block:'nearest'});return}
   ac();loadSounds();playStart(code,name,LINKBI)});
@@ -1056,15 +1059,16 @@ window.__shop={PF,coinAdd,shopDraw,bkMake,bkRead,COIN};
 /* ===================== cambiar tu nombre desde el perfil ===================== */
 $('#nmchg').addEventListener('click',()=>{$('#nmform').hidden=false;$('#nmchg').hidden=true;$('#nmin').value='';$('#nmerr').textContent=PF.nm?`Cuesta ${NMPRICE} 🪙 · tienes ${PF.coin||0}`:'La primera vez es gratis';$('#nmin').focus()});
 $('#nmcan').addEventListener('click',()=>{$('#nmform').hidden=true;$('#nmchg').hidden=false});
-$('#nmform').addEventListener('submit',e=>{e.preventDefault();const v=nmCheck($('#nmin').value);if(v[0]){$('#nmerr').textContent=v[0];return}
+$('#nmform').addEventListener('submit',async e=>{e.preventDefault();const v=nmCheck($('#nmin').value);if(v[0]){$('#nmerr').textContent=v[0];return}
   if(v[1]===PF.nm){$('#nmerr').textContent='Ya te llamas así.';return}const pay=PF.nm?NMPRICE:0;
   if((PF.coin||0)<pay){$('#nmerr').textContent=`Te faltan ${pay-(PF.coin||0)} fichas.`;return}
   const b=$('#nmok');if(pay&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=`¿Pagar ${pay} 🪙? Toca otra vez`;later(3500,()=>{b.dataset.sure='';b.textContent='Cambiar'});return}b.dataset.sure='';b.textContent='Cambiar';
+  b.disabled=true;const er=await nmClaim(v[1]);b.disabled=false;if(er){$('#nmerr').textContent=er;return}
   if(pay){PF.coin-=pay;coinDraw()}nmSet(v[1]);$('#nmform').hidden=true;$('#nmchg').hidden=false;sf('rec',.7);toast(`¡Listo! Ahora te llamas «${v[1]}»`)});
 
 /* ===================== el mismo perfil en varios aparatos (nube.js) ===================== */
 const PSHOOK={get:()=>PF,av:()=>P.av,put:(p,av)=>{LS.set('bt-prof',PF);if(av&&AVM[av]&&av!==P.av){P.av=av;LS.set('bt-myav',av)}},
-  changed:()=>{P.name=PF.nm;coinDraw();nmDraw();try{drawMe()}catch(e){}if(!$('#prof').hidden)profDraw();if(MODE==='play')meSend()}};
+  changed:()=>{P.name=PF.nm;try{const a=LS.get('bt-acct',null);if(a&&a.k)ACC.k=a.k;P.uid=LS.get('bt-uid',P.uid)}catch(e){}coinDraw();nmDraw();try{drawMe()}catch(e){}if(!$('#prof').hidden)profDraw();if(MODE==='play')meSend()}};
 psStart(PSHOOK);
 function psBox(html){const b=$('#psbox');b.hidden=false;b.innerHTML=html}
 $('#psmk').addEventListener('click',()=>{if(!PSY){psNew(nubeCode(),PF,P.av,true);psStart(PSHOOK)}const n=Object.keys(PSY.oth||{}).length;
@@ -1077,5 +1081,39 @@ let ARBID='';function arbShow(m){if(typeof m.id!=='string')return;let d=$('#arbm
     d.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!ARBID)return;psend({t:'arbv',id:ARBID,v:b.dataset.v==='1'?1:0},1);ARBID='';d.hidden=true;vib(20);toast('¡Listo, ya votaste!')})}
   ARBID=m.id;d.innerHTML=`<div class="arbm-in"><b>🧑‍⚖️ ¿Cuenta?</b><p>«${esc(String(m.txt||''))}» como <em>«${esc(String(m.ans||''))}»</em></p><small>${m.adm?'Eres el admin: tú decides.':'Vota. El admin tiene la última palabra.'}</small><div><button type="button" class="big" data-v="1">✅ Sí cuenta</button><button type="button" class="ghost" data-v="0">❌ No cuenta</button></div></div>`;
   d.hidden=false;sf('peg',.5);vib([40,30,40]);later(12500,()=>{if(ARBID===m.id){ARBID='';d.hidden=true}})}
+/* ===================== CUENTA: nombre único, PIN y entrar desde otro aparato (servidor propio) ===================== */
+const CFAPI=CFURL?CFURL.replace(/^wss:/,'https:').replace(/\/mq$/,''):CFLOCAL?'http://127.0.0.1:8787':'';
+const ACC=(a=>{a=a&&typeof a==='object'?a:{};if(typeof a.k!=='string'||a.k.length<20)a.k=Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(36)).join('').slice(0,32);return a})(LS.get('bt-acct',null));LS.set('bt-acct',ACC);
+async function accPost(a,b){if(!CFAPI)return{e:'off'};try{const r=await fetch(CFAPI+'/cuenta/'+a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({uid:P.uid,k:ACC.k},b||{}))});return await r.json()}catch(e){return{e:'red'}}}
+/* apartar un nombre: regresa el error para mostrar, o '' si se puede usar (sin servidor o sin internet, se deja) */
+async function nmClaim(n){const r=await accPost('nombre',{n});if(r.e==='ocupado')return'Ese nombre ya lo tiene alguien más. Escoge otro.';if(r.ok){ACC.nm=r.n;LS.set('bt-acct',ACC)}return''}
+/* los nombres que ya estaban de antes se apartan solos; si alguien lo apartó primero, toca escoger otro */
+later(3000,async()=>{if(!PF.nm||ACC.nm===PF.nm)return;const e=await nmClaim(PF.nm);if(e){PF.nm='';P.name='';pfSave();nmDraw();toast('Tu nombre ya lo había apartado alguien más: escoge otro cuando entres.')}});
+const devName=()=>{const u=navigator.userAgent;return(/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iPhone':/Windows/.test(u)?'Compu Windows':/Mac/.test(u)?'Mac':'Aparato')+' · '+(/Edg\//.test(u)?'Edge':/Chrome/.test(u)?'Chrome':/Firefox/.test(u)?'Firefox':/Safari/.test(u)?'Safari':'navegador')};
+function accBox(h){const b=$('#accbox');b.hidden=false;b.innerHTML=h}
+$('#accpin').addEventListener('click',()=>{if(!CFAPI){toast('Esto se activa cuando el servidor propio esté listo.');return}
+  accBox(`<form id="accpf" autocomplete="off"><input id="accpi" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN de 4 a 6 números"><button class="ghost sm" type="submit">Guardar PIN</button></form><small>Con tu nombre y este PIN entras a tu cuenta desde otro aparato (y aquí lo apruebas).</small><p class="err" id="accerr"></p>`);
+  $('#accpf').addEventListener('submit',async e=>{e.preventDefault();const pin=$('#accpi').value.trim();if(!/^\d{4,6}$/.test(pin)){$('#accerr').textContent='Son de 4 a 6 números.';return}
+    if(!PF.nm){$('#accerr').textContent='Primero ponte nombre.';return}if(!PSY){psNew(nubeCode(),PF,P.av,true);psStart(PSHOOK)}
+    const r=await accPost('pin',{pin,m:PSY.m});if(!r.ok){$('#accerr').textContent=r.e==='red'?'Sin internet, intenta otra vez.':'No se pudo guardar.';return}ACC.pin=1;LS.set('bt-acct',ACC);accBox('<p>✔ PIN guardado. Para entrar desde otro aparato: «Entrar a mi cuenta» con tu nombre y PIN, y aquí te va a preguntar si lo dejas.</p>');sf('rec',.6)})});
+$('#accin').addEventListener('click',()=>{if(!CFAPI){toast('Esto se activa cuando el servidor propio esté listo.');return}
+  accBox(`<form id="accif" autocomplete="off"><input id="accin1" maxlength="14" placeholder="Tu nombre"><input id="accin2" inputmode="numeric" maxlength="6" placeholder="Tu PIN"><button class="ghost sm" type="submit">Entrar</button></form><small>Lo que hay en este aparato se junta con tu cuenta.</small><p class="err" id="accerr"></p>`);
+  $('#accif').addEventListener('submit',async e=>{e.preventDefault();const r=await accPost('entrar',{n:$('#accin1').value,pin:$('#accin2').value.trim(),d:devName()});
+    if(!r.ok){$('#accerr').textContent=r.e==='nadie'?'No hay ninguna cuenta con ese nombre.':r.e==='sinpin'?'Esa cuenta no tiene PIN todavía.':r.e==='pinmal'?`PIN incorrecto (te quedan ${r.q} intentos).`:r.e==='bloqueado'?`Muchos intentos: espera ${Math.ceil(r.s/60)} min.`:'Sin internet, intenta otra vez.';return}
+    accBox('<p>📲 Ahora abre el juego en tu otro aparato y <b>aprueba la entrada</b>. Aquí espero…</p>');const t0=Date.now();
+    const poll=async()=>{if(Date.now()-t0>10*60000){accBox('<p>Se acabó el tiempo. Vuelve a intentarlo.</p>');return}try{const q=await (await fetch(CFAPI+'/cuenta/estado?r='+encodeURIComponent(r.r))).json();
+        if(q.espera){later(3000,poll);return}if(!q.ok){accBox('<p>No te dejaron entrar.</p>');return}
+        LS.set('bt-uid',q.uid);P.uid=q.uid;if(q.k){ACC.k=q.k}ACC.pin=1;LS.set('bt-acct',ACC);psLink(q.m);accBox('<p>✔ ¡Listo! Ya estás en tu cuenta; en unos segundos se junta todo.</p>');sf('rec',.7)}catch(e){later(4000,poll)}};poll()})});
+/* tus otros aparatos preguntan si alguien quiere entrar */
+let ACCQ='';async function accWatch(){if(!CFAPI||!ACC.pin||document.visibilityState!=='visible')return;const r=await accPost('pendientes');if(!r.q||!r.q.length||ACCQ===r.q[0].r)return;const q=r.q[0];ACCQ=q.r;
+  let d=$('#accq');if(!d){d=document.createElement('div');d.id='accq';d.className='arbm';document.body.appendChild(d)}
+  d.innerHTML=`<div class="arbm-in"><b>📲 ¿Dejas entrar a este aparato?</b><p>${esc(q.d)} quiere entrar a tu cuenta.</p><small>Si no fuiste tú, toca «No».</small><div><button type="button" class="big" data-ay="1">✅ Sí, soy yo</button><button type="button" class="ghost" data-ay="0">❌ No</button></div></div>`;d.hidden=false;vib([60,40,60]);sf('peg',.6);
+  d.onclick=async e=>{const b=e.target.closest('[data-ay]');if(!b)return;d.hidden=true;await accPost('aprobar',{r:q.r,si:b.dataset.ay==='1'});toast(b.dataset.ay==='1'?'Listo, ya puede entrar.':'No lo dejaste entrar.')}}
+window.__acc={nmClaim,nmSet,accWatch,ACC};setInterval(accWatch,20000);later(4000,accWatch);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')accWatch()});
+/* ===================== encuesta mientras esperas en la sala ===================== */
+let ENCID=null;function encShow(m){if(typeof m.q!=='string'||!Number.isInteger(m.id))return;let d=$('#encb');if(!d){d=document.createElement('form');d.id='encb';d.className='encb';d.autocomplete='off';document.body.appendChild(d);
+    d.addEventListener('submit',e=>{e.preventDefault();const a=$('#enci').value.trim();if(a.length<2){$('#enci').focus();return}psend({t:'encr',id:ENCID,a:a.slice(0,30)},1);d.hidden=true;ENCID=null;toast('¡Gracias! Tu respuesta es secreta.');sf('rec',.5)});
+    d.addEventListener('click',e=>{if(e.target.closest('[data-es]')){psend({t:'encr',id:ENCID,skip:1},1);d.hidden=true;ENCID=null}})}
+  ENCID=m.id;d.innerHTML=`<b>📋 Encuesta rápida <small>(nadie ve quién contestó qué)</small></b><p>${esc(m.q)}</p><div><input id="enci" maxlength="30" placeholder="Lo primero que se te ocurra" enterkeyhint="send"><button type="submit" class="ghost sm">Mandar</button></div><button type="button" class="encx" data-es="1">Saltar</button>`;d.hidden=false;sf('pa',.4)}
 window.__bt={H,P,WP,UPD,updCheck,AD};
 }
