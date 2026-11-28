@@ -1,7 +1,7 @@
 /* ===================== cliente del servidor propio (Cloudflare) =====================
    Se usa igual que el cliente de los servidores públicos (Paho), así el resto del juego no cambia.
    Los temas y mensajes son los mismos; solo cambia por dónde viajan (más cerca y más rápido). */
-const CFURL='';
+const CFURL='wss://cien-familiares.100familiares.workers.dev/mq';
 function CFClient(url,id){this.url=url;this.id=id;this.ws=null;this.up=false;this.cbs=new Map();this.n=0;this.onMessageArrived=null;this.onConnectionLost=null}
 CFClient.prototype.connect=function(o){const self=this;let done=false;o=o||{};
   try{this.ws=new WebSocket(this.url)}catch(e){setTimeout(()=>o.onFailure&&o.onFailure({errorCode:-1,errorMessage:'no abrió'}),0);return}
