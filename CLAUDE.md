@@ -110,9 +110,10 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 ## Pendiente para el rediseño (punto 4)
 Dibujos provisionales que se rehacen bien al final (funcionan, pero el arte es sencillo):
 - **Kaiju del set de temporada** (`aus-kaiju`, letras `kaiju`, `bu_kaiju`, `ce_kaiju` y el animalito secreto `kaiju`):
-  el dueño mandó como referencia un kaiju rechoncho y simpático, de escamas oscuras, con espinas de cristal que brillan
-  y la panza clara. Esa imagen se parece a **Godzilla** (personaje con dueño): tomar solo la idea general (kaiju
-  rechoncho y tierno con espinas de cristal que brillan) y hacerlo **original** — otros colores (nada de negro con
-  espinas azules y panza crema), otra forma de espinas y de cara — para que no se confunda.
+  el dueño mandó una imagen de referencia (kaiju rechoncho y simpático, de pie con los brazos abiertos, escamas,
+  **picos de cristal que brillan** en la espalda y la cola, panza clara y **rugiendo**). Úsala como referencia de
+  **estilo y vibra**, lo más parecido posible en **tamaño, pose, picos que brillan y rugido**, pero **cambiando colores y
+  cabeza** para que no se confunda con **Godzilla** (personaje con dueño): nada de negro con picos azules y panza crema,
+  y una cabeza/cara claramente distinta. **Mandarle 2 o 3 opciones** en imagen para que escoja.
 - **Chispita** (animalito mítico del logro «Travieso»): ayudante travieso original, sin parecerse a los Minions.
 - **Caballo «Daitaku Helios»**: colores parecidos a los de la corredora del anime, diseño propio (sin copiar el personaje).
