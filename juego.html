@@ -1610,6 +1610,22 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .j-say.w-rayo #saytx .l2-c,.wrp.w-rayo .l2-c{color:#ffd0d8;text-shadow:0 0 6px #ff2b4d,0 0 16px #b3122e;animation:wrRayo 1.6s steps(1) infinite}
 @keyframes wrRayo{0%,80%,88%{filter:none}84%,92%{filter:brightness(2.2)}}
 .lite .j-say.w-rayo #saytx .l2-c,.lite .wrp.w-rayo .l2-c{animation:none}
+/* ===================== SET DE TEMPORADA «KAIJU VOLCÁN» (diseño propio: magma naranja y relámpagos morados) ===================== */
+.aus-kaiju{position:relative;isolation:isolate;box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75);animation:ausKai 1.8s steps(1) infinite}
+@keyframes ausKai{0%,70%{box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75)}72%{box-shadow:0 0 0 4px #e9d5ff,0 0 26px #a855f7,0 0 46px #a855f7}76%{box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75)}79%{box-shadow:0 0 0 4px #fff,0 0 30px #c084fc,0 0 50px #7c3aed}}
+.aus-kaiju::before{content:'';position:absolute;top:-7px;right:-7px;bottom:-7px;left:-7px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(#ff6b1a 0 8deg,#2a1033 8deg 20deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);animation:kaiSpin 7s linear infinite}
+@keyframes kaiSpin{to{transform:rotate(-1turn)}}
+.aus-kaiju::after{content:'🌋';position:absolute;right:-7px;top:-9px;font-size:15px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.prof-dot.aus-kaiju::after{display:none}
+.j-say.w-kaiju #saytx .l2-c,.wrp.w-kaiju .l2-c{color:#f5e9ff;text-shadow:0 0 4px #fff,0 0 10px #a855f7,0 0 20px #7c3aed,0 2px 0 #ff6b1a;animation:wrKai 2.2s steps(1) infinite}
+.j-say.w-kaiju #saytx .l2-c:nth-child(3n+2),.wrp.w-kaiju .l2-c:nth-child(3n+2){animation-delay:-.7s}.j-say.w-kaiju #saytx .l2-c:nth-child(3n),.wrp.w-kaiju .l2-c:nth-child(3n){animation-delay:-1.4s}
+@keyframes wrKai{0%,82%,90%{filter:none}86%,94%{filter:brightness(2) drop-shadow(0 0 6px #c084fc)}}
+.chat-m .bub.bu-kaiju p,.shop-bu.bu-kaiju p{background:linear-gradient(160deg,transparent 46%,rgba(255,107,26,.55) 48%,transparent 52%),linear-gradient(20deg,transparent 60%,rgba(255,107,26,.45) 62%,transparent 65%),#23122e;color:#ffe7d1;box-shadow:inset 0 0 0 2px #ff6b1a,0 0 12px rgba(168,85,247,.7)}
+.chat-m .bub.bu-kaiju p::before,.shop-bu.bu-kaiju p::before{content:'🌋 '}
+.chat-m .bub.bu-kaiju p b{color:#ffb38a}
+.kai-tx{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font:400 104px var(--disp,sans-serif);font:400 clamp(34px,8vw,104px) var(--disp,sans-serif);color:#ffe2c4;text-shadow:0 4px 0 #8a2b00,0 0 26px #ff6b1a,0 0 54px #a855f7;white-space:nowrap;animation:kaiTx 2.3s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes kaiTx{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(-3deg)}26%{transform:translate(-50%,-50%) scale(1) rotate(2deg)}32%{transform:translate(-50%,-50%) rotate(-1deg)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
+.lite .aus-kaiju,.lite .aus-kaiju::before,.lite .j-say.w-kaiju #saytx .l2-c,.lite .wrp.w-kaiju .l2-c{animation:none}
 
 /* ===== modo ligero: sin luces ni adornos pesados (lo importante se sigue viendo) ===== */
 .lite .marq canvas.l,.lite .rim canvas.l{animation:none!important;opacity:0!important}
@@ -2143,6 +2159,27 @@ const AVS3=[
     <path d="M58 38 l3 -14 l6 13z" fill="#fff3d6" ${SKt}/>`+EYEW(46,58,5.4,'#9cf06b')+EYEW(76,58,5.4,'#9cf06b')+
     `<path d="M40 76 q20 18 42 0 q-21 6 -42 0z" fill="#7a1530" ${SK}/><path d="M44 77 l4 6 l4 -5 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6" fill="#fff" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
     <path d="M30 50 q-4 -4 -2 -10 M92 50 q4 -4 2 -10" fill="none" ${SKt}/>`}
+,
+  /* mítico: Chispita, el ayudante travieso (diseño propio). Se gana con el logro «Travieso». Tiene vida: la hélice de
+     su gorrito gira, parpadea y se balancea (en el modo ligero de las teles se queda quieto) */
+  {id:'chispita',n:'Chispita',bg:'#6d4bd8',lg:'travieso',art:
+    `<g class="avm-bob"><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="1.6s" repeatCount="indefinite"/>
+    <path d="M26 112 Q20 52 60 42 Q100 52 94 112 A58 58 0 0 1 26 112 Z" fill="#4fd8a4" ${SK}/>
+    <path d="M42 110 Q40 86 60 84 Q80 86 78 110 A58 58 0 0 1 42 110 Z" fill="#b8f5dc"/>
+    <path d="M27 99 Q60 108 93 99 L94 108 Q60 117 26 108 Z" fill="#ff8a3d" ${SKt}/><rect x="54" y="100" width="12" height="9" rx="2.5" fill="#ffd23f" ${SKt}/>
+    <path d="M24 74 q-12 4 -10 16 q4 2 8 -2 q0 -8 6 -10z" fill="#4fd8a4" ${SKt}/>
+    <g transform="rotate(-25 100 80)"><rect x="96" y="66" width="7" height="26" rx="3" fill="#b9c2d6" ${SKt}/><path d="M92 62 h15 v7 h-4 v-3 h-7 v3 h-4z" fill="#b9c2d6" ${SKt}/></g>
+    <path d="M96 76 q12 2 10 14 q-4 3 -8 -1 q0 -7 -6 -9z" fill="#4fd8a4" ${SKt}/>
+    <path d="M34 50 Q38 30 60 29 Q82 30 86 50 Q60 42 34 50 Z" fill="#ff4d6d" ${SK}/><path d="M50 31 Q52 40 52 46 M70 31 Q68 40 68 46" fill="none" stroke="#ffd23f" stroke-width="4"/>
+    <path d="M60 29 V17" ${SKt}/><circle cx="60" cy="17" r="3.2" fill="#ffd23f" ${SKt}/>
+    <g transform="translate(60 15)"><g><animateTransform attributeName="transform" type="scale" values="1 1;.12 1;-1 1;.12 1;1 1" dur=".45s" repeatCount="indefinite"/>
+      <path d="M0 0 q-10 -5 -19 -1 q9 5 19 1z" fill="#3fc6ff" ${SKt}/><path d="M0 0 q10 -5 19 -1 q-9 5 -19 1z" fill="#ffd23f" ${SKt}/></g></g>`+
+    EYEW(46,64,6.6,'#8ee3ff')+EYEW(74,64,6.6,'#8ee3ff')+
+    `<g fill="#4fd8a4"><ellipse cx="46" cy="64" rx="10" ry="0"><animate attributeName="ry" values="0;0;10;0" keyTimes="0;.9;.95;1" dur="3.4s" repeatCount="indefinite"/></ellipse>
+      <ellipse cx="74" cy="64" rx="10" ry="0"><animate attributeName="ry" values="0;0;10;0" keyTimes="0;.9;.95;1" dur="3.4s" repeatCount="indefinite"/></ellipse></g>
+    <path d="M36 52 q8 -6 15 -1 M68 49 q8 -3 15 3" fill="none" ${SKt}/>
+    <path d="M46 80 q14 12 30 -2 q-15 5 -30 2z" fill="#7a1530" ${SKt}/><rect x="56" y="81" width="6" height="5" rx="1" fill="#fff" ${SKt}/>
+    <g fill="#ff8a3d" opacity=".75"><circle cx="35" cy="74" r="1.6"/><circle cx="38" cy="78" r="1.6"/><circle cx="32" cy="78" r="1.6"/><circle cx="85" cy="74" r="1.6"/><circle cx="88" cy="78" r="1.6"/><circle cx="82" cy="78" r="1.6"/></g></g>`}
 ];
 /* animalitos de la tiendita (solo salen en tu lista si los compraste) */
 const AVSHOP=[
@@ -2181,11 +2218,13 @@ const AVM=(()=>{const o={};AVS3.forEach(a=>o[a.id]=a);
   return new Proxy(o,{get:(t,k)=>typeof k==='string'&&!(k in t)&&k.length<64&&k.includes('~')?t[k.split('~')[0]]:t[k]})})();
 /* íconos secretos: aparecen al tocar 5 veces el título de la hoja de animalitos */
 function avSecretOn(){try{return localStorage.getItem('av-secret')==='1'}catch(e){return false}}
-function avList(cur){const on=avSecretOn();return AVS3.filter(a=>(a.shop?typeof avOwn==='function'&&avOwn(a.id):!a.secret||on)||(cur||[]).includes(a.id))}
+function avList(cur){const on=avSecretOn();return AVS3.filter(a=>(a.lg?typeof avLgOk==='function'&&avLgOk(a.lg):a.shop?typeof avOwn==='function'&&avOwn(a.id):!a.secret||on)||(cur||[]).includes(a.id))}
 function avSecretTap(el,onOpen){const now=performance.now();el._tp=(el._tp||[]).filter(t=>now-t<2500);el._tp.push(now);if(el._tp.length<5||avSecretOn())return false;
   el._tp=[];try{localStorage.setItem('av-secret','1')}catch(e){}if(onOpen)onOpen();return true}
+/* los animalitos con vida (míticos) se quedan quietos en el modo ligero de las teles */
+const avArt=a=>{try{if(a.art.includes('<animate')&&document.documentElement.classList.contains('lite'))return a.art.replace(/<animate[^>]*\/>/g,'')}catch(e){}return a.art};
 /* el dibujo en su placa redonda de color */
-function avSVG(id,cls){if(typeof id==='string'&&id.includes('~')&&AVM[id])try{return avComp(id,cls)}catch(e){id=id.split('~')[0]}const a=AVM[id]||AVS3[0];return `<svg class="${cls||'l3-svg'}" viewBox="0 0 120 120" role="img" aria-label="${a.n}"><circle cx="60" cy="60" r="58" fill="${a.bg}"/><circle cx="60" cy="60" r="54.5" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3"/><ellipse cx="44" cy="30" rx="28" ry="14" fill="#fff" opacity=".16" transform="rotate(-25 44 30)"/><g>${a.art}</g><circle cx="60" cy="60" r="58" fill="none" stroke="#fff" stroke-width="3.5"/></svg>`}
+function avSVG(id,cls){if(typeof id==='string'&&id.includes('~')&&AVM[id])try{return avComp(id,cls)}catch(e){id=id.split('~')[0]}const a=AVM[id]||AVS3[0];return `<svg class="${cls||'l3-svg'}" viewBox="0 0 120 120" role="img" aria-label="${a.n}"><circle cx="60" cy="60" r="58" fill="${a.bg}"/><circle cx="60" cy="60" r="54.5" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3"/><ellipse cx="44" cy="30" rx="28" ry="14" fill="#fff" opacity=".16" transform="rotate(-25 44 30)"/><g>${avArt(a)}</g><circle cx="60" cy="60" r="58" fill="none" stroke="#fff" stroke-width="3.5"/></svg>`}
 
 /* ===================== FOTO FINISH: CARRERA DE CABALLITOS =====================
    Cada jinete es la barra de tiempo: el que tocó más rápido llega primero a la meta.
@@ -2470,7 +2509,7 @@ function nmCheck(s){s=String(s||'').replace(/\s+/g,' ').trim();if(s.length<2)ret
 
 /* colores de cada aura: la carrera de caballos los usa para la estela */
 const AUCOL={au_menta:['#3fe0cc','#c8fbeb'],au_neon:['#ff2bd6','#00e5ff'],au_hielo:['#bfe9ff','#7fd4ff'],au_corazon:['#ff5c9a','#ffc2d9'],au_galaxia:['#6a3cff','#c9a8ff'],au_oro:['#ffd23f','#ffb020'],
-  au_fantasma:['#dce6ff','#9fb2ff'],au_prisma:['#ff5ce1','#3fe0cc'],au_sol:['#ffb020','#ff8a00'],au_selva:['#22c55e','#5fe06a'],au_fuego:['#ff5a00','#ffb020'],au_tormenta:['#6a3cff','#ffffff'],au_oceano:['#1e9bff','#3fd0ff'],au_sombra:['#5b3c88','#2a1f3d']};
+  au_fantasma:['#dce6ff','#9fb2ff'],au_prisma:['#ff5ce1','#3fe0cc'],au_sol:['#ffb020','#ff8a00'],au_selva:['#22c55e','#5fe06a'],au_fuego:['#ff5a00','#ffb020'],au_tormenta:['#6a3cff','#ffffff'],au_oceano:['#1e9bff','#3fd0ff'],au_sombra:['#5b3c88','#2a1f3d'],au_kaiju:['#ff6b1a','#a855f7']};
 function auraCol(a){try{if(typeof a==='string'){if(a===CRE.a)return['#ffd23f','#ff5ce1'];if(a.slice(0,3)==='lg_'&&LGAU[a.slice(3)])return LGAU[a.slice(3)].c;return AUCOL[a]||null}
   if(a>=0&&a<RAR.length)return[RAR[a].c,'#ffffff']}catch(e){}return null}
 
@@ -2490,6 +2529,7 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
   if(g==='bu'&&/^bu_lg[a-z]+$/.test(v)&&LGM[v.slice(5)])return lg(v.slice(5)).replace('🏅 Logro','🏅 Burbuja propia del logro');
   if(g==='h'){const h=HORSES.find(x=>x.id===v);if(h&&h.r>=0)return tier(h.r)}
   const x=shopIt(COSK[g]||g,v);if(!x)return'';
+  if(x.tp)return`👑 Premio de temporada (set «${TPSET.n}»): el 1° del mes se lleva el set completo; el 2° las letras y el 3° la burbuja`;
   if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
   let c=null;try{c=COLS.find(o=>o.it.includes(x.k+':'+x.id))}catch(e){}
   return `🛒 De la tiendita (${x.p} 🪙)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
@@ -2513,6 +2553,7 @@ const WRIN={
   sombra:{k:[{opacity:0,transform:'perspective(240px) rotateX(-95deg)'},{opacity:1,transform:'perspective(240px) rotateX(18deg)',offset:.7},{opacity:1,transform:'perspective(240px) rotateX(0deg)'}],d:500,s:50,or:'50% 100%'},
   glitch:{k:[{opacity:0,transform:'translate(9px,0) skewX(35deg)'},{opacity:1,transform:'translate(-7px,2px) skewX(0deg)',offset:.22},{transform:'translate(5px,-2px) skewX(-25deg)',offset:.45},{opacity:.25,transform:'translate(-3px,0) skewX(0deg)',offset:.6},{opacity:1,transform:'translate(2px,1px) skewX(0deg)',offset:.8},{opacity:1,transform:'translate(0,0) skewX(0deg)'}],d:420,s:45,o:'rnd',e:'linear'},
   holo:{k:[{opacity:0,transform:'scaleY(0)',filter:'hue-rotate(0deg) brightness(2.2)'},{opacity:.65,transform:'scaleY(1.25)',filter:'hue-rotate(180deg) brightness(1.6)',offset:.5},{opacity:.4,transform:'scaleY(1.1)',offset:.65},{opacity:1,transform:'scaleY(1)',filter:'hue-rotate(360deg) brightness(1)'}],d:640,s:40,or:'50% 100%',e:'ease-out'},
+  kaiju:{k:[{opacity:0,transform:'translateY(-180%) scale(1.4,1.4)'},{opacity:1,transform:'translateY(6%) scale(1.25,.7)',offset:.55},{transform:'translateY(-4%) scale(.92,1.1)',offset:.75},{opacity:1,transform:'translateY(0) scale(1,1)'}],d:440,s:75,e:'ease-in',sh:1},
   creador:{k:[{opacity:0,transform:'translateY(-160%) rotate(-360deg) scale(.4)'},{opacity:1,transform:'translateY(12%) rotate(0deg) scale(1.18)',offset:.7},{opacity:1,transform:'translateY(0) rotate(0deg) scale(1)'}],d:720,s:70},
   /* letras propias de los logros legendarios, míticos y secretos */
   lgrayo:{k:[{opacity:0,transform:'scale(1.8)',filter:'brightness(4)'},{opacity:1,transform:'scale(1)',filter:'brightness(2.5)',offset:.15},{opacity:.2,offset:.3},{opacity:1,filter:'brightness(1.5)',offset:.45},{transform:'translateX(2px)',offset:.6},{transform:'translateX(-2px)',offset:.75},{opacity:1,transform:'translateX(0)',filter:'brightness(1)'}],d:420,s:28,e:'linear'},
@@ -2539,7 +2580,10 @@ function wrIn(box,w,snd){const a=WRIN[w];if(!a||!box||wrLite())return 0;let cs=[
   const st=Math.min(a.s,n>1?1500/(n-1):a.s);let ord=cs.map((_,i)=>i);
   if(a.o==='rnd')for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t}else if(a.o==='rev')ord=ord.reverse();else if(a.o==='pair')ord=ord.map(i=>i>>1);
   let end=0;cs.forEach((el,i)=>{const dl=Math.round(ord[i]*st);if(a.or)el.style.transformOrigin=a.or;try{el.animate(typeof a.k==='function'?a.k(i):a.k,{duration:a.d,delay:dl,easing:a.e||'cubic-bezier(.3,1.3,.5,1)',fill:'backwards'})}catch(e){}
-    if(snd)setTimeout(snd,dl);end=Math.max(end,dl+a.d)});box.setAttribute('data-win',w);return end}
+    if(snd)setTimeout(snd,dl);end=Math.max(end,dl+a.d)});
+  /* las que pisan fuerte hacen temblar el recuadro al final */
+  if(a.sh)try{box.animate([{transform:'translate(0,0)'},{transform:'translate(-5px,3px)'},{transform:'translate(4px,-3px)'},{transform:'translate(-2px,1px)'},{transform:'translate(0,0)'}],{duration:280,delay:Math.max(0,end-120)})}catch(e){}
+  box.setAttribute('data-win',w);return end}
 
 /* cuánto da cada cosa en fichas 🪙: una partida normal deja como 55–70 (lo usan el celular y la pantalla del juego) */
 const COIN={game:20,win:25,tie:10,day:15,streak:10,hit:3,one:3,steal:6,bz:2,flMax:20,ach:[10,20,40,70,120,200,300],tp:[300,150,75]};
@@ -2583,6 +2627,9 @@ const SHOP=[
   {id:'ti_dino',k:'ti',r:3,n:'Rey de los Dinosaurios'},{id:'ti_jefe',k:'ti',r:3,n:'Jefe Final'},
   /* no se vende: se da como compensación */
   {id:'ti_veterano',k:'ti',r:4,n:'Veterano',ns:1},
+  /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
+  {id:'au_kaiju',k:'au',r:5,n:'Aura de kaiju volcán',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras de kaiju (rayo)',ns:1,tp:1},
+  {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja de kaiju',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Celebración: ¡rugido de kaiju!',ns:1,tp:1},
   /* letras de tus respuestas en la pantalla */
   {id:'neon',k:'wr',r:2,n:'Letras neón'},{id:'hielo',k:'wr',r:3,n:'Letras de hielo'},{id:'fuego',k:'wr',r:4,n:'Letras de fuego'},{id:'arcoiris',k:'wr',r:5,n:'Letras arcoíris'},
   {id:'chicle',k:'wr',r:0,n:'Letras de chicle'},{id:'tiza',k:'wr',r:0,n:'Letras de gis'},{id:'comic',k:'wr',r:1,n:'Letras de cómic'},{id:'retro',k:'wr',r:1,n:'Letras de maquinita'},
@@ -2606,6 +2653,9 @@ const COLS=[
   {id:'dino',ic:'🦖',n:'Dinosaurio',c:200,it:['ac:ac_dino','fo:fo_selva','ti:ti_dino','sk:sk_veneno']},
   {id:'magia',ic:'🪄',n:'Magia',c:300,it:['ac:ac_mago','wr:holo','ti:ti_mago','fo:fo_aurora']},
   {id:'retro',ic:'👾',n:'Videojuegos retro',c:200,it:['wr:retro','bu:bu_retro','ti:ti_jefe','ac:ac_audifonos']}];
+/* premio de cada temporada: el set del kaiju. El 1° se lleva todo; el 2° y el 3°, una pieza distinta cada uno */
+const TPSET={n:'Kaiju volcán',1:['au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju'],2:['wr:kaiju'],3:['bu:bu_kaiju']};
+function tpSetGive(p,pl){p.own=p.own&&typeof p.own==='object'?p.own:{};(TPSET[pl]||[]).forEach(k=>{p.own[k]=1})}
 const SHOPM={};SHOP.forEach(x=>{x.p=PRICE[x.r];SHOPM[x.k+':'+x.id]=x;if(!SHOPM[x.id])SHOPM[x.id]=x});
 const shopGet=(k,id)=>SHOPM[k+':'+id]||null;
 const SHOPK={av:'Animalito',sk:'Piel',ac:'Accesorio',fo:'Fondo',au:'Aura',ti:'Título',wr:'Letras',hz:'Caballo',bu:'Burbuja',ce:'Celebración'};
@@ -2692,8 +2742,12 @@ function celebFx(kind,el){if(!el||!document.body)return;const rm=window.matchMed
   else if(kind==='ce_monedas')for(let i=0;i<22*N;i++){const x=cx+(Math.random()-.5)*r.width*1.4;setTimeout(()=>P('🪙',x,r.top-60,[{transform:'translate(-50%,0) rotateY(0deg)'},{transform:`translate(-50%,${r.height+160}px) rotateY(720deg)`,opacity:.1}],1300+Math.random()*500,'big'),Math.random()*600)}
   else if(kind==='ce_pinata'){P('🪅',cx,r.top,[{transform:'translate(-50%,-180px) rotate(-12deg)',opacity:0},{transform:'translate(-50%,-20px) rotate(10deg)',opacity:1,offset:.35},{transform:'translate(-50%,-20px) rotate(-10deg)',opacity:1,offset:.6},{transform:'translate(-50%,-20px) scale(1.5)',opacity:0}],1100,'huge');
     setTimeout(()=>{for(let i=0;i<26*N;i++){const a=Math.random()*Math.PI*2,v=60+Math.random()*170;P(['🍬','🍭','🍫','⭐'][i%4],cx,r.top+10,[{transform:'translate(-50%,-50%) scale(.4)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v+140}px)) rotate(${Math.random()*540}deg)`,opacity:0}],1500+Math.random()*500,'big')}},700)}
+  else if(kind==='ce_kaiju'){[0,380,760].forEach((t,k)=>setTimeout(()=>{const x=cx+(k-1)*Math.min(160,r.width*.45);P('👣',x,cy+r.height*.1,[{transform:'translate(-50%,-50%) scale(2.6)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.25},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],900,'huge');
+      if(!rm&&!lite)lay.animate([{transform:'translate(0,0)'},{transform:'translate(-6px,4px)'},{transform:'translate(5px,-4px)'},{transform:'translate(-3px,2px)'},{transform:'translate(0,0)'}],{duration:260})},t));
+    for(let i=0;i<10*N;i++){const a=Math.random()*Math.PI*2,v=80+Math.random()*150;setTimeout(()=>P('⚡',cx,cy,[{transform:'translate(-50%,-50%) scale(.3)',filter:'hue-rotate(220deg) saturate(3)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v}px)) scale(1.3) rotate(${(Math.random()-.5)*60}deg)`,opacity:0,filter:'hue-rotate(220deg) saturate(3)'}],900,'big'),600+Math.random()*700)}
+    setTimeout(()=>{const t=document.createElement('b');t.className='kai-tx';t.textContent='¡GRRROAAAR!';lay.appendChild(t)},900);lay.classList.add('flash')}
   setTimeout(()=>lay.remove(),3400)}
-const CEIC={ce_creador:'👑',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'🪙',ce_pinata:'🪅'};
+const CEIC={ce_creador:'👑',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'🪙',ce_pinata:'🪅',ce_kaiju:'🌋'};
 
 /* ===================== RONDA RELÁMPAGO: lo que se ve en la pantalla grande (y en la vista del celular) =====================
    v = {ph:'pick'|'b1'|'b2'|'rev'|'done', id, left, tot, tn:[nombres], ps:[[{n,av,a},…],…], prog:[[n,n],[n,n]], bat, qs:[…], cells:[{b,k,t,txt,ans,pts,dup}], sum:[a,b], dbl} */
@@ -4530,7 +4584,7 @@ function meRes(m){if(MERS.has(m.r)||!meProf())return;const p=meLoad();
       const S=LSx.get('bt-seen',[]);me.seen=Array.isArray(S)?S:[];const u=LSx.get('bt-uid',null);me.puid=typeof u==='string'?u:null}}catch(e){}return r}}
 /* nombre de tu perfil ya escrito */
 /* temporada: también cuentas tú (con el id de tu celular) y se te paga el premio aquí */
-{try{const u=LSx.get('bt-uid',null);if(typeof u==='string'&&meProf()){const p=meLoad();let got=0;TEMP.past.slice(0,3).forEach(s=>{const i=s.top.findIndex(x=>x.u===u);if(i>=0&&!p.tp[s.m]){p.tp[s.m]=i+1;meCoin(p,COIN.tp[i]);got=1;
+{try{const u=LSx.get('bt-uid',null);if(typeof u==='string'&&meProf()){const p=meLoad();let got=0;TEMP.past.slice(0,3).forEach(s=>{const i=s.top.findIndex(x=>x.u===u);if(i>=0&&!p.tp[s.m]){p.tp[s.m]=i+1;tpSetGive(p,i+1);meCoin(p,COIN.tp[i]);got=1;
       later(1500,()=>toast(`${['🥇','🥈','🥉'][i]} Quedaste ${i+1}° en la temporada de ${mesN(s.m)}${i===0?': título «Campeón de temporada»':''} · +${COIN.tp[i]} 🪙`))}});if(got)meDone(p)}}catch(e){}}
 meSync();
 window.__j.meLoad=meLoad;window.__j.lgR=id=>lgR(id);window.__j.radj=()=>RADJ;
