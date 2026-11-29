@@ -57,6 +57,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   panel (Mi perfil, solo con el modo creador; `/cuenta/rescates` y `/cuenta/rescate-ok`, con fichas de vuelta) y el
   aparato nuevo recibe la cuenta con llave nueva y su copia de la nube (o, si no tenía, sus logros y partidas del
   conteo). Avisos (`avisos()` en `app.js`): modo incógnito y, en iPhone sin la app instalada, agregar a inicio.
+  Tras un rescate, la llave buena de la cuenta es la más nueva (`akt` en las partes del perfil, `psMerge` en `nube.js`).
+- **Regalar fichas** (v61): en el panel del creador, por nombre (`/cuenta/regalo`); el celular las cobra al abrir el
+  juego y cada 5 min (`regalos()` en `app.js`, `/cuenta/regalos`; se borran al cobrarlas).
 - **Servidor propio** (`servidor/src/index.js`): Durable Object `Relevo` (relevo de mensajes + mensajes retenidos
   guardados) y `Cuentas` (nombres únicos, PIN con sal, aprobar aparatos nuevos, y `/cuenta/censo`: cuántos jugadores
   tienen cada logro, solo números). Se publica solo con `.github/workflows/servidor.yml` al cambiar `servidor/`

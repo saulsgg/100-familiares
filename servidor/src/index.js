@@ -211,6 +211,21 @@ export class Cuentas extends DurableObject {
       await S.delete('q:' + r);
       return json({ ok: 1, uid: q.uid, k: q.k, m: q.m, f: q.f, a: q.a, g: q.g, n: q.n });
     }
+    /* ===== regalo de fichas del creador: se guarda en la cuenta de ese nombre y le llega al abrir el juego ===== */
+    if (a === 'regalo') {
+      if (!(await this.firmaOk('creador', b.t))) return json({ e: 'auth' }, 403);
+      const k = nmKey(b.n), uid = k && await S.get('n:' + k); if (!uid) return json({ e: 'nadie' }, 404);
+      const f = Math.floor(+b.f || 0); if (!(f >= 1 && f <= 5000)) return json({ e: 'datos' }, 400);
+      const L = (await S.get('g:' + uid)) || []; L.push({ id: rid(), f, t: Date.now() }); await S.put('g:' + uid, L.slice(-20));
+      const acc = (await S.get('a:' + uid)) || {};
+      return json({ ok: 1, n: acc.n || String(b.n).slice(0, 14) });
+    }
+    if (a === 'regalos') {
+      /* el jugador cobra sus regalos (una sola vez: se borran al dárselos) */
+      const acc = await who(); if (!acc) return json({ e: 'auth' }, 403);
+      const L = (await S.get('g:' + b.uid)) || []; if (L.length) await S.delete('g:' + b.uid);
+      return json({ g: L });
+    }
     /* ===== PIN del anfitrión y código del creador: solo aquí se revisan (en el repo no hay nada de ellos) ===== */
     if (a === 'arranque') return this.arranque(b, env);
     if (a === 'anfitrion' || a === 'creador') return this.clave(a, b, req);

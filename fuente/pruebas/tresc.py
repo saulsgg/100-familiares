@@ -70,7 +70,15 @@ async def main():
         await until(B,"__pf.PF.coin===650",20000); ok(True,'le volvieron sus 500 fichas de la nube y las 150 del creador (650)')
         ok(await B.evaluate("!!__pf.PF.ach.rayo&&!!__pf.PF.own['au:au_oceano']"),'le volvieron sus logros y lo que había comprado')
         ok(await B.evaluate("JSON.parse(localStorage.getItem('bt-uid'))")==uidA,'y su cuenta (su nombre ya es suyo en este aparato)')
+        await B.wait_for_timeout(3000); r=await B.evaluate("(async()=>{const a=JSON.parse(localStorage.getItem('bt-acct'));const r=await fetch('http://127.0.0.1:8787/cuenta/nube',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({uid:JSON.parse(localStorage.getItem('bt-uid')),k:a.k,m:'luna-sol-tigre-mango-42'})});return (await r.json())})()")
+        ok(r.get('ok')==1,'después del rescate, el servidor sigue reconociendo su celular (aunque la nube traiga la llave vieja)')
         await B.wait_for_timeout(1500); await B.screenshot(path='resc_nuevo.png')
+        # ---- el creador le regala fichas por nombre y le llegan al abrir el juego (sin rescate)
+        await C.fill('#cregn',nm); await C.fill('#cregc','300'); await C.click('#cregb'); await C.wait_for_timeout(200); await C.click('#cregb')
+        await C.wait_for_timeout(1500)
+        await C.wait_for_timeout(1500); await B.evaluate('__resc.regalos()'); await until(B,'__pf.PF.coin===950',10000)
+        ok(True,'el creador le regaló 300 fichas desde su panel y le llegaron (950)')
+        await B.evaluate('__resc.regalos()'); await B.wait_for_timeout(1500); ok(await B.evaluate('__pf.PF.coin')==950,'el regalo se cobra una sola vez')
         # ---- alguien que NO tenía copia en la nube (de antes de la v60): vuelven sus logros y partidas del conteo
         nm2='Vie'+os.urandom(2).hex(); vj={'uid':'viejo'+os.urandom(3).hex(),'k':'llave-vieja-de-prueba-'+os.urandom(4).hex()}
         post('nombre',dict(vj,n=nm2)); post('censo',dict(vj,a=['novato','veloz','ladron'],g=7))
