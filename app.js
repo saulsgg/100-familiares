@@ -1212,7 +1212,7 @@ async function avisos(){if(esApp())return;if(LOCAL&&!LS.get('aviso-prueba',false
   if(isIOS&&Date.now()-(LS.get('aviso-ios',0)||0)>3*864e5)aviso('ios','📲 <b>En iPhone, Safari borra los datos de las páginas que no abres en unos días.</b> Agrega el juego a tu pantalla de inicio para no perder tus cosas.')}
 later(2500,avisos);
 /* ===================== REGALOS DE FICHAS DEL CREADOR: se cobran al abrir el juego y cada rato ===================== */
-async function regalos(){if(!CFAPI)return;const r=await accPost('regalos');if(!r||!Array.isArray(r.g)||!r.g.length)return;
+async function regalos(){if(!CFAPI)return;const r=await accPost('regalos',{lg:1});if(!r||!Array.isArray(r.g)||!r.g.length)return;
   PF.reg=PF.reg&&typeof PF.reg==='object'?PF.reg:{};let n=0;const lg=[];
   r.g.forEach(x=>{if(!x||typeof x.id!=='string'||PF.reg[x.id])return;PF.reg[x.id]=1;if(x.f>0)n+=Math.min(5000,Math.floor(x.f));
     /* logros que te da el creador (por ejemplo, los de un perfil que se perdió): sin fichas, como si ya los tuvieras */
