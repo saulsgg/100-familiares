@@ -40,14 +40,14 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 - **Perfil en varios aparatos** (`nube.js`, `psSaved/psMerge`): cada aparato guarda su parte y se suman.
 - **Servidor propio** (`servidor/src/index.js`): Durable Object `Relevo` (relevo de mensajes + mensajes retenidos
   guardados) y `Cuentas` (nombres únicos, PIN con sal, aprobar aparatos nuevos, y `/cuenta/censo`: cuántos jugadores
-  tienen cada logro, solo números).
+  tienen cada logro, solo números). Se publica solo con `.github/workflows/servidor.yml` al cambiar `servidor/`
+  (usa los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`).
 - **Logros** (`logros.js`): 40 logros (5 com, 6 poc, 6 rar, 5 epi, 8 leg, 6 mit, 4 sec). Los secretos traen historia (`hi`).
   Rareza que se ajusta sola: `RADJ`/`lgR()` con el conteo del servidor (solo baja, máx. 2 escalones, ver `RCAP`/`RMIN`).
   Cada perfil guarda `achr` (rareza con la que sacó cada logro: se queda con sus cosméticos) y `achc` (hasta dónde ya se
   le compensó). Si cambias un logro de rareza a mano, ponlo en `OLDR` para que se compense a quien ya lo tenía.
   `cosOrigin()` dice de dónde sale cada cosmético (vestidor, animalitos y tienda). Un logro nuevo necesita su contador en
-  `app.js` (`onPe`/`pfRes`) **y** en `fuente/juego/j_me.js` (`__mePe`/`meRes`), y si es legendario o más, su aura en `LGAU`. Se publica solo con
-  `.github/workflows/servidor.yml` al cambiar `servidor/` (usa los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`).
+  `app.js` (`onPe`/`pfRes`) **y** en `fuente/juego/j_me.js` (`__mePe`/`meRes`), y si es legendario o más, su aura en `LGAU`.
 
 ## Armar, probar y publicar
 1. Cambia fuentes. Si tocaste preguntas: `python3 fuente/juego/merge.py`.
