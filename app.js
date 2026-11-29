@@ -853,7 +853,9 @@ function pfRes(m){const k=P.code+':'+m.r;if(RSD.has(k))return;
 /* ===== animación al desbloquear (solo en tu celular; mientras más raro, más espectacular) ===== */
 const UNIC=['🏅','🎖️','💎','🔮','👑','🌈','🗝️'];
 /* los comunes y poco comunes salen arriba aunque estés contestando; los demás esperan un momento tranquilo */
-function unlNext(){if(UNON||!UNQ.length)return;const busy=['arm','wait','go'].includes(P.phase)||(WP&&(WP.spin||WP.drag))||(UNQ[0].r>=2&&(!$('#ask').hidden||!$('#chat').hidden||!$('#flp').hidden));if(busy){later(1500,unlNext);return}UNON=true;unlShow(UNQ.shift())}
+function unlNext(){if(UNON||!UNQ.length)return;if(['arm','wait','go'].includes(P.phase)||(WP&&(WP.spin||WP.drag))){later(1500,unlNext);return}
+  /* si estás contestando o en una junta, los chiquitos pasan primero (no se quedan atorados detrás de uno grande) */
+  const calm=$('#ask').hidden&&$('#chat').hidden&&$('#flp').hidden,i=calm?0:UNQ.findIndex(l=>l.r<2);if(i<0){later(1500,unlNext);return}UNON=true;unlShow(UNQ.splice(i,1)[0])}
 function unlShow(l){const r=l.r,R0=RAR[r],box=$('#unl'),card=$('#unlcard');box.className='unl r'+r;box.style.setProperty('--rc',R0.c);
   $('#unlr').textContent=l.lab||(l.x?'¡Temporada!':'')||`${r===6?'¡Logro secreto!':'Logro desbloqueado'} · ${R0.n}`;$('#unlic').textContent=l.ic||UNIC[r];$('#unld').textContent=l.d;
   const first=!l.x&&Object.keys(PF.ach).filter(k=>LGM[k]&&lgKept(PF,k)===r).length===1,extra=[`Título nuevo: «${l.n}»`];if(first)extra.push(`Aura ${R0.n.toLowerCase()}`);

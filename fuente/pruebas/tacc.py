@@ -8,12 +8,14 @@ from tapp import until as _u
 async def until(pg,e,ms=15000):
     r=await _u(pg,e,ms)
     if not r: raise SystemExit('NO PASÓ: '+e)
+import re
+NEWSV=re.search(r"v:'(botones-v\d+)'",open(ROOT+'news.js',encoding='utf-8').read()).group(1)  # la versión de hoy: que no salga la hoja de novedades
 bad=[]
 def ok(c,msg):
     print(('ok  ' if c else 'MAL ')+msg)
     if not c: bad.append(msg)
 async def nctx(b,init,**k):
-    c=await b.new_context(**k); await c.add_init_script("localStorage.setItem('cf-local','1');localStorage.setItem('news-seen',JSON.stringify(NEWS_V));".replace('NEWS_V',json.dumps('botones-v52'))+init); return c
+    c=await b.new_context(**k); await c.add_init_script("localStorage.setItem('cf-local','1');localStorage.setItem('news-seen',JSON.stringify(NEWS_V));".replace('NEWS_V',json.dumps(NEWSV))+init); return c
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(**CHROME,args=['--no-sandbox'])

@@ -30,7 +30,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(**CHROME,args=['--no-sandbox'])
         errs=[]
-        prof={'wel':1,'coin':100,'comp':{'r1':1},'c':{'games':4,'bz':1},'ach':{'rayo':1,'remontada':1,'novato':1},'eq':{'t':'rayo','a':'lg_rayo','w':'lgrayo','h':'fuego'}}
+        prof={'wel':1,'coin':100,'comp':{'r1':1},'c':{'games':2,'bz':1},'ach':{'rayo':1,'remontada':1,'novato':1},'eq':{'t':'rayo','a':'lg_rayo','w':'lgrayo','h':'fuego'}}
         A=await (await nctx(b,f"if(!sessionStorage.getItem('x')){{sessionStorage.setItem('x',1);localStorage.setItem('bt-prof',JSON.stringify({json.dumps(prof)}))}}",viewport={'width':390,'height':844},has_touch=True)).new_page(); A.on('pageerror',lambda e:errs.append('cel '+str(e)))
         await A.goto('http://127.0.0.1:8790/index.html')
         await until(A,'!document.querySelector("#unl").hidden',6000); await A.wait_for_timeout(2000)
