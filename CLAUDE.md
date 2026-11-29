@@ -60,6 +60,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   Tras un rescate, la llave buena de la cuenta es la más nueva (`akt` en las partes del perfil, `psMerge` en `nube.js`).
 - **Regalar fichas** (v61): en el panel del creador, por nombre (`/cuenta/regalo`); el celular las cobra al abrir el
   juego y cada 5 min (`regalos()` en `app.js`, `/cuenta/regalos`; se borran al cobrarlas).
+- **Dar logros a mano** (v62): en el panel del creador, «Ver qué tiene» (`/cuenta/jugador`: logros y partidas que sabe
+  el servidor) y «Dar logros» con dos toques (`/cuenta/darlogros`); llegan sin fichas con los regalos. El servidor solo
+  entrega logros a celulares que mandan `lg` (v62+); a los viejos se los guarda.
 - **Servidor propio** (`servidor/src/index.js`): Durable Object `Relevo` (relevo de mensajes + mensajes retenidos
   guardados) y `Cuentas` (nombres únicos, PIN con sal, aprobar aparatos nuevos, y `/cuenta/censo`: cuántos jugadores
   tienen cada logro, solo números). Se publica solo con `.github/workflows/servidor.yml` al cambiar `servidor/`
