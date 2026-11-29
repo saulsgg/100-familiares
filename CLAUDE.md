@@ -95,9 +95,10 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      `app.js`; `HORSES` con `lg`). Logros: 42 (5 com, 6 poc, 6 rar, 5 epi, 9 leg, 7 mit, 4 sec).
    - ✅ v56: el PIN del anfitrión y el código del creador los revisa el servidor propio (ver «Reglas del dueño»); ya
      tienen valores nuevos (los viejos quedaron en el historial de git y ya no sirven).
-2. **Modo «Cara a cara como en la tele»** (opción en Ajustes): pasa uno de cada equipo (rotando), toca el botón, el primero
-   contesta; si no es la #1 contesta el otro; gana el control quien tenga la respuesta más alta; si ninguno atina, pasan los
-   siguientes dos. Además, compensar el retraso de red en el botón (quien juega desde la pantalla siempre gana).
+2. ✅ v58: **modo «Cara a cara»** (`fuente/juego/j_cara.js`, `CFG.cara`; solo pueden tocar los dos de `NH.only`; la
+   fase de la ronda es `cara` y fallar ahí no cuenta ✕; `G.caraN` lleva la rotación) y **botón parejo** (`BZ_TACTIL` y
+   `bzComp()` en `cfmq.js`: a mouse/teclado se les suman 60 ms; el ¡YA! cuenta desde que se pinta). Si en la vida real
+   todavía gana siempre la pantalla, ajustar `BZ_TACTIL` (o mirar el registro de red de la sala).
 3. **Ruleta**: el «rompe ruletas» casi nunca sale; que salga ~1 de cada 30–40 partidas. El súper giro está bien.
 4. **Rediseño** (primero mandar **muestras en imagen** para aprobar):
    barra de navegación abajo en el celular (Inicio, Jugar, Tienda, Perfil); perfil con pestañas (Mi perfil / Vestidor /
