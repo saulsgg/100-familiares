@@ -52,6 +52,7 @@ async def main():
         after=await g.evaluate('JSON.stringify({rev:__j.R.rev.filter(Boolean).length,x:__j.R.x,bank:__j.R.bank,ph:__j.R.phase})')
         print('   antes',before,'| después',after); await until(g,WHO.replace('return null','return null')+'!==null',12000); print('   y se abrió el recuadro a',await g.evaluate(WHO))
         # ⬆ se actualiza solo
+        import atexit; _v=open(ROOT+'version.txt').read(); atexit.register(lambda: open(ROOT+'version.txt','w').write(_v))  # se deja como estaba al terminar
         open(ROOT+'version.txt','w').write('botones-prueba')
         d=P['Dani']; await d.evaluate('localStorage.setItem("bt-upd-test","true")'); 
         await d.evaluate('localStorage.setItem("upd-test","true")')

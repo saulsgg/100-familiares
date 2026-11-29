@@ -24,6 +24,7 @@ async def main():
         await g.click('#lobok')
         for q in P.values(): await until(q,'__bt.P.phase==="go"',30000)
         await hit(P['Ana']); await hit(P['Beto']); await until(g,'__j.R&&__j.R.phase==="play"',12000); await g.wait_for_timeout(1500)
+        import atexit; _v=open(ROOT+'version.txt').read(); atexit.register(lambda: open(ROOT+'version.txt','w').write(_v))  # se deja como estaba al terminar
         open(ROOT+'version.txt','w').write('botones-prueba')
         await g.evaluate('__j.upd.updCheck()'); await g.wait_for_timeout(5000)
         print('a media ronda NO se recarga:',await g.evaluate('!!(window.__j&&__j.R&&__j.R.phase==="play")'),'| sabe que hay nueva:',await g.evaluate('__j.upd.UPD.new'))
