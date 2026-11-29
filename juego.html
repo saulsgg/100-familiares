@@ -3718,7 +3718,7 @@ const caraName=t=>{if(!R||!R.caraP)return'';const p=NH.P.get(R.caraP[t]);return 
 function caraBegin(uid){const other=R.caraP.find(u=>u!==uid);const tm=u=>{const p=NH.P.get(u);return p?p.team:R.caraP.indexOf(u)};
   R.phase='cara';R.cara={q:[uid,other],t:[tm(uid),tm(other)],k:0,res:[]};NH.only=null;ctl('play');caraAsk()}
 function caraAsk(){const c=R&&R.cara;if(!c||c.done)return;const uid=c.q[c.k],p=NH.P.get(uid);if(!p){caraRes(-1);return}
-  closeAsk();clearGrace();ckStart();setTurn(p.team);
+  closeAsk();clearGrace();ckStart();setTurn(p.team);R.ctl=p.team;/* (para que el espejo de los celulares pinte el color de quien contesta) */
   ASK={id:++ASKN,uids:[uid],t:p.team,steal:false,open:true,name:p.name,writer:uid,cara:true};
   nhTo(p,{t:'ask',a:ASK.id,q:R.q.q,hint:hintTxt(),sec:CK.tot,end:performance.now()+CK.tot*1000,steal:false,all:false,team:p.team,again:false,cara:true},1);
   nhInfo(`Cara a cara: contesta ${p.name}`,c.k?'Si atina más arriba que el otro, su equipo se queda con el turno':'Si es la respuesta #1, su equipo se queda con el turno');
