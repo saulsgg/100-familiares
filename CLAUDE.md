@@ -70,8 +70,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 1. **Logros, rarezas y cosméticos**
    - ✅ v54: cada cosmético dice su origen; 40 logros con las rarezas pedidas; conteo automático que baja de rareza lo
      fácil y compensa. (Falta: la «mejor animación» de los secretos va con el rediseño de auras del punto 4.)
-   - Títulos con efectos desde legendario (más raro = más efecto). Cada estilo de letras con **su propia animación** al
-     aparecer en el tablero (hoy todas usan la misma «ola»). El globo de «está escribiendo» del tablero usa la burbuja del jugador.
+   - ✅ v55: títulos con efectos desde legendario (`.tit-leg/.tit-mit/.tit-sec` en `cmd.css`; también junto al nombre de
+     quien contesta), cada estilo de letras con su propia entrada (`WRIN`/`wrIn()` en `logros.js`; unas letras nuevas
+     necesitan su entrada ahí) y el globo de «está escribiendo» con la burbuja del jugador (`#saytb`).
    - Set de temporada de un **kaiju original** (inspirado, no copiado): aura, letras tipo rayo, burbuja y efecto al ganar
      el botón. Del 1° al 3° una pieza distinta cada uno; el 1° se lleva todo.
    - Icono mítico de un **ayudante travieso original** (inspirado en el estilo de los Minions, sin parecerse).
