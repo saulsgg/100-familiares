@@ -36,12 +36,17 @@ const LOGROS=[
   {id:'sabio',r:4,n:'El sabio',d:'Atina 250 respuestas',k:'hits',goal:250},
   {id:'asalto',r:4,n:'Asalto perfecto',d:'Atina 20 robos',k:'steals',goal:20},
   {id:'barrida',r:4,n:'Barrida',d:'Tu equipo deja el tablero limpio 5 veces',k:'clean',goal:5},
+  {id:'helios',r:4,n:'Daitaku Helios',d:'Resuelve el acertijo del sol: son 3 pasos y aquí abajo va saliendo la pista de cada uno',k:'helios',goal:3,pr:'caballo «Daitaku Helios»',
+    pasos:[{n:'La corredora escondida',p:'Entre los animalitos se esconden unos secretos: toca varias veces el título de su hoja… y escoge a la que corre con el número 1.'},
+      {n:'A calentar en la pista',p:'Una corredora entrena: gana el botón 3 veces en una misma partida trayendo puesta a la Potranca.'},
+      {n:'El nombre del sol',p:'Helios es el sol en griego. En una junta, escríbele a tu equipo el nombre del sol.'}]},
   {id:'rompe',r:5,n:'Rompe ruletas',d:'Rompe la ruleta',k:'brk',goal:1},
   {id:'invicto',r:5,n:'Invicto',d:'Gana 5 partidas seguidas',k:'streak',goal:5},
   {id:'perfecto',r:5,n:'Perfecto',d:'Gana una partida sin que tu equipo tenga ni una ✕',k:'perfect',goal:1},
   {id:'gente',r:5,n:'Y la gente dijo…',d:'Tu equipo hace 200 puntos en la Ronda Relámpago',k:'fm200',goal:1},
   {id:'remontada',r:5,n:'Remontada imposible',d:'Gana después de ir 200 puntos abajo antes de la última ronda',k:'comeback',goal:1},
   {id:'luz',r:5,n:'Velocidad luz',d:'Gana el botón en menos de 0.14 s',k:'luz',goal:1},
+  {id:'travieso',r:5,n:'Travieso',d:'Tócale al botón antes del ¡YA! 60 veces',k:'fouls',goal:60,pr:'animalito mítico «Chispita», el ayudante travieso'},
   {id:'gemelos',r:6,n:'Gemelos',d:'Tocar el botón en el mismo milisegundo que alguien del otro equipo',k:'twin',goal:1,
     hi:'Cuentan que la primera noche que se jugó, dos primos tocaron el botón tan al mismo tiempo que la pantalla se quedó pensando quién había ganado. Desde entonces el botón se acuerda de cada pareja que lo vuelve a hacer.'},
   {id:'tigres',r:6,n:'Tres tristes tigres',d:'Tocar el botón en exactamente 0.333 s',k:'t333',goal:1,
@@ -77,7 +82,7 @@ function rarComp(p){p.achr=p.achr&&typeof p.achr==='object'?p.achr:{};p.achc=p.a
 /* lo que se manda para el conteo (solo qué logros y cuántas partidas) */
 const rarCensus=p=>({a:Object.keys(p&&p.ach||{}).filter(k=>LGM[k]),g:+(p&&p.c&&p.c.games)||0});
 /* premios que se equipan: aura (una por rareza que tengas), caballo (legendario o más) y letras (mítico o más) */
-const HORSES=[{id:'',n:'Normal',r:-1},{id:'fuego',n:'Caballo de fuego',r:4},{id:'uni',n:'Unicornio arcoíris',r:5},{id:'fant',n:'Caballo fantasma',r:6}];
+const HORSES=[{id:'',n:'Normal',r:-1},{id:'fuego',n:'Caballo de fuego',r:4},{id:'uni',n:'Unicornio arcoíris',r:5},{id:'fant',n:'Caballo fantasma',r:6},{id:'helios',n:'Daitaku Helios',r:-1,lg:'helios'}];
 const WRITES=[{id:'',n:'Normales',r:-1},{id:'oro',n:'Letras de oro',r:5},{id:'rayo',n:'Letras de rayo',r:6}];
 /* títulos que no salen de logros: el de campeón de temporada (lo da la pantalla) y los de la tienda */
 const TPTIT={tp_campeon:{n:'Campeón de temporada',r:5,c:' tit-camp'},tp_creador:{n:'El Creador',r:6,c:' tit-cre'}};
@@ -118,6 +123,8 @@ const LGAU={
   sabio:{c:['#2ec4b6','#ffd23f'],e:'📚',t:2.4,lw:['#9ff3e8','#ffd23f']},
   asalto:{c:['#ff3b6b','#1b1030'],e:'🦹',t:1.5,lw:['#ff8fab','#ffffff']},
   barrida:{c:['#ffffff','#22d3ee'],e:'🧹',t:2,lw:['#e0fbff','#22d3ee']},
+  travieso:{c:['#4fd8a4','#ff4d6d'],e:'🔧',g:'conic-gradient(#4fd8a4,#ffd23f,#ff4d6d,#3fc6ff,#4fd8a4)',s:1.4,t:1,lw:['#b8f5dc','#ffd23f']},
+  helios:{c:['#ffb020','#ff5c9a'],e:'☀️',g:'repeating-conic-gradient(#ffd23f 0 10deg,#ff8a3d 10deg 20deg)',s:5,lw:['#ffe27a','#ff9bd1']},
   luz:{c:['#fffbe6','#ffd23f'],e:'💫',g:'conic-gradient(from 0deg,#fffbe6,#ffd23f 12%,#fff0 25%,#fffbe6 37%,#ffd23f 50%,#fff0 62%,#fffbe6 75%,#ffd23f 87%,#fffbe6)',s:1.2,t:.8,lw:['#fffbe6','#ffd23f']}};
 (function(){if(typeof document==='undefined'||!document.head)return;let s='';
   for(const id in LGAU){const a=LGAU[id],c=a.c,k='aul-'+id;
@@ -162,7 +169,7 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
   if(g==='a'){if(typeof v==='number')return tier(v);if(/^lg_/.test(v)&&LGM[v.slice(3)])return lg(v.slice(3)).replace('🏅 Logro','🏅 Aura propia del logro')}
   if(g==='w'){if(/^lg[a-z]+$/.test(v)&&LGM[v.slice(2)])return lg(v.slice(2)).replace('🏅 Logro','🏅 Letras propias del logro');const w=WRITES.find(x=>x.id===v);if(w&&w.r>=0)return tier(w.r)}
   if(g==='bu'&&/^bu_lg[a-z]+$/.test(v)&&LGM[v.slice(5)])return lg(v.slice(5)).replace('🏅 Logro','🏅 Burbuja propia del logro');
-  if(g==='h'){const h=HORSES.find(x=>x.id===v);if(h&&h.r>=0)return tier(h.r)}
+  if(g==='h'){const h=HORSES.find(x=>x.id===v);if(h&&h.lg)return lg(h.lg).replace('🏅 Logro','🏅 Caballo del logro');if(h&&h.r>=0)return tier(h.r)}
   const x=shopIt(COSK[g]||g,v);if(!x)return'';
   if(x.tp)return`👑 Premio de temporada (set «${TPSET.n}»): el 1° del mes se lleva el set completo; el 2° las letras y el 3° la burbuja`;
   if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
@@ -208,6 +215,8 @@ const WRIN={
   lgsabio:{k:[{opacity:0,transform:'perspective(260px) rotateY(-100deg)'},{opacity:1,transform:'perspective(260px) rotateY(12deg)',offset:.7},{opacity:1,transform:'perspective(260px) rotateY(0deg)'}],d:520,s:60,or:'0 50%'},
   lgasalto:{k:[{opacity:0,transform:'scale(.6)'},{opacity:0,transform:'scale(.6)',offset:.7},{opacity:1,transform:'scale(1.15)',offset:.85},{opacity:1,transform:'scale(1)'}],d:500,s:55,o:'rnd',e:'linear'},
   lgbarrida:{k:[{opacity:0,transform:'translateX(-260%) skewX(30deg)'},{opacity:1,transform:'translateX(6%) skewX(-8deg)',offset:.7},{opacity:1,transform:'translateX(0) skewX(0deg)'}],d:420,s:30,e:'ease-out'},
+  lgtravieso:{k:[{opacity:0,transform:'scale(.2) rotate(-40deg)'},{opacity:1,transform:'scale(1.25) rotate(20deg)',offset:.5},{transform:'scale(.95) rotate(-12deg)',offset:.7},{transform:'scale(1.03) rotate(6deg)',offset:.85},{opacity:1,transform:'scale(1) rotate(0deg)'}],d:560,s:45,o:'rnd'},
+  lghelios:{k:[{opacity:0,transform:'translateY(90%) scale(.6)',filter:'brightness(2.5) sepia(1)'},{opacity:1,transform:'translateY(-10%) scale(1.1)',filter:'brightness(1.6) sepia(.3)',offset:.6},{opacity:1,transform:'translateY(0) scale(1)',filter:'brightness(1) sepia(0)'}],d:620,s:55,e:'ease-out'},
   lgluz:{k:[{opacity:0,transform:'scale(.15)',filter:'blur(8px) brightness(5)'},{opacity:1,transform:'scale(1.05)',filter:'blur(0px) brightness(2)',offset:.5},{opacity:1,transform:'scale(1)',filter:'blur(0px) brightness(1)'}],d:260,s:18,e:'ease-out'}};
 const wrLite=()=>{try{return document.documentElement.classList.contains('lite')}catch(e){return false}};
 /* anima las letras que ya están en box con la entrada de su estilo; regresa cuándo termina (ms) o 0 si no hay entrada */

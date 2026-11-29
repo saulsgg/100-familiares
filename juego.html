@@ -1357,6 +1357,11 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 @keyframes hrAur{to{opacity:.45;transform:scaleX(1.12)}}
 .hra svg.hr-h{filter:drop-shadow(0 0 6px var(--a1))}
 .lite .hra .hr-aur{animation:none!important}
+/* «Daitaku Helios» (caballo del logro del acertijo del sol): brilla como amanecer y su sol late */
+.hz-helios{filter:drop-shadow(0 0 4px #ffb020) drop-shadow(0 0 8px rgba(255,111,168,.45))}
+.hz-helios .hr-sun{transform-origin:24px 23.5px;animation:hrSun 1.6s ease-in-out infinite}
+@keyframes hrSun{50%{transform:scale(1.18) rotate(20deg)}}
+.lite .hz-helios .hr-sun{animation:none}
 
 /* ===== comodines: fichas redondas de concurso ===== */
 .ctk{--s:40px;--k1:#ffe680;--k2:#ef9200;--kg:255,186,40;position:relative;display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -2242,9 +2247,10 @@ const HLEG={/* cuadros del galope: [mano lejana, pata lejana, mano cercana, pata
 const hLeg=(p,c)=>{const e=p.split(/L|\s/).slice(-2);return `<path d="M${p}" fill="none" stroke="#2b1840" stroke-width="5.6"/><path d="M${p}" fill="none" stroke="${c}" stroke-width="3.2"/><circle cx="${e[0]}" cy="${e[1]}" r="2.1" fill="#2b1840"/>`};
 const HSKIN={fuego:['#c2410c','#ffb020'],uni:['#fbf8ff','url(#hrRain)'],fant:['rgba(210,230,255,.55)','rgba(170,200,255,.75)'],
   /* de la tiendita */rosa:['#ffb3d1','#ff4f9a'],cebra:['url(#hrZeb)','#1d1d1d'],noche:['#1b1f4a','#7ab8ff'],dorado:['#f2c230','#fff3a8'],choco:['#7a4a26','#2b1a12'],hielo:['#d6f0ff','#5bb6ff'],neon:['#7cff5a','#ff2bd6'],galaxia:['#6a3cff','#c9f7ff'],
-  /* del creador */creador:['#f7cf3c','url(#hrRain)']};
+  /* del creador */creador:['#f7cf3c','url(#hrRain)'],
+  /* del logro «Daitaku Helios» */helios:['#e8913a','url(#hrSun)']};
 function horseSVG(i,hz){const[c,m]=HSKIN[hz]||COATS[i%COATS.length];const fr=(k,a,b)=>Object.keys(HLEG).map(f=>`<g class="hr-f ${f}">${hLeg(HLEG[f][a],k)}${hLeg(HLEG[f][b],k)}</g>`).join('');
-  return `<svg class="hr-h${hz?' hz-'+hz:''}" viewBox="0 0 80 50" aria-hidden="true">${hz==='uni'||hz==='creador'?'<defs><linearGradient id="hrRain" x1="0" x2="1"><stop offset="0" stop-color="#ff5ce1"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#3fe0cc"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>':''}${hz==='cebra'?'<defs><pattern id="hrZeb" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="7" height="7" fill="#f4f4f4"/><rect width="3" height="7" fill="#1d1d1d"/></pattern></defs>':''}<g stroke-linecap="round" stroke-linejoin="round">
+  return `<svg class="hr-h${hz?' hz-'+hz:''}" viewBox="0 0 80 50" aria-hidden="true">${hz==='uni'||hz==='creador'?'<defs><linearGradient id="hrRain" x1="0" x2="1"><stop offset="0" stop-color="#ff5ce1"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#3fe0cc"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>':''}${hz==='helios'?'<defs><linearGradient id="hrSun" x1="0" x2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#ffb020"/><stop offset="1" stop-color="#ff6fa8"/></linearGradient></defs>':''}${hz==='cebra'?'<defs><pattern id="hrZeb" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="7" height="7" fill="#f4f4f4"/><rect width="3" height="7" fill="#1d1d1d"/></pattern></defs>':''}<g stroke-linecap="round" stroke-linejoin="round">
   <path class="hr-tail" d="M21 21q-11-3-17 6q-3 5-2 11q4-7 10-9q6-2 10-4z" fill="${m}" stroke="#2b1840" stroke-width="2"/>
   ${fr(m,0,1)}
   <g stroke="#2b1840" stroke-width="2"><path d="M19 23q0-10 14-11h13q8 0 10 6l4 8q-2 6-10 7H30q-11 0-11-10z" fill="${c}"/>
@@ -2252,7 +2258,7 @@ function horseSVG(i,hz){const[c,m]=HSKIN[hz]||COATS[i%COATS.length];const fr=(k,
   <path class="hr-mane" d="M51 15q3-8 9-12" fill="none" stroke="${m}" stroke-width="3.6"/>
   <rect x="31" y="11" width="14" height="10" rx="2.5" fill="currentColor"/></g>
   <circle cx="67" cy="8.5" r="1.4" fill="#2b1840"/><circle cx="74.6" cy="13.2" r=".9" fill="#2b1840"/>
-  ${fr(c,2,3)}${hz==='noche'?'<g fill="#fff6b0"><circle cx="36" cy="18" r="1.2"/><circle cx="44" cy="24" r=".9"/><circle cx="28" cy="26" r=".8"/></g>':''}${hz==='uni'?'<path d="M66 4L74 -6L69 6z" fill="#ffe27a" stroke="#2b1840" stroke-width="1.6"/>':''}</g></svg>`}
+  ${fr(c,2,3)}${hz==='noche'?'<g fill="#fff6b0"><circle cx="36" cy="18" r="1.2"/><circle cx="44" cy="24" r=".9"/><circle cx="28" cy="26" r=".8"/></g>':''}${hz==='uni'?'<path d="M66 4L74 -6L69 6z" fill="#ffe27a" stroke="#2b1840" stroke-width="1.6"/>':''}${hz==='helios'?'<g class="hr-sun"><g stroke="#ffd23f" stroke-width="1.4"><path d="M24 16v-3M24 31v3M16.5 23.5h-3M31.5 23.5h3M18.7 18.2l-2-2M29.3 28.8l2 2M18.7 28.8l-2 2M29.3 18.2l2-2"/></g><circle cx="24" cy="23.5" r="4.6" fill="#ffd23f" stroke="#2b1840" stroke-width="1.2"/><path d="M22 23.6q2 2 4 0" fill="none" stroke="#2b1840" stroke-width="1"/></g><path d="M69 10.5q2.5 1.6 4.2 .4" fill="none" stroke="#2b1840" stroke-width="1.1" stroke-linecap="round"/>':''}</g></svg>`}
 function raceHTML(L,av,col,me){const A=p=>p.av&&AVM[p.av]?p.av:av[p.team];
   return `<div class="hr" role="img" aria-label="Carrera: ${L.map((p,i)=>`${i+1}. ${String(p.name).replace(/[<>"&]/g,'')}`).join(', ')}">`+
   L.map((p,i)=>`<div class="hr-lane${me&&p.uid===me?' me':''}" style="--c:${col[p.team]}"><span class="hr-nm">${avSVG(A(p),'hr-av')}<span>${String(p.name).replace(/[<>&]/g,'')}</span></span>`+
@@ -2401,12 +2407,17 @@ const LOGROS=[
   {id:'sabio',r:4,n:'El sabio',d:'Atina 250 respuestas',k:'hits',goal:250},
   {id:'asalto',r:4,n:'Asalto perfecto',d:'Atina 20 robos',k:'steals',goal:20},
   {id:'barrida',r:4,n:'Barrida',d:'Tu equipo deja el tablero limpio 5 veces',k:'clean',goal:5},
+  {id:'helios',r:4,n:'Daitaku Helios',d:'Resuelve el acertijo del sol: son 3 pasos y aquí abajo va saliendo la pista de cada uno',k:'helios',goal:3,pr:'caballo «Daitaku Helios»',
+    pasos:[{n:'La corredora escondida',p:'Entre los animalitos se esconden unos secretos: toca varias veces el título de su hoja… y escoge a la que corre con el número 1.'},
+      {n:'A calentar en la pista',p:'Una corredora entrena: gana el botón 3 veces en una misma partida trayendo puesta a la Potranca.'},
+      {n:'El nombre del sol',p:'Helios es el sol en griego. En una junta, escríbele a tu equipo el nombre del sol.'}]},
   {id:'rompe',r:5,n:'Rompe ruletas',d:'Rompe la ruleta',k:'brk',goal:1},
   {id:'invicto',r:5,n:'Invicto',d:'Gana 5 partidas seguidas',k:'streak',goal:5},
   {id:'perfecto',r:5,n:'Perfecto',d:'Gana una partida sin que tu equipo tenga ni una ✕',k:'perfect',goal:1},
   {id:'gente',r:5,n:'Y la gente dijo…',d:'Tu equipo hace 200 puntos en la Ronda Relámpago',k:'fm200',goal:1},
   {id:'remontada',r:5,n:'Remontada imposible',d:'Gana después de ir 200 puntos abajo antes de la última ronda',k:'comeback',goal:1},
   {id:'luz',r:5,n:'Velocidad luz',d:'Gana el botón en menos de 0.14 s',k:'luz',goal:1},
+  {id:'travieso',r:5,n:'Travieso',d:'Tócale al botón antes del ¡YA! 60 veces',k:'fouls',goal:60,pr:'animalito mítico «Chispita», el ayudante travieso'},
   {id:'gemelos',r:6,n:'Gemelos',d:'Tocar el botón en el mismo milisegundo que alguien del otro equipo',k:'twin',goal:1,
     hi:'Cuentan que la primera noche que se jugó, dos primos tocaron el botón tan al mismo tiempo que la pantalla se quedó pensando quién había ganado. Desde entonces el botón se acuerda de cada pareja que lo vuelve a hacer.'},
   {id:'tigres',r:6,n:'Tres tristes tigres',d:'Tocar el botón en exactamente 0.333 s',k:'t333',goal:1,
@@ -2442,7 +2453,7 @@ function rarComp(p){p.achr=p.achr&&typeof p.achr==='object'?p.achr:{};p.achc=p.a
 /* lo que se manda para el conteo (solo qué logros y cuántas partidas) */
 const rarCensus=p=>({a:Object.keys(p&&p.ach||{}).filter(k=>LGM[k]),g:+(p&&p.c&&p.c.games)||0});
 /* premios que se equipan: aura (una por rareza que tengas), caballo (legendario o más) y letras (mítico o más) */
-const HORSES=[{id:'',n:'Normal',r:-1},{id:'fuego',n:'Caballo de fuego',r:4},{id:'uni',n:'Unicornio arcoíris',r:5},{id:'fant',n:'Caballo fantasma',r:6}];
+const HORSES=[{id:'',n:'Normal',r:-1},{id:'fuego',n:'Caballo de fuego',r:4},{id:'uni',n:'Unicornio arcoíris',r:5},{id:'fant',n:'Caballo fantasma',r:6},{id:'helios',n:'Daitaku Helios',r:-1,lg:'helios'}];
 const WRITES=[{id:'',n:'Normales',r:-1},{id:'oro',n:'Letras de oro',r:5},{id:'rayo',n:'Letras de rayo',r:6}];
 /* títulos que no salen de logros: el de campeón de temporada (lo da la pantalla) y los de la tienda */
 const TPTIT={tp_campeon:{n:'Campeón de temporada',r:5,c:' tit-camp'},tp_creador:{n:'El Creador',r:6,c:' tit-cre'}};
@@ -2483,6 +2494,8 @@ const LGAU={
   sabio:{c:['#2ec4b6','#ffd23f'],e:'📚',t:2.4,lw:['#9ff3e8','#ffd23f']},
   asalto:{c:['#ff3b6b','#1b1030'],e:'🦹',t:1.5,lw:['#ff8fab','#ffffff']},
   barrida:{c:['#ffffff','#22d3ee'],e:'🧹',t:2,lw:['#e0fbff','#22d3ee']},
+  travieso:{c:['#4fd8a4','#ff4d6d'],e:'🔧',g:'conic-gradient(#4fd8a4,#ffd23f,#ff4d6d,#3fc6ff,#4fd8a4)',s:1.4,t:1,lw:['#b8f5dc','#ffd23f']},
+  helios:{c:['#ffb020','#ff5c9a'],e:'☀️',g:'repeating-conic-gradient(#ffd23f 0 10deg,#ff8a3d 10deg 20deg)',s:5,lw:['#ffe27a','#ff9bd1']},
   luz:{c:['#fffbe6','#ffd23f'],e:'💫',g:'conic-gradient(from 0deg,#fffbe6,#ffd23f 12%,#fff0 25%,#fffbe6 37%,#ffd23f 50%,#fff0 62%,#fffbe6 75%,#ffd23f 87%,#fffbe6)',s:1.2,t:.8,lw:['#fffbe6','#ffd23f']}};
 (function(){if(typeof document==='undefined'||!document.head)return;let s='';
   for(const id in LGAU){const a=LGAU[id],c=a.c,k='aul-'+id;
@@ -2527,7 +2540,7 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
   if(g==='a'){if(typeof v==='number')return tier(v);if(/^lg_/.test(v)&&LGM[v.slice(3)])return lg(v.slice(3)).replace('🏅 Logro','🏅 Aura propia del logro')}
   if(g==='w'){if(/^lg[a-z]+$/.test(v)&&LGM[v.slice(2)])return lg(v.slice(2)).replace('🏅 Logro','🏅 Letras propias del logro');const w=WRITES.find(x=>x.id===v);if(w&&w.r>=0)return tier(w.r)}
   if(g==='bu'&&/^bu_lg[a-z]+$/.test(v)&&LGM[v.slice(5)])return lg(v.slice(5)).replace('🏅 Logro','🏅 Burbuja propia del logro');
-  if(g==='h'){const h=HORSES.find(x=>x.id===v);if(h&&h.r>=0)return tier(h.r)}
+  if(g==='h'){const h=HORSES.find(x=>x.id===v);if(h&&h.lg)return lg(h.lg).replace('🏅 Logro','🏅 Caballo del logro');if(h&&h.r>=0)return tier(h.r)}
   const x=shopIt(COSK[g]||g,v);if(!x)return'';
   if(x.tp)return`👑 Premio de temporada (set «${TPSET.n}»): el 1° del mes se lleva el set completo; el 2° las letras y el 3° la burbuja`;
   if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
@@ -2573,6 +2586,8 @@ const WRIN={
   lgsabio:{k:[{opacity:0,transform:'perspective(260px) rotateY(-100deg)'},{opacity:1,transform:'perspective(260px) rotateY(12deg)',offset:.7},{opacity:1,transform:'perspective(260px) rotateY(0deg)'}],d:520,s:60,or:'0 50%'},
   lgasalto:{k:[{opacity:0,transform:'scale(.6)'},{opacity:0,transform:'scale(.6)',offset:.7},{opacity:1,transform:'scale(1.15)',offset:.85},{opacity:1,transform:'scale(1)'}],d:500,s:55,o:'rnd',e:'linear'},
   lgbarrida:{k:[{opacity:0,transform:'translateX(-260%) skewX(30deg)'},{opacity:1,transform:'translateX(6%) skewX(-8deg)',offset:.7},{opacity:1,transform:'translateX(0) skewX(0deg)'}],d:420,s:30,e:'ease-out'},
+  lgtravieso:{k:[{opacity:0,transform:'scale(.2) rotate(-40deg)'},{opacity:1,transform:'scale(1.25) rotate(20deg)',offset:.5},{transform:'scale(.95) rotate(-12deg)',offset:.7},{transform:'scale(1.03) rotate(6deg)',offset:.85},{opacity:1,transform:'scale(1) rotate(0deg)'}],d:560,s:45,o:'rnd'},
+  lghelios:{k:[{opacity:0,transform:'translateY(90%) scale(.6)',filter:'brightness(2.5) sepia(1)'},{opacity:1,transform:'translateY(-10%) scale(1.1)',filter:'brightness(1.6) sepia(.3)',offset:.6},{opacity:1,transform:'translateY(0) scale(1)',filter:'brightness(1) sepia(0)'}],d:620,s:55,e:'ease-out'},
   lgluz:{k:[{opacity:0,transform:'scale(.15)',filter:'blur(8px) brightness(5)'},{opacity:1,transform:'scale(1.05)',filter:'blur(0px) brightness(2)',offset:.5},{opacity:1,transform:'scale(1)',filter:'blur(0px) brightness(1)'}],d:260,s:18,e:'ease-out'}};
 const wrLite=()=>{try{return document.documentElement.classList.contains('lite')}catch(e){return false}};
 /* anima las letras que ya están en box con la entrada de su estilo; regresa cuándo termina (ms) o 0 si no hay entrada */
@@ -2744,7 +2759,7 @@ function celebFx(kind,el){if(!el||!document.body)return;const rm=window.matchMed
     setTimeout(()=>{for(let i=0;i<26*N;i++){const a=Math.random()*Math.PI*2,v=60+Math.random()*170;P(['🍬','🍭','🍫','⭐'][i%4],cx,r.top+10,[{transform:'translate(-50%,-50%) scale(.4)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v+140}px)) rotate(${Math.random()*540}deg)`,opacity:0}],1500+Math.random()*500,'big')}},700)}
   else if(kind==='ce_kaiju'){[0,380,760].forEach((t,k)=>setTimeout(()=>{const x=cx+(k-1)*Math.min(160,r.width*.45);P('👣',x,cy+r.height*.1,[{transform:'translate(-50%,-50%) scale(2.6)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.25},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],900,'huge');
       if(!rm&&!lite)lay.animate([{transform:'translate(0,0)'},{transform:'translate(-6px,4px)'},{transform:'translate(5px,-4px)'},{transform:'translate(-3px,2px)'},{transform:'translate(0,0)'}],{duration:260})},t));
-    for(let i=0;i<10*N;i++){const a=Math.random()*Math.PI*2,v=80+Math.random()*150;setTimeout(()=>P('⚡',cx,cy,[{transform:'translate(-50%,-50%) scale(.3)',filter:'hue-rotate(220deg) saturate(3)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v}px)) scale(1.3) rotate(${(Math.random()-.5)*60}deg)`,opacity:0,filter:'hue-rotate(220deg) saturate(3)'}],900,'big'),600+Math.random()*700)}
+    for(let i=0;i<10*N;i++){const a=Math.random()*Math.PI*2,v=80+Math.random()*150;setTimeout(()=>P('<svg width="34" height="48" viewBox="0 0 20 28"><path d="M12 0L2 16h7l-3 12L18 10h-7z" fill="#c084fc" stroke="#f5e9ff" stroke-width="1.2" stroke-linejoin="round"/></svg>',cx,cy,[{transform:'translate(-50%,-50%) scale(.3)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v}px)) scale(1.3) rotate(${(Math.random()-.5)*60}deg)`,opacity:0}],900),600+Math.random()*700)}
     setTimeout(()=>{const t=document.createElement('b');t.className='kai-tx';t.textContent='¡GRRROAAAR!';lay.appendChild(t)},900);lay.classList.add('flash')}
   setTimeout(()=>lay.remove(),3400)}
 const CEIC={ce_creador:'👑',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'🪙',ce_pinata:'🪅',ce_kaiju:'🌋'};
@@ -2912,7 +2927,7 @@ const nubeValid=s=>/^([a-z]+-){4}\d{2}$/.test(s);
    Cada aparato lleva la cuenta de SU parte (lo que ganó, gastó y jugó ahí) y la sube; el perfil que ves es la suma de
    todas las partes. Así nunca se pierde nada aunque juegues en la compu y en el celular. Lo que traes puesto y tu nombre:
    gana el último que lo cambió. */
-const PSLW=['streak'],PSMX=['streakMax'],PSSETS=['ach','own','col','comp','tp','achr','achc'];
+const PSLW=['streak'],PSMX=['streakMax','helios'],PSSETS=['ach','own','col','comp','tp','achr','achc'];
 const psLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const psO=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 const psSnap=(p,av)=>({c:Object.assign({},psO(p.c)),coin:+p.coin||0,eq:JSON.stringify(p.eq||{}),nm:p.nm||'',av:av||''});
