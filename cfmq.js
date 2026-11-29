@@ -22,3 +22,9 @@ CFClient.prototype.disconnect=function(){this.byMe=true;this.up=false;try{this.w
 const mqClient=(u,id)=>/^cf:/.test(u)?new CFClient(u.slice(3),id):new Paho.Client(u,id);
 /* en pruebas locales: localStorage cf-local = 1 usa el servidor de prueba */
 const CFLOCAL=(()=>{try{return /^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&localStorage.getItem('cf-local')==='1'}catch(e){return false}})();
+/* ===================== PIN DEL ANFITRIÓN Y CÓDIGO DEL CREADOR =====================
+   Solo el servidor propio los revisa (con límite de intentos); aquí no hay nada de ellos. Si están bien, regresa una
+   llave firmada que el celular guarda. En las pruebas (127.0.0.1) se pregunta al servidor de prueba. */
+const ADMAPI=(()=>{try{if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return'http://127.0.0.1:8787'}catch(e){}return CFURL.replace(/^wss:/,'https:').replace(/\/mq$/,'')})();
+async function admPost(a,b){try{const r=await fetch(ADMAPI+'/cuenta/'+a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{})});return await r.json()}catch(e){return{e:'red'}}}
+const admKeyFmt=t=>typeof t==='string'&&/^\d{12,14}\.[0-9a-f]{64}$/.test(t);
