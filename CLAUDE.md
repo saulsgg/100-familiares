@@ -99,7 +99,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
    fase de la ronda es `cara` y fallar ahí no cuenta ✕; `G.caraN` lleva la rotación) y **botón parejo** (`BZ_TACTIL` y
    `bzComp()` en `cfmq.js`: a mouse/teclado se les suman 60 ms; el ¡YA! cuenta desde que se pinta). Si en la vida real
    todavía gana siempre la pantalla, ajustar `BZ_TACTIL` (o mirar el registro de red de la sala).
-3. **Ruleta**: el «rompe ruletas» casi nunca sale; que salga ~1 de cada 30–40 partidas. El súper giro está bien.
+3. ✅ v59: **«rompe ruletas»** ~1 de cada 35 partidas: además de romperla con 4000 °/s o más, un súper giro a veces la
+   rompe (`wLvDecide()` y `BRK` en `j_wheel.js`; cuenta por pantalla en `j-brk`: partidas desde la última, partidas y
+   súper giros en total; nunca antes de 10 partidas y a las 50 el siguiente súper giro la rompe). Prueba: `tbrk`.
 4. **Rediseño** (primero mandar **muestras en imagen** para aprobar):
    barra de navegación abajo en el celular (Inicio, Jugar, Tienda, Perfil); perfil con pestañas (Mi perfil / Vestidor /
    Logros); tienda tipo vitrina con colecciones como álbum; inicio con tarjetas grandes; tablero, botón tipo arcade, reloj,
