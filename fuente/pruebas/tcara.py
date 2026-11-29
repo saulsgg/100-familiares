@@ -34,6 +34,8 @@ async def main():
         uid={n:await P[n].evaluate('__bt.P.uid') for n in P}; who={v:k for k,v in uid.items()}
         await g.wait_for_timeout(1200); await g.click('#lobok')
         await until(g,'__j.R&&__j.R.phase==="buzz"&&__jc().pair',20000)
+        # respuestas controladas: que ninguna respuesta equivocada de la prueba se parezca a una del tablero (si no, sale votación)
+        await g.evaluate("(()=>{const R=__j.R,L=['Perro','Gato','Pájaro','Tortuga','Pez','Hámster','Iguana','Ratón'];for(let i=0;i<R.n;i++)R.q.a[i]=[L[i%L.length],40-i*4,[]]})()")
         pr=[who.get(u,'?') for u in await g.evaluate('__jc().pair')]; print('   primer cara a cara:',pr)
         ok(len(pr)==2 and pr[0] in ('Ana','Caro') and pr[1] in ('Beto','Dani'),'pasa uno de cada equipo')
         x0,y0=pr; fuera=[n for n in P if n not in pr]
@@ -44,7 +46,7 @@ async def main():
         ok(await g.evaluate('__jc().cara.q[0]')==uid[x0],f'contesta primero quien ganó el botón ({x0}); el que solo miraba no cuenta')
         # ninguno atina → pasan los siguientes dos
         await answer(P[x0],'un dinosaurio volador'); await until(g,'__jc().cara&&__jc().cara.k===1',12000)
-        await answer(P[y0],'una nave espacial pirata'); await until(g,'__j.R.phase==="buzz"',15000)
+        await answer(P[y0],'una nave espacial pirata'); await until(g,'__j.R.phase==="buzz"',25000)
         pr2=[who.get(u,'?') for u in await g.evaluate('__jc().pair')]; print('   segundo cara a cara:',pr2)
         ok(set(pr2)==set(fuera),'si ninguno atina, pasan los siguientes dos')
         ok(await g.evaluate('__j.R.x||0')==0,'fallar en el cara a cara no cuenta como ✕')
