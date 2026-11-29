@@ -49,6 +49,13 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 - **Grupos** (Familia / Amigos): temporada, tabla de siempre, salón de la fama, historial, preguntas vistas y encuestas
   son por grupo y se sincronizan cifrados entre pantallas (`nube.js` + `fuente/juego/j_temp.js`, `j_enc.js`).
 - **Perfil en varios aparatos** (`nube.js`, `psSaved/psMerge`): cada aparato guarda su parte y se suman.
+  Desde la v60 **todos** los perfiles con nombre tienen copia en la nube (cifrada con su código; `nubeAuto()` en `app.js`)
+  y el servidor guarda ese código en la cuenta (`/cuenta/nube`).
+- **Rescate de perfil** (v60; por ejemplo, alguien jugaba en modo incógnito y se le borró todo): en Mi perfil →
+  «Recuperar mi perfil» pide con su nombre de antes (`/cuenta/rescate`); el creador lo aprueba en persona desde su
+  panel (Mi perfil, solo con el modo creador; `/cuenta/rescates` y `/cuenta/rescate-ok`, con fichas de vuelta) y el
+  aparato nuevo recibe la cuenta con llave nueva y su copia de la nube (o, si no tenía, sus logros y partidas del
+  conteo). Avisos (`avisos()` en `app.js`): modo incógnito y, en iPhone sin la app instalada, agregar a inicio.
 - **Servidor propio** (`servidor/src/index.js`): Durable Object `Relevo` (relevo de mensajes + mensajes retenidos
   guardados) y `Cuentas` (nombres únicos, PIN con sal, aprobar aparatos nuevos, y `/cuenta/censo`: cuántos jugadores
   tienen cada logro, solo números). Se publica solo con `.github/workflows/servidor.yml` al cambiar `servidor/`
@@ -72,7 +79,7 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      Las pruebas nuevas deben empezar igual.
      Falla si imprime `NO PASÓ`, `MAL`, `Traceback` o `errores [...]` con algo dentro.
    - Todas (~60 min): `fuente/pruebas/correr_todas.sh`.
-   - Las de servidor propio (`tacc`, `tcf`, `tcf2`, `trar`, `tgrp`, `tpin`), con datos limpios:
+   - Las de servidor propio (`tacc`, `tcf`, `tcf2`, `trar`, `tgrp`, `tresc`, `tpin`), con datos limpios:
      `cd servidor && rm -rf .wrangler/state && npx wrangler dev --port 8787 --var ARRANQUE_KH:<la huella que imprime tpin>`;
      las pruebas ponen `localStorage cf-local=1`. Sin `cf-local` las pruebas no mandan el conteo de logros al servidor de verdad.
 4. Publica: sube la versión en `sw.js` (`const V='botones-vNN'`), en `version.js` y en `version.txt` (sin salto de línea), y
