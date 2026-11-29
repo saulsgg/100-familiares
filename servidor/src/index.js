@@ -220,6 +220,21 @@ export class Cuentas extends DurableObject {
       const acc = (await S.get('a:' + uid)) || {};
       return json({ ok: 1, n: acc.n || String(b.n).slice(0, 14) });
     }
+    /* ===== solo el creador: qué tiene guardado un jugador (para ayudarlo) y darle logros a mano ===== */
+    if (a === 'jugador' || a === 'darlogros') {
+      if (!(await this.firmaOk('creador', b.t))) return json({ e: 'auth' }, 403);
+      const k = nmKey(b.n), uid = k && await S.get('n:' + k); if (!uid) return json({ e: 'nadie' }, 404);
+      const acc = (await S.get('a:' + uid)) || {};
+      if (a === 'jugador') {
+        const cen = await this.cens(uid), g = (await S.get('g:' + uid)) || [];
+        return json({ n: acc.n || '', desde: acc.t || 0, nube: !!acc.m, pin: !!acc.ph, logros: cen ? cen.a : [], partidas: cen ? cen.g : 0, visto: cen ? cen.t : 0,
+          pendiente: { fichas: g.reduce((s, x) => s + (x.f || 0), 0), logros: g.reduce((s, x) => s + (Array.isArray(x.a) ? x.a.length : 0), 0) } });
+      }
+      const ids = Array.isArray(b.a) ? [...new Set(b.a.filter(x => typeof x === 'string' && /^[a-z0-9]{2,16}$/.test(x)))].slice(0, 80) : [];
+      if (!ids.length) return json({ e: 'datos' }, 400);
+      const L = (await S.get('g:' + uid)) || []; L.push({ id: rid(), f: 0, a: ids, t: Date.now() }); await S.put('g:' + uid, L.slice(-20));
+      return json({ ok: 1, n: acc.n || String(b.n).slice(0, 14), a: ids.length });
+    }
     if (a === 'regalos') {
       /* el jugador cobra sus regalos (una sola vez: se borran al dárselos) */
       const acc = await who(); if (!acc) return json({ e: 'auth' }, 403);
