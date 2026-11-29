@@ -966,9 +966,9 @@ function coinPop(){const n=COINQ;COINQ=0;if(!n||!document.body)return;const vis=
   if(RM()){later(1400,()=>d.remove());return}d.animate([{opacity:0,transform:'translate(-50%,0) scale(.7)'},{opacity:1,transform:'translate(-50%,6px) scale(1.05)',offset:.2},{opacity:1,transform:'translate(-50%,10px)',offset:.75},{opacity:0,transform:'translate(-50%,-14px)'}],{duration:1500,easing:'ease-out'}).onfinish=()=>d.remove()}
 function coinFin(){const e=$('#finphco');if(!e)return;const g=PF.ge&&PF.ge.code===P.code?PF.ge.n:0;e.hidden=!g;e.innerHTML=g?`🪙 <b>+${g}</b> fichas en esta partida · tienes <b>${PF.coin||0}</b> <button type="button" class="lnk" data-shop="1">🛒 ir a la tiendita</button>`:''}
 /* premio de temporada (lo manda la pantalla grande; se cobra una sola vez por mes) */
-function tpPrize(v){if(!v||typeof v.m!=='string'||!/^\d{4}-\d{2}$/.test(v.m)||!(v.pl>=1&&v.pl<=3)||PF.tp[v.m])return;PF.tp[v.m]=v.pl;coinAdd(COIN.tp[v.pl-1]);pfSave();const mn=String(v.mn||v.m).slice(0,20);
-  if(v.pl===1){UNQ.push({id:'tp',r:5,ic:'👑',n:'Campeón de temporada',d:`Quedaste en 1er lugar de la temporada de ${mn} (${+v.pts||0} puntos)`,x:`Título nuevo: «Campeón de temporada» · +${COIN.tp[0]} 🪙`});unlNext()}
-  else toast(`${v.pl===2?'🥈':'🥉'} Quedaste ${v.pl}° en la temporada de ${mn}: +${COIN.tp[v.pl-1]} fichas`);if(!$('#prof').hidden)profDraw()}
+function tpPrize(v){if(!v||typeof v.m!=='string'||!/^\d{4}-\d{2}$/.test(v.m)||!(v.pl>=1&&v.pl<=3)||PF.tp[v.m])return;PF.tp[v.m]=v.pl;tpSetGive(PF,v.pl);coinAdd(COIN.tp[v.pl-1]);pfSave();const mn=String(v.mn||v.m).slice(0,20);
+  if(v.pl===1){UNQ.push({id:'tp',r:5,ic:'👑',n:'Campeón de temporada',d:`Quedaste en 1er lugar de la temporada de ${mn} (${+v.pts||0} puntos)`,x:`Título «Campeón de temporada» · set completo «${TPSET.n}» (aura, letras, burbuja y celebración) · +${COIN.tp[0]} 🪙`});unlNext()}
+  else toast(`${v.pl===2?'🥈':'🥉'} Quedaste ${v.pl}° en la temporada de ${mn}: ${v.pl===2?'letras':'burbuja'} de kaiju y +${COIN.tp[v.pl-1]} fichas`);if(!$('#prof').hidden)profDraw()}
 /* compensación por reiniciar las tablas (cada una se cobra una sola vez) */
 function compGet(v){if(!v||typeof v.id!=='string'||!(v.c>0)||PF.comp[v.id])return;PF.comp[v.id]=1;const c=Math.min(2000,Math.floor(v.c));coinAdd(c);PF.own['ti:ti_veterano']=1;pfSave();
   UNQ.push({id:'comp',r:4,ic:'🎖️',lab:'Compensación',n:'Reiniciamos las tablas',d:String(v.d||'Por lo que ya llevabas jugado antes del reinicio'),x:`+${c} 🪙 · Título «Veterano»`});unlNext();if(!$('#prof').hidden)profDraw()}

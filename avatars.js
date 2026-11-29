@@ -123,6 +123,27 @@ const AVS3=[
     <path d="M58 38 l3 -14 l6 13z" fill="#fff3d6" ${SKt}/>`+EYEW(46,58,5.4,'#9cf06b')+EYEW(76,58,5.4,'#9cf06b')+
     `<path d="M40 76 q20 18 42 0 q-21 6 -42 0z" fill="#7a1530" ${SK}/><path d="M44 77 l4 6 l4 -5 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6" fill="#fff" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
     <path d="M30 50 q-4 -4 -2 -10 M92 50 q4 -4 2 -10" fill="none" ${SKt}/>`}
+,
+  /* mítico: Chispita, el ayudante travieso (diseño propio). Se gana con el logro «Travieso». Tiene vida: la hélice de
+     su gorrito gira, parpadea y se balancea (en el modo ligero de las teles se queda quieto) */
+  {id:'chispita',n:'Chispita',bg:'#6d4bd8',lg:'travieso',art:
+    `<g class="avm-bob"><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="1.6s" repeatCount="indefinite"/>
+    <path d="M26 112 Q20 52 60 42 Q100 52 94 112 A58 58 0 0 1 26 112 Z" fill="#4fd8a4" ${SK}/>
+    <path d="M42 110 Q40 86 60 84 Q80 86 78 110 A58 58 0 0 1 42 110 Z" fill="#b8f5dc"/>
+    <path d="M27 99 Q60 108 93 99 L94 108 Q60 117 26 108 Z" fill="#ff8a3d" ${SKt}/><rect x="54" y="100" width="12" height="9" rx="2.5" fill="#ffd23f" ${SKt}/>
+    <path d="M24 74 q-12 4 -10 16 q4 2 8 -2 q0 -8 6 -10z" fill="#4fd8a4" ${SKt}/>
+    <g transform="rotate(-25 100 80)"><rect x="96" y="66" width="7" height="26" rx="3" fill="#b9c2d6" ${SKt}/><path d="M92 62 h15 v7 h-4 v-3 h-7 v3 h-4z" fill="#b9c2d6" ${SKt}/></g>
+    <path d="M96 76 q12 2 10 14 q-4 3 -8 -1 q0 -7 -6 -9z" fill="#4fd8a4" ${SKt}/>
+    <path d="M34 50 Q38 30 60 29 Q82 30 86 50 Q60 42 34 50 Z" fill="#ff4d6d" ${SK}/><path d="M50 31 Q52 40 52 46 M70 31 Q68 40 68 46" fill="none" stroke="#ffd23f" stroke-width="4"/>
+    <path d="M60 29 V17" ${SKt}/><circle cx="60" cy="17" r="3.2" fill="#ffd23f" ${SKt}/>
+    <g transform="translate(60 15)"><g><animateTransform attributeName="transform" type="scale" values="1 1;.12 1;-1 1;.12 1;1 1" dur=".45s" repeatCount="indefinite"/>
+      <path d="M0 0 q-10 -5 -19 -1 q9 5 19 1z" fill="#3fc6ff" ${SKt}/><path d="M0 0 q10 -5 19 -1 q-9 5 -19 1z" fill="#ffd23f" ${SKt}/></g></g>`+
+    EYEW(46,64,6.6,'#8ee3ff')+EYEW(74,64,6.6,'#8ee3ff')+
+    `<g fill="#4fd8a4"><ellipse cx="46" cy="64" rx="10" ry="0"><animate attributeName="ry" values="0;0;10;0" keyTimes="0;.9;.95;1" dur="3.4s" repeatCount="indefinite"/></ellipse>
+      <ellipse cx="74" cy="64" rx="10" ry="0"><animate attributeName="ry" values="0;0;10;0" keyTimes="0;.9;.95;1" dur="3.4s" repeatCount="indefinite"/></ellipse></g>
+    <path d="M36 52 q8 -6 15 -1 M68 49 q8 -3 15 3" fill="none" ${SKt}/>
+    <path d="M46 80 q14 12 30 -2 q-15 5 -30 2z" fill="#7a1530" ${SKt}/><rect x="56" y="81" width="6" height="5" rx="1" fill="#fff" ${SKt}/>
+    <g fill="#ff8a3d" opacity=".75"><circle cx="35" cy="74" r="1.6"/><circle cx="38" cy="78" r="1.6"/><circle cx="32" cy="78" r="1.6"/><circle cx="85" cy="74" r="1.6"/><circle cx="88" cy="78" r="1.6"/><circle cx="82" cy="78" r="1.6"/></g></g>`}
 ];
 /* animalitos de la tiendita (solo salen en tu lista si los compraste) */
 const AVSHOP=[
@@ -161,11 +182,13 @@ const AVM=(()=>{const o={};AVS3.forEach(a=>o[a.id]=a);
   return new Proxy(o,{get:(t,k)=>typeof k==='string'&&!(k in t)&&k.length<64&&k.includes('~')?t[k.split('~')[0]]:t[k]})})();
 /* íconos secretos: aparecen al tocar 5 veces el título de la hoja de animalitos */
 function avSecretOn(){try{return localStorage.getItem('av-secret')==='1'}catch(e){return false}}
-function avList(cur){const on=avSecretOn();return AVS3.filter(a=>(a.shop?typeof avOwn==='function'&&avOwn(a.id):!a.secret||on)||(cur||[]).includes(a.id))}
+function avList(cur){const on=avSecretOn();return AVS3.filter(a=>(a.lg?typeof avLgOk==='function'&&avLgOk(a.lg):a.shop?typeof avOwn==='function'&&avOwn(a.id):!a.secret||on)||(cur||[]).includes(a.id))}
 function avSecretTap(el,onOpen){const now=performance.now();el._tp=(el._tp||[]).filter(t=>now-t<2500);el._tp.push(now);if(el._tp.length<5||avSecretOn())return false;
   el._tp=[];try{localStorage.setItem('av-secret','1')}catch(e){}if(onOpen)onOpen();return true}
+/* los animalitos con vida (míticos) se quedan quietos en el modo ligero de las teles */
+const avArt=a=>{try{if(a.art.includes('<animate')&&document.documentElement.classList.contains('lite'))return a.art.replace(/<animate[^>]*\/>/g,'')}catch(e){}return a.art};
 /* el dibujo en su placa redonda de color */
-function avSVG(id,cls){if(typeof id==='string'&&id.includes('~')&&AVM[id])try{return avComp(id,cls)}catch(e){id=id.split('~')[0]}const a=AVM[id]||AVS3[0];return `<svg class="${cls||'l3-svg'}" viewBox="0 0 120 120" role="img" aria-label="${a.n}"><circle cx="60" cy="60" r="58" fill="${a.bg}"/><circle cx="60" cy="60" r="54.5" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3"/><ellipse cx="44" cy="30" rx="28" ry="14" fill="#fff" opacity=".16" transform="rotate(-25 44 30)"/><g>${a.art}</g><circle cx="60" cy="60" r="58" fill="none" stroke="#fff" stroke-width="3.5"/></svg>`}
+function avSVG(id,cls){if(typeof id==='string'&&id.includes('~')&&AVM[id])try{return avComp(id,cls)}catch(e){id=id.split('~')[0]}const a=AVM[id]||AVS3[0];return `<svg class="${cls||'l3-svg'}" viewBox="0 0 120 120" role="img" aria-label="${a.n}"><circle cx="60" cy="60" r="58" fill="${a.bg}"/><circle cx="60" cy="60" r="54.5" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3"/><ellipse cx="44" cy="30" rx="28" ry="14" fill="#fff" opacity=".16" transform="rotate(-25 44 30)"/><g>${avArt(a)}</g><circle cx="60" cy="60" r="58" fill="none" stroke="#fff" stroke-width="3.5"/></svg>`}
 
 /* ===================== FOTO FINISH: CARRERA DE CABALLITOS =====================
    Cada jinete es la barra de tiempo: el que tocó más rápido llega primero a la meta.
