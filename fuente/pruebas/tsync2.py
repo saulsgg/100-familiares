@@ -4,7 +4,6 @@ CHROME={'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else
 from pinprueba import PIN,CRE
 import asyncio,sys,statistics as st
 from playwright.async_api import async_playwright
-; sys.path.insert(0,HERE)
 from tapp import until as _u,hit
 from tlag import LAG
 async def until(pg,e,ms=15000):
