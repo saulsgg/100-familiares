@@ -50,7 +50,7 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   guardados) y `Cuentas` (nombres únicos, PIN con sal, aprobar aparatos nuevos, y `/cuenta/censo`: cuántos jugadores
   tienen cada logro, solo números). Se publica solo con `.github/workflows/servidor.yml` al cambiar `servidor/`
   (usa los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`).
-- **Logros** (`logros.js`): 40 logros (5 com, 6 poc, 6 rar, 5 epi, 8 leg, 6 mit, 4 sec). Los secretos traen historia (`hi`).
+- **Logros** (`logros.js`): 42 logros (5 com, 6 poc, 6 rar, 5 epi, 9 leg, 7 mit, 4 sec). Los secretos traen historia (`hi`).
   Rareza que se ajusta sola: `RADJ`/`lgR()` con el conteo del servidor (solo baja, máx. 2 escalones, ver `RCAP`/`RMIN`).
   Cada perfil guarda `achr` (rareza con la que sacó cada logro: se queda con sus cosméticos) y `achc` (hasta dónde ya se
   le compensó). Si cambias un logro de rareza a mano, ponlo en `OLDR` para que se compense a quien ya lo tenía.
@@ -86,11 +86,10 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
    - ✅ v55: títulos con efectos desde legendario (`.tit-leg/.tit-mit/.tit-sec` en `cmd.css`; también junto al nombre de
      quien contesta), cada estilo de letras con su propia entrada (`WRIN`/`wrIn()` en `logros.js`; unas letras nuevas
      necesitan su entrada ahí) y el globo de «está escribiendo» con la burbuja del jugador (`#saytb`).
-   - Set de temporada de un **kaiju original** (inspirado, no copiado): aura, letras tipo rayo, burbuja y efecto al ganar
-     el botón. Del 1° al 3° una pieza distinta cada uno; el 1° se lleva todo.
-   - Icono mítico de un **ayudante travieso original** (inspirado en el estilo de los Minions, sin parecerse).
-   - Skin de caballo «Daitaku Helios» (colores parecidos a la del anime, diseño propio) que se gana con un **acertijo de
-     3 pasos** con pistas, explicado en su logro.
+   - ✅ v57: set de temporada «Kaiju volcán» (`TPSET`/`tpSetGive` en `tienda.js`; piezas `ns:1,tp:1` en `SHOP`; estilos en
+     `cmd.css`; celebración `ce_kaiju`), animalito mítico «Chispita» (del logro `travieso`; los animalitos con `lg` salen
+     al tener ese logro) y caballo «Daitaku Helios» (logro `helios` con `pasos`: acertijo de 3 pasos en `helStep()` de
+     `app.js`; `HORSES` con `lg`). Logros: 42 (5 com, 6 poc, 6 rar, 5 epi, 9 leg, 7 mit, 4 sec).
    - ✅ v56: el PIN del anfitrión y el código del creador los revisa el servidor propio (ver «Reglas del dueño»); ya
      tienen valores nuevos (los viejos quedaron en el historial de git y ya no sirven).
 2. **Modo «Cara a cara como en la tele»** (opción en Ajustes): pasa uno de cada equipo (rotando), toca el botón, el primero
