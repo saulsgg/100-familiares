@@ -238,8 +238,10 @@ export class Cuentas extends DurableObject {
     if (a === 'regalos') {
       /* el jugador cobra sus regalos (una sola vez: se borran al dárselos) */
       const acc = await who(); if (!acc) return json({ e: 'auth' }, 403);
-      const L = (await S.get('g:' + b.uid)) || []; if (L.length) await S.delete('g:' + b.uid);
-      return json({ g: L });
+      /* los logros regalados solo se entregan a celulares que ya saben cobrarlos (lg); a los demás se les guardan */
+      const L = (await S.get('g:' + b.uid)) || [], give = L.filter(x => b.lg || !(Array.isArray(x.a) && x.a.length)), keep = L.filter(x => !give.includes(x));
+      if (give.length) { if (keep.length) await S.put('g:' + b.uid, keep); else await S.delete('g:' + b.uid); }
+      return json({ g: give });
     }
     /* ===== PIN del anfitrión y código del creador: solo aquí se revisan (en el repo no hay nada de ellos) ===== */
     if (a === 'arranque') return this.arranque(b, env);
