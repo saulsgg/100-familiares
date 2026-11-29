@@ -80,6 +80,11 @@ function arbStart(A,i){A.arb=1;const id=Date.now().toString(36),ans=R.q.a[i][0];
   if(!RM())$('.j-arbt i',d).animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:12000,easing:'linear'});
   NH.P.forEach(p=>{if(p.local||p.uid===A.writer||!(p.team===0||p.team===1||p.adm))return;nhTo(p,{t:'arb',id,txt:A.text,ans,adm:!!p.adm},1)});
   R.arb.T=T(12000,()=>arbEnd(null))}
+/* la pantalla ya decidió (destapó una ficha o marcó ✕) o empezó otra ronda: se cancela la votación sin juzgar otra vez.
+   adv: lo que contestó ya se usó, así que le toca al siguiente (igual que cuando se juzga normal) */
+function arbCancel(adv){const a=R&&R.arb;if(!a)return;clearTimeout(a.T);R.arb=null;const d=$('#arbm');if(d)d.hidden=true;
+  NH.P.forEach(p=>{if(!p.local)nhTo(p,{t:'arbx',id:a.id},1)});if(adv&&!a.A.steal)R.ai++}
+{const s0=startRound;startRound=function(){try{arbCancel(false)}catch(e){}const d=$('#arbm');if(d)d.hidden=true;return s0.apply(this,arguments)}}
 function arbDraw(){const a=R&&R.arb;if(!a)return;let y=0,n=0;a.v.forEach(v=>v?y++:n++);const e=$('#arbmv');if(e)e.textContent=`✅ ${y} · ❌ ${n} · el admin tiene la última palabra`}
 function arbEnd(dec,by){const a=R&&R.arb;if(!a)return;clearTimeout(a.T);R.arb=null;let y=0,n=0;a.v.forEach(v=>v?y++:n++);const ok=dec!=null?dec:y>n;
   const d=$('#arbm');if(d)d.hidden=true;NH.P.forEach(p=>{if(!p.local)nhTo(p,{t:'arbx',id:a.id},1)});
