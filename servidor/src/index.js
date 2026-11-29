@@ -141,6 +141,29 @@ export class Cuentas extends DurableObject {
       await S.delete('q:' + u.searchParams.get('r'));
       return json({ ok: 1, uid: q.uid, m: q.m, k: q.k });
     }
+    if (a === 'censo') {
+      /* cuántos jugadores tienen cada logro (solo números, sin nombres): el juego baja de rareza lo que sale fácil.
+         Cuenta a quien ya jugó 3 partidas o más; cada perfil cuenta una vez aunque juegue en varios aparatos (pid). */
+      const cn = (await S.get('cn')) || { n: 0, c: {} };
+      if (req.method !== 'POST') return json({ n: cn.n, c: cn.c });
+      const acc = await who(); if (!acc) return json({ e: 'auth' }, 403);
+      const pid = typeof b.pid === 'string' && /^[a-z0-9]{6,24}$/.test(b.pid) ? b.pid : b.uid;
+      const ids = Array.isArray(b.a) ? [...new Set(b.a.filter(x => typeof x === 'string' && /^[a-z0-9]{2,16}$/.test(x)))].slice(0, 80) : [];
+      const g = Math.max(0, Math.min(100000, Math.floor(+b.g || 0)));
+      const add = (e, s) => {
+        if (!e || !(e.g >= 3)) return;
+        cn.n = Math.max(0, cn.n + s);
+        for (const id of e.a) { const v = (cn.c[id] || 0) + s; if (v > 0) cn.c[id] = v; else delete cn.c[id]; }
+      };
+      /* si este aparato antes contaba solo y ahora es parte de un perfil compartido, se quita lo de antes */
+      const prev = await S.get('cu:' + b.uid);
+      if (prev && prev !== pid && prev === b.uid) { add(await S.get('c:' + prev), -1); await S.delete('c:' + prev); }
+      add(await S.get('c:' + pid), -1);
+      const e = { a: ids, g, t: Date.now() };
+      add(e, 1);
+      await S.put('c:' + pid, e); await S.put('cu:' + b.uid, pid); await S.put('cn', cn);
+      return json({ n: cn.n, c: cn.c });
+    }
     return json({ e: '?' }, 404);
   }
 }

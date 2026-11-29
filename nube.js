@@ -47,7 +47,7 @@ const nubeValid=s=>/^([a-z]+-){4}\d{2}$/.test(s);
    Cada aparato lleva la cuenta de SU parte (lo que ganó, gastó y jugó ahí) y la sube; el perfil que ves es la suma de
    todas las partes. Así nunca se pierde nada aunque juegues en la compu y en el celular. Lo que traes puesto y tu nombre:
    gana el último que lo cambió. */
-const PSLW=['streak'],PSMX=['streakMax'],PSSETS=['ach','own','col','comp','tp'];
+const PSLW=['streak'],PSMX=['streakMax'],PSSETS=['ach','own','col','comp','tp','achr','achc'];
 const psLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const psO=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 const psSnap=(p,av)=>({c:Object.assign({},psO(p.c)),coin:+p.coin||0,eq:JSON.stringify(p.eq||{}),nm:p.nm||'',av:av||''});

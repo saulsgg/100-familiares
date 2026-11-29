@@ -3,14 +3,20 @@
    eres tú con tu perfil: tu animalito y lo que traes puesto, y lo que juegues suma a tus logros y fichas. */
 const meProf=()=>{const p=LSx.get('bt-prof',null);return p&&typeof p==='object'?p:null};
 function meLoad(){const p=meProf()||{};p.c=p.c&&typeof p.c==='object'?p.c:{};p.ach=p.ach&&typeof p.ach==='object'?p.ach:{};p.eq=eqClean(p.eq);
-  p.coin=Number.isFinite(p.coin)&&p.coin>0?Math.floor(p.coin):0;p.own=p.own&&typeof p.own==='object'?p.own:{};p.tp=p.tp&&typeof p.tp==='object'?p.tp:{};return p}
+  p.coin=Number.isFinite(p.coin)&&p.coin>0?Math.floor(p.coin):0;p.own=p.own&&typeof p.own==='object'?p.own:{};p.tp=p.tp&&typeof p.tp==='object'?p.tp:{};p.achr=p.achr&&typeof p.achr==='object'?p.achr:{};p.achc=p.achc&&typeof p.achc==='object'?p.achc:{};return p}
 const meSave=p=>{LSx.set('bt-prof',p);try{psSaved(p,LSx.get('bt-myav',null))}catch(e){}};
 /* el animalito del perfil con su piel, accesorio y fondo */
 function meAv(p){const b=LSx.get('bt-myav',null);if(!(typeof b==='string'&&AVM[b]))return null;return avJoin(b,p.eq.sk,p.eq.ac,p.eq.fo)}
 let MEGAIN=0,MET=0;
 function meCoin(p,n){n=Math.round(n);if(!(n>0))return;p.coin=(p.coin||0)+n;MEGAIN+=n}
-function meCheck(p){const nu=[];LOGROS.forEach(l=>{if(p.ach[l.id])return;const v=l.k==='streak'?(p.c.streakMax||0):(p.c[l.k]||0);if(v>=l.goal){p.ach[l.id]=Date.now();nu.push(l)}});
-  nu.forEach(l=>{meCoin(p,COIN.ach[l.r]);later(400,()=>toast(`${['🏅','🎖️','💎','🔮','👑','🌈','🗝️'][l.r]||'🏅'} ¡Logro${l.r===6?' secreto':''}! «${l.n}» · +${COIN.ach[l.r]} 🪙`))})}
+function meCheck(p){const nu=[];LOGROS.forEach(l=>{if(p.ach[l.id])return;const v=l.k==='streak'?(p.c.streakMax||0):(p.c[l.k]||0);if(v>=l.goal){p.ach[l.id]=Date.now();p.achr[l.id]=lgR(l.id);nu.push(l)}});
+  nu.forEach(l=>{const r=lgR(l.id);meCoin(p,COIN.ach[r]);later(400,()=>toast(`${['🏅','🎖️','💎','🔮','👑','🌈','🗝️'][r]||'🏅'} ¡Logro${r===6?' secreto':''}! «${l.n}» · +${COIN.ach[r]} 🪙`))})}
+/* si un logro bajó de rareza: compensación (una sola vez) y se queda con lo que le dio */
+function meRar(){try{if(!meProf())return;const p=meLoad(),r=rarComp(p);if(r.coin>0){meCoin(p,r.coin);r.L.forEach((x,i)=>later(2500+i*2600,()=>toast(`🎁 «${x.l.n}» ahora es ${RAR[x.to].n}: te quedas con lo que te dio y +${x.n} 🪙`)))}meDone(p)}catch(e){}}
+/* el conteo de cuántos tienen cada logro (lo junta el servidor propio con lo que mandan los celulares) */
+/* (se arma al usarse: LOCAL y CFURL vienen de archivos que se cargan después de este) */
+const rarApi=()=>LOCAL?(CFLOCAL?'http://127.0.0.1:8787':''):(CFURL?CFURL.replace(/^wss:/,'https:').replace(/\/mq$/,''):'');
+async function meRarSync(){const u=rarApi();if(!u)return;try{const d=await (await fetch(u+'/cuenta/censo')).json();if(d&&d.c&&rarSet(d))meRar()}catch(e){}}
 function meDone(p){meSave(p);clearTimeout(MET);MET=later(1200,()=>{if(MEGAIN>0){toast(`🪙 +${MEGAIN} fichas para ${ME&&ME.name||'ti'}`);MEGAIN=0}})}
 const MEPEN=new Set();
 window.__mePe=(e,v,x)=>{if(!meProf())return;if(x&&x.n!=null){if(MEPEN.has(x.n))return;MEPEN.add(x.n)}const p=meLoad(),c=p.c,add=(k,n)=>{c[k]=(c[k]||0)+(n==null?1:n)};
@@ -27,7 +33,7 @@ const MERS=new Set();
 function meRes(m){if(MERS.has(m.r)||!meProf())return;const p=meLoad();
   if(m.kind==='foul'&&m.foul){MERS.add(m.r);if(m.foul.uid==='me'){p.c.fouls=(p.c.fouls||0)+1;meCheck(p);meDone(p)}return}
   if(m.kind!=='ok'||!Array.isArray(m.list))return;const me=m.list.find(x=>x.uid==='me');if(!me)return;MERS.add(m.r);
-  if(p.best==null||me.rt<p.best)p.best=me.rt;if(m.list[0].uid==='me'){p.c.bz=(p.c.bz||0)+1;meCoin(p,COIN.bz);if(me.rt<180)p.c.rayo=(p.c.rayo||0)+1}
+  if(p.best==null||me.rt<p.best)p.best=me.rt;if(m.list[0].uid==='me'){p.c.bz=(p.c.bz||0)+1;meCoin(p,COIN.bz);if(me.rt<180)p.c.rayo=(p.c.rayo||0)+1;if(me.rt<140)p.c.luz=(p.c.luz||0)+1}
   if(me.rt===333)p.c.t333=(p.c.t333||0)+1;if(m.list.some(x=>x.uid!=='me'&&x.team!==me.team&&x.rt===me.rt))p.c.twin=(p.c.twin||0)+1;meCheck(p);meDone(p)}
 {const l0=NH.on.local;NH.on.local=m=>{if(m&&m.t==='res')try{meRes(m)}catch(e){}l0(m)}}
 /* el jugador de esta pantalla toma tu perfil (si en este aparato hay uno) */
@@ -38,7 +44,8 @@ function meRes(m){if(MERS.has(m.r)||!meProf())return;const p=meLoad();
 {try{const u=LSx.get('bt-uid',null);if(typeof u==='string'&&meProf()){const p=meLoad();let got=0;TEMP.past.slice(0,3).forEach(s=>{const i=s.top.findIndex(x=>x.u===u);if(i>=0&&!p.tp[s.m]){p.tp[s.m]=i+1;meCoin(p,COIN.tp[i]);got=1;
       later(1500,()=>toast(`${['🥇','🥈','🥉'][i]} Quedaste ${i+1}° en la temporada de ${mesN(s.m)}${i===0?': título «Campeón de temporada»':''} · +${COIN.tp[i]} 🪙`))}});if(got)meDone(p)}}catch(e){}}
 meSync();
-window.__j.meLoad=meLoad;
+window.__j.meLoad=meLoad;window.__j.lgR=id=>lgR(id);window.__j.radj=()=>RADJ;
+later(1200,meRar);later(5000,meRarSync);
 
 
 /* ===================== RELÁMPAGO Y JUNTA DE ROBO PARA QUIEN JUEGA DESDE ESTA PANTALLA (en «cada quien en su celular» esta pantalla es privada) ===================== */

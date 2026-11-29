@@ -39,7 +39,14 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   son por grupo y se sincronizan cifrados entre pantallas (`nube.js` + `fuente/juego/j_temp.js`, `j_enc.js`).
 - **Perfil en varios aparatos** (`nube.js`, `psSaved/psMerge`): cada aparato guarda su parte y se suman.
 - **Servidor propio** (`servidor/src/index.js`): Durable Object `Relevo` (relevo de mensajes + mensajes retenidos
-  guardados) y `Cuentas` (nombres únicos, PIN con sal, aprobar aparatos nuevos). Se publica solo con
+  guardados) y `Cuentas` (nombres únicos, PIN con sal, aprobar aparatos nuevos, y `/cuenta/censo`: cuántos jugadores
+  tienen cada logro, solo números).
+- **Logros** (`logros.js`): 40 logros (5 com, 6 poc, 6 rar, 5 epi, 8 leg, 6 mit, 4 sec). Los secretos traen historia (`hi`).
+  Rareza que se ajusta sola: `RADJ`/`lgR()` con el conteo del servidor (solo baja, máx. 2 escalones, ver `RCAP`/`RMIN`).
+  Cada perfil guarda `achr` (rareza con la que sacó cada logro: se queda con sus cosméticos) y `achc` (hasta dónde ya se
+  le compensó). Si cambias un logro de rareza a mano, ponlo en `OLDR` para que se compense a quien ya lo tenía.
+  `cosOrigin()` dice de dónde sale cada cosmético (vestidor, animalitos y tienda). Un logro nuevo necesita su contador en
+  `app.js` (`onPe`/`pfRes`) **y** en `fuente/juego/j_me.js` (`__mePe`/`meRes`), y si es legendario o más, su aura en `LGAU`. Se publica solo con
   `.github/workflows/servidor.yml` al cambiar `servidor/` (usa los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`).
 
 ## Armar, probar y publicar
@@ -54,18 +61,15 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      Las pruebas nuevas deben empezar igual.
      Falla si imprime `NO PASÓ`, `MAL`, `Traceback` o `errores [...]` con algo dentro.
    - Todas (~60 min): `fuente/pruebas/correr_todas.sh`.
-   - Las de servidor propio (`tacc`, `tcf`, `tcf2`): `cd servidor && npx wrangler dev --port 8787` y las pruebas
-     ponen `localStorage cf-local=1`.
+   - Las de servidor propio (`tacc`, `tcf`, `tcf2`, `trar`): `cd servidor && npx wrangler dev --port 8787` y las pruebas
+     ponen `localStorage cf-local=1`. Sin `cf-local` las pruebas no mandan el conteo de logros al servidor de verdad.
 4. Publica: sube la versión en `sw.js` (`const V='botones-vNN'`) y agrega la novedad arriba en `news.js`
    (`NEWS[0].v` debe ser igual a esa versión). Commit con el autor de arriba y push a `main`. GitHub Pages publica solo.
 
 ## Lo que sigue (lo pidió el dueño, en este orden: primero lo que molesta, al final lo estético)
 1. **Logros, rarezas y cosméticos**
-   - Cada cosmético dice su origen: logro (con explicación), tienda o premio de temporada. Ninguno sin explicación.
-   - Rarezas: legendario = animación leve; mítico = difícil y bien animado; **secreto** = muy difícil, con historia y la
-     mejor animación. Debe haber **menos secretos que míticos**. ~40 logros (≈4 secretos, 6 míticos, 8 legendarios).
-   - El juego debe **contar solo** qué logros tienen los jugadores para bajar de rareza lo que salga fácil; a quien se
-     le quite algo, compensación según la dificultad.
+   - ✅ v54: cada cosmético dice su origen; 40 logros con las rarezas pedidas; conteo automático que baja de rareza lo
+     fácil y compensa. (Falta: la «mejor animación» de los secretos va con el rediseño de auras del punto 4.)
    - Títulos con efectos desde legendario (más raro = más efecto). Cada estilo de letras con **su propia animación** al
      aparecer en el tablero (hoy todas usan la misma «ola»). El globo de «está escribiendo» del tablero usa la burbuja del jugador.
    - Set de temporada de un **kaiju original** (inspirado, no copiado): aura, letras tipo rayo, burbuja y efecto al ganar

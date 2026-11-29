@@ -1736,7 +1736,7 @@ body.ver{overflow-x:hidden}
 
 <script>
 {
-const APPV='botones-v53';
+const APPV='botones-v54';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={mute:false,music:'baja',gm:'j1',anime:true,order:'orden'};const view=()=>'tablero';let introOn=false;let flowTok=0;
@@ -2266,38 +2266,80 @@ function wBreakFx(stage,wheel,o){o=o||{};const rm=window.matchMedia&&matchMedia(
    Cada celular guarda su propio perfil (no hay cuentas): lo que ganó, sus contadores y lo que trae puesto. */
 const RAR=[{k:'com',n:'Común',c:'#9aa3b8'},{k:'poc',n:'Poco común',c:'#35e08a'},{k:'rar',n:'Raro',c:'#3b9bff'},{k:'epi',n:'Épico',c:'#a855f7'},
   {k:'leg',n:'Legendario',c:'#ffb020'},{k:'mit',n:'Mítico',c:'#ff5ce1'},{k:'sec',n:'Secreto',c:'#b3122e'}];
-/* k: contador del perfil; goal: cuánto hace falta. Los secretos no dicen cómo se ganan hasta que los sacas. */
+/* k: contador del perfil; goal: cuánto hace falta. Los secretos no dicen cómo se ganan hasta que los sacas (hi: su historia).
+   Rarezas: legendario = aura con animación leve · mítico = difícil y bien animado · secreto = muy difícil, con historia.
+   Hay menos secretos (4) que míticos (6). Si un logro sale fácil, el juego lo baja de rareza solo (ver RADJ más abajo). */
 const LOGROS=[
   {id:'novato',r:0,n:'Novato',d:'Termina tu primera partida',k:'games',goal:1},
   {id:'acierto',r:0,n:'Primer acierto',d:'Atina tu primera respuesta',k:'hits',goal:1},
+  {id:'boton1',r:0,n:'¡Mío!',d:'Gana el botón por primera vez',k:'bz',goal:1},
   {id:'inquieto',r:0,n:'Dedo inquieto',d:'Tócale al botón antes del ¡YA!',k:'fouls',goal:1},
   {id:'chismoso',r:0,n:'Chismoso',d:'Manda 10 mensajes en las juntas',k:'msgs',goal:10},
   {id:'veloz',r:1,n:'Dedo veloz',d:'Gana el botón 5 veces',k:'bz',goal:5},
   {id:'ladron',r:1,n:'Ladronzuelo',d:'Atina una respuesta en un robo',k:'steals',goal:1},
   {id:'fiel',r:1,n:'Fiel',d:'Juega 5 partidas',k:'games',goal:5},
   {id:'atinado',r:1,n:'Atinado',d:'Atina 15 respuestas',k:'hits',goal:15},
+  {id:'triunfo',r:1,n:'Primer triunfo',d:'Gana tu primera partida',k:'wins',goal:1},
+  {id:'cuates',r:1,n:'Ojo para la #1',d:'Atina la respuesta #1 tres veces',k:'ones',goal:3},
   {id:'cazador',r:2,n:'Cazador de la #1',d:'Atina la respuesta #1 diez veces',k:'ones',goal:10},
   {id:'ganador',r:2,n:'Ganador',d:'Gana 3 partidas',k:'wins',goal:3},
   {id:'colmena',r:2,n:'Mente colmena',d:'Atina justo después de una junta de tu equipo',k:'hive',goal:1},
   {id:'comodinero',r:2,n:'Comodinero',d:'Tu equipo usa los 3 comodines en una partida',k:'cmd3',goal:1},
+  {id:'constante',r:2,n:'De la casa',d:'Juega 15 partidas',k:'games',goal:15},
+  {id:'enciclo',r:2,n:'Enciclopedia',d:'Atina 60 respuestas',k:'hits',goal:60},
   {id:'rey',r:3,n:'Rey del botón',d:'Gana el botón 50 veces',k:'bz',goal:50},
   {id:'maestro',r:3,n:'Robo maestro',d:'Atina 5 robos',k:'steals',goal:5},
   {id:'limpio',r:3,n:'Tablero limpio',d:'Tu equipo destapa todo el tablero sin ninguna ✕',k:'clean',goal:1},
   {id:'supergiro',r:3,n:'Súper giro',d:'Avienta la ruleta con muchísima fuerza',k:'sup',goal:1},
+  {id:'triunfador',r:3,n:'Triunfador',d:'Gana 10 partidas',k:'wins',goal:10},
   {id:'rayo',r:4,n:'Rayo',d:'Gana el botón en menos de 0.18 s',k:'rayo',goal:1},
   {id:'guante',r:4,n:'Guante blanco',d:'Atina 3 robos en una sola partida',k:'steal3',goal:1},
   {id:'relperf',r:4,n:'Relámpago perfecto',d:'Haz 150 puntos o más tú solo en la Ronda Relámpago',k:'fm150',goal:1},
   {id:'piedad',r:4,n:'Sin piedad',d:'Gana por 300 puntos o más',k:'win300',goal:1},
+  {id:'trueno',r:4,n:'Mano de trueno',d:'Gana el botón 150 veces',k:'bz',goal:150},
+  {id:'sabio',r:4,n:'El sabio',d:'Atina 250 respuestas',k:'hits',goal:250},
+  {id:'asalto',r:4,n:'Asalto perfecto',d:'Atina 20 robos',k:'steals',goal:20},
+  {id:'barrida',r:4,n:'Barrida',d:'Tu equipo deja el tablero limpio 5 veces',k:'clean',goal:5},
   {id:'rompe',r:5,n:'Rompe ruletas',d:'Rompe la ruleta',k:'brk',goal:1},
   {id:'invicto',r:5,n:'Invicto',d:'Gana 5 partidas seguidas',k:'streak',goal:5},
   {id:'perfecto',r:5,n:'Perfecto',d:'Gana una partida sin que tu equipo tenga ni una ✕',k:'perfect',goal:1},
   {id:'gente',r:5,n:'Y la gente dijo…',d:'Tu equipo hace 200 puntos en la Ronda Relámpago',k:'fm200',goal:1},
-  {id:'gemelos',r:6,n:'Gemelos',d:'Tocar el botón en el mismo milisegundo que alguien del otro equipo',k:'twin',goal:1},
-  {id:'tigres',r:6,n:'Tres tristes tigres',d:'Tocar el botón en exactamente 0.333 s',k:'t333',goal:1},
-  {id:'filo',r:6,n:'Al filo',d:'En la última ronda, atinar en el último segundo y que tu equipo gane',k:'edge',goal:1},
-  {id:'destino',r:6,n:'Ruleta del destino',d:'Romper la ruleta y que caiga en ×4',k:'brk4',goal:1},
-  {id:'remontada',r:6,n:'Remontada imposible',d:'Ganar después de ir 200 puntos abajo antes de la última ronda',k:'comeback',goal:1}];
+  {id:'remontada',r:5,n:'Remontada imposible',d:'Gana después de ir 200 puntos abajo antes de la última ronda',k:'comeback',goal:1},
+  {id:'luz',r:5,n:'Velocidad luz',d:'Gana el botón en menos de 0.14 s',k:'luz',goal:1},
+  {id:'gemelos',r:6,n:'Gemelos',d:'Tocar el botón en el mismo milisegundo que alguien del otro equipo',k:'twin',goal:1,
+    hi:'Cuentan que la primera noche que se jugó, dos primos tocaron el botón tan al mismo tiempo que la pantalla se quedó pensando quién había ganado. Desde entonces el botón se acuerda de cada pareja que lo vuelve a hacer.'},
+  {id:'tigres',r:6,n:'Tres tristes tigres',d:'Tocar el botón en exactamente 0.333 s',k:'t333',goal:1,
+    hi:'Tres tristes tigres tragaban trigo en un trigal, y cada uno tardaba justo un tercio de segundo en decirlo. Si tu dedo llega en 0.333 s, los tigres te aceptan como el cuarto.'},
+  {id:'filo',r:6,n:'Al filo',d:'En la última ronda, atinar en el último segundo y que tu equipo gane',k:'edge',goal:1,
+    hi:'Última ronda, el reloj a punto de tronar y todo el tablero en juego. Casi todos se congelan; solo los de sangre fría escriben en el último segundo… y le atinan.'},
+  {id:'destino',r:6,n:'Ruleta del destino',d:'Romper la ruleta y que caiga en ×4',k:'brk4',goal:1,
+    hi:'La ruleta guarda un secreto: cuando alguien la rompe, a veces el destino la deja caer en el ×4. Muy poca gente lo ha visto con sus propios ojos.'}];
+/* rareza que tenía un logro antes de cambiarlo de lugar (a quien ya lo tenía se le respeta y se le compensa) */
+const OLDR={remontada:6};
 const LGM={};LOGROS.forEach(l=>LGM[l.id]=l);
+/* ===================== RAREZA QUE SE AJUSTA SOLA =====================
+   El servidor propio cuenta cuántos jugadores tienen cada logro (solo números, sin nombres). Si un logro lo tiene
+   demasiada gente para lo raro que es, baja de rareza: nunca sube y baja a lo más 2 escalones.
+   RCAP: la parte de los jugadores que puede tener un logro de cada rareza. Hace falta un mínimo de jugadores y de gente con el logro. */
+const RCAP=[1,.85,.65,.45,.3,.2,.12],RMIN={n:6,h:3};
+let RADJ=(()=>{try{const o=JSON.parse(localStorage.getItem('bt-rar')||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}})();
+/* rareza de hoy de un logro */
+const lgR=id=>{const l=LGM[id];if(!l)return-1;const a=RADJ[id];return Number.isInteger(a)&&a>=Math.max(0,l.r-2)&&a<l.r?a:l.r};
+function rarCalc(cn){const o={};if(!cn||!(cn.n>=RMIN.n)||!cn.c||typeof cn.c!=='object')return o;
+  LOGROS.forEach(l=>{const h=+cn.c[l.id]||0;if(h<RMIN.h)return;let r=l.r;while(r>Math.max(0,l.r-2)&&h/cn.n>RCAP[r])r--;if(r<l.r)o[l.id]=r});return o}
+/* con el conteo que llega del servidor: regresa true si algo bajó */
+function rarSet(cn){const o=rarCalc(cn);let ch=false;for(const id in o)if(o[id]<lgR(id)){RADJ[id]=o[id];ch=true}
+  if(ch)try{localStorage.setItem('bt-rar',JSON.stringify(RADJ))}catch(e){}return ch}
+/* rareza con la que se queda quien ya tenía el logro (se respeta lo que valía cuando lo sacó) */
+const lgKept=(p,id)=>{const k=p&&p.achr&&p.achr[id];return Number.isInteger(k)?Math.max(k,lgR(id)):lgR(id)};
+/* a quien se le bajó un logro: fichas por la diferencia (según lo difícil que era) y se queda con todo lo que le dio */
+function rarComp(p){p.achr=p.achr&&typeof p.achr==='object'?p.achr:{};p.achc=p.achc&&typeof p.achc==='object'?p.achc:{};let coin=0;const L=[];
+  for(const id in p.ach){const l=LGM[id];if(!l)continue;if(!Number.isInteger(p.achr[id]))p.achr[id]=OLDR[id]!=null?OLDR[id]:lgR(id);
+    const e=lgR(id),pd=Number.isInteger(p.achc[id])?p.achc[id]:p.achr[id];
+    if(e<pd){const n=COIN.ach[pd]-COIN.ach[e];coin+=n;p.achc[id]=e;L.push({l,from:pd,to:e,n})}}
+  return{coin,L}}
+/* lo que se manda para el conteo (solo qué logros y cuántas partidas) */
+const rarCensus=p=>({a:Object.keys(p&&p.ach||{}).filter(k=>LGM[k]),g:+(p&&p.c&&p.c.games)||0});
 /* premios que se equipan: aura (una por rareza que tengas), caballo (legendario o más) y letras (mítico o más) */
 const HORSES=[{id:'',n:'Normal',r:-1},{id:'fuego',n:'Caballo de fuego',r:4},{id:'uni',n:'Unicornio arcoíris',r:5},{id:'fant',n:'Caballo fantasma',r:6}];
 const WRITES=[{id:'',n:'Normales',r:-1},{id:'oro',n:'Letras de oro',r:5},{id:'rayo',n:'Letras de rayo',r:6}];
@@ -2318,7 +2360,7 @@ function eqClean(e){e=e&&typeof e==='object'?e:{};const S=(k,v)=>typeof v==='str
 /* identificador corto y estable de cada pregunta (para recordar cuáles ya vio cada celular) */
 function qid(q){const s=String(q||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
 /* títulos míticos y secretos: se mueven poquito */
-const titCls=id=>{const r=LGM[id]?LGM[id].r:TPTIT[id]?-2:(shopIt('ti',id)||{r:-1}).r;return r===-2?TPTIT[id].c:r>=5?' tit-'+RAR[r].k:''};
+const titCls=id=>{const r=LGM[id]?lgR(id):TPTIT[id]?-2:(shopIt('ti',id)||{r:-1}).r;return r===-2?TPTIT[id].c:r>=5?' tit-'+RAR[r].k:''};
 
 /* ===================== AURA PROPIA DE CADA LOGRO (legendarios, míticos y secretos) =====================
    c: los dos colores · g: anillo que gira detrás · e: el emoji de la esquina · t: qué tan rápido late */
@@ -2335,7 +2377,12 @@ const LGAU={
   tigres:{c:['#ff8a00','#1a1a1a'],e:'🐯',g:'repeating-conic-gradient(#ff8a00 0 10deg,#1a1a1a 10deg 20deg)',s:5,lw:['#ff8a00','#ffd23f']},
   filo:{c:['#ffffff','#ff1744'],e:'🗡️',t:.35,f:1},
   destino:{c:['#6a1bff','#ffd23f'],e:'🔮',g:'conic-gradient(from 0deg,#14002e,#6a1bff,#ffd23f 8%,#14002e 16%,#6a1bff)',s:2.8,lw:['#c9a8ff','#ffd23f']},
-  remontada:{c:['#22c55e','#ffd23f'],e:'🚀',t:1.2}};
+  remontada:{c:['#22c55e','#ffd23f'],e:'🚀',g:'conic-gradient(from 0deg,#22c55e,#ffd23f 20%,#22c55e 40%,#0b3d1e 60%,#22c55e)',s:2.6,t:1.2},
+  trueno:{c:['#7df9ff','#3b1bff'],e:'🌩️',t:.6,f:1,lw:['#bff8ff','#9d8bff']},
+  sabio:{c:['#2ec4b6','#ffd23f'],e:'📚',t:2.4,lw:['#9ff3e8','#ffd23f']},
+  asalto:{c:['#ff3b6b','#1b1030'],e:'🦹',t:1.5,lw:['#ff8fab','#ffffff']},
+  barrida:{c:['#ffffff','#22d3ee'],e:'🧹',t:2,lw:['#e0fbff','#22d3ee']},
+  luz:{c:['#fffbe6','#ffd23f'],e:'💫',g:'conic-gradient(from 0deg,#fffbe6,#ffd23f 12%,#fff0 25%,#fffbe6 37%,#ffd23f 50%,#fff0 62%,#fffbe6 75%,#ffd23f 87%,#fffbe6)',s:1.2,t:.8,lw:['#fffbe6','#ffd23f']}};
 (function(){if(typeof document==='undefined'||!document.head)return;let s='';
   for(const id in LGAU){const a=LGAU[id],c=a.c,k='aul-'+id;
     s+=`.${k}{position:relative;isolation:isolate;box-shadow:0 0 0 3px ${c[0]},0 0 14px ${c[0]},0 0 28px ${c[1]}aa;animation:${k} ${a.t||2.2}s ${a.f?'steps(2,end)':'ease-in-out'} infinite}`+
@@ -2364,6 +2411,26 @@ const AUCOL={au_menta:['#3fe0cc','#c8fbeb'],au_neon:['#ff2bd6','#00e5ff'],au_hie
   au_fantasma:['#dce6ff','#9fb2ff'],au_prisma:['#ff5ce1','#3fe0cc'],au_sol:['#ffb020','#ff8a00'],au_selva:['#22c55e','#5fe06a'],au_fuego:['#ff5a00','#ffb020'],au_tormenta:['#6a3cff','#ffffff'],au_oceano:['#1e9bff','#3fd0ff'],au_sombra:['#5b3c88','#2a1f3d']};
 function auraCol(a){try{if(typeof a==='string'){if(a===CRE.a)return['#ffd23f','#ff5ce1'];if(a.slice(0,3)==='lg_'&&LGAU[a.slice(3)])return LGAU[a.slice(3)].c;return AUCOL[a]||null}
   if(a>=0&&a<RAR.length)return[RAR[a].c,'#ffffff']}catch(e){}return null}
+
+/* ===================== DE DÓNDE SALE CADA COSMÉTICO =====================
+   g: grupo del vestidor (t título · a aura · h caballo · w letras · bu burbuja · sk piel · ac accesorio · fo fondo · ce celebración · av animalito)
+   p: el perfil (para decir qué logro tuyo te lo dio). Regresa un texto corto, o '' si es lo normal. */
+const COSK={t:'ti',a:'au',h:'hz',w:'wr',bu:'bu',sk:'sk',ac:'ac',fo:'fo',ce:'ce',av:'av'};
+function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]?RAR[r].n:'';
+  const lg=id=>{const l=LGM[id];return l?`🏅 Logro «${l.n}» (${RN(lgR(id))}): ${l.d}`:''};
+  const tier=r=>{const mine=p&&p.ach?Object.keys(p.ach).filter(k=>LGM[k]&&lgKept(p,k)===r).map(k=>'«'+LGM[k].n+'»'):[];
+    return `🏅 Premio por tener un logro ${RN(r).toLowerCase()}`+(mine.length?` (tú: ${mine.slice(0,3).join(', ')}${mine.length>3?'…':''})`:` (cualquiera de los ${['comunes','poco comunes','raros','épicos','legendarios','míticos','secretos'][r]})`)};
+  if(v==='cr'||v==='creador'||v==='tp_creador'||/^(fo|bu|ce)_creador$/.test(v))return'👑 Solo para el creador del juego';
+  if(v==='tp_campeon')return'👑 Premio de temporada: quedar en 1er lugar del mes';
+  if(g==='t'&&LGM[v])return lg(v);
+  if(g==='a'){if(typeof v==='number')return tier(v);if(/^lg_/.test(v)&&LGM[v.slice(3)])return lg(v.slice(3)).replace('🏅 Logro','🏅 Aura propia del logro')}
+  if(g==='w'){if(/^lg[a-z]+$/.test(v)&&LGM[v.slice(2)])return lg(v.slice(2)).replace('🏅 Logro','🏅 Letras propias del logro');const w=WRITES.find(x=>x.id===v);if(w&&w.r>=0)return tier(w.r)}
+  if(g==='bu'&&/^bu_lg[a-z]+$/.test(v)&&LGM[v.slice(5)])return lg(v.slice(5)).replace('🏅 Logro','🏅 Burbuja propia del logro');
+  if(g==='h'){const h=HORSES.find(x=>x.id===v);if(h&&h.r>=0)return tier(h.r)}
+  const x=shopIt(COSK[g]||g,v);if(!x)return'';
+  if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
+  let c=null;try{c=COLS.find(o=>o.it.includes(x.k+':'+x.id))}catch(e){}
+  return `🛒 De la tiendita (${x.p} 🪙)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
 
 /* cuánto da cada cosa en fichas 🪙: una partida normal deja como 55–70 (lo usan el celular y la pantalla del juego) */
 const COIN={game:20,win:25,tie:10,day:15,streak:10,hit:3,one:3,steal:6,bz:2,flMax:20,ach:[10,20,40,70,120,200,300],tp:[300,150,75]};
