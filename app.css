@@ -648,3 +648,6 @@ svg.l3-svg,.prof-av svg,.myav svg,.av svg{clip-path:circle(50% at 50% 50%)}
 .aviso{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:64;display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:#1d2470;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.5),inset 0 0 0 2px #ffd23f;font-size:14px;line-height:1.35}
 .aviso p{margin:0}.aviso small{color:#cfd3ff}.aviso button{justify-self:end}.aviso-inc{box-shadow:0 8px 30px rgba(0,0,0,.5),inset 0 0 0 2px #ff5c9a}
 .cre-g{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cre-g input{flex:1 1 120px;min-width:0}.cre-g #cregc{flex:0 1 90px}.cre-g .sure{background:#ffd23f;color:#3a1a00}
+.cre-lg{display:grid;gap:6px;max-height:260px;overflow:auto;padding:8px;border-radius:12px;background:rgba(255,255,255,.05)}
+.cre-lgr{display:flex;flex-wrap:wrap;gap:4px 10px}.cre-lgr small{width:100%;color:var(--rc);font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.05em}
+.cre-lgr label{font-size:13px;display:flex;gap:4px;align-items:center}#crelb.sure{background:#ffd23f;color:#3a1a00}

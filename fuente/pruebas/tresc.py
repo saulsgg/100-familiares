@@ -79,6 +79,14 @@ async def main():
         await C.wait_for_timeout(1500); await B.evaluate('__resc.regalos()'); await until(B,'__pf.PF.coin===950',10000)
         ok(True,'el creador le regaló 300 fichas desde su panel y le llegaron (950)')
         await B.evaluate('__resc.regalos()'); await B.wait_for_timeout(1500); ok(await B.evaluate('__pf.PF.coin')==950,'el regalo se cobra una sola vez')
+        # ---- el creador revisa qué tiene guardado alguien y le da logros a mano (dos toques)
+        await C.fill('#creln',nm); await C.click('#crelv'); await until(C,"document.querySelector('#crelinfo').textContent.length>10",8000)
+        info=await C.text_content('#crelinfo'); ok('logro' in info and 'partidas' in info,'«Ver qué tiene» dice sus logros guardados y sus partidas: '+info[:80])
+        await C.evaluate("document.querySelectorAll('#crell input').forEach(x=>x.checked=false);['piedad','guante'].forEach(id=>{const x=document.querySelector('#crell input[value='+id+']');if(x)x.checked=true})")
+        await C.click('#crelb'); await C.wait_for_timeout(200); ok('Toca otra vez' in await C.text_content('#crelb'),'pide un segundo toque para confirmar')
+        await C.click('#crelb'); await C.wait_for_timeout(1500)
+        await B.evaluate('__resc.regalos()'); await until(B,'!!__pf.PF.ach.piedad&&!!__pf.PF.ach.guante',10000)
+        ok(await B.evaluate('__pf.PF.coin')==950,'le llegaron los logros que le dio el creador (sin fichas de más)')
         # ---- alguien que NO tenía copia en la nube (de antes de la v60): vuelven sus logros y partidas del conteo
         nm2='Vie'+os.urandom(2).hex(); vj={'uid':'viejo'+os.urandom(3).hex(),'k':'llave-vieja-de-prueba-'+os.urandom(4).hex()}
         post('nombre',dict(vj,n=nm2)); post('censo',dict(vj,a=['novato','veloz','ladron'],g=7))

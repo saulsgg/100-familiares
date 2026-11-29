@@ -1213,7 +1213,11 @@ async function avisos(){if(esApp())return;if(LOCAL&&!LS.get('aviso-prueba',false
 later(2500,avisos);
 /* ===================== REGALOS DE FICHAS DEL CREADOR: se cobran al abrir el juego y cada rato ===================== */
 async function regalos(){if(!CFAPI)return;const r=await accPost('regalos');if(!r||!Array.isArray(r.g)||!r.g.length)return;
-  PF.reg=PF.reg&&typeof PF.reg==='object'?PF.reg:{};let n=0;r.g.forEach(x=>{if(!x||typeof x.id!=='string'||PF.reg[x.id]||!(x.f>0))return;PF.reg[x.id]=1;n+=Math.min(5000,Math.floor(x.f))});
+  PF.reg=PF.reg&&typeof PF.reg==='object'?PF.reg:{};let n=0;const lg=[];
+  r.g.forEach(x=>{if(!x||typeof x.id!=='string'||PF.reg[x.id])return;PF.reg[x.id]=1;if(x.f>0)n+=Math.min(5000,Math.floor(x.f));
+    /* logros que te da el creador (por ejemplo, los de un perfil que se perdió): sin fichas, como si ya los tuvieras */
+    (Array.isArray(x.a)?x.a:[]).forEach(id=>{if(LGM[id]&&!PF.ach[id]){PF.ach[id]=Date.now();PF.achr=PF.achr||{};PF.achr[id]=lgR(id);lg.push(id)}})});
+  if(lg.length){pfSave();UNQ.push({id:'reglg',r:Math.max(...lg.map(lgR)),ic:'🏅',lab:'¡Regalo!',n:lg.length===1?'Un logro del creador':`${lg.length} logros del creador`,d:lg.map(id=>'«'+LGM[id].n+'»').join(', '),x:'Ya son tuyos, con todo lo que dan'});unlNext();if(!$('#prof').hidden)profDraw()}
   if(n>0){coinAdd(n);UNQ.push({id:'reg',r:4,ic:'🎁',lab:'¡Regalo!',n:'Regalo del creador',d:'El creador del juego te mandó fichas.',x:`+${n} 🪙`});unlNext()}else pfSave()}
 later(7000,regalos);setInterval(regalos,5*60000);
 $('#cregf').addEventListener('submit',async e=>{e.preventDefault();const t=LS.get('cre-t',''),n=$('#cregn').value.trim(),f=Math.floor(+$('#cregc').value||0),b=$('#cregb');
@@ -1222,6 +1226,22 @@ $('#cregf').addEventListener('submit',async e=>{e.preventDefault();const t=LS.ge
   b.disabled=true;const r=await admPost('regalo',{t,n,f});b.disabled=false;b.dataset.sure='';b.classList.remove('sure');b.textContent='Regalar';
   if(r.ok){toast(`🎁 Listo: ${f} 🪙 para ${r.n}. Le llegan la próxima vez que abra el juego.`);$('#cregn').value='';$('#cregc').value=''}
   else toast(r.e==='nadie'?'No hay nadie con ese nombre.':r.e==='auth'?'Tu llave de creador ya no sirve: vuelve a poner tu código.':r.e==='red'?'Sin conexión con el servidor.':'No se pudo.')});
+/* ===== panel del creador: dar logros a mano (dos toques para confirmar) ===== */
+function crelDraw(sel){const b=$('#crell');if(!b)return;sel=sel||[];
+  b.innerHTML=RAR.map((R0,i)=>{const L=LOGROS.filter(l=>lgR(l.id)===i);return L.length?`<div class="cre-lgr" style="--rc:${R0.c}"><small>${R0.n}</small>${L.map(l=>`<label><input type="checkbox" value="${l.id}"${sel.includes(l.id)?' checked':''}> ${esc(l.n)}</label>`).join('')}</div>`:''}).join('')}
+$('#crelv').addEventListener('click',async()=>{const t=LS.get('cre-t',''),n=$('#creln').value.trim();if(!admKeyFmt(t)){toast('Primero pon tu código del creador arriba.');return}if(n.length<2){toast('Escribe el nombre del jugador.');return}
+  const r=await admPost('jugador',{t,n});const i=$('#crelinfo');
+  if(r.e){i.textContent=r.e==='nadie'?'No hay nadie con ese nombre.':r.e==='auth'?'Tu llave de creador ya no sirve: vuelve a poner tu código.':'Sin conexión con el servidor.';return}
+  const L=(r.logros||[]).filter(id=>LGM[id]);
+  i.textContent=`${r.n}: ${L.length?`en el servidor tiene ${L.length} logro${L.length===1?'':'s'} (${L.map(id=>LGM[id].n).join(', ')})`:'en el servidor no tiene logros guardados'} · ${r.partidas||0} partidas · copia en la nube: ${r.nube?'sí':'no'}${r.pendiente&&(r.pendiente.fichas||r.pendiente.logros)?` · le falta cobrar: ${r.pendiente.fichas} 🪙 y ${r.pendiente.logros} logros`:''}. Se marcaron los que tiene: puedes dárselos a otro nombre (su cuenta de ahora).`;
+  crelDraw(L)});
+$('#crelb').addEventListener('click',async()=>{const t=LS.get('cre-t',''),n=$('#creln').value.trim(),a=$$('#crell input:checked').map(x=>x.value),b=$('#crelb');
+  if(!admKeyFmt(t)){toast('Primero pon tu código del creador arriba.');return}if(n.length<2||!a.length){toast('Escribe el jugador y marca al menos un logro.');return}
+  const k=n+'|'+a.join(',');if(b.dataset.sure!==k){b.dataset.sure=k;b.classList.add('sure');b.textContent=`¿Dar ${a.length} logro${a.length===1?'':'s'} a ${n}? Toca otra vez`;return}
+  b.disabled=true;const r=await admPost('darlogros',{t,n,a});b.disabled=false;b.dataset.sure='';b.classList.remove('sure');b.textContent='Dar logros';
+  if(r.ok){toast(`🏅 Listo: ${r.a} logro${r.a===1?'':'s'} para ${r.n}. Le llegan la próxima vez que abra el juego.`);crelDraw([])}
+  else toast(r.e==='nadie'?'No hay nadie con ese nombre.':r.e==='auth'?'Tu llave de creador ya no sirve: vuelve a poner tu código.':r.e==='red'?'Sin conexión con el servidor.':'No se pudo.')});
+{const d0=creRes;creRes=async function(){const r=await d0.apply(this,arguments);if(!$('#crell').childElementCount)crelDraw([]);return r}}
 window.__resc={nubeAuto,creRes,esIncognito,regalos,get PSY(){return PSY}};
 window.__bt={H,P,WP,UPD,updCheck,AD};
 }
