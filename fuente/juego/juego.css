@@ -340,3 +340,5 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .j-arbm b{font:400 clamp(24px,3.4vw,34px) var(--disp);color:#ffd23f}.j-arbm p{margin:0;font-size:clamp(18px,2.4vw,24px)}.j-arbm em{font-style:normal;color:#5fe06a;font-weight:800}.j-arbm small{color:#c9cdf2}
 .j-arbm div{display:flex;gap:10px;justify-content:center}.j-arbt{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.j-arbt i{display:block;height:100%;background:#ffd23f;transform-origin:left}
 .j-enc{margin:10px 0;padding:12px;border-radius:14px;background:rgba(255,255,255,.05);display:grid;gap:6px}.j-enc ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.j-enc i{color:#c9cdf2;font-style:normal}.j-enc div{display:flex;gap:8px;flex-wrap:wrap}
+/* título de quien contesta, chiquito junto a su nombre */
+.j-sayti{font:italic 700 clamp(12px,1.5vw,18px)/1.1 Rubik,sans-serif;color:#ffd76a;opacity:.95}

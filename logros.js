@@ -95,8 +95,8 @@ function eqClean(e){e=e&&typeof e==='object'?e:{};const S=(k,v)=>typeof v==='str
     sk:S('sk',e.sk),ac:S('ac',e.ac),fo:S('fo',e.fo)||(e.fo===CRE.fo?CRE.fo:''),bu:S('bu',e.bu)||(e.bu===CRE.bu||lgB(e.bu)?e.bu:''),ce:S('ce',e.ce)||(e.ce===CRE.ce?CRE.ce:'')}}
 /* identificador corto y estable de cada pregunta (para recordar cuáles ya vio cada celular) */
 function qid(q){const s=String(q||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
-/* títulos míticos y secretos: se mueven poquito */
-const titCls=id=>{const r=LGM[id]?lgR(id):TPTIT[id]?-2:(shopIt('ti',id)||{r:-1}).r;return r===-2?TPTIT[id].c:r>=5?' tit-'+RAR[r].k:''};
+/* títulos con efecto desde legendario (más raro = más efecto; ver cmd.css) */
+const titCls=id=>{const r=LGM[id]?lgR(id):TPTIT[id]?-2:(shopIt('ti',id)||{r:-1}).r;return r===-2?TPTIT[id].c:r>=4?' tit-'+RAR[r].k:''};
 
 /* ===================== AURA PROPIA DE CADA LOGRO (legendarios, míticos y secretos) =====================
    c: los dos colores · g: anillo que gira detrás · e: el emoji de la esquina · t: qué tan rápido late */

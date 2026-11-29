@@ -41,6 +41,7 @@ function sayState(cls,st){const s=$('#say');s.classList.remove('typing','hit','m
 function hideSay(){const s=$('#say');if(s.hidden)return;s.hidden=true;s.className='j-say';$('#qp').classList.remove('saying')}
 function sayTyping(k){if(k===SAYW)return;SAYW=k;const w=k?k.split(' ').map(Number):[];$('#saytx').innerHTML=w.map(n=>`<span class="l2-w">${'<span class="l2-c bl"><i></i></span>'.repeat(Math.max(1,Math.min(16,n|0)))}</span>`).join('')}
 const SAYTXT={hit:'¡SÍ ESTÁ!',miss:'NO ESTÁ EN EL TABLERO',dup:'¡ESA YA SALIÓ!',time:'¡SE ACABÓ EL TIEMPO!'};
+function sayTi(t){const e=$('#sayti');if(!e)return;const n=t?lgTitle(t):'';e.hidden=!n;e.textContent=n?'«'+n+'»':'';e.className='j-sayti'+(n?titCls(t):'')}
 function saySync(s,v){const t=v.ph==='steal'?1-v.ctl:Math.max(0,v.ctl);
   if(!s){if(VSAY)later(300,()=>{if(!VSAY)hideSay()});VSAY=null;return}
   const p=VSAY||{},team=/^(los|las)\s/i.test(s.who);
@@ -50,7 +51,7 @@ function saySync(s,v){const t=v.ph==='steal'?1-v.ctl:Math.max(0,v.ctl);
     if(s.cls==='miss'){$('#say').classList.add('grace');if(!RM())$('#saybar i').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:3200,easing:'linear'})}}
   if(s.av&&AVM[s.av]&&$('#sayav').dataset.av!==s.av){$('#sayav').innerHTML=avSVG(s.av);$('#sayav').dataset.av=s.av}
   {const sy=$('#say');$('#sayav').className='j-sayav'+auraCls(s.au==null?-1:s.au);[...sy.classList].forEach(c=>{if(/^w-/.test(c))sy.classList.remove(c)});if(typeof s.wr==='string'&&/^[a-z]{2,12}$/.test(s.wr))sy.classList.add('w-'+s.wr);
-    $('#saytb').className='j-typb'+(typeof s.bu==='string'&&/^bu_[a-z]+$/.test(s.bu)?' shop-bu bu-'+s.bu.slice(3):'')}
+    sayTi(typeof s.ti==='string'?s.ti:'');$('#saytb').className='j-typb'+(typeof s.bu==='string'&&/^bu_[a-z]+$/.test(s.bu)?' shop-bu bu-'+s.bu.slice(3):'')}
   VSAY=s}
 /* reloj al mismo paso que la pantalla grande: cada segundo cae en el mismo instante que allá */
 let VD=null,VLAG=0;

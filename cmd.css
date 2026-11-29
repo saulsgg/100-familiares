@@ -132,12 +132,21 @@ button.ctk:active .ctk-d{transform:scale(.88)}
   .fl-h>b{font-size:clamp(26px,3.4vw,46px)}
 }
 @supports not (height:1dvh){.fl-in{max-height:96vh}}
-/* títulos míticos (arcoíris que corre) y secretos (rojo que chispea) */
-.tit-mit{display:inline-block;background:linear-gradient(90deg,#ff5ce1,#ffd23f,#3fe0cc,#8b5cf6,#ff5ce1);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:titRain 3s linear infinite}
+/* títulos con efecto desde legendario (más raro = más efecto):
+   legendario: oro con un brillo que pasa de vez en cuando · mítico: arcoíris que corre, flota y brilla ·
+   secreto: rojo metálico que corre, tiembla, resplandece y suelta una chispa */
+.tit-leg{display:inline-block;background:linear-gradient(100deg,#ffb020 0%,#ffc94a 40%,#fff6d0 50%,#ffc94a 60%,#ffb020 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:titLeg 4.5s ease-in-out infinite}
+@keyframes titLeg{0%,45%{background-position:130% 0}100%{background-position:-130% 0}}
+.tit-mit{display:inline-block;background:linear-gradient(90deg,#ff5ce1,#ffd23f,#3fe0cc,#8b5cf6,#ff5ce1);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:titRain 3s linear infinite,titFloat 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(255,92,225,.55))}
 @keyframes titRain{to{background-position:200% 0}}
-.tit-sec{display:inline-block;color:#ff4d6d!important;text-shadow:0 0 6px #b3122e;animation:titSec 2.6s steps(1) infinite}
-@keyframes titSec{0%,84%{transform:none}86%{transform:translate(1px,-1px);text-shadow:0 0 14px #ff2b4d}90%{transform:translate(-1px,1px)}94%{transform:none;text-shadow:0 0 10px #ff2b4d}}
-.lite .tit-mit,.lite .tit-sec{animation:none}
+@keyframes titFloat{50%{transform:translateY(-2px)}}
+.tit-sec{position:relative;display:inline-block;background:linear-gradient(90deg,#ff2b4d,#ffd0d8 25%,#b3122e 50%,#ff4d6d 75%,#ff2b4d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:titSecG 2.8s linear infinite,titSec 2.6s steps(1) infinite,titSecL 1.9s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(255,43,77,.7))}
+@keyframes titSecG{to{background-position:300% 0}}
+@keyframes titSec{0%,84%{transform:none}86%{transform:translate(1px,-1px)}90%{transform:translate(-1px,1px)}94%{transform:none}}
+@keyframes titSecL{50%{filter:drop-shadow(0 0 9px rgba(255,43,77,.95))}}
+.tit-sec::after{content:'✦';position:absolute;right:-.9em;top:-.4em;font-size:.7em;color:#ffd0d8;-webkit-text-fill-color:#ffd0d8;text-shadow:0 0 6px #ff2b4d;pointer-events:none;animation:titSpark 1.8s ease-in-out infinite}
+@keyframes titSpark{0%,100%{opacity:0;transform:scale(.4) rotate(0deg)}40%{opacity:1;transform:scale(1.1) rotate(90deg)}70%{opacity:.6;transform:scale(.8) rotate(160deg)}}
+.lite .tit-leg,.lite .tit-mit,.lite .tit-sec,.lite .tit-sec::after{animation:none;filter:none}
 /* ===================== COSAS DE LA TIENDITA (iguales en todas las pantallas) ===================== */
 /* auras de la tienda */
 .aus-menta{box-shadow:0 0 0 3px #3fe0cc,0 0 10px #3fe0cc}

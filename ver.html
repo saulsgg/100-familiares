@@ -1224,6 +1224,8 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .j-arbm b{font:400 34px var(--disp);font:400 clamp(24px,3.4vw,34px) var(--disp);color:#ffd23f}.j-arbm p{margin:0;font-size:24px;font-size:clamp(18px,2.4vw,24px)}.j-arbm em{font-style:normal;color:#5fe06a;font-weight:800}.j-arbm small{color:#c9cdf2}
 .j-arbm div{display:flex;gap:10px;justify-content:center}.j-arbt{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.j-arbt i{display:block;height:100%;background:#ffd23f;transform-origin:left}
 .j-enc{margin:10px 0;padding:12px;border-radius:14px;background:rgba(255,255,255,.05);display:grid;gap:6px}.j-enc ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.j-enc i{color:#c9cdf2;font-style:normal}.j-enc div{display:flex;gap:8px;flex-wrap:wrap}
+/* título de quien contesta, chiquito junto a su nombre */
+.j-sayti{font:italic 700 18px/1.1 Rubik,sans-serif;font:italic 700 clamp(12px,1.5vw,18px)/1.1 Rubik,sans-serif;color:#ffd76a;opacity:.95}
 
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
@@ -1458,12 +1460,21 @@ button.ctk:active .ctk-d{transform:scale(.88)}
   .fl-h>b{font-size:46px;font-size:clamp(26px,3.4vw,46px)}
 }
 @supports not (height:1dvh){.fl-in{max-height:96vh}}
-/* títulos míticos (arcoíris que corre) y secretos (rojo que chispea) */
-.tit-mit{display:inline-block;background:linear-gradient(90deg,#ff5ce1,#ffd23f,#3fe0cc,#8b5cf6,#ff5ce1);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:titRain 3s linear infinite}
+/* títulos con efecto desde legendario (más raro = más efecto):
+   legendario: oro con un brillo que pasa de vez en cuando · mítico: arcoíris que corre, flota y brilla ·
+   secreto: rojo metálico que corre, tiembla, resplandece y suelta una chispa */
+.tit-leg{display:inline-block;background:linear-gradient(100deg,#ffb020 0%,#ffc94a 40%,#fff6d0 50%,#ffc94a 60%,#ffb020 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:titLeg 4.5s ease-in-out infinite}
+@keyframes titLeg{0%,45%{background-position:130% 0}100%{background-position:-130% 0}}
+.tit-mit{display:inline-block;background:linear-gradient(90deg,#ff5ce1,#ffd23f,#3fe0cc,#8b5cf6,#ff5ce1);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:titRain 3s linear infinite,titFloat 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(255,92,225,.55))}
 @keyframes titRain{to{background-position:200% 0}}
-.tit-sec{display:inline-block;color:#ff4d6d!important;text-shadow:0 0 6px #b3122e;animation:titSec 2.6s steps(1) infinite}
-@keyframes titSec{0%,84%{transform:none}86%{transform:translate(1px,-1px);text-shadow:0 0 14px #ff2b4d}90%{transform:translate(-1px,1px)}94%{transform:none;text-shadow:0 0 10px #ff2b4d}}
-.lite .tit-mit,.lite .tit-sec{animation:none}
+@keyframes titFloat{50%{transform:translateY(-2px)}}
+.tit-sec{position:relative;display:inline-block;background:linear-gradient(90deg,#ff2b4d,#ffd0d8 25%,#b3122e 50%,#ff4d6d 75%,#ff2b4d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:titSecG 2.8s linear infinite,titSec 2.6s steps(1) infinite,titSecL 1.9s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(255,43,77,.7))}
+@keyframes titSecG{to{background-position:300% 0}}
+@keyframes titSec{0%,84%{transform:none}86%{transform:translate(1px,-1px)}90%{transform:translate(-1px,1px)}94%{transform:none}}
+@keyframes titSecL{50%{filter:drop-shadow(0 0 9px rgba(255,43,77,.95))}}
+.tit-sec::after{content:'✦';position:absolute;right:-.9em;top:-.4em;font-size:.7em;color:#ffd0d8;-webkit-text-fill-color:#ffd0d8;text-shadow:0 0 6px #ff2b4d;pointer-events:none;animation:titSpark 1.8s ease-in-out infinite}
+@keyframes titSpark{0%,100%{opacity:0;transform:scale(.4) rotate(0deg)}40%{opacity:1;transform:scale(1.1) rotate(90deg)}70%{opacity:.6;transform:scale(.8) rotate(160deg)}}
+.lite .tit-leg,.lite .tit-mit,.lite .tit-sec,.lite .tit-sec::after{animation:none;filter:none}
 /* ===================== COSAS DE LA TIENDITA (iguales en todas las pantallas) ===================== */
 /* auras de la tienda */
 .aus-menta{box-shadow:0 0 0 3px #3fe0cc,0 0 10px #3fe0cc}
@@ -1690,7 +1701,7 @@ body.ver{overflow-x:hidden}
     <div class="l3-qb" id="qb" aria-live="polite"></div>
     <div class="j-say" id="say" hidden aria-live="polite">
       <p class="j-sayq" id="sayq"></p>
-      <div class="j-sayw"><span class="j-sayav" id="sayav"></span><b id="sayn"></b><span id="sayst"></span><span class="j-typb" id="saytb" aria-hidden="true"><p><span class="j-dots"><i></i><i></i><i></i></span></p></span></div>
+      <div class="j-sayw"><span class="j-sayav" id="sayav"></span><b id="sayn"></b><em class="j-sayti" id="sayti" hidden></em><span id="sayst"></span><span class="j-typb" id="saytb" aria-hidden="true"><p><span class="j-dots"><i></i><i></i><i></i></span></p></span></div>
       <div class="l3-qb j-saytx" id="saytx"></div>
       <div class="j-saybar" id="saybar" aria-hidden="true"><i></i></div>
     </div>
@@ -2365,8 +2376,8 @@ function eqClean(e){e=e&&typeof e==='object'?e:{};const S=(k,v)=>typeof v==='str
     sk:S('sk',e.sk),ac:S('ac',e.ac),fo:S('fo',e.fo)||(e.fo===CRE.fo?CRE.fo:''),bu:S('bu',e.bu)||(e.bu===CRE.bu||lgB(e.bu)?e.bu:''),ce:S('ce',e.ce)||(e.ce===CRE.ce?CRE.ce:'')}}
 /* identificador corto y estable de cada pregunta (para recordar cuáles ya vio cada celular) */
 function qid(q){const s=String(q||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
-/* títulos míticos y secretos: se mueven poquito */
-const titCls=id=>{const r=LGM[id]?lgR(id):TPTIT[id]?-2:(shopIt('ti',id)||{r:-1}).r;return r===-2?TPTIT[id].c:r>=5?' tit-'+RAR[r].k:''};
+/* títulos con efecto desde legendario (más raro = más efecto; ver cmd.css) */
+const titCls=id=>{const r=LGM[id]?lgR(id):TPTIT[id]?-2:(shopIt('ti',id)||{r:-1}).r;return r===-2?TPTIT[id].c:r>=4?' tit-'+RAR[r].k:''};
 
 /* ===================== AURA PROPIA DE CADA LOGRO (legendarios, míticos y secretos) =====================
    c: los dos colores · g: anillo que gira detrás · e: el emoji de la esquina · t: qué tan rápido late */
@@ -2792,6 +2803,7 @@ function sayState(cls,st){const s=$('#say');s.classList.remove('typing','hit','m
 function hideSay(){const s=$('#say');if(s.hidden)return;s.hidden=true;s.className='j-say';$('#qp').classList.remove('saying')}
 function sayTyping(k){if(k===SAYW)return;SAYW=k;const w=k?k.split(' ').map(Number):[];$('#saytx').innerHTML=w.map(n=>`<span class="l2-w">${'<span class="l2-c bl"><i></i></span>'.repeat(Math.max(1,Math.min(16,n|0)))}</span>`).join('')}
 const SAYTXT={hit:'¡SÍ ESTÁ!',miss:'NO ESTÁ EN EL TABLERO',dup:'¡ESA YA SALIÓ!',time:'¡SE ACABÓ EL TIEMPO!'};
+function sayTi(t){const e=$('#sayti');if(!e)return;const n=t?lgTitle(t):'';e.hidden=!n;e.textContent=n?'«'+n+'»':'';e.className='j-sayti'+(n?titCls(t):'')}
 function saySync(s,v){const t=v.ph==='steal'?1-v.ctl:Math.max(0,v.ctl);
   if(!s){if(VSAY)later(300,()=>{if(!VSAY)hideSay()});VSAY=null;return}
   const p=VSAY||{},team=/^(los|las)\s/i.test(s.who);
@@ -2801,7 +2813,7 @@ function saySync(s,v){const t=v.ph==='steal'?1-v.ctl:Math.max(0,v.ctl);
     if(s.cls==='miss'){$('#say').classList.add('grace');if(!RM())$('#saybar i').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:3200,easing:'linear'})}}
   if(s.av&&AVM[s.av]&&$('#sayav').dataset.av!==s.av){$('#sayav').innerHTML=avSVG(s.av);$('#sayav').dataset.av=s.av}
   {const sy=$('#say');$('#sayav').className='j-sayav'+auraCls(s.au==null?-1:s.au);[...sy.classList].forEach(c=>{if(/^w-/.test(c))sy.classList.remove(c)});if(typeof s.wr==='string'&&/^[a-z]{2,12}$/.test(s.wr))sy.classList.add('w-'+s.wr);
-    $('#saytb').className='j-typb'+(typeof s.bu==='string'&&/^bu_[a-z]+$/.test(s.bu)?' shop-bu bu-'+s.bu.slice(3):'')}
+    sayTi(typeof s.ti==='string'?s.ti:'');$('#saytb').className='j-typb'+(typeof s.bu==='string'&&/^bu_[a-z]+$/.test(s.bu)?' shop-bu bu-'+s.bu.slice(3):'')}
   VSAY=s}
 /* reloj al mismo paso que la pantalla grande: cada segundo cae en el mismo instante que allá */
 let VD=null,VLAG=0;

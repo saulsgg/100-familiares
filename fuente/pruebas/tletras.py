@@ -30,6 +30,9 @@ async def main():
             await pg.goto('http://'+link); await pg.fill('#pname',n); await pg.click('#joinf .big'); await until(pg,'!document.querySelector("#pick").hidden',15000); await pg.click(f'#pteams [data-t="{t}"]'); P[n]=pg
         A,B=P['Ana'],P['Beto']
         await until(g,'[...__j.NH.P.values()].filter(p=>p.team>=0).length===2',8000); await g.wait_for_timeout(1500)
+        ti=await g.evaluate('(()=>{const li=[...document.querySelectorAll("#lteams li")].find(l=>l.textContent.includes("Ana"));const e=li&&li.querySelector(".j-ptit");return e?e.className:""})()')
+        ok('tit-leg' in ti,'en la sala, el título legendario de Ana tiene su efecto: '+ti)
+        await g.screenshot(path='l_sala.png')
         await g.click('#lobok'); await g.evaluate('__j.G.ri=2')
         for q in (A,B): await until(q,'__bt.P.phase==="go"',20000)
         await hit(A); await B.wait_for_timeout(200); await hit(B)
@@ -37,6 +40,7 @@ async def main():
         ans=await g.evaluate('__j.R.q.a[1][0]'); await until(A,OPEN,8000); await A.click('#aski'); await A.keyboard.type(ans[:3],delay=60)
         await until(g,'document.querySelector("#say").classList.contains("typing")',5000); await g.wait_for_timeout(400)
         cls=await g.get_attribute('#saytb','class'); ok('bu-corazon' in cls,'el globo de «está escribiendo» trae la burbuja de corazón de Ana: '+cls)
+        ok(await g.evaluate('!document.querySelector("#sayti").hidden&&document.querySelector("#sayti").textContent==="«Rayo»"&&document.querySelector("#sayti").classList.contains("tit-leg")'),'en el tablero, junto a su nombre sale su título «Rayo» con efecto')
         await g.screenshot(path='l_typing.png')
         await A.keyboard.type(ans[3:],delay=20); await A.keyboard.press('Enter')
         await until(g,'document.querySelector("#saytx").getAttribute("data-win")==="fuego"',4000)
