@@ -164,6 +164,53 @@ export class Cuentas extends DurableObject {
       await S.put('c:' + pid, e); await S.put('cu:' + b.uid, pid); await S.put('cn', cn);
       return json({ n: cn.n, c: cn.c });
     }
+    /* ===== copia del perfil en la nube: el perfil viaja cifrado con un código que solo tienen sus aparatos; aquí se
+       guarda ese código en la cuenta para poder devolverlo en un rescate aprobado (o al entrar con nombre + PIN) ===== */
+    if (a === 'nube') {
+      const acc = await who(); if (!acc) return json({ e: 'auth' }, 403);
+      if (typeof b.m !== 'string' || !/^([a-z]+-){4}\d{2}$/.test(b.m)) return json({ e: 'datos' }, 400);
+      if (acc.m !== b.m) { acc.m = b.m; await S.put('a:' + b.uid, acc); }
+      return json({ ok: 1 });
+    }
+    /* ===== rescate: alguien perdió su perfil (por ejemplo, en modo incógnito); lo pide desde su aparato nuevo con su
+       nombre y el creador lo aprueba en persona. Al aprobar: llave nueva para la cuenta (el aparato perdido ya no entra) ===== */
+    if (a === 'rescate') {
+      const me = await who(); if (!me) return json({ e: 'auth' }, 403);
+      const k = nmKey(b.n), uid = k && await S.get('n:' + k); if (!uid) return json({ e: 'nadie' }, 404);
+      if (uid === b.uid) return json({ e: 'mismo' }, 409);
+      const acc0 = (await S.get('a:' + uid)) || {}, r = rid() + rid(); await S.put('q:' + r, { kind: 'res', uid, nu: b.uid, n: acc0.n || String(b.n).trim().slice(0, 14), t: Date.now(), ok: 0, d: String(b.d || 'Aparato nuevo').slice(0, 40) });
+      const L = ((await S.get('rs')) || []).filter(x => x.t > Date.now() - 864e5); L.push({ r, t: Date.now() }); await S.put('rs', L.slice(-20));
+      return json({ ok: 1, r });
+    }
+    if (a === 'rescates' || a === 'rescate-ok') {
+      if (!(await this.firmaOk('creador', b.t))) return json({ e: 'auth' }, 403);
+      if (a === 'rescates') {
+        const out = [];
+        for (const x of (await S.get('rs')) || []) {
+          const q = await S.get('q:' + x.r); if (!q || q.ok || Date.now() - q.t > 864e5) continue;
+          const acc = (await S.get('a:' + q.uid)) || {}, cen = await this.cens(q.uid);
+          out.push({ r: x.r, n: q.n, d: q.d, t: q.t, nube: !!acc.m, pin: !!acc.ph, logros: cen ? cen.a.length : 0, partidas: cen ? cen.g : 0 });
+        }
+        return json({ q: out });
+      }
+      const q = await S.get('q:' + b.r); if (!q || q.kind !== 'res' || q.ok) return json({ e: 'nada' }, 404);
+      if (!b.si) { await S.delete('q:' + b.r); return json({ ok: 1 }); }
+      const acc = await S.get('a:' + q.uid); if (!acc) return json({ e: 'nada' }, 404);
+      const nk = rid() + rid() + rid(); acc.kh = await sha('k|' + nk); await S.put('a:' + q.uid, acc);
+      const cen = await this.cens(q.uid);
+      Object.assign(q, { ok: 1, k: nk, m: acc.m || '', f: Math.max(0, Math.min(5000, Math.floor(+b.f || 0))), a: cen ? cen.a : [], g: cen ? cen.g : 0 });
+      await S.put('q:' + b.r, q);
+      return json({ ok: 1 });
+    }
+    if (a === 'rescate-estado') {
+      /* el aparato nuevo pregunta si ya lo aprobaron (solo él conoce r) */
+      const r = u.searchParams.get('r'), q = r && await S.get('q:' + r);
+      if (!q || q.kind !== 'res') return json({ e: 'no' });
+      if (Date.now() - q.t > 864e5) { await S.delete('q:' + r); return json({ e: 'expiro' }); }
+      if (!q.ok) return json({ espera: 1 });
+      await S.delete('q:' + r);
+      return json({ ok: 1, uid: q.uid, k: q.k, m: q.m, f: q.f, a: q.a, g: q.g, n: q.n });
+    }
     /* ===== PIN del anfitrión y código del creador: solo aquí se revisan (en el repo no hay nada de ellos) ===== */
     if (a === 'arranque') return this.arranque(b, env);
     if (a === 'anfitrion' || a === 'creador') return this.clave(a, b, req);
@@ -203,6 +250,8 @@ export class Cuentas extends DurableObject {
     await S.delete('lp:' + k + ':' + ip);
     return json({ ok: 1, t: await this.firmar(k) });
   }
+  /* lo que el conteo de logros sabe de una cuenta (qué logros tiene y cuántas partidas jugó) */
+  async cens(uid) { const S = this.ctx.storage, pid = (await S.get('cu:' + uid)) || uid; return await S.get('c:' + pid); }
   /* llave = vence.firma (dura 400 días) */
   async firmar(k) { const exp = Date.now() + 400 * 864e5; return exp + '.' + await hmac(await this.ctx.storage.get('firma'), k + '|' + exp); }
   async firmaOk(k, t) {
