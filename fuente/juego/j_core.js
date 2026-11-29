@@ -59,7 +59,7 @@ function scoreShow(){[0,1].forEach(t=>{const el=$('#ts'+t);if(+el.dataset.v!==G.
 const scoreLine=()=>`${NAMES[0]} ${G.sc[0]} · ${NAMES[1]} ${G.sc[1]}`;
 function setTurn(t,steal){[0,1].forEach(k=>{$('#tm'+k).classList.toggle('turn',k===t);$('#turn'+k).textContent=steal?'¡Roban!':'¡Contestan!'})}
 function drawTeamAvs(){[0,1].forEach(t=>$('#av'+t).innerHTML=avSVG(AV[t]))}
-function reveal(i,quiet){if(!R||R.rev[i])return;R.rev[i]=true;if(R.chat)chatEnd(false);R.silP=null;
+function reveal(i,quiet){if(!R||R.rev[i])return;R.rev[i]=true;if(R.arb)arbCancel(true);if(R.chat)chatEnd(false);R.silP=null;
   if(clearGrace()&&R.phase==='play')R.ai++;if(ASK){const st=ASK.steal;closeAsk('Ya la destaparon en la pantalla');if(!st)R.ai++}later(1500,hideSay);const t=tile(i),a=R.q.a[i];t.classList.add('on');
   if(!RM()){t.animate([{transform:'scale(1)'},{transform:'scale(1.1)',offset:.2},{transform:'scale(1)'}],{duration:900,easing:'cubic-bezier(.3,1.4,.5,1)'});$('.in',t).animate([{transform:'rotateX(0deg)'},{transform:'rotateX(-540deg)'}],{duration:820,easing:'cubic-bezier(.25,.75,.3,1.08)'})}
   later(360,()=>{flapText($('.l2-flw',t),a[0]);flapText($('.ap',t),String(a[1]),true)});
@@ -72,7 +72,7 @@ function reveal(i,quiet){if(!R||R.rev[i])return;R.rev[i]=true;if(R.chat)chatEnd(
   if(R.rev.slice(0,R.n).filter(Boolean).length>=R.n){T(1400,()=>award(R.ctl,'¡Encontraron todas!'));return}
   T(1900,turnStart)}
 function strike(){if(R&&R.phase==='cara'){if(ASK)closeAsk('Marcaron error en la pantalla');clearGrace();if(CK.run)ckStop('x');play(SY.err);redFlash();later(1200,hideSay);T(1200,()=>caraRes(-1));return}
-  if(!R||(R.phase!=='play'&&R.phase!=='steal'))return;if(R.chat)chatEnd(false);R.silP=null;R.xs=(R.xs||0)+1;stStrike();
+  if(!R||(R.phase!=='play'&&R.phase!=='steal'))return;if(R.arb)arbCancel(true);if(R.chat)chatEnd(false);R.silP=null;R.xs=(R.xs||0)+1;stStrike();
   if(clearGrace()&&R.phase==='play')R.ai++;if(ASK){const st=ASK.steal;closeAsk('Marcaron error en la pantalla');if(!st)R.ai++}later(1500,hideSay);if(CK.run)ckStop('x');play(SY.err);redFlash();stage('err');vib(60);
   if(!RM()){$('#xbig').animate([{opacity:0,transform:'scale(2.4) rotate(-14deg)'},{opacity:1,transform:'scale(.95) rotate(3deg)',offset:.3},{opacity:1,transform:'scale(1)',offset:.75},{opacity:0,transform:'scale(.9)'}],{duration:1100,easing:'ease-out'});shakeEl($('#marq'),14)}
   later(1400,stIdle);
