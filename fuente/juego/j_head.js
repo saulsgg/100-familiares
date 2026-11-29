@@ -1,7 +1,7 @@
 /* ===================== 100 FAMILIARES DIJERON · el juego en la pantalla grande ===================== */
 const LSx={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 /* ajustes de la partida */
-const CFG=Object.assign({secs:15,rounds:5,wheel:true,ans:'turnos',names:['Turquesas','Dorados'],prize:''},LSx.get('j-cfg',{}));if(typeof CFG.prize!=='string')CFG.prize='';
+const CFG=Object.assign({secs:15,rounds:5,wheel:true,cara:0,ans:'turnos',names:['Turquesas','Dorados'],prize:''},LSx.get('j-cfg',{}));if(typeof CFG.prize!=='string')CFG.prize='';
 if(![15,20,30].includes(CFG.secs))CFG.secs=15;if(![0,3,5,7].includes(CFG.rounds))CFG.rounds=5;if(!Array.isArray(CFG.names)||CFG.names.length!==2)CFG.names=['Turquesas','Dorados'];
 const losN=(t,cap)=>{const n=NAMES[t];return /^(los|las|el|la)\s/i.test(n)?n:(cap?'Los ':'los ')+n};
 const saveCfg=()=>LSx.set('j-cfg',CFG);

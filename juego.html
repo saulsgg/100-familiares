@@ -1730,6 +1730,7 @@ button.ctk:active .ctk-d{transform:scale(.88)}
         <div class="l3-rule j-cfg" data-k="wheel"><span>Ruleta que multiplica los puntos</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
         <div class="l3-rule j-cfg" data-k="gamer"><span>🎮 Preguntas de anime y videojuegos</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
         <div class="l3-rule j-cfg" data-k="flash"><span>⚡ Ronda Relámpago al final (puntos dobles)</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
+        <div class="l3-rule j-cfg" data-k="cara"><span>🥊 Cara a cara como en la tele (pasa uno de cada equipo al botón)</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
         <div class="l3-rule j-cfg" data-k="ans"><span>¿Quién escribe la respuesta?</span><button type="button" data-v="turnos">Por turnos</button><button type="button" data-v="equipo">Cualquiera del equipo</button></div>
         <div class="l3-rule" id="rule"><span>Si alguien toca antes del ¡YA!</span><button type="button" data-r="foul" aria-pressed="true">Pierde el turno</button><button type="button" data-r="soft" aria-pressed="false">Solo espera tantito</button></div>
         <div class="l3-rule j-lite"><span>🐢 Modo ligero (en esta pantalla, si se ve lenta)</span><button type="button" data-lite="auto">Auto</button><button type="button" data-lite="on">Sí</button><button type="button" data-lite="off">No</button></div>
@@ -2822,6 +2823,11 @@ const CFLOCAL=(()=>{try{return /^(localhost|127\.0\.0\.1)$/.test(location.hostna
 const ADMAPI=(()=>{try{if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return'http://127.0.0.1:8787'}catch(e){}return CFURL.replace(/^wss:/,'https:').replace(/\/mq$/,'')})();
 async function admPost(a,b){try{const r=await fetch(ADMAPI+'/cuenta/'+a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{})});return await r.json()}catch(e){return{e:'red'}}}
 const admKeyFmt=t=>typeof t==='string'&&/^\d{12,14}\.[0-9a-f]{64}$/.test(t);
+/* ===================== BOTÓN PAREJO =====================
+   Una pantalla táctil tarda más en avisar el toque que un mouse o un teclado. Para que quien juega desde la pantalla
+   grande (o desde una compu) no gane siempre, a esos toques se les suma este tanto (en milésimas de segundo). */
+const BZ_TACTIL=60;
+const bzComp=pt=>pt&&pt!=='touch'&&pt!=='pen'?BZ_TACTIL:0;
 
 /* núcleo de conexión compartido con la app de botones */
 const LSN={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -3031,20 +3037,21 @@ function nhClear(){NH.T.forEach(clearTimeout);NH.T=[];clearTimeout(NH.dT)}
 const NH_LEAD=150;
 function nhArm(lights,d){nhClear();NH.r++;NH.phase='arm';NH.presses=[];NH.res=null;NH.first=0;NH.early=null;NH.armAt=performance.now();NH.d=d;
   let slow=0;const ya=NH.armAt+d+NH_LEAD;
-  NH.P.forEach(p=>{if(p.local)return;const m={t:'arm',r:NH.r,lights,d,foul:NH.foul};if(p.off!=null)m.at=ya-p.off;else slow=Math.max(slow,nhRtt(p)/2);nhTo(p,m,1)});
+  NH.P.forEach(p=>{if(p.local)return;const m={t:'arm',r:NH.r,lights,d,foul:NH.foul};if(NH.only&&!NH.only.has(p.uid))m.watch=NH.onlyTxt||'';if(p.off!=null)m.at=ya-p.off;else slow=Math.max(slow,nhRtt(p)/2);nhTo(p,m,1)});
   NH.lead=Math.round(Math.max(NH_LEAD,Math.min(300,slow)));return NH.lead}
 function nhGo(){if(NH.phase!=='arm')return;NH.phase='go';NH.T.push(later(7000,()=>{if(NH.phase==='go')nhFinish('none')}))}
 function nhCancel(){if(NH.phase==='arm'||NH.phase==='go')nhBcast({t:'cancel'},1);nhClear();NH.phase='idle'}
-function nhEarly(pl,m){if(m.r!==NH.r||!NH.foul||pl.team<0||(NH.phase!=='arm'&&NH.phase!=='go'))return;NH.early={uid:pl.uid,name:pl.name,team:pl.team,before:Math.max(0,Math.min(15000,+m.before||0))};nhFinish('foul')}
+function nhEarly(pl,m){if(NH.only&&!NH.only.has(pl.uid))return;if(m.r!==NH.r||!NH.foul||pl.team<0||(NH.phase!=='arm'&&NH.phase!=='go'))return;NH.early={uid:pl.uid,name:pl.name,team:pl.team,before:Math.max(0,Math.min(15000,+m.before||0))};nhFinish('foul')}
 const nhSorted=()=>NH.presses.slice().sort((a,b)=>a.rt-b.rt);
+/* esperar solo a los que pueden tocar (en cara a cara, nada más los dos) */
 const nhRtt=p=>{if(p.local)return 2*NH.lat+20;const r=(p.rtts||[]).slice().sort((a,b)=>a-b);return r.length?r[Math.floor(r.length/2)]:800};
-function nhPress(pl,m){const rt=+m.rt;if(m.r!==NH.r||pl.team<0||!(rt>=0&&rt<15000)||NH.presses.some(p=>p.uid===pl.uid))return;
+function nhPress(pl,m){const rt=+m.rt;if(NH.only&&!NH.only.has(pl.uid))return;if(m.r!==NH.r||pl.team<0||!(rt>=0&&rt<15000)||NH.presses.some(p=>p.uid===pl.uid))return;
   NH.presses.push({uid:pl.uid,name:pl.name,team:pl.team,av:pl.av||null,hz:pl.eq?pl.eq.h:'',au:pl.eq?pl.eq.a:-1,ce:pl.eq?pl.eq.ce:'',rt:Math.round(rt)});NH.on.press(pl);
   if(NH.phase==='arm'||NH.phase==='go'){if(!NH.first)NH.first=performance.now();nhDecideSoon()}
   else if(NH.phase==='res'&&NH.res&&NH.res.kind==='ok'&&performance.now()-NH.resAt<2200){NH.res.list=nhSorted();const b=NH.res.list[0],chg=b.team!==NH.res.win;if(chg)NH.res.win=b.team;nhBcast({t:'res',r:NH.r,...NH.res},1);NH.on.late(NH.res,chg)}}
 /* se decide en cuanto ya no puede llegar un toque más rápido que el mejor */
 function nhDecideSoon(){clearTimeout(NH.dT);const best=Math.min(...NH.presses.map(p=>p.rt)),now=performance.now();
-  const wait=nhPlayers().filter(p=>p.team>=0&&!NH.presses.some(x=>x.uid===p.uid)).map(p=>NH.armAt+NH.d+(NH.lead||0)+best+nhRtt(p)*.8+80);
+  const wait=nhPlayers().filter(p=>p.team>=0&&(!NH.only||NH.only.has(p.uid))&&!NH.presses.some(x=>x.uid===p.uid)).map(p=>NH.armAt+NH.d+(NH.lead||0)+best+nhRtt(p)*.8+80);
   const at=Math.min(NH.first+1200,Math.max(now+30,...wait));NH.dT=later(Math.max(0,at-now),()=>nhFinish('ok'))}
 function nhFinish(kind){if(NH.phase==='res'||NH.phase==='idle')return;nhClear();NH.phase='res';NH.resAt=performance.now();
   if(kind==='foul'){const f=NH.early;NH.res={kind:'foul',win:1-f.team,foul:f,list:[]}}
@@ -3057,7 +3064,7 @@ function nhSetFoul(f){NH.foul=!!f;nhState()}
 /* ===================== 100 FAMILIARES DIJERON · el juego en la pantalla grande ===================== */
 const LSx={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 /* ajustes de la partida */
-const CFG=Object.assign({secs:15,rounds:5,wheel:true,ans:'turnos',names:['Turquesas','Dorados'],prize:''},LSx.get('j-cfg',{}));if(typeof CFG.prize!=='string')CFG.prize='';
+const CFG=Object.assign({secs:15,rounds:5,wheel:true,cara:0,ans:'turnos',names:['Turquesas','Dorados'],prize:''},LSx.get('j-cfg',{}));if(typeof CFG.prize!=='string')CFG.prize='';
 if(![15,20,30].includes(CFG.secs))CFG.secs=15;if(![0,3,5,7].includes(CFG.rounds))CFG.rounds=5;if(!Array.isArray(CFG.names)||CFG.names.length!==2)CFG.names=['Turquesas','Dorados'];
 const losN=(t,cap)=>{const n=NAMES[t];return /^(los|las|el|la)\s/i.test(n)?n:(cap?'Los ':'los ')+n};
 const saveCfg=()=>LSx.set('j-cfg',CFG);
@@ -3304,16 +3311,18 @@ function ckStop(kind){if(!CK.run)return;clearInterval(CK.id);CK.run=false;CK.x=k
 /* ===================== BOTONES EN LOS CELULARES (la tele solo muestra) ===================== */
 function netBuzz(){ckReset();clearBZ();const w=$('#bz'),q=R.q.q;w.hidden=false;w.className='l3-bz net wait';document.body.classList.add('ovl');BZ.net=true;
   halves().forEach((h,i)=>{h.className='l3-half h'+i;$('.l3-bq',h).textContent=q;$('.l3-bn',h).textContent=NAMES[i];$('.l3-av',h).innerHTML=avSVG(AV[i]);
-    const n=nhCount(i);$('.l3-bs',h).textContent=n?`${n} ${n===1?'celular':'celulares'} · toquen en su celular`:'Sin celulares en este equipo';const fs=$('.l3-fs',h);fs.getAnimations().forEach(x=>x.cancel());fs.style.opacity=0});
+    const n=nhCount(i);$('.l3-bs',h).textContent=caraName(i)?`🥊 Cara a cara: pasa ${caraName(i)}`:n?`${n} ${n===1?'celular':'celulares'} · toquen en su celular`:'Sin celulares en este equipo';const fs=$('.l3-fs',h);fs.getAnimations().forEach(x=>x.cancel());fs.style.opacity=0});
   $$('#sem .l3-lamps i').forEach(l=>{l.className='';l.style.removeProperty('--wc')});const sb=$('#semt');sb.className='';sb.textContent='Prepárense…';$('#sem').style.opacity='';$('#bzc').hidden=true;
-  note('Cuando las tres luces se pongan verdes, toquen el botón en su celular.');
+  note(R&&R.caraP?`Cara a cara: ${NH.onlyTxt}. Solo ellos dos tocan el botón.`:'Cuando las tres luces se pongan verdes, toquen el botón en su celular.');
   BZ.st='wait';BZ.card=false;BZ.win=-1;sf('went',.5);MUS.duck(9000);
   if(!RM()){const v=stacked();halves().forEach((h,i)=>h.animate([{transform:v?`translateY(${i?100:-100}%)`:`translateX(${i?100:-100}%)`},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.9,.25,1.08)'}));
     $('#sem').animate([{transform:'translate(-50%,-50%) scale(0)'},{transform:'translate(-50%,-50%) scale(1.15)',offset:.7},{transform:'translate(-50%,-50%) scale(1)'}],{duration:500,delay:300,fill:'backwards',easing:'ease-out'})}
   /* la tele espera lo que tarda el internet para ir pareja con los celulares */
   const lights=[900,1500,2100],d=2100+yaWait(),lat=nhArm(lights,d),L=$$('#sem .l3-lamps i');BZ.goPlan=performance.now()+d+lat;
   lights.forEach((ms,k)=>T(ms+lat,()=>{if(BZ.st!=='wait')return;L[k].className='r';sfr('lr',.6);if(!RM())L[k].animate([{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:220})}));
-  T(d+lat,()=>{if(BZ.st!=='wait')return;nhGo();bzGo();halves().forEach((h,i)=>{const me=NH.P.get('me');$('.l3-bs',h).textContent=me&&me.team===i?`¡Toca aquí, ${me.name}!`:'¡Toquen su celular!'})})}
+  T(d+lat,()=>{if(BZ.st!=='wait')return;nhGo();bzGo();halves().forEach((h,i)=>{const me=NH.P.get('me');$('.l3-bs',h).textContent=caraName(i)?(me&&R.caraP[i]==='me'?`¡Toca aquí, ${me.name}!`:`¡Toca, ${caraName(i)}!`):me&&me.team===i?`¡Toca aquí, ${me.name}!`:'¡Toquen su celular!'})})}
+/* el ¡YA! de esta pantalla cuenta desde que de verdad se pinta (igual que en los celulares) */
+{const g0=bzGo;bzGo=function(){const r=g0.apply(this,arguments);if(BZ.st==='go')requestAnimationFrame(ts=>{if(BZ.st==='go')BZ.t0=Math.max(BZ.t0||0,ts)});return r}}
 NH.on.press=pl=>{if(!BZ.net||$('#bz').hidden||pl.team<0)return;const h=halves()[pl.team];h.classList.add('press');later(200,()=>h.classList.remove('press'))};
 NH.on.result=res=>{if(!BZ.net||$('#bz').hidden)return;
   if(res.kind==='none'){BZ.st='off';semWin(0,'Nadie tocó');$('#semt').className='';T(1800,()=>{bzClose();T(450,buzzOpen)});return}
@@ -3346,7 +3355,7 @@ function netCard(res,again){if(!again&&BZ.card)return;BZ.card=true;if(!again)BZ.
     else if(!again)snd()}
   if(!again||end>BZ.cardEnd){clearTimeout(BZ.cardT);BZ.cardEnd=end;BZ.cardT=T(end-now,bzFinish)}}
 /* con celulares conectados se usan ellos; si no, los botones salen en esta pantalla */
-function buzzOpen(){if(!R)return;closeAsk();clearGrace();hideSay();F.wuid=null;R.phase='buzz';ctl('buzz');if(nhReady())netBuzz();else{BZ.net=false;bzOpen()}}
+function buzzOpen(){if(!R)return;closeAsk();clearGrace();hideSay();F.wuid=null;R.phase='buzz';ctl('buzz');if(nhReady()){caraArm();netBuzz()}else{NH.only=null;BZ.net=false;bzOpen()}}
 
 /* ===================== TABLERO Y PUNTOS ===================== */
 const tile=i=>$(`#board .tile[data-i="${i}"]`);
@@ -3368,10 +3377,12 @@ function reveal(i,quiet){if(!R||R.rev[i])return;R.rev[i]=true;if(R.chat)chatEnd(
   sfr(i===0?'top1':'ok1',.85);stage(i===0?'top':'hit',{el:t});later(400,()=>sparks(t,i===0?30:16,i===0));later(1600,stIdle);
   stReveal(i);R.bank+=a[1];later(500,bankShow);if(CK.run)ckStop('ok');
   if(R.sd){sdHit(i);return}
+  if(R.phase==='cara'){T(1300,()=>caraRes(i));return}
   if(R.phase==='steal'){T(1400,()=>award(1-R.ctl,'¡Se robaron los puntos!'));return}
   if(R.rev.slice(0,R.n).filter(Boolean).length>=R.n){T(1400,()=>award(R.ctl,'¡Encontraron todas!'));return}
   T(1900,turnStart)}
-function strike(){if(!R||(R.phase!=='play'&&R.phase!=='steal'))return;if(R.chat)chatEnd(false);R.silP=null;R.xs=(R.xs||0)+1;stStrike();
+function strike(){if(R&&R.phase==='cara'){if(ASK)closeAsk('Marcaron error en la pantalla');clearGrace();if(CK.run)ckStop('x');play(SY.err);redFlash();later(1200,hideSay);T(1200,()=>caraRes(-1));return}
+  if(!R||(R.phase!=='play'&&R.phase!=='steal'))return;if(R.chat)chatEnd(false);R.silP=null;R.xs=(R.xs||0)+1;stStrike();
   if(clearGrace()&&R.phase==='play')R.ai++;if(ASK){const st=ASK.steal;closeAsk('Marcaron error en la pantalla');if(!st)R.ai++}later(1500,hideSay);if(CK.run)ckStop('x');play(SY.err);redFlash();stage('err');vib(60);
   if(!RM()){$('#xbig').animate([{opacity:0,transform:'scale(2.4) rotate(-14deg)'},{opacity:1,transform:'scale(.95) rotate(3deg)',offset:.3},{opacity:1,transform:'scale(1)',offset:.75},{opacity:0,transform:'scale(.9)'}],{duration:1100,easing:'ease-out'});shakeEl($('#marq'),14)}
   later(1400,stIdle);
@@ -3450,9 +3461,12 @@ function startRound(skip,fq){ac();loadSounds();closeAll();
   if(!CFG.wheel){R.m=1;R.phase='q';ctl('q');bankShow();T(700,qReveal);return}
   ctl('wheel');wOpen();wheelWho()}
 /* después de los botones: el equipo que ganó contesta y corre el reloj */
-function ctlStart(t){if(!R)return;R.ctl=t;R.phase='play';R.order=orderFor(t,F.wuid);R.ai=0;setTurn(t);ctl('play');nhInfo(`Contestan ${losN(t)}`,scoreLine());
+function ctlStart(t,cara){if(!R)return;R.ctl=t;R.phase='play';R.order=orderFor(t,F.wuid);R.ai=cara&&R.order.length>1?1:0;setTurn(t);ctl('play');nhInfo(`Contestan ${losN(t)}`,scoreLine());
   note('Toquen la ficha de la respuesta correcta, o ✕ Error. Al tercer error, el otro equipo puede robar.');T(450,turnStart)}
-function bzFinish(){if(BZ.st!=='card')return;BZ.st='off';clearTimeout(BZ.cardT);const t=F.turn;F.tok++;bzClose();if(BZ.net)NH.phase='idle';T(300,()=>ctlStart(t))}
+function bzFinish(){if(BZ.st!=='card')return;BZ.st='off';clearTimeout(BZ.cardT);const t=F.turn;F.tok++;bzClose();if(BZ.net)NH.phase='idle';NH.only=null;
+  if(R&&R.caraP&&F.wuid&&R.caraP.includes(F.wuid)){const u=F.wuid;T(300,()=>caraBegin(u));return}
+  /* falta en el cara a cara: el otro equipo se queda con el turno */
+  if(R&&R.caraP){R.caraDone=1;R.caraP=null;G.caraN=(G.caraN|0)+1;saveG()}T(300,()=>ctlStart(t))}
 let armNew=0;
 function newGame(){const now=Date.now();if(now-armNew>4000){armNew=now;toast('Toca “Nueva partida” otra vez para empezar de cero (los puntos se borran).');return}
   resetG();[0,1].forEach(t=>{$('#ts'+t).dataset.v=0;$('#ts'+t).textContent=0});startRound()}
@@ -3461,7 +3475,7 @@ function newGame(){const now=Date.now();if(now-armNew>4000){armNew=now;toast('To
 document.addEventListener('pointerdown',()=>{ac();loadSounds()},{capture:true});
 $('#wauto').addEventListener('click',()=>{ac();loadSounds().then(wAuto)});
 $('#wok').addEventListener('click',wClose);
-halves().forEach(h=>{h.addEventListener('pointerdown',e=>{e.preventDefault();if(BZ.net){if(meTap(+h.dataset.t,h,e.timeStamp)){h.classList.add('press');later(200,()=>h.classList.remove('press'));return}if(BZ.st==='card'&&performance.now()-BZ.cardAt>900)bzFinish();return}h.classList.add('press');bzPress(+h.dataset.t,e.timeStamp)});['pointerup','pointercancel','pointerleave'].forEach(k=>h.addEventListener(k,()=>{if(!BZ.net)h.classList.remove('press')}))});
+halves().forEach(h=>{h.addEventListener('pointerdown',e=>{e.preventDefault();if(BZ.net){if(meTap(+h.dataset.t,h,e.timeStamp,e.pointerType)){h.classList.add('press');later(200,()=>h.classList.remove('press'));return}if(BZ.st==='card'&&performance.now()-BZ.cardAt>900)bzFinish();return}h.classList.add('press');bzPress(+h.dataset.t,e.timeStamp)});['pointerup','pointercancel','pointerleave'].forEach(k=>h.addEventListener(k,()=>{if(!BZ.net)h.classList.remove('press')}))});
 $('#bzc').addEventListener('pointerdown',()=>{if(BZ.st==='card'&&performance.now()-BZ.cardAt>900)bzFinish()});
 $('#bzx').addEventListener('pointerdown',e=>e.stopPropagation());
 $('#bzx').addEventListener('click',()=>{F.tok++;nhCancel();bzClose();closeAsk();hideSay();if(R){R.phase='q';ctl('play')}note('Botones cerrados. Toquen “Botones otra vez” cuando quieran.')});
@@ -3655,6 +3669,7 @@ function onAskMsg(pl,m){if(!ASK||!ASK.open||m.a!==ASK.id||!ASK.uids.includes(pl.
 function sayWrite(box,text,w){box.removeAttribute('data-win');if(!w||!WRIN[w]||RM()||wrLite())return flapText(box,text);box.innerHTML=cellsHTML(text);return wrIn(box,w,flapSnd)||flapText(box,text)}
 function judge(A,force){if((ASK!==A&&!force)||!R)return;ASK=null;const r=force||matchAns(A.text);
   if(r.kind==='miss'&&!A.arb){const ni=mNear(A.text);if(ni>=0){arbStart(A,ni);return}}
+  if(A.cara){caraJudge(A,r);return}
   if(r.kind==='hit'){sayState('hit','¡SÍ ESTÁ!');ckDraw('ok');tellAsk(A,{res:'hit',ans:R.q.a[r.i][0],pts:R.q.a[r.i][1],by:A.by});if(!A.steal)R.ai++;T(450,()=>{R.by={uid:A.writer||A.uids[0],name:A.by,left:CK.left};if(!A.steal)R.lastHit={i:r.i,at:Date.now(),txt:`${A.by||''}: «${A.text||''}» → ${R.q.a[r.i][0]}`};reveal(r.i)});return}
   if(r.kind==='dup'){sayState('dup','¡ESA YA SALIÓ!');tellAsk(A,{res:'dup',ans:R.q.a[r.i][0],by:A.by});sfr('peg',.7);shakeEl(tile(r.i),8);note('Esa ya estaba en el tablero: cuenta como error.');T(1700,()=>{if(!R||(R.phase!=='play'&&R.phase!=='steal'))return;if(!A.steal)R.ai++;strike()});return}
   /* no está: unos segundos para que la pantalla diga si sí contaba */
@@ -3686,6 +3701,50 @@ NH.on.arbv=(pl,m)=>{const a=R&&R.arb;if(!a||m.id!==a.id||pl.uid===a.A.writer)ret
   let n=0;NH.P.forEach(p=>{if(!p.local&&p.uid!==a.A.writer&&(p.team===0||p.team===1))n++});if(a.v.size>=n)arbEnd(null)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-arb]');if(b&&R&&R.arb)arbEnd(b.dataset.arb==='1','admin')});
 
+/* ===================== MODO «CARA A CARA» (como en la tele; se prende en Ajustes) =====================
+   Antes de cada pregunta pasa uno de cada equipo (van rotando) y solo ellos dos pueden tocar el botón.
+   El primero que toca contesta: si es la #1, su equipo se queda con el turno. Si no, contesta el otro y gana el turno
+   quien tenga la respuesta más alta. Si ninguno atina, pasan los siguientes dos. Fallar en el cara a cara no cuenta ✕.
+   Se necesitan celulares en los dos equipos; si no, el botón funciona como siempre. */
+const caraOn=()=>!!CFG.cara&&nhReady()&&teamPhones(0).length>0&&teamPhones(1).length>0;
+/* los dos que pasan al botón (uno de cada equipo, por turnos) */
+function caraPair(){const n=G.caraN|0;return[0,1].map(t=>{const L=teamPhones(t);return L[n%L.length]})}
+/* al abrir el botón: si toca cara a cara, solo esos dos pueden tocar */
+function caraArm(){NH.only=null;if(!R||R.caraDone||!caraOn()){if(R)R.caraP=null;return null}
+  if(!R.caraP||!R.caraP.every(u=>NH.P.has(u))){const P2=caraPair();R.caraP=P2.map(p=>p.uid)}
+  NH.only=new Set(R.caraP);NH.onlyTxt=R.caraP.map(u=>{const p=NH.P.get(u);return p?p.name:'?'}).join(' contra ');return R.caraP}
+const caraName=t=>{if(!R||!R.caraP)return'';const p=NH.P.get(R.caraP[t]);return p?p.name:''};
+/* ganó el botón alguien del cara a cara: empieza a contestar */
+function caraBegin(uid){const other=R.caraP.find(u=>u!==uid);const tm=u=>{const p=NH.P.get(u);return p?p.team:R.caraP.indexOf(u)};
+  R.phase='cara';R.cara={q:[uid,other],t:[tm(uid),tm(other)],k:0,res:[]};NH.only=null;ctl('play');caraAsk()}
+function caraAsk(){const c=R&&R.cara;if(!c||c.done)return;const uid=c.q[c.k],p=NH.P.get(uid);if(!p){caraRes(-1);return}
+  closeAsk();clearGrace();ckStart();setTurn(p.team);
+  ASK={id:++ASKN,uids:[uid],t:p.team,steal:false,open:true,name:p.name,writer:uid,cara:true};
+  nhTo(p,{t:'ask',a:ASK.id,q:R.q.q,hint:hintTxt(),sec:CK.tot,end:performance.now()+CK.tot*1000,steal:false,all:false,team:p.team,again:false,cara:true},1);
+  nhInfo(`Cara a cara: contesta ${p.name}`,c.k?'Si atina más arriba que el otro, su equipo se queda con el turno':'Si es la respuesta #1, su equipo se queda con el turno');
+  showSay(p.team,p.name,'está escribiendo',pAv(p),p);
+  note(c.k?`Ahora contesta ${p.name}. Gana el turno quien tenga la respuesta más alta.`:`${p.name} ganó el botón: contesta primero.`)}
+/* lo que contestó (el tablero ya lo revisó) */
+function caraJudge(A,r){
+  if(r.kind==='hit'){sayState('hit','¡SÍ ESTÁ!');ckDraw('ok');tellAsk(A,{res:'hit',ans:R.q.a[r.i][0],pts:R.q.a[r.i][1],by:A.by});T(450,()=>{R.by={uid:A.writer||A.uids[0],name:A.by,left:CK.left};reveal(r.i)});return}
+  if(r.kind==='dup'){sayState('dup','¡ESA YA SALIÓ!');tellAsk(A,{res:'dup',ans:R.q.a[r.i][0],by:A.by});T(1700,()=>caraRes(-1));return}
+  sayState('miss','NO ESTÁ EN EL TABLERO');tellAsk(A,{res:'miss',by:A.by});try{stMiss(A)}catch(e){}$('#say').classList.add('grace');
+  note('¿Sí contaba? Toquen la ficha correcta antes de que se acabe la barrita.');
+  if(!RM())$('#saybar i').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:3200,easing:'linear'});
+  R.grace=T(3200,()=>{if(!R)return;R.grace=0;$('#say').classList.remove('grace');caraRes(-1)})}
+/* se anota lo de quien contestaba: i = la respuesta que atinó, -1 = no atinó */
+function caraRes(i){const c=R&&R.cara;if(!c||c.done||c.res[c.k]!=null)return;c.res[c.k]=i;
+  if(c.k===0){if(i===0){caraWin(0);return}c.k=1;T(1500,()=>{if(R&&R.phase==='cara')caraAsk()});return}
+  const a=c.res[0],b=c.res[1];
+  if(a<0&&b<0){c.done=1;G.caraN=(G.caraN|0)+1;saveG();R.caraP=null;R.cara=null;closeAsk();
+    cinta('¡NINGUNO LE ATINÓ!','Pasan los siguientes dos al botón','c-pink');nhInfo('Cara a cara: nadie atinó','Pasan los siguientes dos');
+    T(2600,()=>{if(R&&R.phase==='cara')buzzOpen()});return}
+  caraWin(a>=0&&(b<0||a<b)?0:1)}
+function caraWin(k){const c=R.cara;c.done=1;R.caraDone=1;G.caraN=(G.caraN|0)+1;saveG();const uid=c.q[k],t=c.t[k],p=NH.P.get(uid);F.wuid=uid;R.caraP=null;closeAsk();
+  cinta(`¡${NAMES[t].toUpperCase()} SE QUEDAN CON EL TURNO!`,`${p?p.name:'Su compañero'} ganó el cara a cara`,t?'c-gold':'c-teal');sfr('bz'+t,.9);
+  T(2100,()=>{if(R&&R.phase==='cara')ctlStart(t,true)})}
+window.__jc=()=>({on:caraOn(),pair:R&&R.caraP,cara:R&&R.cara&&{q:R.cara.q,k:R.cara.k,res:R.cara.res,done:R.cara.done},n:G.caraN|0,done:R&&R.caraDone,phase:R&&R.phase});
+
 /* ===================== MODO CELULARES: el juego se ve en cada celular ===================== */
 var CEL=!!LSx.get('j-cel',false),ME=LSx.get('j-me',null),SAYT='',MYA=0,LASTV='';
 /* esta pantalla también puede jugar, con su propio botón */
@@ -3712,11 +3771,11 @@ function myHide(){const f=$('#myans');if(f.hidden)return;try{$('#myansi').blur()
 $('#myansi').addEventListener('input',e=>{const p=NH.P.get('me');if(!p||!MYA)return;onAskMsg(p,{t:'typing',a:MYA,w:e.target.value.toUpperCase().trim().split(/\s+/).filter(Boolean).map(x=>x.length)})});
 $('#myans').addEventListener('submit',e=>{e.preventDefault();const p=NH.P.get('me'),t=$('#myansi').value.trim();if(!p||!MYA)return;if(!t){shakeEl($('#myansi'),8);return}const a=MYA;myHide();onAskMsg(p,{t:'answer',a,text:t})});
 /* mi botón: la mitad de mi equipo en la pantalla de botones */
-function meTap(t,h,ts){const p=NH.P.get('me');if(!p||p.team!==t||!BZ.net)return false;const pn=performance.now(),now=ts>0&&ts<=pn&&pn-ts<300?ts:pn;
+function meTap(t,h,ts,pt){const p=NH.P.get('me');if(!p||p.team!==t||!BZ.net)return false;const pn=performance.now(),now=ts>0&&ts<=pn&&pn-ts<300?ts:pn;
   /* regla suave: tocar antes castiga 0.4 s, igual que en los celulares */
   const soft=()=>{if((BZ.meLock||0)<=now){BZ.meLock=now+400;animal(AV[t],.7)}vib(25);$('.l3-bs',h).textContent='¡Muy pronto! Espera tantito';return true};
   if(BZ.st==='wait'){if(NH.foul){if(BZ.meR!==NH.r){BZ.meR=NH.r;nhEarly(p,{r:NH.r,before:Math.max(0,(BZ.goPlan||0)-now)})}return true}return soft()}
-  if((BZ.st==='go'||BZ.st==='done')&&BZ.meR!==NH.r&&NH.phase!=='idle'){const rt=Math.max(0,now-(BZ.t0||now));if(!NH.foul&&((BZ.meLock||0)>now||rt<80))return soft();BZ.meR=NH.r;nhPress(p,{r:NH.r,rt});vib(30);return true}
+  if((BZ.st==='go'||BZ.st==='done')&&BZ.meR!==NH.r&&NH.phase!=='idle'){const rt=Math.max(0,now-(BZ.t0||now));if(!NH.foul&&((BZ.meLock||0)>now||rt<80))return soft();BZ.meR=NH.r;nhPress(p,{r:NH.r,rt:rt+bzComp(pt||'mouse')});vib(30);return true}
   return BZ.st!=='card'}
 /* opciones de la sala */
 function drawOpts(){$$('#vmode button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='cel')===CEL)));
@@ -4181,7 +4240,8 @@ function restoreRound(s){closeAll();const q=DB.r[s.qi];
   const mu=$('#mult');mu.hidden=!(R.m>1);$('#multv').textContent='×'+R.m;mu.classList.toggle('x4',R.m===4);
   /* se había quedado antes de que empezaran a contestar: se vuelve a hacer ese paso con la misma pregunta */
   if(s.phase==='wheel'&&CFG.wheel&&!R.m){ctl('wheel');wOpen();wheelWho();return}
-  if(['wheel','q','buzz'].includes(s.phase)){R.m=R.m||1;bankShow();R.phase='q';ctl('q');T(700,qReveal);return}
+  if(s.phase==='cara'){R.bank=0;bankShow()}
+  if(['wheel','q','buzz','cara'].includes(s.phase)){R.m=R.m||1;bankShow();R.phase='q';ctl('q');T(700,qReveal);return}
   qShowNow();$('#qp').classList.add('lit');
   s.rev.forEach((v,i)=>{if(!v)return;R.rev[i]=true;const t=tile(i),a=q.a[i];t.classList.add('on');$('.l2-flw',t).innerHTML=cellsHTML(a[0]);$('.ap',t).innerHTML=cellsHTML(String(a[1]))});
   if(s.hints)Object.entries(s.hints).forEach(([i,L])=>{if(!R.rev[+i])hintOn(+i,L)});

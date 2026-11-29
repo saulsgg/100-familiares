@@ -1,16 +1,18 @@
 /* ===================== BOTONES EN LOS CELULARES (la tele solo muestra) ===================== */
 function netBuzz(){ckReset();clearBZ();const w=$('#bz'),q=R.q.q;w.hidden=false;w.className='l3-bz net wait';document.body.classList.add('ovl');BZ.net=true;
   halves().forEach((h,i)=>{h.className='l3-half h'+i;$('.l3-bq',h).textContent=q;$('.l3-bn',h).textContent=NAMES[i];$('.l3-av',h).innerHTML=avSVG(AV[i]);
-    const n=nhCount(i);$('.l3-bs',h).textContent=n?`${n} ${n===1?'celular':'celulares'} · toquen en su celular`:'Sin celulares en este equipo';const fs=$('.l3-fs',h);fs.getAnimations().forEach(x=>x.cancel());fs.style.opacity=0});
+    const n=nhCount(i);$('.l3-bs',h).textContent=caraName(i)?`🥊 Cara a cara: pasa ${caraName(i)}`:n?`${n} ${n===1?'celular':'celulares'} · toquen en su celular`:'Sin celulares en este equipo';const fs=$('.l3-fs',h);fs.getAnimations().forEach(x=>x.cancel());fs.style.opacity=0});
   $$('#sem .l3-lamps i').forEach(l=>{l.className='';l.style.removeProperty('--wc')});const sb=$('#semt');sb.className='';sb.textContent='Prepárense…';$('#sem').style.opacity='';$('#bzc').hidden=true;
-  note('Cuando las tres luces se pongan verdes, toquen el botón en su celular.');
+  note(R&&R.caraP?`Cara a cara: ${NH.onlyTxt}. Solo ellos dos tocan el botón.`:'Cuando las tres luces se pongan verdes, toquen el botón en su celular.');
   BZ.st='wait';BZ.card=false;BZ.win=-1;sf('went',.5);MUS.duck(9000);
   if(!RM()){const v=stacked();halves().forEach((h,i)=>h.animate([{transform:v?`translateY(${i?100:-100}%)`:`translateX(${i?100:-100}%)`},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.9,.25,1.08)'}));
     $('#sem').animate([{transform:'translate(-50%,-50%) scale(0)'},{transform:'translate(-50%,-50%) scale(1.15)',offset:.7},{transform:'translate(-50%,-50%) scale(1)'}],{duration:500,delay:300,fill:'backwards',easing:'ease-out'})}
   /* la tele espera lo que tarda el internet para ir pareja con los celulares */
   const lights=[900,1500,2100],d=2100+yaWait(),lat=nhArm(lights,d),L=$$('#sem .l3-lamps i');BZ.goPlan=performance.now()+d+lat;
   lights.forEach((ms,k)=>T(ms+lat,()=>{if(BZ.st!=='wait')return;L[k].className='r';sfr('lr',.6);if(!RM())L[k].animate([{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:220})}));
-  T(d+lat,()=>{if(BZ.st!=='wait')return;nhGo();bzGo();halves().forEach((h,i)=>{const me=NH.P.get('me');$('.l3-bs',h).textContent=me&&me.team===i?`¡Toca aquí, ${me.name}!`:'¡Toquen su celular!'})})}
+  T(d+lat,()=>{if(BZ.st!=='wait')return;nhGo();bzGo();halves().forEach((h,i)=>{const me=NH.P.get('me');$('.l3-bs',h).textContent=caraName(i)?(me&&R.caraP[i]==='me'?`¡Toca aquí, ${me.name}!`:`¡Toca, ${caraName(i)}!`):me&&me.team===i?`¡Toca aquí, ${me.name}!`:'¡Toquen su celular!'})})}
+/* el ¡YA! de esta pantalla cuenta desde que de verdad se pinta (igual que en los celulares) */
+{const g0=bzGo;bzGo=function(){const r=g0.apply(this,arguments);if(BZ.st==='go')requestAnimationFrame(ts=>{if(BZ.st==='go')BZ.t0=Math.max(BZ.t0||0,ts)});return r}}
 NH.on.press=pl=>{if(!BZ.net||$('#bz').hidden||pl.team<0)return;const h=halves()[pl.team];h.classList.add('press');later(200,()=>h.classList.remove('press'))};
 NH.on.result=res=>{if(!BZ.net||$('#bz').hidden)return;
   if(res.kind==='none'){BZ.st='off';semWin(0,'Nadie tocó');$('#semt').className='';T(1800,()=>{bzClose();T(450,buzzOpen)});return}
@@ -43,7 +45,7 @@ function netCard(res,again){if(!again&&BZ.card)return;BZ.card=true;if(!again)BZ.
     else if(!again)snd()}
   if(!again||end>BZ.cardEnd){clearTimeout(BZ.cardT);BZ.cardEnd=end;BZ.cardT=T(end-now,bzFinish)}}
 /* con celulares conectados se usan ellos; si no, los botones salen en esta pantalla */
-function buzzOpen(){if(!R)return;closeAsk();clearGrace();hideSay();F.wuid=null;R.phase='buzz';ctl('buzz');if(nhReady())netBuzz();else{BZ.net=false;bzOpen()}}
+function buzzOpen(){if(!R)return;closeAsk();clearGrace();hideSay();F.wuid=null;R.phase='buzz';ctl('buzz');if(nhReady()){caraArm();netBuzz()}else{NH.only=null;BZ.net=false;bzOpen()}}
 
 /* ===================== TABLERO Y PUNTOS ===================== */
 const tile=i=>$(`#board .tile[data-i="${i}"]`);
@@ -65,10 +67,12 @@ function reveal(i,quiet){if(!R||R.rev[i])return;R.rev[i]=true;if(R.chat)chatEnd(
   sfr(i===0?'top1':'ok1',.85);stage(i===0?'top':'hit',{el:t});later(400,()=>sparks(t,i===0?30:16,i===0));later(1600,stIdle);
   stReveal(i);R.bank+=a[1];later(500,bankShow);if(CK.run)ckStop('ok');
   if(R.sd){sdHit(i);return}
+  if(R.phase==='cara'){T(1300,()=>caraRes(i));return}
   if(R.phase==='steal'){T(1400,()=>award(1-R.ctl,'¡Se robaron los puntos!'));return}
   if(R.rev.slice(0,R.n).filter(Boolean).length>=R.n){T(1400,()=>award(R.ctl,'¡Encontraron todas!'));return}
   T(1900,turnStart)}
-function strike(){if(!R||(R.phase!=='play'&&R.phase!=='steal'))return;if(R.chat)chatEnd(false);R.silP=null;R.xs=(R.xs||0)+1;stStrike();
+function strike(){if(R&&R.phase==='cara'){if(ASK)closeAsk('Marcaron error en la pantalla');clearGrace();if(CK.run)ckStop('x');play(SY.err);redFlash();later(1200,hideSay);T(1200,()=>caraRes(-1));return}
+  if(!R||(R.phase!=='play'&&R.phase!=='steal'))return;if(R.chat)chatEnd(false);R.silP=null;R.xs=(R.xs||0)+1;stStrike();
   if(clearGrace()&&R.phase==='play')R.ai++;if(ASK){const st=ASK.steal;closeAsk('Marcaron error en la pantalla');if(!st)R.ai++}later(1500,hideSay);if(CK.run)ckStop('x');play(SY.err);redFlash();stage('err');vib(60);
   if(!RM()){$('#xbig').animate([{opacity:0,transform:'scale(2.4) rotate(-14deg)'},{opacity:1,transform:'scale(.95) rotate(3deg)',offset:.3},{opacity:1,transform:'scale(1)',offset:.75},{opacity:0,transform:'scale(.9)'}],{duration:1100,easing:'ease-out'});shakeEl($('#marq'),14)}
   later(1400,stIdle);
@@ -147,9 +151,12 @@ function startRound(skip,fq){ac();loadSounds();closeAll();
   if(!CFG.wheel){R.m=1;R.phase='q';ctl('q');bankShow();T(700,qReveal);return}
   ctl('wheel');wOpen();wheelWho()}
 /* después de los botones: el equipo que ganó contesta y corre el reloj */
-function ctlStart(t){if(!R)return;R.ctl=t;R.phase='play';R.order=orderFor(t,F.wuid);R.ai=0;setTurn(t);ctl('play');nhInfo(`Contestan ${losN(t)}`,scoreLine());
+function ctlStart(t,cara){if(!R)return;R.ctl=t;R.phase='play';R.order=orderFor(t,F.wuid);R.ai=cara&&R.order.length>1?1:0;setTurn(t);ctl('play');nhInfo(`Contestan ${losN(t)}`,scoreLine());
   note('Toquen la ficha de la respuesta correcta, o ✕ Error. Al tercer error, el otro equipo puede robar.');T(450,turnStart)}
-function bzFinish(){if(BZ.st!=='card')return;BZ.st='off';clearTimeout(BZ.cardT);const t=F.turn;F.tok++;bzClose();if(BZ.net)NH.phase='idle';T(300,()=>ctlStart(t))}
+function bzFinish(){if(BZ.st!=='card')return;BZ.st='off';clearTimeout(BZ.cardT);const t=F.turn;F.tok++;bzClose();if(BZ.net)NH.phase='idle';NH.only=null;
+  if(R&&R.caraP&&F.wuid&&R.caraP.includes(F.wuid)){const u=F.wuid;T(300,()=>caraBegin(u));return}
+  /* falta en el cara a cara: el otro equipo se queda con el turno */
+  if(R&&R.caraP){R.caraDone=1;R.caraP=null;G.caraN=(G.caraN|0)+1;saveG()}T(300,()=>ctlStart(t))}
 let armNew=0;
 function newGame(){const now=Date.now();if(now-armNew>4000){armNew=now;toast('Toca “Nueva partida” otra vez para empezar de cero (los puntos se borran).');return}
   resetG();[0,1].forEach(t=>{$('#ts'+t).dataset.v=0;$('#ts'+t).textContent=0});startRound()}
@@ -158,7 +165,7 @@ function newGame(){const now=Date.now();if(now-armNew>4000){armNew=now;toast('To
 document.addEventListener('pointerdown',()=>{ac();loadSounds()},{capture:true});
 $('#wauto').addEventListener('click',()=>{ac();loadSounds().then(wAuto)});
 $('#wok').addEventListener('click',wClose);
-halves().forEach(h=>{h.addEventListener('pointerdown',e=>{e.preventDefault();if(BZ.net){if(meTap(+h.dataset.t,h,e.timeStamp)){h.classList.add('press');later(200,()=>h.classList.remove('press'));return}if(BZ.st==='card'&&performance.now()-BZ.cardAt>900)bzFinish();return}h.classList.add('press');bzPress(+h.dataset.t,e.timeStamp)});['pointerup','pointercancel','pointerleave'].forEach(k=>h.addEventListener(k,()=>{if(!BZ.net)h.classList.remove('press')}))});
+halves().forEach(h=>{h.addEventListener('pointerdown',e=>{e.preventDefault();if(BZ.net){if(meTap(+h.dataset.t,h,e.timeStamp,e.pointerType)){h.classList.add('press');later(200,()=>h.classList.remove('press'));return}if(BZ.st==='card'&&performance.now()-BZ.cardAt>900)bzFinish();return}h.classList.add('press');bzPress(+h.dataset.t,e.timeStamp)});['pointerup','pointercancel','pointerleave'].forEach(k=>h.addEventListener(k,()=>{if(!BZ.net)h.classList.remove('press')}))});
 $('#bzc').addEventListener('pointerdown',()=>{if(BZ.st==='card'&&performance.now()-BZ.cardAt>900)bzFinish()});
 $('#bzx').addEventListener('pointerdown',e=>e.stopPropagation());
 $('#bzx').addEventListener('click',()=>{F.tok++;nhCancel();bzClose();closeAsk();hideSay();if(R){R.phase='q';ctl('play')}note('Botones cerrados. Toquen “Botones otra vez” cuando quieran.')});
