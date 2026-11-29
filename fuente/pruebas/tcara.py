@@ -63,6 +63,7 @@ async def main():
         ok(who.get(ask)==[n for n in ('Beto','Dani') if n!=y1][0],f'después contesta su compañero ({who.get(ask)}), no otra vez {y1}')
         ok(await g.evaluate('__j.R.x||0')==0 and await g.evaluate('__j.R.bank')>0,'sin ✕ y con los puntos de lo que se destapó en el banco')
         await g.screenshot(path='cara_play.png')
+        ok(await P['Ana'].evaluate("bzComp('touch')===0&&bzComp('mouse')===BZ_TACTIL&&BZ_TACTIL>0"),'botón parejo: a los toques con mouse o teclado se les suma lo que tarda una pantalla táctil')
         print('errores',errs); await b.close()
     if bad: print('NO PASÓ:',bad)
 asyncio.run(main())
