@@ -30,7 +30,7 @@ async def main():
         k1=await S.evaluate('[...document.querySelectorAll("#pinpad .pin-k")].map(b=>b.dataset.d).join("")')
         await S.click('#pinx'); await S.click('#admk'); k2=await S.evaluate('[...document.querySelectorAll("#pinpad .pin-k")].map(b=>b.dataset.d).join("")')
         await pin(S,PIN); await until(S,'__bt.AD.ok',6000)
-        print('PIN bueno → anfitrión ✓ | teclado revuelto cada vez:',k1!=k2,'| el juego publicado no acepta el PIN de prueba:', pinprueba.ADM_T not in open(ROOT+'app.js').read() and pinprueba.ADM_T not in open(ROOT+'juego.html').read())
+        print('PIN bueno → anfitrión ✓ | teclado revuelto cada vez:',k1!=k2,'| en el código no hay nada del PIN:', all(x not in open(ROOT+f).read() for f in ('app.js','juego.html','ver.html') for x in ('ADM_KH','CRE_KH',PIN)))
         await g.wait_for_timeout(1700); print('pantalla limpia:',await g.evaluate('document.body.classList.contains("admon")'),'| botón empezar oculto:',await g.evaluate('getComputedStyle(document.querySelector("#lobok")).display==="none"'),'| letrero:',await g.evaluate('document.querySelector("#admb").innerText'))
         await S.click('#admt'); await S.wait_for_timeout(400); await S.click('.adm-tabs [data-tab="a"]'); await adm(S,'[data-c="cfg"][data-k="wheel"][data-v="0"]')
         print('ruleta desde el panel:',await g.evaluate('__j.CFG.wheel'))

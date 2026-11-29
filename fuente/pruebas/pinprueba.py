@@ -1,59 +1,54 @@
 """PIN del anfitrión y código del creador SOLO PARA LAS PRUEBAS.
 
-El juego publicado trae solo la huella (hash) del PIN real (ADM_KH) y del código del creador (CRE_KH).
-Para que las pruebas no necesiten el PIN real, aquí hay un PIN y un código inventados, y cada navegador
-que abren las pruebas cambia esas dos huellas por las de prueba al cargar app.js y juego.html.
-Los archivos del repo no se tocan: el juego publicado sigue aceptando solo el PIN real.
+El PIN y el código de verdad solo los conoce el servidor propio (en el repo no hay nada de ellos). En las pruebas,
+el juego le pregunta al servidor de prueba (127.0.0.1:8787) y aquí se contesta por él: con el PIN y el código
+inventados de abajo dice que sí, con cualquier otro que no. Así las pruebas no necesitan el servidor ni el PIN real.
 
-Basta con importar este archivo (from pinprueba import PIN,CRE): desde ese momento todos los
-navegadores que abra Playwright (b.new_context / b.new_page) ya traen el cambio.
+Basta con importar este archivo (from pinprueba import PIN,CRE): desde ese momento todos los navegadores que abra
+Playwright (b.new_context / b.new_page) ya traen esto. Las pruebas del servidor de verdad (tpin) ponen
+pinprueba.REAL = True antes de abrir navegadores, y entonces las preguntas sí llegan al servidor de prueba.
 """
-import asyncio, hashlib, os, re, unicodedata
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..')) + '/'
+import asyncio, hashlib, json, re, unicodedata
 
 PIN = '7391'                    # PIN de anfitrión inventado (no es el real)
 CRE = 'Codigo de prueba 100'    # código del creador inventado (no es el real)
+REAL = False                    # True: no se contesta aquí, va al servidor de prueba (wrangler dev)
+
+_norm = lambda c: re.sub('[^a-z0-9]', '', unicodedata.normalize('NFD', str(c).lower()))
+_tok = lambda k: '9999999999999.' + hashlib.sha256(('prueba|' + k).encode()).hexdigest()
+TOK = {'anfitrion': _tok('anfitrion'), 'creador': _tok('creador')}
+_CORS = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+         'Access-Control-Allow-Headers': 'content-type'}
+_URL = re.compile(r'^http://(?:127\.0\.0\.1|localhost):8787/cuenta/(anfitrion|creador)(-ok)?$')
 
 
-def _adm(pin):
-    k = hashlib.sha256(('100familiares-anfitrion:' + pin).encode()).hexdigest()
-    return hashlib.sha256(k.encode()).hexdigest()
-
-
-def _cre(code):
-    v = re.sub('[^a-z0-9]', '', unicodedata.normalize('NFD', code.lower()))
-    return hashlib.pbkdf2_hmac('sha256', v.encode(), b'100familiares-creador', 150000).hex()
-
-
-ADM_T, CRE_T = _adm(PIN), _cre(CRE)
-
-# por si acaso: el PIN de prueba no puede ser el mismo que el real (si lo fuera, cambia PIN arriba)
-_src = open(ROOT + 'app.js', encoding='utf-8').read()
-_real = re.search(r"const ADM_KH='([0-9a-f]{64})'", _src).group(1)
-_realc = re.search(r"const CRE_KH='([0-9a-f]{64})'", _src).group(1)
-if ADM_T == _real or CRE_T == _realc:
-    raise SystemExit('NO PASÓ: el PIN o el código de prueba coincide con el real; cambia PIN/CRE en pinprueba.py')
-
-_URL = re.compile(r'^http://(?:127\.0\.0\.1|localhost):8790/(?:[^?#]*/)?(?:app\.js|juego\.html)(?:[?#].*)?$')
-
-
-async def _swap(route):
-    r = await route.fetch()
-    body = await r.text()
-    body = re.sub(r"(const ADM_KH=')[0-9a-f]{64}'", lambda m: m.group(1) + ADM_T + "'", body)
-    body = re.sub(r"(const CRE_KH=')[0-9a-f]{64}'", lambda m: m.group(1) + CRE_T + "'", body)
-    await route.fulfill(response=r, body=body)
+async def _server(route):
+    rq = route.request
+    if rq.method == 'OPTIONS':
+        return await route.fulfill(status=204, headers=_CORS)
+    m = _URL.match(rq.url)
+    k, ok_ = m.group(1), bool(m.group(2))
+    try:
+        b = json.loads(rq.post_data or '{}')
+    except Exception:
+        b = {}
+    if ok_:
+        r = {'ok': 1 if b.get('t') == TOK[k] else 0}
+    elif (k == 'anfitrion' and str(b.get('pin', '')) == PIN) or (k == 'creador' and _norm(b.get('c', '')) == _norm(CRE)):
+        r = {'ok': 1, 't': TOK[k]}
+    else:
+        r = {'e': 'mal', 'q': 4}
+    await route.fulfill(status=200, headers=dict(_CORS, **{'content-type': 'application/json'}), body=json.dumps(r))
 
 
 async def prep(ctx):
     """Le pone el PIN de prueba a un navegador (contexto) que ya existe."""
-    await ctx.route(_URL, _swap)
+    if not REAL:
+        await ctx.route(_URL, _server)
     return ctx
 
 
-# lo que Playwright entrega "a mano" Chrome lo trata como si viniera de internet y ya no lo deja hablar con
+# lo que Playwright entrega "a mano" Chrome lo puede tratar como si viniera de internet y no dejarlo hablar con
 # los servidores de prueba de 127.0.0.1; esto le quita esa revisión (solo en los navegadores de las pruebas)
 _FLAG = '--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests'
 

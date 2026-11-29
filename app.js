@@ -665,7 +665,6 @@ setInterval(updCheck,90000);addEventListener('visibilitychange',()=>{if(!documen
 /* ===================== MODO ANFITRIÓN (solo el celular que sabe el PIN) =====================
    Del PIN solo existe una versión cifrada. Tu celular lo pide una vez (teclado revuelto, sin marcar qué tecla tocas)
    y guarda una llave; con ella, cualquier pantalla del juego lo reconoce como anfitrión. */
-const ADM_KH='4f741ec379e0261a59ed966dc79a20b779d74af2cdd4efdcded1cb9859fedea1';
 const AD={k:LS.get('adm-k',''),ok:false,st:null,tab:'b',cover:false,conf:{},pin:'',fails:LS.get('adm-fails',0),until:LS.get('adm-until',0)};
 async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function admHello(){if(AD.k&&MODE==='play'&&P.found)psend({t:'adm-hi',k:AD.k,black:LS.get('adm-black',[])},1)}
@@ -679,8 +678,11 @@ $('#pinpad').addEventListener('pointerdown',e=>{const b=e.target.closest('.pin-k
   if(d==='del')AD.pin=AD.pin.slice(0,-1);else if(AD.pin.length<4)AD.pin+=d;pinDots();if(AD.pin.length===4)pinTry()});
 $('#pinx').addEventListener('click',()=>{AD.pin='';$('#pin').hidden=true});
 $('#admk').addEventListener('click',pinOpen);
-async function pinTry(){const k=await sha256('100familiares-anfitrion:'+AD.pin);AD.pin='';pinDots();
-  if(await sha256(k)!==ADM_KH){AD.fails++;LS.set('adm-fails',AD.fails);vib([60,40,60]);if(AD.fails>=3){AD.fails=0;LS.set('adm-fails',0);AD.until=Date.now()+60000;LS.set('adm-until',AD.until);$('#pin').hidden=true;toast('PIN incorrecto. Espera un minuto');return}
+async function pinTry(){const pin=AD.pin;AD.pin='';pinDots();$('#pinmsg').textContent='Revisando…';const r=await admPost('anfitrion',{pin});
+  if(r.e==='bloqueado'){AD.until=Date.now()+(r.s||60)*1000;LS.set('adm-until',AD.until);$('#pin').hidden=true;toast(`Muchos intentos. Espera ${Math.ceil((r.s||60)/60)} min`);return}
+  if(r.e==='red'||r.e==='sinclave'){$('#pinmsg').textContent=r.e==='red'?'Sin conexión con el servidor: intenta otra vez':'El PIN todavía no está listo';pinPad();return}
+  const k=r.ok&&admKeyFmt(r.t)?r.t:'';
+  if(!k){AD.fails++;LS.set('adm-fails',AD.fails);vib([60,40,60]);if(AD.fails>=3){AD.fails=0;LS.set('adm-fails',0);AD.until=Date.now()+60000;LS.set('adm-until',AD.until);$('#pin').hidden=true;toast('PIN incorrecto. Espera un minuto');return}
     $('#pinmsg').textContent='PIN incorrecto';pinPad();return}
   AD.fails=0;LS.set('adm-fails',0);AD.k=k;LS.set('adm-k',k);$('#pin').hidden=true;vib(40);toast('🔑 Listo: este celular es el anfitrión');admHello()}
 /* mensajes de la pantalla */
@@ -1052,19 +1054,17 @@ $('#bkyes').addEventListener('click',()=>{const d=BKD;if(!d)return;if(MODE==='pl
 /* abrir con el cuadro escaneado (…#perfil=CÓDIGO) */
 {const h=location.hash;if(/^#perfil=F[01]/.test(h)){const c=decodeURIComponent(h.slice(8));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}later(600,()=>{$('#bkta').value=c;bkCheck(c)})}}
 coinDraw();
-const CRE_KH='f6337311d0794e9fc757b58def0425bad4c203f54dd78d030a09bd644d36a18d';
 /* ===================== EL CREADOR: toca tu nombre 5 veces en Mi perfil y pon el código del creador ===================== */
 {let n=0,t=0;$('#proft').addEventListener('click',()=>{if(PF.cre)return;clearTimeout(t);t=later(1500,()=>n=0);if(++n<5)return;n=0;
   if($('#crebox'))return;const d=document.createElement('div');d.id='crebox';d.className='cre-box';
   if(Date.now()<(LS.get('cre-until',0)||0)){toast('Espera un minuto para volver a intentar.');return}
   d.innerHTML='<b>🔐 Código del creador</b><input id="crepin" type="password" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Código"><button type="button" class="ghost sm" id="creok">OK</button>';
   $('#prof .prof-h').after(d);$('#crepin').focus();
-  /* código propio del creador (no es el PIN de anfitrión); da igual mayúsculas o espacios. Se revisa con una huella lenta para que no se pueda adivinar a la fuerza */
-  const go=async()=>{const v=$('#crepin').value.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');if(!v)return;$('#creok').disabled=true;
-    const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(v),'PBKDF2',false,['deriveBits']),
-      bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('100familiares-creador'),iterations:150000},km,256),
-      h=[...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,'0')).join('');
-    if(h!==CRE_KH){const f=(LS.get('cre-fails',0)||0)+1;LS.set('cre-fails',f);if(f>=3){LS.set('cre-fails',0);LS.set('cre-until',Date.now()+60000);toast('Código incorrecto. Espera un minuto.')}else toast('Ese no es.');d.remove();return}LS.set('cre-fails',0);
+  /* código propio del creador (no es el PIN de anfitrión); da igual mayúsculas o espacios. Lo revisa el servidor propio, con límite de intentos */
+  const go=async()=>{const v=$('#crepin').value;if(!v.trim())return;$('#creok').disabled=true;const r=await admPost('creador',{c:v});
+    if(r.e==='red'||r.e==='sinclave'){toast(r.e==='red'?'Sin conexión con el servidor: intenta otra vez.':'Todavía no está listo.');$('#creok').disabled=false;return}
+    if(r.e==='bloqueado'){LS.set('cre-until',Date.now()+(r.s||60)*1000);toast('Muchos intentos. Espera un rato.');d.remove();return}
+    if(!r.ok){const f=(LS.get('cre-fails',0)||0)+1;LS.set('cre-fails',f);if(f>=3){LS.set('cre-fails',0);LS.set('cre-until',Date.now()+60000);toast('Código incorrecto. Espera un minuto.')}else toast('Ese no es.');d.remove();return}LS.set('cre-fails',0);
     d.remove();PF.cre=1;Object.assign(PF.eq,{t:'tp_creador',a:'cr',w:'creador',h:'creador',fo:'fo_creador',bu:'bu_creador',ce:'ce_creador'});PF.eq=eqClean(PF.eq);pfSave();profDraw();try{drawMe()}catch(e){}if(MODE==='play')meSend();
     UNQ.push({id:'cre',r:6,ic:'👑',lab:'¡Solo para el creador!',n:'El Creador',d:'Hiciste este juego (con ayuda de Claude)',x:'Título, aura, letras, caballo, fondo, burbuja y celebración del creador'});unlNext();later(400,()=>celebFx('ce_creador',$('#profav')))};
   $('#creok').addEventListener('click',go);$('#crepin').addEventListener('keydown',e=>{if(e.key==='Enter')go()})})}

@@ -96,7 +96,7 @@ function histHTML(){if(!HIST.length)return '<h3>📜 Últimas partidas</h3><p cl
     '<p class="j-grlk"><button type="button" class="l2-b" data-grp="1">👪🎮 Cambiar de grupo o vincular otra pantalla</button></p>')}catch(e){}}}
 
 /* ===== escoger el grupo de esta pantalla (cambiarlo pide el PIN) y vincular otra pantalla ===== */
-async function grPin(){const v=prompt('PIN del anfitrión:');if(v==null)return false;const k=await sha256('100familiares-anfitrion:'+String(v).trim());if((await sha256(k))===ADM_KH)return true;toast('PIN incorrecto.');return false}
+async function grPin(){const v=prompt('PIN del anfitrión:');if(v==null)return false;const r=await admPost('anfitrion',{pin:String(v).trim()});if(r.ok)return true;toast(r.e==='bloqueado'?'Muchos intentos: espera un rato.':r.e==='red'?'Sin conexión con el servidor: intenta otra vez.':r.e==='sinclave'?'El PIN todavía no está listo.':'PIN incorrecto.');return false}
 function grDraw(){const b=$('#grpb');if(b){b.textContent=(GR.cur?grpN(GR.cur):'¿Con quién juegan?')+(NUBE.up?'':' · ☁️✕');b.classList.toggle('none',!GR.cur)}}
 function grSet(id){if(!GRPS.some(g=>g.id===id))return;GR.cur=id;LSx.set('j-grp',GR);grView();grDraw();try{if(!$('#tab-fama').hidden)fameDraw()}catch(e){}toast(`Ahora esta pantalla juega con ${grpN(id)}`)}
 function grModal(first){let m=$('#grpm');if(!m){m=document.createElement('div');m.id='grpm';m.className='j-grpm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');document.body.appendChild(m)}

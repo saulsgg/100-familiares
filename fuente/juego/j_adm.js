@@ -1,13 +1,15 @@
 /* ===================== MODO ANFITRIÓN =====================
    El celular del anfitrión (el que sabe el PIN) controla esta pantalla: todo lo que hay en sus botones y más.
-   Del PIN solo se guarda una versión cifrada; el celular manda una llave derivada y aquí se comprueba. */
-const ADM_KH='4f741ec379e0261a59ed966dc79a20b779d74af2cdd4efdcded1cb9859fedea1';
+   El PIN lo revisa el servidor propio; el celular trae una llave firmada por el servidor y aquí se le pregunta si vale. */
+const ADMOK=new Set();
+/* true: vale · false: no vale · null: no se pudo preguntar (sin servidor): no se le quita nada al celular */
+async function admKeyOk(t){if(!admKeyFmt(t))return false;if(ADMOK.has(t))return true;const r=await admPost('anfitrion-ok',{t});if(r.e)return null;if(r.ok){ADMOK.add(t);return true}return false}
 async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const ADM={last:'',hide:LSx.get('adm-hide',true)};let SND_TAPPED=false;
 const admPs=()=>[...NH.P.values()].filter(p=>p.adm&&!p.local);
 const admOn=()=>admPs().length>0;
 NH.on.adm=async(pl,m)=>{
-  if(m.t==='adm-hi'){if(typeof m.k!=='string'||m.k.length!==64)return;if(await sha256(m.k)!==ADM_KH){nhTo(pl,{t:'adm-no'},1);return}
+  if(m.t==='adm-hi'){const v=await admKeyOk(m.k);if(v===null){toast('No se pudo revisar la llave del anfitrión (sin servidor). Se intenta otra vez cuando se reconecte.');return}if(!v){nhTo(pl,{t:'adm-no'},1);return}
     const was=pl.adm;pl.adm=true;if(Array.isArray(m.black))blkMerge(m.black);nhTo(pl,{t:'adm-ok'},1);ADM.last='';admTick();if(!was){toast(`📱 ${pl.name} controla la pantalla`);admBody()}return}
   if(!pl.adm)return;admCmd(m,pl)};
 /* lo que ve el anfitrión en su panel */

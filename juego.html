@@ -2747,6 +2747,12 @@ CFClient.prototype.disconnect=function(){this.byMe=true;this.up=false;try{this.w
 const mqClient=(u,id)=>/^cf:/.test(u)?new CFClient(u.slice(3),id):new Paho.Client(u,id);
 /* en pruebas locales: localStorage cf-local = 1 usa el servidor de prueba */
 const CFLOCAL=(()=>{try{return /^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&localStorage.getItem('cf-local')==='1'}catch(e){return false}})();
+/* ===================== PIN DEL ANFITRIÓN Y CÓDIGO DEL CREADOR =====================
+   Solo el servidor propio los revisa (con límite de intentos); aquí no hay nada de ellos. Si están bien, regresa una
+   llave firmada que el celular guarda. En las pruebas (127.0.0.1) se pregunta al servidor de prueba. */
+const ADMAPI=(()=>{try{if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return'http://127.0.0.1:8787'}catch(e){}return CFURL.replace(/^wss:/,'https:').replace(/\/mq$/,'')})();
+async function admPost(a,b){try{const r=await fetch(ADMAPI+'/cuenta/'+a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{})});return await r.json()}catch(e){return{e:'red'}}}
+const admKeyFmt=t=>typeof t==='string'&&/^\d{12,14}\.[0-9a-f]{64}$/.test(t);
 
 /* núcleo de conexión compartido con la app de botones */
 const LSN={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -4134,14 +4140,16 @@ window.__j.upd={rSnap,rLoad,restoreRound,updCheck,UPD,safe:()=>updSafe()};
 
 /* ===================== MODO ANFITRIÓN =====================
    El celular del anfitrión (el que sabe el PIN) controla esta pantalla: todo lo que hay en sus botones y más.
-   Del PIN solo se guarda una versión cifrada; el celular manda una llave derivada y aquí se comprueba. */
-const ADM_KH='4f741ec379e0261a59ed966dc79a20b779d74af2cdd4efdcded1cb9859fedea1';
+   El PIN lo revisa el servidor propio; el celular trae una llave firmada por el servidor y aquí se le pregunta si vale. */
+const ADMOK=new Set();
+/* true: vale · false: no vale · null: no se pudo preguntar (sin servidor): no se le quita nada al celular */
+async function admKeyOk(t){if(!admKeyFmt(t))return false;if(ADMOK.has(t))return true;const r=await admPost('anfitrion-ok',{t});if(r.e)return null;if(r.ok){ADMOK.add(t);return true}return false}
 async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const ADM={last:'',hide:LSx.get('adm-hide',true)};let SND_TAPPED=false;
 const admPs=()=>[...NH.P.values()].filter(p=>p.adm&&!p.local);
 const admOn=()=>admPs().length>0;
 NH.on.adm=async(pl,m)=>{
-  if(m.t==='adm-hi'){if(typeof m.k!=='string'||m.k.length!==64)return;if(await sha256(m.k)!==ADM_KH){nhTo(pl,{t:'adm-no'},1);return}
+  if(m.t==='adm-hi'){const v=await admKeyOk(m.k);if(v===null){toast('No se pudo revisar la llave del anfitrión (sin servidor). Se intenta otra vez cuando se reconecte.');return}if(!v){nhTo(pl,{t:'adm-no'},1);return}
     const was=pl.adm;pl.adm=true;if(Array.isArray(m.black))blkMerge(m.black);nhTo(pl,{t:'adm-ok'},1);ADM.last='';admTick();if(!was){toast(`📱 ${pl.name} controla la pantalla`);admBody()}return}
   if(!pl.adm)return;admCmd(m,pl)};
 /* lo que ve el anfitrión en su panel */
@@ -4403,7 +4411,7 @@ function histHTML(){if(!HIST.length)return '<h3>📜 Últimas partidas</h3><p cl
     '<p class="j-grlk"><button type="button" class="l2-b" data-grp="1">👪🎮 Cambiar de grupo o vincular otra pantalla</button></p>')}catch(e){}}}
 
 /* ===== escoger el grupo de esta pantalla (cambiarlo pide el PIN) y vincular otra pantalla ===== */
-async function grPin(){const v=prompt('PIN del anfitrión:');if(v==null)return false;const k=await sha256('100familiares-anfitrion:'+String(v).trim());if((await sha256(k))===ADM_KH)return true;toast('PIN incorrecto.');return false}
+async function grPin(){const v=prompt('PIN del anfitrión:');if(v==null)return false;const r=await admPost('anfitrion',{pin:String(v).trim()});if(r.ok)return true;toast(r.e==='bloqueado'?'Muchos intentos: espera un rato.':r.e==='red'?'Sin conexión con el servidor: intenta otra vez.':r.e==='sinclave'?'El PIN todavía no está listo.':'PIN incorrecto.');return false}
 function grDraw(){const b=$('#grpb');if(b){b.textContent=(GR.cur?grpN(GR.cur):'¿Con quién juegan?')+(NUBE.up?'':' · ☁️✕');b.classList.toggle('none',!GR.cur)}}
 function grSet(id){if(!GRPS.some(g=>g.id===id))return;GR.cur=id;LSx.set('j-grp',GR);grView();grDraw();try{if(!$('#tab-fama').hidden)fameDraw()}catch(e){}toast(`Ahora esta pantalla juega con ${grpN(id)}`)}
 function grModal(first){let m=$('#grpm');if(!m){m=document.createElement('div');m.id='grpm';m.className='j-grpm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');document.body.appendChild(m)}
