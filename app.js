@@ -1091,7 +1091,8 @@ let ARBID='';function arbShow(m){if(typeof m.id!=='string')return;let d=$('#arbm
   ARBID=m.id;d.innerHTML=`<div class="arbm-in"><b>🧑‍⚖️ ¿Cuenta?</b><p>«${esc(String(m.txt||''))}» como <em>«${esc(String(m.ans||''))}»</em></p><small>${m.adm?'Eres el admin: tú decides.':'Vota. El admin tiene la última palabra.'}</small><div><button type="button" class="big" data-v="1">✅ Sí cuenta</button><button type="button" class="ghost" data-v="0">❌ No cuenta</button></div></div>`;
   d.hidden=false;sf('peg',.5);vib([40,30,40]);later(12500,()=>{if(ARBID===m.id){ARBID='';d.hidden=true}})}
 /* ===================== CUENTA: nombre único, PIN y entrar desde otro aparato (servidor propio) ===================== */
-const CFAPI=CFLOCAL?'http://127.0.0.1:8787':CFURL?CFURL.replace(/^wss:/,'https:').replace(/\/mq$/,''):'';
+/* en las pruebas (127.0.0.1) solo se usa el servidor de prueba, nunca el de verdad (si no, apartaban nombres como «Ana» de a de veras) */
+const CFAPI=LOCAL?(CFLOCAL?'http://127.0.0.1:8787':''):CFURL?CFURL.replace(/^wss:/,'https:').replace(/\/mq$/,''):'';
 const ACC=(a=>{a=a&&typeof a==='object'?a:{};if(typeof a.k!=='string'||a.k.length<20)a.k=Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(36)).join('').slice(0,32);return a})(LS.get('bt-acct',null));LS.set('bt-acct',ACC);
 async function accPost(a,b){if(!CFAPI)return{e:'off'};try{const r=await fetch(CFAPI+'/cuenta/'+a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({uid:P.uid,k:ACC.k},b||{}))});return await r.json()}catch(e){return{e:'red'}}}
 /* apartar un nombre: regresa el error para mostrar, o '' si se puede usar (sin servidor o sin internet, se deja) */
@@ -1126,7 +1127,7 @@ let ENCID=null;function encShow(m){if(typeof m.q!=='string'||!Number.isInteger(m
   ENCID=m.id;d.innerHTML=`<b>📋 Encuesta rápida <small>(nadie ve quién contestó qué)</small></b><p>${esc(m.q)}</p><div><input id="enci" maxlength="30" placeholder="Lo primero que se te ocurra" enterkeyhint="send"><button type="submit" class="ghost sm">Mandar</button></div><button type="button" class="encx" data-es="1">Saltar</button>`;d.hidden=false;sf('pa',.4)}
 /* ===================== CONTEO DE LOGROS: el servidor cuenta cuántos jugadores tienen cada logro (solo números) =====================
    Con eso, lo que sale fácil baja de rareza solo (logros.js) y a quien ya lo tenía se le compensa. En las pruebas no se manda nada al servidor de verdad. */
-const RARAPI=LOCAL?(CFLOCAL?'http://127.0.0.1:8787':''):CFAPI;
+const RARAPI=CFAPI;
 let RART=0;
 async function rarSync(force){if(!RARAPI||(!force&&Date.now()-RART<10*60000))return;RART=Date.now();
   try{let pid='';if(PSY&&PSY.m)pid=(await sha256('100f-censo|'+PSY.m)).slice(0,20);
