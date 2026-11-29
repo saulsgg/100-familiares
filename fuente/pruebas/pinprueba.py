@@ -74,7 +74,13 @@ def _patch():
     async def new_page(self, *a, **kw):
         ctx = await new_context(self, *a, **kw)
         pg = await ctx.new_page()
-        pg.on('close', lambda _: asyncio.ensure_future(ctx.close()))
+
+        async def _close(_):
+            try:
+                await ctx.close()
+            except Exception:
+                pass  # el navegador ya se cerró
+        pg.on('close', lambda _: asyncio.ensure_future(_close(_)))
         return pg
 
     Browser.new_context, Browser.new_page, Browser._pin_prueba = new_context, new_page, True
