@@ -48,6 +48,8 @@ async def main():
         await until(g,'!document.querySelector("#fin").hidden',8000); await g.wait_for_timeout(9000)
         tp=await g.evaluate('Object.values(__j.temp().p).map(x=>x.n+":"+x.g+":"+x.h).join()'); print("temporada del grupo:",tp,"| historial",await g.evaluate("__j.hist().length"))
         if not tp or await g.evaluate("__j.hist().length")!=1: print("NO PASÓ: no se anotó la partida en el grupo")
+        nb=await g.evaluate('__j.brk.get().G'); print('partidas contadas para el «rompe ruletas»:',nb)
+        if nb!=1: print('NO PASÓ: la partida no se contó para el rompe ruletas')
         print('momentos:',await g.evaluate('[...document.querySelectorAll("#mos .j-mo")].map(e=>e.textContent)'))
         await g.screenshot(path='f4_fin.png')
         await until(A,'!document.querySelector("#finph").hidden',25000); await A.wait_for_timeout(500)

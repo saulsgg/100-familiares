@@ -18,12 +18,25 @@ function wheelWho(){if(!R)return;const p=pickSpinner();R.spinner=p?p.uid:'';R.sp
   if(p&&!p.local)note(`${p.name} avienta la ruleta desde su celular. Si tarda, aviéntenla aquí con el dedo.`)}
 /* un celular aventó la ruleta */
 function onWThrow(pl,m){if(!R||R.phase!=='wheel'||$('#wov').hidden||WH.res||WH.drag||(WH.spin&&Math.abs(WH.om)>220)||pl.uid!==R.spinner)return;
-  let om=+m.om;if(!(Math.abs(om)>=260&&Math.abs(om)<30000))return;const lv=wLevel(Math.abs(om));WH.lv=lv;WH.raw=Math.abs(om);om=Math.sign(om)*wLvOm(lv,Math.abs(om));
+  let om=+m.om;if(!(Math.abs(om)>=260&&Math.abs(om)<30000))return;const lv=wLvDecide(Math.abs(om));WH.lv=lv;WH.raw=Math.abs(om);om=Math.sign(om)*wLvOm(lv,Math.abs(om));
   R.spinRemote=true;unsway();$('#warc').hidden=true;$('#wsub').textContent=`¡${pl.name} la aventó!`;wThrow(om)}
 NH.on.wthrow=onWThrow;
 /* al caer: si giró un celular, se sigue solo */
 function wStopped(m){try{if(R&&R.brkBy&&m===4){const p=NH.P.get(R.brkBy);if(p)pe(p,'brk4')}if(R)R.brkBy=null}catch(e){}if(R&&R.spinRemote)T(2800,()=>{if(R&&R.phase==='wheel'&&!$('#wov').hidden&&WH.res)wClose()})}
 
+/* ===== «rompe ruletas»: que salga como 1 de cada 30–40 partidas =====
+   Romperla de verdad (4000 °/s o más) casi nadie lo logra, así que además un súper giro a veces la rompe. La
+   probabilidad se ajusta sola con cuántos súper giros salen por partida en esta pantalla, para que en promedio sea una
+   vez cada ~35 partidas: nunca dos veces muy seguidas (gap) y si ya pasaron muchas sin romperse (pity), el siguiente
+   súper giro la rompe. g: partidas desde la última vez · G: partidas en total · S: súper giros en total */
+const BRK={T:38,gap:10,pity:50};
+const brkGet=()=>{const o=LSx.get('j-brk',null);return o&&typeof o==='object'?{g:+o.g||0,G:+o.G||0,S:+o.S||0}:{g:0,G:0,S:0}};
+function wLvDecide(raw){let lv=wLevel(raw);if(lv<3)return lv;const b=brkGet();
+  if(lv===3){b.S++;const m=b.G>=5?Math.max(.2,b.S/b.G):1,p=b.g<BRK.gap?0:b.g>=BRK.pity?1:1/(BRK.T*m);if(Math.random()<p)lv=4}
+  if(lv===4)b.g=0;LSx.set('j-brk',b);return lv}
+/* al terminar cada partida se cuenta una más (una sola vez por partida) */
+{const f0=finStart;finStart=function(){try{if(G.st&&!G.st.brkC){G.st.brkC=1;const b=brkGet();b.g++;b.G++;LSx.set('j-brk',b)}}catch(e){}return f0.apply(this,arguments)}}
+window.__j.brk={decide:r=>wLvDecide(r),get:brkGet,set:o=>LSx.set('j-brk',o)};
 /* fuerza del aventón: débil · normal · ¡qué fuerza! · ¡súper giro! · ¡rompiste la ruleta! */
 function wSpinFx(om){const auto=WH.auto;WH.auto=false;if(auto)return;const lv=WH.lv==null?1:WH.lv,k=WLV[lv];
   /* medalla "Brazo de hierro": el aventón más fuerte de la partida */

@@ -43,7 +43,7 @@ rul = rep(rul, "markDone('wheel');T(950,qReveal)", "if(R){R.m=m;bankShow()}T(950
 rul = rep(rul, "function wThrow(om){WH.om=om;WH.fr=.85+Math.random()*.3;WH.spin=true;", "function wThrow(om){WH.om=om;WH.fr=.85+Math.random()*.3;WH.P=wTraj(WH.th,om,WH.fr);WH.t0=performance.now();WH.spin=true;wSpinB(om);wSpinFx(om);")
 rul = rep(rul, "function wAuto(){if(WH.spin||WH.res||WH.drag)return;unsway();wThrow(", "function wAuto(){if(WH.spin||WH.res||WH.drag)return;unsway();WH.auto=true;WH.lv=1;wThrow(")
 rul = rep(rul, "dt=Math.max(16,b.t-a.t)/1000;let om=(b.th-a.th)/dt;", "dt=Math.max(60,b.t-a.t)/1000;let om=(b.th-a.th)/dt;")
-rul = rep(rul, "om=Math.sign(om)*Math.min(2600,Math.max(1000,Math.abs(om)))*(.9+Math.random()*.2);wThrow(om)};", "{const lv=wLevel(Math.abs(om));WH.lv=lv;WH.raw=Math.abs(om);om=Math.sign(om)*wLvOm(lv,Math.abs(om))}wThrow(om)};")
+rul = rep(rul, "om=Math.sign(om)*Math.min(2600,Math.max(1000,Math.abs(om)))*(.9+Math.random()*.2);wThrow(om)};", "{const lv=wLvDecide(Math.abs(om));WH.lv=lv;WH.raw=Math.abs(om);om=Math.sign(om)*wLvOm(lv,Math.abs(om))}wThrow(om)};")
 rul = rep(rul, "if(WH.spin&&!WH.drag){const a=Math.abs(WH.om),na=Math.max(0,a-(60+.5*a)*WH.fr*dt);WH.om=Math.sign(WH.om)*na;WH.th+=WH.om*dt;if(na<5){WH.om=0;WH.spin=false;wStop()}}", "if(WH.spin&&!WH.drag){const s=wTrajAt(t);WH.om=s.om;WH.th=s.th;if(s.done){WH.om=0;WH.spin=false;wStop()}}")
 rul = rep(rul, "if(WH.spin)WH.om*=.994}", "}")
 rul = rep(rul, "WH.drag=true;WH.spin=false;WH.om=0;", "WH.drag=true;const was=WH.spin;WH.spin=false;WH.om=0;WH.P=null;if(was)wSpinB(0);")
