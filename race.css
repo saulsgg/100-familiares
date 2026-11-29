@@ -96,3 +96,8 @@
 @keyframes hrAur{to{opacity:.45;transform:scaleX(1.12)}}
 .hra svg.hr-h{filter:drop-shadow(0 0 6px var(--a1))}
 .lite .hra .hr-aur{animation:none!important}
+/* «Daitaku Helios» (caballo del logro del acertijo del sol): brilla como amanecer y su sol late */
+.hz-helios{filter:drop-shadow(0 0 4px #ffb020) drop-shadow(0 0 8px rgba(255,111,168,.45))}
+.hz-helios .hr-sun{transform-origin:24px 23.5px;animation:hrSun 1.6s ease-in-out infinite}
+@keyframes hrSun{50%{transform:scale(1.18) rotate(20deg)}}
+.lite .hz-helios .hr-sun{animation:none}

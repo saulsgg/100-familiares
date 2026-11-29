@@ -635,3 +635,7 @@ svg.l3-svg,.prof-av svg,.myav svg,.av svg{clip-path:circle(50% at 50% 50%)}
 .prof-rgn{font-size:11px;opacity:.6;margin-left:4px;font-family:Rubik,sans-serif}
 .shop-col{display:block;font-size:10.5px;line-height:1.25;color:#ffd76a;margin:2px 0 4px}
 .prof-wrp{margin:8px 2px 2px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.25);text-align:center;cursor:pointer}
+.prof-pasos{margin:6px 0 2px;padding:0;list-style:none;display:grid;gap:4px}
+.prof-pasos li{font-size:12px;line-height:1.35;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.06)}
+.prof-pasos li.ok{color:#5fe06a}.prof-pasos li.no{color:var(--mute);opacity:.7}
+.prof-pasos li.go{background:rgba(255,210,63,.12);box-shadow:inset 3px 0 0 #ffd23f}.prof-pasos li.go b{display:block;font-size:12.5px;color:#ffd76a}.prof-pasos li.go small{display:block;margin-top:2px;color:#fff;opacity:.9}
