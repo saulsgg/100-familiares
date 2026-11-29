@@ -79,7 +79,7 @@ export class Cuentas extends DurableObject {
   async fetch(req) {
     const u = new URL(req.url), S = this.ctx.storage;
     let b = {}; if (req.method === 'POST') { try { b = await req.json(); } catch (e) { return json({ e: 'json' }, 400); } }
-    const a = u.pathname.split('/').pop();
+    const a = u.pathname.split('/').pop(), env = this.env;
     /* quién eres: uid + prueba (sha de tu secreto); se registra la primera vez */
     const who = async () => {
       if (typeof b.uid !== 'string' || !/^[a-z0-9]{6,24}$/.test(b.uid) || typeof b.k !== 'string' || b.k.length < 20) return null;
@@ -164,8 +164,66 @@ export class Cuentas extends DurableObject {
       await S.put('c:' + pid, e); await S.put('cu:' + b.uid, pid); await S.put('cn', cn);
       return json({ n: cn.n, c: cn.c });
     }
+    /* ===== PIN del anfitrión y código del creador: solo aquí se revisan (en el repo no hay nada de ellos) ===== */
+    if (a === 'arranque') return this.arranque(b, env);
+    if (a === 'anfitrion' || a === 'creador') return this.clave(a, b, req);
+    if (a === 'anfitrion-ok' || a === 'creador-ok') return json({ ok: await this.firmaOk(a.slice(0, -3), b.t) ? 1 : 0 });
     return json({ e: '?' }, 404);
   }
+  /* poner (o cambiar) las huellas del PIN y del código. Solo con la llave de arranque, que sirve UNA vez:
+     en el código solo está la huella de esa llave (ARRANQUE_KH) y quien la tiene manda las huellas ya hechas. */
+  async arranque(b, env) {
+    const S = this.ctx.storage, kh = (env && env.ARRANQUE_KH) || ARRANQUE_KH;
+    if (!kh || typeof b.b !== 'string' || b.b.length < 20) return json({ e: 'auth' }, 403);
+    if (await sha('arranque|' + b.b) !== kh) return json({ e: 'auth' }, 403);
+    if ((await S.get('arr')) === kh) return json({ e: 'usada' }, 409);
+    const ok = h => h && typeof h.s === 'string' && h.s.length >= 16 && /^[0-9a-f]{64}$/.test(h.h || '');
+    if (!ok(b.adm) || !ok(b.cre)) return json({ e: 'datos' }, 400);
+    await S.put('k:anfitrion', { s: b.adm.s, h: b.adm.h }); await S.put('k:creador', { s: b.cre.s, h: b.cre.h });
+    await S.put('firma', rid() + rid() + rid()); /* firma nueva: las llaves de antes ya no sirven */
+    await S.put('arr', kh);
+    return json({ ok: 1 });
+  }
+  /* revisar el PIN (o el código): 5 malos seguidos desde el mismo lugar = 15 min de espera; 30 malos al día en total =
+     nadie más entra ese día (el anfitrión que ya tenía llave sigue igual). Si está bien, regresa una llave firmada. */
+  async clave(k, b, req) {
+    const S = this.ctx.storage, rec = await S.get('k:' + k);
+    if (!rec) return json({ e: 'sinclave' }, 503);
+    const ip = (req.headers.get('x-ip') || 'x').slice(0, 60), dia = new Date().toISOString().slice(0, 10), now = Date.now();
+    const lp = (await S.get('lp:' + k + ':' + ip)) || { f: 0, until: 0 }, lg = (await S.get('lg:' + k)) || { d: dia, n: 0 };
+    if (lg.d !== dia) { lg.d = dia; lg.n = 0; }
+    if (lg.n >= 30) return json({ e: 'bloqueado', s: 3600 }, 429);
+    if (lp.until > now) return json({ e: 'bloqueado', s: Math.ceil((lp.until - now) / 1000) }, 429);
+    const v = k === 'creador' ? String(b.c || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '') : String(b.pin || '');
+    if (!v || v.length > 60 || await lenta(v, rec.s) !== rec.h) {
+      lp.f++; if (lp.f >= 5) { lp.f = 0; lp.until = now + 15 * 60000; }
+      lg.n++; await S.put('lp:' + k + ':' + ip, lp); await S.put('lg:' + k, lg);
+      return json({ e: 'mal', q: 5 - lp.f }, 403);
+    }
+    await S.delete('lp:' + k + ':' + ip);
+    return json({ ok: 1, t: await this.firmar(k) });
+  }
+  /* llave = vence.firma (dura 400 días) */
+  async firmar(k) { const exp = Date.now() + 400 * 864e5; return exp + '.' + await hmac(await this.ctx.storage.get('firma'), k + '|' + exp); }
+  async firmaOk(k, t) {
+    if (typeof t !== 'string' || !/^\d{12,14}\.[0-9a-f]{64}$/.test(t)) return false;
+    const [exp, f] = t.split('.'); if (+exp < Date.now()) return false;
+    const sec = await this.ctx.storage.get('firma'); if (!sec) return false;
+    return f === await hmac(sec, k + '|' + exp);
+  }
+}
+/* huella de la llave de arranque (la llave misma no está en ningún archivo) */
+const ARRANQUE_KH = '';
+/* huella lenta con sal (la misma que se usa al poner los valores nuevos) */
+async function lenta(v, s) {
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(v), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(s), iterations: 10000 }, km, 256);
+  return [...new Uint8Array(bits)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+async function hmac(sec, msg) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(sec), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(msg));
+  return [...new Uint8Array(sig)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
 
 export default {
@@ -173,7 +231,11 @@ export default {
     const u = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     if (u.pathname === '/mq') return env.RELEVO.get(env.RELEVO.idFromName('todo')).fetch(req);
-    if (u.pathname.startsWith('/cuenta/')) return env.CUENTAS.get(env.CUENTAS.idFromName('todas')).fetch(req);
+    if (u.pathname.startsWith('/cuenta/')) {
+      /* el límite de intentos del PIN es por lugar: se le pasa de dónde viene (sin guardarlo en otro lado) */
+      const r = new Request(req); r.headers.set('x-ip', req.headers.get('CF-Connecting-IP') || 'x');
+      return env.CUENTAS.get(env.CUENTAS.idFromName('todas')).fetch(r);
+    }
     if (u.pathname === '/') return json({ ok: 1, juego: '100 Familiares Dijeron' });
     return json({ e: '?' }, 404);
   }
