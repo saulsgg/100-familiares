@@ -6,7 +6,7 @@ function meSync(){const ok=ME&&ME.name&&(ME.team===0||ME.team===1);
   else NH.P.delete('me');NH.on.players();nhState()}
 /* lo que ve cada celular: pregunta, tablero, marcador, reloj y quién contesta */
 function sayV(){const s=$('#say');if(s.hidden)return null;const cls=['hit','miss','dup','time'].find(c=>s.classList.contains(c))||(s.classList.contains('typing')?'typing':'said');
-  return{who:$('#sayn').textContent,av:SAYAV,au:SAYAU,wr:SAYWR,cls,txt:cls==='typing'?'':SAYT,w:cls==='typing'?SAYW:''}}
+  return{who:$('#sayn').textContent,av:SAYAV,au:SAYAU,wr:SAYWR,bu:SAYBU,cls,txt:cls==='typing'?'':SAYT,w:cls==='typing'?SAYW:''}}
 function viewMsg(){const v={t:'view',on:CEL,rn:G.ri+1,rr:CFG.rounds,sd:R&&R.sd?1:0,sc:G.sc.slice(),av:AV,names:NAMES,pz:CFG.prize||''};
   if(R){const shown=R.phase!=='wheel';v.q=shown?R.q.q:'';v.n=R.n;v.rev=R.rev.map((x,i)=>x?[i,R.q.a[i][0],R.q.a[i][1]]:null).filter(Boolean);v.bank=R.bank;v.m=R.m||1;v.x=R.x;v.xs=R.xs||0;v.aw=R.aw||null;v.warn=R.warn&&R.phase==='play'?1-R.ctl:-1;v.fin=R.phase==='end'?R.fin||null:null;v.cmd=cmdState();v.hints=R.hints?Object.entries(R.hints).map(([i,l])=>[+i,l]):[];v.chat=R.chat?{t:R.chat.t,left:Math.max(0,Math.ceil((R.chat.end-performance.now())/1000)),ps:talkPs(R.chat.t),ty:talkTy(R.chat)}:null;v.hud=hudState(true);v.fl=flView();v.cev=CEV;v.ph=R.phase;v.ctl=R.ctl;
     v.ck={run:CK.run,left:CK.left,tot:CK.tot,pause:!!R.chat,nx:CK.run&&CK.nx?Math.round(CK.nx):0};v.say=sayV();

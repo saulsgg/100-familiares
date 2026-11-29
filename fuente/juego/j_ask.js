@@ -29,7 +29,10 @@ function pAv(p){return p&&p.av&&AVM[p.av]?p.av:AV[p&&p.team>=0?p.team:0]||AV[0]}
 function closeAsk(why){if(!ASK)return false;const A=ASK;ASK=null;A.uids.forEach(u=>{const p=NH.P.get(u);if(p)nhTo(p,{t:'close',a:A.id,why:why||''},1)});return true}
 function tellAsk(A,m){A.uids.forEach(u=>{const p=NH.P.get(u);if(p)nhTo(p,{t:'judged',a:A.id,...m},1)})}
 /* el recuadro de la pantalla grande: quién contesta y lo que escribió */
-var SAYAV='',SAYAU=-1,SAYWR='';function showSay(t,name,st,av,p){const s=$('#say');s.style.setProperty('--tc',TCOL[t]);s.className='j-say typing';SAYAV=av||AV[t];SAYAU=pAu(p);SAYWR=p&&p.eq?p.eq.w:'';
+var SAYAV='',SAYAU=-1,SAYWR='',SAYBU='';
+/* clase de la burbuja de chat (bu_x → bu-x) para el globo de «está escribiendo» */
+const buCls=b=>typeof b==='string'&&/^bu_[a-z]+$/.test(b)?' shop-bu bu-'+b.slice(3):'';
+function showSay(t,name,st,av,p){const s=$('#say');s.style.setProperty('--tc',TCOL[t]);s.className='j-say typing';SAYAV=av||AV[t];SAYAU=pAu(p);SAYWR=p&&p.eq?p.eq.w:'';SAYBU=p&&p.eq?p.eq.bu||'':'';$('#saytb').className='j-typb'+buCls(SAYBU);
   $('#sayav').innerHTML=avSVG(SAYAV);$('#sayav').className='j-sayav'+auraCls(SAYAU);if(SAYWR)s.classList.add('w-'+SAYWR);$('#sayn').textContent=name;$('#sayst').textContent=st;
   $('#sayq').textContent=R.q.q;$('#saytx').innerHTML='';SAYW='';SAYT='';s.hidden=false;$('#qp').classList.add('saying');
   if(!RM())s.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{duration:300,easing:'cubic-bezier(.3,1.4,.5,1)'})}

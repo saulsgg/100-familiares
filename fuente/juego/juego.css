@@ -78,7 +78,12 @@
 #sayst{display:inline-block;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
 .j-dots{display:none;gap:5px;align-items:flex-end;height:.6em}
 .j-say.typing .j-dots{display:inline-flex}
-.j-dots i{width:.24em;height:.24em;border-radius:50%;background:#fff;animation:jdot 1s ease-in-out infinite}
+.j-dots i{width:.24em;height:.24em;border-radius:50%;background:currentColor;animation:jdot 1s ease-in-out infinite}
+/* globo de «está escribiendo»: con la burbuja de chat del jugador (si trae una) */
+.j-typb{display:none;color:#fff;font:700 clamp(14px,1.9vw,22px)/1 Rubik,sans-serif}
+.j-say.typing .j-typb{display:inline-flex}
+.j-typb p{display:inline-flex;align-items:center;margin:0;padding:.42em .7em .5em;border-radius:1em 1em 1em .25em;background:rgba(255,255,255,.14);box-shadow:inset 3px 0 0 var(--tc);line-height:1;white-space:nowrap}
+.j-typb p .j-dots{height:auto;align-items:center}
 .j-dots i:nth-child(2){animation-delay:.15s}.j-dots i:nth-child(3){animation-delay:.3s}
 @keyframes jdot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-.3em);opacity:1}}
 .j-say .j-saytx{position:relative;min-height:1.45em;font-size:clamp(20px,4vw,38px)}

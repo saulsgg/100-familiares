@@ -49,7 +49,8 @@ function saySync(s,v){const t=v.ph==='steal'?1-v.ctl:Math.max(0,v.ctl);
   else if(p.cls!==s.cls){if($('#say').hidden)showSay(t,s.who,'',v.q);if(p.cls!=='said'&&s.txt)$('#saytx').innerHTML=cellsHTML(s.txt);$('#sayn').textContent=s.who;sayState(s.cls,SAYTXT[s.cls]||'');
     if(s.cls==='miss'){$('#say').classList.add('grace');if(!RM())$('#saybar i').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:3200,easing:'linear'})}}
   if(s.av&&AVM[s.av]&&$('#sayav').dataset.av!==s.av){$('#sayav').innerHTML=avSVG(s.av);$('#sayav').dataset.av=s.av}
-  {const sy=$('#say');$('#sayav').className='j-sayav'+auraCls(s.au==null?-1:s.au);[...sy.classList].forEach(c=>{if(/^w-/.test(c))sy.classList.remove(c)});if(typeof s.wr==='string'&&/^[a-z]{2,12}$/.test(s.wr))sy.classList.add('w-'+s.wr)}
+  {const sy=$('#say');$('#sayav').className='j-sayav'+auraCls(s.au==null?-1:s.au);[...sy.classList].forEach(c=>{if(/^w-/.test(c))sy.classList.remove(c)});if(typeof s.wr==='string'&&/^[a-z]{2,12}$/.test(s.wr))sy.classList.add('w-'+s.wr);
+    $('#saytb').className='j-typb'+(typeof s.bu==='string'&&/^bu_[a-z]+$/.test(s.bu)?' shop-bu bu-'+s.bu.slice(3):'')}
   VSAY=s}
 /* reloj al mismo paso que la pantalla grande: cada segundo cae en el mismo instante que allá */
 let VD=null,VLAG=0;
