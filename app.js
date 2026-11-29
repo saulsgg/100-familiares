@@ -226,7 +226,7 @@ function myAvSheet(){SHEET='me';const s=$('#avsheet');s.style.setProperty('--tc'
   $('#avg').innerHTML=avList([P.av]).map(a=>`<button type="button" data-av="${a.id}" aria-pressed="${P.av===a.id}" class="${a.secret?'av-sec':''}"><i>${avSVG(a.id)}</i>${a.n}</button>`).join('');avOrgDraw();s.hidden=false}
 /* de dónde sale el animalito que traes */
 function avOrgDraw(){let e=$('#avorg');if(!e){e=document.createElement('p');e.id='avorg';e.className='prof-org';$('#avg').after(e)}const a=AVM[P.av];e.hidden=SHEET!=='me'||!a;if(!a)return;
-  e.textContent=shopIt('av',P.av)?cosOrigin('av',P.av):a.secret?'🤫 Animalito secreto: lo encontraste tocando 5 veces el título de esta hoja':'🐾 Gratis para todos'}
+  e.textContent=a.lg&&LGM[a.lg]?`🏅 Animalito del logro «${LGM[a.lg].n}» (${RAR[lgR(a.lg)].n}): ${LGM[a.lg].d}`:shopIt('av',P.av)?cosOrigin('av',P.av):a.secret?'🤫 Animalito secreto: lo encontraste tocando 5 veces el título de esta hoja':'🐾 Gratis para todos'}
 function myAvSet(id){if(!AVM[id])return;P.av=id;LS.set('bt-myav',id);try{avOrgDraw()}catch(e){}if(id==='potra')try{helStep(1)}catch(e){}try{psSaved(PF,id)}catch(e){}drawMe();preAnimals([id]);if(MODE==='play')meSend();animal(id,.7);if(!$('#prof').hidden)profDraw()}
 $('#myavb').addEventListener('click',()=>{ac();loadSounds();myAvSheet()});
 $('#me').addEventListener('click',()=>{if(MODE!=='play'||['arm','go','wait'].includes(P.phase)||!$('#ask').hidden)return;ac();loadSounds();profOpen()});
@@ -908,7 +908,7 @@ $('#profeq').addEventListener('click',e=>{const wp=e.target.closest('.prof-wrp')
 $('#profav').addEventListener('click',()=>{ac();loadSounds();myAvSheet()});
 $('#profx').addEventListener('click',()=>{$('#prof').hidden=true});
 document.addEventListener('click',e=>{if(e.target.closest('[data-prof]')){ac();loadSounds();$('#shop').hidden=true;profOpen()}if(e.target.closest('[data-shop]')){ac();loadSounds();shopOpen()}});
-window.__pf={PF,get SEEN(){return SEEN},pfCheck,onPe};
+window.__pf={PF,get SEEN(){return SEEN},pfCheck,onPe,pfRes};
 /* ===================== TARJETA DE RESULTADOS PARA COMPARTIR (se arma en el celular) ===================== */
 function wrapTx(x,t,max){const w=String(t).split(' '),L=[];let c='';w.forEach(p=>{const n=c?c+' '+p:p;if(x.measureText(n).width>max&&c){L.push(c);c=p}else c=n});if(c)L.push(c);return L}
 async function resCard(m){try{await document.fonts.load('60px "Lilita One"')}catch(e){}const N=Array.isArray(m.names)?m.names:NAMES,meds=(m.meds||[]).slice(0,6),mo=(m.mo||[]).slice(0,4);
