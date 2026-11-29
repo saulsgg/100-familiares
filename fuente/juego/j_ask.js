@@ -57,6 +57,7 @@ function onAskMsg(pl,m){if(!ASK||!ASK.open||m.a!==ASK.id||!ASK.uids.includes(pl.
 function sayWrite(box,text,w){box.removeAttribute('data-win');if(!w||!WRIN[w]||RM()||wrLite())return flapText(box,text);box.innerHTML=cellsHTML(text);return wrIn(box,w,flapSnd)||flapText(box,text)}
 function judge(A,force){if((ASK!==A&&!force)||!R)return;ASK=null;const r=force||matchAns(A.text);
   if(r.kind==='miss'&&!A.arb){const ni=mNear(A.text);if(ni>=0){arbStart(A,ni);return}}
+  if(A.cara){caraJudge(A,r);return}
   if(r.kind==='hit'){sayState('hit','¡SÍ ESTÁ!');ckDraw('ok');tellAsk(A,{res:'hit',ans:R.q.a[r.i][0],pts:R.q.a[r.i][1],by:A.by});if(!A.steal)R.ai++;T(450,()=>{R.by={uid:A.writer||A.uids[0],name:A.by,left:CK.left};if(!A.steal)R.lastHit={i:r.i,at:Date.now(),txt:`${A.by||''}: «${A.text||''}» → ${R.q.a[r.i][0]}`};reveal(r.i)});return}
   if(r.kind==='dup'){sayState('dup','¡ESA YA SALIÓ!');tellAsk(A,{res:'dup',ans:R.q.a[r.i][0],by:A.by});sfr('peg',.7);shakeEl(tile(r.i),8);note('Esa ya estaba en el tablero: cuenta como error.');T(1700,()=>{if(!R||(R.phase!=='play'&&R.phase!=='steal'))return;if(!A.steal)R.ai++;strike()});return}
   /* no está: unos segundos para que la pantalla diga si sí contaba */

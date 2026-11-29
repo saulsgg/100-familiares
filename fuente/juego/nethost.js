@@ -66,20 +66,21 @@ function nhClear(){NH.T.forEach(clearTimeout);NH.T=[];clearTimeout(NH.dT)}
 const NH_LEAD=150;
 function nhArm(lights,d){nhClear();NH.r++;NH.phase='arm';NH.presses=[];NH.res=null;NH.first=0;NH.early=null;NH.armAt=performance.now();NH.d=d;
   let slow=0;const ya=NH.armAt+d+NH_LEAD;
-  NH.P.forEach(p=>{if(p.local)return;const m={t:'arm',r:NH.r,lights,d,foul:NH.foul};if(p.off!=null)m.at=ya-p.off;else slow=Math.max(slow,nhRtt(p)/2);nhTo(p,m,1)});
+  NH.P.forEach(p=>{if(p.local)return;const m={t:'arm',r:NH.r,lights,d,foul:NH.foul};if(NH.only&&!NH.only.has(p.uid))m.watch=NH.onlyTxt||'';if(p.off!=null)m.at=ya-p.off;else slow=Math.max(slow,nhRtt(p)/2);nhTo(p,m,1)});
   NH.lead=Math.round(Math.max(NH_LEAD,Math.min(300,slow)));return NH.lead}
 function nhGo(){if(NH.phase!=='arm')return;NH.phase='go';NH.T.push(later(7000,()=>{if(NH.phase==='go')nhFinish('none')}))}
 function nhCancel(){if(NH.phase==='arm'||NH.phase==='go')nhBcast({t:'cancel'},1);nhClear();NH.phase='idle'}
-function nhEarly(pl,m){if(m.r!==NH.r||!NH.foul||pl.team<0||(NH.phase!=='arm'&&NH.phase!=='go'))return;NH.early={uid:pl.uid,name:pl.name,team:pl.team,before:Math.max(0,Math.min(15000,+m.before||0))};nhFinish('foul')}
+function nhEarly(pl,m){if(NH.only&&!NH.only.has(pl.uid))return;if(m.r!==NH.r||!NH.foul||pl.team<0||(NH.phase!=='arm'&&NH.phase!=='go'))return;NH.early={uid:pl.uid,name:pl.name,team:pl.team,before:Math.max(0,Math.min(15000,+m.before||0))};nhFinish('foul')}
 const nhSorted=()=>NH.presses.slice().sort((a,b)=>a.rt-b.rt);
+/* esperar solo a los que pueden tocar (en cara a cara, nada más los dos) */
 const nhRtt=p=>{if(p.local)return 2*NH.lat+20;const r=(p.rtts||[]).slice().sort((a,b)=>a-b);return r.length?r[Math.floor(r.length/2)]:800};
-function nhPress(pl,m){const rt=+m.rt;if(m.r!==NH.r||pl.team<0||!(rt>=0&&rt<15000)||NH.presses.some(p=>p.uid===pl.uid))return;
+function nhPress(pl,m){const rt=+m.rt;if(NH.only&&!NH.only.has(pl.uid))return;if(m.r!==NH.r||pl.team<0||!(rt>=0&&rt<15000)||NH.presses.some(p=>p.uid===pl.uid))return;
   NH.presses.push({uid:pl.uid,name:pl.name,team:pl.team,av:pl.av||null,hz:pl.eq?pl.eq.h:'',au:pl.eq?pl.eq.a:-1,ce:pl.eq?pl.eq.ce:'',rt:Math.round(rt)});NH.on.press(pl);
   if(NH.phase==='arm'||NH.phase==='go'){if(!NH.first)NH.first=performance.now();nhDecideSoon()}
   else if(NH.phase==='res'&&NH.res&&NH.res.kind==='ok'&&performance.now()-NH.resAt<2200){NH.res.list=nhSorted();const b=NH.res.list[0],chg=b.team!==NH.res.win;if(chg)NH.res.win=b.team;nhBcast({t:'res',r:NH.r,...NH.res},1);NH.on.late(NH.res,chg)}}
 /* se decide en cuanto ya no puede llegar un toque más rápido que el mejor */
 function nhDecideSoon(){clearTimeout(NH.dT);const best=Math.min(...NH.presses.map(p=>p.rt)),now=performance.now();
-  const wait=nhPlayers().filter(p=>p.team>=0&&!NH.presses.some(x=>x.uid===p.uid)).map(p=>NH.armAt+NH.d+(NH.lead||0)+best+nhRtt(p)*.8+80);
+  const wait=nhPlayers().filter(p=>p.team>=0&&(!NH.only||NH.only.has(p.uid))&&!NH.presses.some(x=>x.uid===p.uid)).map(p=>NH.armAt+NH.d+(NH.lead||0)+best+nhRtt(p)*.8+80);
   const at=Math.min(NH.first+1200,Math.max(now+30,...wait));NH.dT=later(Math.max(0,at-now),()=>nhFinish('ok'))}
 function nhFinish(kind){if(NH.phase==='res'||NH.phase==='idle')return;nhClear();NH.phase='res';NH.resAt=performance.now();
   if(kind==='foul'){const f=NH.early;NH.res={kind:'foul',win:1-f.team,foul:f,list:[]}}

@@ -28,3 +28,8 @@ const CFLOCAL=(()=>{try{return /^(localhost|127\.0\.0\.1)$/.test(location.hostna
 const ADMAPI=(()=>{try{if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return'http://127.0.0.1:8787'}catch(e){}return CFURL.replace(/^wss:/,'https:').replace(/\/mq$/,'')})();
 async function admPost(a,b){try{const r=await fetch(ADMAPI+'/cuenta/'+a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{})});return await r.json()}catch(e){return{e:'red'}}}
 const admKeyFmt=t=>typeof t==='string'&&/^\d{12,14}\.[0-9a-f]{64}$/.test(t);
+/* ===================== BOTÓN PAREJO =====================
+   Una pantalla táctil tarda más en avisar el toque que un mouse o un teclado. Para que quien juega desde la pantalla
+   grande (o desde una compu) no gane siempre, a esos toques se les suma este tanto (en milésimas de segundo). */
+const BZ_TACTIL=60;
+const bzComp=pt=>pt&&pt!=='touch'&&pt!=='pen'?BZ_TACTIL:0;

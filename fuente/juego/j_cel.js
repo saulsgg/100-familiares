@@ -24,11 +24,11 @@ function myHide(){const f=$('#myans');if(f.hidden)return;try{$('#myansi').blur()
 $('#myansi').addEventListener('input',e=>{const p=NH.P.get('me');if(!p||!MYA)return;onAskMsg(p,{t:'typing',a:MYA,w:e.target.value.toUpperCase().trim().split(/\s+/).filter(Boolean).map(x=>x.length)})});
 $('#myans').addEventListener('submit',e=>{e.preventDefault();const p=NH.P.get('me'),t=$('#myansi').value.trim();if(!p||!MYA)return;if(!t){shakeEl($('#myansi'),8);return}const a=MYA;myHide();onAskMsg(p,{t:'answer',a,text:t})});
 /* mi botón: la mitad de mi equipo en la pantalla de botones */
-function meTap(t,h,ts){const p=NH.P.get('me');if(!p||p.team!==t||!BZ.net)return false;const pn=performance.now(),now=ts>0&&ts<=pn&&pn-ts<300?ts:pn;
+function meTap(t,h,ts,pt){const p=NH.P.get('me');if(!p||p.team!==t||!BZ.net)return false;const pn=performance.now(),now=ts>0&&ts<=pn&&pn-ts<300?ts:pn;
   /* regla suave: tocar antes castiga 0.4 s, igual que en los celulares */
   const soft=()=>{if((BZ.meLock||0)<=now){BZ.meLock=now+400;animal(AV[t],.7)}vib(25);$('.l3-bs',h).textContent='¡Muy pronto! Espera tantito';return true};
   if(BZ.st==='wait'){if(NH.foul){if(BZ.meR!==NH.r){BZ.meR=NH.r;nhEarly(p,{r:NH.r,before:Math.max(0,(BZ.goPlan||0)-now)})}return true}return soft()}
-  if((BZ.st==='go'||BZ.st==='done')&&BZ.meR!==NH.r&&NH.phase!=='idle'){const rt=Math.max(0,now-(BZ.t0||now));if(!NH.foul&&((BZ.meLock||0)>now||rt<80))return soft();BZ.meR=NH.r;nhPress(p,{r:NH.r,rt});vib(30);return true}
+  if((BZ.st==='go'||BZ.st==='done')&&BZ.meR!==NH.r&&NH.phase!=='idle'){const rt=Math.max(0,now-(BZ.t0||now));if(!NH.foul&&((BZ.meLock||0)>now||rt<80))return soft();BZ.meR=NH.r;nhPress(p,{r:NH.r,rt:rt+bzComp(pt||'mouse')});vib(30);return true}
   return BZ.st!=='card'}
 /* opciones de la sala */
 function drawOpts(){$$('#vmode button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='cel')===CEL)));

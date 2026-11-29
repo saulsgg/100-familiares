@@ -16,7 +16,8 @@ function restoreRound(s){closeAll();const q=DB.r[s.qi];
   const mu=$('#mult');mu.hidden=!(R.m>1);$('#multv').textContent='×'+R.m;mu.classList.toggle('x4',R.m===4);
   /* se había quedado antes de que empezaran a contestar: se vuelve a hacer ese paso con la misma pregunta */
   if(s.phase==='wheel'&&CFG.wheel&&!R.m){ctl('wheel');wOpen();wheelWho();return}
-  if(['wheel','q','buzz'].includes(s.phase)){R.m=R.m||1;bankShow();R.phase='q';ctl('q');T(700,qReveal);return}
+  if(s.phase==='cara'){R.bank=0;bankShow()}
+  if(['wheel','q','buzz','cara'].includes(s.phase)){R.m=R.m||1;bankShow();R.phase='q';ctl('q');T(700,qReveal);return}
   qShowNow();$('#qp').classList.add('lit');
   s.rev.forEach((v,i)=>{if(!v)return;R.rev[i]=true;const t=tile(i),a=q.a[i];t.classList.add('on');$('.l2-flw',t).innerHTML=cellsHTML(a[0]);$('.ap',t).innerHTML=cellsHTML(String(a[1]))});
   if(s.hints)Object.entries(s.hints).forEach(([i,L])=>{if(!R.rev[+i])hintOn(+i,L)});

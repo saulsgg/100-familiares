@@ -328,22 +328,27 @@ function plamp(k,c){const l=$$('#plamps i')[k];l.className=c;if(!RM())l.animate(
 function clearPT(){P.T.forEach(clearTimeout);P.T=[];clearTimeout(P.q);P.q=0}
 function arm(m){clearPT();hideRes();const now0=performance.now(),base=typeof m.at==='number'&&m.at-now0>m.d*.3&&m.at-now0<m.d+3000?m.at-m.d-now0:0;
   P.r=m.r;P.rt=0;P.lateUntil=0;P.foul=!!m.foul;P.phase='wait';P.lock=0;P.yaAt=now0+base+m.d;
-  if(P.team<0){if(P.spec)showSpec();else showPick();return}showPad();$$('#plamps i').forEach(l=>{l.className='';l.style.removeProperty('--wc')});
+  if(P.team<0){if(P.spec)showSpec();else showPick();return}showPad();
+  /* cara a cara: pasan dos al botón y los demás miran */
+  if(typeof m.watch==='string'){P.phase='watch';$$('#plamps i').forEach(l=>{l.className='';l.style.removeProperty('--wc')});padState('watch','🥊 Cara a cara',m.watch?`Pasan al botón: ${m.watch}. Tú mira la pantalla.`:'Esta vez pasan otros: mira la pantalla.');return}$$('#plamps i').forEach(l=>{l.className='';l.style.removeProperty('--wc')});
   padState('wait','Prepárense…',P.foul?'Si tocas antes del ¡YA!, tu equipo pierde el turno':'Esperen la luz verde');
   m.lights.forEach((ms,k)=>P.T.push(later(Math.max(0,base+ms),()=>{if(P.phase==='wait'){plamp(k,'r');sf('lr',.35)}})));
-  P.T.push(later(Math.max(0,base+m.d),()=>{if(P.phase!=='wait')return;P.phase='go';P.yaAt=performance.now();$$('#plamps i').forEach(l=>l.className='g');padState('go','¡YA!','¡Toca el botón!');sf('ya',.7);vib(70)}))}
+  P.T.push(later(Math.max(0,base+m.d),()=>{if(P.phase!=='wait')return;P.phase='go';P.yaAt=performance.now();$$('#plamps i').forEach(l=>l.className='g');padState('go','¡YA!','¡Toca el botón!');sf('ya',.7);vib(70);
+    /* el tiempo cuenta desde que el ¡YA! de verdad sale en la pantalla (no desde que se mandó a dibujar) */
+    requestAnimationFrame(ts=>{if(P.phase==='go')P.yaAt=Math.max(P.yaAt,ts)})}))}
 /* menos de 0.1 s después del ¡YA! nadie reacciona: eso es adivinar */
 const MIN_RT=80;
-function press(ts){const pn=performance.now(),now=ts>0&&ts<=pn&&pn-ts<300?ts:pn,dome=$('#dome');
+function press(ts,pt){const pn=performance.now(),now=ts>0&&ts<=pn&&pn-ts<300?ts:pn,dome=$('#dome');
+  if(P.phase==='watch'){vib(20);if(!RM())shake(dome);$('#psub').textContent='Esta vez no te toca: es cara a cara';return}
   /* si el dedo tocó justo antes del ¡YA! (aunque el celular lo procese después), cuenta como antes */
   if(P.phase==='go'&&now<P.yaAt-5){P.phase='wait';if(!P.foul){P.phase='go';P.lock=now+400;animal(myAv(),.7);vib(25);shake(dome);$('#psub').textContent='¡Muy pronto! Espera tantito y vuelve a tocar';return}}
   if(P.phase==='go'&&!P.foul&&(P.lock>now||now-P.yaAt<MIN_RT)){if(P.lock<=now){P.lock=now+400;animal(myAv(),.7)}vib(25);shake(dome);$('#psub').textContent='¡Muy pronto! Espera tantito y vuelve a tocar';return}
   if(P.phase==='go'){
-    P.phase='sent';P.rt=now-P.yaAt;psend({t:'press',r:P.r,rt:P.rt},1);tick();vib(30);padState('sent','¡Listo!',`Tu tiempo: ${sec(P.rt)}`);spk(dome,22,['#fff','#fff3c4',getComputedStyle($('#v-play')).getPropertyValue('--tc')]);return}
+    P.phase='sent';P.rt=now-P.yaAt+bzComp(pt);psend({t:'press',r:P.r,rt:P.rt},1);tick();vib(30);padState('sent','¡Listo!',`Tu tiempo: ${sec(P.rt)}`);spk(dome,22,['#fff','#fff3c4',getComputedStyle($('#v-play')).getPropertyValue('--tc')]);return}
   if(P.phase==='wait'){
     if(P.foul){P.phase='early';psend({t:'early',r:P.r,before:Math.max(0,P.yaAt-now)},1);animal(myAv(),1);vib([60,40,60]);padState('early','¡Te adelantaste!',`Tocaste ${sec(Math.max(0,P.yaAt-now))} antes del ¡YA! · esperen el resultado`);shake(dome);return}
     if(P.lock>now)return;P.lock=now+400;animal(myAv(),.7);vib(25);shake(dome);$('#psub').textContent='¡Todavía no! Espera la luz verde';return}
-  if(P.phase==='res'&&now<P.lateUntil){P.lateUntil=0;P.rt=now-P.yaAt;psend({t:'press',r:P.r,rt:P.rt},1);tick();vib(30);const ps=$$('#pres p');if(ps.length)ps[ps.length-1].textContent=`Tu tiempo: ${sec(P.rt)}`;return}
+  if(P.phase==='res'&&now<P.lateUntil){P.lateUntil=0;P.rt=now-P.yaAt+bzComp(pt);psend({t:'press',r:P.r,rt:P.rt},1);tick();vib(30);const ps=$$('#pres p');if(ps.length)ps[ps.length-1].textContent=`Tu tiempo: ${sec(P.rt)}`;return}
   if(P.phase==='idle'){tick();if(!RM())dome.animate([{transform:'scale(1)'},{transform:'scale(.95)'},{transform:'scale(1)'}],{duration:180})}}
 function onRes(m){try{pfRes(m)}catch(e){}if(m.r!==P.r){if(P.phase!=='idle')return;P.r=m.r}clearPT();const me=P.team,first=P.phase!=='res';if(P.phase==='go')P.lateUntil=performance.now()+1500;P.phase='res';let cls,big,txt,sub='',av=me>=0&&P.st?P.st.av[me]:null;
   if(m.kind==='foul'){const f=m.foul;if(f.team===me){cls='foul';big='¡Se adelantaron!';txt=(f.uid===P.uid?'Te adelantaste ':`${f.name} se adelantó `)+sec(f.before)+'. Le toca al otro equipo.'}
@@ -362,7 +367,7 @@ function onRes(m){try{pfRes(m)}catch(e){}if(m.r!==P.r){if(P.phase!=='idle')retur
 function showRes(cls,big,txt,sub,av){const r=$('#pres');r.className='pres '+cls;r.innerHTML=(av?avSVG(av):'')+`<b>${esc(big)}</b><p>${esc(txt)}</p>`+(sub?`<p>${esc(sub)}</p>`:'');r.hidden=false;if(!RM()){pop($('.l3-svg',r),600);r.animate([{opacity:0},{opacity:1}],{duration:250})}}
 function hideRes(){clearTimeout(P.resT);$('#pres').hidden=true}
 function onDome(e){const d=$('#dome');if(MODE!=='play'||$('#pad').hidden)return false;const r=d.getBoundingClientRect();if(!r.width)return false;return Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<=r.width/2}
-document.addEventListener('pointerdown',e=>{if(MODE!=='play'||!$('#ask').hidden||e.target.closest('button,input,a,.pbar'))return;if(!onDome(e))return;e.preventDefault();const p=$('#pad');if(P.phase==='go'||P.phase==='idle')p.classList.add('press');press(e.timeStamp)},{passive:false});
+document.addEventListener('pointerdown',e=>{if(MODE!=='play'||!$('#ask').hidden||e.target.closest('button,input,a,.pbar'))return;if(!onDome(e))return;e.preventDefault();const p=$('#pad');if(P.phase==='go'||P.phase==='idle')p.classList.add('press');press(e.timeStamp,e.pointerType)},{passive:false});
 ['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>$('#pad').classList.remove('press')));
 $('#pteams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();loadSounds();P.team=+b.dataset.t;P.spec=false;$('#v-play').classList.remove('spec');LS.set('bt-team',{code:P.code,team:P.team});psend({t:'team',team:P.team},1);tick();showPad()});
 $('#gvch').addEventListener('click',e=>$('#chteam').click());
