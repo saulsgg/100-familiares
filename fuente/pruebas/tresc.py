@@ -98,6 +98,12 @@ async def main():
         await C.click('.cre-r [data-ok="1"]'); await C.wait_for_timeout(200); await C.click('.cre-r [data-ok="1"]')
         await until(D,f"__pf.PF.nm==='{nm2}'",20000); await D.wait_for_timeout(2500)
         ok(await D.evaluate("!!__pf.PF.ach.veloz&&!!__pf.PF.ach.ladron&&__pf.PF.c.games===7&&__pf.PF.comp.r1===1"),'le volvieron sus logros y partidas (sin cobrar otra vez compensaciones viejas)')
+        # ---- un celular con versión vieja (no sabe cobrar logros) no se los lleva: el servidor se los guarda
+        tc=post('creador',{'c':CRE})['t']; vj2={'uid':'viejo'+os.urandom(3).hex(),'k':'llave-vieja-de-prueba-'+os.urandom(4).hex()}; nm3='Ant'+os.urandom(2).hex()
+        post('nombre',dict(vj2,n=nm3)); post('darlogros',{'t':tc,'n':nm3,'a':['piedad']}); post('regalo',{'t':tc,'n':nm3,'f':50})
+        r1=post('regalos',vj2); r2=post('regalos',dict(vj2,lg=1))
+        ok([x.get('f') for x in r1['g']]==[50] and [x.get('a') for x in r2['g']]==[['piedad']],'un celular viejo cobra sus fichas pero los logros se le guardan hasta que tenga la versión nueva')
+        await C.screenshot(path='resc_darlogros.png')
         # ---- avisos
         ios='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
         cI,I=await cel("localStorage.setItem('aviso-prueba','true');",user_agent=ios)
