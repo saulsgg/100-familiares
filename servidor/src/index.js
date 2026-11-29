@@ -196,9 +196,9 @@ export class Cuentas extends DurableObject {
     if (lp.until > now) return json({ e: 'bloqueado', s: Math.ceil((lp.until - now) / 1000) }, 429);
     const v = k === 'creador' ? String(b.c || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '') : String(b.pin || '');
     if (!v || v.length > 60 || await lenta(v, rec.s) !== rec.h) {
-      lp.f++; if (lp.f >= 5) { lp.f = 0; lp.until = now + 15 * 60000; }
-      lg.n++; await S.put('lp:' + k + ':' + ip, lp); await S.put('lg:' + k, lg);
-      return json({ e: 'mal', q: 5 - lp.f }, 403);
+      lp.f++; lg.n++; const lock = lp.f >= 5; if (lock) { lp.f = 0; lp.until = now + 15 * 60000; }
+      await S.put('lp:' + k + ':' + ip, lp); await S.put('lg:' + k, lg);
+      return lock ? json({ e: 'bloqueado', s: 900 }, 429) : json({ e: 'mal', q: 5 - lp.f }, 403);
     }
     await S.delete('lp:' + k + ':' + ip);
     return json({ ok: 1, t: await this.firmar(k) });
