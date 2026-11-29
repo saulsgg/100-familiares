@@ -9,7 +9,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 - **Nada de datos personales** en el repo ni en el juego: ni nombres reales, ni ciudad, ni usuarios de cuentas.
   El repo es **público**. Si una herramienta pone algo personal (por ejemplo un subdominio), avisa antes de usarlo.
 - El **PIN del anfitrión** y el **código del creador** solo los conoce el **servidor propio** (huellas lentas con sal en
-  `Cuentas`, rutas `/cuenta/anfitrion`, `/cuenta/creador` y sus `-ok`, con límite de intentos). En el repo no hay nada de
+  `Cuentas`, rutas `/cuenta/anfitrion`, `/cuenta/creador` y sus `-ok`; sin espera entre intentos —lo pidió el dueño—,
+  pero con 30 equivocados al día en total ya nadie entra ese día). En el repo no hay nada de
   ellos: nunca los escribas en ningún archivo ni commit, y **no le pidas el PIN al dueño** salvo que él quiera cambiarlo.
   Si el PIN es bueno, el servidor da una llave firmada (`vence.firma`) que el celular guarda y la pantalla le pregunta
   al servidor si vale (`admKeyOk` en `j_adm.js`; `admPost`/`ADMAPI` en `cfmq.js`).

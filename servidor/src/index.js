@@ -231,23 +231,20 @@ export class Cuentas extends DurableObject {
     await S.put('arr', kh);
     return json({ ok: 1 });
   }
-  /* revisar el PIN (o el código): 5 malos seguidos desde el mismo lugar = 15 min de espera; 30 malos al día en total =
-     nadie más entra ese día (el anfitrión que ya tenía llave sigue igual). Si está bien, regresa una llave firmada. */
+  /* revisar el PIN (o el código). Sin espera entre intentos (lo pidió el dueño), pero con 30 malos al día en total ya
+     nadie más entra ese día (el anfitrión que ya tenía llave sigue igual): así no se puede adivinar probando miles.
+     Si está bien, regresa una llave firmada. */
   async clave(k, b, req) {
     const S = this.ctx.storage, rec = await S.get('k:' + k);
     if (!rec) return json({ e: 'sinclave' }, 503);
-    const ip = (req.headers.get('x-ip') || 'x').slice(0, 60), dia = new Date().toISOString().slice(0, 10), now = Date.now();
-    const lp = (await S.get('lp:' + k + ':' + ip)) || { f: 0, until: 0 }, lg = (await S.get('lg:' + k)) || { d: dia, n: 0 };
+    const dia = new Date().toISOString().slice(0, 10), lg = (await S.get('lg:' + k)) || { d: dia, n: 0 };
     if (lg.d !== dia) { lg.d = dia; lg.n = 0; }
     if (lg.n >= 30) return json({ e: 'bloqueado', s: 3600 }, 429);
-    if (lp.until > now) return json({ e: 'bloqueado', s: Math.ceil((lp.until - now) / 1000) }, 429);
     const v = k === 'creador' ? String(b.c || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '') : String(b.pin || '');
     if (!v || v.length > 60 || await lenta(v, rec.s) !== rec.h) {
-      lp.f++; lg.n++; const lock = lp.f >= 5; if (lock) { lp.f = 0; lp.until = now + 15 * 60000; }
-      await S.put('lp:' + k + ':' + ip, lp); await S.put('lg:' + k, lg);
-      return lock ? json({ e: 'bloqueado', s: 900 }, 429) : json({ e: 'mal', q: 5 - lp.f }, 403);
+      lg.n++; await S.put('lg:' + k, lg);
+      return json({ e: 'mal', q: Math.max(0, 30 - lg.n) }, 403);
     }
-    await S.delete('lp:' + k + ':' + ip);
     return json({ ok: 1, t: await this.firmar(k) });
   }
   /* lo que el conteo de logros sabe de una cuenta (qué logros tiene y cuántas partidas jugó) */
