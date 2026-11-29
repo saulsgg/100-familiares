@@ -213,7 +213,7 @@ export class Cuentas extends DurableObject {
   }
 }
 /* huella de la llave de arranque (la llave misma no está en ningún archivo) */
-const ARRANQUE_KH = '';
+const ARRANQUE_KH = 'fd1ede1ce78755b52daf273dddc171c261fa08222b0c46988251286756d2e23b';
 /* huella lenta con sal (la misma que se usa al poner los valores nuevos) */
 async function lenta(v, s) {
   const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(v), 'PBKDF2', false, ['deriveBits']);
