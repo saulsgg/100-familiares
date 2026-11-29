@@ -821,7 +821,7 @@ $('#finphsave').addEventListener('click',async()=>{const u=$('#finphimg').src;if
 const PF=(p=>{p=p&&typeof p==='object'?p:{};p.c=p.c&&typeof p.c==='object'?p.c:{};p.ach=p.ach&&typeof p.ach==='object'?p.ach:{};p.eq=eqClean(p.eq);p.coin=Number.isFinite(p.coin)&&p.coin>0?Math.floor(p.coin):0;p.own=p.own&&typeof p.own==='object'?p.own:{};p.tp=p.tp&&typeof p.tp==='object'?p.tp:{};p.cre=p.cre?1:0;p.col=p.col&&typeof p.col==='object'?p.col:{};p.comp=p.comp&&typeof p.comp==='object'?p.comp:{};p.achr=p.achr&&typeof p.achr==='object'?p.achr:{};p.achc=p.achc&&typeof p.achc==='object'?p.achc:{};p.nm=typeof p.nm==='string'&&!nmCheck(p.nm)[0]?p.nm:'';return p})(LS.get('bt-prof',null));
 /* tu nombre es uno solo y se queda (cambiarlo cuesta fichas) */
 const NMPRICE=300;P.name=PF.nm;
-function nmSet(n,free){PF.nm=n;P.name=n;LS.set('bt-name',n);pfSave();if(MODE==='play')meSend();nmDraw();if(!$('#prof').hidden)profDraw()}
+function nmSet(n,free){PF.nm=n;P.name=n;LS.set('bt-name',n);pfSave();later(2500,nubeAuto);if(MODE==='play')meSend();nmDraw();if(!$('#prof').hidden)profDraw()}
 function nmDraw(){const f=!!PF.nm;$('#nmfix').hidden=!f;$('#pname').hidden=f;$('#pnamel').hidden=f;if(f)$('#nmfixn').textContent=PF.nm}
 nmDraw();
 let SEEN=(a=>Array.isArray(a)?a.filter(x=>typeof x==='string').slice(-500):[])(LS.get('bt-seen',[]));
@@ -882,7 +882,7 @@ function unlHide(){const box=$('#unl');if(box.hidden)return;clearTimeout(box._t)
 $('#unl').addEventListener('click',unlHide);
 /* ===== hoja "Mi perfil" ===== */
 function profOpen(){profDraw();$('#prof').hidden=false;if(!RM())$('.prof-in').animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1)'})}
-function profDraw(){const c=PF.c,got=Object.keys(PF.ach).filter(k=>LGM[k]),rm=pfRmax();
+function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=!PF.cre;if(PF.cre)creRes()}}const c=PF.c,got=Object.keys(PF.ach).filter(k=>LGM[k]),rm=pfRmax();
   $('#profav').innerHTML=avSVG(myAvF());$('#profav').className='prof-av'+auraCls(PF.eq.a);$('#proft').textContent=PF.nm||'Tú';$('#nmchg').textContent=PF.nm?`✏️ Cambiar mi nombre · ${NMPRICE} 🪙`:'✏️ Ponerme nombre (gratis)';$('#proftt').textContent=PF.eq.t?'«'+lgTitle(PF.eq.t)+'»':'Sin título';$('#proftt').className=PF.eq.t?titCls(PF.eq.t).trim():'';
   const st=[['🎮','Partidas',c.games||0],['🏆','Ganadas',c.wins||0],['🔔','Botones ganados',c.bz||0],['🎯','Atinadas',c.hits||0],['⭐','La #1',c.ones||0],['🕵️','Robos',c.steals||0],['⚡','Mejor tiempo',PF.best!=null?(PF.best/1000).toFixed(2)+' s':'—'],['🔥','Racha',(c.streak||0)+' (máx. '+(c.streakMax||0)+')']];
   $('#profst').innerHTML=st.map(([i,n,v])=>`<div><span>${i}</span><b>${esc(String(v))}</b><small>${n}</small></div>`).join('');
@@ -1075,7 +1075,7 @@ coinDraw();
     if(r.e==='red'||r.e==='sinclave'){toast(r.e==='red'?'Sin conexión con el servidor: intenta otra vez.':'Todavía no está listo.');$('#creok').disabled=false;return}
     if(r.e==='bloqueado'){LS.set('cre-until',Date.now()+(r.s||60)*1000);toast('Muchos intentos. Espera un rato.');d.remove();return}
     if(!r.ok){const f=(LS.get('cre-fails',0)||0)+1;LS.set('cre-fails',f);if(f>=3){LS.set('cre-fails',0);LS.set('cre-until',Date.now()+60000);toast('Código incorrecto. Espera un minuto.')}else toast('Ese no es.');d.remove();return}LS.set('cre-fails',0);
-    d.remove();PF.cre=1;Object.assign(PF.eq,{t:'tp_creador',a:'cr',w:'creador',h:'creador',fo:'fo_creador',bu:'bu_creador',ce:'ce_creador'});PF.eq=eqClean(PF.eq);pfSave();profDraw();try{drawMe()}catch(e){}if(MODE==='play')meSend();
+    d.remove();if(admKeyFmt(r.t))LS.set('cre-t',r.t);PF.cre=1;Object.assign(PF.eq,{t:'tp_creador',a:'cr',w:'creador',h:'creador',fo:'fo_creador',bu:'bu_creador',ce:'ce_creador'});PF.eq=eqClean(PF.eq);pfSave();profDraw();try{drawMe()}catch(e){}if(MODE==='play')meSend();
     UNQ.push({id:'cre',r:6,ic:'👑',lab:'¡Solo para el creador!',n:'El Creador',d:'Hiciste este juego (con ayuda de Claude)',x:'Título, aura, letras, caballo, fondo, burbuja y celebración del creador'});unlNext();later(400,()=>celebFx('ce_creador',$('#profav')))};
   $('#creok').addEventListener('click',go);$('#crepin').addEventListener('keydown',e=>{if(e.key==='Enter')go()})})}
 window.__shop={PF,coinAdd,shopDraw,bkMake,bkRead,COIN};
@@ -1150,5 +1150,67 @@ async function rarSync(force){if(!RARAPI||(!force&&Date.now()-RART<10*60000))ret
 /* con el perfil en varios aparatos se espera a que se junte (para no cobrar la compensación dos veces) */
 later(PSY?12000:1500,()=>{try{pfRar()}catch(e){}});later(PSY?13000:6000,()=>rarSync(1));
 window.__rar={rarSync,pfRar,get RADJ(){return RADJ}};
+/* ===================== COPIA EN LA NUBE PARA TODOS (cifrada) =====================
+   Cada perfil con nombre se guarda solo en la nube, cifrado con un código que solo conocen sus aparatos. El servidor
+   guarda ese código en la cuenta para devolverlo si se aprueba un rescate (o al entrar con nombre + PIN). */
+async function nubeAuto(){if(!CFAPI||!PF.nm)return;try{if(!PSY){psNew(nubeCode(),PF,P.av,true);await psStart(PSHOOK)}
+  if(PSY&&PSY.m&&LS.get('bt-nubeok','')!==PSY.m){const r=await accPost('nube',{m:PSY.m});if(r.ok)LS.set('bt-nubeok',PSY.m)}}catch(e){}}
+later(9000,nubeAuto);
+/* que el navegador no borre los datos del juego (donde se pueda, sobre todo con la app instalada) */
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()}).catch(()=>{})}catch(e){}
+/* ===================== RESCATE: perdí mi perfil y el creador me lo devuelve ===================== */
+$('#rescb').addEventListener('click',()=>{if(!CFAPI){toast('Esto necesita el servidor del juego.');return}const b=$('#rescbox');b.hidden=false;
+  b.innerHTML=`<form id="rescf" autocomplete="off"><input id="rescn" maxlength="14" placeholder="Tu nombre de antes"><button class="ghost sm" type="submit">Pedir rescate</button></form><small>El creador del juego lo tiene que aprobar desde su celular: díselo en persona.</small><p class="err" id="rescerr"></p>`;
+  $('#rescf').addEventListener('submit',async e=>{e.preventDefault();const n=$('#rescn').value.trim();if(n.length<2){$('#rescerr').textContent='Escribe tu nombre de antes.';return}
+    const r=await accPost('rescate',{n,d:devName()});
+    if(!r.ok){$('#rescerr').textContent=r.e==='nadie'?'No hay nadie con ese nombre.':r.e==='mismo'?'Ese nombre ya es tuyo en este aparato.':r.e==='red'?'Sin internet, intenta otra vez.':'No se pudo pedir.';return}
+    LS.set('bt-resc',{r:r.r,t:Date.now()});rescWait(r.r)})});
+function rescWait(r){const b=$('#rescbox');b.hidden=false;b.innerHTML='<p>🛟 Listo. Ahora pídele al creador que apruebe tu rescate desde su celular; aquí te llega solo (puedes dejar el juego abierto).</p>';
+  if(rescWait.on===r)return;rescWait.on=r;
+  const poll=async()=>{let q;try{q=await (await fetch(CFAPI+'/cuenta/rescate-estado?r='+encodeURIComponent(r))).json()}catch(e){later(5000,poll);return}
+    if(q.espera){later(4000,poll);return}rescWait.on=null;LS.set('bt-resc',null);
+    if(!q.ok){b.innerHTML='<p>Ese rescate ya no está (se venció o no lo aprobaron). Puedes pedirlo otra vez.</p>';return}
+    rescApply(q);b.innerHTML='<p>✔ ¡Recuperaste tu perfil!</p>'};poll()}
+function rescApply(q){LS.set('bt-uid',q.uid);P.uid=q.uid;ACC.k=q.k;ACC.nm=q.n;LS.set('bt-acct',ACC);LS.set('bt-nubeok','');
+  /* sin copia en la nube: vuelven los logros y las partidas que sabe el conteo (con copia, vuelve todo de la nube) */
+  if(!q.m){(Array.isArray(q.a)?q.a:[]).forEach(id=>{if(LGM[id]&&!PF.ach[id])PF.ach[id]=Date.now()});if(q.g>0){PF.c.games=Math.max(PF.c.games||0,q.g|0);PF.comp.r1=1/* esa compensación vieja ya se la habían dado */}}
+  PF.nm=q.n;P.name=q.n;LS.set('bt-name',q.n);pfSave();nmDraw();if(q.f>0)coinAdd(q.f);
+  if(q.m)try{psLink(q.m)}catch(e){}
+  later(1500,()=>{try{pfRar()}catch(e){}pfCheck();nubeAuto()});
+  UNQ.push({id:'resc',r:4,ic:'🛟',lab:'¡Rescate!',n:'Recuperaste tu perfil',d:q.m?'Se trajo todo lo que tenías guardado en la nube.':'Se trajeron tus logros y tus partidas.',x:q.f>0?`+${q.f} 🪙 que te devolvió el creador`:'¡Bienvenido de vuelta!'});unlNext();
+  if(!$('#prof').hidden)profDraw()}
+later(4000,()=>{const x=LS.get('bt-resc',null);if(x&&x.r&&Date.now()-x.t<864e5)rescWait(x.r)});
+/* ===================== PANEL DEL CREADOR: rescates y fichas de vuelta ===================== */
+async function creRes(){const box=$('#crepl');if(!box||!PF.cre)return;const t=LS.get('cre-t','');
+  if(!admKeyFmt(t)){box.innerHTML=`<form id="cretf" autocomplete="off"><input id="cretc" type="password" maxlength="40" placeholder="Código del creador" autocomplete="off"><button class="ghost sm" type="submit">Ver rescates</button></form><small>Pon tu código una vez en este aparato.</small>`;
+    $('#cretf').addEventListener('submit',async e=>{e.preventDefault();const r=await admPost('creador',{c:$('#cretc').value});if(r.ok&&admKeyFmt(r.t)){LS.set('cre-t',r.t);creRes()}else toast(r.e==='bloqueado'?'Muchos intentos: espera un rato.':r.e==='red'?'Sin conexión con el servidor.':'Ese no es.')});return}
+  const r=await admPost('rescates',{t});if(r.e==='auth'){LS.set('cre-t','');creRes();return}if(!r.q){box.innerHTML='<p>Sin conexión con el servidor.</p>';return}
+  box.innerHTML=r.q.length?r.q.map(x=>`<div class="cre-r" data-r="${esc(x.r)}"><b>🛟 ${esc(x.n)}</b><small>${esc(x.d)} · hace ${Math.max(1,Math.round((Date.now()-x.t)/60000))} min · ${x.nube?'☁️ tiene copia en la nube: vuelve todo':`sin copia en la nube: vuelven ${x.logros} logros y ${x.partidas} partidas (las fichas y compras no se guardaban)`}</small><label>Fichas para devolverle <input type="number" min="0" max="5000" step="10" value="0" class="cre-f" inputmode="numeric"></label><div><button type="button" class="ghost sm" data-ok="1">✅ Aprobar</button><button type="button" class="ghost sm" data-ok="0">❌ Rechazar</button></div></div>`).join(''):'<p>No hay rescates pendientes.</p>'}
+document.addEventListener('click',async e=>{const b=e.target.closest('.cre-r [data-ok]');if(!b)return;const d=b.closest('.cre-r');
+  if(b.dataset.sure!=='1'){$$('[data-ok]',d).forEach(x=>{x.dataset.sure='';x.classList.remove('sure')});b.dataset.sure='1';b.classList.add('sure');b.textContent=b.dataset.ok==='1'?'¿Seguro? Toca otra vez':'¿Rechazar? Toca otra vez';return}
+  const si=b.dataset.ok==='1',f=Math.max(0,Math.min(5000,Math.floor(+$('.cre-f',d).value||0)));b.disabled=true;
+  const r=await admPost('rescate-ok',{t:LS.get('cre-t',''),r:d.dataset.r,si:si?1:0,f});
+  toast(r.ok?(si?`✅ Aprobado${f?` con ${f} 🪙`:''}: en unos segundos le llega a su celular`:'Rescate rechazado'):'No se pudo, intenta otra vez');creRes()});
+setInterval(()=>{if(PF.cre&&!$('#prof').hidden&&!$('#crep').hidden&&!document.activeElement.closest('#crepl'))creRes()},15000);
+/* ===================== AVISOS: modo incógnito y iPhone =====================
+   En incógnito todo se borra al cerrar la pestaña; en iPhone, Safari borra lo de las páginas que no abres en unos días.
+   Lo seguro es instalar la app (agregar el juego a la pantalla de inicio). */
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const esApp=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+async function esIncognito(){try{
+  /* Safari (y Firefox) en privado no dejan usar este almacén */
+  if(navigator.storage&&navigator.storage.getDirectory){try{await navigator.storage.getDirectory()}catch(e){if(/unknown transient|security|insecure|private/i.test(String(e&&e.message||e)))return true}}
+  /* Chrome en incógnito da muy poquito espacio */
+  if(/Chrome|CriOS|Edg/.test(navigator.userAgent)&&navigator.storage&&navigator.storage.estimate){const q=(await navigator.storage.estimate()).quota||0,lim=(performance.memory&&performance.memory.jsHeapSizeLimit)||1073741824;if(q>0&&q<lim*2)return true}
+  if(!window.indexedDB)return true}catch(e){}return false}
+const comoInstalar=()=>isIOS?'En Safari toca Compartir ⬆️ y luego «Agregar a inicio».':'En Chrome toca el menú ⋮ y luego «Instalar app» (o «Agregar a la pantalla principal»).';
+function aviso(k,html){if($('#aviso'))return;const d=document.createElement('div');d.id='aviso';d.className='aviso aviso-'+k;d.setAttribute('role','status');
+  d.innerHTML=`<p>${html}</p><small>${esc(comoInstalar())}</small><button type="button" class="ghost sm" id="avisox">Ya entendí</button>`;document.body.appendChild(d);
+  $('#avisox').addEventListener('click',()=>{d.remove();if(k==='ios')LS.set('aviso-ios',Date.now())})}
+async function avisos(){if(esApp())return;if(LOCAL&&!LS.get('aviso-prueba',false))return;
+  if(await esIncognito()){aviso('inc','🕶️ <b>Estás en modo incógnito:</b> al cerrar la pestaña se borran tus fichas, logros y compras. Instala la app (o ábrelo en una pestaña normal) para no perder nada.');return}
+  if(isIOS&&Date.now()-(LS.get('aviso-ios',0)||0)>3*864e5)aviso('ios','📲 <b>En iPhone, Safari borra los datos de las páginas que no abres en unos días.</b> Agrega el juego a tu pantalla de inicio para no perder tus cosas.')}
+later(2500,avisos);
+window.__resc={nubeAuto,creRes,esIncognito,get PSY(){return PSY}};
 window.__bt={H,P,WP,UPD,updCheck,AD};
 }

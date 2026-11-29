@@ -641,3 +641,9 @@ svg.l3-svg,.prof-av svg,.myav svg,.av svg{clip-path:circle(50% at 50% 50%)}
 .prof-pasos li.go{background:rgba(255,210,63,.12);box-shadow:inset 3px 0 0 #ffd23f}.prof-pasos li.go b{display:block;font-size:12.5px;color:#ffd76a}.prof-pasos li.go small{display:block;margin-top:2px;color:#fff;opacity:.9}
 /* la hoja de animalitos se abre desde «Mi perfil»: tiene que quedar encima de él */
 #avsheet{z-index:68}
+/* v60: rescate, panel del creador y avisos (provisional, se rediseña en el punto 4) */
+.cre-r{display:grid;gap:6px;padding:10px;margin:6px 0;border-radius:12px;background:rgba(255,255,255,.06)}
+.cre-r small{color:var(--mute);font-size:12px;line-height:1.35}.cre-r label{font-size:13px}.cre-r input{width:90px;margin-left:6px}
+.cre-r div{display:flex;gap:8px;flex-wrap:wrap}.cre-r .sure{background:#ffd23f;color:#3a1a00}
+.aviso{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:64;display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:#1d2470;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.5),inset 0 0 0 2px #ffd23f;font-size:14px;line-height:1.35}
+.aviso p{margin:0}.aviso small{color:#cfd3ff}.aviso button{justify-self:end}.aviso-inc{box-shadow:0 8px 30px rgba(0,0,0,.5),inset 0 0 0 2px #ff5c9a}
