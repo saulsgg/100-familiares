@@ -9,4 +9,5 @@ for t in tj ta tb1 tc tm ts tv tw tq tx tfin tcmd tlag tsync tsp trace tsave3 ts
 done
 out=$(timeout 300 python3 thud.py celulares 2>&1 | grep -v proxy); bad=$(echo "$out" | grep -E "NO PASÓ|Traceback|errores \[[^]]" | head -3); if [ -n "$bad" ]; then echo "== thud-cel: FALLA"; echo "$bad"; else echo "== thud-cel: ok"; fi
 out=$(timeout 300 python3 tapp.py 2>&1 | grep -v proxy); bad=$(echo "$out" | grep -iE "NO PASÓ|Traceback|FALLA|errores \[[^]]" | head -3); if [ -n "$bad" ]; then echo "== tapp: FALLA"; echo "$bad"; else echo "== tapp: ok"; fi
+V=$(grep -o "botones-v[0-9]*" ../../sw.js | head -1); if [ "$(cat ../../version.txt)" = "$V" ]; then echo "== version.txt: ok"; else echo "== version.txt: FALLA (dice $(cat ../../version.txt), debe decir $V)"; fi
 echo FIN

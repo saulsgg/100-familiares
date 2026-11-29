@@ -63,8 +63,10 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
    - Todas (~60 min): `fuente/pruebas/correr_todas.sh`.
    - Las de servidor propio (`tacc`, `tcf`, `tcf2`, `trar`): `cd servidor && npx wrangler dev --port 8787` y las pruebas
      ponen `localStorage cf-local=1`. Sin `cf-local` las pruebas no mandan el conteo de logros al servidor de verdad.
-4. Publica: sube la versión en `sw.js` (`const V='botones-vNN'`) y agrega la novedad arriba en `news.js`
-   (`NEWS[0].v` debe ser igual a esa versión). Commit con el autor de arriba y push a `main`. GitHub Pages publica solo.
+4. Publica: sube la versión en `sw.js` (`const V='botones-vNN'`), en `version.js` y en `version.txt` (sin salto de línea), y
+   agrega la novedad arriba en `news.js` (`NEWS[0].v` debe ser igual a esa versión). **Antes de publicar revisa que
+   `version.txt` diga la versión real**: si se sube otra cosa (como el `botones-prueba` de las pruebas), los celulares
+   se recargan solos sin parar. Commit con el autor de arriba y push a `main`. GitHub Pages publica solo.
 
 ## Lo que sigue (lo pidió el dueño, en este orden: primero lo que molesta, al final lo estético)
 1. **Logros, rarezas y cosméticos**
