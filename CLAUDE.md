@@ -8,11 +8,19 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 - **Avisa antes de trabajos grandes** (más de ~1 hora o ~1M de tokens) para que aproveche el tiempo en otra cosa.
 - **Nada de datos personales** en el repo ni en el juego: ni nombres reales, ni ciudad, ni usuarios de cuentas.
   El repo es **público**. Si una herramienta pone algo personal (por ejemplo un subdominio), avisa antes de usarlo.
-- El **PIN del anfitrión** y el **código del creador** solo existen como hash (`ADM_KH` en `fuente/juego/j_adm.js`,
-  `CRE_KH` en `app.js`). Nunca los escribas en claro en ningún archivo (tampoco en las pruebas) y **no le pidas el PIN al dueño**.
-  Las pruebas usan un PIN y un código **inventados** (`fuente/pruebas/pinprueba.py`): al abrir el navegador de prueba,
-  Playwright cambia `ADM_KH` y `CRE_KH` por las huellas de prueba cuando carga `app.js` y `juego.html`. Los archivos del
-  repo no se tocan: el juego publicado sigue aceptando solo el PIN real.
+- El **PIN del anfitrión** y el **código del creador** solo los conoce el **servidor propio** (huellas lentas con sal en
+  `Cuentas`, rutas `/cuenta/anfitrion`, `/cuenta/creador` y sus `-ok`, con límite de intentos). En el repo no hay nada de
+  ellos: nunca los escribas en ningún archivo ni commit, y **no le pidas el PIN al dueño** salvo que él quiera cambiarlo.
+  Si el PIN es bueno, el servidor da una llave firmada (`vence.firma`) que el celular guarda y la pantalla le pregunta
+  al servidor si vale (`admKeyOk` en `j_adm.js`; `admPost`/`ADMAPI` en `cfmq.js`).
+  - Las pruebas usan un PIN y un código **inventados** (`fuente/pruebas/pinprueba.py`): en sus navegadores contesta
+    por el servidor de prueba (sí con esos valores, no con otros). `tpin` sí usa el servidor de prueba (`REAL=True`).
+  - **Cambiar el PIN o el código** (solo si el dueño lo pide y te da los valores en el chat): genera una llave de
+    arranque **aleatoria** (no la guardes en el repo), pon `sha256('arranque|'+llave)` en `ARRANQUE_KH`
+    (`servidor/src/index.js`), publica (con permiso) y llama `POST /cuenta/arranque` con
+    `{b:llave, adm:{s,h}, cre:{s,h}}`, donde `h = PBKDF2-SHA256(valor, s, 10000)` y `s` es una sal al azar (el código del
+    creador va en minúsculas, sin acentos ni nada que no sea letra o número). Cada llave sirve una sola vez y al usarla
+    las llaves de anfitrión de antes dejan de servir.
 - **Commits**: autor `100 Familiares <saulsgg@users.noreply.github.com>`, mensaje corto en español,
   **sin** líneas `Co-Authored-By` ni menciones de IA.
   `git -c user.name="100 Familiares" -c user.email="saulsgg@users.noreply.github.com" commit -m "vNN: …"`
@@ -61,12 +69,15 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      Las pruebas nuevas deben empezar igual.
      Falla si imprime `NO PASÓ`, `MAL`, `Traceback` o `errores [...]` con algo dentro.
    - Todas (~60 min): `fuente/pruebas/correr_todas.sh`.
-   - Las de servidor propio (`tacc`, `tcf`, `tcf2`, `trar`): `cd servidor && npx wrangler dev --port 8787` y las pruebas
-     ponen `localStorage cf-local=1`. Sin `cf-local` las pruebas no mandan el conteo de logros al servidor de verdad.
+   - Las de servidor propio (`tacc`, `tcf`, `tcf2`, `trar`, `tgrp`, `tpin`), con datos limpios:
+     `cd servidor && rm -rf .wrangler/state && npx wrangler dev --port 8787 --var ARRANQUE_KH:<la huella que imprime tpin>`;
+     las pruebas ponen `localStorage cf-local=1`. Sin `cf-local` las pruebas no mandan el conteo de logros al servidor de verdad.
 4. Publica: sube la versión en `sw.js` (`const V='botones-vNN'`), en `version.js` y en `version.txt` (sin salto de línea), y
    agrega la novedad arriba en `news.js` (`NEWS[0].v` debe ser igual a esa versión). **Antes de publicar revisa que
    `version.txt` diga la versión real**: si se sube otra cosa (como el `botones-prueba` de las pruebas), los celulares
    se recargan solos sin parar. Commit con el autor de arriba y push a `main`. GitHub Pages publica solo.
+   Si la rama de trabajo trae commits con mensajes automáticos (por ejemplo «Merge … into claude/…»), no adelantes `main`
+   a la rama: copia encima de `main` solo los commits nuevos (cherry-pick) para que no llegue ninguna mención de IA.
 
 ## Lo que sigue (lo pidió el dueño, en este orden: primero lo que molesta, al final lo estético)
 1. **Logros, rarezas y cosméticos**
@@ -80,11 +91,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
    - Icono mítico de un **ayudante travieso original** (inspirado en el estilo de los Minions, sin parecerse).
    - Skin de caballo «Daitaku Helios» (colores parecidos a la del anime, diseño propio) que se gana con un **acertijo de
      3 pasos** con pistas, explicado en su logro.
-   - **Justo después de la entrega 2 (v55): PIN al servidor propio** (lo pidió el dueño). Pasar la revisión del PIN del
-     anfitrión y del código del creador al servidor propio (`Cuentas`), con límite de intentos; quitar `ADM_KH` y `CRE_KH`
-     del repo y ponerles valores nuevos que el dueño da **en el chat** (nunca escribirlos en archivos ni en commits; en el
-     servidor solo su huella lenta con sal). Hoy el PIN es de 4 números y su huella es pública: se puede adivinar. El
-     código del creador viejo quedó en el historial de git (estaba en `tcre.py` hasta la v53). Adaptar `pinprueba.py`.
+   - **v56: PIN al servidor propio** (lo pidió el dueño): ya está en el código (ver «Reglas del dueño»). Falta publicarlo
+     y hacer el arranque con los valores nuevos que el dueño da en el chat. El PIN y el código viejos quedaron en el
+     historial de git (huellas públicas y el código en `tcre.py` hasta la v53): por eso van valores nuevos.
 2. **Modo «Cara a cara como en la tele»** (opción en Ajustes): pasa uno de cada equipo (rotando), toca el botón, el primero
    contesta; si no es la #1 contesta el otro; gana el control quien tenga la respuesta más alta; si ninguno atina, pasan los
    siguientes dos. Además, compensar el retraso de red en el botón (quien juega desde la pantalla siempre gana).
