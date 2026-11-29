@@ -27,6 +27,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 - **Nada de personajes con dueño** (Minion, Godzilla, personajes de anime, etc.): solo diseños **originales inspirados**,
   que no se confundan con el original. Un caballo real de carreras (p. ej. Daitaku Helios) sí puede dar nombre a una skin,
   pero sin copiar el diseño del personaje de Umamusume.
+- **Arte provisional (regla del dueño):** por ahora no se pule lo visual. En todo lo nuevo, lo importante es que
+  **funcione bien**; si algo necesita un dibujo, haz uno sencillo y provisional y anótalo abajo en «Pendiente para el
+  rediseño». Todo lo visual se rediseña al final, en el punto 4. No le mandes muestras ni ajustes de arte hasta entonces.
 - El juego tiene que seguir funcionando en teles viejas (LG con Chrome 79): nada de sintaxis/APIs nuevas sin respaldo
   (`fuente/juego/errbox.js` trae los parches) y el modo ligero (`lite.css`) apaga animaciones pesadas.
 
@@ -102,3 +105,13 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
    ruleta y **carrera de caballos** rehechos (aura como estela, galope, foto final); auras secretas y míticas mucho más
    trabajadas; **todos los animales** rediseñados (mandar 3 estilos de muestra con 4 animales cada uno para escoger).
 5. Conexión: si alguien sigue viendo mucho ping, revisar con el registro de red de la sala (tocar el estado de conexión).
+
+## Pendiente para el rediseño (punto 4)
+Dibujos provisionales que se rehacen bien al final (funcionan, pero el arte es sencillo):
+- **Kaiju del set de temporada** (`aus-kaiju`, letras `kaiju`, `bu_kaiju`, `ce_kaiju` y el animalito secreto `kaiju`):
+  el dueño mandó como referencia un kaiju rechoncho y simpático, de escamas oscuras, con espinas de cristal que brillan
+  y la panza clara. Esa imagen se parece a **Godzilla** (personaje con dueño): tomar solo la idea general (kaiju
+  rechoncho y tierno con espinas de cristal que brillan) y hacerlo **original** — otros colores (nada de negro con
+  espinas azules y panza crema), otra forma de espinas y de cara — para que no se confunda.
+- **Chispita** (animalito mítico del logro «Travieso»): ayudante travieso original, sin parecerse a los Minions.
+- **Caballo «Daitaku Helios»**: colores parecidos a los de la corredora del anime, diseño propio (sin copiar el personaje).
