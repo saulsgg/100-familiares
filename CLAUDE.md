@@ -91,9 +91,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
    - Icono mítico de un **ayudante travieso original** (inspirado en el estilo de los Minions, sin parecerse).
    - Skin de caballo «Daitaku Helios» (colores parecidos a la del anime, diseño propio) que se gana con un **acertijo de
      3 pasos** con pistas, explicado en su logro.
-   - **v56: PIN al servidor propio** (lo pidió el dueño): ya está en el código (ver «Reglas del dueño»). Falta publicarlo
-     y hacer el arranque con los valores nuevos que el dueño da en el chat. El PIN y el código viejos quedaron en el
-     historial de git (huellas públicas y el código en `tcre.py` hasta la v53): por eso van valores nuevos.
+   - ✅ v56: el PIN del anfitrión y el código del creador los revisa el servidor propio (ver «Reglas del dueño»); ya
+     tienen valores nuevos (los viejos quedaron en el historial de git y ya no sirven).
 2. **Modo «Cara a cara como en la tele»** (opción en Ajustes): pasa uno de cada equipo (rotando), toca el botón, el primero
    contesta; si no es la #1 contesta el otro; gana el control quien tenga la respuesta más alta; si ninguno atina, pasan los
    siguientes dos. Además, compensar el retraso de red en el botón (quien juega desde la pantalla siempre gana).

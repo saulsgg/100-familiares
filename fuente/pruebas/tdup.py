@@ -17,7 +17,7 @@ async def main():
         # mismo celular: la app instalada y Chrome comparten el mismo almacenamiento → mismo uid
         c=await b.new_context(viewport={'width':390,'height':844},has_touch=True)
         A=await c.new_page(); A.on('pageerror',lambda e:errs.append('app '+str(e)))
-        await A.goto('http://'+link); await A.fill('#pname','amogus'); await A.click('#joinf .big'); await until(A,'!document.querySelector("#pick").hidden',15000); await A.click('#pteams [data-t="0"]')
+        await A.goto('http://'+link); await A.fill('#pname','Pirulo'); await A.click('#joinf .big'); await until(A,'!document.querySelector("#pick").hidden',15000); await A.click('#pteams [data-t="0"]')
         await g.wait_for_timeout(2500)
         B=await c.new_page(); B.on('pageerror',lambda e:errs.append('web '+str(e)))
         await B.goto('http://'+link); await B.wait_for_timeout(400); await B.click('#joinf .big'); await g.wait_for_timeout(4000)
