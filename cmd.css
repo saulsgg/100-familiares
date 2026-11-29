@@ -235,3 +235,9 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .lite .chat-m .bub.bu-arcoiris p,.lite .shop-bu.bu-arcoiris p{animation:none}
 .aus-oceano{box-shadow:0 0 0 3px #1e9bff,0 0 12px #3fd0ff;animation:ausOce 2.6s ease-in-out infinite}.aus-oceano::after{content:'🌊';position:absolute;right:-6px;top:-8px;font-size:15px;line-height:1;pointer-events:none}@keyframes ausOce{50%{box-shadow:0 0 0 3px #3fe0cc,0 0 18px #1e9bff}}
 .aus-sombra{box-shadow:0 0 0 3px #2a1f3d,0 0 14px #5b3c88,0 0 26px rgba(20,10,40,.8);animation:ausSom 3s ease-in-out infinite}@keyframes ausSom{50%{box-shadow:0 0 0 3px #4a3570,0 0 20px #2a1f3d,0 0 34px rgba(91,60,136,.7)}}
+/* letras que dan los logros (oro: mítico · rayo: secreto), en la pantalla y en la muestra del celular */
+.j-say.w-oro #saytx .l2-c,.wrp.w-oro .l2-c{color:#ffe27a;text-shadow:0 0 8px #ffb020,0 0 18px #ff8a00}
+.j-say.w-oro #saytx,.wrp.w-oro b{filter:drop-shadow(0 0 6px rgba(255,190,40,.7))}
+.j-say.w-rayo #saytx .l2-c,.wrp.w-rayo .l2-c{color:#ffd0d8;text-shadow:0 0 6px #ff2b4d,0 0 16px #b3122e;animation:wrRayo 1.6s steps(1) infinite}
+@keyframes wrRayo{0%,80%,88%{filter:none}84%,92%{filter:brightness(2.2)}}
+.lite .j-say.w-rayo #saytx .l2-c,.lite .wrp.w-rayo .l2-c{animation:none}

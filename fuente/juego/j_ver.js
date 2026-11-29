@@ -45,7 +45,7 @@ function saySync(s,v){const t=v.ph==='steal'?1-v.ctl:Math.max(0,v.ctl);
   if(!s){if(VSAY)later(300,()=>{if(!VSAY)hideSay()});VSAY=null;return}
   const p=VSAY||{},team=/^(los|las)\s/i.test(s.who);
   if(s.cls==='typing'){if(p.cls!=='typing'||$('#say').hidden)showSay(t,s.who,team?'están pensando':'está escribiendo',v.q);else $('#sayn').textContent=s.who;sayTyping(s.w||'')}
-  else if(s.cls==='said'){if($('#say').hidden)showSay(t,s.who,'contestó:',v.q);if(p.cls!=='said'||p.txt!==s.txt){$('#say').classList.remove('typing');$('#sayn').textContent=s.who;$('#sayst').textContent='contestó:';flapText($('#saytx'),s.txt)}}
+  else if(s.cls==='said'){if($('#say').hidden)showSay(t,s.who,'contestó:',v.q);if(p.cls!=='said'||p.txt!==s.txt){$('#say').classList.remove('typing');$('#sayn').textContent=s.who;$('#sayst').textContent='contestó:';const w=typeof s.wr==='string'?s.wr:'';$('#saytx').removeAttribute('data-win');if(w&&WRIN[w]&&!RM()&&!wrLite()){$('#saytx').innerHTML=cellsHTML(s.txt);wrIn($('#saytx'),w,flapSnd)}else flapText($('#saytx'),s.txt)}}
   else if(p.cls!==s.cls){if($('#say').hidden)showSay(t,s.who,'',v.q);if(p.cls!=='said'&&s.txt)$('#saytx').innerHTML=cellsHTML(s.txt);$('#sayn').textContent=s.who;sayState(s.cls,SAYTXT[s.cls]||'');
     if(s.cls==='miss'){$('#say').classList.add('grace');if(!RM())$('#saybar i').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:3200,easing:'linear'})}}
   if(s.av&&AVM[s.av]&&$('#sayav').dataset.av!==s.av){$('#sayav').innerHTML=avSVG(s.av);$('#sayav').dataset.av=s.av}

@@ -890,14 +890,14 @@ function profDraw(){const c=PF.c,got=Object.keys(PF.ach).filter(k=>LGM[k]),rm=pf
   const grp=(k,g,lab,none,ex,more)=>{more=more||'';const L=mine(k),E=(PF.cre&&ex?chip(g,ex[0],ex[1],PF.eq[g]===ex[0],'#ffd23f'):'')+more;return `<div><small>${lab}</small>${L.length||E?`<div class="prof-chips">${chip(g,'',none,!PF.eq[g])}${E}${L.map(x=>chip(g,x.id,esc(x.n.replace(/^(Piel|Fondo|Burbuja|Celebración:?) (de )?/i,'').replace(/^./,c=>c.toUpperCase())),PF.eq[g]===x.id,sc(x))).join('')}</div>${org(g)}`:'<em>Cómpralos en la <button type="button" class="lnk" data-shop="1">🛒 tiendita</button></em>'}</div>`};
   $('#profeq').innerHTML=`<div><small>Título</small><div class="prof-chips">${tit}</div>${org('t')}</div><div><small>Aura</small><div class="prof-chips">${aur}</div>${org('a')}</div>`+
     grp('sk','sk','Piel de tu animalito','Normal')+grp('ac','ac','Accesorio','Ninguno')+grp('fo','fo','Fondo','Normal',['fo_creador','👑 Del creador'])+
-    `<div><small>Caballo de carrera</small><div class="prof-chips">${hor}</div>${org('h')}${rm<4?'<em>Se desbloquean con logros legendarios o mejores (o en la tiendita)</em>':''}</div><div><small>Letras de tus respuestas</small><div class="prof-chips">${wri}</div>${org('w')}${rm<4?'<em>Se desbloquean con logros legendarios o mejores (o en la tiendita)</em>':''}</div>`+
+    `<div><small>Caballo de carrera</small><div class="prof-chips">${hor}</div>${org('h')}${rm<4?'<em>Se desbloquean con logros legendarios o mejores (o en la tiendita)</em>':''}</div><div><small>Letras de tus respuestas</small><div class="prof-chips">${wri}</div>${PF.eq.w?`<div class="prof-wrp">${wrPrev(PF.eq.w)}</div>`:''}${org('w')}${rm<4?'<em>Se desbloquean con logros legendarios o mejores (o en la tiendita)</em>':''}</div>`+
     grp('bu','bu','Burbuja del chat','Normal',['bu_creador','👑 Del creador'],lgc('bu','bu_lg'))+grp('ce','ce','Celebración al ganar el botón','Ninguna',['ce_creador','👑 Del creador']);
   $('#profn').textContent=`${got.length} de ${LOGROS.length}`;
   $('#proflg').innerHTML=(PF.cre?'<div class="prof-rg prof-cre" style="--rc:#ffd23f"><h4>Creador</h4><div class="prof-lg ok"><span class="prof-li">👑</span><div><b class="tit-cre">El Creador</b><small>Hiciste este juego (con ayuda de Claude). Solo existe uno.</small></div></div></div>':'')+RAR.map((R0,i)=>{const L=LOGROS.filter(l=>lgR(l.id)===i);if(!L.length)return'';return `<div class="prof-rg" style="--rc:${R0.c}"><h4>${R0.n} <span class="prof-rgn">${L.length}</span></h4>`+L.map(l=>{const ok=!!PF.ach[l.id],sec=i===6&&!ok,v=l.k==='streak'?(c.streakMax||0):(c[l.k]||0),kr=ok?lgKept(PF,l.id):i;
     return `<div class="prof-lg${ok?' ok':''}${sec?' sec':''}"><span class="prof-li">${ok?UNIC[kr]:sec?'❔':'🔒'}</span><div><b>${sec?'???':esc(l.n)}</b><small>${sec?'Es secreto: descúbrelo jugando':esc(l.d)}</small>${ok&&kr>i?`<small class="prof-kept">⭐ Lo sacaste cuando era ${RAR[kr].n}: te quedas con lo de esa rareza</small>`:''}${ok&&l.hi?`<small class="prof-hi">📜 ${esc(l.hi)}</small>`:''}${sec?'':`<small class="prof-gv">🎁 ${esc(lgGives(l,kr))}</small>`}${!ok&&!sec&&l.goal>1?`<i class="prof-pg"><i style="width:${Math.min(100,Math.round(v/l.goal*100))}%"></i></i><small>${Math.min(v,l.goal)} de ${l.goal}</small>`:''}</div></div>`}).join('')+'</div>'}).join('')}
 /* lo que te da un logro (para que cada cosa diga de dónde sale) */
 function lgGives(l,r){const g=['título «'+l.n+'»'];if(r>=4&&LGAU[l.id])g.push('aura, letras y burbuja propias '+LGAU[l.id].e);g.push('aura '+RAR[r].n.toLowerCase()+' (con tu primer logro '+RAR[r].n.toLowerCase()+')');const hz=HORSES.find(h=>h.r===r),wr=WRITES.find(w=>w.r===r);if(hz)g.push(hz.n.toLowerCase());if(wr)g.push(wr.n.toLowerCase());return 'Da: '+g.join(' · ')+' · +'+COIN.ach[r]+' 🪙'}
-$('#profeq').addEventListener('click',e=>{const b=e.target.closest('.prof-chip');if(!b)return;const g=b.dataset.g,v=b.dataset.v;if(g==='a')PF.eq.a=/^-?\d+$/.test(v)?+v:v;else PF.eq[g]=v;PF.eq=eqClean(PF.eq);pfSave();profDraw();tick();try{drawMe()}catch(er){}if(MODE==='play')meSend()});
+$('#profeq').addEventListener('click',e=>{const wp=e.target.closest('.prof-wrp');if(wp&&!RM()){wrIn(wp,PF.eq.w);return}const b=e.target.closest('.prof-chip');if(!b)return;const g=b.dataset.g,v=b.dataset.v;if(g==='a')PF.eq.a=/^-?\d+$/.test(v)?+v:v;else PF.eq[g]=v;PF.eq=eqClean(PF.eq);pfSave();profDraw();if(g==='w'&&PF.eq.w&&!RM())wrIn($('#profeq .prof-wrp'),PF.eq.w);tick();try{drawMe()}catch(er){}if(MODE==='play')meSend()});
 $('#profav').addEventListener('click',()=>{ac();loadSounds();myAvSheet()});
 $('#profx').addEventListener('click',()=>{$('#prof').hidden=true});
 document.addEventListener('click',e=>{if(e.target.closest('[data-prof]')){ac();loadSounds();$('#shop').hidden=true;profOpen()}if(e.target.closest('[data-shop]')){ac();loadSounds();shopOpen()}});
@@ -980,11 +980,13 @@ function colDraw(){const nm=k=>{const[g,id]=k.split(':'),x=shopGet(g,id);return 
 if(!PF.wel){PF.wel=1;const b=Object.keys(PF.ach).filter(k=>LGM[k]).reduce((a,k)=>a+COIN.ach[LGM[k].r],0)+Math.min(40,PF.c.games||0)*10;if(b>0){PF.coin=(PF.coin||0)+b;later(1800,()=>toast(`🎁 ¡Ya hay tiendita! Te regalamos ${b} fichas por lo que ya habías jugado`))}pfSave()}
 /* ===== la tiendita ===== */
 let SHOPT=0,SHOPD='',SHOPS=null;
+/* muestra de unas letras (la tienda y el vestidor) */
+function wrPrev(id){return `<span class="wrp w-${id}"><b>${'¡Tamales!'.split('').map(c=>`<i class="l2-c">${esc(c)}</i>`).join('')}</b></span>`}
 function shopPrev(it){const id=it.id,base=P.av;switch(it.k){
   case 'av':return avSVG(id);case 'sk':return avSVG(avJoin(base,id));case 'ac':return avSVG(avJoin(base,'',id));case 'fo':return avSVG(avJoin(base,'','',id));
   case 'au':return `<i class="shop-au${auraCls(id)}">${avSVG(base)}</i>`;
   case 'ti':return `<b class="shop-ti${titCls(id)}">«${esc(it.n)}»</b>`;
-  case 'wr':return `<span class="wrp w-${id}"><b>${'¡Tamales!'.split('').map(c=>`<i class="l2-c">${esc(c)}</i>`).join('')}</b></span>`;
+  case 'wr':return wrPrev(id);
   case 'hz':return `<span class="shop-hz">${horseSVG(0,id)}</span>`;
   case 'bu':return `<span class="shop-bu bu-${id.slice(3)}"><p>¡Vamos, equipo!</p></span>`;
   case 'ce':return `<span class="shop-ce">${CEIC[id]||'🎉'}<small>Toca para verla</small></span>`}return ''}
@@ -1005,7 +1007,7 @@ const SHG={sk:'sk',ac:'ac',fo:'fo',au:'a',ti:'t',wr:'w',hz:'h',bu:'bu',ce:'ce'};
 const shopOn=it=>it.k==='av'?P.av===it.id:PF.eq[SHG[it.k]]===it.id;
 function shopWear(it){if(it.k==='av'){myAvSet(it.id);return}PF.eq[SHG[it.k]]=it.id;PF.eq=eqClean(PF.eq);pfSave();try{drawMe()}catch(e){}if(MODE==='play')meSend();if(!$('#prof').hidden)profDraw()}
 $('#shopg').addEventListener('click',e=>{const pv=e.target.closest('[data-pv]'),b=e.target.closest('[data-buy]');
-  if(pv){const o=SHOPS&&SHOPS[+pv.dataset.pv];if(o&&o.it.k==='ce')celebFx(o.it.id,pv);else if(!RM())pv.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:300});return}
+  if(pv){const o=SHOPS&&SHOPS[+pv.dataset.pv];if(o&&o.it.k==='ce')celebFx(o.it.id,pv);else if(o&&o.it.k==='wr'&&!RM()&&wrIn(pv.querySelector('.wrp'),o.it.id));else if(!RM())pv.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:300});return}
   if(!b||!SHOPS)return;const o=SHOPS[+b.dataset.buy];if(!o)return;const it=o.it;
   if(own(it.k,it.id)){if(!shopOn(it)){shopWear(it);sf('rec',.6);toast('¡Listo! Ya lo traes puesto');shopDraw()}return}
   if((PF.coin||0)<o.p){toast(`Te faltan ${o.p-(PF.coin||0)} fichas. ¡Sigue jugando!`);if(!RM())b.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260});vib(30);return}

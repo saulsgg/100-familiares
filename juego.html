@@ -1193,11 +1193,6 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .j-ptit{font-style:normal;font-size:.78em;color:#ffd76a;font-weight:800}
 .j-pav.aura{border-radius:50%}
 /* letras especiales de la respuesta */
-.j-say.w-oro #saytx .l2-c{color:#ffe27a;text-shadow:0 0 8px #ffb020,0 0 18px #ff8a00}
-.j-say.w-oro #saytx{filter:drop-shadow(0 0 6px rgba(255,190,40,.7))}
-.j-say.w-rayo #saytx .l2-c{color:#ffd0d8;text-shadow:0 0 6px #ff2b4d,0 0 16px #b3122e;animation:wrRayo 1.6s steps(1) infinite}
-@keyframes wrRayo{0%,80%,88%{filter:none}84%,92%{filter:brightness(2.2)}}
-.lite .j-say.w-rayo #saytx .l2-c{animation:none}
 /* momentos y salón de la fama */
 .j-mos{display:grid;gap:8px;width:100%}
 .j-mo{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(255,215,106,.35);text-align:left}
@@ -1598,6 +1593,12 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .lite .chat-m .bub.bu-arcoiris p,.lite .shop-bu.bu-arcoiris p{animation:none}
 .aus-oceano{box-shadow:0 0 0 3px #1e9bff,0 0 12px #3fd0ff;animation:ausOce 2.6s ease-in-out infinite}.aus-oceano::after{content:'🌊';position:absolute;right:-6px;top:-8px;font-size:15px;line-height:1;pointer-events:none}@keyframes ausOce{50%{box-shadow:0 0 0 3px #3fe0cc,0 0 18px #1e9bff}}
 .aus-sombra{box-shadow:0 0 0 3px #2a1f3d,0 0 14px #5b3c88,0 0 26px rgba(20,10,40,.8);animation:ausSom 3s ease-in-out infinite}@keyframes ausSom{50%{box-shadow:0 0 0 3px #4a3570,0 0 20px #2a1f3d,0 0 34px rgba(91,60,136,.7)}}
+/* letras que dan los logros (oro: mítico · rayo: secreto), en la pantalla y en la muestra del celular */
+.j-say.w-oro #saytx .l2-c,.wrp.w-oro .l2-c{color:#ffe27a;text-shadow:0 0 8px #ffb020,0 0 18px #ff8a00}
+.j-say.w-oro #saytx,.wrp.w-oro b{filter:drop-shadow(0 0 6px rgba(255,190,40,.7))}
+.j-say.w-rayo #saytx .l2-c,.wrp.w-rayo .l2-c{color:#ffd0d8;text-shadow:0 0 6px #ff2b4d,0 0 16px #b3122e;animation:wrRayo 1.6s steps(1) infinite}
+@keyframes wrRayo{0%,80%,88%{filter:none}84%,92%{filter:brightness(2.2)}}
+.lite .j-say.w-rayo #saytx .l2-c,.lite .wrp.w-rayo .l2-c{animation:none}
 
 /* ===== modo ligero: sin luces ni adornos pesados (lo importante se sigue viendo) ===== */
 .lite .marq canvas.l,.lite .rim canvas.l{animation:none!important;opacity:0!important}
@@ -2481,6 +2482,53 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
   if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
   let c=null;try{c=COLS.find(o=>o.it.includes(x.k+':'+x.id))}catch(e){}
   return `🛒 De la tiendita (${x.p} 🪙)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
+
+/* ===================== CÓMO APARECEN LAS LETRAS DE CADA ESTILO EN EL TABLERO =====================
+   Cada estilo tiene su propia entrada (sin estilo se queda el tablero que gira).
+   k: cuadros de la animación de cada letra (o una función por letra) · d: cuánto dura · s: espera entre letras
+   e: suavizado · or: punto de giro · o: orden ('rnd' en desorden, 'rev' de derecha a izquierda, 'pair' de dos en dos) */
+const WRIN={
+  oro:{k:[{opacity:0,transform:'scale(2.4)',filter:'brightness(3)'},{opacity:1,transform:'scale(.88)',filter:'brightness(1.6)',offset:.6},{opacity:1,transform:'scale(1)',filter:'brightness(1)'}],d:460,s:60},
+  rayo:{k:[{opacity:0,transform:'translateY(-70%) skewX(-25deg)'},{opacity:1,transform:'translateY(0) skewX(-10deg)',offset:.2},{opacity:.1,transform:'none',offset:.35},{opacity:1,transform:'none',offset:.5},{opacity:.35,transform:'none',offset:.68},{opacity:1,transform:'none'}],d:380,s:32,e:'linear'},
+  neon:{k:[{opacity:0},{opacity:1,offset:.08},{opacity:0,offset:.18},{opacity:.85,offset:.32},{opacity:.1,offset:.44},{opacity:1}],d:620,s:70,o:'rnd',e:'linear'},
+  hielo:{k:[{opacity:0,transform:'scale(.35) rotate(-12deg)',filter:'blur(6px)'},{opacity:1,transform:'scale(1.12) rotate(3deg)',filter:'blur(0px)',offset:.7},{opacity:1,transform:'scale(1) rotate(0deg)',filter:'blur(0px)'}],d:520,s:55},
+  fuego:{k:[{opacity:0,transform:'translateY(75%) scaleY(.3)'},{opacity:1,transform:'translateY(-14%) scaleY(1.3)',offset:.6},{opacity:1,transform:'translateY(0) scaleY(1)'}],d:440,s:45,or:'50% 100%'},
+  arcoiris:{k:[{opacity:0,transform:'translate(-45%,-95%) rotate(-40deg)'},{opacity:1,transform:'translate(0,12%) rotate(8deg)',offset:.7},{opacity:1,transform:'translate(0,0) rotate(0deg)'}],d:540,s:55},
+  chicle:{k:[{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(1.5)',offset:.45},{transform:'scale(.82)',offset:.7},{transform:'scale(1.06)',offset:.85},{opacity:1,transform:'scale(1)'}],d:560,s:55},
+  tiza:{k:[{opacity:.5,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0% 0 0)'}],d:240,s:115,e:'ease-out'},
+  comic:{k:[{opacity:0,transform:'scale(3.2) rotate(-25deg)'},{opacity:1,transform:'scale(.78) rotate(7deg)',offset:.5},{transform:'scale(1.12) rotate(-3deg)',offset:.75},{opacity:1,transform:'scale(1) rotate(0deg)'}],d:400,s:70},
+  retro:{k:[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1)'}],d:300,s:85,e:'steps(4,end)'},
+  mar:{k:[{opacity:0,transform:'translateY(95%) rotate(22deg)'},{opacity:1,transform:'translateY(-28%) rotate(-10deg)',offset:.55},{transform:'translateY(9%) rotate(4deg)',offset:.8},{opacity:1,transform:'translateY(0) rotate(0deg)'}],d:720,s:40,e:'ease-out'},
+  sombra:{k:[{opacity:0,transform:'perspective(240px) rotateX(-95deg)'},{opacity:1,transform:'perspective(240px) rotateX(18deg)',offset:.7},{opacity:1,transform:'perspective(240px) rotateX(0deg)'}],d:500,s:50,or:'50% 100%'},
+  glitch:{k:[{opacity:0,transform:'translate(9px,0) skewX(35deg)'},{opacity:1,transform:'translate(-7px,2px) skewX(0deg)',offset:.22},{transform:'translate(5px,-2px) skewX(-25deg)',offset:.45},{opacity:.25,transform:'translate(-3px,0) skewX(0deg)',offset:.6},{opacity:1,transform:'translate(2px,1px) skewX(0deg)',offset:.8},{opacity:1,transform:'translate(0,0) skewX(0deg)'}],d:420,s:45,o:'rnd',e:'linear'},
+  holo:{k:[{opacity:0,transform:'scaleY(0)',filter:'hue-rotate(0deg) brightness(2.2)'},{opacity:.65,transform:'scaleY(1.25)',filter:'hue-rotate(180deg) brightness(1.6)',offset:.5},{opacity:.4,transform:'scaleY(1.1)',offset:.65},{opacity:1,transform:'scaleY(1)',filter:'hue-rotate(360deg) brightness(1)'}],d:640,s:40,or:'50% 100%',e:'ease-out'},
+  creador:{k:[{opacity:0,transform:'translateY(-160%) rotate(-360deg) scale(.4)'},{opacity:1,transform:'translateY(12%) rotate(0deg) scale(1.18)',offset:.7},{opacity:1,transform:'translateY(0) rotate(0deg) scale(1)'}],d:720,s:70},
+  /* letras propias de los logros legendarios, míticos y secretos */
+  lgrayo:{k:[{opacity:0,transform:'scale(1.8)',filter:'brightness(4)'},{opacity:1,transform:'scale(1)',filter:'brightness(2.5)',offset:.15},{opacity:.2,offset:.3},{opacity:1,filter:'brightness(1.5)',offset:.45},{transform:'translateX(2px)',offset:.6},{transform:'translateX(-2px)',offset:.75},{opacity:1,transform:'translateX(0)',filter:'brightness(1)'}],d:420,s:28,e:'linear'},
+  lgguante:{k:[{opacity:0,transform:'translateX(140%)'},{opacity:.6,transform:'translateX(-8%)',offset:.75},{opacity:1,transform:'translateX(0)'}],d:520,s:50,o:'rev',e:'ease-out'},
+  lgrelperf:{k:[{opacity:0,transform:'scale(0) rotate(180deg)',filter:'brightness(2.5)'},{opacity:1,transform:'scale(1.3) rotate(-10deg)',offset:.6},{opacity:1,transform:'scale(1) rotate(0deg)',filter:'brightness(1)'}],d:480,s:40,o:'rnd'},
+  lgpiedad:{k:[{opacity:0,transform:'translateY(-140%) scale(1.3,1.3)'},{opacity:1,transform:'translateY(8%) scale(1.1,.8)',offset:.55},{transform:'translateY(-6%) scale(.95,1.08)',offset:.75},{opacity:1,transform:'translateY(0) scale(1,1)'}],d:460,s:65,e:'ease-in'},
+  lgrompe:{k:[{opacity:0,transform:'rotate(-720deg) scale(.3)'},{opacity:1,transform:'rotate(15deg) scale(1.1)',offset:.8},{opacity:1,transform:'rotate(0deg) scale(1)'}],d:700,s:45,e:'ease-out'},
+  lginvicto:{k:[{opacity:0,transform:'scaleX(0)'},{opacity:1,transform:'scaleX(1.25)',offset:.6},{opacity:1,transform:'scaleX(1)'}],d:420,s:55},
+  lgperfecto:{k:[{opacity:0,transform:'scale(0)',filter:'hue-rotate(0deg)'},{opacity:1,transform:'scale(1.35)',filter:'hue-rotate(270deg)',offset:.55},{opacity:1,transform:'scale(1)',filter:'hue-rotate(360deg)'}],d:600,s:50},
+  lggente:{k:[{opacity:0,transform:'translateY(60%)'},{opacity:1,transform:'translateY(-45%)',offset:.3},{transform:'translateY(0)',offset:.5},{transform:'translateY(-25%)',offset:.7},{opacity:1,transform:'translateY(0)'}],d:700,s:40},
+  lggemelos:{k:i=>[{opacity:0,transform:`translateX(${i%2?'':'-'}160%)`},{opacity:1,transform:`translateX(${i%2?'-':''}10%)`,offset:.75},{opacity:1,transform:'translateX(0)'}],d:480,s:90,o:'pair'},
+  lgtigres:{k:[{opacity:0,transform:'translate(-120%,40%) rotate(-30deg)'},{opacity:1,transform:'translate(10%,-30%) rotate(10deg)',offset:.6},{opacity:1,transform:'translate(0,0) rotate(0deg)'}],d:500,s:33},
+  lgfilo:{k:[{opacity:1,clipPath:'polygon(0 0,0 0,-30% 100%,-30% 100%)'},{opacity:1,clipPath:'polygon(0 0,130% 0,100% 100%,-30% 100%)'}],d:180,s:30,e:'ease-in'},
+  lgdestino:{k:[{opacity:0,transform:'rotateY(360deg) scale(.5)',filter:'blur(5px)'},{opacity:1,transform:'rotateY(0deg) scale(1.1)',filter:'blur(0px)',offset:.75},{opacity:1,transform:'rotateY(0deg) scale(1)',filter:'blur(0px)'}],d:760,s:60,o:'rnd'},
+  lgremontada:{k:[{opacity:0,transform:'translateY(220%) scaleY(1.6)'},{opacity:1,transform:'translateY(-12%) scaleY(1.1)',offset:.6},{opacity:1,transform:'translateY(0) scaleY(1)'}],d:440,s:35,e:'cubic-bezier(.2,.9,.3,1)'},
+  lgtrueno:{k:[{opacity:0,transform:'scaleY(3)',filter:'brightness(5)'},{opacity:1,transform:'scaleY(.8)',filter:'brightness(3)',offset:.2},{opacity:.3,offset:.35},{opacity:1,transform:'scaleY(1.05)',filter:'brightness(1.5)',offset:.55},{opacity:1,transform:'scaleY(1)',filter:'brightness(1)'}],d:460,s:30,o:'rnd',e:'linear'},
+  lgsabio:{k:[{opacity:0,transform:'perspective(260px) rotateY(-100deg)'},{opacity:1,transform:'perspective(260px) rotateY(12deg)',offset:.7},{opacity:1,transform:'perspective(260px) rotateY(0deg)'}],d:520,s:60,or:'0 50%'},
+  lgasalto:{k:[{opacity:0,transform:'scale(.6)'},{opacity:0,transform:'scale(.6)',offset:.7},{opacity:1,transform:'scale(1.15)',offset:.85},{opacity:1,transform:'scale(1)'}],d:500,s:55,o:'rnd',e:'linear'},
+  lgbarrida:{k:[{opacity:0,transform:'translateX(-260%) skewX(30deg)'},{opacity:1,transform:'translateX(6%) skewX(-8deg)',offset:.7},{opacity:1,transform:'translateX(0) skewX(0deg)'}],d:420,s:30,e:'ease-out'},
+  lgluz:{k:[{opacity:0,transform:'scale(.15)',filter:'blur(8px) brightness(5)'},{opacity:1,transform:'scale(1.05)',filter:'blur(0px) brightness(2)',offset:.5},{opacity:1,transform:'scale(1)',filter:'blur(0px) brightness(1)'}],d:260,s:18,e:'ease-out'}};
+const wrLite=()=>{try{return document.documentElement.classList.contains('lite')}catch(e){return false}};
+/* anima las letras que ya están en box con la entrada de su estilo; regresa cuándo termina (ms) o 0 si no hay entrada */
+function wrIn(box,w,snd){const a=WRIN[w];if(!a||!box||wrLite())return 0;let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
+  const st=Math.min(a.s,n>1?1500/(n-1):a.s);let ord=cs.map((_,i)=>i);
+  if(a.o==='rnd')for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t}else if(a.o==='rev')ord=ord.reverse();else if(a.o==='pair')ord=ord.map(i=>i>>1);
+  let end=0;cs.forEach((el,i)=>{const dl=Math.round(ord[i]*st);if(a.or)el.style.transformOrigin=a.or;try{el.animate(typeof a.k==='function'?a.k(i):a.k,{duration:a.d,delay:dl,easing:a.e||'cubic-bezier(.3,1.3,.5,1)',fill:'backwards'})}catch(e){}
+    if(snd)setTimeout(snd,dl);end=Math.max(end,dl+a.d)});box.setAttribute('data-win',w);return end}
 
 /* cuánto da cada cosa en fichas 🪙: una partida normal deja como 55–70 (lo usan el celular y la pantalla del juego) */
 const COIN={game:20,win:25,tie:10,day:15,streak:10,hit:3,one:3,steal:6,bz:2,flMax:20,ach:[10,20,40,70,120,200,300],tp:[300,150,75]};
@@ -3514,7 +3562,9 @@ function onAskMsg(pl,m){if(!ASK||!ASK.open||m.a!==ASK.id||!ASK.uids.includes(pl.
   const A=ASK;A.open=false;A.text=text;A.by=pl.name;SAYT=text;ckPause();ckDraw('idle');
   A.uids.forEach(u=>{const p=NH.P.get(u);if(p)nhTo(p,{t:'asked',a:A.id,by:pl.name,text},1)});
   const s=$('#say');s.classList.remove('typing');$('#sayn').textContent=pl.name;$('#sayst').textContent='contestó:';
-  const end=flapText($('#saytx'),text);T(end+750,()=>judge(A))}
+  const end=sayWrite($('#saytx'),text,SAYWR);T(end+750,()=>judge(A))}
+/* sin estilo de letras: el tablero que gira; con estilo: su propia entrada (WRIN en logros.js) */
+function sayWrite(box,text,w){box.removeAttribute('data-win');if(!w||!WRIN[w]||RM()||wrLite())return flapText(box,text);box.innerHTML=cellsHTML(text);return wrIn(box,w,flapSnd)||flapText(box,text)}
 function judge(A,force){if((ASK!==A&&!force)||!R)return;ASK=null;const r=force||matchAns(A.text);
   if(r.kind==='miss'&&!A.arb){const ni=mNear(A.text);if(ni>=0){arbStart(A,ni);return}}
   if(r.kind==='hit'){sayState('hit','¡SÍ ESTÁ!');ckDraw('ok');tellAsk(A,{res:'hit',ans:R.q.a[r.i][0],pts:R.q.a[r.i][1],by:A.by});if(!A.steal)R.ai++;T(450,()=>{R.by={uid:A.writer||A.uids[0],name:A.by,left:CK.left};if(!A.steal)R.lastHit={i:r.i,at:Date.now(),txt:`${A.by||''}: «${A.text||''}» → ${R.q.a[r.i][0]}`};reveal(r.i)});return}

@@ -277,11 +277,6 @@
 .j-ptit{font-style:normal;font-size:.78em;color:#ffd76a;font-weight:800}
 .j-pav.aura{border-radius:50%}
 /* letras especiales de la respuesta */
-.j-say.w-oro #saytx .l2-c{color:#ffe27a;text-shadow:0 0 8px #ffb020,0 0 18px #ff8a00}
-.j-say.w-oro #saytx{filter:drop-shadow(0 0 6px rgba(255,190,40,.7))}
-.j-say.w-rayo #saytx .l2-c{color:#ffd0d8;text-shadow:0 0 6px #ff2b4d,0 0 16px #b3122e;animation:wrRayo 1.6s steps(1) infinite}
-@keyframes wrRayo{0%,80%,88%{filter:none}84%,92%{filter:brightness(2.2)}}
-.lite .j-say.w-rayo #saytx .l2-c{animation:none}
 /* momentos y salón de la fama */
 .j-mos{display:grid;gap:8px;width:100%}
 .j-mo{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(255,215,106,.35);text-align:left}

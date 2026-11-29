@@ -50,7 +50,9 @@ function onAskMsg(pl,m){if(!ASK||!ASK.open||m.a!==ASK.id||!ASK.uids.includes(pl.
   const A=ASK;A.open=false;A.text=text;A.by=pl.name;SAYT=text;ckPause();ckDraw('idle');
   A.uids.forEach(u=>{const p=NH.P.get(u);if(p)nhTo(p,{t:'asked',a:A.id,by:pl.name,text},1)});
   const s=$('#say');s.classList.remove('typing');$('#sayn').textContent=pl.name;$('#sayst').textContent='contestó:';
-  const end=flapText($('#saytx'),text);T(end+750,()=>judge(A))}
+  const end=sayWrite($('#saytx'),text,SAYWR);T(end+750,()=>judge(A))}
+/* sin estilo de letras: el tablero que gira; con estilo: su propia entrada (WRIN en logros.js) */
+function sayWrite(box,text,w){box.removeAttribute('data-win');if(!w||!WRIN[w]||RM()||wrLite())return flapText(box,text);box.innerHTML=cellsHTML(text);return wrIn(box,w,flapSnd)||flapText(box,text)}
 function judge(A,force){if((ASK!==A&&!force)||!R)return;ASK=null;const r=force||matchAns(A.text);
   if(r.kind==='miss'&&!A.arb){const ni=mNear(A.text);if(ni>=0){arbStart(A,ni);return}}
   if(r.kind==='hit'){sayState('hit','¡SÍ ESTÁ!');ckDraw('ok');tellAsk(A,{res:'hit',ans:R.q.a[r.i][0],pts:R.q.a[r.i][1],by:A.by});if(!A.steal)R.ai++;T(450,()=>{R.by={uid:A.writer||A.uids[0],name:A.by,left:CK.left};if(!A.steal)R.lastHit={i:r.i,at:Date.now(),txt:`${A.by||''}: «${A.text||''}» → ${R.q.a[r.i][0]}`};reveal(r.i)});return}
