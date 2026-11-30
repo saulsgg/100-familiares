@@ -171,13 +171,23 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      `#dome` con foquitos (`.leds`), apagado al esperar, rosa con «¡YA!» (`.capya`) y turquesa hundido con el tiempo en
      blanco con contorno (`#pcapt`) al tocarlo. Respuestas largas del tablero: `flwFit()` en `lab3.js` mide con las letras de verdad y
      las achica (`--k`) para que quepan en un renglón, o en dos si son muy largas.
-   - ✅ 3) **Carrera de caballos** hecha en la rama de trabajo (falta publicar, con permiso): `horseSVG(i,hz,num,vb)` en
+   - ✅ v67: 3) **Carrera de caballos** publicada: `horseSVG(i,hz,num,vb)` en
      `avatars.js` dibuja el caballo nuevo (de lado, estilo de la muestra) con galope de 4 cuadros (`HLEG`/`HK`; las patas
      del otro lado van un cuadro adelantadas), mantilla del color del equipo (`currentColor`) con el número del carril y
      **brida dorada arriba de la nariz** (ya no rosa junto a la boca). Helios: café con crin azul, mantilla azul con sol,
      botas azules y estrellita. `raceHTML()` pone la clase `au` y `--a1/--a2` en el carril si trae aura (estela con
      chispitas; sin aura, polvito). **Foto final**: `racePhoto()` (si los dos primeros llegan a menos de 25 ms) arma una
      foto con las dos cabezas en la meta, sus tiempos y «¡Por una nariz!». Estilos al final de `race.css`.
+   - ⏸️ **AQUÍ NOS QUEDAMOS** (el dueño pidió detenerse; no empezar nada hasta que lo diga). Lo que sigue, en orden:
+     1. **Muestra de las auras secretas y míticas** (paso 4): mandarle imágenes para que apruebe ANTES de rehacerlas.
+        Son las auras de rareza `aura-mit`/`aura-sec` (`cmd.css`) y las auras propias de los logros míticos y secretos
+        (`LGAU` en `logros.js`, clases `aul-…`). Incluye la «mejor animación» de los logros secretos que quedó pendiente
+        desde la v54.
+     2. **Cúpulas del botón en la tele al estilo maquinita**: en la pantalla grande, cuando tocan el botón, siguen las
+        cúpulas grandes de antes (una por equipo, detrás de la tarjeta de la carrera). Pasarlas al estilo del botón arcade
+        del celular (foquitos alrededor, rosa en el ¡YA!, turquesa al ganar). El dueño ya dijo que sí a hacerlo.
+     3. Paso 5: redibujar los 25 animalitos (estilo 1) + kaiju «Lava», Chispita «Bengalita» y Helios.
+     4. Paso 6: revisión final (todas las pruebas, teles viejas, modo ligero) y publicar.
 5. Conexión: si alguien sigue viendo mucho ping, revisar con el registro de red de la sala (tocar el estado de conexión).
 
 ## Pendiente para el rediseño (punto 4)
