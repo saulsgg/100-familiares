@@ -18,7 +18,7 @@ async def main():
         # comprar todo lo nuevo directo y revisar que la tienda dibuja todos los artículos sin errores
         n=await A.evaluate('(()=>{let k=0;for(const x of SHOP){if(x.k==="sk"||x.k==="ac"||x.k==="fo"){const h=avSVG(avJoin("ajolote",x.k==="sk"?x.id:"",x.k==="ac"?x.id:"",x.k==="fo"?x.id:""));if(!h.includes("<svg"))throw new Error(x.id);k++}if(x.k==="hz"&&!horseSVG(0,x.id).includes("<svg"))throw new Error(x.id);if(x.k==="ce"){celebFx(x.id,document.body);k++}}return k})()')
         print('artículos en la tienda:',await A.evaluate('SHOP.length'),'revisados',n)
-        await A.wait_for_timeout(3800); await A.click('#v-home [data-prof]'); await A.wait_for_timeout(300)
+        await A.wait_for_timeout(3800); await A.click('#v-home [data-prof]'); await A.wait_for_timeout(300); await A.click('[data-ptab=v]')
         print('capas',await A.evaluate('[...document.body.children].filter(e=>getComputedStyle(e).position=="fixed"&&e.offsetWidth>300).map(e=>e.className+"#"+e.id).join(" ")'));print('dbg',await A.evaluate('[document.querySelector("#profeq")?.innerHTML.length, [...document.querySelectorAll("#profeq [data-g]")].map(x=>x.dataset.g).join("")]'));await A.screenshot(path='dbg.png')
         w=await A.evaluate('[...document.querySelectorAll("#profeq [data-g=w]")].map(x=>x.dataset.v)'); bu=await A.evaluate('[...document.querySelectorAll("#profeq [data-g=bu]")].map(x=>x.dataset.v)')
         print('letras:',w,'| burbujas:',bu)

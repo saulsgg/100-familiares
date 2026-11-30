@@ -61,7 +61,7 @@ async def main():
         await A.evaluate('document.querySelector(".prof-in").scrollTop=99999'); await A.wait_for_timeout(200); await A.screenshot(path='rar_prof2.png')
         # equipa algo de la tienda y revisa que diga que es de la tienda
         await A.evaluate("__pf.PF.own['au:au_oceano']=1"); await A.evaluate('document.querySelector("#profx").click()'); await A.click('#v-home [data-prof]'); await A.wait_for_timeout(300)
-        await A.click('#profeq [data-v="au_oceano"]'); await A.wait_for_timeout(300)
+        await A.click('[data-ptab=v]'); await A.click('#profeq [data-v="au_oceano"]'); await A.wait_for_timeout(300)
         ok(await A.evaluate('[...document.querySelectorAll("#profeq .prof-org")].some(e=>e.textContent.includes("tiendita")&&e.textContent.includes("Pirata"))'),'un aura de la tienda dice que es de la tiendita y de la colección Pirata')
         # la pantalla grande también lee el conteo
         g=await (await nctx(b,'',viewport={'width':1280,'height':720})).new_page(); g.on('pageerror',lambda e:errs.append('tele '+str(e)))

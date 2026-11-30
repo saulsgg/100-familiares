@@ -52,7 +52,7 @@ async def main():
         ok(await A.evaluate('!!__pf.PF.ach.helios'),'paso 3: escribir el nombre del sol → logro «Daitaku Helios»')
         await cerrar(); await A.evaluate("document.querySelector('#prof').hidden=true"); await A.click('#v-home [data-prof]'); await A.wait_for_timeout(300)
         ok(await A.evaluate('!!document.querySelector("#profeq [data-v=helios][data-g=h]")'),'en el vestidor ya está el caballo «Daitaku Helios»')
-        await A.click('#profeq [data-g=h][data-v=helios]'); await A.wait_for_timeout(300)
+        await A.click('[data-ptab=v]'); await A.click('#profeq [data-g=h][data-v=helios]'); await A.wait_for_timeout(300)
         org=await A.evaluate('[...document.querySelectorAll("#profeq .prof-org")].map(e=>e.textContent).join(" | ")')
         ok('Caballo del logro «Daitaku Helios»' in org,'el caballo dice de qué logro sale')
         # ---- premio de temporada: set del kaiju
@@ -62,7 +62,7 @@ async def main():
         ok(await A.evaluate("['au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju'].every(k=>__pf.PF.own[k])"),'1° lugar: el set completo')
         t=await A.text_content('#unlt'); ok('Kaiju' in t,'la tarjeta de campeón dice que trae el set: '+t[:90])
         await cerrar(); await A.evaluate("document.querySelector('#prof').hidden=true"); await A.click('#v-home [data-prof]'); await A.wait_for_timeout(300)
-        await A.click('#profeq [data-g=a][data-v=au_kaiju]'); await A.wait_for_timeout(300)
+        await A.click('[data-ptab=v]'); await A.click('#profeq [data-g=a][data-v=au_kaiju]'); await A.wait_for_timeout(300)
         org=await A.evaluate('[...document.querySelectorAll("#profeq .prof-org")].map(e=>e.textContent).join(" | ")')
         ok('Premio de temporada' in org,'el aura del kaiju dice que es premio de temporada')
         await A.screenshot(path='cos_vestidor.png')

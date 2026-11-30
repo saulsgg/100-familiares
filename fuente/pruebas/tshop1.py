@@ -26,13 +26,13 @@ async def main():
         await pg.click('[data-buy="1"]'); await pg.wait_for_timeout(200); print('puesto:',await pg.evaluate('JSON.stringify(__shop.PF.eq)'))
         # compra todo lo de hoy y algunas cosas más para ver el perfil
         await pg.evaluate('''(()=>{const PF=__shop.PF;["sk:sk_galaxia","ac:ac_corona","fo:fo_mar","au:au_prisma","ti:ti_dueno","wr:arcoiris","hz:cebra","bu:bu_galaxia","ce:ce_corona"].forEach(k=>PF.own[k]=1)})()''')
-        await pg.click('#shopx'); await pg.click('#v-home [data-prof]'); await pg.wait_for_timeout(400)
+        await pg.click('#shopx'); await pg.click('#v-home [data-prof]'); await pg.wait_for_timeout(400); await pg.click('[data-ptab=v]')
         for v,g in [('sk_galaxia','sk'),('ac_corona','ac'),('fo_mar','fo'),('au_prisma','a'),('ti_dueno','t'),('cebra','h'),('arcoiris','w'),('bu_galaxia','bu'),('ce_corona','ce')]:
             await pg.click(f'#profeq [data-g="{g}"][data-v="{v}"]'); await pg.wait_for_timeout(60)
         print('equipado:',await pg.evaluate('JSON.stringify(__shop.PF.eq)'),'| avatar del perfil con fondo:',await pg.evaluate('document.querySelector("#profav").innerHTML.includes("fg-mar")'),'| clase:',await pg.evaluate('document.querySelector("#profav").className'))
         await pg.screenshot(path='sh_prof.png'); await pg.evaluate('document.querySelector("#prof .prof-in").scrollTop=380'); await pg.wait_for_timeout(200); await pg.screenshot(path='sh_prof2.png')
         # copia del perfil
-        await pg.evaluate('document.querySelector("#prof .prof-in").scrollTop=99999'); await pg.click('#bkout1'); await pg.wait_for_timeout(900)
+        await pg.click('[data-ptab=p]'); await pg.evaluate('document.querySelector("#prof .prof-in").scrollTop=99999'); await pg.click('#bkout1'); await pg.wait_for_timeout(900)
         code=await pg.evaluate('__shop.bkMake()'); print('código: largo',len(code),code[:30]); await pg.screenshot(path='sh_bk.png')
         print('QR dibujado:',await pg.evaluate('!!document.querySelector("#bkqr svg")'))
         await pg.click('#bkx')

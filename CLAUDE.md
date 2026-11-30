@@ -39,6 +39,14 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 ## Cómo está armado
 - `index.html` + `app.js` (+ `app.css`): app del **celular** (unirse, botón, perfil, tienda, logros, chat). El código va
   dentro de un bloque `{ … }`: lo nuevo se pega antes de `window.__bt={H,P,WP,UPD,updCheck,AD};\n}`.
+  - **Celular nuevo** (rediseño «Rosa mexicano»): `#v-home` tiene dos pestañas, `#hinicio` y `#hjugar` (`homeTab()`,
+    `HTAB`), y abajo la barra `#tabbar` (está fuera de `#v-home` y solo se ve con `body[data-v=home]`; `show()` pone
+    `data-v`). Tienda (`#shop`) y Perfil (`#prof`) son páginas completas encima; `navSync()` marca la pestaña. El perfil
+    tiene pestañas (`ptabSet()`, `[data-ptab=p|v|l]`; `data-prof="v"` o `"l"` abre directo esa): **para tocar algo del
+    vestidor (`#profeq`) primero hay que abrir `[data-ptab=v]`** (las pruebas ya lo hacen). La tienda pone el destacado
+    en la vitrina y los demás en estantes de 3 (`shopDraw()`); las colecciones son un álbum (`colDraw()`). Escáner del
+    QR: `scanOpen()` (lector de códigos del navegador; si no hay, explica usar la cámara). Estilos nuevos al final de
+    `app.css` (variables `--card`, `--card2`, `--tq`, `--line`, `--navh`).
 - `juego.html` y `ver.html` **se generan**: no los edites a mano. Fuentes en `fuente/juego/` (`j_*.js`, `body.html`,
   `juego.css`…). Orden de `j_*.js` en `build.py`; ojo con usar un `const` de un archivo posterior al cargar (TDZ).
 - Compartidos por celular y pantalla: `avatars.js`, `logros.js`, `tienda.js`, `flash_ui.js`, `cfmq.js`, `nube.js`.
@@ -143,6 +151,12 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
           lugar).
        4. **Tablero**: los **iconos (animalitos) de los equipos más grandes** en el marcador.
    - Falta muestra de: **auras secretas y míticas** (mandarla antes de rehacerlas).
+   - Orden del trabajo: 1) celular nuevo · 2) pantalla de juego (tablero, reloj, ruleta, botón arcade) · 3) carrera de
+     caballos · 4) auras secretas y míticas (con muestra antes) · 5) redibujar los 25 animalitos + kaiju, Chispita y
+     Helios · 6) revisión final y publicar.
+   - ✅ 1) **Celular nuevo** hecho en la rama de trabajo (falta publicarlo, con permiso): paleta «Rosa mexicano»,
+     barra abajo, inicio con tarjetas, Jugar con escáner y código en cuadros, tienda con vitrina/estantes/álbum y perfil
+     con pestañas. El botón grande del celular (cúpula) se rehace en el paso 2 como botón arcade.
 5. Conexión: si alguien sigue viendo mucho ping, revisar con el registro de red de la sala (tocar el estado de conexión).
 
 ## Pendiente para el rediseño (punto 4)

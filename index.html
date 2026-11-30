@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta name="theme-color" content="#070a24">
+<meta name="theme-color" content="#1a0b24">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>100 Familiares Dijeron</title>
@@ -18,24 +18,17 @@
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<!-- ============ INICIO ============ -->
+<!-- ============ INICIO (pestañas Inicio y Jugar; Tienda y Perfil son #shop y #prof) ============ -->
 <main id="v-home" class="view">
-  <div class="logo" aria-label="100 Familiares Dijeron"><b>100</b><span>Familiares</span><em>dijeron</em></div>
-  <p class="sub">Juega con tu familia y tus amigos</p>
-  <div class="choices">
-    <a class="card-btn star cont" id="contcard" href="juego.html" hidden>
-      <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="59" rx="20" ry="3" fill="rgba(0,0,0,.35)"/><circle cx="32" cy="30" r="26" fill="#35e08a" stroke="#2b1840" stroke-width="3"/><circle cx="32" cy="30" r="20" fill="#0c6643" stroke="#2b1840" stroke-width="2.5"/><path d="M27 19.5v21l17-10.5z" fill="#fff8ec" stroke="#2b1840" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="24" cy="20" rx="6" ry="3" fill="#fff" opacity=".35" transform="rotate(-24 24 20)"/></svg>
-      <b>Continuar partida</b><small id="contsm"></small>
-    </a>
-    <button type="button" class="card-btn star" data-go="create" id="createbtn">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="59" rx="20" ry="3" fill="rgba(0,0,0,.35)"/><circle cx="32" cy="30" r="26" fill="#ffc42e" stroke="#2b1840" stroke-width="3"/><circle cx="32" cy="30" r="20" fill="#ff2e88" stroke="#2b1840" stroke-width="2.5"/><ellipse cx="25.5" cy="21" rx="7" ry="3.6" fill="#fff" opacity=".6" transform="rotate(-24 25.5 21)"/><text x="32" y="37" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="19" fill="#fff" stroke="#6b0a3a" stroke-width="1.2" paint-order="stroke">100</text><g fill="#fff6cf"><circle cx="32" cy="5.5" r="1.6"/><circle cx="56.5" cy="30" r="1.6"/><circle cx="7.5" cy="30" r="1.6"/><circle cx="49.3" cy="12.7" r="1.6"/><circle cx="14.7" cy="12.7" r="1.6"/><circle cx="49.3" cy="47.3" r="1.6"/><circle cx="14.7" cy="47.3" r="1.6"/></g></svg>
-      <b>Crear partida</b><small>Tú diriges el juego: ruleta, preguntas y puntos. Los demás se unen con el QR.</small>
-    </button>
-    <button type="button" class="card-btn" data-go="join">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="60.5" rx="15" ry="2.6" fill="rgba(0,0,0,.35)"/><rect x="15" y="3" width="34" height="56" rx="8" fill="#1e2569" stroke="#2b1840" stroke-width="3"/><rect x="18.5" y="8" width="27" height="46.5" rx="4.5" fill="#0d6d64"/><rect x="28" y="4.6" width="8" height="2" rx="1" fill="#0b0f3a"/><g fill="#35ff7a"><circle cx="26" cy="14" r="2.2"/><circle cx="32" cy="14" r="2.2"/><circle cx="38" cy="14" r="2.2"/></g><path d="M20.5 33a11.5 11.5 0 0 1 23 0M18 33a14 14 0 0 1 28 0" fill="none" stroke="#a8fff3" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><circle cx="32" cy="35.5" r="11" fill="#20244a"/><circle cx="32" cy="34" r="11" fill="#cfd4ee" stroke="#2b1840" stroke-width="2"/><circle cx="32" cy="33" r="8" fill="#3fe0cc" stroke="#0b6f64" stroke-width="1.5"/><ellipse cx="29.3" cy="29.6" rx="3.6" ry="2" fill="#fff" opacity=".75" transform="rotate(-22 29.3 29.6)"/><path d="M40 52c-2-5 1-9 4-9 2 0 3 2 3 4v-5c0-2 3-2 3 0v2c0-2 3-2 3 0v2c0-2 3-2 3 0v6c0 5-3 9-8 9h-3" fill="#fff1dc" stroke="#2b1840" stroke-width="2" stroke-linejoin="round" transform="translate(-6 -6) rotate(-14 46 50)"/></svg>
-      <b>Unirme a una partida</b><small>Escanea el QR o escribe el código que te pasen.</small>
-    </button>
-  </div>
+  <section class="htab" id="hinicio" aria-label="Inicio">
+    <header class="hi"><button type="button" class="hi-av" id="hiav" data-prof="p" aria-label="Mi perfil"></button><div class="hi-t"><b id="hihi">¡Hola!</b><small id="hitt"></small></div><button type="button" class="coinb" data-shop="1" aria-label="Tus fichas: abrir la tiendita">🪙 <b data-coins>0</b></button></header>
+    <div class="logo" aria-label="100 Familiares Dijeron"><b>100</b><span>Familiares</span><em>dijeron</em></div>
+    <div class="hcards">
+      <a class="hcard hc-cont" id="contcard" href="juego.html" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="59" rx="20" ry="3" fill="rgba(0,0,0,.35)"/><circle cx="32" cy="30" r="26" fill="#35e08a" stroke="#2b1840" stroke-width="3"/><circle cx="32" cy="30" r="20" fill="#0c6643" stroke="#2b1840" stroke-width="2.5"/><path d="M27 19.5v21l17-10.5z" fill="#fff8ec" stroke="#2b1840" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="24" cy="20" rx="6" ry="3" fill="#fff" opacity=".35" transform="rotate(-24 24 20)"/></svg>
+        <span class="hc-tx"><b>Continuar partida</b><small id="contsm"></small></span>
+      </a>
+      <button type="button" class="hcard hc-create star" data-go="create" id="createbtn"><svg class="bulbs" aria-hidden="true"><rect x="7" y="7" rx="17" fill="none" stroke="#fff3c4" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="0 15.6"/></svg><span class="hc-tx"><b>Crear<br>partida</b><small>Tú diriges el juego: ruleta, preguntas y puntos. Los demás se unen con el QR.</small><span class="go">Empezar ›</span></span><svg class="hc-ill" viewBox="0 0 150 150" aria-hidden="true"><g transform="rotate(-8 75 75)"><rect x="22" y="38" width="104" height="78" rx="16" fill="#2a0f3a"/><rect x="30" y="46" width="88" height="62" rx="10" fill="#4a1a63"/><circle cx="74" cy="77" r="25" fill="#ffb627" stroke="#2a0f3a" stroke-width="4"/><text x="74" y="86" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="23" fill="#ff2d8a">100</text><path d="M50 38 35 18M98 38l15-20" stroke="#2a0f3a" stroke-width="5" stroke-linecap="round"/><circle cx="35" cy="18" r="5" fill="#ffe27a"/><circle cx="113" cy="18" r="5" fill="#1fd1c1"/></g></svg></button>
   <section class="modes" id="modes" hidden aria-labelledby="modest">
     <h2 id="modest">¿Dónde se va a ver el juego?</h2>
     <p class="modes-note" id="modesnote" hidden>Tienen una partida guardada: al entrar podrán continuarla o empezar de nuevo.</p>
@@ -50,22 +43,38 @@
       </a>
     </div>
   </section>
-  <form id="joinf" class="joinf" hidden autocomplete="off">
-    <label for="code">Código de la partida</label>
-    <input id="code" maxlength="4" autocapitalize="characters" spellcheck="false" placeholder="ABCD" enterkeyhint="go">
-    <label for="pname" id="pnamel">Tu nombre <small>(se queda para siempre; cambiarlo cuesta 300 🪙)</small></label>
-    <input id="pname" maxlength="14" placeholder="Tu nombre" enterkeyhint="go">
-    <p class="nmfix" id="nmfix" hidden>Entras como <b id="nmfixn"></b></p>
-    <button class="big gold" type="submit">Entrar</button>
-    <p class="err" id="joinerr" role="alert"></p>
+      <button type="button" class="hcard hc-join" data-go="join"><span class="hc-tx"><b>Unirme a<br>una partida</b><small>Escanea el QR o escribe el código que te pasen.</small></span><svg class="hc-ill" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(8 60 60)"><rect x="30" y="14" width="56" height="96" rx="12" fill="#2a0f3a"/><rect x="36" y="24" width="44" height="74" rx="6" fill="#fff"/><g fill="#2a0f3a"><rect x="41" y="31" width="13" height="13" rx="2"/><rect x="62" y="31" width="13" height="13" rx="2"/><rect x="41" y="52" width="13" height="13" rx="2"/><rect x="62" y="55" width="5" height="5"/><rect x="70" y="52" width="5" height="5"/><rect x="66" y="60" width="9" height="5"/></g><rect x="41" y="74" width="34" height="16" rx="5" fill="#ff2d8a"/><text x="58" y="86" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="11" fill="#fff">ENTRAR</text></g></svg></button>
+    </div>
+    <div class="hduo">
+      <button type="button" class="hmini" data-prof="l" id="hilg"><small>Tus logros</small><b id="hilgn">0 de 0</b><span>Toca para verlos</span><i aria-hidden="true">🏅</i></button>
+      <button type="button" class="hmini" data-shop="1" id="hivit"><small>Vitrina de hoy</small><b id="hivitn">La tiendita</b><span id="hivits">Cambia todos los días</span><i aria-hidden="true">✨</i></button>
+    </div>
+    <button type="button" class="hrow" id="hinews" hidden><i aria-hidden="true">🎉</i><span><b>Lo nuevo</b><small id="hinewst"></small></span><em aria-hidden="true">›</em></button>
+    <div class="hqk">
+      <button type="button" class="ghost sm" data-tut="1">❓ ¿Cómo se juega? <small>(20 s)</small></button>
+      <button type="button" class="ghost sm" data-go="host">🔘 Probar los botones</button>
+      <button type="button" id="install" class="ghost sm">📲 Instalar la app</button>
+      <button type="button" class="ghost sm lite-btn" id="litebtn">🐢 Modo ligero: <b id="litev">Auto</b></button>
+    </div>
+  </section>
+  <section class="htab" id="hjugar" hidden aria-label="Jugar">
+    <header class="hhd"><b>Jugar</b><button type="button" class="coinb" data-shop="1" aria-label="Tus fichas: abrir la tiendita">🪙 <b data-coins>0</b></button></header>
+    <p class="hsub">Únete a la partida que se ve en la tele.</p>
+    <button type="button" class="hscan" id="scanb"><span class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><svg viewBox="0 0 56 56"><g fill="#fff"><rect x="2" y="2" width="20" height="20" rx="4"/><rect x="34" y="2" width="20" height="20" rx="4"/><rect x="2" y="34" width="20" height="20" rx="4"/><rect x="34" y="34" width="8" height="8"/><rect x="46" y="34" width="8" height="8"/><rect x="40" y="46" width="14" height="8"/></g><g fill="#0b8f95"><rect x="8" y="8" width="8" height="8"/><rect x="40" y="8" width="8" height="8"/><rect x="8" y="40" width="8" height="8"/></g></svg></span><b>Escanear el QR</b><small>Apunta la cámara al cuadro de la tele</small></button>
+    <form id="joinf" class="joinf" hidden autocomplete="off">
+      <p class="hor">o escribe el código</p>
+      <label for="code" class="vh">Código de la partida</label>
+      <div class="codebox"><input id="code" maxlength="4" autocapitalize="characters" spellcheck="false" placeholder="ABCD" enterkeyhint="go" autocomplete="off"><span class="cb" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <label for="pname" id="pnamel">Tu nombre <small>(se queda para siempre; cambiarlo cuesta 300 🪙)</small></label>
+      <input id="pname" maxlength="14" placeholder="Tu nombre" enterkeyhint="go">
+      <div class="nmfix" id="nmfix" hidden><span class="nmav" id="nmav" aria-hidden="true"></span><span class="nmt"><small>Entras como</small><b id="nmfixn"></b></span><button type="button" class="lnk" id="nmavb">Cambiar animalito</button></div>
+      <button class="big gold" type="submit">Entrar ›</button>
+      <p class="err" id="joinerr" role="alert"></p>
     <div class="samehost" id="samehost" hidden role="alert"><b>📺 Este celular es la pantalla de esa partida</b><p>La pantalla del juego tiene que seguir abierta y al frente: si te cambias a la app de jugador (o la cierras), se congela y todos se quedan «Reconectando». Para jugar desde aquí, regresa a la pantalla del juego y en la sala escribe tu nombre en <b>«¿Juegas desde esta pantalla?»</b>.</p><a class="big gold" href="juego.html">Volver a la pantalla del juego</a><button type="button" class="ghost sm" id="sameyes">Entrar de todos modos</button></div>
-  </form>
-  <button type="button" class="ghost sm" data-go="host">Probar los botones</button>
-  <button type="button" class="ghost sm" data-prof="1">🏅 Mi perfil y logros</button>
-  <button type="button" class="ghost sm" data-shop="1">🛒 La tiendita · 🪙 <b data-coins>0</b></button>
-  <button type="button" class="ghost sm" data-tut="1">❓ ¿Cómo se juega? <small>(20 s)</small></button>
-  <button type="button" id="install" class="ghost">Instalar la app en este aparato</button>
-  <button type="button" class="ghost sm lite-btn" id="litebtn">🐢 Modo ligero: <b id="litev">Auto</b></button>
+    </form>
+    <div class="hqk"><button type="button" class="ghost sm" data-go="host">🔘 Probar los botones</button><button type="button" class="ghost sm" data-tut="1">❓ ¿Cómo se juega? <small>(20 s)</small></button></div>
+    <button type="button" class="hrow" data-go="create"><i aria-hidden="true">📺</i><span><b>¿Vas a dirigir tú?</b><small>Crea la partida en la tele y los demás se unen.</small></span><em>Crear ›</em></button>
+  </section>
 </main>
 
 <!-- ============ PANTALLA GRANDE ============ -->
@@ -219,26 +228,40 @@
   </div></section>
   <section class="unl" id="unl" hidden aria-live="assertive"><div class="unl-bg" aria-hidden="true"></div><div class="unl-card" id="unlcard"><small id="unlr"></small><div class="unl-ic" id="unlic" aria-hidden="true"></div><b id="unln"></b><p id="unld"></p><span class="unl-t" id="unlt"></span></div></section>
   <section class="prof" id="prof" hidden role="dialog" aria-modal="true" aria-labelledby="proft"><div class="prof-in">
-    <header class="prof-h"><button type="button" class="prof-av" id="profav" aria-label="Cambiar tu animalito"></button><div><b id="proft"></b><small id="proftt"></small></div><button type="button" class="coinb" data-shop="1" aria-label="Tus fichas: abrir la tiendita">🪙 <b data-coins>0</b></button><button type="button" class="prof-x" id="profx" aria-label="Cerrar">✕</button></header>
+    <header class="prof-h"><b class="prof-ttl">Perfil</b><button type="button" class="coinb" data-shop="1" aria-label="Tus fichas: abrir la tiendita">🪙 <b data-coins>0</b></button><button type="button" class="prof-x" id="profx" aria-label="Cerrar">✕</button></header>
+    <nav class="ptabs" role="tablist" aria-label="Partes de tu perfil"><button type="button" role="tab" data-ptab="p" aria-selected="true">Mi perfil</button><button type="button" role="tab" data-ptab="v" aria-selected="false">Vestidor</button><button type="button" role="tab" data-ptab="l" aria-selected="false">Logros</button></nav>
+    <div class="ptab" id="ptab-p" role="tabpanel">
+      <div class="pme"><button type="button" class="prof-av" id="profav" aria-label="Cambiar tu animalito"></button><b id="proft"></b><small id="proftt"></small>
     <div class="prof-nm"><button type="button" class="ghost sm" id="nmchg">✏️ Cambiar mi nombre</button><form id="nmform" hidden autocomplete="off"><input id="nmin" maxlength="14" placeholder="Tu nombre nuevo" enterkeyhint="done"><button class="ghost sm" type="submit" id="nmok">Cambiar</button><button type="button" class="ghost sm" id="nmcan">Cancelar</button><p class="err" id="nmerr" role="alert"></p></form></div>
-    <div class="prof-st" id="profst"></div>
-    <h3>Lo que traes puesto</h3><div class="prof-eq" id="profeq"></div>
-    <h3>Logros <small id="profn"></small></h3><div id="proflg"></div>
-    <h3>Pasar tu perfil a otro celular</h3><p class="prof-bkp">Así no pierdes tus logros, tus fichas ni lo que compraste si cambias de celular.</p><div class="prof-bk"><button type="button" class="ghost sm" id="bkout1">📤 Sacar mi código</button><button type="button" class="ghost sm" id="bkin1">📥 Tengo un código</button></div>
-    <h3>Tu cuenta en varios aparatos</h3><p class="prof-bkp">Ponle un PIN a tu cuenta y entra desde otro aparato con tu nombre y PIN; el aparato que ya tienes te pregunta si lo dejas entrar.</p><div class="prof-bk"><button type="button" class="ghost sm" id="accpin">🔐 Ponerle PIN</button><button type="button" class="ghost sm" id="accin">📲 Entrar a mi cuenta aquí</button></div><div class="ps-box" id="accbox" hidden></div>
-    <h3>Código de rescate</h3><p class="prof-bkp">Por si pierdes tu aparato: con este código recuperas tu cuenta en otro (no se lo pases a nadie).</p><div class="prof-bk"><button type="button" class="ghost sm" id="psmk">🔗 Ver mi código</button><button type="button" class="ghost sm" id="psin">📥 Tengo el código del otro</button></div>
-    <div class="ps-box" id="psbox" hidden></div>
-    <h3>¿Perdiste tu perfil?</h3><p class="prof-bkp">Si se te borró (por ejemplo, por jugar en modo incógnito), pide un rescate con tu nombre de antes: el creador del juego lo aprueba desde su celular.</p><div class="prof-bk"><button type="button" class="ghost sm" id="rescb">🛟 Recuperar mi perfil</button></div><div class="ps-box" id="rescbox" hidden></div>
+      <div class="prof-st" id="profst"></div></div>
+      <button type="button" class="hrow plg" data-ptab="l"><i aria-hidden="true">🏅</i><span><b>Logros</b><span class="plg-bar"><i id="plgbar"></i></span></span><em id="plgn"></em></button>
+      <h3 class="psec">Tu cuenta</h3>
+      <div class="pcard"><b class="pcard-h">📦 Pasar tu perfil a otro celular</b><p class="prof-bkp">Así no pierdes tus logros, tus fichas ni lo que compraste si cambias de celular.</p><div class="prof-bk"><button type="button" class="ghost sm" id="bkout1">📤 Sacar mi código</button><button type="button" class="ghost sm" id="bkin1">📥 Tengo un código</button></div></div>
+      <div class="pcard"><b class="pcard-h">📱 Tu cuenta en varios aparatos</b><p class="prof-bkp">Ponle un PIN a tu cuenta y entra desde otro aparato con tu nombre y PIN; el aparato que ya tienes te pregunta si lo dejas entrar.</p><div class="prof-bk"><button type="button" class="ghost sm" id="accpin">🔐 Ponerle PIN</button><button type="button" class="ghost sm" id="accin">📲 Entrar a mi cuenta aquí</button></div><div class="ps-box" id="accbox" hidden></div></div>
+      <div class="pcard"><b class="pcard-h">🔗 Código de rescate</b><p class="prof-bkp">Por si pierdes tu aparato: con este código recuperas tu cuenta en otro (no se lo pases a nadie).</p><div class="prof-bk"><button type="button" class="ghost sm" id="psmk">🔗 Ver mi código</button><button type="button" class="ghost sm" id="psin">📥 Tengo el código del otro</button></div>
+    <div class="ps-box" id="psbox" hidden></div></div>
+      <div class="pcard"><b class="pcard-h">🛟 ¿Perdiste tu perfil?</b><p class="prof-bkp">Si se te borró (por ejemplo, por jugar en modo incógnito), pide un rescate con tu nombre de antes: el creador del juego lo aprueba desde su celular.</p><div class="prof-bk"><button type="button" class="ghost sm" id="rescb">🛟 Recuperar mi perfil</button></div><div class="ps-box" id="rescbox" hidden></div></div>
     <div id="crep" hidden><h3>👑 Panel del creador</h3><p class="prof-bkp">Rescates de perfil que piden los jugadores. Apruébalos solo si es la persona (pregúntale en persona).</p><div class="ps-box" id="crepl"></div><h3>🎁 Regalar fichas</h3><p class="prof-bkp">Le llegan al jugador la próxima vez que abra el juego.</p><form id="cregf" class="cre-g" autocomplete="off"><input id="cregn" maxlength="14" placeholder="Nombre del jugador"><input id="cregc" type="number" min="1" max="5000" step="1" placeholder="Fichas" inputmode="numeric"><button class="ghost sm" type="submit" id="cregb">Regalar</button></form><h3>🏅 Dar logros</h3><p class="prof-bkp">Escribe el jugador, revisa qué tiene guardado y marca los logros que le quieras dar. Le llegan la próxima vez que abra el juego (sin fichas).</p><div class="cre-g"><input id="creln" maxlength="14" placeholder="Nombre del jugador" autocomplete="off"><button type="button" class="ghost sm" id="crelv">🔎 Ver qué tiene</button></div><p class="prof-bkp" id="crelinfo"></p><div class="cre-lg" id="crell"></div><button type="button" class="ghost sm" id="crelb">Dar logros</button></div>
+    </div>
+    <div class="ptab" id="ptab-v" role="tabpanel" hidden>
+      <div class="vstage"><button type="button" class="vs-av" id="vsav" aria-label="Cambiar tu animalito"></button><div class="vs-t"><b id="vsnm"></b><small id="vstt"></small><span id="vsbu"></span></div></div>
+      <div class="vcats" id="vcats"></div>
+      <div class="prof-eq" id="profeq"></div>
+    </div>
+    <div class="ptab" id="ptab-l" role="tabpanel" hidden>
+      <div class="lgtop"><div><b id="profn"></b><small>logros</small></div><div class="rbar" id="lgbar"></div><div class="rleg" id="lgleg"></div></div>
+      <div class="lgf" id="lgf"><button type="button" data-lf="" class="on">Todos</button><button type="button" data-lf="no">Me faltan</button><button type="button" data-lf="ok">Ya los tengo</button></div>
+      <div id="proflg"></div>
+    </div>
   </div></section>
   <section class="prof shop" id="shop" hidden role="dialog" aria-modal="true" aria-labelledby="shopt"><div class="prof-in">
     <header class="prof-h"><span class="shop-ic" aria-hidden="true">🛒</span><div><b id="shopt">La tiendita</b><small id="shopcd"></small></div><span class="coinb">🪙 <b data-coins>0</b></span><button type="button" class="prof-x" id="shopx" aria-label="Cerrar">✕</button></header>
     <p class="shop-s">Cosas de adorno para presumir (no ayudan a ganar). Cambia todos los días a medianoche y es solo tuya: a cada quien le sale distinta. Lo más raro casi no sale.</p>
     <div class="shop-g" id="shopg"></div>
-    <h3 class="shop-ct">🧩 Colecciones <small>junta todas las piezas y te ganas fichas</small></h3><ul class="shop-col" id="shopcol"></ul>
+    <h3 class="shop-ct">🧩 Álbum de colecciones <small>junta todas las estampitas y te ganas fichas</small></h3><ul class="shop-col" id="shopcol"></ul>
     <details class="shop-d"><summary>🪙 ¿Cómo gano fichas?</summary><ul id="shopern"></ul></details>
     <details class="shop-d"><summary>🎲 ¿Qué tan seguido sale cada cosa?</summary><div id="shopodds"></div></details>
-    <button type="button" class="ghost sm shop-me" data-prof="1">🎒 Ponerme lo que ya tengo</button>
+    <button type="button" class="ghost sm shop-me" data-prof="v">🎒 Ponerme lo que ya tengo</button>
   </div></section>
   <section class="prof bk" id="bk" hidden role="dialog" aria-modal="true" aria-labelledby="bkt"><div class="prof-in">
     <header class="prof-h"><span class="shop-ic" aria-hidden="true">📦</span><div><b id="bkt">Copia de tu perfil</b><small>Para pasarlo a otro celular</small></div><button type="button" class="prof-x" id="bkx" aria-label="Cerrar">✕</button></header>
@@ -274,6 +297,14 @@
   <section class="sheet-ov" id="newsh" hidden role="dialog" aria-modal="true" aria-labelledby="newh"><div class="sheet-card">
     <b id="newh">✨ ¿Qué hay de nuevo?</b><ul id="newl"></ul><button type="button" class="big" id="newok">¡Va!</button></div></section>
 
+<!-- barra de abajo (solo en el inicio) -->
+<nav class="tabbar" id="tabbar" aria-label="Secciones">
+  <button type="button" data-htab="inicio" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7v8.5a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5a1.5 1.5 0 0 1-1.5-1.5z"/></svg><em>Inicio</em></button>
+  <button type="button" data-htab="jugar"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="17.5" rx="9" ry="3.5"/><path d="M3 17.5v-2.2M21 17.5v-2.2"/><path d="M6.5 15.2V12c0-1.6 2.5-2.8 5.5-2.8s5.5 1.2 5.5 2.8v3.2"/><path d="M6.5 12c0 1.6 2.5 2.8 5.5 2.8s5.5-1.2 5.5-2.8"/><path d="M12 3.5v3M9 4.5l1 2M15 4.5l-1 2"/></svg><em>Jugar</em></button>
+  <button type="button" data-htab="tienda" data-shop="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.6 4h12.8L20 9.5"/><path d="M4 9.5h16v1.2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0 2.7 2.7 0 0 1-5.3 0z"/><path d="M5.2 13.3V20h13.6v-6.7"/><path d="M10 20v-4.2h4V20"/></svg><em>Tienda</em></button>
+  <button type="button" data-htab="perfil" data-prof="p"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.9-4.2 4-6.3 7.5-6.3s6.6 2.1 7.5 6.3"/></svg><em>Perfil</em></button>
+</nav>
+<div class="scan" id="scan" hidden role="dialog" aria-modal="true" aria-label="Escanear el QR"><video id="scanv" playsinline muted></video><span class="scan-fr" aria-hidden="true"><i></i><i></i><i></i><i></i></span><p id="scant">Apunta al cuadro de la tele</p><button type="button" class="big" id="scanx">Cancelar</button></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="vendor/paho-mqtt.min.js"></script>
 <script src="vendor/qrcode.js"></script>
