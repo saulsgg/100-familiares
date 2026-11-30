@@ -344,7 +344,7 @@ function press(ts,pt){const pn=performance.now(),now=ts>0&&ts<=pn&&pn-ts<300?ts:
   if(P.phase==='go'&&now<P.yaAt-5){P.phase='wait';if(!P.foul){P.phase='go';P.lock=now+400;animal(myAv(),.7);vib(25);shake(dome);$('#psub').textContent='¡Muy pronto! Espera tantito y vuelve a tocar';return}}
   if(P.phase==='go'&&!P.foul&&(P.lock>now||now-P.yaAt<MIN_RT)){if(P.lock<=now){P.lock=now+400;animal(myAv(),.7)}vib(25);shake(dome);$('#psub').textContent='¡Muy pronto! Espera tantito y vuelve a tocar';return}
   if(P.phase==='go'){
-    P.phase='sent';P.rt=now-P.yaAt+bzComp(pt);psend({t:'press',r:P.r,rt:P.rt},1);tick();vib(30);padState('sent','¡Listo!',`Tu tiempo: ${sec(P.rt)}`);spk(dome,22,['#fff','#fff3c4',getComputedStyle($('#v-play')).getPropertyValue('--tc')]);return}
+    P.phase='sent';P.rt=now-P.yaAt+bzComp(pt);psend({t:'press',r:P.r,rt:P.rt},1);tick();vib(30);padState('sent','¡Listo!',`Tu tiempo: ${sec(P.rt)}`);$('#pcapt').textContent=sec(P.rt);spk(dome,22,['#fff','#fff3c4',getComputedStyle($('#v-play')).getPropertyValue('--tc')]);return}
   if(P.phase==='wait'){
     if(P.foul){P.phase='early';psend({t:'early',r:P.r,before:Math.max(0,P.yaAt-now)},1);animal(myAv(),1);vib([60,40,60]);padState('early','¡Te adelantaste!',`Tocaste ${sec(Math.max(0,P.yaAt-now))} antes del ¡YA! · esperen el resultado`);shake(dome);return}
     if(P.lock>now)return;P.lock=now+400;animal(myAv(),.7);vib(25);shake(dome);$('#psub').textContent='¡Todavía no! Espera la luz verde';return}
@@ -507,7 +507,7 @@ function warnMe(t){if(!P.found||P.team<0)return;const mine=P.team===t;vib(mine?[
 
 /* ===================== LA RULETA EN EL CELULAR ===================== */
 /* mismo cálculo que la pantalla del juego: todos ven caer el mismo número */
-const WSEG=[1,2,1,3,2,1,4,2],WPA=['#ff2e88','#14b8a6','#8b5cf6','#ff8a1a','#2f80ff','#22c55e','#ffc42e','#e83e8c'],WH_H=1/240;
+const WSEG=[1,2,1,3,2,1,4,2],WPA=['#ff2d8a','#1fd1c1','#7a2c8e','#ff8a1a','#ff5aa8','#13a89a','#ffc42e','#a23cc4'],WH_H=1/240;
 function wTraj(th0,om0,fr){const P=[th0];let th=th0,om=om0,peg=Math.floor(th0/45);
   for(let k=0;k<240*40;k++){const a=Math.abs(om),na=Math.max(0,a-(60+.5*a)*fr*WH_H);om=Math.sign(om)*na;th+=om*WH_H;const pg=Math.floor(th/45);if(pg!==peg){peg=pg;om*=.994}P.push(th);if(na<5)break}
   return P}
@@ -518,11 +518,13 @@ function wphFace(){const c=$('#wphc'),s=c.clientWidth;if(!s||WP.drawn===s)return
     const sh=x.createRadialGradient(r,r,r*.2,r,r,r);sh.addColorStop(0,'rgba(0,0,0,.3)');sh.addColorStop(.6,'rgba(0,0,0,0)');sh.addColorStop(.92,'rgba(255,255,255,.2)');sh.addColorStop(1,'rgba(255,255,255,.05)');x.fillStyle=sh;x.fill();
     x.strokeStyle='#fff';x.lineWidth=Math.max(3,s/95);x.stroke();
     x.save();x.translate(r,r);x.rotate(a0+a/2);x.textAlign='center';x.textBaseline='middle';const fs=Math.round(r*(m===4?.27:.22));x.font=`${fs}px "Lilita One",Rubik,sans-serif`;
-    x.lineJoin='round';x.lineWidth=Math.max(4,s/70);x.strokeStyle=m===4?'rgba(120,60,0,.55)':'rgba(20,10,60,.45)';x.strokeText('×'+m,r*.64,3);x.fillStyle=m===4?'#5a2a00':'#fff';x.fillText('×'+m,r*.64,0);x.restore();
+    x.restore();
     const px=r+Math.cos(a0)*r*.94,py=r+Math.sin(a0)*r*.94,pr=Math.max(3,s/62);x.fillStyle='#ffc42e';x.beginPath();x.arc(px,py,pr,0,7);x.fill()}
   const hg=x.createRadialGradient(r*.94,r*.9,r*.02,r,r,r*.21);hg.addColorStop(0,'#fff6c8');hg.addColorStop(.55,'#ffc42e');hg.addColorStop(1,'#a86a00');x.fillStyle=hg;x.beginPath();x.arc(r,r,r*.21,0,7);x.fill();
-  x.fillStyle='#0b0f3a';x.beginPath();x.arc(r,r,r*.155,0,7);x.fill();x.fillStyle='#ffd76a';x.textAlign='center';x.textBaseline='middle';x.font=`${Math.round(r*.13)}px "Lilita One",Rubik,sans-serif`;x.fillText('100',r,r+1)}
-function wphRot(){$('#wphc').style.transform=`rotate(${WP.th}deg)`}
+  x.fillStyle='#2a0f3a';x.beginPath();x.arc(r,r,r*.155,0,7);x.fill();wphLabs(c,r)}
+/* números derechos también en la ruleta del celular */
+function wphLabs(c,r){let L=$('#wphl');if(!L){L=document.createElement('div');L.id='wphl';L.className='wlabs';L.innerHTML=WSEG.map((m,i)=>`<i class="wlab${m===4?' x4':''}" style="--a:${i*45+22.5}deg"><b>×${m}</b></i>`).join('')+'<i class="wlab wc"><b>100</b></i>';c.after(L)}L.style.setProperty('--wr',r+'px');wphRot()}
+function wphRot(){$('#wphc').style.transform=`rotate(${WP.th}deg)`;const L=$('#wphl');if(L){L.style.transform=`rotate(${WP.th}deg)`;L.style.setProperty('--wth',(-WP.th)+'deg')}}
 function wphAt(t){const P=WP.P;if(!P)return{th:WP.th,done:true};const e=Math.max(0,(t-WP.t0)/1000)/WH_H,i=Math.floor(e);if(i>=P.length-1)return{th:P[P.length-1],done:true};return{th:P[i]+(P[i+1]-P[i])*(e-i),done:false}}
 function wphLoop(t){WP.raf=0;if(!WP.spin)return;const s=wphAt(t);WP.th=s.th;wphRot();const pg=Math.floor(WP.th/45);if(pg!==WP.peg){WP.peg=pg;if(WP.on)sf('peg',.45);else if(WP.me)vib(4)}
   if(s.done){WP.spin=false;if(WP.P===WP.pred){WP.P=WP.pred=null;return}wphLanded();return}WP.raf=requestAnimationFrame(wphLoop)}

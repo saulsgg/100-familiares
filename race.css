@@ -9,7 +9,7 @@
 .hr-nm>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .hr-av{flex:none;width:22px;height:22px}
 .hr-trk{position:relative;height:calc(var(--hw)*.7);border-bottom:2px dashed rgba(255,255,255,.3);background:linear-gradient(180deg,transparent 55%,rgba(120,80,30,.35) 55%,rgba(150,100,40,.45))}
-.hr-gate{position:absolute;left:-2px;top:-3px;bottom:-1px;width:7px;border-radius:2px;background:repeating-linear-gradient(180deg,#e6e9ff 0 4px,#9aa3d9 4px 8px);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.hr-gate{position:absolute;left:-2px;top:-3px;bottom:-1px;width:7px;border-radius:2px;background:repeating-linear-gradient(180deg,#e6e9ff 0 4px,#b8a0c8 4px 8px);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .hr-go{position:absolute;left:0;top:0;bottom:0;right:var(--hw)}
 .hr-tr{position:absolute;left:0;bottom:6px;width:100%;height:6px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--c));opacity:.75}
 .hr-run{position:absolute;left:100%;bottom:0;width:var(--hw);height:calc(var(--hw)*.66);color:var(--c)}
@@ -51,7 +51,7 @@
 .hr.flash .hr-flash{animation:hrfl .5s ease-out}
 @keyframes hrfl{0%{opacity:.5}100%{opacity:0}}
 /* cámara lenta */
-.hr-slowt{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:3;padding:3px 10px;border-radius:99px;background:#0b0f3a;color:#ffd76a;font:800 12px Rubik,sans-serif;letter-spacing:.06em;opacity:0;pointer-events:none;transition:opacity .2s}
+.hr-slowt{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:3;padding:3px 10px;border-radius:99px;background:#1f0c2e;color:#ffd76a;font:800 12px Rubik,sans-serif;letter-spacing:.06em;opacity:0;pointer-events:none;transition:opacity .2s}
 .hr.slow{box-shadow:inset 0 0 0 2px #ffd76a,inset 0 0 40px rgba(0,0,0,.65)}
 .hr.slow .hr-slowt{opacity:1;animation:hrRec .5s steps(1) infinite}.hr.photo .hr-slowt{opacity:0!important}
 @keyframes hrRec{50%{color:#ff4d6d}}
@@ -83,7 +83,7 @@
 .hr-h.hz-fuego .hr-tail,.hr-h.hz-fuego .hr-mane{filter:drop-shadow(0 0 3px #ff8a00)}
 .hr.run .hr-lane:not(.fin) .hr-h.hz-fuego{filter:drop-shadow(0 0 5px #ff5a00)}
 .hr-h.hz-uni{filter:drop-shadow(0 0 4px rgba(255,255,255,.8))}
-.hr-h.hz-fant{opacity:.85;filter:drop-shadow(0 0 6px #9cc0ff)}
+.hr-h.hz-fant{opacity:.85;filter:drop-shadow(0 0 6px #e2b0e8)}
 .hr.run .hr-lane:not(.fin) .hr-h.hz-fant{animation:hrBob .36s linear infinite,hrGhost 1.2s ease-in-out infinite}
 @keyframes hrGhost{50%{opacity:.45}}
 

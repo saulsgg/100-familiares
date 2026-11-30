@@ -80,7 +80,7 @@ const FC=['255,46,136','40,230,210','255,200,70','160,110,255'];
 {const R=raysImg();$$('img.rays').forEach(i=>i.src=R)}
 function pulse(k){if(RM()||document.hidden)return;const f=$('#flash');f.style.background=`radial-gradient(70% 60% at ${k%2?70:30}% 0%,rgba(${FC[k%4]},.4),transparent 70%)`;try{f.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-out'})}catch(e){}}
 /* foquitos: 4 lienzos (apagados + 3 grupos) y solo se prende y apaga cada lienzo */
-const BC=['#ff2e88','#3fe0cc','#ffd76a','#a77bff'];
+const BC=['#ff2d8a','#ffd76a','#ff6fb4','#ffe9a0'];
 function sprite(col,r){const s=Math.ceil(r*6),c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d'),m=s/2,g=x.createRadialGradient(m,m,0,m,m,m);g.addColorStop(0,'#fff');g.addColorStop(.12,'#fff');g.addColorStop(.26,col);g.addColorStop(.38,col+'88');g.addColorStop(1,col+'00');x.fillStyle=g;x.fillRect(0,0,s,s);return c}
 function marquee(m){if(!m)return;const w=m.clientWidth,h=m.clientHeight;if(!w||!h)return;const tv=document.body.classList.contains('tvmode'),key=w+'x'+h+(tv?'t':'');if(m.dataset.k===key)return;m.dataset.k=key;
   const dpr=Math.min(1.5,devicePixelRatio||1),cs=getComputedStyle(m),pad=parseFloat(cs.paddingTop)||16,i=Math.min(pad/2,14),R=parseFloat(cs.borderTopLeftRadius)||24,vm=Math.min(innerWidth,innerHeight),sp=tv?vm*.03:(w<520?19:23),r=tv?Math.max(3,vm*.0055):(w<520?3.2:3.8);
