@@ -161,7 +161,7 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
    - ✅ v63: 1) **Celular nuevo** publicado: paleta «Rosa mexicano»,
      barra abajo, inicio con tarjetas, Jugar con escáner y código en cuadros, tienda con vitrina/estantes/álbum y perfil
      con pestañas. El botón grande del celular (cúpula) se rehace en el paso 2 como botón arcade.
-   - ✅ 2) **Pantalla de juego** hecha en la rama de trabajo (falta publicar, con permiso): los azules de la tele pasaron
+   - ✅ v66: 2) **Pantalla de juego** publicada: los azules de la tele pasaron
      a morados en `style.css`, `lab2.css`, `lab3.css` y `juego.css` (y solo los fondos oscuros en `cmd.css`/`race.css`);
      el diseño nuevo va al final de `fuente/juego/juego.css` («REDISEÑO … paso 2»): marcador con animalitos más grandes,
      pregunta con borde rosa, tablero morado con número rosa y respuestas rosas con puntos dorados, reloj de foquitos
@@ -169,7 +169,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      derechos**: ya no se pintan en la rueda; van en una capa (`wLabs()`/`wRot()` en `lab3.js`; en el celular
      `wphLabs()`/`wphRot()` en `app.js`) que gira con la rueda y se endereza con `--wth`. **Botón arcade** del celular:
      `#dome` con foquitos (`.leds`), apagado al esperar, rosa con «¡YA!» (`.capya`) y turquesa hundido con el tiempo en
-     blanco con contorno (`#pcapt`) al tocarlo.
+     blanco con contorno (`#pcapt`) al tocarlo. Respuestas largas del tablero: `flwFit()` en `lab3.js` mide con las letras de verdad y
+     las achica (`--k`) para que quepan en un renglón, o en dos si son muy largas.
 5. Conexión: si alguien sigue viendo mucho ping, revisar con el registro de red de la sala (tocar el estado de conexión).
 
 ## Pendiente para el rediseño (punto 4)
