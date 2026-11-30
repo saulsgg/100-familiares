@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Muestra animales</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../../fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-700.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d6e4;font-family:Rubik,sans-serif}
+.sheet{padding:40px 48px 44px;width:max-content}
+.sheet>h1{font:400 40px 'Lilita One';color:#221a3a}
+.sheet>p{font:500 18px Rubik;color:#4a4266;margin:6px 0 26px;max-width:1150px}
+.st{display:flex;gap:28px;align-items:center;background:#fff;border-radius:28px;padding:22px 28px;margin-bottom:22px;box-shadow:0 8px 24px rgba(40,30,80,.12)}
+.st>.tx{width:210px;flex:none}
+.st h2{font:400 30px 'Lilita One';color:#221a3a;line-height:1.05}
+.st h2 small{display:block;font:700 16px Rubik;color:#8b5cf6;margin-bottom:4px}
+.st p{font:500 15px Rubik;color:#5a5274;margin-top:8px;line-height:1.35}
+.an{display:flex;gap:18px}
+.an figure{display:flex;flex-direction:column;align-items:center;gap:8px}
+.an svg{width:200px;height:200px;display:block}
+.an figcaption{font:700 16px Rubik;color:#2a2244}
+.sm{flex:none;width:150px;border-left:2px dashed #e2dcef;padding-left:22px}
+.sm small{display:block;font:700 13px Rubik;color:#8a82a6;margin-bottom:8px}
+.sm div{display:grid;grid-template-columns:repeat(2,48px);gap:10px}
+.sm svg{width:48px;height:48px;display:block}
+.sm .dk{margin-top:10px;background:#141a4a;border-radius:12px;padding:8px}
+</style></head><body><div id="out"></div>
+<script>
+/* insignia redonda con recorte */
+const badge=(p,bg,inner,ring,defs='')=>`<svg viewBox="0 0 200 200"><defs><clipPath id="${p}c"><circle cx="100" cy="100" r="93"/></clipPath>${defs}</defs><g clip-path="url(#${p}c)">${bg}${inner}</g>${ring||''}</svg>`;
+const MIR=s=>`<g transform="translate(200 0) scale(-1 1)">${s}</g>`;
+
+/* ===================== ESTILO 1: CARICATURA SUAVE ===================== */
+const eye1=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c||'#2e1a2a'}"/><circle cx="${x-r*.35}" cy="${y-r*.4}" r="${r*.42}" fill="#fff"/><circle cx="${x+r*.38}" cy="${y+r*.35}" r="${r*.18}" fill="#fff"/>`;
+const eyeI=(x,y,r,iris,pc)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${iris}"/><circle cx="${x}" cy="${y+1}" r="${r*.68}" fill="${pc||'#24160c'}"/><circle cx="${x-r*.35}" cy="${y-r*.38}" r="${r*.36}" fill="#fff"/><circle cx="${x+r*.36}" cy="${y+r*.36}" r="${r*.16}" fill="#fff"/>`;
+const ring1=`<circle cx="100" cy="100" r="94" fill="none" stroke="#fff" stroke-width="6"/>`;
+const bg1=(c,d)=>`<circle cx="100" cy="100" r="96" fill="${c}"/>${d||''}`;
+
+const s1={};
+s1.ajolote=(()=>{const O='#c8547e',fr=`<path d="M0 0 C-10 -11 -32 -13 -44 -3 C-32 7 -10 9 0 0Z" fill="#ff6fa3" stroke="#c23f6e" stroke-width="4" stroke-linejoin="round"/><path d="M-10 -2 C-18 -5 -26 -5 -34 -2" stroke="#ffb0cd" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ const gills=`<g transform="translate(54 86) rotate(28)">${fr}</g><g transform="translate(46 108)">${fr}</g><g transform="translate(54 130) rotate(-28)">${fr}</g>`;
+ return badge('a1',bg1('#36b9c9','<circle cx="40" cy="60" r="10" fill="#5fd0dc"/><circle cx="160" cy="44" r="6" fill="#5fd0dc"/><circle cx="168" cy="150" r="12" fill="#5fd0dc"/>'),
+ `<ellipse cx="100" cy="184" rx="46" ry="34" fill="#ffc2d8" stroke="${O}" stroke-width="5"/><ellipse cx="100" cy="190" rx="26" ry="20" fill="#ffe3ee"/>
+ <ellipse cx="68" cy="168" rx="11" ry="7" transform="rotate(-35 68 168)" fill="#ffc2d8" stroke="${O}" stroke-width="4"/><ellipse cx="132" cy="168" rx="11" ry="7" transform="rotate(35 132 168)" fill="#ffc2d8" stroke="${O}" stroke-width="4"/>
+ ${gills}${MIR(gills)}
+ <ellipse cx="100" cy="108" rx="58" ry="47" fill="#ffc2d8"/>
+ <g clip-path="url(#a1h)"><ellipse cx="112" cy="146" rx="72" ry="30" fill="#f7a6c6"/></g>
+ <ellipse cx="100" cy="108" rx="58" ry="47" fill="none" stroke="${O}" stroke-width="5"/>
+ <ellipse cx="76" cy="77" rx="17" ry="7" transform="rotate(-18 76 77)" fill="#fff" opacity=".55"/>
+ <circle cx="100" cy="72" r="3.2" fill="#f08db4"/><circle cx="88" cy="70" r="2.2" fill="#f08db4"/><circle cx="112" cy="70" r="2.2" fill="#f08db4"/>
+ ${eye1(80,104,10)}${eye1(120,104,10)}
+ <ellipse cx="64" cy="121" rx="9" ry="5.5" fill="#ff6f9f" opacity=".55"/><ellipse cx="136" cy="121" rx="9" ry="5.5" fill="#ff6f9f" opacity=".55"/>
+ <path d="M89 119 q11 11 22 0" fill="none" stroke="#8a2d52" stroke-width="4" stroke-linecap="round"/>`,ring1,
+ `<clipPath id="a1h"><ellipse cx="100" cy="108" rx="58" ry="47"/></clipPath>`)})();
+
+s1.jaguar=(()=>{const O='#b06a14',ros=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e38f22" stroke="#5a3210" stroke-width="4"/>`;
+ return badge('j1',bg1('#1f8a5b','<path d="M10 140 q30 -50 60 -20 q-20 10 -60 20z M190 70 q-30 -30 -60 0 q30 10 60 0z" fill="#29a06b"/>'),
+ `<circle cx="52" cy="62" r="22" fill="#f6b23c" stroke="${O}" stroke-width="5"/><circle cx="52" cy="65" r="11" fill="#ffe2b8"/>
+ <circle cx="148" cy="62" r="22" fill="#f6b23c" stroke="${O}" stroke-width="5"/><circle cx="148" cy="65" r="11" fill="#ffe2b8"/>
+ <ellipse cx="100" cy="196" rx="60" ry="38" fill="#f6b23c" stroke="${O}" stroke-width="5"/><ellipse cx="100" cy="200" rx="30" ry="24" fill="#fff1d6"/>
+ <ellipse cx="100" cy="112" rx="64" ry="56" fill="#f6b23c"/>
+ <g clip-path="url(#j1h)"><ellipse cx="114" cy="158" rx="76" ry="32" fill="#e8981f"/></g>
+ ${ros(72,72,6)}${ros(100,63,6.5)}${ros(128,72,6)}${ros(50,106,5.5)}${ros(150,106,5.5)}
+ <g fill="#5a3210"><circle cx="86" cy="82" r="3"/><circle cx="114" cy="82" r="3"/><circle cx="56" cy="134" r="3.2"/><circle cx="144" cy="134" r="3.2"/></g>
+ <ellipse cx="100" cy="112" rx="64" ry="56" fill="none" stroke="${O}" stroke-width="5"/>
+ <ellipse cx="64" cy="90" rx="11" ry="5" transform="rotate(-35 64 90)" fill="#fff" opacity=".45"/>
+ <ellipse cx="87" cy="141" rx="19" ry="15" fill="#fff3dc"/><ellipse cx="113" cy="141" rx="19" ry="15" fill="#fff3dc"/><ellipse cx="100" cy="154" rx="15" ry="9" fill="#fff3dc"/>
+ ${eyeI(76,109,12,'#c9e04a')}${eyeI(124,109,12,'#c9e04a')}
+ <path d="M89 126 h22 q0 9 -11 13 q-11 -4 -11 -13z" fill="#d9677a" stroke="#6b2a18" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M100 139 v6 M100 145 q-7 6 -14 1 M100 145 q7 6 14 1" fill="none" stroke="#5a3210" stroke-width="3.5" stroke-linecap="round"/>
+ <g fill="#c98a3a"><circle cx="80" cy="145" r="2"/><circle cx="76" cy="152" r="2"/><circle cx="120" cy="145" r="2"/><circle cx="124" cy="152" r="2"/></g>
+ <ellipse cx="56" cy="128" rx="9" ry="5" fill="#ff7a5a" opacity=".45"/><ellipse cx="144" cy="128" rx="9" ry="5" fill="#ff7a5a" opacity=".45"/>`,ring1,
+ `<clipPath id="j1h"><ellipse cx="100" cy="112" rx="64" ry="56"/></clipPath>`)})();
+
+s1.quetzal=(()=>{const O='#0d6e43',wing=`<path d="M50 126 C36 144 40 168 58 178 C58 160 62 148 72 138Z" fill="#17a063" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>`;
+ return badge('q1',bg1('#f4b733','<g fill="#f8c95a"><path d="M100 100 L60 0 H90Z"/><path d="M100 100 L150 0 H180Z"/><path d="M100 100 L200 120 V160Z"/><path d="M100 100 L0 110 V150Z"/></g>'),
+ `<path d="M118 164 C152 172 176 194 192 224 L168 224 C158 200 140 188 110 180Z" fill="#17a063" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>
+ <path d="M76 78 Q66 50 84 36 Q84 54 94 62 Q92 36 112 28 Q106 50 112 62 Q120 42 138 46 Q124 58 126 80Z" fill="#1fae6c" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+ <circle cx="100" cy="116" r="56" fill="#2bbd78"/>
+ <g clip-path="url(#q1h)"><ellipse cx="120" cy="156" rx="72" ry="36" fill="#22a96a"/><ellipse cx="100" cy="200" rx="56" ry="46" fill="#e8364b" stroke="#a81d33" stroke-width="4"/><ellipse cx="114" cy="206" rx="56" ry="24" fill="#cf2840"/></g>
+ <circle cx="100" cy="116" r="56" fill="none" stroke="${O}" stroke-width="5"/>
+ ${wing}${MIR(wing)}
+ <ellipse cx="80" cy="82" rx="16" ry="7" transform="rotate(-24 80 82)" fill="#fff" opacity=".4"/>
+ ${eye1(80,107,10.5,'#1c1a24')}${eye1(120,107,10.5,'#1c1a24')}
+ <path d="M91 121 Q100 115 109 121 Q102 135 100 136 Q98 135 91 121Z" fill="#ffcc33" stroke="#a8780c" stroke-width="3.5" stroke-linejoin="round"/>
+ <ellipse cx="65" cy="125" rx="8" ry="5" fill="#ff6b6b" opacity=".45"/><ellipse cx="135" cy="125" rx="8" ry="5" fill="#ff6b6b" opacity=".45"/>`,ring1,
+ `<clipPath id="q1h"><circle cx="100" cy="116" r="56"/></clipPath>`)})();
+
+s1.xolo=(()=>{const O='#2a2d3a',ear=`<path d="M62 96 L38 22 Q74 36 90 76Z" fill="#5b6070" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M62 86 L48 40 Q70 50 80 74Z" fill="#f3a0a8"/>`;
+ return badge('x1',bg1('#e87a4f','<g fill="#f19468"><circle cx="34" cy="70" r="7"/><circle cx="168" cy="62" r="5"/><circle cx="160" cy="160" r="9"/><circle cx="30" cy="150" r="5"/></g>'),
+ `${ear}${MIR(ear)}
+ <ellipse cx="100" cy="196" rx="54" ry="38" fill="#5b6070" stroke="${O}" stroke-width="5"/>
+ <path d="M60 162 Q100 182 140 162 L100 200Z" fill="#e8364b" stroke="#8e1b2c" stroke-width="4" stroke-linejoin="round"/><g fill="#fff"><circle cx="86" cy="176" r="2.6"/><circle cx="104" cy="182" r="2.6"/><circle cx="116" cy="172" r="2.6"/></g>
+ <ellipse cx="100" cy="114" rx="54" ry="52" fill="#5b6070"/>
+ <g clip-path="url(#x1h)"><ellipse cx="114" cy="156" rx="70" ry="30" fill="#4d5161"/></g>
+ <ellipse cx="100" cy="114" rx="54" ry="52" fill="none" stroke="${O}" stroke-width="5"/>
+ <path d="M86 66 C82 50 92 42 99 52 C102 38 118 44 114 66Z" fill="#efe9dd" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M86 82 q14 -7 28 0 M91 90 q9 -5 18 0" fill="none" stroke="#454959" stroke-width="3.5" stroke-linecap="round"/>
+ <ellipse cx="74" cy="84" rx="12" ry="5" transform="rotate(-25 74 84)" fill="#fff" opacity=".3"/>
+ <circle cx="136" cy="94" r="6" fill="#7c8090"/><circle cx="64" cy="132" r="4.5" fill="#7c8090"/>
+ <ellipse cx="100" cy="138" rx="29" ry="20" fill="#6e7484"/>
+ ${eyeI(77,110,11,'#f0b44c','#1e1a18')}${eyeI(123,110,11,'#f0b44c','#1e1a18')}
+ <ellipse cx="100" cy="128" rx="11" ry="7.5" fill="#1e2028"/><ellipse cx="96" cy="125.5" rx="3.5" ry="2" fill="#fff" opacity=".7"/>
+ <path d="M94 143 q6 16 12 0z" fill="#ff7a8a" stroke="#b5404f" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M100 135 v6 M100 141 q-8 7 -16 0 M100 141 q8 7 16 0" fill="none" stroke="#1e2028" stroke-width="3.5" stroke-linecap="round"/>`,ring1,
+ `<clipPath id="x1h"><ellipse cx="100" cy="114" rx="54" ry="52"/></clipPath>`)})();
+
+/* ===================== ESTILO 2: ESTAMPA PLANA ===================== */
+/* figuras sin contorno; la mitad derecha de cada figura va un tono más oscuro */
+const half=(p,shape,dark)=>`${shape}<g clip-path="url(#${p}r)">${shape.replace(/fill="[^"]*"/g,`fill="${dark}"`)}</g>`;
+const R2=p=>`<clipPath id="${p}r"><rect x="100" y="0" width="100" height="200"/></clipPath>`;
+const bg2=c=>`<circle cx="100" cy="100" r="96" fill="${c}"/><path d="M100 4 A96 96 0 0 1 100 196Z" fill="#000" opacity=".06"/>`;
+const ring2=`<circle cx="100" cy="100" r="94" fill="none" stroke="#fff" stroke-width="7"/>`;
+const s2={};
+s2.ajolote=(()=>{const p='a2',cap=(x,y,a)=>`<rect x="-30" y="-7" width="34" height="14" rx="7" transform="translate(${x} ${y}) rotate(${a})" fill="#e85d84"/>`;
+ const g=cap(52,84,30)+cap(46,106,0)+cap(52,128,-30);
+ return badge(p,bg2('#2a9d8f'),`${g}${MIR(g.replace(/#e85d84/g,'#d14d74'))}
+ ${half(p,'<ellipse cx="100" cy="190" rx="44" ry="32" fill="#ffafc5"/>','#f598b3')}
+ ${half(p,'<rect x="44" y="64" width="112" height="90" rx="44" fill="#ffafc5"/>','#f598b3')}
+ <circle cx="80" cy="104" r="8" fill="#1d1b2e"/><circle cx="120" cy="104" r="8" fill="#1d1b2e"/>
+ <circle cx="66" cy="124" r="7" fill="#ff7aa2"/><circle cx="134" cy="124" r="7" fill="#ff7aa2"/>
+ <path d="M90 120 h20 a10 10 0 0 1 -20 0z" fill="#1d1b2e"/>`,ring2,R2(p))})();
+
+s2.jaguar=(()=>{const p='j2',dots=(x,y)=>`<circle cx="${x-5}" cy="${y}" r="3.4" fill="#3d2817"/><circle cx="${x+5}" cy="${y-2}" r="3.4" fill="#3d2817"/><circle cx="${x}" cy="${y+6}" r="3.4" fill="#3d2817"/>`;
+ return badge(p,bg2('#264653'),`
+ ${half(p,'<circle cx="54" cy="64" r="20" fill="#f4a261"/><circle cx="146" cy="64" r="20" fill="#f4a261"/>','#e08e4c')}
+ <circle cx="54" cy="66" r="9" fill="#3d2817"/><circle cx="146" cy="66" r="9" fill="#3d2817"/>
+ ${half(p,'<rect x="62" y="160" width="76" height="60" rx="20" fill="#f4a261"/>','#e08e4c')}
+ ${half(p,'<circle cx="100" cy="112" r="60" fill="#f4a261"/>','#e08e4c')}
+ ${dots(76,74)}${dots(124,74)}${dots(100,64)}${dots(56,110)}${dots(144,110)}
+ ${half(p,'<circle cx="88" cy="142" r="17" fill="#fdebd0"/><circle cx="112" cy="142" r="17" fill="#fdebd0"/>','#f5dcb9')}
+ <path d="M70 108 q8 -10 18 0 q-10 8 -18 0z" fill="#8ac926"/><path d="M112 108 q8 -10 18 0 q-10 8 -18 0z" fill="#8ac926"/>
+ <ellipse cx="79" cy="107" rx="2.6" ry="5" fill="#1d1b2e"/><ellipse cx="121" cy="107" rx="2.6" ry="5" fill="#1d1b2e"/>
+ <path d="M90 128 h20 l-10 11z" fill="#3d2817"/>
+ <path d="M100 139 v7" stroke="#3d2817" stroke-width="3.5" stroke-linecap="round"/>`,ring2,R2(p))})();
+
+s2.quetzal=(()=>{const p='q2';
+ return badge(p,bg2('#ffb703'),`
+ <path d="M120 160 L200 210 L200 236 L110 180Z" fill="#1f8a7a"/>
+ <path d="M80 70 L92 34 L100 66 L110 30 L120 70Z" fill="#2a9d8f"/>
+ ${half(p,'<circle cx="100" cy="116" r="58" fill="#2a9d8f"/>','#23867a')}
+ <g clip-path="url(#q2b)">${half(p,'<rect x="30" y="140" width="140" height="80" fill="#e63946"/>','#cc2f3c')}</g>
+ <path d="M42 114 L72 132 L52 176Z" fill="#1f7f71"/><path d="M158 114 L128 132 L148 176Z" fill="#1a6f63"/>
+ <circle cx="80" cy="108" r="8" fill="#1d1b2e"/><circle cx="120" cy="108" r="8" fill="#1d1b2e"/>
+ <circle cx="83" cy="105" r="2.4" fill="#fff"/><circle cx="123" cy="105" r="2.4" fill="#fff"/>
+ <path d="M90 120 h20 l-10 16z" fill="#ffd166"/>`,ring2,R2(p)+'<clipPath id="q2b"><circle cx="100" cy="116" r="58"/></clipPath>')})();
+
+s2.xolo=(()=>{const p='x2';
+ return badge(p,bg2('#e76f51'),`
+ ${half(p,'<path d="M58 98 L44 20 L92 70Z" fill="#4a4e69"/><path d="M142 98 L156 20 L108 70Z" fill="#4a4e69"/>','#3f4259')}
+ <path d="M62 84 L54 40 L82 68Z" fill="#f4acb7"/><path d="M138 84 L146 40 L118 68Z" fill="#eb9aa7"/>
+ ${half(p,'<rect x="58" y="164" width="84" height="60" rx="18" fill="#4a4e69"/>','#3f4259')}
+ <rect x="58" y="162" width="84" height="14" rx="7" fill="#e63946"/>
+ ${half(p,'<rect x="48" y="62" width="104" height="106" rx="48" fill="#4a4e69"/>','#3f4259')}
+ <path d="M90 64 L94 48 L100 62 L106 46 L110 64Z" fill="#f2e9e4"/>
+ ${half(p,'<ellipse cx="100" cy="140" rx="30" ry="21" fill="#5c6080"/>','#53577a')}
+ <circle cx="78" cy="110" r="10" fill="#f4a261"/><circle cx="122" cy="110" r="10" fill="#f4a261"/>
+ <circle cx="78" cy="111" r="5" fill="#1d1b2e"/><circle cx="122" cy="111" r="5" fill="#1d1b2e"/>
+ <path d="M89 126 h22 a11 9 0 0 1 -22 0z" fill="#1d1b2e"/>
+ <rect x="94" y="142" width="12" height="15" rx="6" fill="#ff8fa3"/>`,ring2,R2(p))})();
+
+/* ===================== ESTILO 3: JUGUETE BRILLANTE ===================== */
+const rg=(id,c1,c2,c3,cx='35%',cy='30%')=>`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="75%"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></radialGradient>`;
+const blur=(id,s)=>`<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${s}"/></filter>`;
+const eye3=(p,x,y,r,iris)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${p}e)"/>${iris?`<circle cx="${x}" cy="${y+1}" r="${r*.62}" fill="#120c08"/>`:''}<ellipse cx="${x-r*.32}" cy="${y-r*.4}" rx="${r*.42}" ry="${r*.3}" fill="#fff" opacity=".95"/><circle cx="${x+r*.4}" cy="${y+r*.38}" r="${r*.15}" fill="#fff" opacity=".9"/>`;
+const bg3=(p,c1,c2)=>`<circle cx="100" cy="100" r="96" fill="url(#${p}bg)"/>`;
+const ring3=p=>`<circle cx="100" cy="100" r="93.5" fill="none" stroke="url(#${p}rg)" stroke-width="7"/>`;
+const rgRing=p=>`<linearGradient id="${p}rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c9c2dd"/></linearGradient>`;
+const shine=(x,y,rx,ry,a,p)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${x} ${y})" fill="#fff" opacity=".7" filter="url(#${p}b2)"/>`;
+const s3={};
+s3.ajolote=(()=>{const p='a3',fr=`<path d="M0 0 C-10 -12 -34 -14 -46 -3 C-34 8 -10 10 0 0Z" fill="url(#${p}g)"/>`;
+ const gl=`<g transform="translate(54 86) rotate(28)">${fr}</g><g transform="translate(46 108)">${fr}</g><g transform="translate(54 130) rotate(-28)">${fr}</g>`;
+ return badge(p,bg3(p),`<ellipse cx="100" cy="166" rx="56" ry="12" fill="#0b4f5c" opacity=".45" filter="url(#${p}b)"/>
+ <ellipse cx="100" cy="186" rx="46" ry="34" fill="url(#${p}h)"/>
+ ${gl}${MIR(gl)}
+ <ellipse cx="100" cy="108" rx="58" ry="47" fill="url(#${p}h)"/>
+ <path d="M54 122 Q100 160 146 122" stroke="#fff" stroke-width="3" fill="none" opacity=".35" filter="url(#${p}b2)"/>
+ ${shine(80,80,20,8,-18,p)}
+ ${eye3(p,80,104,11)}${eye3(p,120,104,11)}
+ <ellipse cx="63" cy="122" rx="11" ry="6" fill="#ff4f8b" opacity=".55" filter="url(#${p}b2)"/><ellipse cx="137" cy="122" rx="11" ry="6" fill="#ff4f8b" opacity=".55" filter="url(#${p}b2)"/>
+ <path d="M90 120 q10 10 20 0" fill="none" stroke="#7a1f45" stroke-width="4" stroke-linecap="round"/>`,ring3(p),
+ `<radialGradient id="${p}bg" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#7ae9f5"/><stop offset="1" stop-color="#127f96"/></radialGradient>${rgRing(p)}
+ ${rg(p+'h','#fff0f6','#ffb3cf','#e0628f')}${rg(p+'g','#ffb3d0','#ff5e98','#c22a63','30%','40%')}${rg(p+'e','#5a3a55','#241020','#0c0408')}${blur(p+'b',6)}${blur(p+'b2',2.2)}`)})();
+
+s3.jaguar=(()=>{const p='j3',ros=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e08a1a" stroke="#5a300c" stroke-width="4" opacity=".9"/>`;
+ return badge(p,bg3(p),`<ellipse cx="100" cy="170" rx="62" ry="12" fill="#063a24" opacity=".5" filter="url(#${p}b)"/>
+ <circle cx="52" cy="62" r="22" fill="url(#${p}h)"/><circle cx="52" cy="65" r="11" fill="#ffe2b8"/><circle cx="148" cy="62" r="22" fill="url(#${p}h)"/><circle cx="148" cy="65" r="11" fill="#ffe2b8"/>
+ <ellipse cx="100" cy="198" rx="60" ry="38" fill="url(#${p}h)"/>
+ <ellipse cx="100" cy="112" rx="64" ry="56" fill="url(#${p}h)"/>
+ ${ros(72,72,6)}${ros(100,63,6.5)}${ros(128,72,6)}${ros(50,106,5.5)}${ros(150,106,5.5)}
+ <g fill="#5a300c" opacity=".9"><circle cx="86" cy="82" r="3"/><circle cx="114" cy="82" r="3"/><circle cx="56" cy="134" r="3.2"/><circle cx="144" cy="134" r="3.2"/></g>
+ ${shine(64,90,11,5,-35,p)}
+ <ellipse cx="87" cy="141" rx="19" ry="15" fill="url(#${p}m)"/><ellipse cx="113" cy="141" rx="19" ry="15" fill="url(#${p}m)"/>
+ ${eye3(p,76,109,12,1)}${eye3(p,124,109,12,1)}
+ <path d="M89 126 h22 q0 9 -11 13 q-11 -4 -11 -13z" fill="url(#${p}n)"/><ellipse cx="96" cy="129" rx="4" ry="2" fill="#fff" opacity=".7"/>
+ <path d="M100 139 v6 M100 145 q-7 6 -14 1 M100 145 q7 6 14 1" fill="none" stroke="#5a300c" stroke-width="3.5" stroke-linecap="round"/>`,ring3(p),
+ `<radialGradient id="${p}bg" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#4fd18f"/><stop offset="1" stop-color="#0e6a40"/></radialGradient>${rgRing(p)}
+ ${rg(p+'h','#ffe3a6','#f7b030','#c2700e')}${rg(p+'m','#ffffff','#fff1d8','#e9c99a')}${rg(p+'n','#ff9aa8','#d9576c','#8a2234')}
+ <radialGradient id="${p}e" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e8ff7a"/><stop offset=".7" stop-color="#9cc21e"/><stop offset="1" stop-color="#4e6a08"/></radialGradient>${blur(p+'b',6)}${blur(p+'b2',2.2)}`)})();
+
+s3.quetzal=(()=>{const p='q3',wing=`<path d="M50 126 C36 144 40 168 58 178 C58 160 62 148 72 138Z" fill="url(#${p}w)"/>`;
+ return badge(p,bg3(p),`<ellipse cx="100" cy="172" rx="58" ry="12" fill="#8a5a00" opacity=".45" filter="url(#${p}b)"/>
+ <path d="M118 164 C152 172 176 194 192 224 L168 224 C158 200 140 188 110 180Z" fill="url(#${p}w)"/>
+ <path d="M76 78 Q66 50 84 36 Q84 54 94 62 Q92 36 112 28 Q106 50 112 62 Q120 42 138 46 Q124 58 126 80Z" fill="url(#${p}h)"/>
+ <circle cx="100" cy="116" r="56" fill="url(#${p}h)"/>
+ <g clip-path="url(#${p}k)"><ellipse cx="100" cy="200" rx="58" ry="46" fill="url(#${p}r)"/></g>
+ ${wing}${MIR(wing)}
+ ${shine(80,82,18,7,-24,p)}
+ ${eye3(p,80,107,11)}${eye3(p,120,107,11)}
+ <path d="M91 121 Q100 115 109 121 Q102 135 100 136 Q98 135 91 121Z" fill="url(#${p}y)"/><ellipse cx="97" cy="120" rx="3" ry="1.6" fill="#fff" opacity=".8"/>
+ <ellipse cx="65" cy="125" rx="9" ry="5" fill="#ff5a5a" opacity=".5" filter="url(#${p}b2)"/><ellipse cx="135" cy="125" rx="9" ry="5" fill="#ff5a5a" opacity=".5" filter="url(#${p}b2)"/>`,ring3(p),
+ `<radialGradient id="${p}bg" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e59a0c"/></radialGradient>${rgRing(p)}
+ <clipPath id="${p}k"><circle cx="100" cy="116" r="56"/></clipPath>
+ ${rg(p+'h','#a6ffd0','#2fc77f','#0b7a45')}${rg(p+'w','#4fe39a','#169a5c','#075a33')}${rg(p+'r','#ff8a95','#e8364b','#9a1027','40%','20%')}${rg(p+'y','#fff4b0','#ffcc33','#c48a0a')}
+ ${rg(p+'e','#4a4a5a','#1c1a24','#060508')}${blur(p+'b',6)}${blur(p+'b2',2.2)}`)})();
+
+s3.xolo=(()=>{const p='x3',ear=`<path d="M62 96 L38 22 Q74 36 90 76Z" fill="url(#${p}h)"/><path d="M62 86 L48 40 Q70 50 80 74Z" fill="url(#${p}p)"/>`;
+ return badge(p,bg3(p),`<ellipse cx="100" cy="172" rx="58" ry="12" fill="#6a2410" opacity=".5" filter="url(#${p}b)"/>
+ ${ear}${MIR(ear)}
+ <ellipse cx="100" cy="198" rx="54" ry="38" fill="url(#${p}h)"/>
+ <path d="M60 162 Q100 182 140 162 L100 200Z" fill="url(#${p}r)"/>
+ <ellipse cx="100" cy="114" rx="54" ry="52" fill="url(#${p}h)"/>
+ <path d="M86 66 C82 50 92 42 99 52 C102 38 118 44 114 66Z" fill="url(#${p}t)"/>
+ <path d="M86 82 q14 -7 28 0 M91 90 q9 -5 18 0" fill="none" stroke="#3a3e4e" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+ ${shine(76,84,16,6,-25,p)}
+ <ellipse cx="100" cy="138" rx="29" ry="20" fill="url(#${p}m)"/>
+ ${eye3(p,77,110,11,1)}${eye3(p,123,110,11,1)}
+ <ellipse cx="100" cy="128" rx="11" ry="7.5" fill="url(#${p}n)"/><ellipse cx="96" cy="125.5" rx="4" ry="2" fill="#fff" opacity=".8"/>
+ <path d="M94 143 q6 16 12 0z" fill="url(#${p}p)"/>
+ <path d="M100 135 v6 M100 141 q-8 7 -16 0 M100 141 q8 7 16 0" fill="none" stroke="#14151c" stroke-width="3.5" stroke-linecap="round"/>`,ring3(p),
+ `<radialGradient id="${p}bg" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffab82"/><stop offset="1" stop-color="#c4522a"/></radialGradient>${rgRing(p)}
+ ${rg(p+'h','#a9aec0','#5d6272','#2c2f3c')}${rg(p+'m','#9aa0b2','#6e7484','#4a4e5c')}${rg(p+'t','#ffffff','#efe9dd','#b9b0a0')}${rg(p+'p','#ffc3cb','#f58a9a','#c4505f')}${rg(p+'r','#ff8a95','#e8364b','#9a1027')}
+ ${rg(p+'n','#5a5e6e','#1e2028','#08080c')}
+ <radialGradient id="${p}e" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".7" stop-color="#e8a23a"/><stop offset="1" stop-color="#8a5a10"/></radialGradient>${blur(p+'b',6)}${blur(p+'b2',2.2)}`)})();
+
+const N={ajolote:'Ajolote',jaguar:'Jaguar',quetzal:'Quetzal',xolo:'Xolo'};
+const ST=[[s1,'Estilo 1','Caricatura suave','Contorno de color (no negro), sombrita de un tono y ojos grandes con brillo. Se les ven los hombros o el cuerpecito.'],
+ [s2,'Estilo 2','Estampa plana','Figuras sencillas sin contorno, como calcomanía. Media cara un tono más oscura. Muy limpio y fácil de ver de lejos.'],
+ [s3,'Estilo 3','Juguete brillante','Como juguete de plástico: volumen, brillos y sombra suave. Ojos de canica. Se ve más "3D".']];
+/* los ids de cada dibujo deben ser únicos: el chiquito los renombra */
+let K=0;const uniq=s=>{const t='u'+(++K)+'_';return s.replace(/id="([a-z0-9]+)"/g,`id="${t}$1"`).replace(/url\(#([a-z0-9]+)\)/g,`url(#${t}$1)`)};
+out.innerHTML=`<div class="sheet"><h1>Animalitos · 3 estilos para escoger</h1><p>Los mismos 4 animales (ajolote, jaguar, quetzal y xolo) dibujados en 3 estilos. A la derecha, cómo se ven chiquitos, como en el marcador y en el botón (en claro y en la tele oscura). El que escojas se usa para rehacer los 25 animalitos.</p>
+${ST.map(([s,a,b,c])=>`<div class="st"><div class="tx"><h2><small>${a}</small>${b}</h2><p>${c}</p></div>
+<div class="an">${Object.keys(N).map(k=>`<figure>${uniq(s[k])}<figcaption>${N[k]}</figcaption></figure>`).join('')}</div>
+<div class="sm"><small>Así se ven chiquitos</small><div>${Object.keys(N).map(k=>uniq(s[k])).join('')}</div><div class="dk">${Object.keys(N).map(k=>uniq(s[k])).join('')}</div></div></div>`).join('')}</div>`;
+</script></body></html>

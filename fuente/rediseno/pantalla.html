@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Muestra pantalla</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../../fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-700.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-800.woff2) format('woff2');font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#1a0b24;--pn:#2a1238;--pn2:#35184a;--ink:#fff5f8;--mute:#c8a8d6;--rosa:#ff2d8a;--tq:#1fd1c1;--oro:#ffb627;--plum:#2a0f3a}
+body{background:#d9d6e4;font-family:Rubik,sans-serif}
+.L{font-family:'Lilita One',Rubik,sans-serif;font-weight:400}
+.sheet{padding:40px 48px 44px;width:max-content}
+.sheet>h1{font:400 40px 'Lilita One';color:#221a3a}
+.sheet>p{font:500 18px Rubik;color:#4a4266;margin:6px 0 24px;max-width:1500px}
+.g2{display:grid;grid-template-columns:repeat(2,960px);gap:40px 40px}
+figure{display:flex;flex-direction:column;gap:10px}
+figcaption{font:700 19px Rubik;color:#2a2244}
+figcaption small{display:block;font:500 15px Rubik;color:#5a5274;margin-top:2px}
+/* tele */
+.tv{position:relative;width:960px;height:540px;border-radius:18px;overflow:hidden;color:var(--ink);box-shadow:0 0 0 10px #15131c,0 24px 50px rgba(20,10,40,.4);
+  background:radial-gradient(60% 50% at 12% -10%,rgba(255,45,138,.45),transparent 70%),radial-gradient(50% 50% at 95% 0%,rgba(31,209,193,.35),transparent 70%),radial-gradient(80% 60% at 50% 110%,#3e1456,transparent 70%),var(--bg)}
+.beam{position:absolute;top:-40px;width:120px;height:420px;opacity:.16;background:linear-gradient(#fff,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:top}
+.top{position:absolute;left:22px;right:22px;top:14px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:baseline;gap:6px}.logo b{font:400 30px 'Lilita One';color:var(--oro);text-shadow:0 3px 0 #b3125e}.logo span{font:400 18px 'Lilita One'}
+.chip{padding:5px 12px;border-radius:14px;background:var(--pn);border:1px solid rgba(255,255,255,.1);font:700 13px Rubik;color:var(--mute)}
+.chip b{color:var(--ink);font-family:'Lilita One';font-weight:400;font-size:15px}
+.chip.r{background:var(--rosa);color:#fff;border:0}.chip.r b{color:#fff}
+.sp{flex:1}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tq);box-shadow:0 0 8px var(--tq);margin-right:6px}
+/* marcador */
+.score{position:absolute;left:22px;right:22px;top:56px;display:grid;grid-template-columns:1fr 130px 1fr;gap:14px;align-items:center}
+.team{position:relative;height:86px;border-radius:22px;display:flex;align-items:center;gap:12px;padding:0 18px 0 12px;color:var(--plum)}
+.team.t0{background:linear-gradient(135deg,#3af0de,#0e9fb0);box-shadow:0 6px 0 #087a88}
+.team.t1{background:linear-gradient(135deg,#ffcf5a,#ff8a1a);box-shadow:0 6px 0 #c25a00;flex-direction:row-reverse;padding:0 12px 0 18px;text-align:right}
+.team.on{box-shadow:0 6px 0 #087a88,0 0 0 4px #fff,0 0 34px rgba(31,209,193,.8)}
+.team .av{width:66px;height:66px;flex:none;border-radius:50%;box-shadow:0 0 0 4px #fff}
+.team .av svg{width:100%;height:100%;display:block}
+.team .nm{font:400 22px 'Lilita One';line-height:1}
+.team .pt{font:400 46px 'Lilita One';line-height:1}
+.team .cmd{margin-left:auto;display:flex;gap:6px}
+.team.t1 .cmd{margin-left:0;margin-right:auto}
+.cmd i{width:30px;height:30px;border-radius:50%;background:rgba(42,15,58,.85);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.cmd i.x{opacity:.35}
+.tag{position:absolute;top:-11px;left:22px;padding:3px 10px;border-radius:10px;background:var(--rosa);color:#fff;font:800 12px Rubik;letter-spacing:.4px;box-shadow:0 0 14px rgba(255,45,138,.7)}
+.bank{height:86px;border-radius:20px;background:var(--pn);border:3px solid var(--rosa);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(255,45,138,.35)}
+.bank small{font:800 11px Rubik;letter-spacing:.6px;text-transform:uppercase;color:var(--mute)}
+.bank b{font:400 44px 'Lilita One';color:var(--oro);line-height:1}
+/* pregunta y reloj */
+.qp{position:absolute;left:22px;right:150px;top:164px;height:84px;border-radius:20px;background:linear-gradient(#2f1242,#1d0a2c);border:2px solid #5a1f6e;display:flex;align-items:center;padding:0 24px;gap:14px}
+.qp b{font:400 34px 'Lilita One';letter-spacing:.3px}
+.qp small{font:800 12px Rubik;color:var(--tq);letter-spacing:.6px;text-transform:uppercase}
+.clock{position:absolute;right:22px;top:150px;width:116px;height:116px}
+/* tablero */
+.board{position:absolute;left:22px;right:22px;top:262px;height:212px;border-radius:24px;background:#140619;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);grid-auto-flow:column;gap:10px 16px;border:3px solid #5a1f6e}
+.bulbs{position:absolute;inset:-3px;pointer-events:none}
+.tile{position:relative;border-radius:14px;background:linear-gradient(#4a1d6a,#2e1145);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tile .n{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7ab8,#c2006a);box-shadow:0 0 0 3px var(--oro),0 0 14px rgba(255,45,138,.6);display:flex;align-items:center;justify-content:center;font:400 26px 'Lilita One';color:#fff}
+.tile.ok{background:linear-gradient(90deg,#ff2d8a,#c8007a);justify-content:space-between;padding:0 8px 0 18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -3px 0 rgba(0,0,0,.2)}
+.tile.ok b{font:400 27px 'Lilita One';color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tile.ok em{font:400 27px 'Lilita One';font-style:normal;color:var(--plum);background:var(--oro);border-radius:12px;padding:2px 14px;box-shadow:0 3px 0 #b36a00}
+.tile.ok i.nn{font:400 18px 'Lilita One';font-style:normal;color:rgba(255,255,255,.7);margin-right:10px}
+.tile.new{box-shadow:0 0 0 3px #fff,0 0 26px rgba(255,255,255,.6),inset 0 2px 0 rgba(255,255,255,.3)}
+.tile.new:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 45%,transparent 55%)}
+.xs{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:12px}
+.xs i{width:50px;height:44px;border-radius:12px;background:var(--pn);border:2px solid #5a1f6e;display:flex;align-items:center;justify-content:center;font:400 30px 'Lilita One';font-style:normal;color:#5a1f6e}
+.xs i.on{background:linear-gradient(#ff3b4f,#b3001f);border-color:#ff8a96;color:#fff;box-shadow:0 0 20px rgba(255,59,79,.7)}
+.say{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);display:none}
+/* ruleta */
+.dim{position:absolute;inset:0;background:rgba(14,4,22,.78);backdrop-filter:blur(3px)}
+.wt{position:absolute;left:0;right:0;top:16px;text-align:center}
+.wt b{display:block;font:400 40px 'Lilita One';color:#fff;text-shadow:0 0 24px rgba(255,45,138,.8)}
+.wt span{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font:700 16px Rubik;color:var(--mute)}
+.wt span i{width:30px;height:30px;display:inline-block}
+.wt span i svg{width:100%;height:100%}
+.wheel{position:absolute;left:50%;top:88px;transform:translateX(-50%);width:430px;height:430px}
+.meter{position:absolute;left:60px;top:150px;width:150px}
+.meter h4{font:800 12px Rubik;letter-spacing:.6px;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.meter div{display:flex;flex-direction:column-reverse;gap:6px}
+.meter p{padding:9px 12px;border-radius:12px;background:var(--pn);font:700 14px Rubik;color:var(--mute);border:2px solid transparent}
+.meter p.on{background:linear-gradient(90deg,#ff2d8a,#ffb627);color:#fff;font:400 18px 'Lilita One';box-shadow:0 0 20px rgba(255,45,138,.6)}
+.medal{position:absolute;right:60px;top:170px;width:190px;text-align:center}
+.medal .m{width:150px;height:150px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffb627 55%,#e07a00);box-shadow:0 0 0 6px #fff,0 0 40px rgba(255,182,39,.9);display:flex;align-items:center;justify-content:center;font:400 64px 'Lilita One';color:var(--plum);position:relative}
+.medal .m:before{content:'';position:absolute;inset:-36px;border-radius:50%;background:repeating-conic-gradient(rgba(255,182,39,.35) 0 10deg,transparent 10deg 20deg);z-index:-1;-webkit-mask:radial-gradient(circle,#000 40%,transparent 70%)}
+.medal b{display:block;margin-top:18px;font:400 26px 'Lilita One'}
+.medal small{font:600 14px Rubik;color:var(--mute)}
+/* carrera */
+.race{position:absolute;left:0;right:0;top:86px;bottom:22px}
+.lane{position:relative;height:100px;display:flex;align-items:center}
+.lane .tk{position:absolute;left:180px;right:0;top:0;bottom:0;background:linear-gradient(#b4592e,#a44f28);border-bottom:3px dashed rgba(255,255,255,.5)}
+.lane:nth-child(2n) .tk{background:linear-gradient(#bd6233,#ad552b)}
+.lane:first-child .tk{border-top:3px solid rgba(255,255,255,.6)}
+.who{position:absolute;left:16px;width:154px;height:76px;border-radius:16px;background:var(--pn);display:flex;align-items:center;gap:8px;padding:0 8px;border-left:6px solid var(--c);z-index:2}
+.who .av{width:46px;height:46px;flex:none}.who .av svg{width:100%;height:100%}
+.who b{display:block;font:400 17px 'Lilita One';line-height:1.05}
+.who small{font:700 12px Rubik;color:var(--mute)}
+.fin{position:absolute;right:86px;top:0;bottom:0;width:18px;background:repeating-conic-gradient(#fff 0 25%,#1a0b24 0 50%) 0 0/18px 18px;z-index:1}
+.rt{position:absolute;right:8px;width:72px;text-align:center;z-index:2}
+.rt em{display:block;font:400 26px 'Lilita One';font-style:normal;color:var(--oro);line-height:1}
+.rt small{font:800 13px Rubik;color:#fff}
+.horse{position:absolute;z-index:3;top:4px}
+.trail{position:absolute;height:34px;top:28px;border-radius:20px;filter:blur(1.5px);z-index:2}
+.trail i{position:absolute;font-style:normal}
+.dust{position:absolute;z-index:2;width:22px;height:14px;border-radius:50%;background:rgba(255,220,180,.55);filter:blur(2px)}
+.rtitle{position:absolute;left:0;right:0;top:14px;text-align:center}
+.rtitle b{font:400 34px 'Lilita One';text-shadow:0 0 20px rgba(255,45,138,.7)}
+.rtitle small{display:block;font:600 14px Rubik;color:var(--mute)}
+/* foto final */
+.flashb{position:absolute;left:-120px;top:-160px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%)}
+.ff{position:absolute;left:36px;top:24px;font:400 42px 'Lilita One';text-shadow:0 0 24px rgba(255,255,255,.6)}
+.photo{position:absolute;left:44px;top:96px;width:560px;padding:14px 14px 58px;background:#fffdf8;border-radius:6px;transform:rotate(-3deg);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.photo .pic{position:relative;height:300px;overflow:hidden;background:linear-gradient(#3e1456 0 34%,#b4592e 34%)}
+.photo .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 28px 'Lilita One';color:var(--plum)}
+.photo .line{position:absolute;left:396px;top:0;bottom:0;width:5px;background:#ffe27a;box-shadow:0 0 10px #ffe27a,0 0 22px rgba(255,45,138,.8)}
+.stamp{position:absolute;padding:4px 10px;border-radius:8px;font:400 22px 'Lilita One';color:var(--plum);background:var(--oro);box-shadow:0 3px 0 #b36a00}
+.stamp.b{background:#fff}
+.win{position:absolute;right:46px;top:110px;width:270px;text-align:center}
+.win .av{width:130px;height:130px;margin:0 auto;position:relative}
+.win .av svg{width:100%;height:100%}
+.rib{position:absolute;right:-6px;bottom:-6px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffb627 60%,#e07a00);box-shadow:0 0 0 4px #fff;display:flex;align-items:center;justify-content:center;font:400 24px 'Lilita One';color:var(--plum)}
+.win b{display:block;margin-top:12px;font:400 30px 'Lilita One'}
+.win .tm{display:inline-block;margin-top:6px;padding:4px 14px;border-radius:12px;background:var(--tq);color:var(--plum);font:400 22px 'Lilita One'}
+.win p{margin-top:16px;padding-top:12px;border-top:2px dashed rgba(255,255,255,.15);font:600 15px Rubik;color:var(--mute)}
+.win p b{display:inline;font:700 15px Rubik;color:var(--ink);margin:0}
+/* celulares */
+.phones{display:flex;gap:46px;margin-top:40px}
+.phone{width:340px;height:700px;border-radius:44px;background:#111;padding:10px;box-shadow:0 26px 50px rgba(30,20,60,.35),0 0 0 2px #2a2a33 inset}
+.scr{position:relative;width:100%;height:100%;border-radius:35px;overflow:hidden;color:var(--ink);
+  background:radial-gradient(110% 55% at 10% -5%,#6a0f55 0%,transparent 60%),radial-gradient(80% 50% at 115% 35%,#0d4a55 0%,transparent 60%),#1a0b24}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:130px;height:28px;background:#111;border-radius:0 0 16px 16px;z-index:5}
+.sb{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 28px;font:700 14px Rubik}
+.pb{display:flex;align-items:center;gap:8px;padding:6px 16px}
+.pb .av{width:38px;height:38px}.pb .av svg{width:100%;height:100%}
+.pb b{font:400 17px 'Lilita One'}
+.pb .tm{margin-left:auto;padding:4px 10px;border-radius:10px;background:var(--tq);color:var(--plum);font:800 12px Rubik}
+.lamps{display:flex;justify-content:center;gap:12px;margin-top:22px}
+.lamps i{width:16px;height:16px;border-radius:50%;background:#3a1d4a;box-shadow:inset 0 0 0 2px rgba(255,255,255,.1)}
+.lamps.on i{background:var(--oro);box-shadow:0 0 14px var(--oro)}
+.lamps.w i{background:var(--tq);box-shadow:0 0 14px var(--tq)}
+.msg{text-align:center;margin-top:16px;font:400 31px 'Lilita One';line-height:1.05}
+.msg small{display:block;font:600 14px Rubik;color:var(--mute);margin-top:6px}
+.arc{position:relative;width:270px;height:270px;margin:26px auto 0}
+.arc svg{width:100%;height:100%;overflow:visible}
+.foot{position:absolute;left:0;right:0;bottom:34px;text-align:center}
+.foot span{display:inline-block;padding:10px 18px;border-radius:14px;border:2px solid rgba(255,255,255,.12);font:700 13px Rubik;color:var(--mute)}
+.cmdb{position:absolute;left:16px;right:16px;bottom:86px;display:flex;gap:8px;justify-content:center}
+.cmdb i{font-style:normal;padding:8px 12px;border-radius:14px;background:var(--pn);font:700 12.5px Rubik;color:var(--ink);border:1px solid rgba(255,255,255,.1)}
+.conf{position:absolute;width:8px;height:14px;border-radius:2px}
+</style></head><body><div id="out"></div>
+<script src="lib_ani1.js"></script>
+<script src="lib_pers.js"></script>
+<script>
+const AV=k=>S1[k];
+const beams=`<i class="beam" style="left:80px;transform:rotate(18deg);background:linear-gradient(#ff2d8a,transparent)"></i><i class="beam" style="left:300px;transform:rotate(6deg)"></i><i class="beam" style="right:280px;transform:rotate(-8deg)"></i><i class="beam" style="right:70px;transform:rotate(-20deg);background:linear-gradient(#1fd1c1,transparent)"></i>`;
+const topb=`<div class="top"><span class="logo"><b>100</b><span>Familiares</span></span><span class="chip">Ronda <b>2 de 5</b></span><span class="chip r">Vale <b>×2</b></span><span class="sp"></span><span class="chip"><i class="dot"></i>Sala <b>KTRM</b> · 6 jugadores</span></div>`;
+const bulbs=(w,h,r)=>`<svg class="bulbs" width="${w}" height="${h}" style="filter:drop-shadow(0 0 4px rgba(255,182,39,.8))"><rect x="5" y="5" width="${w-10}" height="${h-10}" rx="${r}" fill="none" stroke="#ffd56a" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 22"/><rect x="5" y="5" width="${w-10}" height="${h-10}" rx="${r}" fill="none" stroke="#ff5aa8" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 22" stroke-dashoffset="11"/></svg>`;
+function clock(n){const seg=15,R=46;let a='';for(let i=0;i<seg;i++){const a0=(-90+i*24+3)*Math.PI/180,a1=(-90+(i+1)*24-3)*Math.PI/180;
+  const on=i<n,c=on?(n<=5?'#ff2d8a':'#1fd1c1'):'#3a1d4a';
+  a+=`<path d="M${(58+R*Math.cos(a0)).toFixed(1)} ${(60+R*Math.sin(a0)).toFixed(1)} A${R} ${R} 0 0 1 ${(58+R*Math.cos(a1)).toFixed(1)} ${(60+R*Math.sin(a1)).toFixed(1)}" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round" ${on?'filter="url(#cg)"':''}/>`}
+ return `<svg class="clock" viewBox="0 0 116 116"><defs><filter id="cg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <rect x="50" y="0" width="16" height="10" rx="3" fill="#ffb627" stroke="#7a3a00" stroke-width="2"/><rect x="86" y="10" width="12" height="9" rx="3" transform="rotate(40 92 14)" fill="#ffb627" stroke="#7a3a00" stroke-width="2"/>
+ <circle cx="58" cy="60" r="55" fill="#2a1238" stroke="#ffb627" stroke-width="4"/><circle cx="58" cy="60" r="35" fill="#1a0b24"/>${a}
+ <text x="58" y="70" text-anchor="middle" font-family="Lilita One" font-size="34" fill="#fff">${n}</text><text x="58" y="84" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="9" fill="#c8a8d6">SEG</text></svg>`}
+const tile=(i,a,p,cls)=>a?`<div class="tile ok ${cls||''}"><b><i class="nn">${i}</i>${a}</b><em>${p}</em></div>`:`<div class="tile"><span class="n">${i}</span></div>`;
+const team=(t,k,nm,pt,on,cmd)=>`<div class="team t${t} ${on?'on':''}">${on?'<span class="tag">¡CONTESTAN!</span>':''}<span class="av">${AV(k)}</span><span><span class="nm">${nm}</span><br><span class="pt">${pt}</span></span><span class="cmd">${cmd}</span></div>`;
+const tablero=`<div class="tv">${beams}${topb}
+<div class="score">${team(0,'ajolote','Turquesas',145,1,'<i>💡</i><i class="x">🔇</i><i>💬</i>')}<div class="bank"><small>En juego</small><b>47</b></div>${team(1,'jaguar','Dorados',98,0,'<i>💡</i><i>🔇</i><i>💬</i>')}</div>
+<div class="qp"><small>Pregunta</small><b>Algo que llevas a la playa</b></div>${clock(9)}
+<div class="board">${bulbs(916,212,24)}${tile(1,'Bloqueador',32)}${tile(2,'Toalla',25,'new')}${tile(3)}${tile(4)}${tile(5,'Lentes de sol',8)}${tile(6)}</div>
+<div class="xs"><i class="on">✕</i><i>✕</i><i>✕</i></div></div>`;
+
+/* ruleta */
+function wheel(){const V=['×1','×2','×1','×3','×1','×2','×1','×4'],C=['#ff2d8a','#1fd1c1','#7a2c8e','#ffb627','#ff2d8a','#1fd1c1','#7a2c8e','#ffb627'];let s='';
+ for(let i=0;i<8;i++){const a0=(-90-22.5+i*45)*Math.PI/180,a1=(-90+22.5+i*45)*Math.PI/180,R=176;
+  s+=`<path d="M215 215 L${(215+R*Math.cos(a0)).toFixed(1)} ${(215+R*Math.sin(a0)).toFixed(1)} A${R} ${R} 0 0 1 ${(215+R*Math.cos(a1)).toFixed(1)} ${(215+R*Math.sin(a1)).toFixed(1)}Z" fill="${C[i]}"/>`;
+  s+=`<path d="M215 215 L${(215+R*Math.cos(a0)).toFixed(1)} ${(215+R*Math.sin(a0)).toFixed(1)} A${R} ${R} 0 0 1 ${(215+R*Math.cos(a1)).toFixed(1)} ${(215+R*Math.sin(a1)).toFixed(1)}Z" fill="url(#wsh)"/>`;
+  const am=(-90+i*45)*Math.PI/180;s+=`<text x="${(215+120*Math.cos(am)).toFixed(1)}" y="${(215+120*Math.sin(am)).toFixed(1)}" transform="rotate(${i*45} ${(215+120*Math.cos(am)).toFixed(1)} ${(215+120*Math.sin(am)).toFixed(1)})" text-anchor="middle" dominant-baseline="central" font-family="Lilita One" font-size="${V[i]==='×4'?44:38}" fill="#fff" stroke="#2a0f3a" stroke-width="7" paint-order="stroke">${V[i]}</text>`;
+  if(V[i]==='×4')s+=`<g transform="rotate(${i*45} 215 215)">${PJ.star(195,80,7,'#fff')}${PJ.star(238,74,5,'#fff')}</g>`}
+ let b='';for(let i=0;i<24;i++){const a=(i*15)*Math.PI/180;b+=`<circle cx="${(215+194*Math.cos(a)).toFixed(1)}" cy="${(215+194*Math.sin(a)).toFixed(1)}" r="7" fill="${i%2?'#ff5aa8':'#ffe27a'}"/>`}
+ let sep='';for(let i=0;i<8;i++){const a=(-90-22.5+i*45)*Math.PI/180;sep+=`<path d="M215 215 L${(215+176*Math.cos(a)).toFixed(1)} ${(215+176*Math.sin(a)).toFixed(1)}" stroke="#fff" stroke-width="4" opacity=".85"/>`}
+ return `<svg class="wheel" viewBox="0 0 430 430"><defs><radialGradient id="wsh" cx="50%" cy="50%" r="50%"><stop offset=".25" stop-color="#000" stop-opacity=".25"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></radialGradient>
+ <radialGradient id="hub" cx="40%" cy="35%"><stop offset="0" stop-color="#7a2c8e"/><stop offset="1" stop-color="#2a0f3a"/></radialGradient><filter id="bg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+ <circle cx="215" cy="215" r="210" fill="#2a1238" stroke="#ffb627" stroke-width="6"/><g filter="url(#bg)">${b}</g>${b}
+ <circle cx="215" cy="215" r="180" fill="#ffb627"/><g transform="rotate(-135 215 215)">${s}${sep}</g>
+ <circle cx="215" cy="215" r="44" fill="url(#hub)" stroke="#ffb627" stroke-width="6"/><text x="215" y="227" text-anchor="middle" font-family="Lilita One" font-size="32" fill="#ffb627">100</text>
+ <path d="M215 72 L194 24 a24 24 0 1 1 42 0Z" fill="#ff2d8a" stroke="#ffe27a" stroke-width="5" stroke-linejoin="round"/><circle cx="215" cy="18" r="8" fill="#fff3c4"/></svg>`}
+const ruleta=`<div class="tv">${beams}${topb}<div class="dim"></div>
+<div class="wt"><b>¡Avienta la ruleta!</b><span><i>${AV('xolo')}</i>Le toca a Tía Turbo · desliza en tu celular</span></div>
+<div class="meter"><h4>Fuerza</h4><div><p>Débil</p><p>Normal</p><p>¡Qué fuerza!</p><p class="on">¡SÚPER GIRO!</p></div></div>
+${wheel()}
+<div class="medal"><div class="m">×3</div><b>¡Vale triple!</b><small>Los puntos de esta ronda</small></div></div>`;
+
+/* carrera */
+const RH=(c,s,o,m1,m2,m3,mo,cl,num)=>({c,s,o,m1,m2,m3,mo,cl,cl2:'#fff',br:'#ff2d8a',ear:'#ffb3c8',nosun:1,num});
+const H1=RH('#c87a3e','#b0662e','#5a2a10','#5a2a14','#3a1a0a','#3a1a0a','#24100a','#1fd1c1',1),
+ H2=RH('#ece6dc','#d6cdbf','#5a4a3a','#b8aa98','#8a7a6a','#8a7a6a','#4a3a2a','#ffb627',2),
+ H4=RH('#4a3426','#3a281c','#1a0f08','#2a1a10','#1a0f08','#1a0f08','#0a0604','#ffb627',4);
+const H3=Object.assign({},PJ.HP.helios,{nosun:0});
+let HU=0;const hs=(P,w)=>`<svg width="${w}" height="${(w*230/360).toFixed(0)}" viewBox="0 -6 360 230">${PJ.horse('rh'+(++HU),P)}</svg>`;
+const AUR={gal:'linear-gradient(90deg,transparent,#7b4dff 45%,#3fe0cc 80%,#fff)',fue:'linear-gradient(90deg,transparent,#ff5a1f 45%,#ffd23f 85%,#fff)',hel:'linear-gradient(90deg,transparent,#2f5bff 45%,#ffd23f 85%,#fff)'};
+const sparks=(n,c)=>Array.from({length:n},(_,i)=>`<i style="left:${12+i*(84/n)}%;top:${i%2?-14:22}px">${PJ.star(0,0,0,'#fff').replace('<path','<svg width="14" height="14" viewBox="-7 -7 14 14"><path').replace('/>','/></svg>')}</i>`).join('');
+const st=(c)=>`<svg width="14" height="14" viewBox="-7 -7 14 14">${PJ.star(0,0,6.5,c)}</svg>`;
+function lane(k,nm,tm,col,P,x,au,pos,t){return `<div class="lane"><div class="tk"></div><div class="who" style="--c:${col}"><span class="av">${AV(k)}</span><span><b>${nm}</b><small>${tm}</small></span></div>
+ ${au?`<div class="trail" style="left:190px;width:${x-150}px;background:${AUR[au]}">${[.25,.45,.62,.8].map((f,i)=>`<i style="left:${f*100}%;top:${i%2?-12:24}px">${st(i%2?'#fff':'#ffe27a')}</i>`).join('')}</div>`:`<i class="dust" style="left:${x-6}px;top:62px"></i><i class="dust" style="left:${x-24}px;top:56px;opacity:.6"></i>`}
+ <div class="horse" style="left:${x}px">${hs(P,140)}</div>
+ <div class="rt"><em>${pos}</em><small>${t}</small></div></div>`}
+const carrera=`<div class="tv" style="background:radial-gradient(60% 40% at 20% 0%,rgba(255,45,138,.4),transparent 70%),radial-gradient(50% 40% at 85% 0%,rgba(31,209,193,.3),transparent 70%),#1a0b24">
+<div class="rtitle"><b>¿Quién tocó primero?</b><small>Cada caballo es un jugador: el más rápido en el botón llega primero</small></div>
+<div class="race"><i class="fin"></i>
+${lane('ajolote','Tío Tornado','Turquesas','#1fd1c1',H1,700,'gal','1°','0.21 s')}
+${lane('jaguar','Tía Turbo','Dorados','#ffb627',H2,672,'fue','2°','0.22 s')}
+${lane('quetzal','Prima Rayo','Turquesas','#1fd1c1',H3,520,'hel','3°','0.34 s')}
+${lane('xolo','Tío Lento','Dorados','#ffb627',H4,410,'','4°','0.58 s')}</div></div>`;
+
+/* foto final */
+const half=(P,w,id)=>`<svg width="${w}" height="${(w*124/136).toFixed(0)}" viewBox="214 0 136 124">${PJ.horse(id,P)}</svg>`;
+const foto=`<div class="tv"><i class="flashb"></i><div class="ff">📸 ¡FOTO FINAL!</div>
+<div class="photo"><div class="pic">
+ <div style="position:absolute;left:120px;top:-26px;filter:brightness(.92)">${half(H2,250,'ff2')}</div>
+ <div style="position:absolute;left:180px;top:86px">${half(H1,250,'ff1')}</div>
+ <i class="line"></i>
+ <span class="stamp b" style="left:250px;top:14px">0.219 s</span><span class="stamp" style="left:420px;top:128px">0.214 s</span>
+</div><div class="cap">¡Por una nariz!</div></div>
+<div class="win"><div class="av">${AV('ajolote')}<span class="rib">1°</span></div><b>Tío Tornado</b><span class="tm">Turquesas</span>
+<p>2° <b>Tía Turbo</b> · 0.219 s<br>Les ganó por 5 milésimas</p></div></div>`;
+
+/* botón tipo arcade */
+function arcade(st){const lit=st==='ya',win=st==='win';
+ const cap=lit?['#ff8ac4','#ff2d8a','#b3005e']:win?['#7af5ea','#1fd1c1','#0a7f8a']:['#8a4a70','#5a2a48','#3a1430'];
+ let leds='';for(let i=0;i<20;i++){const a=i*18*Math.PI/180;leds+=`<circle cx="${(135+122*Math.cos(a)).toFixed(1)}" cy="${(128+122*Math.sin(a)).toFixed(1)}" r="5.5" fill="${lit?(i%2?'#ffe27a':'#ff8ac4'):win?'#7af5ea':'#3a1d4a'}"/>`}
+ const dy=win?8:0;
+ return `<div class="arc"><svg viewBox="0 0 270 270"><defs><radialGradient id="cp${st}" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="${cap[0]}"/><stop offset=".55" stop-color="${cap[1]}"/><stop offset="1" stop-color="${cap[2]}"/></radialGradient>
+ <linearGradient id="rg${st}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8e0f0"/><stop offset=".5" stop-color="#9a8ab0"/><stop offset="1" stop-color="#5a4a70"/></linearGradient>
+ <filter id="gl${st}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${lit?14:8}"/></filter></defs>
+ ${lit||win?`<circle cx="135" cy="128" r="112" fill="${lit?'#ff2d8a':'#1fd1c1'}" opacity=".75" filter="url(#gl${st})"/>`:''}
+ <ellipse cx="135" cy="236" rx="118" ry="16" fill="#000" opacity=".35"/>
+ <circle cx="135" cy="134" r="132" fill="#2a1238"/><circle cx="135" cy="128" r="132" fill="#3a1650" stroke="#5a2a70" stroke-width="3"/>
+ <g ${lit||win?`filter="url(#gl${st})"`:''} opacity="${lit||win?.9:0}">${leds}</g>${leds}
+ <circle cx="135" cy="128" r="104" fill="url(#rg${st})"/><circle cx="135" cy="128" r="94" fill="#1a0b24"/>
+ <ellipse cx="135" cy="${150}" rx="86" ry="78" fill="${cap[2]}"/>
+ <circle cx="135" cy="${126+dy}" r="84" fill="url(#cp${st})"/>
+ <ellipse cx="108" cy="${86+dy}" rx="34" ry="18" transform="rotate(-25 108 ${86+dy})" fill="#fff" opacity="${lit?.55:.3}"/>
+ <text x="135" y="${146+dy}" text-anchor="middle" font-family="Lilita One" font-size="${lit?54:40}" fill="#fff" opacity="${lit?1:.55}" stroke="${cap[2]}" stroke-width="4" paint-order="stroke">${lit?'¡YA!':win?'0.21 s':'¡100!'}</text></svg></div>`}
+const conf=()=>Array.from({length:18},(_,i)=>`<i class="conf" style="left:${i%2?14+(i*7)%26:282+(i*5)%26}px;top:${330+(i*37)%300}px;background:${['#ff2d8a','#1fd1c1','#ffb627','#fff'][i%4]};transform:rotate(${i*37}deg)"></i>`).join('');
+const ph=(inner)=>`<div class="phone"><div class="scr"><div class="notch"></div><div class="sb"><span>9:41</span><span>▮▮▮</span></div>${inner}</div></div>`;
+const pbar=`<div class="pb"><span class="av">${AV('ajolote')}</span><b>Tío Tornado</b><span class="tm">Turquesas</span></div>`;
+const cmdb=`<div class="cmdb"><i>💡 Pista</i><i>🔇 Silencio</i><i>💬 Junta</i></div>`;
+const p1=ph(`${pbar}<div class="lamps"><i></i><i></i><i></i></div><div class="msg">Espérate…<small>Toca cuando la tele diga ¡YA!</small></div>${arcade('off')}${cmdb}<div class="foot"><span>Cambiar de equipo</span></div>`);
+const p2=ph(`${pbar}<div class="lamps on"><i></i><i></i><i></i></div><div class="msg" style="color:#ffe27a;text-shadow:0 0 20px rgba(255,45,138,.9)">¡YA!<small>¡Tócalo!</small></div>${arcade('ya')}${cmdb}<div class="foot"><span>Cambiar de equipo</span></div>`);
+const p3=ph(`${conf()}${pbar}<div class="lamps w"><i></i><i></i><i></i></div><div class="msg" style="color:#7af5ea">¡Fuiste el primero!<small>Tu equipo contesta</small></div>${arcade('win')}${cmdb}<div class="foot"><span>Cambiar de equipo</span></div>`);
+
+const Q=new URLSearchParams(location.search).get('h')||'tv';
+if(Q==='tv')out.innerHTML=`<div class="sheet"><h1>Pantalla de juego · muestra con «Rosa mexicano»</h1><p>Así se vería la tele con la paleta que escogiste y los animalitos nuevos. Arriba: tablero con el reloj nuevo y la ruleta. Abajo: la carrera de caballos (el aura de cada quien se vuelve una estela) y la foto final cuando quedan casi juntos.</p>
+<div class="g2"><figure>${tablero}<figcaption>Tablero y reloj<small>Respuestas que se destapan en rosa con sus puntos en dorado; el reloj es un cronómetro de 15 foquitos que se apagan (y se ponen rosas en los últimos 5).</small></figcaption></figure>
+<figure>${ruleta}<figcaption>Ruleta<small>Foquitos alrededor, flecha rosa, la fuerza del giro a un lado y el premio en una medalla.</small></figcaption></figure>
+<figure>${carrera}<figcaption>Carrera de caballos<small>Cada carril es un jugador; atrás de su caballo va la estela de su aura (galaxia, fuego, Helios…). Al que no trae aura le sale polvito.</small></figcaption></figure>
+<figure>${foto}<figcaption>Foto final<small>Si los dos primeros llegan casi juntos, flashazo y foto con los tiempos.</small></figcaption></figure></div></div>`;
+else out.innerHTML=`<div class="sheet"><h1>Botón del celular · tipo arcade</h1><p>Un botón grande de maquinita con foquitos alrededor. Apagado mientras esperas, se prende rosa en el ¡YA! y se pone turquesa (hundido) cuando ganas.</p>
+<div class="phones" style="margin-top:0"><figure>${p1}<figcaption>Esperando</figcaption></figure><figure>${p2}<figcaption>¡YA!</figcaption></figure><figure>${p3}<figcaption>Ganaste el botón</figcaption></figure></div></div>`;
+</script></body></html>

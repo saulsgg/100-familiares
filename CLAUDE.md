@@ -121,6 +121,26 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
    Logros); tienda tipo vitrina con colecciones como álbum; inicio con tarjetas grandes; tablero, botón tipo arcade, reloj,
    ruleta y **carrera de caballos** rehechos (aura como estela, galope, foto final); auras secretas y míticas mucho más
    trabajadas; **todos los animales** rediseñados (mandar 3 estilos de muestra con 4 animales cada uno para escoger).
+   - ✅ **Muestras aprobadas** (nov 2026). Están en `fuente/rediseno/` (no son parte del juego; se ven sirviendo la raíz
+     del repo, p. ej. `fuente/rediseno/pantalla.html?h=tv`). Úsalas como guía de dibujo y colores:
+     - **Celular**: la paleta «Rosa mexicano» (`celular.html?t=c`; las opciones 1, 2, 4, 5 y 6 se descartaron): fondo
+       morado oscuro `#1a0b24` con luces rosa y turquesa, tarjetas `#2a1238`/`#35184a`, rosa mexicano `#ff2d8a`
+       (botones y lo activo), turquesa `#1fd1c1`, amarillo cempasúchil `#ffb627` (el «100» del logo), letra `#fff5f8`.
+       Diseño: barra abajo, inicio con tarjetas grandes, Jugar (QR + código en cuadros grandes), tienda con vitrina del
+       día + estantes + álbum de colecciones, perfil con pestañas.
+     - **Animalitos**: estilo 1 «Caricatura suave» (`animales.html`, primera fila): contorno de color (un tono oscuro
+       del relleno, no negro), sombra de un solo tono abajo a la derecha, brillo arriba a la izquierda, ojos grandes con
+       dos brillitos, chapitas, y se les ve el cuerpecito o los hombros. Los estilos 2 y 3 se descartaron.
+     - **Kaiju**: «Lava», **Chispita**: «Bengalita», **Daitaku Helios**: la versión con los colores de la corredora
+       (ver «Pendiente para el rediseño» abajo; dibujos en `personajes.html`).
+     - **Pantalla de juego** (`pantalla.html?h=tv`) y **botón tipo arcade** (`pantalla.html?h=bt`), con estos
+       **ajustes que pidió el dueño** (no hace falta otra muestra, solo hacerlos al rehacerlo):
+       1. **Ruleta**: todos los números **derechos** (sin girar con la rueda) para que se lean de lejos.
+       2. **Botón ganado**: el tiempo en **blanco o con contorno** para que se lea sobre el turquesa.
+       3. **Foto final**: lo rosa del hocico de los caballos (la brida) **no debe parecer lengua** (otro color o en otro
+          lugar).
+       4. **Tablero**: los **iconos (animalitos) de los equipos más grandes** en el marcador.
+   - Falta muestra de: **auras secretas y míticas** (mandarla antes de rehacerlas).
 5. Conexión: si alguien sigue viendo mucho ping, revisar con el registro de red de la sala (tocar el estado de conexión).
 
 ## Pendiente para el rediseño (punto 4)
@@ -130,6 +150,16 @@ Dibujos provisionales que se rehacen bien al final (funcionan, pero el arte es s
   **picos de cristal que brillan** en la espalda y la cola, panza clara y **rugiendo**). Úsala como referencia de
   **estilo y vibra**, lo más parecido posible en **tamaño, pose, picos que brillan y rugido**, pero **cambiando colores y
   cabeza** para que no se confunda con **Godzilla** (personaje con dueño): nada de negro con picos azules y panza crema,
-  y una cabeza/cara claramente distinta. **Mandarle 2 o 3 opciones** en imagen para que escoja.
+  y una cabeza/cara claramente distinta. ✅ **Escogió la opción «Lava»** (`fuente/rediseno/personajes.html?h=k`): rojo
+  lava `#e8553e` con contorno `#8a2416`, panza `#ffe0b0`, picos de cristal amarillos que brillan (`#fffbd0`→`#ffd23f`→
+  `#ff8a1a`), cabeza redonda con dos cuernitos curvos color crema, ojos grandes con cejas, boca abierta rugiendo con dos
+  colmillos, brazos abiertos, cola con 3 cristales y ondas de rugido a los lados. Como animalito: el mismo dibujo
+  recortado del pecho para arriba, con un volcán de fondo.
 - **Chispita** (animalito mítico del logro «Travieso»): ayudante travieso original, sin parecerse a los Minions.
+  ✅ **Escogió «Bengalita»** (`personajes.html?h=d`): una chispa viva como bengala de fiesta; cuerpo de llamita rosa
+  `#ff4fa3` con centro amarillo/dorado, chispas que salen de la punta de la cabeza, guiña un ojo y saca la lengua,
+  bracitos arriba; fondo azul noche `#26206e` con estrellitas. Al animarla: que chisporroteen las chispas.
 - **Caballo «Daitaku Helios»**: colores parecidos a los de la corredora del anime, diseño propio (sin copiar el personaje).
+  ✅ **Escogió la versión con los colores de la corredora** (`personajes.html?h=hel`): pelaje café oscuro `#7a4426`,
+  crin y cola cafés con puntas y mechones azul rey `#2f5bff`, mantilla azul `#1f3fbf` con franja amarilla `#ffd23f` y un
+  sol, botas azules en las 4 patas y una estrellita dorada en el copete.
