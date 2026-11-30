@@ -847,3 +847,4 @@ body[data-v=home] .aviso{bottom:calc(var(--navh) + 12px + env(safe-area-inset-bo
 .prof-h>div{min-width:0}.prof-h>div small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shop-c.vit .shop-ti{font-size:28px}.shop-c.vit .wrp b{font-size:34px}.shop-c.vit .shop-ce{font-size:72px}.shop-c.vit .shop-hz,.shop-c.vit .shop-hz .hr-h{width:150px;height:94px}
 #hinews small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#hjugar #code:focus-visible{outline:none}
