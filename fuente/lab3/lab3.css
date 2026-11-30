@@ -99,7 +99,7 @@
 .l3-med{position:absolute;left:50%;top:50%;z-index:5;width:44%;aspect-ratio:1;margin:-22% 0 0 -22%;display:grid;place-items:center;pointer-events:none;opacity:0}
 .l3-med b{position:relative;display:grid;place-items:center;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 30%,#ff8ac2,#ff2e88 55%,#a10a52);color:#fff;font:400 calc(var(--ws)*.13)/1 var(--disp);text-shadow:0 3px 0 rgba(0,0,0,.35);box-shadow:0 0 0 5px #fff3c4,0 0 0 9px #d98a00,0 0 40px rgba(255,46,136,.8)}
 .l3-med.x4 b{background:radial-gradient(circle at 38% 30%,#fff3b0,#ffc42e 55%,#c27c00);color:#5a2a00;text-shadow:none;box-shadow:0 0 0 5px #fff,0 0 0 9px #ff2e88,0 0 50px rgba(255,196,46,.95)}
-.l3-med.x1 b{background:radial-gradient(circle at 38% 30%,#7fb0ff,#2f80ff 55%,#1645a8);box-shadow:0 0 0 5px #fff3c4,0 0 0 9px #d98a00,0 0 30px rgba(47,128,255,.7)}
+.l3-med.x1 b{background:radial-gradient(circle at 38% 30%,#9af7ee,#1fd1c1 55%,#0a7f86);box-shadow:0 0 0 5px #fff3c4,0 0 0 9px #d98a00,0 0 30px rgba(31,209,193,.7)}
 .l3-rays{position:absolute;inset:-30%;border-radius:50%;background:repeating-conic-gradient(rgba(255,230,150,.55) 0 9deg,transparent 9deg 22.5deg);-webkit-mask:radial-gradient(circle,transparent 24%,#000 34%,transparent 71%);mask:radial-gradient(circle,transparent 24%,#000 34%,transparent 71%);animation:l3spin 7s linear infinite}
 .l3-rays.r2{inset:-15%;background:repeating-conic-gradient(rgba(255,255,255,.35) 0 4deg,transparent 4deg 15deg);animation-duration:11s;animation-direction:reverse}
 @keyframes l3spin{to{rotate:360deg}}
