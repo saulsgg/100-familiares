@@ -171,6 +171,13 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      `#dome` con foquitos (`.leds`), apagado al esperar, rosa con «¡YA!» (`.capya`) y turquesa hundido con el tiempo en
      blanco con contorno (`#pcapt`) al tocarlo. Respuestas largas del tablero: `flwFit()` en `lab3.js` mide con las letras de verdad y
      las achica (`--k`) para que quepan en un renglón, o en dos si son muy largas.
+   - ✅ 3) **Carrera de caballos** hecha en la rama de trabajo (falta publicar, con permiso): `horseSVG(i,hz,num,vb)` en
+     `avatars.js` dibuja el caballo nuevo (de lado, estilo de la muestra) con galope de 4 cuadros (`HLEG`/`HK`; las patas
+     del otro lado van un cuadro adelantadas), mantilla del color del equipo (`currentColor`) con el número del carril y
+     **brida dorada arriba de la nariz** (ya no rosa junto a la boca). Helios: café con crin azul, mantilla azul con sol,
+     botas azules y estrellita. `raceHTML()` pone la clase `au` y `--a1/--a2` en el carril si trae aura (estela con
+     chispitas; sin aura, polvito). **Foto final**: `racePhoto()` (si los dos primeros llegan a menos de 25 ms) arma una
+     foto con las dos cabezas en la meta, sus tiempos y «¡Por una nariz!». Estilos al final de `race.css`.
 5. Conexión: si alguien sigue viendo mucho ping, revisar con el registro de red de la sala (tocar el estado de conexión).
 
 ## Pendiente para el rediseño (punto 4)

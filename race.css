@@ -101,3 +101,46 @@
 .hz-helios .hr-sun{transform-origin:24px 23.5px;animation:hrSun 1.6s ease-in-out infinite}
 @keyframes hrSun{50%{transform:scale(1.18) rotate(20deg)}}
 .lite .hz-helios .hr-sun{animation:none}
+
+/* ===================== REDISEÑO (paso 3): carrera de caballos «Rosa mexicano» ===================== */
+.hr{--hw:52px;padding:16px 8px 8px;gap:0;border-radius:16px;background:linear-gradient(180deg,#3e1456,#1a0b24);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.hr::before{opacity:.5}
+.hr-lane{grid-template-columns:minmax(0,6.8em) 1fr 5.4em;min-height:calc(var(--hw)*.86);padding:2px 0}
+.hr-nm{padding:3px 6px 3px 4px;border-radius:10px;background:rgba(42,18,56,.94);box-shadow:inset 3px 0 0 var(--c)}
+.hr-nm .hr-av{margin-right:5px}
+.hr-trk{height:calc(var(--hw)*.8);background:linear-gradient(180deg,#bd6233,#a44f28);border-bottom:2px dashed rgba(255,255,255,.45)}
+.hr-lane:nth-child(2n) .hr-trk{background:linear-gradient(180deg,#c86a38,#ad552b)}
+.hr-lane:first-child .hr-trk{box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.hr-gate{background:repeating-linear-gradient(180deg,#fff 0 4px,#ff2d8a 4px 8px)}
+/* sin aura: rastro de tierra; con aura: estela con los colores del aura y chispitas */
+.hr-tr{top:36%;bottom:auto;height:28%;opacity:.3;background:linear-gradient(90deg,transparent,rgba(255,226,180,.95))}
+.hr-lane.au .hr-tr{top:24%;height:48%;opacity:.92;border-radius:99px;background:radial-gradient(circle,#fff 0,#fff 1.4px,transparent 2.2px) 0 0/18px 12px,linear-gradient(90deg,transparent,var(--a2) 45%,var(--a1) 85%,#fff);box-shadow:0 0 10px var(--a1)}
+.hr-lane.au .hr-dust{display:none}
+.hr-run{height:calc(var(--hw)*.78)}
+.hr-h{height:calc(var(--hw)*.64)}
+.hr-jk{display:none}
+.hr-tail{transform-origin:124px 110px}
+.hz-helios .hr-sun{transform-origin:180px 96px}
+.hr-meta{width:10px;background-size:10px 10px}
+.hr-t em{color:#ffb627}
+.hr-lane:first-child.fin .hr-t em{background:#ffb627;color:#2a0f3a}
+.hr-lane:first-child.fin .hr-run::after{content:"👑";position:absolute;right:2%;top:-38%;z-index:3;font-size:calc(var(--hw)*.32);line-height:1}
+.hr-lane.me{background:rgba(255,45,138,.16);box-shadow:inset 0 0 0 2px #ff2d8a}
+.hr-slowt{background:#2a0f3a}
+.hr-photo{display:none}
+/* foto final (la arma racePhoto) */
+.hr-pf{position:absolute;left:50%;top:50%;z-index:5;display:flex;flex-direction:column;box-sizing:border-box;background:#fffdf8;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.55);color:#2a0f3a;text-align:center;pointer-events:none;opacity:0;animation:hrPf 3.6s cubic-bezier(.3,1.5,.5,1) forwards}
+.pf-pic{position:relative;flex:1;overflow:hidden;border-radius:2px;background:linear-gradient(180deg,#3e1456 0,#3e1456 36%,#b4592e 36%)}
+.pf-h{position:absolute;display:block}.pf-h svg{display:block;width:100%;height:100%}
+.pf-line{position:absolute;top:0;bottom:0;width:3px;background:#ffe27a;box-shadow:0 0 6px #ffe27a,0 0 12px rgba(255,45,138,.8)}
+.pf-t{position:absolute;padding:.1em .4em;border-radius:.3em;background:#ffb627;color:#2a0f3a;font:400 1.05em var(--disp,'Lilita One');white-space:nowrap;box-shadow:0 2px 0 #b36a00}
+.pf-t.t2{background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.hr-pf p{margin:.25em 0 0;font:400 1.7em/1 var(--disp,'Lilita One')}
+.hr-pf small{display:block;margin:.2em 0 .45em;color:#7a4a8e;font:800 .85em Rubik,sans-serif}
+@keyframes hrPf{0%{opacity:0;transform:rotate(-12deg) scale(.4)}12%{opacity:1;transform:rotate(-2deg) scale(1.05)}20%,86%{opacity:1;transform:rotate(-3deg) scale(1)}100%{opacity:0;transform:rotate(-3deg) scale(.96)}}
+.hr.flash .hr-flash{animation:hrfl .7s ease-out}
+.hr-lane{grid-template-columns:minmax(0,7.8em) 1fr 5.2em}
+@media (min-width:900px) and (min-height:600px){#bzc .hr{--hw:64px}}
+.pf-h{overflow:hidden}.pf-h svg.hr-h{position:static;overflow:hidden}
+@media (min-width:900px) and (min-height:600px){#bzc .hr-lane{grid-template-columns:minmax(0,10em) 1fr 5.4em}}
+#result .hr-lane{grid-template-columns:minmax(0,10em) 1fr 5.4em}

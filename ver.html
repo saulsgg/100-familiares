@@ -1379,6 +1379,49 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 @keyframes hrSun{50%{transform:scale(1.18) rotate(20deg)}}
 .lite .hz-helios .hr-sun{animation:none}
 
+/* ===================== REDISEÑO (paso 3): carrera de caballos «Rosa mexicano» ===================== */
+.hr{--hw:52px;padding:16px 8px 8px;gap:0;border-radius:16px;background:linear-gradient(180deg,#3e1456,#1a0b24);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.hr::before{opacity:.5}
+.hr-lane{grid-template-columns:min0 1fr 5.4em;grid-template-columns:minmax(0,6.8em) 1fr 5.4em;min-height:calc(var(--hw)*.86);padding:2px 0}
+.hr-nm{padding:3px 6px 3px 4px;border-radius:10px;background:rgba(42,18,56,.94);box-shadow:inset 3px 0 0 var(--c)}
+.hr-nm .hr-av{margin-right:5px}
+.hr-trk{height:calc(var(--hw)*.8);background:linear-gradient(180deg,#bd6233,#a44f28);border-bottom:2px dashed rgba(255,255,255,.45)}
+.hr-lane:nth-child(2n) .hr-trk{background:linear-gradient(180deg,#c86a38,#ad552b)}
+.hr-lane:first-child .hr-trk{box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.hr-gate{background:repeating-linear-gradient(180deg,#fff 0 4px,#ff2d8a 4px 8px)}
+/* sin aura: rastro de tierra; con aura: estela con los colores del aura y chispitas */
+.hr-tr{top:36%;bottom:auto;height:28%;opacity:.3;background:linear-gradient(90deg,transparent,rgba(255,226,180,.95))}
+.hr-lane.au .hr-tr{top:24%;height:48%;opacity:.92;border-radius:99px;background:radial-gradient(circle,#fff 0,#fff 1.4px,transparent 2.2px) 0 0/18px 12px,linear-gradient(90deg,transparent,var(--a2) 45%,var(--a1) 85%,#fff);box-shadow:0 0 10px var(--a1)}
+.hr-lane.au .hr-dust{display:none}
+.hr-run{height:calc(var(--hw)*.78)}
+.hr-h{height:calc(var(--hw)*.64)}
+.hr-jk{display:none}
+.hr-tail{transform-origin:124px 110px}
+.hz-helios .hr-sun{transform-origin:180px 96px}
+.hr-meta{width:10px;background-size:10px 10px}
+.hr-t em{color:#ffb627}
+.hr-lane:first-child.fin .hr-t em{background:#ffb627;color:#2a0f3a}
+.hr-lane:first-child.fin .hr-run::after{content:"👑";position:absolute;right:2%;top:-38%;z-index:3;font-size:calc(var(--hw)*.32);line-height:1}
+.hr-lane.me{background:rgba(255,45,138,.16);box-shadow:inset 0 0 0 2px #ff2d8a}
+.hr-slowt{background:#2a0f3a}
+.hr-photo{display:none}
+/* foto final (la arma racePhoto) */
+.hr-pf{position:absolute;left:50%;top:50%;z-index:5;display:flex;flex-direction:column;box-sizing:border-box;background:#fffdf8;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.55);color:#2a0f3a;text-align:center;pointer-events:none;opacity:0;animation:hrPf 3.6s cubic-bezier(.3,1.5,.5,1) forwards}
+.pf-pic{position:relative;flex:1;overflow:hidden;border-radius:2px;background:linear-gradient(180deg,#3e1456 0,#3e1456 36%,#b4592e 36%)}
+.pf-h{position:absolute;display:block}.pf-h svg{display:block;width:100%;height:100%}
+.pf-line{position:absolute;top:0;bottom:0;width:3px;background:#ffe27a;box-shadow:0 0 6px #ffe27a,0 0 12px rgba(255,45,138,.8)}
+.pf-t{position:absolute;padding:.1em .4em;border-radius:.3em;background:#ffb627;color:#2a0f3a;font:400 1.05em var(--disp,'Lilita One');white-space:nowrap;box-shadow:0 2px 0 #b36a00}
+.pf-t.t2{background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.hr-pf p{margin:.25em 0 0;font:400 1.7em/1 var(--disp,'Lilita One')}
+.hr-pf small{display:block;margin:.2em 0 .45em;color:#7a4a8e;font:800 .85em Rubik,sans-serif}
+@keyframes hrPf{0%{opacity:0;transform:rotate(-12deg) scale(.4)}12%{opacity:1;transform:rotate(-2deg) scale(1.05)}20%,86%{opacity:1;transform:rotate(-3deg) scale(1)}100%{opacity:0;transform:rotate(-3deg) scale(.96)}}
+.hr.flash .hr-flash{animation:hrfl .7s ease-out}
+.hr-lane{grid-template-columns:min0 1fr 5.2em;grid-template-columns:minmax(0,7.8em) 1fr 5.2em}
+@media (min-width:900px) and (min-height:600px){#bzc .hr{--hw:64px}}
+.pf-h{overflow:hidden}.pf-h svg.hr-h{position:static;overflow:hidden}
+@media (min-width:900px) and (min-height:600px){#bzc .hr-lane{grid-template-columns:min0 1fr 5.4em;grid-template-columns:minmax(0,10em) 1fr 5.4em}}
+#result .hr-lane{grid-template-columns:min0 1fr 5.4em;grid-template-columns:minmax(0,10em) 1fr 5.4em}
+
 /* ===== comodines: fichas redondas de concurso ===== */
 .ctk{--s:40px;--k1:#ffe680;--k2:#ef9200;--kg:255,186,40;position:relative;display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .ctk-s{--k1:#ff9ccb;--k2:#d81b72;--kg:255,72,150}
@@ -1822,7 +1865,7 @@ body.ver{overflow-x:hidden}
 
 <script>
 {
-const APPV='botones-v65';
+const APPV='botones-v66';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={mute:false,music:'baja',gm:'j1',anime:true,order:'orden'};const view=()=>'tablero';let introOn=false;let flowTok=0;
@@ -2237,36 +2280,80 @@ function avSVG(id,cls){if(typeof id==='string'&&id.includes('~')&&AVM[id])try{re
 /* ===================== FOTO FINISH: CARRERA DE CABALLITOS =====================
    Cada jinete es la barra de tiempo: el que tocó más rápido llega primero a la meta.
    L: lista ordenada del más rápido al más lento [{name,team,rt}], av: animalito de cada equipo, col: color de cada equipo */
-/* ===================== FOTO FINISH: carrera de caballos =====================
-   Caballos que galopan (4 cuadros), polvo, cerca y meta; si fue muy pareja, cámara lenta.
-   Tocar un carril mientras corren: ¡arre! (solo de adorno, no cambia nada). */
-const COATS=[['#b06a3c','#4a2a14'],['#6b3f22','#24120a'],['#d9d3ca','#8d8578'],['#3b2a26','#140c0a'],['#e3b15c','#9a6a20'],['#9a5f3a','#3a2212']];
-const HLEG={/* cuadros del galope: [mano lejana, pata lejana, mano cercana, pata cercana] */
-  f1:['46 28L49 37L45 42','24 28L28 38L31 45','48 28L52 36L47 40','26 28L31 37L35 44'],
-  f2:['46 28L52 36L55 43','24 28L20 37L16 45','48 28L56 34L62 38','26 28L19 36L12 41'],
-  f3:['46 28L57 35L63 39','24 28L15 35L9 40','48 28L58 33L65 35','26 28L16 33L8 36'],
-  f4:['46 28L52 35L58 39','24 28L28 36L30 42','48 28L50 38L50 47','26 28L24 37L22 46'],
-  fs:['46 28L46 38L46 47','24 28L23 38L23 47','49 28L49 38L49 47','27 28L26 38L26 47']};
-const hLeg=(p,c)=>{const e=p.split(/L|\s/).slice(-2);return `<path d="M${p}" fill="none" stroke="#2b1840" stroke-width="5.6"/><path d="M${p}" fill="none" stroke="${c}" stroke-width="3.2"/><circle cx="${e[0]}" cy="${e[1]}" r="2.1" fill="#2b1840"/>`};
+/* ===================== CARRERA DE CABALLOS (rediseño «Rosa mexicano») =====================
+   Caballo de caricatura de lado que galopa (4 cuadros de patas y uno parado). La mantilla lleva el color del equipo
+   (currentColor) y el número del carril. La brida es una correa dorada arriba de la nariz (lejos de la boca). */
+const COATS=[['#b8622e','#4a2210'],['#7a4426','#2a1208'],['#e8e0d4','#9a8a78'],['#4a3426','#1a0f08'],['#e3b15c','#9a6a20'],['#c87a3e','#5a2a14']];
 const HSKIN={fuego:['#c2410c','#ffb020'],uni:['#fbf8ff','url(#hrRain)'],fant:['rgba(210,230,255,.55)','rgba(170,200,255,.75)'],
   /* de la tiendita */rosa:['#ffb3d1','#ff4f9a'],cebra:['url(#hrZeb)','#1d1d1d'],noche:['#1b1f4a','#7ab8ff'],dorado:['#f2c230','#fff3a8'],choco:['#7a4a26','#2b1a12'],hielo:['#d6f0ff','#5bb6ff'],neon:['#7cff5a','#ff2bd6'],galaxia:['#6a3cff','#c9f7ff'],
   /* del creador */creador:['#f7cf3c','url(#hrRain)'],
-  /* del logro «Daitaku Helios» */helios:['#e8913a','url(#hrSun)']};
-function horseSVG(i,hz){const[c,m]=HSKIN[hz]||COATS[i%COATS.length];const fr=(k,a,b)=>Object.keys(HLEG).map(f=>`<g class="hr-f ${f}">${hLeg(HLEG[f][a],k)}${hLeg(HLEG[f][b],k)}</g>`).join('');
-  return `<svg class="hr-h${hz?' hz-'+hz:''}" viewBox="0 0 80 50" aria-hidden="true">${hz==='uni'||hz==='creador'?'<defs><linearGradient id="hrRain" x1="0" x2="1"><stop offset="0" stop-color="#ff5ce1"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#3fe0cc"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>':''}${hz==='helios'?'<defs><linearGradient id="hrSun" x1="0" x2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#ffb020"/><stop offset="1" stop-color="#ff6fa8"/></linearGradient></defs>':''}${hz==='cebra'?'<defs><pattern id="hrZeb" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="7" height="7" fill="#f4f4f4"/><rect width="3" height="7" fill="#1d1d1d"/></pattern></defs>':''}<g stroke-linecap="round" stroke-linejoin="round">
-  <path class="hr-tail" d="M21 21q-11-3-17 6q-3 5-2 11q4-7 10-9q6-2 10-4z" fill="${m}" stroke="#2b1840" stroke-width="2"/>
-  ${fr(m,0,1)}
-  <g stroke="#2b1840" stroke-width="2"><path d="M19 23q0-10 14-11h13q8 0 10 6l4 8q-2 6-10 7H30q-11 0-11-10z" fill="${c}"/>
-  <path d="M50 19q3-10 9-14l6 5q-5 5-7 13z" fill="${c}"/><path d="M58 5q10-3 16 6q2 4-1 6q-3 1-6-1l-8-2z" fill="${c}"/><path d="M60 6l1-5l4 4z" fill="${c}"/>
-  <path class="hr-mane" d="M51 15q3-8 9-12" fill="none" stroke="${m}" stroke-width="3.6"/>
-  <rect x="31" y="11" width="14" height="10" rx="2.5" fill="currentColor"/></g>
-  <circle cx="67" cy="8.5" r="1.4" fill="#2b1840"/><circle cx="74.6" cy="13.2" r=".9" fill="#2b1840"/>
-  ${fr(c,2,3)}${hz==='noche'?'<g fill="#fff6b0"><circle cx="36" cy="18" r="1.2"/><circle cx="44" cy="24" r=".9"/><circle cx="28" cy="26" r=".8"/></g>':''}${hz==='uni'?'<path d="M66 4L74 -6L69 6z" fill="#ffe27a" stroke="#2b1840" stroke-width="1.6"/>':''}${hz==='helios'?'<g class="hr-sun"><g stroke="#ffd23f" stroke-width="1.4"><path d="M24 16v-3M24 31v3M16.5 23.5h-3M31.5 23.5h3M18.7 18.2l-2-2M29.3 28.8l2 2M18.7 28.8l-2 2M29.3 18.2l2-2"/></g><circle cx="24" cy="23.5" r="4.6" fill="#ffd23f" stroke="#2b1840" stroke-width="1.2"/><path d="M22 23.6q2 2 4 0" fill="none" stroke="#2b1840" stroke-width="1"/></g><path d="M69 10.5q2.5 1.6 4.2 .4" fill="none" stroke="#2b1840" stroke-width="1.1" stroke-linecap="round"/>':''}</g></svg>`}
-function raceHTML(L,av,col,me){const A=p=>p.av&&AVM[p.av]?p.av:av[p.team];
-  return `<div class="hr" role="img" aria-label="Carrera: ${L.map((p,i)=>`${i+1}. ${String(p.name).replace(/[<>"&]/g,'')}`).join(', ')}">`+
-  L.map((p,i)=>`<div class="hr-lane${me&&p.uid===me?' me':''}" style="--c:${col[p.team]}"><span class="hr-nm">${avSVG(A(p),'hr-av')}<span>${String(p.name).replace(/[<>&]/g,'')}</span></span>`+
-    `<span class="hr-trk"><i class="hr-gate"></i><span class="hr-go"><i class="hr-tr"></i><span class="hr-run${(()=>{try{const c=p.au!=null&&p.au!==-1&&auraCol(p.au);return c?` hra" style="--a1:${c[0]};--a2:${c[1]}`:''}catch(e){return ''}})()}"><i class="hr-dust"></i><i class="hr-aur"></i>${horseSVG(i,p.hz)}<i class="hr-jk">${avSVG(A(p),'hr-avj')}</i></span></span><u class="hr-meta"></u></span>`+
-    `<span class="hr-t"><em>${i+1}°</em>${(p.rt/1000).toFixed(2)} s</span></div>`).join('')+`<span class="hr-flash"></span><span class="hr-slowt">📸 FOTO FINISH</span><span class="hr-photo">¡Por una nariz!</span></div>`}
+  /* del logro «Daitaku Helios»: café oscuro con crin café y azul rey */helios:['#7a4426','url(#hrHel)']};
+/* oscurece un color #rrggbb (contornos y patas de atrás); si no es un color simple, usa el de repuesto */
+const hxDk=(c,f,d)=>{const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return d;const n=parseInt(m[1],16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*f).toString(16).padStart(2,'0')).join('')};
+/* galope: [rodilla, casco] medidos desde la cadera (h) o el hombro (f); las patas del otro lado van un cuadro adelantadas */
+const HLEG={f1:{h:[[-24,22],[-56,30]],f:[[30,18],[60,22]]},f2:{h:[[-10,30],[-20,58]],f:[[16,28],[30,52]]},
+  f3:{h:[[16,28],[34,48]],f:[[-12,30],[-30,46]]},f4:{h:[[6,32],[2,60]],f:[[-2,32],[-12,60]]},fs:{h:[[2,32],[2,62]],f:[[0,32],[0,62]]}};
+const HK=['f1','f2','f3','f4'];
+const hLeg=(x,y,p,c,o,bt)=>{const k=[x+p[0][0],y+p[0][1]],e=[x+p[1][0],y+p[1][1]],d=`M${x} ${y}L${k[0]} ${k[1]}L${e[0]} ${e[1]}`,dx=e[0]-k[0],dy=e[1]-k[1],L=Math.hypot(dx,dy)||1,h=[(e[0]-dx/L*9).toFixed(1),(e[1]-dy/L*9).toFixed(1)];
+  return `<path d="${d}" fill="none" stroke="${o}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`+
+    (bt?`<path d="M${(k[0]+dx*.35).toFixed(1)} ${(k[1]+dy*.35).toFixed(1)}L${h[0]} ${h[1]}" stroke="${bt}" stroke-width="15" stroke-linecap="round"/>`:'')+
+    `<path d="M${h[0]} ${h[1]}L${e[0]} ${e[1]}" stroke="#3a2016" stroke-width="17" stroke-linecap="round"/>`};
+const HBODY='M118 100 C112 76 140 66 170 70 C200 72 226 74 248 86 C266 96 264 132 244 142 C214 154 160 152 132 146 C112 140 108 118 118 100Z';
+/* i: número de caballo (su pelaje si no trae uno especial) · hz: caballo especial · num: número en la mantilla · vb: recorte (p. ej. solo la cabeza) */
+function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxDk(c,.45,'#2a0f3a'),fc=hxDk(c,.78,c),mo=hxDk(m,.62,'#2a0f3a'),hel=hz==='helios',bt=hel?'#2f5bff':'';
+  const leg=(f,far)=>{const q=f==='fs'?'fs':far?HK[(HK.indexOf(f)+1)%4]:f,P=HLEG[q];return far?hLeg(150,140,P.h,fc,O,bt)+hLeg(226,138,P.f,fc,O,bt):hLeg(134,138,P.h,c,O,bt)+hLeg(240,134,P.f,c,O,bt)};
+  const legs=far=>Object.keys(HLEG).map(f=>`<g class="hr-f ${f}">${leg(f,far)}</g>`).join('');
+  const defs=(hz==='uni'||hz==='creador'?'<linearGradient id="hrRain" x1="0" x2="1"><stop offset="0" stop-color="#ff5ce1"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#3fe0cc"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>':'')+
+    (hel?'<linearGradient id="hrHel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b3a1e"/><stop offset=".58" stop-color="#6b3a1e"/><stop offset=".61" stop-color="#2f5bff"/><stop offset="1" stop-color="#2f5bff"/></linearGradient>':'')+
+    (hz==='cebra'?'<pattern id="hrZeb" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="22" height="22" fill="#f4f1ea"/><rect width="9" height="22" fill="#1d1d1d"/></pattern>':'')+
+    `<clipPath id="hrBd"><path d="${HBODY}"/></clipPath>`;
+  const sun=`<g class="hr-sun"><g stroke="#ffd23f" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<path d="M${(180+14*Math.cos(r)).toFixed(1)} ${(90+14*Math.sin(r)).toFixed(1)}L${(180+19*Math.cos(r)).toFixed(1)} ${(90+19*Math.sin(r)).toFixed(1)}"/>`}).join('')}</g><circle cx="180" cy="90" r="11" fill="#ffd23f" stroke="#c47a00" stroke-width="3"/></g>`;
+  return `<svg class="hr-h${hz?' hz-'+hz:''}" viewBox="${vb||'0 -6 360 230'}" aria-hidden="true"><defs>${defs}</defs>
+  <ellipse cx="190" cy="212" rx="104" ry="9" fill="#000" opacity=".22"/>
+  ${legs(1)}
+  <path class="hr-tail" d="M124 98 C98 84 76 92 58 74 C64 98 50 104 36 100 C56 120 84 118 98 114 C86 126 66 130 58 144 C88 144 110 128 126 114Z" fill="${m}" stroke="${mo}" stroke-width="5" stroke-linejoin="round"/>
+  ${hel?'<g stroke="#3d6bff" stroke-width="4" fill="none" stroke-linecap="round"><path d="M90 104 C78 104 66 100 56 92"/><path d="M96 118 C84 124 74 132 66 140"/></g>':''}
+  <path d="${HBODY}" fill="${c}"/><g clip-path="url(#hrBd)"><ellipse cx="190" cy="162" rx="100" ry="26" fill="#000" opacity=".16"/></g>
+  <path d="M236 92 C246 66 262 46 282 38 L302 58 C290 72 276 94 262 120Z" fill="${c}"/>
+  <path d="M276 36 C288 24 308 24 320 40 C332 54 342 66 340 76 C338 86 324 88 312 80 C302 74 290 68 282 62Z" fill="${c}"/>
+  <path d="M118 100 C112 76 140 66 170 70 C200 72 226 74 238 78 C246 62 262 44 280 36 C292 24 310 26 320 40 C332 54 342 66 340 76 C338 86 324 88 312 80 C304 76 296 70 292 68 C284 82 274 100 262 120 C266 132 256 140 244 142 C214 154 160 152 132 146 C112 140 108 118 118 100Z" fill="none" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+  ${hz==='noche'?'<g fill="#fff6b0"><circle cx="140" cy="112" r="3.5"/><circle cx="214" cy="128" r="2.6"/><circle cx="232" cy="104" r="2.2"/><circle cx="128" cy="130" r="2"/></g>':''}
+  ${legs(0)}
+  <path d="M150 74h56l6 40h-66z" fill="${hel?'#1f3fbf':'currentColor'}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M149 106h63" stroke="${hel?'#ffd23f':'rgba(255,255,255,.45)'}" stroke-width="6"/>
+  ${hel?sun:num?`<text x="179" y="102" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="30" fill="#fff" stroke="${O}" stroke-width="5" paint-order="stroke">${num}</text>`:''}
+  <path d="M166 72C172 62 192 62 198 72" fill="#5a2a14" stroke="${O}" stroke-width="5"/>
+  <path class="hr-mane" d="M282 32C266 36 256 48 248 64C242 76 236 88 228 94C232 82 222 84 218 76C228 70 224 62 232 56C222 52 232 40 240 38C234 30 248 26 258 28C254 18 272 16 284 28Z" fill="${m}" stroke="${mo}" stroke-width="5" stroke-linejoin="round"/>
+  ${hel?'<path d="M268 34C258 42 250 54 244 66" stroke="#3d6bff" stroke-width="4" fill="none" stroke-linecap="round"/>':''}
+  <path d="M282 30L280 10L294 26Z" fill="${c}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M284 26L283 15L290 24Z" fill="#ffb3c8"/>
+  <path d="M286 34C296 28 304 32 304 40C298 38 292 40 288 44Z" fill="${m}" stroke="${mo}" stroke-width="4" stroke-linejoin="round"/>
+  ${hz==='uni'?'<path d="M296 30L314 2L305 34Z" fill="#ffe27a" stroke="#c47a00" stroke-width="3" stroke-linejoin="round"/>':''}
+  ${hel?'<path d="M288 25l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3-5.4 3 1.3-6-4.5-4 6-.6z" fill="#ffd23f" stroke="#a86a00" stroke-width="2" stroke-linejoin="round"/>':''}
+  <circle cx="300" cy="50" r="8.5" fill="#24100a"/><circle cx="297" cy="46.5" r="3.4" fill="#fff"/><circle cx="303" cy="53" r="1.5" fill="#fff"/>
+  <path d="M292 40q8-4 15 0" stroke="${O}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="331" cy="72" rx="3.4" ry="2.6" fill="${O}"/><path d="M322 83q8 4 14-1" stroke="${O}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="303" cy="65" rx="6" ry="3.6" fill="#ff7aa6" opacity=".5"/>
+  <g fill="none" stroke-linecap="round"><path d="M284 40C286 54 290 64 296 72L308 77M323 44L308 77" stroke="${O}" stroke-width="9"/><path d="M284 40C286 54 290 64 296 72L308 77M323 44L308 77" stroke="#ffd23f" stroke-width="5"/></g>
+  <circle cx="296" cy="72" r="4.5" fill="#fff3b0" stroke="${O}" stroke-width="2.5"/></svg>`}
+function raceHTML(L,av,col,me){const A=p=>p.av&&AVM[p.av]?p.av:av[p.team],E=s=>String(s).replace(/[<>"&]/g,'');
+  return `<div class="hr" role="img" aria-label="Carrera: ${L.map((p,i)=>`${i+1}. ${E(p.name)}`).join(', ')}">`+
+  L.map((p,i)=>{let a=null;try{a=p.au!=null&&p.au!==-1&&auraCol(p.au)}catch(e){}
+    return `<div class="hr-lane${me&&p.uid===me?' me':''}${a?' au':''}" style="--c:${col[p.team]}${a?`;--a1:${a[0]};--a2:${a[1]}`:''}"><span class="hr-nm">${avSVG(A(p),'hr-av')}<span>${E(p.name)}</span></span>`+
+    `<span class="hr-trk"><i class="hr-gate"></i><span class="hr-go"><i class="hr-tr"></i><span class="hr-run${a?' hra':''}"><i class="hr-dust"></i><i class="hr-aur"></i>${horseSVG(i,p.hz,i+1)}</span></span><u class="hr-meta"></u></span>`+
+    `<span class="hr-t"><em>${i+1}°</em>${(p.rt/1000).toFixed(2)} s</span></div>`}).join('')+`<span class="hr-flash"></span><span class="hr-slowt">📸 FOTO FINISH</span><span class="hr-photo">¡Por una nariz!</span></div>`}
+/* foto final: si los dos primeros llegaron casi juntos, sale una foto con las dos cabezas en la meta y sus tiempos */
+function racePhoto(hr,L){if(!hr||!L[1]||hr.querySelector('.hr-pf'))return;const H=hr.clientHeight;if(H<70)return;
+  const h=Math.round(Math.min(H*.94,240)),w=Math.round(Math.min(h*1.3,hr.clientWidth*.94)),dms=Math.max(0,L[1].rt-L[0].rt),t=x=>(x/1000).toFixed(3)+' s',E=s=>String(s).replace(/[<>"&]/g,''),
+    ln=hr.querySelectorAll('.hr-lane'),cc=k=>ln[k]?ln[k].style.getPropertyValue('--c'):'',VB='214 0 136 124';
+  const d=document.createElement('div');d.className='hr-pf';d.style.cssText=`width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;padding:${Math.round(w*.04)}px ${Math.round(w*.04)}px 0;font-size:${Math.max(9,h*.072).toFixed(1)}px`;
+  d.innerHTML=`<div class="pf-pic"><span class="pf-h p2" style="color:${cc(1)}">${horseSVG(1,L[1].hz,0,VB)}</span><span class="pf-h p1" style="color:${cc(0)}">${horseSVG(0,L[0].hz,0,VB)}</span><i class="pf-line"></i><b class="pf-t t2">${t(L[1].rt)}</b><b class="pf-t t1">${t(L[0].rt)}</b></div>`+
+    `<p>${dms?'¡Por una nariz!':'¡Empate en la foto!'}</p><small>${dms?`${E(L[0].name)} ganó por ${dms} milésima${dms===1?'':'s'}`:'Llegaron en el mismo milisegundo'}</small>`;
+  hr.appendChild(d);
+  /* acomoda las cabezas: la del ganador toca la meta con la nariz y la otra viene un poquito atrás */
+  const pic=d.querySelector('.pf-pic'),PW=pic.clientWidth,PH=pic.clientHeight,hh=PH*.78,hw=hh*136/124,lx=Math.round(PW*.7),nose=.93*hw;
+  pic.querySelector('.pf-line').style.left=lx+'px';
+  const set=(s,l,tp)=>{const e=pic.querySelector(s);e.style.height=hh+'px';e.style.width=hw+'px';e.style.left=Math.round(l)+'px';e.style.top=Math.round(tp)+'px'};
+  set('.p1',lx-nose+Math.max(2,PW*.012),PH-hh);set('.p2',lx-nose-Math.max(3,Math.min(18,dms*.9)),-PH*.06);
+  const t1=pic.querySelector('.t1'),t2=pic.querySelector('.t2');t1.style.left=(lx+6)+'px';t1.style.bottom='6%';t2.style.right=(PW-lx+6+nose*.1)+'px';t2.style.top='4%'}
 /* arranca la carrera (el: ms que ya pasaron, para seguirla si llega alguien tarde); regresa {first,total} en ms */
 function raceRun(box,L,anim,onFirst,el){const lanes=[...box.querySelectorAll('.hr-lane')],hr=box.querySelector('.hr');if(!hr||!L.length||lanes.length!==L.length)return{first:0,total:0};el=isFinite(el)&&el>0?el:0;
   const d=L.map(p=>Math.round(1000+Math.min(1800,Math.max(0,p.rt-L[0].rt)*4))),total=Math.max(...d);
@@ -2278,7 +2365,7 @@ function raceRun(box,L,anim,onFirst,el){const lanes=[...box.querySelectorAll('.h
   lanes.forEach((l,i)=>{const o={duration:d[i],easing:'cubic-bezier(.35,0,.65,1)',fill:'forwards'},a=l.querySelector('.hr-run').animate([{left:'0%'},{left:'100%'}],o),b=l.querySelector('.hr-tr').animate([{width:'0%'},{width:'100%'}],o);
     [a,b].forEach(x=>x.currentTime=Math.min(el,d[i]));
     if(d[i]<=el){l.classList.add('fin','still');return}
-    a.finished.then(()=>{l.classList.add('fin');if(i===0){hr.classList.add('flash');if(onFirst)onFirst();if(L[1]&&L[1].rt-L[0].rt<25)hr.classList.add('photo')}}).catch(()=>{})});
+    a.finished.then(()=>{l.classList.add('fin');if(i===0){hr.classList.add('flash');if(onFirst)onFirst();if(L[1]&&L[1].rt-L[0].rt<25){hr.classList.add('photo');try{racePhoto(hr,L)}catch(e){}}}}).catch(()=>{})});
   if(slow)setTimeout(()=>{if(!hr.isConnected)return;hr.classList.add('slow');const all=()=>{try{return hr.getAnimations({subtree:true})}catch(e){return[]}};all().forEach(x=>{try{x.playbackRate=RT}catch(e){}});
     setTimeout(()=>{hr.classList.remove('slow');all().forEach(x=>{try{x.playbackRate=1}catch(e){}})},SL)},ts-el);
   /* ¡arre!: tocar tu carril mientras corren */
