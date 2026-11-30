@@ -154,7 +154,7 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
    - Orden del trabajo: 1) celular nuevo · 2) pantalla de juego (tablero, reloj, ruleta, botón arcade) · 3) carrera de
      caballos · 4) auras secretas y míticas (con muestra antes) · 5) redibujar los 25 animalitos + kaiju, Chispita y
      Helios · 6) revisión final y publicar.
-   - ✅ 1) **Celular nuevo** hecho en la rama de trabajo (falta publicarlo, con permiso): paleta «Rosa mexicano»,
+   - ✅ v63: 1) **Celular nuevo** publicado: paleta «Rosa mexicano»,
      barra abajo, inicio con tarjetas, Jugar con escáner y código en cuadros, tienda con vitrina/estantes/álbum y perfil
      con pestañas. El botón grande del celular (cúpula) se rehace en el paso 2 como botón arcade.
 5. Conexión: si alguien sigue viendo mucho ping, revisar con el registro de red de la sala (tocar el estado de conexión).
