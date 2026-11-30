@@ -387,3 +387,6 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .wlab.wc{transform:rotate(var(--wth,0deg))}
 .wlab.wc b{font-size:calc(var(--wr,150px) * .13);color:#ffd76a;text-shadow:0 2px 0 rgba(0,0,0,.5)}
 #wphl{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
+/* respuestas largas: las letras se achican según el largo (--k lo pone flwFit) */
+#board .back .l2-flw .l2-c{font-size:calc(clamp(12px,2.1vw,24px) * var(--k,1))}
+#board .back .l2-flw{column-gap:calc(clamp(10px,1.4vw,16px) * var(--k,1))}

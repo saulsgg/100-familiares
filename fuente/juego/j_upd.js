@@ -19,7 +19,7 @@ function restoreRound(s){closeAll();const q=DB.r[s.qi];
   if(s.phase==='cara'){R.bank=0;bankShow()}
   if(['wheel','q','buzz','cara'].includes(s.phase)){R.m=R.m||1;bankShow();R.phase='q';ctl('q');T(700,qReveal);return}
   qShowNow();$('#qp').classList.add('lit');
-  s.rev.forEach((v,i)=>{if(!v)return;R.rev[i]=true;const t=tile(i),a=q.a[i];t.classList.add('on');$('.l2-flw',t).innerHTML=cellsHTML(a[0]);$('.ap',t).innerHTML=cellsHTML(String(a[1]))});
+  s.rev.forEach((v,i)=>{if(!v)return;R.rev[i]=true;const t=tile(i),a=q.a[i];t.classList.add('on');$('.l2-flw',t).innerHTML=cellsHTML(a[0]);flwFit($('.l2-flw',t),a[0]);$('.ap',t).innerHTML=cellsHTML(String(a[1]))});
   if(s.hints)Object.entries(s.hints).forEach(([i,L])=>{if(!R.rev[+i])hintOn(+i,L)});
   if(s.phase==='play'||s.phase==='steal'){const st=s.phase==='steal';setTurn(st?1-s.ctl:s.ctl,st);document.body.classList.toggle('steal',st);ctl(s.phase);
     note('La ronda siguió donde iba.');waitTeam(st?1-s.ctl:s.ctl,()=>T(600,turnStart))}

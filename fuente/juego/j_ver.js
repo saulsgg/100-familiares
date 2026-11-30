@@ -19,7 +19,7 @@ function drawBoard(n){const b=$('#board');b.style.setProperty('--rows',Math.ceil
   requestAnimationFrame(()=>marquee($('#marq')))}
 function seeIt(el){if(!el)return;const r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'})}
 function revealT(i,text,pts,how){const t=tile(i);if(!t)return;t.classList.add('on');if(how!=='now')seeIt(t);
-  if(how==='now'){$('.l2-flw',t).innerHTML=cellsHTML(text);$('.ap',t).innerHTML=cellsHTML(String(pts));return}
+  if(how==='now'){$('.l2-flw',t).innerHTML=cellsHTML(text);flwFit($('.l2-flw',t),text);$('.ap',t).innerHTML=cellsHTML(String(pts));return}
   const lg=Math.min(VLAG,340);if(!RM()){t.animate([{transform:'scale(1)'},{transform:'scale(1.1)',offset:.2},{transform:'scale(1)'}],{duration:900,easing:'cubic-bezier(.3,1.4,.5,1)'}).currentTime=lg;$('.in',t).animate([{transform:'rotateX(0deg)'},{transform:'rotateX(-540deg)'}],{duration:820,easing:'cubic-bezier(.25,.75,.3,1.08)'}).currentTime=lg}
   later(360-lg,()=>{flapText($('.l2-flw',t),text);flapText($('.ap',t),String(pts),true)});
   if(how==='quiet'){play(SY.dest);return}

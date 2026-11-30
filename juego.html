@@ -1303,6 +1303,9 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .wlab.wc{transform:rotate(var(--wth,0deg))}
 .wlab.wc b{font-size:calc(var(--wr,150px) * .13);color:#ffd76a;text-shadow:0 2px 0 rgba(0,0,0,.5)}
 #wphl{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
+/* respuestas largas: las letras se achican según el largo (--k lo pone flwFit) */
+#board .back .l2-flw .l2-c{font-size:calc(24px * var(--k,1));font-size:calc(clamp(12px,2.1vw,24px) * var(--k,1))}
+#board .back .l2-flw{column-gap:calc(16px * var(--k,1));column-gap:calc(clamp(10px,1.4vw,16px) * var(--k,1))}
 
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
@@ -3154,7 +3157,15 @@ function cellsHTML(text,blank){return String(text).toUpperCase().split(' ').map(
 function flipCell(cell,fin,n,st,tk){const el=$('i',cell),pool=poolOf(fin);if(!pool)n=0;if(RM())n=0;
   for(let s=0;s<=n;s++)(tk?T:later)(st+s*55,()=>{el.textContent=s===n?fin:pool[Math.floor(Math.random()*pool.length)];if(s===n)cell.classList.remove('bl');if(!RM())el.animate([{transform:'scaleY(1)'},{transform:'scaleY(.06)',offset:.45},{transform:'scaleY(1)'}],{duration:54});flapSnd()});
   return st+n*55}
-function flapText(box,text,digits){box.innerHTML=cellsHTML(text,true);const chars=[...String(text).toUpperCase().replace(/ /g,'')];let end=0;
+/* respuestas largas del tablero: letras un poco más chicas para que quepan en un renglón */
+function flwFit(box,text){if(!box||!box.classList||!box.classList.contains('l2-flw'))return;const set=v=>box.style.setProperty('--k',v.toFixed(2));set(1);
+  /* se mide con las letras de verdad contra el cuadro de la respuesta: un renglón si se lee bien; si no, dos renglones que sí quepan */
+  const H=box.parentElement?box.parentElement.clientHeight:0,c=box.querySelector('.l2-c');
+  if(!H||!c){const n=String(text).length;set(n<=13?1:n<=16?.88:n<=19?.78:n<=23?.68:.6);return}
+  const wide=()=>box.scrollWidth<=box.clientWidth+1,one=()=>box.offsetHeight<c.offsetHeight*1.6&&wide(),fits=()=>box.offsetHeight<=H-6&&wide();
+  let k1=0,k2=0;for(let k=1;k>=.5;k-=.04){set(k);if(!k2&&fits())k2=k;if(one()){k1=k;break}}
+  set(k1>=.72?k1:k2||k1||.5)}
+function flapText(box,text,digits){box.innerHTML=cellsHTML(text);flwFit(box,text);box.innerHTML=cellsHTML(text,true);const chars=[...String(text).toUpperCase().replace(/ /g,'')];let end=0;
   $$('.l2-c',box).forEach((c,k)=>{end=Math.max(end,flipCell(c,chars[k],2+Math.floor(Math.random()*3)+Math.floor(k/4),k*45))});return end}
 
 
@@ -4311,7 +4322,7 @@ function restoreRound(s){closeAll();const q=DB.r[s.qi];
   if(s.phase==='cara'){R.bank=0;bankShow()}
   if(['wheel','q','buzz','cara'].includes(s.phase)){R.m=R.m||1;bankShow();R.phase='q';ctl('q');T(700,qReveal);return}
   qShowNow();$('#qp').classList.add('lit');
-  s.rev.forEach((v,i)=>{if(!v)return;R.rev[i]=true;const t=tile(i),a=q.a[i];t.classList.add('on');$('.l2-flw',t).innerHTML=cellsHTML(a[0]);$('.ap',t).innerHTML=cellsHTML(String(a[1]))});
+  s.rev.forEach((v,i)=>{if(!v)return;R.rev[i]=true;const t=tile(i),a=q.a[i];t.classList.add('on');$('.l2-flw',t).innerHTML=cellsHTML(a[0]);flwFit($('.l2-flw',t),a[0]);$('.ap',t).innerHTML=cellsHTML(String(a[1]))});
   if(s.hints)Object.entries(s.hints).forEach(([i,L])=>{if(!R.rev[+i])hintOn(+i,L)});
   if(s.phase==='play'||s.phase==='steal'){const st=s.phase==='steal';setTurn(st?1-s.ctl:s.ctl,st);document.body.classList.toggle('steal',st);ctl(s.phase);
     note('La ronda siguió donde iba.');waitTeam(st?1-s.ctl:s.ctl,()=>T(600,turnStart))}

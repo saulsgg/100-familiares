@@ -34,7 +34,15 @@ function cellsHTML(text,blank){return String(text).toUpperCase().split(' ').map(
 function flipCell(cell,fin,n,st,tk){const el=$('i',cell),pool=poolOf(fin);if(!pool)n=0;if(RM())n=0;
   for(let s=0;s<=n;s++)(tk?T:later)(st+s*55,()=>{el.textContent=s===n?fin:pool[Math.floor(Math.random()*pool.length)];if(s===n)cell.classList.remove('bl');if(!RM())el.animate([{transform:'scaleY(1)'},{transform:'scaleY(.06)',offset:.45},{transform:'scaleY(1)'}],{duration:54});flapSnd()});
   return st+n*55}
-function flapText(box,text,digits){box.innerHTML=cellsHTML(text,true);const chars=[...String(text).toUpperCase().replace(/ /g,'')];let end=0;
+/* respuestas largas del tablero: letras un poco más chicas para que quepan en un renglón */
+function flwFit(box,text){if(!box||!box.classList||!box.classList.contains('l2-flw'))return;const set=v=>box.style.setProperty('--k',v.toFixed(2));set(1);
+  /* se mide con las letras de verdad contra el cuadro de la respuesta: un renglón si se lee bien; si no, dos renglones que sí quepan */
+  const H=box.parentElement?box.parentElement.clientHeight:0,c=box.querySelector('.l2-c');
+  if(!H||!c){const n=String(text).length;set(n<=13?1:n<=16?.88:n<=19?.78:n<=23?.68:.6);return}
+  const wide=()=>box.scrollWidth<=box.clientWidth+1,one=()=>box.offsetHeight<c.offsetHeight*1.6&&wide(),fits=()=>box.offsetHeight<=H-6&&wide();
+  let k1=0,k2=0;for(let k=1;k>=.5;k-=.04){set(k);if(!k2&&fits())k2=k;if(one()){k1=k;break}}
+  set(k1>=.72?k1:k2||k1||.5)}
+function flapText(box,text,digits){box.innerHTML=cellsHTML(text);flwFit(box,text);box.innerHTML=cellsHTML(text,true);const chars=[...String(text).toUpperCase().replace(/ /g,'')];let end=0;
   $$('.l2-c',box).forEach((c,k)=>{end=Math.max(end,flipCell(c,chars[k],2+Math.floor(Math.random()*3)+Math.floor(k/4),k*45))});return end}
 
 /* ===================== PREGUNTA ===================== */
