@@ -41,7 +41,7 @@ async def main():
         await A.goto('http://127.0.0.1:8790/index.html'); await A.wait_for_timeout(600); await A.evaluate("document.querySelectorAll('.unl').forEach(x=>x.hidden=true)")
         await A.click('[data-go="join"]') if await A.query_selector('[data-go="join"]') else None
         ok(await A.evaluate("document.querySelector('#pname').hidden && document.querySelector('#nmfixn').textContent==='Anita'"),'al entrar otra vez ya no pide nombre')
-        await A.click('#v-home [data-prof]'); await A.wait_for_timeout(300); await A.screenshot(path='nm_dbg.png'); await A.click('#nmchg'); await A.fill('#nmin','Ana Banana'); await A.click('#nmok'); await A.click('#nmok'); await A.wait_for_timeout(300)
+        await A.click('#tabbar [data-prof]'); await A.wait_for_timeout(300); await A.screenshot(path='nm_dbg.png'); await A.click('#nmchg'); await A.fill('#nmin','Ana Banana'); await A.click('#nmok'); await A.click('#nmok'); await A.wait_for_timeout(300)
         pf=await A.evaluate('__shop.PF'); ok(pf['nm']=='Ana Banana' and pf['coin']==550,'cambiar nombre cuesta 300 (%s)'%pf['coin'])
         await A.screenshot(path='nm_prof.png')
         print('errores',errs); 
