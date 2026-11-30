@@ -1,5 +1,6 @@
 /* lo nuevo de cada versión (sale una vez en el celular después de actualizarse) */
-const NEWS=[{v:'botones-v64',t:['🎨 Arreglos del celular nuevo: logo más compacto, títulos con efecto en tu perfil y lo que traes puesto en el vestidor se marca con una palomita.']},
+const NEWS=[{v:'botones-v65',t:['🎒 El vestidor ya tiene todo: animalitos, títulos, auras, pieles, accesorios, fondos, caballos, letras, burbujas y celebraciones. Lo que te falta sale con candado y te dice cómo conseguirlo (también el set del kaiju, premio de la temporada).']},
+ {v:'botones-v64',t:['🎨 Arreglos del celular nuevo: logo más compacto, títulos con efecto en tu perfil y lo que traes puesto en el vestidor se marca con una palomita.']},
  {v:'botones-v63',t:['🌺 ¡Celular nuevo! Colores «rosa mexicano» y una barra abajo con Inicio, Jugar, Tienda y Perfil.','📷 En «Jugar» puedes escanear el QR de la tele desde aquí (en los celulares que se puede) o escribir el código en cuadros grandes.','🛍️ La tiendita ahora tiene vitrina del día, estantes y un álbum de estampitas para tus colecciones.','🎒 Tu perfil tiene pestañas: Mi perfil, Vestidor y Logros.']},
  {v:'botones-v62',t:['🏅 El creador del juego ya puede devolverte logros (por ejemplo, si se te perdió el perfil): te llegan solos la próxima vez que abras el juego.']},
  {v:'botones-v61',t:['🎁 El creador del juego ya puede regalar fichas: te llegan solas la próxima vez que abras el juego.','🛟 Arreglos en el rescate de perfil.']},
