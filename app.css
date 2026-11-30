@@ -854,3 +854,10 @@ body[data-v=home] .aviso{bottom:calc(var(--navh) + 12px + env(safe-area-inset-bo
 .shop-c.vit .shop-ti{font-size:28px}.shop-c.vit .wrp b{font-size:34px}.shop-c.vit .shop-ce{font-size:72px}.shop-c.vit .shop-hz,.shop-c.vit .shop-hz .hr-h{width:150px;height:94px}
 #hinews small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #hjugar #code:focus-visible{outline:none}
+/* vestidor: lo que te falta va con candado */
+.prof-chip.lk{opacity:.6;background:rgba(255,255,255,.04);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.prof-chip.lk .pv{filter:grayscale(.85) brightness(.75)}
+.prof-chip.lk .prof-dot{opacity:.6}
+.tiles .prof-chip.lk span{font-size:10.5px}
+#profeq .lkn{color:#ffd76a;opacity:1}
+#profeq em{display:block;margin-top:6px;color:var(--mute);font-size:11.5px;font-style:normal}

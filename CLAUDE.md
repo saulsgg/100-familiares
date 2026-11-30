@@ -43,7 +43,11 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
     `HTAB`), y abajo la barra `#tabbar` (está fuera de `#v-home` y solo se ve con `body[data-v=home]`; `show()` pone
     `data-v`). Tienda (`#shop`) y Perfil (`#prof`) son páginas completas encima; `navSync()` marca la pestaña. El perfil
     tiene pestañas (`ptabSet()`, `[data-ptab=p|v|l]`; `data-prof="v"` o `"l"` abre directo esa): **para tocar algo del
-    vestidor (`#profeq`) primero hay que abrir `[data-ptab=v]`** (las pruebas ya lo hacen). La tienda pone el destacado
+    vestidor (`#profeq`) primero hay que abrir `[data-ptab=v]`** (las pruebas ya lo hacen). El vestidor tiene 10 secciones
+    (Animalito, Título, Aura, Piel, Accesorio, Fondo, Caballo, Letras, Burbuja, Celebración): lo que tienes se escoge
+    (`data-g`/`data-v`; `g=av` cambia el animalito) y lo que te falta sale con candado (`.prof-chip.lk`, sin `data-g`;
+    al tocarlo dice de dónde sale con `cosOrigin()`). Los premios de temporada (`tp:1`) llevan su explicación a la vista
+    (`.lkn`). Los animalitos secretos siguen escondidos hasta descubrirlos. La tienda pone el destacado
     en la vitrina y los demás en estantes de 3 (`shopDraw()`); las colecciones son un álbum (`colDraw()`). Escáner del
     QR: `scanOpen()` (lector de códigos del navegador; si no hay, explica usar la cámara). Estilos nuevos al final de
     `app.css` (variables `--card`, `--card2`, `--tq`, `--line`, `--navh`).

@@ -897,10 +897,29 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
   const wri=(PF.cre?chip('w','creador','👑 Del creador',PF.eq.w==='creador','#ffd23f'):'')+WRITES.map(w=>w.r<0||pfHasR(w.r)?chip('w',w.id,w.n,PF.eq.w===w.id,w.r>=0?RAR[w.r].c:''):'').join('')+lgc('w','lg')+mine('wr').map(x=>chip('w',x.id,esc(x.n),PF.eq.w===x.id,sc(x))).join('');
   const org=g=>{const t=cosOrigin(g,PF.eq[g],PF);return t?`<p class="prof-org">${esc(t)}</p>`:''};
   const pv=(k,id)=>{try{const s=k==='sk'?avJoin(P.av,id):k==='ac'?avJoin(P.av,'',id):k==='fo'?avJoin(P.av,'','',id):'';return s?`<i class="pv">${avSVG(s)}</i>`:''}catch(e){return''}};
-  const grp=(k,g,lab,none,ex,more)=>{more=more||'';const L=mine(k),E=(PF.cre&&ex?chip(g,ex[0],ex[1],PF.eq[g]===ex[0],'#ffd23f'):'')+more;return `<div data-cat="${g}"><small>${lab}</small>${L.length||E?`<div class="prof-chips${/^(sk|ac|fo)$/.test(k)?' tiles':''}">${chip(g,'',pv(k,'')+none,!PF.eq[g])}${E}${L.map(x=>chip(g,x.id,pv(k,x.id)+esc(x.n.replace(/^(Piel|Fondo|Burbuja|Celebración:?) (de )?/i,'').replace(/^./,c=>c.toUpperCase())),PF.eq[g]===x.id,sc(x))).join('')}</div>${org(g)}`:'<em>Cómpralos en la <button type="button" class="lnk" data-shop="1">🛒 tiendita</button></em>'}</div>`};
-  $('#profeq').innerHTML=`<div data-cat="t"><small>Título</small><div class="prof-chips">${tit}</div>${org('t')}</div><div data-cat="a"><small>Aura</small><div class="prof-chips">${aur}</div>${org('a')}</div>`+
+  /* lo que te falta sale con candado y dice de dónde sale (tocarlo lo explica) */
+  const lk=(lab,why,prev)=>`<button type="button" class="prof-chip lk" data-lk="${esc(why||'')}" title="${esc(why||'')}">${prev||''}<span>🔒 ${lab}</span></button>`;
+  const nmx=x=>esc(x.n.replace(/^(Piel|Fondo|Burbuja|Celebración:?|Aura) (de )?/i,'').replace(/^./,c=>c.toUpperCase()));
+  const lockShop=(k,g,T)=>SHOP.filter(x=>x.k===k&&!own(k,x.id)&&(!x.ns||x.tp)).sort((a,b)=>a.r-b.r).map(x=>lk((k==='au'?`<i class="prof-dot${auraCls(x.id)}"></i>`:'')+nmx(x),cosOrigin(g,x.id,PF),T?pv(k,x.id):'')).join('');
+  const tpNote=k=>{const L=SHOP.filter(x=>x.k===k&&x.tp&&!own(k,x.id));return L.length?`<p class="prof-org lkn">🔒 ${L.map(x=>esc(x.n)).join(' · ')}: 👑 premio de la temporada del mes (set «${esc(TPSET.n)}»). El 1° lugar se lleva el set completo; el 2°, las letras; el 3°, la burbuja.</p>`:''};
+  const box=(cat,lab,T,inner,after)=>`<div data-cat="${cat}"><small>${lab}</small><div class="prof-chips${T?' tiles':''}">${inner}</div>${after||''}</div>`;
+  const grp=(k,g,lab,none,ex,more)=>{more=more||'';const L=mine(k),E=(PF.cre&&ex?chip(g,ex[0],ex[1],PF.eq[g]===ex[0],'#ffd23f'):'')+more,T=/^(sk|ac|fo)$/.test(k);
+    return box(g,lab,T,chip(g,'',pv(k,'')+none,!PF.eq[g])+E+L.map(x=>chip(g,x.id,pv(k,x.id)+nmx(x),PF.eq[g]===x.id,sc(x))).join('')+lockShop(k,g,T),org(g)+tpNote(k))};
+  /* animalitos: los que puedes usar y, con candado, los de la tienda y los de logros (los secretos siguen escondidos) */
+  const avOk=a=>a.lg?!!PF.ach[a.lg]:a.shop?own('av',a.id):true,avs=AVS3.filter(a=>!a.secret||avSecretOn()||P.av===a.id||(a.lg&&PF.ach[a.lg]));
+  const avWhy=a=>a.lg&&LGM[a.lg]?`🏅 Animalito del logro «${LGM[a.lg].n}» (${RAR[lgR(a.lg)].n}): ${LGM[a.lg].d}`:cosOrigin('av',a.id,PF);
+  const ani=avs.filter(avOk).map(a=>chip('av',a.id,`<i class="pv">${avSVG(a.id)}</i>${esc(a.n)}`,P.av===a.id)).join('')+avs.filter(a=>!avOk(a)).map(a=>lk(esc(a.n),avWhy(a),`<i class="pv">${avSVG(a.id)}</i>`)).join('');
+  const orgAv=(a=>{const t=a&&(a.lg||a.shop)?avWhy(a):'';return t?`<p class="prof-org">${esc(t)}</p>`:''})(AVM[P.av]);
+  const titLk=(camp?'':lk('👑 Campeón de temporada',cosOrigin('t','tp_campeon',PF)))+SHOP.filter(x=>x.k==='ti'&&!own('ti',x.id)&&!x.ns).sort((a,b)=>a.r-b.r).map(x=>lk('🛒 '+esc(x.n),cosOrigin('t',x.id,PF))).join('');
+  const aurLk=lockShop('au','a',false)+RAR.map((R0,i)=>pfHasR(i)?'':lk(`<i class="prof-dot${auraCls(i)}"></i>${R0.n}`,cosOrigin('a',i,PF))).join('');
+  const horLk=HORSES.map(h=>(h.lg?PF.ach[h.lg]:h.r<0||pfHasR(h.r))?'':lk(esc(h.n),cosOrigin('h',h.id,PF))).join('')+lockShop('hz','h',false);
+  const wriLk=WRITES.map(w=>w.r<0||pfHasR(w.r)?'':lk(esc(w.n),cosOrigin('w',w.id,PF))).join('')+lockShop('wr','w',false);
+  $('#profeq').innerHTML=box('av','Animalito',1,ani,orgAv)+
+    box('t','Título',0,tit+titLk,org('t')+'<em>🏅 Cada logro que sacas te da su título</em>')+
+    box('a','Aura',0,aur+aurLk,org('a')+tpNote('au')+'<em>🏅 Los logros legendarios o mejores traen su propia aura</em>')+
     grp('sk','sk','Piel de tu animalito','Normal')+grp('ac','ac','Accesorio','Ninguno')+grp('fo','fo','Fondo','Normal',['fo_creador','👑 Del creador'])+
-    `<div data-cat="h"><small>Caballo de carrera</small><div class="prof-chips">${hor}</div>${org('h')}${rm<4?'<em>Se desbloquean con logros legendarios o mejores (o en la tiendita)</em>':''}</div><div data-cat="w"><small>Letras de tus respuestas</small><div class="prof-chips">${wri}</div>${PF.eq.w?`<div class="prof-wrp">${wrPrev(PF.eq.w)}</div>`:''}${org('w')}${rm<4?'<em>Se desbloquean con logros legendarios o mejores (o en la tiendita)</em>':''}</div>`+
+    box('h','Caballo de carrera',0,hor+horLk,org('h'))+
+    box('w','Letras de tus respuestas',0,wri+wriLk,(PF.eq.w?`<div class="prof-wrp">${wrPrev(PF.eq.w)}</div>`:'')+org('w')+tpNote('wr'))+
     grp('bu','bu','Burbuja del chat','Normal',['bu_creador','👑 Del creador'],lgc('bu','bu_lg'))+grp('ce','ce','Celebración al ganar el botón','Ninguna',['ce_creador','👑 Del creador']);
   $('#profn').textContent=`${got.length} de ${LOGROS.length}`;
   $('#proflg').innerHTML=(PF.cre?'<div class="prof-rg prof-cre" style="--rc:#ffd23f"><h4>Creador</h4><div class="prof-lg ok"><span class="prof-li">👑</span><div><b class="tit-cre">El Creador</b><small>Hiciste este juego (con ayuda de Claude). Solo existe uno.</small></div></div></div>':'')+RAR.map((R0,i)=>{const L=LOGROS.filter(l=>lgR(l.id)===i);if(!L.length)return'';return `<div class="prof-rg" style="--rc:${R0.c}"><h4>${R0.n} <span class="prof-rgn">${L.length}</span></h4>`+L.map(l=>{const ok=!!PF.ach[l.id],sec=i===6&&!ok,v=l.k==='streak'?(c.streakMax||0):(c[l.k]||0),kr=ok?lgKept(PF,l.id):i;
@@ -912,7 +931,7 @@ function helStep(n){if((PF.c.helios||0)!==n-1)return;PF.c.helios=n;if(n<3)toast(
 window.avLgOk=id=>!!PF.ach[id];
 /* lo que te da un logro (para que cada cosa diga de dónde sale) */
 function lgGives(l,r){const g=['título «'+l.n+'»'];if(l.pr)g.push(l.pr);if(r>=4&&LGAU[l.id])g.push('aura, letras y burbuja propias '+LGAU[l.id].e);g.push('aura '+RAR[r].n.toLowerCase()+' (con tu primer logro '+RAR[r].n.toLowerCase()+')');const hz=HORSES.find(h=>h.r===r),wr=WRITES.find(w=>w.r===r);if(hz)g.push(hz.n.toLowerCase());if(wr)g.push(wr.n.toLowerCase());return 'Da: '+g.join(' · ')+' · +'+COIN.ach[r]+' 🪙'}
-$('#profeq').addEventListener('click',e=>{const wp=e.target.closest('.prof-wrp');if(wp&&!RM()){wrIn(wp,PF.eq.w);return}const b=e.target.closest('.prof-chip');if(!b)return;const g=b.dataset.g,v=b.dataset.v;if(g==='a')PF.eq.a=/^-?\d+$/.test(v)?+v:v;else PF.eq[g]=v;PF.eq=eqClean(PF.eq);pfSave();profDraw();if(g==='w'&&PF.eq.w&&!RM())wrIn($('#profeq .prof-wrp'),PF.eq.w);tick();try{drawMe()}catch(er){}if(MODE==='play')meSend()});
+$('#profeq').addEventListener('click',e=>{const wp=e.target.closest('.prof-wrp');if(wp&&!RM()){wrIn(wp,PF.eq.w);return}const b=e.target.closest('.prof-chip');if(!b)return;if(b.classList.contains('lk')){toast(b.dataset.lk||'Todavía no lo tienes');vib(20);if(!RM())b.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:240});return}const g=b.dataset.g,v=b.dataset.v;if(g==='av'){myAvSet(v);tick();return}if(g==='a')PF.eq.a=/^-?\d+$/.test(v)?+v:v;else PF.eq[g]=v;PF.eq=eqClean(PF.eq);pfSave();profDraw();if(g==='w'&&PF.eq.w&&!RM())wrIn($('#profeq .prof-wrp'),PF.eq.w);tick();try{drawMe()}catch(er){}if(MODE==='play')meSend()});
 $('#profav').addEventListener('click',()=>{ac();loadSounds();myAvSheet()});
 $('#profx').addEventListener('click',()=>{$('#prof').hidden=true});
 document.addEventListener('click',e=>{const pb=e.target.closest('[data-prof]');if(pb){ac();loadSounds();$('#shop').hidden=true;profOpen(pb.dataset.prof)}if(e.target.closest('[data-shop]')){ac();loadSounds();shopOpen()}});
