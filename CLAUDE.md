@@ -185,6 +185,15 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
         Son las auras de rareza `aura-mit`/`aura-sec` (`cmd.css`) y las auras propias de los logros míticos y secretos
         (`LGAU` en `logros.js`, clases `aul-…`). Incluye la «mejor animación» de los logros secretos que quedó pendiente
         desde la v54.
+        - 📨 **Muestra enviada** (dic 2026), **esperando que el dueño la apruebe**: `fuente/rediseno/auras.html` (hoja con
+          3 secciones; `?v=mit` y `?v=sec` es el acomodo de los videos). 13 auras: rareza mítica «Arcoíris con cometa»,
+          rareza secreta «Eclipse rojo»; míticos: rompe «Ruleta que truena», invicto «Escudo de racha», perfecto
+          «Círculo perfecto», gente «Ola de aplausos», remontada «Despegue», luz «Estela de luz», travieso «Bengalita»;
+          secretos (la mejor animación): gemelos «Espejo», tigres «Zarpazo» (3 zarpazos a 0.333 s), filo «Último
+          segundo», destino «Rueda del destino». Cada aura = SVG de atrás + animalito + SVG de enfrente (viewBox
+          `-60 -60 320 320`, 160 % del animalito), **solo animaciones SMIL** (sirven dentro de una imagen y en Chrome 79)
+          y brillos con degradados (sin desenfoque, más ligero). Idea para hacerlas en el juego: cada aura como imagen
+          SVG animada en `::before`/`::after` (versión quieta para `.lite`), conservando los colores de `LGAU` y el emoji.
      2. **Cúpulas del botón en la tele al estilo maquinita**: en la pantalla grande, cuando tocan el botón, siguen las
         cúpulas grandes de antes (una por equipo, detrás de la tarjeta de la carrera). Pasarlas al estilo del botón arcade
         del celular (foquitos alrededor, rosa en el ¡YA!, turquesa al ganar). El dueño ya dijo que sí a hacerlo.
