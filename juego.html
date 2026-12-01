@@ -1306,6 +1306,14 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 /* respuestas largas: las letras se achican según el largo (--k lo pone flwFit) */
 #board .back .l2-flw .l2-c{font-size:calc(24px * var(--k,1));font-size:calc(clamp(12px,2.1vw,24px) * var(--k,1))}
 #board .back .l2-flw{column-gap:calc(16px * var(--k,1));column-gap:calc(clamp(10px,1.4vw,16px) * var(--k,1))}
+/* pantallas angostas (quien dirige desde su celular): la pregunta y quien contesta van centrados, con el mismo
+   margen a los dos lados (el reloj chiquito queda en la esquina) */
+@media (max-width:700px){
+  .j-say{padding:14px 12px 12px}
+  .j-sayq{align-self:center;padding:0 50px;text-align:center}
+  .j-sayw{align-self:center;justify-content:center;padding:0 8px;text-align:center}
+}
+@media (max-width:600px){.j-wrap .j-saytx,.j-wrap .l3-qb{padding-left:44px;padding-right:44px}}
 
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
@@ -4419,11 +4427,13 @@ function restoreRound(s){closeAll();const q=DB.r[s.qi];
 /* --- se actualiza solo: revisa si hay versión nueva y recarga en un momento tranquilo --- */
 const UPD={new:false,T:0};
 const updOn=()=>!/^(localhost|127\.|\[::1\])/.test(location.hostname)||LSx.get('upd-test',false);
-async function updCheck(){if(UPD.new||!updOn())return;try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==APPV){UPD.new=true;updTry()}}catch(e){}}
+/* seguro: si ya se recargó por esa versión y sigue igual (la página quedó vieja), no lo vuelve a intentar en 15 min (así nunca se recarga sin parar) */
+const updTried=v=>{try{const t=JSON.parse(sessionStorage.getItem('j-upd-try')||'null');return!!t&&t.v===v&&Date.now()-t.at<9e5}catch(e){return false}};
+async function updCheck(){if(UPD.new||!updOn())return;try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==APPV&&!updTried(v)){UPD.new=v;updTry()}}catch(e){}}
 /* tranquilo = en la sala, sin ronda, o entre rondas (sin botones, sin nadie escribiendo y sin la ceremonia) */
 function updSafe(){if(!$('#lobby').hidden)return true;if(!R)return true;return R.phase==='done'&&!BZ.card&&!ASK&&$('#fin').hidden&&!R.chat&&!(typeof FL!=='undefined'&&FL)}
 function updTry(){if(!UPD.new)return;clearTimeout(UPD.T);if(!updSafe()){UPD.T=setTimeout(updTry,4000);return}
-  saveG();rSave(true);try{sessionStorage.setItem('j-auto',$('#lobby').hidden?'1':'0')}catch(e){}toast('Actualizando a la versión nueva…');setTimeout(()=>location.reload(),900)}
+  saveG();rSave(true);try{sessionStorage.setItem('j-auto',$('#lobby').hidden?'1':'0');sessionStorage.setItem('j-upd-try',JSON.stringify({v:UPD.new,at:Date.now()}))}catch(e){}toast('Actualizando a la versión nueva…');setTimeout(()=>location.reload(),900)}
 setInterval(updCheck,90000);addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});setTimeout(updCheck,20000);
 /* después de actualizarse: si estaba jugando, sigue solo (sin pasar por la sala) */
 {let a=null;try{a=sessionStorage.getItem('j-auto');sessionStorage.removeItem('j-auto')}catch(e){}

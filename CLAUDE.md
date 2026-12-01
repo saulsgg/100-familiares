@@ -106,7 +106,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 4. Publica: sube la versión en `sw.js` (`const V='botones-vNN'`), en `version.js` y en `version.txt` (sin salto de línea), y
    agrega la novedad arriba en `news.js` (`NEWS[0].v` debe ser igual a esa versión). **Después de subir la versión vuelve
    a correr `build.py`**: `juego.html` y `ver.html` llevan la versión adentro y, si se quedan con la vieja, la tele cree
-   que siempre hay versión nueva y se recarga sola sin parar (pasó en v66 y v67). **Antes de publicar revisa que
+   que siempre hay versión nueva y se recarga sola sin parar (pasó en v66 y v67: cada recarga sacaba a los celulares
+   de la partida). Desde entonces hay un seguro (`updTried()` en `j_upd.js` y `app.js`): si ya se recargó por esa
+   versión y sigue igual, no lo vuelve a intentar en 15 min. **Antes de publicar revisa que
    `version.txt` diga la versión real**: si se sube otra cosa (como el `botones-prueba` de las pruebas), los celulares
    se recargan solos sin parar. Commit con el autor de arriba y push a `main`. GitHub Pages publica solo.
    Si la rama de trabajo trae commits con mensajes automáticos (por ejemplo «Merge … into claude/…»), no adelantes `main`
