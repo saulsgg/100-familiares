@@ -185,7 +185,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
         Son las auras de rareza `aura-mit`/`aura-sec` (`cmd.css`) y las auras propias de los logros míticos y secretos
         (`LGAU` en `logros.js`, clases `aul-…`). Incluye la «mejor animación» de los logros secretos que quedó pendiente
         desde la v54.
-        - 📨 **Muestra enviada** (dic 2026), **esperando que el dueño la apruebe**: `fuente/rediseno/auras.html` (hoja con
+        - ✅ **Muestra aprobada tal cual** (dic 2026). Antes de ponerlas en el juego el dueño pidió ~15 logros nuevos
+          (se le mandó una propuesta en el chat; esperando que escoja). La muestra: `fuente/rediseno/auras.html` (hoja con
           3 secciones; `?v=mit` y `?v=sec` es el acomodo de los videos). 13 auras: rareza mítica «Arcoíris con cometa»,
           rareza secreta «Eclipse rojo»; míticos: rompe «Ruleta que truena», invicto «Escudo de racha», perfecto
           «Círculo perfecto», gente «Ola de aplausos», remontada «Despegue», luz «Estela de luz», travieso «Bengalita»;
