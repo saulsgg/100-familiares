@@ -196,8 +196,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
           grupos, Familia y Amigos), rar «Temporadista» (juega en 3 temporadas distintas), epi «Podio» (queda entre
           los 3 primeros de una temporada; extra: celebración «Podio»), mit «Bicampeón» (1er lugar de la temporada dos
           meses seguidos; extra: caballo «Corona de oro») y un secreto. **«Dos coronas» se descartó** (ser campeón en
-          los dos grupos: casi solo el dueño juega en los dos, no era justo). Propuesto en su lugar, **falta que el
-          dueño diga que sí**: sec **«Mente de cien»**: en la Ronda Relámpago, que todas tus respuestas sean la
+          los dos grupos: casi solo el dueño juega en los dos, no era justo). En su lugar (✅ aprobado por el
+          dueño): sec **«Mente de cien»**: en la Ronda Relámpago, que todas tus respuestas sean la
           número 1. Historia: «Dicen que cuando se levantaron las encuestas de este juego hubo alguien que contestó
           igualito que la mayoría en todas las preguntas. Nunca se supo quién fue. Si en la Ronda Relámpago todas tus
           respuestas son la número 1, a lo mejor eras tú.»
