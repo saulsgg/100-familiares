@@ -661,10 +661,13 @@ if(linkApply(location.hash))later(50,()=>$('#pname').focus());
    Cada rato revisa si hay versión nueva; si la hay, recarga en un momento tranquilo y vuelve a entrar a la misma sala. */
 const UPD={new:false,T:0};
 const updOn=()=>!LOCAL||LS.get('upd-test',false);
-async function updCheck(){if(UPD.new||!updOn()||typeof APPV==='undefined')return;try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==APPV){UPD.new=true;updTry()}}catch(e){}}
+/* seguro: si ya se recargó por esa versión y sigue igual, no lo vuelve a intentar en 15 min (nunca se recarga sin parar) */
+const updTried=v=>{try{const t=JSON.parse(sessionStorage.getItem('bt-upd-try')||'null');return!!t&&t.v===v&&Date.now()-t.at<9e5}catch(e){return false}};
+async function updCheck(){if(UPD.new||!updOn()||typeof APPV==='undefined')return;try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==APPV&&!updTried(v)){UPD.new=v;updTry()}}catch(e){}}
 function updSafe(){if(MODE==='host')return H.phase==='lobby';if(!$('#ask').hidden||!$('#chat').hidden||!$('#flp').hidden)return false;if(['arm','wait','go'].includes(P.phase))return false;if(WP.spin||WP.drag)return false;return true}
 function updTry(){if(!UPD.new)return;clearTimeout(UPD.T);if(!updSafe()){UPD.T=later(3000,updTry);return}
   if(MODE==='play'&&P.code)try{sessionStorage.setItem('bt-auto',JSON.stringify({code:P.code,name:P.name,bi:P.bi,at:Date.now()}))}catch(e){}
+  if(MODE!=='host')try{sessionStorage.setItem('bt-upd-try',JSON.stringify({v:UPD.new,at:Date.now()}))}catch(e){}
   if(MODE==='host'){toast('Hay versión nueva: se instala la próxima vez que abras el juego.');return}
   toast('Actualizando a la versión nueva…');later(900,()=>location.reload())}
 setInterval(updCheck,90000);addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});later(15000,updCheck);

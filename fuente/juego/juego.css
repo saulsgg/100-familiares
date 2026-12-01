@@ -390,3 +390,11 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 /* respuestas largas: las letras se achican según el largo (--k lo pone flwFit) */
 #board .back .l2-flw .l2-c{font-size:calc(clamp(12px,2.1vw,24px) * var(--k,1))}
 #board .back .l2-flw{column-gap:calc(clamp(10px,1.4vw,16px) * var(--k,1))}
+/* pantallas angostas (quien dirige desde su celular): la pregunta y quien contesta van centrados, con el mismo
+   margen a los dos lados (el reloj chiquito queda en la esquina) */
+@media (max-width:700px){
+  .j-say{padding:14px 12px 12px}
+  .j-sayq{align-self:center;padding:0 50px;text-align:center}
+  .j-sayw{align-self:center;justify-content:center;padding:0 8px;text-align:center}
+}
+@media (max-width:600px){.j-wrap .j-saytx,.j-wrap .l3-qb{padding-left:44px;padding-right:44px}}

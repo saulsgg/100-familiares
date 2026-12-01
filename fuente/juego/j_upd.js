@@ -29,11 +29,13 @@ function restoreRound(s){closeAll();const q=DB.r[s.qi];
 /* --- se actualiza solo: revisa si hay versión nueva y recarga en un momento tranquilo --- */
 const UPD={new:false,T:0};
 const updOn=()=>!/^(localhost|127\.|\[::1\])/.test(location.hostname)||LSx.get('upd-test',false);
-async function updCheck(){if(UPD.new||!updOn())return;try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==APPV){UPD.new=true;updTry()}}catch(e){}}
+/* seguro: si ya se recargó por esa versión y sigue igual (la página quedó vieja), no lo vuelve a intentar en 15 min (así nunca se recarga sin parar) */
+const updTried=v=>{try{const t=JSON.parse(sessionStorage.getItem('j-upd-try')||'null');return!!t&&t.v===v&&Date.now()-t.at<9e5}catch(e){return false}};
+async function updCheck(){if(UPD.new||!updOn())return;try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==APPV&&!updTried(v)){UPD.new=v;updTry()}}catch(e){}}
 /* tranquilo = en la sala, sin ronda, o entre rondas (sin botones, sin nadie escribiendo y sin la ceremonia) */
 function updSafe(){if(!$('#lobby').hidden)return true;if(!R)return true;return R.phase==='done'&&!BZ.card&&!ASK&&$('#fin').hidden&&!R.chat&&!(typeof FL!=='undefined'&&FL)}
 function updTry(){if(!UPD.new)return;clearTimeout(UPD.T);if(!updSafe()){UPD.T=setTimeout(updTry,4000);return}
-  saveG();rSave(true);try{sessionStorage.setItem('j-auto',$('#lobby').hidden?'1':'0')}catch(e){}toast('Actualizando a la versión nueva…');setTimeout(()=>location.reload(),900)}
+  saveG();rSave(true);try{sessionStorage.setItem('j-auto',$('#lobby').hidden?'1':'0');sessionStorage.setItem('j-upd-try',JSON.stringify({v:UPD.new,at:Date.now()}))}catch(e){}toast('Actualizando a la versión nueva…');setTimeout(()=>location.reload(),900)}
 setInterval(updCheck,90000);addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});setTimeout(updCheck,20000);
 /* después de actualizarse: si estaba jugando, sigue solo (sin pasar por la sala) */
 {let a=null;try{a=sessionStorage.getItem('j-auto');sessionStorage.removeItem('j-auto')}catch(e){}
