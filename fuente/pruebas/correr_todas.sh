@@ -10,4 +10,5 @@ done
 out=$(timeout 300 python3 thud.py celulares 2>&1 | grep -v proxy); bad=$(echo "$out" | grep -E "NO PASÓ|Traceback|errores \[[^]]" | head -3); if [ -n "$bad" ]; then echo "== thud-cel: FALLA"; echo "$bad"; else echo "== thud-cel: ok"; fi
 out=$(timeout 300 python3 tapp.py 2>&1 | grep -v proxy); bad=$(echo "$out" | grep -iE "NO PASÓ|Traceback|FALLA|errores \[[^]]" | head -3); if [ -n "$bad" ]; then echo "== tapp: FALLA"; echo "$bad"; else echo "== tapp: ok"; fi
 V=$(grep -o "botones-v[0-9]*" ../../sw.js | head -1); if [ "$(cat ../../version.txt)" = "$V" ]; then echo "== version.txt: ok"; else echo "== version.txt: FALLA (dice $(cat ../../version.txt), debe decir $V)"; fi
+for f in juego.html ver.html; do J=$(grep -o "botones-v[0-9]*" ../../$f | head -1); if [ "$J" = "$V" ]; then echo "== $f: ok"; else echo "== $f: FALLA (dice $J, debe decir $V: corre build.py después de subir la versión)"; fi; done
 echo FIN
