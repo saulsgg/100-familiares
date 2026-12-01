@@ -180,13 +180,32 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      botas azules y estrellita. `raceHTML()` pone la clase `au` y `--a1/--a2` en el carril si trae aura (estela con
      chispitas; sin aura, polvito). **Foto final**: `racePhoto()` (si los dos primeros llegan a menos de 25 ms) arma una
      foto con las dos cabezas en la meta, sus tiempos y «¡Por una nariz!». Estilos al final de `race.css`.
-   - ⏸️ **AQUÍ NOS QUEDAMOS** (el dueño pidió detenerse; no empezar nada hasta que lo diga). Lo que sigue, en orden:
-     1. **Muestra de las auras secretas y míticas** (paso 4): mandarle imágenes para que apruebe ANTES de rehacerlas.
+   - ⏸️ **AQUÍ NOS QUEDAMOS** (dic 2026): el dueño pidió **no empezar nada hasta después del sábado**, cuando se le
+     reinicia el límite. Es trabajo grande: ir **por pedazos, uno por sesión, en este orden**:
+     1. **15 logros nuevos** (aprobados; quedarían 57: 7 com, 9 poc, 9 rar, 7 epi, 11 leg, 9 mit, 5 sec). Todos dan su
+        título y fichas; los legendarios o más, además su aura, letras y burbuja propias (`LGAU`), más el «extra» que
+        diga. Dibujos de los extras: provisionales (anotarlos abajo en «Pendiente para el rediseño»).
+        - **Pedazo A** (botón, ruleta, carrera y Cara a cara; calculado ~1.5 h y ~0.6–0.9 M tokens): com «Primer giro»
+          (gira la ruleta por primera vez), com «Mano a mano» (juega tu primer Cara a cara), poc «Ruletero» (gira la
+          ruleta 25 veces), poc «Duelista» (gana 3 duelos de Cara a cara), rar «Por una nariz» (gana el botón en una
+          foto final; extra: fondo «Línea de meta»), rar «En racha» (gana el botón 3 veces seguidas en una partida),
+          epi «Jinete» (gana 5 fotos finales; extra: caballo «Pinto»), leg «Imparable» (gana el botón 5 veces seguidas
+          en una partida), leg «Mata gigantes» (gana un Cara a cara contra el campeón de la temporada, el de la corona),
+          mit «Muralla» (gana 10 Cara a cara seguidos).
+        - **Pedazo B** (temporadas, grupos y el secreto; ~1 h y ~0.4–0.6 M tokens): poc «Dos casas» (juega en los dos
+          grupos, Familia y Amigos), rar «Temporadista» (juega en 3 temporadas distintas), epi «Podio» (queda entre
+          los 3 primeros de una temporada; extra: celebración «Podio»), mit «Bicampeón» (1er lugar de la temporada dos
+          meses seguidos; extra: caballo «Corona de oro») y un secreto. **«Dos coronas» se descartó** (ser campeón en
+          los dos grupos: casi solo el dueño juega en los dos, no era justo). Propuesto en su lugar, **falta que el
+          dueño diga que sí**: sec **«Mente de cien»**: en la Ronda Relámpago, que todas tus respuestas sean la
+          número 1. Historia: «Dicen que cuando se levantaron las encuestas de este juego hubo alguien que contestó
+          igualito que la mayoría en todas las preguntas. Nunca se supo quién fue. Si en la Ronda Relámpago todas tus
+          respuestas son la número 1, a lo mejor eras tú.»
+     2. **Auras** (paso 4; ~2.5–3.5 h y ~1.7–2.2 M tokens): primero mandar **muestra de las 5 auras nuevas**
+        (Imparable, Mata gigantes, Muralla, Bicampeón y el secreto) y, ya aprobadas, poner las 18 en el juego.
         Son las auras de rareza `aura-mit`/`aura-sec` (`cmd.css`) y las auras propias de los logros míticos y secretos
-        (`LGAU` en `logros.js`, clases `aul-…`). Incluye la «mejor animación» de los logros secretos que quedó pendiente
-        desde la v54.
-        - ✅ **Muestra aprobada tal cual** (dic 2026). Antes de ponerlas en el juego el dueño pidió ~15 logros nuevos
-          (se le mandó una propuesta en el chat; esperando que escoja). La muestra: `fuente/rediseno/auras.html` (hoja con
+        (`LGAU` en `logros.js`, clases `aul-…`), con la «mejor animación» de los secretos (pendiente desde la v54).
+        - ✅ **Muestra de las 13 aprobada tal cual** (dic 2026). La muestra: `fuente/rediseno/auras.html` (hoja con
           3 secciones; `?v=mit` y `?v=sec` es el acomodo de los videos). 13 auras: rareza mítica «Arcoíris con cometa»,
           rareza secreta «Eclipse rojo»; míticos: rompe «Ruleta que truena», invicto «Escudo de racha», perfecto
           «Círculo perfecto», gente «Ola de aplausos», remontada «Despegue», luz «Estela de luz», travieso «Bengalita»;
@@ -195,11 +214,11 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
           `-60 -60 320 320`, 160 % del animalito), **solo animaciones SMIL** (sirven dentro de una imagen y en Chrome 79)
           y brillos con degradados (sin desenfoque, más ligero). Idea para hacerlas en el juego: cada aura como imagen
           SVG animada en `::before`/`::after` (versión quieta para `.lite`), conservando los colores de `LGAU` y el emoji.
-     2. **Cúpulas del botón en la tele al estilo maquinita**: en la pantalla grande, cuando tocan el botón, siguen las
+     3. **Cúpulas del botón en la tele al estilo maquinita**: en la pantalla grande, cuando tocan el botón, siguen las
         cúpulas grandes de antes (una por equipo, detrás de la tarjeta de la carrera). Pasarlas al estilo del botón arcade
         del celular (foquitos alrededor, rosa en el ¡YA!, turquesa al ganar). El dueño ya dijo que sí a hacerlo.
-     3. Paso 5: redibujar los 25 animalitos (estilo 1) + kaiju «Lava», Chispita «Bengalita» y Helios.
-     4. Paso 6: revisión final (todas las pruebas, teles viejas, modo ligero) y publicar.
+     4. Paso 5: redibujar los 25 animalitos (estilo 1) + kaiju «Lava», Chispita «Bengalita» y Helios.
+     5. Paso 6: revisión final (todas las pruebas, teles viejas, modo ligero) y publicar.
 5. Conexión: si alguien sigue viendo mucho ping, revisar con el registro de red de la sala (tocar el estado de conexión).
 
 ## Pendiente para el rediseño (punto 4)
