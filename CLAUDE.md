@@ -334,6 +334,14 @@ Orden:
   - Solo en la primera partida de la noche: hay entrada si es la primera partida de esa sala, si pasaron más de 3 horas
     desde la última o si el jugador no estuvo en la anterior. No hay entrada con «Jugar otra vez» con la misma gente.
     Retomar una partida tras una desconexión no cuenta como nueva.
+  ✅ v75: los efectos están en `ENT` de `tienda.js` (`ENT.fx(id,tarjeta,o)`, `ENT.tier()`; mismos id `ce_…`, así que
+  nadie pierde nada: en la tienda y el vestidor ahora se llaman «Entrada») y la fila en `fuente/juego/j_ent.js`
+  (`entScan()` desde `drawLobby()`, `entArrive`/`entPump`/`entPlay`, `entStart()` al tocar «¡Listo, a jugar!»; guarda
+  `j-entr` = quiénes jugaron la última partida y `j-entd` = a quién ya se le hizo en esta sala). La sala ya no rehace las
+  tarjetas con cada ping: `domMorph()` en `j_sala.js` solo cambia lo que cambió (las tarjetas llevan `data-uid`), y los
+  efectos van en capas aparte (`.ent-l`) encima de la tarjeta. Las que esperan: `li.ent-wait` con «entrando…» (sin decir
+  cuál traen). Las de pantalla completa (kaiju y la del creador) son una plantilla: el kaiju «Lava» tendrá la suya en la
+  entrega 3 y el set «Atemporal» en la entrega 4. Ya no hay celebración al ganar el botón. Prueba: `tent`.
 - **Saltar animaciones largas** (presentación y final): solo el anfitrión, o si **todos** los jugadores votan que sí
   (no por mayoría).
   ✅ v74: `fuente/juego/j_long.js` (`longStart(k,alSaltar)`/`longEnd()`; avisa `{t:'long',on,v,n}` a los celulares).

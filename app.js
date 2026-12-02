@@ -367,7 +367,7 @@ function onRes(m){try{pfRes(m)}catch(e){}if(m.r!==P.r){if(P.phase!=='idle')retur
   showRes(cls,big,txt,sub,av);let hold=4500;
   /* la carrera de caballitos también en tu celular (tu caballito va marcado) */
   if(m.kind==='ok'&&Array.isArray(m.list)&&m.list.length&&P.st){const r=$('#pres'),L=m.list.slice(0,6);r.classList.add('hasrace');r.insertAdjacentHTML('beforeend',raceHTML(L,P.st.av,TCOL,P.uid));
-    if(first||!isFinite(P.raceAt))P.raceAt=performance.now()+250;const tok=P.raceTok=(P.raceTok||0)+1,el=performance.now()-P.raceAt,cel=()=>{if(P.celR!==P.r&&L[0].ce&&tok===P.raceTok){P.celR=P.r;celebFx(L[0].ce,r.querySelector('.hr-lane'))}},go=()=>{if(tok===P.raceTok){const rr=raceRun(r,L,!RM(),cel,Math.max(0,performance.now()-P.raceAt));if(!rr.first)cel()}};
+    if(first||!isFinite(P.raceAt))P.raceAt=performance.now()+250;const tok=P.raceTok=(P.raceTok||0)+1,el=performance.now()-P.raceAt,cel=()=>{}/* v75: sin celebración del botón (ahora son entradas en la sala) */,go=()=>{if(tok===P.raceTok){const rr=raceRun(r,L,!RM(),cel,Math.max(0,performance.now()-P.raceAt));if(!rr.first)cel()}};
     if(el<0)later(-el,go);else go();hold=Math.max(hold,P.raceAt-performance.now()+Math.min(2800,1000+(L[L.length-1].rt-L[0].rt)*4)+1800)}
   if(first){if(cls==='win')sf('bz'+me,.85);else if(cls==='foul'&&m.foul.uid!==P.uid)animal(myAv(),.8);vib(cls==='win'?[40,40,80]:60)}
   clearTimeout(P.resT);P.resT=later(hold,()=>{hideRes();if(P.phase==='res'){P.phase='idle';showPad()}})}
@@ -927,7 +927,7 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
   const pv=(k,id)=>{try{const s=k==='sk'?avJoin(P.av,id):k==='ac'?avJoin(P.av,'',id):k==='fo'?avJoin(P.av,'','',id):'';return s?`<i class="pv">${avSVG(s)}</i>`:''}catch(e){return''}};
   /* lo que te falta sale con candado y dice de dónde sale (tocarlo lo explica) */
   const lk=(g,lab,why,prev)=>{(LK[g]=LK[g]||[]).push({w:String(why||''),h:`<button type="button" class="prof-chip lk vc-lr" data-lk="${esc(why||'')}">${prev||''}<span><b>🔒 ${lab}</b><small>${esc(why||'Todavía no lo tienes')}</small></span></button>`});return''};
-  const nmx=x=>esc(x.n.replace(/^(Piel|Fondo|Burbuja|Celebración:?|Aura) (de )?/i,'').replace(/^./,c=>c.toUpperCase()));
+  const nmx=x=>esc(x.n.replace(/^(Piel|Fondo|Burbuja|Celebración:?|Entrada:?|Aura) (de )?/i,'').replace(/^./,c=>c.toUpperCase()));
   const lockShop=(k,g,T)=>SHOP.filter(x=>x.k===k&&!own(k,x.id)&&(!x.ns||x.tp||x.lg)).sort((a,b)=>a.r-b.r).map(x=>lk(g,(k==='au'?`<i class="prof-dot${auraCls(x.id)}"></i>`:'')+nmx(x),cosOrigin(g,x.id,PF),T?pv(k,x.id):'')).join('');
   const tpNote=k=>{const L=SHOP.filter(x=>x.k===k&&x.tp&&!own(k,x.id));return L.length?`<p class="prof-org lkn">🔒 ${L.map(x=>esc(x.n)).join(' · ')}: 👑 premio de la temporada del mes (set «${esc(TPSET.n)}»). El 1° lugar se lleva el set completo; el 2°, las letras; el 3°, la burbuja.</p>`:''};
   const lkG=L=>[['🏅','🏅 De logros'],['🛒','🛒 De la tienda (cambia cada día)'],['👑','👑 De temporada y especiales'],['','🎁 Otros']].map(([e,h])=>{const I=L.filter(x=>e?x.w.startsWith(e):!/^(🏅|🛒|👑)/.test(x.w));return I.length?`<h5>${h}</h5>`+I.map(x=>x.h).join(''):''}).join('');
@@ -951,11 +951,11 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
     grp('sk','sk','Piel de tu animalito','Normal')+grp('ac','ac','Accesorio','Ninguno')+grp('fo','fo','Fondo','Normal',['fo_creador','👑 Del creador'])+
     box('h','Caballo de carrera',0,hor+horLk,org('h'))+
     box('w','Letras de tus respuestas',0,wri+wriLk,(PF.eq.w?`<div class="prof-wrp">${wrPrev(PF.eq.w)}</div>`:'')+org('w')+tpNote('wr'))+
-    grp('bu','bu','Burbuja del chat','Normal',['bu_creador','👑 Del creador'],lgc('bu','bu_lg'))+grp('ce','ce','Celebración al ganar el botón','Ninguna',['ce_creador','👑 Del creador']);
+    grp('bu','bu','Burbuja del chat','Normal',['bu_creador','👑 Del creador'],lgc('bu','bu_lg'))+grp('ce','ce','Entrada en la sala de espera','Ninguna',['ce_creador','👑 Del creador']);
   VOWN=OWN;vSlots(OWN,CUR);mdDraw();lgDraw();profExtra()}
 /* ===================== VESTIDOR (v75): «Lo que traes puesto» en casillas; al tocar una se abre solo esa categoría =====================
    El número rosa de cada casilla cuenta lo que tienes y todavía no has visto ahí (se guarda en este aparato: bt-vseen). */
-const VNM={av:'Animalito',t:'Título',a:'Aura',sk:'Piel',ac:'Accesorio',fo:'Fondo',h:'Caballo',w:'Letras',bu:'Burbuja',ce:'Celebración'};
+const VNM={av:'Animalito',t:'Título',a:'Aura',sk:'Piel',ac:'Accesorio',fo:'Fondo',h:'Caballo',w:'Letras',bu:'Burbuja',ce:'Entrada'};
 function vSeen(OWN){let s=LS.get('bt-vseen',null);if(!s||typeof s!=='object'){s={};Object.keys(OWN).forEach(g=>s[g]=OWN[g].slice());LS.set('bt-vseen',s)}return s}
 function vSlots(OWN,CUR){const sl=$('#vslots');if(!sl)return;const seen=vSeen(OWN),av=P.av,eq=PF.eq;let any=0;
   const one=(s,c)=>{try{return `<i class="vsl-av${c||''}">${avSVG(s)}</i>`}catch(e){return''}};
@@ -1087,7 +1087,7 @@ function coinPop(){const n=COINQ;COINQ=0;if(!n||!document.body)return;const vis=
 function coinFin(){const e=$('#finphco');if(!e)return;const g=PF.ge&&PF.ge.code===P.code?PF.ge.n:0;e.hidden=!g;e.innerHTML=g?`🪙 <b>+${g}</b> fichas en esta partida · tienes <b>${PF.coin||0}</b> <button type="button" class="lnk" data-shop="1">🛒 ir a la tiendita</button>`:''}
 /* premio de temporada (lo manda la pantalla grande; se cobra una sola vez por mes) */
 function tpPrize(v){if(!v||typeof v.m!=='string'||!/^\d{4}-\d{2}$/.test(v.m)||!(v.pl>=1&&v.pl<=3)||PF.tp[v.m])return;PF.tp[v.m]=v.pl;tpSetGive(PF,v.pl);coinAdd(COIN.tp[v.pl-1]);pfSave();const mn=String(v.mn||v.m).slice(0,20);
-  if(v.pl===1){UNQ.push({id:'tp',r:5,ic:'👑',n:'Campeón de temporada',d:`Quedaste en 1er lugar de la temporada de ${mn} (${+v.pts||0} puntos)`,x:`Título «Campeón de temporada» · set completo «${TPSET.n}» (aura, letras, burbuja y celebración) · +${COIN.tp[0]} 🪙`});unlNext()}
+  if(v.pl===1){UNQ.push({id:'tp',r:5,ic:'👑',n:'Campeón de temporada',d:`Quedaste en 1er lugar de la temporada de ${mn} (${+v.pts||0} puntos)`,x:`Título «Campeón de temporada» · set completo «${TPSET.n}» (aura, letras, burbuja y entrada) · +${COIN.tp[0]} 🪙`});unlNext()}
   else toast(`${v.pl===2?'🥈':'🥉'} Quedaste ${v.pl}° en la temporada de ${mn}: ${v.pl===2?'letras':'burbuja'} de kaiju y +${COIN.tp[v.pl-1]} fichas`);pfCheck();if(!$('#prof').hidden)profDraw()}
 /* compensación por reiniciar las tablas (cada una se cobra una sola vez) */
 function compGet(v){if(!v||typeof v.id!=='string'||!(v.c>0)||PF.comp[v.id])return;PF.comp[v.id]=1;const c=Math.min(2000,Math.floor(v.c));coinAdd(c);PF.own['ti:ti_veterano']=1;pfSave();
@@ -1097,7 +1097,7 @@ later(2500,()=>{const g=+PF.c.games||0;if(g>0&&!PF.comp.r1)compGet({id:'r1',c:Ma
 /* colecciones */
 function colCheck(){COLS.forEach(c=>{if(PF.col[c.id]||!c.it.every(k=>PF.own[k]))return;PF.col[c.id]=1;coinAdd(c.c);pfSave();UNQ.push({id:'col',r:4,ic:c.ic,lab:'¡Colección completa!',n:c.n,d:'Juntaste todas las piezas',x:`+${c.c} 🪙`});unlNext()})}
 function colDraw(){const nm=k=>{const[g,id]=k.split(':'),x=shopGet(g,id);return x?x.n:id};
-  const stk=(k,i)=>{const[g,id]=k.split(':'),x=shopGet(g,id),own=!!PF.own[k];return `<i class="stk${own?' own':''}" style="--r:${[-4,3,-2,4][i%4]}deg" title="${esc(nm(k))}">${own&&x?`<span class="stk-pv">${shopPrev(x)}</span>`:'<b>?</b>'}<small>${esc(nm(k).replace(/^(Piel|Fondo|Aura|Burbuja|Celebración:?) (de )?/i,'').replace(/^./,c=>c.toUpperCase()))}</small></i>`};
+  const stk=(k,i)=>{const[g,id]=k.split(':'),x=shopGet(g,id),own=!!PF.own[k];return `<i class="stk${own?' own':''}" style="--r:${[-4,3,-2,4][i%4]}deg" title="${esc(nm(k))}">${own&&x?`<span class="stk-pv">${shopPrev(x)}</span>`:'<b>?</b>'}<small>${esc(nm(k).replace(/^(Piel|Fondo|Aura|Burbuja|Celebración:?|Entrada:?) (de )?/i,'').replace(/^./,c=>c.toUpperCase()))}</small></i>`};
   $('#shopcol').innerHTML=COLS.map(c=>{const n=c.it.filter(k=>PF.own[k]).length,done=!!PF.col[c.id],miss=c.it.filter(k=>!PF.own[k]).map(nm);
     return `<li class="alb${done?' done':''}"><b class="alb-h">${c.ic} ${esc(c.n)} <small>${done?'✔ completa':`${n} de ${c.it.length}`}</small></b><span class="alb-st">${c.it.map(stk).join('')}</span><p class="alb-p">${done?`¡Álbum completo! Ya te dieron 🪙 ${c.c}`:`Te falta: ${esc(miss.join(', '))} · Complétalo y ganas <b>🪙 ${c.c}</b>`}</p></li>`}).join('')}
 /* bono de bienvenida: lo que ya habías jugado antes de que existiera la tiendita también cuenta */
@@ -1133,7 +1133,7 @@ const SHG={sk:'sk',ac:'ac',fo:'fo',au:'a',ti:'t',wr:'w',hz:'h',bu:'bu',ce:'ce'};
 const shopOn=it=>it.k==='av'?P.av===it.id:PF.eq[SHG[it.k]]===it.id;
 function shopWear(it){if(it.k==='av'){myAvSet(it.id);return}PF.eq[SHG[it.k]]=it.id;PF.eq=eqClean(PF.eq);pfSave();try{drawMe()}catch(e){}if(MODE==='play')meSend();if(!$('#prof').hidden)profDraw()}
 $('#shopg').addEventListener('click',e=>{const pv=e.target.closest('[data-pv]'),b=e.target.closest('[data-buy]');
-  if(pv){const o=SHOPS&&SHOPS[+pv.dataset.pv];if(o&&o.it.k==='ce')celebFx(o.it.id,pv);else if(o&&o.it.k==='wr'&&!RM()&&wrIn(pv.querySelector('.wrp'),o.it.id));else if(!RM())pv.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:300});return}
+  if(pv){const o=SHOPS&&SHOPS[+pv.dataset.pv];if(o&&o.it.k==='ce')ENT.fx(o.it.id,pv,{prev:1});else if(o&&o.it.k==='wr'&&!RM()&&wrIn(pv.querySelector('.wrp'),o.it.id));else if(!RM())pv.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:300});return}
   if(!b||!SHOPS)return;const o=SHOPS[+b.dataset.buy];if(!o)return;const it=o.it;
   if(own(it.k,it.id)){if(!shopOn(it)){shopWear(it);sf('rec',.6);toast('¡Listo! Ya lo traes puesto');shopDraw()}return}
   if((PF.coin||0)<o.p){toast(`Te faltan ${o.p-(PF.coin||0)} fichas. ¡Sigue jugando!`);if(!RM())b.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260});vib(30);return}
@@ -1190,7 +1190,7 @@ coinDraw();
     if(r.e==='bloqueado'){LS.set('cre-until',Date.now()+(r.s||60)*1000);toast('Muchos intentos. Espera un rato.');d.remove();return}
     if(!r.ok){const f=(LS.get('cre-fails',0)||0)+1;LS.set('cre-fails',f);if(f>=3){LS.set('cre-fails',0);LS.set('cre-until',Date.now()+60000);toast('Código incorrecto. Espera un minuto.')}else toast('Ese no es.');d.remove();return}LS.set('cre-fails',0);
     d.remove();if(admKeyFmt(r.t))LS.set('cre-t',r.t);PF.cre=1;Object.assign(PF.eq,{t:'tp_creador',a:'cr',w:'creador',h:'creador',fo:'fo_creador',bu:'bu_creador',ce:'ce_creador'});PF.eq=eqClean(PF.eq);pfSave();profDraw();try{drawMe()}catch(e){}if(MODE==='play')meSend();
-    UNQ.push({id:'cre',r:6,ic:'👑',lab:'¡Solo para el creador!',n:'El Creador',d:'Hiciste este juego (con ayuda de Claude)',x:'Título, aura, letras, caballo, fondo, burbuja y celebración del creador'});unlNext();later(400,()=>celebFx('ce_creador',$('#profav')))};
+    UNQ.push({id:'cre',r:6,ic:'👑',lab:'¡Solo para el creador!',n:'El Creador',d:'Hiciste este juego (con ayuda de Claude)',x:'Título, aura, letras, caballo, fondo, burbuja y entrada del creador'});unlNext();later(400,()=>celebFx('ce_creador',$('#profav')))};
   $('#creok').addEventListener('click',go);$('#crepin').addEventListener('keydown',e=>{if(e.key==='Enter')go()})})}
 window.__shop={PF,coinAdd,shopDraw,bkMake,bkRead,COIN};
 /* ===================== cambiar tu nombre desde el perfil ===================== */

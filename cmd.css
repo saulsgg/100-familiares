@@ -268,3 +268,14 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .kai-tx{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font:400 clamp(34px,8vw,104px) var(--disp,sans-serif);color:#ffe2c4;text-shadow:0 4px 0 #8a2b00,0 0 26px #ff6b1a,0 0 54px #a855f7;white-space:nowrap;animation:kaiTx 2.3s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes kaiTx{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(-3deg)}26%{transform:translate(-50%,-50%) scale(1) rotate(2deg)}32%{transform:translate(-50%,-50%) rotate(-1deg)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
 .lite .aus-kaiju,.lite .aus-kaiju::before,.lite .j-say.w-kaiju #saytx .l2-c,.lite .wrp.w-kaiju .l2-c{animation:none}
+/* ===== entradas (v75; efectos: ENT en tienda.js) ===== */
+.ent-l{position:fixed;pointer-events:none;z-index:96}
+.ent-c{overflow:hidden}.ent-c.out{overflow:visible}
+.ent-room,.ent-full{left:0;top:0;width:100%;height:100%;overflow:hidden}.ent-full{z-index:97}
+.ent-p{position:absolute;left:0;top:0;display:block;font-style:normal;line-height:1;will-change:transform,opacity}
+.ent-big{padding:3px;border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ent-big>div{border-radius:24px;padding:22px 20px 20px;text-align:center;color:#fff5f8}
+.ent-big .ent-bav{display:block;width:150px;height:150px;margin:18px auto 26px;border-radius:50%}.ent-big .ent-bav svg{width:100%;height:100%;display:block;border-radius:50%}
+.ent-big b{display:block;font:400 44px 'Lilita One',Arial Black,sans-serif;line-height:1.05}
+.ent-big small{display:block;font:700 18px Rubik,sans-serif;margin-top:4px}
+.ent-big em{display:block;font:800 14px Rubik,sans-serif;font-style:normal;color:#ffb38a;margin-top:8px;letter-spacing:.1em}

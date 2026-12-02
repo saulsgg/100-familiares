@@ -37,7 +37,7 @@ const LOGROS=[
   {id:'supergiro',r:3,n:'Súper giro',d:'Avienta la ruleta con muchísima fuerza',k:'sup',goal:1},
   {id:'triunfador',r:3,n:'Triunfador',d:'Gana 10 partidas',k:'wins',goal:10},
   {id:'jinete',r:3,n:'Jinete',d:'Gana 5 fotos finales con el botón',k:'photo',goal:5,pr:'caballo «Pinto»'},
-  {id:'podio',r:3,n:'Podio',d:'Queda entre los 3 primeros de una temporada',k:'podio',set:'tp',goal:1,pr:'celebración «Podio»'},
+  {id:'podio',r:3,n:'Podio',d:'Queda entre los 3 primeros de una temporada',k:'podio',set:'tp',goal:1,pr:'entrada «Podio»'},
   {id:'rayo',r:4,n:'Rayo',d:'Gana el botón en menos de 0.18 s',k:'rayo',goal:1},
   {id:'guante',r:4,n:'Guante blanco',d:'Atina 3 robos en una sola partida',k:'steal3',goal:1},
   {id:'relperf',r:4,n:'Relámpago perfecto',d:'Haz 150 puntos o más tú solo en la Ronda Relámpago',k:'fm150',goal:1},
@@ -229,7 +229,7 @@ function auraCol(a){try{if(typeof a==='string'){if(a===CRE.a)return['#ffd23f','#
   if(a>=0&&a<RAR.length)return[RAR[a].c,'#ffffff']}catch(e){}return null}
 
 /* ===================== DE DÓNDE SALE CADA COSMÉTICO =====================
-   g: grupo del vestidor (t título · a aura · h caballo · w letras · bu burbuja · sk piel · ac accesorio · fo fondo · ce celebración · av animalito)
+   g: grupo del vestidor (t título · a aura · h caballo · w letras · bu burbuja · sk piel · ac accesorio · fo fondo · ce entrada · av animalito)
    p: el perfil (para decir qué logro tuyo te lo dio). Regresa un texto corto, o '' si es lo normal. */
 const COSK={t:'ti',a:'au',h:'hz',w:'wr',bu:'bu',sk:'sk',ac:'ac',fo:'fo',ce:'ce',av:'av'};
 function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]?RAR[r].n:'';

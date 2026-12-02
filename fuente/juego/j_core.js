@@ -40,7 +40,7 @@ function netCard(res,again){if(!again&&BZ.card)return;BZ.card=true;if(!again)BZ.
   }
   /* la carrera: el más rápido llega primero a la meta; si alguien tocó tarde, sigue donde iba */
   const now=performance.now();let end=now+3600;
-  if(race){const cel=()=>{const ce=race[0]&&race[0].ce;if(ce&&BZ.celAt!==BZ.cardAt&&typeof celebFx==='function'){BZ.celAt=BZ.cardAt;celebFx(ce,c.querySelector('.hr-lane'))}},snd=()=>{sfr(res.rec&&res.rec.nuevo?'rec':'fin',.7);cel()},rr=raceRun(c,race,!RM(),snd,again?now-BZ.cardAt:0);end=Math.max(BZ.cardAt+3600,now+rr.total+1900);
+  if(race){const cel=()=>{}/* v75: ya no hay celebración al ganar el botón (ahora son entradas en la sala) */,snd=()=>{sfr(res.rec&&res.rec.nuevo?'rec':'fin',.7);cel()},rr=raceRun(c,race,!RM(),snd,again?now-BZ.cardAt:0);end=Math.max(BZ.cardAt+3600,now+rr.total+1900);
     if(!again&&rr.first){const cv=$('.l3-cv',c);cv.style.opacity=0;later(rr.first+150,()=>{cv.style.opacity='';if(!RM())cv.animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.3,1.5,.5,1)'})})}
     else if(!again)snd()}
   if(!again||end>BZ.cardEnd){clearTimeout(BZ.cardT);BZ.cardEnd=end;BZ.cardT=T(end-now,bzFinish)}}
@@ -171,7 +171,7 @@ $('#bzx').addEventListener('pointerdown',e=>e.stopPropagation());
 $('#bzx').addEventListener('click',()=>{F.tok++;nhCancel();bzClose();closeAsk();hideSay();if(R){R.phase='q';ctl('play')}note('Botones cerrados. Toquen “Botones otra vez” cuando quieran.')});
 $('#clk').addEventListener('click',()=>{ac();loadSounds().then(()=>{if(R&&(R.phase==='play'||R.phase==='steal')&&!CK.run)turnStart()})});
 $('#salab').addEventListener('click',openLobby);
-$('#lobok').addEventListener('click',()=>{$('#lobby').hidden=true;ac();loadSounds();if(!R){const rs=rLoad();if(rs){restoreRound(rs);return}/* la partida pasada ya terminó: empieza una nueva */if(G.ended){resetG();[0,1].forEach(t=>{$('#ts'+t).dataset.v=0;$('#ts'+t).textContent=0})}else if(G.fin===G.ri){G.ri++;saveG()}
+$('#lobok').addEventListener('click',()=>{try{entStart()}catch(e){}$('#lobby').hidden=true;ac();loadSounds();if(!R){const rs=rLoad();if(rs){restoreRound(rs);return}/* la partida pasada ya terminó: empieza una nueva */if(G.ended){resetG();[0,1].forEach(t=>{$('#ts'+t).dataset.v=0;$('#ts'+t).textContent=0})}else if(G.fin===G.ri){G.ri++;saveG()}
   /* al empezar la partida: por qué premio se juega */
   if(G.ri===0&&!G.sc[0]&&!G.sc[1]&&CFG.prize){cinta('🎁 ¡SE JUEGA POR UN PREMIO!',CFG.prize,'c-pink');nhInfo('🎁 Se juega por: '+CFG.prize,'');T(2700,startRound)}else startRound()}});
 $('#lteams').addEventListener('click',e=>{const b=e.target.closest('.tav');if(b)openSheet(+b.dataset.t)});
