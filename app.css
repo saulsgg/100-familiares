@@ -898,3 +898,28 @@ body[data-v=home] .aviso{bottom:calc(var(--navh) + 12px + env(safe-area-inset-bo
 .lgsk{position:fixed;right:14px;bottom:calc(var(--navh,0px) + 16px);z-index:70;padding:10px 16px;border:0;border-radius:999px;background:var(--card2,#35184a);color:#fff5f8;font:800 15px Rubik,sans-serif;box-shadow:0 0 0 2px #ff2d8a,0 8px 20px rgba(0,0,0,.45)}
 .lgsk small{font-weight:700;color:#ffb627}
 .lgsk:disabled{box-shadow:0 0 0 2px #1fd1c1,0 8px 20px rgba(0,0,0,.45);opacity:.92}
+
+/* ===================== ANIMACIÓN AL ABRIR (v75, aprobada) =====================
+   1.4 s encima de la app (que carga atrás al mismo tiempo); se quita sola o al tocar. Solo la primera vez en la sesión
+   (no al volver de la tele ni al recargarse por versión nueva). Ligera: sin brillos ni chispitas, 1 s. */
+#spl{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:grid;place-items:center;background:#1a0b24;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#spl::before,#spl::after{content:'';position:absolute;width:520px;height:520px;border-radius:50%;opacity:0;animation:spl-l 1.5s ease-out forwards}
+#spl::before{left:-260px;top:-180px;background:radial-gradient(circle,rgba(255,45,138,.55),transparent 65%)}
+#spl::after{right:-260px;bottom:-160px;background:radial-gradient(circle,rgba(31,209,193,.45),transparent 65%);animation-delay:.08s}
+@keyframes spl-l{0%{opacity:0;transform:scale(.6)}35%{opacity:1;transform:none}100%{opacity:1}}
+.spl-l{position:relative;display:grid;justify-items:center;line-height:.9;font-family:'Lilita One',sans-serif}
+.spl-l b{position:relative;font-size:150px;font-weight:400;background:linear-gradient(180deg,#fff3b0,#ffc42e 55%,#d98a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #6b3f00;animation:spl-100 .55s cubic-bezier(.2,1.5,.45,1) .12s both;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+.spl-l b i{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 48%,transparent 60%) no-repeat;background-size:250% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;font-style:normal;animation:spl-sh .5s ease-in-out .72s both}
+.spl-l span{font-size:56px;color:#fff;animation:spl-up .4s cubic-bezier(.2,1.3,.4,1) .34s both;filter:drop-shadow(0 5px 0 rgba(0,0,0,.35))}
+.spl-l em{font-style:normal;font-size:36px;color:#ff2d8a;animation:spl-up .4s cubic-bezier(.2,1.5,.4,1) .46s both}
+@keyframes spl-100{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spl-up{0%{transform:translateY(18px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spl-sh{0%{background-position:130% 0}100%{background-position:-30% 0}}
+.spl-k{position:absolute;left:50%;top:50%;width:0;height:0}
+.spl-k i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;opacity:0;animation:spl-k .6s ease-out .3s both}
+@keyframes spl-k{0%{transform:rotate(var(--a)) translateX(30px) scale(1.2);opacity:0}8%{opacity:1}100%{transform:rotate(var(--a)) translateX(var(--d)) scale(.2);opacity:0}}
+#spl.out{animation:spl-out .4s ease-in forwards;pointer-events:none}
+@keyframes spl-out{to{opacity:0;transform:scale(1.08)}}
+#spl.spl-lite::before,#spl.spl-lite::after,#spl.spl-lite .spl-k,#spl.spl-lite .spl-l b i,.lite #spl::before,.lite #spl::after,.lite #spl .spl-k,.lite #spl .spl-l b i{display:none}
+#spl.spl-lite .spl-l b,#spl.spl-lite .spl-l span,#spl.spl-lite .spl-l em{animation:spl-fd .25s ease-out both;filter:none}
+@keyframes spl-fd{from{opacity:0}to{opacity:1}}

@@ -357,6 +357,9 @@ Orden:
   círculo (`clip-path`) y en el perfil y el vestidor grandes se le da margen para que no tape el nombre. `taura` revisa
   4 auras (Remontada, Mente de cien, una de rareza e Imparable) en el perfil y el vestidor.
 - **Animación al abrir la app**: muy ligera, de 1 a 2 s como máximo y que no retrase el juego. **Mandar muestra antes.**
+  ✅ v75: `#spl` al principio de `index.html` (con su scriptito ahí mismo, para que salga antes de que cargue lo demás) y
+  estilos al final de `app.css` (`spl-*`). 1 s + 0.4 s de salida, se quita al tocar, solo la primera vez en la sesión
+  (`sessionStorage spl`) y nunca dentro de otra página; ligera (`spl-lite`) con modo ligero o «menos movimiento». Prueba: `tabrir`.
 - ✅ **Muestras aprobadas (dic 2026)** (vestidor, «Mi tarjeta», logros, entradas y animación al abrir), con un cambio: **en la
   fila de entradas no se dice qué entrada trae cada quien**. El link nuevo se queda **en pausa hasta nuevo aviso**.
   Pidió arreglar los animalitos colibrí, guacamaya, iguana, mariposa monarca (daba miedo) y pterodáctilo. La Potranca

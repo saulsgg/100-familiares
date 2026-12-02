@@ -10,12 +10,23 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/lilita.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="race.css">
 <link rel="stylesheet" href="cmd.css">
 <link rel="stylesheet" href="lite.css">
 </head>
 <body>
+<div id="spl" aria-hidden="true"><div class="spl-l"><b>100<i>100</i></b><span>Familiares</span><em>dijeron</em><div class="spl-k"><i style="--a:0deg;--d:120px;background:#ffb627"></i><i style="--a:30deg;--d:150px;background:#ff2d8a"></i><i style="--a:60deg;--d:180px;background:#1fd1c1"></i><i style="--a:90deg;--d:120px;background:#ffb627"></i><i style="--a:120deg;--d:150px;background:#ff2d8a"></i><i style="--a:150deg;--d:180px;background:#1fd1c1"></i><i style="--a:180deg;--d:120px;background:#ffb627"></i><i style="--a:210deg;--d:150px;background:#ff2d8a"></i><i style="--a:240deg;--d:180px;background:#1fd1c1"></i><i style="--a:270deg;--d:120px;background:#ffb627"></i><i style="--a:300deg;--d:150px;background:#ff2d8a"></i><i style="--a:330deg;--d:180px;background:#1fd1c1"></i></div></div></div>
+<script>/* animación al abrir: 1.4 s, se quita al tocar; solo la primera vez en la sesión y nunca dentro de otra página */
+(function(){var d=document.getElementById('spl');if(!d)return;var sk=false;try{sk=window.top!==window||sessionStorage.getItem('spl')==='1';sessionStorage.setItem('spl','1')}catch(e){}
+ if(sk){d.parentNode.removeChild(d);return}
+ var lt=false;try{var m=localStorage.getItem('lite')||'auto';lt=m==='on'||(m==='auto'&&localStorage.getItem('lite-auto')==='1')}catch(e){}
+ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)lt=true}catch(e){}
+ if(lt)d.className='spl-lite';var gone=false;
+ function bye(e){if(gone)return;gone=true;if(e&&e.cancelable)e.preventDefault();d.className+=' out';setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},400)}
+ d.addEventListener('pointerdown',bye);d.addEventListener('touchstart',bye,{passive:false});d.addEventListener('mousedown',bye);setTimeout(bye,lt?700:1000);window.__spl=1})();
+</script>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <!-- ============ INICIO (pestañas Inicio y Jugar; Tienda y Perfil son #shop y #prof) ============ -->
