@@ -205,8 +205,10 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      foto con las dos cabezas en la meta, sus tiempos y «¡Por una nariz!». Estilos al final de `race.css`.
    - ✅ v70: seguro contra recargas sin parar (`updTried()`) y pregunta centrada en el celular de quien dirige.
    - ✅ v71: **las 18 auras** en el juego (`auras.js`, ver «Cómo está armado»). Muestra de las 5 nuevas aprobada tal cual.
-   - ⏸️ **AQUÍ NOS QUEDAMOS** (dic 2026): lo que sigue es el punto 3 de abajo (cúpulas de la tele al estilo maquinita).
-     Orden:
+   - ✅ v72: **cúpulas de la tele al estilo maquinita** (`.l3-leds` con 20 foquitos y `.l3-capya` en `body.html`; estilos
+     al final de `fuente/juego/juego.css`): base morada, apagada al esperar, rosa con «¡YA!» y foquitos que parpadean en el
+     ¡YA! (`.l3-bz.l3-go`), turquesa hundida con foquitos turquesa la que gana (`.l3-half.win`), gris la que se adelanta.
+   - ⏸️ **AQUÍ NOS QUEDAMOS** (dic 2026): lo que sigue es el paso 5 (redibujar los animalitos). Orden:
      1. **15 logros nuevos** (aprobados; quedarían 57: 7 com, 9 poc, 9 rar, 7 epi, 11 leg, 9 mit, 5 sec). Todos dan su
         título y fichas; los legendarios o más, además su aura, letras y burbuja propias (`LGAU`), más el «extra» que
         diga. Dibujos de los extras: provisionales (anotarlos abajo en «Pendiente para el rediseño»).
