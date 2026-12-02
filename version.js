@@ -1,1 +1,1 @@
-const APPV='botones-v69';
+const APPV='botones-v70';
