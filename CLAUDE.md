@@ -55,7 +55,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   `juego.css`…). Orden de `j_*.js` en `build.py`; ojo con usar un `const` de un archivo posterior al cargar (TDZ).
 - Compartidos por celular y pantalla: `avatars.js`, `logros.js`, `auras.js`, `tienda.js`, `flash_ui.js`, `cfmq.js`, `nube.js`.
 - **Animalitos** (v73, `avatars.js`): los 25 (17 normales, Potranca y kaiju secretos, Chispita del logro «Travieso» y 5 de la
-  tienda) están en `AV1` en el estilo 1 «Caricatura suave», dibujados en 200×200: `{bg, deco, art}` (`deco` = adornos
+  tienda) están en `AV1` en el estilo 1 «Caricatura suave» (menos el kaiju, que sigue con su dibujo de antes agrandado
+  hasta la entrega 3), dibujados en 200×200: `{bg, deco, art}` (`deco` = adornos
   del fondo, no salen si traes un fondo de la tienda). `avBox()` arma la placa (color o fondo, adornos, el animalito a
   0.6 recortado al círculo, borde blanco y accesorio) y `avComp()` (`tienda.js`) le pone piel/accesorio/fondo y un número
   a los id que empiezan con «fg-» (por eso los id de recortes son `fg-` + solo letras). Las animaciones (`<animate…/>`,
@@ -216,11 +217,11 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
    - ✅ v72: **cúpulas de la tele al estilo maquinita** (`.l3-leds` con 20 foquitos y `.l3-capya` en `body.html`; estilos
      al final de `fuente/juego/juego.css`): base morada, apagada al esperar, rosa con «¡YA!» y foquitos que parpadean en el
      ¡YA! (`.l3-bz.l3-go`), turquesa hundida con foquitos turquesa la que gana (`.l3-half.win`), gris la que se adelanta.
-   - ✅ v73: **paso 5, animalitos en el estilo 1** (ver «Cómo está armado» → Animalitos) + kaiju «Lava», Chispita
-     «Bengalita» y los dibujos de los logros nuevos rehechos (fondo «Línea de meta», caballos «Pinto» y «Corona de oro»,
-     celebración «Podio»). El set de temporada del kaiju (aura `aus-kaiju`, letras, burbuja y `ce_kaiju`) pasó a los
-     colores de «Lava» (rojo lava `#e8553e`, cristales `#ffd23f`/`#ff8a1a`). Helios ya estaba hecho desde la v67.
-   - ⏸️ **AQUÍ NOS QUEDAMOS**: falta el paso 6 (revisión final). Orden de lo que se pidió:
+   - ✅ v73: **paso 5, animalitos en el estilo 1** (ver «Cómo está armado» → Animalitos) + Chispita «Bengalita» y los
+     dibujos de los logros nuevos rehechos (fondo «Línea de meta», caballos «Pinto» y «Corona de oro»). Por el PLAN NUEVO,
+     el kaiju (animalito y su set) y la celebración «Podio» se quedaron como estaban: cambian en las entregas 1 y 3.
+     Helios ya estaba hecho desde la v67.
+   - ⏸️ Lo que quedaba del punto 4 se reacomodó en el **PLAN NUEVO** (sección de abajo). Notas de cómo iba:
      1. **15 logros nuevos** (aprobados; quedarían 57: 7 com, 9 poc, 9 rar, 7 epi, 11 leg, 9 mit, 5 sec). Todos dan su
         título y fichas; los legendarios o más, además su aura, letras y burbuja propias (`LGAU`), más el «extra» que
         diga. Dibujos de los extras: provisionales (anotarlos abajo en «Pendiente para el rediseño»).
@@ -262,6 +263,129 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      4. Paso 5: redibujar los 25 animalitos (estilo 1) + kaiju «Lava», Chispita «Bengalita» y Helios.
      5. Paso 6: revisión final (todas las pruebas, teles viejas, modo ligero) y publicar.
 5. Conexión: si alguien sigue viendo mucho ping, revisar con el registro de red de la sala (tocar el estado de conexión).
+
+## PLAN NUEVO (dic 2026) — ESTE ES EL ORDEN QUE MANDA
+Orden general del dueño: **primero todo lo técnico** (errores, mecánicas, sistemas), **después los diseños**
+(animalitos, auras, sets) y **al final los retoques visuales**.
+- **Lo técnico** se publica en cuanto pasa sus pruebas (autor y formato de arriba).
+- **Lo visual nuevo** (sets, final, presentación, vestidor, entradas) primero se le manda como **muestra en imagen y
+  video** y se espera su visto bueno.
+- **Antes de cada entrega**, avisarle cuánto tiempo y cuántos tokens va a llevar.
+- Si algo falla y no se puede arreglar, no se publica: se deja en la rama de trabajo y se sigue con lo siguiente.
+
+Estado al anotar este plan: v71 (las 18 auras) y v72 (cúpulas de la tele al estilo maquinita) ya publicadas. Los
+animalitos del paso 5 ya estaban hechos y probados: se publican sin el kaiju «Lava» ni la celebración «Podio» (que
+cambian con este plan; el kaiju se queda con su dibujo de antes hasta la entrega 3).
+
+Orden:
+1. **Entrega 1: arreglos y sistemas.**
+2. **Entrega 2: presentación de equipos y final de partida** (muestra primero).
+3. **Entrega 3: premios de temporada kaiju** (muestra primero). **El mes 2 tiene que estar listo antes de que termine
+   diciembre.**
+4. Lo que quedaba: cúpulas del botón en la tele (✅ v72) y redibujar los animalitos (paso 5; sin el kaiju «Lava» ni la
+   celebración «Podio»).
+5. **Entrega 4: su set «Atemporal»** (muestra primero).
+6. **Revisión final**: todas las pruebas, teles viejas y modo ligero.
+
+### Entrega 1: arreglos y sistemas
+- **Fotos del final**: el dueño no puede subirlas cuando está en el mismo internet donde se creó la sala (las de los demás
+  sí las ve). Encontrar la causa y arreglarlo.
+- **Sonido de las medallas**: más bajo.
+- **Quitar las celebraciones del botón** y cambiarlas por **«Entradas»** en la sala de espera (nunca durante el juego):
+  - Quien ya tiene celebraciones recibe la entrada equivalente, sin perder nada. La celebración «Podio» también pasa a
+    ser entrada.
+  - Duración y forma por rareza:
+    - Común a épica: ~1 s, dentro de su tarjeta, todas a la vez.
+    - Legendaria: ~1.5 s, se sale un poco de la tarjeta, todas a la vez.
+    - Mítica: ~2 s, toma toda la sala un instante (luz y sonido propios). Hace fila, siempre en versión corta.
+    - Secreta, de temporada y el set del dueño: 3 a 4 s, pantalla completa, en fila.
+  - Fila: por orden de llegada, una por una, con medio segundo entre cada una. Mientras esperan, su tarjeta brilla con
+    «entrando…». Si hay más de 2 en fila, las que esperan usan versión corta de 1.5 s. Si se arranca la partida antes de
+    que terminen, se saltan las que falten.
+  - Solo en la primera partida de la noche: hay entrada si es la primera partida de esa sala, si pasaron más de 3 horas
+    desde la última o si el jugador no estuvo en la anterior. No hay entrada con «Jugar otra vez» con la misma gente.
+    Retomar una partida tras una desconexión no cuenta como nueva.
+- **Saltar animaciones largas** (presentación y final): solo el anfitrión, o si **todos** los jugadores votan que sí
+  (no por mayoría).
+- **Vestidor reorganizado** (mandar muestra antes de hacerlo):
+  - Arriba, «Lo que traes puesto» con las casillas en chiquito.
+  - Al tocar una casilla se abre solo esa categoría: primero lo que tienes; lo bloqueado se despliega aparte con «Ver X
+    por conseguir», conservando las descripciones de dónde sale cada cosa.
+  - Revisar si la tienda y los logros también están amontonados y proponer cómo ordenarlos.
+- **Sección nueva «Mi tarjeta»** en el vestidor: cada jugador elige 2 datos para la presentación de equipos.
+  - Gratis para todos: partidas jugadas, partidas ganadas, botones ganados, respuestas atinadas.
+  - Por logro: racha más larga, veces que atinó la #1, robos hechos, mejor tiempo en el botón.
+  - De tienda (los más difíciles): robo más grande, veces en el podio, logro más raro.
+- **Robo grande**: revisar las partidas guardadas (cuántos puntos se roban y cada cuánto). Robo grande = uno que le da la
+  vuelta al marcador y está entre los más grandes, para que salga más o menos 1 de cada 5 partidas.
+
+### Entrega 2: presentación de equipos y final de partida (muestra primero)
+- **Presentación al empezar la partida**, inspirada en las de juegos como Apex:
+  - «Esta noche se enfrentan…».
+  - Entra cada equipo con sus 3 tarjetas al mismo tiempo, todos con el mismo protagonismo: icono con aura, nombre,
+    título y sus 2 datos elegidos («Mi tarjeta»).
+  - Después un «VS», y quien ganó la partida pasada sale con corona de «Campeones vigentes».
+  - Unos 8 a 10 s en total.
+- **Final de partida** con rediseño total en «Rosa mexicano»:
+  - Podio del equipo ganador con auras e iconos animados.
+  - Después 3 o 4 momentos destacados de unos 4 s cada uno: el momento divertido, el robo más grande, el más rápido en
+    el botón y la mejor respuesta.
+
+### Entrega 3: premios de temporada, tema kaiju (muestra primero)
+Reglas del tema:
+- Monstruos **originales**, inspirados en los clásicos, sin copiar diseños ni nombres.
+- Kaijus **agresivos, no tiernos**, conservando el estilo 1.
+- Nada de recolores: cada premio es único.
+- Cada kaiju tiene su «movimiento estrella» muy bien hecho, sin que opaque lo demás.
+- Los momentos especiales en la tele solo salen a quien trae puesto el set del 1.er lugar, como mucho 1 o 2 veces por
+  partida. En teles viejas y modo ligero, versión simple.
+
+**Mes 1 (noviembre, ya repartido).** Mejorarlo y darle lo nuevo al podio de noviembre sin quitarles nada.
+- 1.° **Kaiju «Lava»**:
+  - Icono animado como Chispita: respira, echa vapor y ruge.
+  - Aura, letras y burbuja con el kaiju visible.
+  - Entrada: entra caminando con dos pisotones que hacen temblar la sala, ruge, lanza su aliento de lava sobre el lugar
+    vacío, y al irse el humo aparece la tarjeta del jugador.
+  - En un robo grande: sale por un lado y lanza el aliento sobre el tablero; las fichas se queman un poco y los puntos
+    vuelan a su equipo. No cubre toda la pantalla.
+  - Al ganar la partida sin que les roben: pisotón con rugido, sencillo.
+- 2.° **Dragón del trueno**, dorado de tres cabezas: letras como relámpago triple, burbuja, y entrada con las tres
+  cabezas rugiendo.
+- 3.° **Polilla de luz**: letras como polvo brillante de alas, y burbuja. Sencilla.
+
+**Mes 2 (diciembre). Tiene que estar listo antes de que termine diciembre.**
+- 1.° **Mecakaiju**, el más trabajado:
+  - Icono animado, aura, letras y burbuja.
+  - Entrada: aterriza con propulsores, escanea con un láser rojo e imprime la tarjeta de arriba a abajo.
+  - En un robo grande: rayo rojo o misiles sobre el tablero. Puede usar la base del aliento de Lava, pero que no se
+    note reciclado.
+  - Al ganar sin que les roben: un momento propio.
+- 2.° **Titán simio**: letras, burbuja y entrada (golpes de pecho o su hacha). El hacha es una placa del lomo del kaiju
+  «Lava», con diseño propio, no la de la película.
+- 3.° **Pterokaiju**: letras y burbuja, con un chillido suave.
+
+**Mes 3 (enero, cierre del tema).**
+- 1.° **Leviatán coronado**, serpiente marina gigante y antigua, el más épico:
+  - Icono animado, aura, letras y burbuja.
+  - Entrada: sube agua desde abajo, sale con la tarjeta en la boca, la deja y se hunde.
+  - En un robo grande: sale del agua y se traga las fichas robadas.
+  - Al ganar sin que les roben: un momento propio relacionado con el agua.
+- 2.° **Caballo kaiju** (placas, picos y ojos brillantes) y fondo animado **«Ciudad en alerta»** (ciudad de noche con
+  reflectores buscando en el cielo).
+- 3.° Entrada **«Sirena de alerta»** (suena la alarma y la sala se pone roja un instante).
+
+### Entrega 4: set especial del dueño «Atemporal» (muestra primero)
+- Quitar el título «El Creador», su celebración de arcoíris y su fondo dorado. El código de creador sigue sirviendo solo
+  para su panel.
+- Sin icono propio: usa cualquier animalito y el set le pone sus efectos.
+- Título «Atemporal», con efecto.
+- Aura: reloj holográfico futurista con anillos de luz, números digitales y manecillas finas que a veces giran en sentidos
+  opuestos y a veces se congelan con un pulso de luz.
+- Letras que aparecen rebobinando, al revés, hasta quedar en su lugar. Muy épicas.
+- Burbuja con una manecilla de luz que recorre el borde y da un «tic» al mandar el mensaje.
+- Fondo: túnel del tiempo, anillos de luz que pasan lento.
+- Entrada: la sala se congela en gris, suena un tic, aparece él y el tiempo vuelve a correr.
+- Caballo que en la carrera deja ecos de sí mismo desfasados en el tiempo.
 
 ## Pendiente para el rediseño (punto 4)
 ✅ Todo lo de esta lista ya se rehízo en la v73 (se deja como referencia de los diseños escogidos).
