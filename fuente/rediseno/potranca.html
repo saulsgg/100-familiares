@@ -45,14 +45,17 @@ function potra(v){
     <path d="M76 158 C84 168 116 168 124 158" fill="none" stroke="${K.Y}" stroke-width="6" stroke-linecap="round"/>
     <path d="M40 176 C46 170 54 166 62 164" fill="none" stroke="${K.Y}" stroke-width="5" stroke-linecap="round"/><path d="M160 176 C154 170 146 166 138 164" fill="none" stroke="${K.Y}" stroke-width="5" stroke-linecap="round"/>
     <rect x="80" y="172" width="40" height="30" rx="6" fill="#fffaf0" stroke="#d6c39a" stroke-width="3"/><text x="100" y="197" font-family="Lilita One,Rubik,sans-serif" font-size="25" text-anchor="middle" fill="${K.top}">1</text>`;
-  /* cara al estilo de los animalitos: ojos grandes con dos brillitos, pestañitas, chapitas y sonrisa contenta */
-  const ojo=(x,d)=>`${eI(x,114,13.5,K.eye,K.eyeP)}<path d="M${x-10*d} 102 Q${x+2*d} 96.5 ${x+14*d} 106" fill="none" stroke="${K.HO}" stroke-width="3" stroke-linecap="round"/><path d="M${x+13*d} 105 l${5*d} -5" stroke="${K.HO}" stroke-width="2.4" stroke-linecap="round"/><path d="M${x-9*d} 92 Q${x+1*d} 87.5 ${x+10*d} 91" fill="none" stroke="${K.HO}" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>`;
+  /* expresión normal (no tan kawaii): ojos almendrados medianos, cejas rectas, boca cerrada con media sonrisa */
+  const ojo=(x,d)=>{const o=x+13*d,n=x-12*d,id=`fg-pto${v}${d>0?'d':'i'}`,f=`M${n} 115 Q${x} 98 ${o} 109 Q${x} 126 ${n} 115Z`;
+    return `<defs><clipPath id="${id}"><path d="${f}"/></clipPath></defs><path d="${f}" fill="#fff"/><g clip-path="url(#${id})"><circle cx="${x+1.5*d}" cy="113" r="9.5" fill="${K.eye}"/><circle cx="${x+1.5*d}" cy="113.5" r="5.5" fill="${K.eyeP}"/><circle cx="${x-2}" cy="109.5" r="2.6" fill="#fff"/></g>
+    <path d="M${n} 115 Q${x} 98 ${o} 109" fill="none" stroke="${K.HO}" stroke-width="3.4" stroke-linecap="round"/><path d="M${n+3*d} 119 Q${x} 124 ${o-3*d} 114" fill="none" stroke="${K.skO}" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+    <path d="M${x-10*d} 94 Q${x+1*d} 90.5 ${x+12*d} 92.5" fill="none" stroke="${K.HO}" stroke-width="2.8" stroke-linecap="round"/>`};
   const cara=`<defs><clipPath id="fg-ptcara${v}"><ellipse cx="100" cy="106" rx="47" ry="43"/></clipPath></defs><ellipse cx="100" cy="106" rx="47" ry="43" fill="${K.sk}"/>
     <g clip-path="url(#fg-ptcara${v})"><path d="${FP[v]}" transform="translate(0 6)" fill="${K.sks}"/></g><ellipse cx="100" cy="106" rx="47" ry="43" fill="none" stroke="${K.skO}" stroke-width="4.5"/>
     ${ojo(79,-1)}${ojo(121,1)}
-    <ellipse cx="68" cy="131" rx="8.5" ry="5" fill="#ff7fa6" opacity=".55"/><ellipse cx="132" cy="131" rx="8.5" ry="5" fill="#ff7fa6" opacity=".55"/>
-    <path d="M92 130 Q100 142 108 130Z" fill="#8a2a3a" stroke="${K.skO}" stroke-width="2.5" stroke-linejoin="round"/><path d="M95.5 136 Q100 140 104.5 136 Q100 133 95.5 136Z" fill="#ff8fa8"/>
-    <path d="M98 124 Q100 125.5 102 124" fill="none" stroke="${K.skO}" stroke-width="2" stroke-linecap="round"/>`;
+    <ellipse cx="68" cy="131" rx="7" ry="3.5" fill="#ff8fa6" opacity=".28"/><ellipse cx="132" cy="131" rx="7" ry="3.5" fill="#ff8fa6" opacity=".28"/>
+    <path d="M98.5 125 Q100 126.5 101.5 125" fill="none" stroke="${K.skO}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M91 134.5 Q101 138 109 132.5" fill="none" stroke="#8a4a4a" stroke-width="2.8" stroke-linecap="round"/>`;
   const fleco=v==='a'
     ?`<path d="M50 104 C46 66 72 48 100 48 C130 48 154 66 150 104 C146 96 140 92 134 96 C134 84 124 78 116 86 C114 74 100 72 94 84 C88 74 76 78 74 90 C66 84 54 92 50 104Z" fill="${K.H}" stroke="${K.HO}" stroke-width="4.5" stroke-linejoin="round"/>
        <path d="M96 52 C92 40 98 30 108 26 C106 36 110 44 116 50Z" fill="${K.H}" stroke="${K.HO}" stroke-width="4" stroke-linejoin="round"/>
@@ -70,7 +73,7 @@ const op=(v,n,t,d)=>`<div class="op"><h2><i>${n}</i>${t}</h2><p>${d}</p><div cla
   <div class="avs">${plate(v,120)}<small>En tu perfil</small><div class="mini">${plate(v,64)}${plate(v,36)}</div><small>En la sala y el chat</small></div></div></div>`;
 const vecinos=['ajolote','jaguar','xolo','venado','tlacuache'];
 document.getElementById('root').innerHTML=`<div class="sheet"><h1>Potranca <b>traviesa</b> — muestra 3</h1>
-  <p>Basada en el <b>caballo real Gold Ship</b>: era <b>tordillo (gris)</b> y famoso por <b>travieso</b>. Diseño <b>propio</b>: pelo gris plateado con manchitas de tordillo, ojos turquesa, carita contenta al estilo de los demás animalitos. Orejas y cola de caballo, camiseta de corredora y el <b>«1»</b> del acertijo. No copia el peinado, el sombrerito, la ropa ni los colores de la Gold Ship de Umamusume. Escoge una:</p>
+  <p>Basada en el <b>caballo real Gold Ship</b>: era <b>tordillo (gris)</b> y famoso por <b>travieso</b>. Diseño <b>propio</b>: pelo gris plateado con manchitas de tordillo, ojos turquesa, expresión tranquila y segura. Orejas y cola de caballo, camiseta de corredora y el <b>«1»</b> del acertijo. No copia el peinado, el sombrerito, la ropa ni los colores de la Gold Ship de Umamusume. Escoge una:</p>
   <div class="row">${op('a','A','Pelo esponjado','Gris plateado a la barbilla, despeinado, con un mechón parado.')}${op('b','B','Melena ondulada','Gris plateado a los hombros, con las puntas hacia afuera.')}</div>
   <div class="cmp">${vecinos.map(id=>`<div>${avSVG(id)}${AVM[id].n}</div>`).join('')}<div>${plate('a',96)}Potranca A</div><div>${plate('b',96)}Potranca B</div><small>Así se ve junto a los demás animalitos.</small></div></div>`;
 </script></body></html>
