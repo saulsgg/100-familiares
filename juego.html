@@ -1315,6 +1315,28 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 }
 @media (max-width:600px){.j-wrap .j-saytx,.j-wrap .l3-qb{padding-left:44px;padding-right:44px}}
 
+/* ===================== REDISEÑO: cúpulas de la tele al estilo maquinita (como el botón del celular) =====================
+   Base morada con 20 foquitos alrededor; esperando: apagada · ¡YA!: rosa encendida, foquitos que parpadean y «¡YA!» ·
+   la que gana: turquesa, hundida y con foquitos turquesa · la que se adelanta: gris. */
+.l3-base{background:radial-gradient(circle at 50% 38%,#4a1a63,#2a1238 62%,#1a0b24);box-shadow:0 14px 0 #120618,0 22px 30px rgba(0,0,0,.6),inset 0 0 0 3px #5a2a70}
+.l3-leds{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}
+.l3-leds i{position:absolute;left:50%;top:50%;width:5.4%;height:5.4%;margin:-2.7% 0 0 -2.7%;border-radius:50%;background:#3a1d4a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transform:rotate(calc(var(--i) * 18deg)) translateY(-820%)}
+.l3-cap{top:15%;right:15%;bottom:15%;left:15%;background:radial-gradient(circle at 36% 28%,#fff 0 4%,#ff9ccd 10%,#ff2d8a 46%,#b3005e 82%,#7a0040);box-shadow:0 10px 0 #6a0038,0 14px 16px rgba(0,0,0,.45),0 0 0 5px #d9cfe6,0 0 0 9px #1a0b24,inset 0 -8px 16px rgba(0,0,0,.3)}
+.l3-capya{position:absolute;display:none;font:400 56px/1 var(--disp);font:400 clamp(26px,7.5vmin,56px)/1 var(--disp);color:#fff;text-shadow:3px 3px 0 #7a0040,-3px 3px 0 #7a0040,3px -3px 0 #7a0040,-3px -3px 0 #7a0040,0 5px 0 #7a0040}
+.l3-ring{border-color:#ff2d8a}
+.l3-bz.wait .l3-cap{filter:saturate(.3) brightness(.7)}
+.l3-bz.l3-go .l3-half:not(.lose):not(.win):not(.l3-foul) .l3-cap{filter:none;box-shadow:0 10px 0 #6a0038,0 14px 16px rgba(0,0,0,.45),0 0 0 5px #fff3f9,0 0 0 9px #1a0b24,0 0 46px 10px rgba(255,45,138,.75),inset 0 -8px 16px rgba(0,0,0,.25)}
+.l3-bz.l3-go .l3-half:not(.lose):not(.win):not(.l3-foul) .l3-av{display:none}
+.l3-bz.l3-go .l3-half:not(.lose):not(.win):not(.l3-foul) .l3-capya{display:block}
+.l3-bz.l3-go .l3-half:not(.lose):not(.win):not(.l3-foul) .l3-leds i{background:#ff8ac4;box-shadow:0 0 10px #ff2d8a,0 0 18px rgba(255,45,138,.8);animation:ledBl .5s steps(1) infinite}
+.l3-bz.l3-go .l3-half:not(.lose):not(.win):not(.l3-foul) .l3-leds i:nth-child(2n){background:#ffe27a;box-shadow:0 0 10px #ffb627,0 0 18px rgba(255,182,39,.8);animation-delay:-.25s}
+@keyframes ledBl{50%{opacity:.35}}
+.l3-bz.l3-go .l3-half .l3-ring{display:none}
+.l3-half.press .l3-cap,.l3-half.win .l3-cap{filter:none;transform:translateY(8px);background:radial-gradient(circle at 36% 28%,#fff 0 4%,#9af7ee 10%,#1fd1c1 46%,#0a8f8a 82%,#06605c);box-shadow:0 2px 0 #06605c,0 4px 8px rgba(0,0,0,.4),0 0 0 5px #d9cfe6,0 0 0 9px #1a0b24,0 0 40px 6px rgba(31,209,193,.6),inset 0 -6px 14px rgba(0,0,0,.3)}
+.l3-half.win .l3-leds i{background:#7af5ea;box-shadow:0 0 10px #1fd1c1}
+.l3-half.early .l3-cap,.l3-half.l3-foul .l3-cap{filter:grayscale(1) brightness(.55)}
+.lite .l3-leds i{animation:none!important}
+
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
   background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 26%,transparent 80%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#24813f 0 34px,#2b9049 34px 68px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
@@ -1866,13 +1888,13 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 <div class="l3-bz" id="bz" hidden>
   <div class="l3-half h0" data-t="0"><div class="l3-hin">
     <p class="l3-bq"></p>
-    <span class="l3-dome"><span class="l3-ring"></span><span class="l3-ring r2"></span><span class="l3-base"></span><span class="l3-cap"><span class="l3-av"></span></span></span>
+    <span class="l3-dome"><span class="l3-ring"></span><span class="l3-ring r2"></span><span class="l3-base"></span><span class="l3-leds" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i></span><span class="l3-cap"><span class="l3-av"></span><b class="l3-capya" aria-hidden="true">¡YA!</b></span></span>
     <b class="l3-bn">Turquesas</b><small class="l3-bs">Esperen el ¡YA!</small>
     <span class="l3-fs" aria-hidden="true">¡SE ADELANTÓ!</span>
   </div></div>
   <div class="l3-half h1" data-t="1"><div class="l3-hin">
     <p class="l3-bq"></p>
-    <span class="l3-dome"><span class="l3-ring"></span><span class="l3-ring r2"></span><span class="l3-base"></span><span class="l3-cap"><span class="l3-av"></span></span></span>
+    <span class="l3-dome"><span class="l3-ring"></span><span class="l3-ring r2"></span><span class="l3-base"></span><span class="l3-leds" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i></span><span class="l3-cap"><span class="l3-av"></span><b class="l3-capya" aria-hidden="true">¡YA!</b></span></span>
     <b class="l3-bn">Dorados</b><small class="l3-bs">Esperen el ¡YA!</small>
     <span class="l3-fs" aria-hidden="true">¡SE ADELANTÓ!</span>
   </div></div>

@@ -398,3 +398,25 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
   .j-sayw{align-self:center;justify-content:center;padding:0 8px;text-align:center}
 }
 @media (max-width:600px){.j-wrap .j-saytx,.j-wrap .l3-qb{padding-left:44px;padding-right:44px}}
+
+/* ===================== REDISEÑO: cúpulas de la tele al estilo maquinita (como el botón del celular) =====================
+   Base morada con 20 foquitos alrededor; esperando: apagada · ¡YA!: rosa encendida, foquitos que parpadean y «¡YA!» ·
+   la que gana: turquesa, hundida y con foquitos turquesa · la que se adelanta: gris. */
+.l3-base{background:radial-gradient(circle at 50% 38%,#4a1a63,#2a1238 62%,#1a0b24);box-shadow:0 14px 0 #120618,0 22px 30px rgba(0,0,0,.6),inset 0 0 0 3px #5a2a70}
+.l3-leds{position:absolute;inset:0;pointer-events:none}
+.l3-leds i{position:absolute;left:50%;top:50%;width:5.4%;height:5.4%;margin:-2.7% 0 0 -2.7%;border-radius:50%;background:#3a1d4a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transform:rotate(calc(var(--i) * 18deg)) translateY(-820%)}
+.l3-cap{inset:15%;background:radial-gradient(circle at 36% 28%,#fff 0 4%,#ff9ccd 10%,#ff2d8a 46%,#b3005e 82%,#7a0040);box-shadow:0 10px 0 #6a0038,0 14px 16px rgba(0,0,0,.45),0 0 0 5px #d9cfe6,0 0 0 9px #1a0b24,inset 0 -8px 16px rgba(0,0,0,.3)}
+.l3-capya{position:absolute;display:none;font:400 clamp(26px,7.5vmin,56px)/1 var(--disp);color:#fff;text-shadow:3px 3px 0 #7a0040,-3px 3px 0 #7a0040,3px -3px 0 #7a0040,-3px -3px 0 #7a0040,0 5px 0 #7a0040}
+.l3-ring{border-color:#ff2d8a}
+.l3-bz.wait .l3-cap{filter:saturate(.3) brightness(.7)}
+.l3-bz.l3-go .l3-half:not(.lose):not(.win):not(.l3-foul) .l3-cap{filter:none;box-shadow:0 10px 0 #6a0038,0 14px 16px rgba(0,0,0,.45),0 0 0 5px #fff3f9,0 0 0 9px #1a0b24,0 0 46px 10px rgba(255,45,138,.75),inset 0 -8px 16px rgba(0,0,0,.25)}
+.l3-bz.l3-go .l3-half:not(.lose):not(.win):not(.l3-foul) .l3-av{display:none}
+.l3-bz.l3-go .l3-half:not(.lose):not(.win):not(.l3-foul) .l3-capya{display:block}
+.l3-bz.l3-go .l3-half:not(.lose):not(.win):not(.l3-foul) .l3-leds i{background:#ff8ac4;box-shadow:0 0 10px #ff2d8a,0 0 18px rgba(255,45,138,.8);animation:ledBl .5s steps(1) infinite}
+.l3-bz.l3-go .l3-half:not(.lose):not(.win):not(.l3-foul) .l3-leds i:nth-child(2n){background:#ffe27a;box-shadow:0 0 10px #ffb627,0 0 18px rgba(255,182,39,.8);animation-delay:-.25s}
+@keyframes ledBl{50%{opacity:.35}}
+.l3-bz.l3-go .l3-half .l3-ring{display:none}
+.l3-half.press .l3-cap,.l3-half.win .l3-cap{filter:none;transform:translateY(8px);background:radial-gradient(circle at 36% 28%,#fff 0 4%,#9af7ee 10%,#1fd1c1 46%,#0a8f8a 82%,#06605c);box-shadow:0 2px 0 #06605c,0 4px 8px rgba(0,0,0,.4),0 0 0 5px #d9cfe6,0 0 0 9px #1a0b24,0 0 40px 6px rgba(31,209,193,.6),inset 0 -6px 14px rgba(0,0,0,.3)}
+.l3-half.win .l3-leds i{background:#7af5ea;box-shadow:0 0 10px #1fd1c1}
+.l3-half.early .l3-cap,.l3-half.l3-foul .l3-cap{filter:grayscale(1) brightness(.55)}
+.lite .l3-leds i{animation:none!important}
