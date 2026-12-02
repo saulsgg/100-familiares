@@ -331,6 +331,12 @@ Orden:
   - Gratis para todos: partidas jugadas, partidas ganadas, botones ganados, respuestas atinadas.
   - Por logro: racha más larga, veces que atinó la #1, robos hechos, mejor tiempo en el botón.
   - De tienda (los más difíciles): robo más grande, veces en el podio, logro más raro.
+- **Aura de «Remontada imposible»** (la que parece slime): en el vestidor está muy grande, tapa el nombre y a veces se
+  sale del recuadro. Ajustarla para que no tape nada y revisar que ninguna otra aura haga lo mismo en el vestidor, el
+  perfil, el inicio, el marcador y el chat.
+- **Animación al abrir la app**: muy ligera, de 1 a 2 s como máximo y que no retrase el juego. **Mandar muestra antes.**
+- **Cambiar el link** para que no salga su nombre de usuario: proponerle opciones gratis (por ejemplo, con su Cloudflare)
+  y un plan de mudanza para que nadie pierda su perfil y el link viejo mande al nuevo. **No cambiarlo sin su visto bueno.**
 - **Robo grande**: revisar las partidas guardadas (cuántos puntos se roban y cada cuánto). Robo grande = uno que le da la
   vuelta al marcador y está entre los más grandes, para que salga más o menos 1 de cada 5 partidas.
 
