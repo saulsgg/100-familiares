@@ -218,7 +218,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      ¡YA! (`.l3-bz.l3-go`), turquesa hundida con foquitos turquesa la que gana (`.l3-half.win`), gris la que se adelanta.
    - ✅ v73: **paso 5, animalitos en el estilo 1** (ver «Cómo está armado» → Animalitos) + kaiju «Lava», Chispita
      «Bengalita» y los dibujos de los logros nuevos rehechos (fondo «Línea de meta», caballos «Pinto» y «Corona de oro»,
-     celebración «Podio»). Helios ya estaba hecho con su diseño aprobado desde la v67.
+     celebración «Podio»). El set de temporada del kaiju (aura `aus-kaiju`, letras, burbuja y `ce_kaiju`) pasó a los
+     colores de «Lava» (rojo lava `#e8553e`, cristales `#ffd23f`/`#ff8a1a`). Helios ya estaba hecho desde la v67.
    - ⏸️ **AQUÍ NOS QUEDAMOS**: falta el paso 6 (revisión final). Orden de lo que se pidió:
      1. **15 logros nuevos** (aprobados; quedarían 57: 7 com, 9 poc, 9 rar, 7 epi, 11 leg, 9 mit, 5 sec). Todos dan su
         título y fichas; los legendarios o más, además su aura, letras y burbuja propias (`LGAU`), más el «extra» que

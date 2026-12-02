@@ -1704,20 +1704,20 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .j-say.w-rayo #saytx .l2-c,.wrp.w-rayo .l2-c{color:#ffd0d8;text-shadow:0 0 6px #ff2b4d,0 0 16px #b3122e;animation:wrRayo 1.6s steps(1) infinite}
 @keyframes wrRayo{0%,80%,88%{filter:none}84%,92%{filter:brightness(2.2)}}
 .lite .j-say.w-rayo #saytx .l2-c,.lite .wrp.w-rayo .l2-c{animation:none}
-/* ===================== SET DE TEMPORADA «KAIJU VOLCÁN» (diseño propio: magma naranja y relámpagos morados) ===================== */
-.aus-kaiju{position:relative;isolation:isolate;box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75);animation:ausKai 1.8s steps(1) infinite}
-@keyframes ausKai{0%,70%{box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75)}72%{box-shadow:0 0 0 4px #e9d5ff,0 0 26px #a855f7,0 0 46px #a855f7}76%{box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75)}79%{box-shadow:0 0 0 4px #fff,0 0 30px #c084fc,0 0 50px #7c3aed}}
-.aus-kaiju::before{content:'';position:absolute;top:-7px;right:-7px;bottom:-7px;left:-7px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(#ff6b1a 0 8deg,#2a1033 8deg 20deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);animation:kaiSpin 7s linear infinite}
+/* ===================== SET DE TEMPORADA «KAIJU VOLCÁN» (colores del kaiju «Lava»: rojo lava y cristales amarillos que brillan) ===================== */
+.aus-kaiju{position:relative;isolation:isolate;box-shadow:0 0 0 3px #e8553e,0 0 16px #ff8a1a,0 0 30px rgba(255,210,63,.6);animation:ausKai 1.8s steps(1) infinite}
+@keyframes ausKai{0%,70%{box-shadow:0 0 0 3px #e8553e,0 0 16px #ff8a1a,0 0 30px rgba(255,210,63,.6)}72%{box-shadow:0 0 0 4px #fffbd0,0 0 26px #ffd23f,0 0 46px #ff8a1a}76%{box-shadow:0 0 0 3px #e8553e,0 0 16px #ff8a1a,0 0 30px rgba(255,210,63,.6)}79%{box-shadow:0 0 0 4px #fff,0 0 30px #ffd23f,0 0 50px #ff8a1a}}
+.aus-kaiju::before{content:'';position:absolute;top:-7px;right:-7px;bottom:-7px;left:-7px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(#ffd23f 0 8deg,#8a2416 8deg 20deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);animation:kaiSpin 7s linear infinite}
 @keyframes kaiSpin{to{transform:rotate(-1turn)}}
 .aus-kaiju::after{content:'🌋';position:absolute;right:-7px;top:-9px;font-size:15px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .prof-dot.aus-kaiju::after{display:none}
-.j-say.w-kaiju #saytx .l2-c,.wrp.w-kaiju .l2-c{color:#f5e9ff;text-shadow:0 0 4px #fff,0 0 10px #a855f7,0 0 20px #7c3aed,0 2px 0 #ff6b1a;animation:wrKai 2.2s steps(1) infinite}
+.j-say.w-kaiju #saytx .l2-c,.wrp.w-kaiju .l2-c{color:#fff1d6;text-shadow:0 0 4px #fffbd0,0 0 10px #ffd23f,0 0 20px #ff8a1a,0 2px 0 #8a2416;animation:wrKai 2.2s steps(1) infinite}
 .j-say.w-kaiju #saytx .l2-c:nth-child(3n+2),.wrp.w-kaiju .l2-c:nth-child(3n+2){animation-delay:-.7s}.j-say.w-kaiju #saytx .l2-c:nth-child(3n),.wrp.w-kaiju .l2-c:nth-child(3n){animation-delay:-1.4s}
-@keyframes wrKai{0%,82%,90%{filter:none}86%,94%{filter:brightness(2) drop-shadow(0 0 6px #c084fc)}}
-.chat-m .bub.bu-kaiju p,.shop-bu.bu-kaiju p{background:linear-gradient(160deg,transparent 46%,rgba(255,107,26,.55) 48%,transparent 52%),linear-gradient(20deg,transparent 60%,rgba(255,107,26,.45) 62%,transparent 65%),#23122e;color:#ffe7d1;box-shadow:inset 0 0 0 2px #ff6b1a,0 0 12px rgba(168,85,247,.7)}
+@keyframes wrKai{0%,82%,90%{filter:none}86%,94%{filter:brightness(1.8) drop-shadow(0 0 6px #ffd23f)}}
+.chat-m .bub.bu-kaiju p,.shop-bu.bu-kaiju p{background:linear-gradient(160deg,transparent 46%,rgba(255,210,63,.5) 48%,transparent 52%),linear-gradient(20deg,transparent 60%,rgba(255,138,26,.45) 62%,transparent 65%),#2a0d10;color:#ffe0b0;box-shadow:inset 0 0 0 2px #e8553e,0 0 12px rgba(255,138,26,.7)}
 .chat-m .bub.bu-kaiju p::before,.shop-bu.bu-kaiju p::before{content:'🌋 '}
-.chat-m .bub.bu-kaiju p b{color:#ffb38a}
-.kai-tx{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font:400 104px var(--disp,sans-serif);font:400 clamp(34px,8vw,104px) var(--disp,sans-serif);color:#ffe2c4;text-shadow:0 4px 0 #8a2b00,0 0 26px #ff6b1a,0 0 54px #a855f7;white-space:nowrap;animation:kaiTx 2.3s cubic-bezier(.2,.8,.3,1) forwards}
+.chat-m .bub.bu-kaiju p b{color:#ffd23f}
+.kai-tx{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font:400 104px var(--disp,sans-serif);font:400 clamp(34px,8vw,104px) var(--disp,sans-serif);color:#fff1d6;text-shadow:0 4px 0 #8a2416,0 0 26px #ff8a1a,0 0 54px #ffd23f;white-space:nowrap;animation:kaiTx 2.3s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes kaiTx{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(-3deg)}26%{transform:translate(-50%,-50%) scale(1) rotate(2deg)}32%{transform:translate(-50%,-50%) rotate(-1deg)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
 .lite .aus-kaiju,.lite .aus-kaiju::before,.lite .j-say.w-kaiju #saytx .l2-c,.lite .wrp.w-kaiju .l2-c{animation:none}
 
@@ -2826,7 +2826,7 @@ function nmCheck(s){s=String(s||'').replace(/\s+/g,' ').trim();if(s.length<2)ret
 
 /* colores de cada aura: la carrera de caballos los usa para la estela */
 const AUCOL={au_menta:['#3fe0cc','#c8fbeb'],au_neon:['#ff2bd6','#00e5ff'],au_hielo:['#bfe9ff','#7fd4ff'],au_corazon:['#ff5c9a','#ffc2d9'],au_galaxia:['#6a3cff','#c9a8ff'],au_oro:['#ffd23f','#ffb020'],
-  au_fantasma:['#dce6ff','#9fb2ff'],au_prisma:['#ff5ce1','#3fe0cc'],au_sol:['#ffb020','#ff8a00'],au_selva:['#22c55e','#5fe06a'],au_fuego:['#ff5a00','#ffb020'],au_tormenta:['#6a3cff','#ffffff'],au_oceano:['#1e9bff','#3fd0ff'],au_sombra:['#5b3c88','#2a1f3d'],au_kaiju:['#ff6b1a','#a855f7']};
+  au_fantasma:['#dce6ff','#9fb2ff'],au_prisma:['#ff5ce1','#3fe0cc'],au_sol:['#ffb020','#ff8a00'],au_selva:['#22c55e','#5fe06a'],au_fuego:['#ff5a00','#ffb020'],au_tormenta:['#6a3cff','#ffffff'],au_oceano:['#1e9bff','#3fd0ff'],au_sombra:['#5b3c88','#2a1f3d'],au_kaiju:['#e8553e','#ffd23f']};
 function auraCol(a){try{if(typeof a==='string'){if(a===CRE.a)return['#ffd23f','#ff5ce1'];if(a.slice(0,3)==='lg_'&&LGAU[a.slice(3)])return LGAU[a.slice(3)].c;return AUCOL[a]||null}
   if(a>=0&&a<RAR.length)return[RAR[a].c,'#ffffff']}catch(e){}return null}
 
@@ -3307,7 +3307,7 @@ function celebFx(kind,el){if(!el||!document.body)return;const rm=window.matchMed
     setTimeout(()=>{for(let i=0;i<26*N;i++){const a=Math.random()*Math.PI*2,v=60+Math.random()*170;P(['🍬','🍭','🍫','⭐'][i%4],cx,r.top+10,[{transform:'translate(-50%,-50%) scale(.4)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v+140}px)) rotate(${Math.random()*540}deg)`,opacity:0}],1500+Math.random()*500,'big')}},700)}
   else if(kind==='ce_kaiju'){[0,380,760].forEach((t,k)=>setTimeout(()=>{const x=cx+(k-1)*Math.min(160,r.width*.45);P('👣',x,cy+r.height*.1,[{transform:'translate(-50%,-50%) scale(2.6)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.25},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],900,'huge');
       if(!rm&&!lite)lay.animate([{transform:'translate(0,0)'},{transform:'translate(-6px,4px)'},{transform:'translate(5px,-4px)'},{transform:'translate(-3px,2px)'},{transform:'translate(0,0)'}],{duration:260})},t));
-    for(let i=0;i<10*N;i++){const a=Math.random()*Math.PI*2,v=80+Math.random()*150;setTimeout(()=>P('<svg width="34" height="48" viewBox="0 0 20 28"><path d="M12 0L2 16h7l-3 12L18 10h-7z" fill="#c084fc" stroke="#f5e9ff" stroke-width="1.2" stroke-linejoin="round"/></svg>',cx,cy,[{transform:'translate(-50%,-50%) scale(.3)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v}px)) scale(1.3) rotate(${(Math.random()-.5)*60}deg)`,opacity:0}],900),600+Math.random()*700)}
+    for(let i=0;i<10*N;i++){const a=Math.random()*Math.PI*2,v=80+Math.random()*150;setTimeout(()=>P('<svg width="26" height="44" viewBox="0 0 16 28"><path d="M3 28V10L8 0l5 10v18z" fill="#ffd23f" stroke="#b5560a" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 24V11l2-5" stroke="#fffbd0" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',cx,cy,[{transform:'translate(-50%,-50%) scale(.3)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v}px)) scale(1.3) rotate(${(Math.random()-.5)*60}deg)`,opacity:0}],900),600+Math.random()*700)}
     setTimeout(()=>{const t=document.createElement('b');t.className='kai-tx';t.textContent='¡GRRROAAAR!';lay.appendChild(t)},900);lay.classList.add('flash')}
   else if(kind==='ce_podio'){/* el podio (2°, 1° y 3°) sube, sale el trofeo con rayos y llueve confeti */
     const W=Math.round(Math.min(280,Math.max(190,r.width*1.05))),H=Math.round(W*.62);
