@@ -308,7 +308,11 @@ Orden:
 ### Entrega 1: arreglos y sistemas
 - **Fotos del final**: el dueño no puede subirlas cuando está en el mismo internet donde se creó la sala (las de los demás
   sí las ve). Encontrar la causa y arreglarlo.
-- **Sonido de las medallas**: más bajo.
+  ✅ v74: era la conexión directa (WebRTC): al abrir la cámara se queda «abierta» pero ya no entrega nada. Ahora la
+  pantalla confirma (`wphok`/`wphno`); si en 4 s no llega la confirmación, el celular la manda por el servidor
+  (`phSend()`/`phRelay()` y `psendNet()` en `app.js`; `dcLive()` = conexión directa con mensajes en los últimos 6 s, y si
+  pasan 10 s sin nada se tira y se rehace). Prueba: `tfoto`.
+- **Sonido de las medallas**: más bajo. ✅ v74 (`j_fin.js`).
 - **Quitar las celebraciones del botón** y cambiarlas por **«Entradas»** en la sala de espera (nunca durante el juego):
   - Quien ya tiene celebraciones recibe la entrada equivalente, sin perder nada. La celebración «Podio» también pasa a
     ser entrada.
@@ -325,6 +329,10 @@ Orden:
     Retomar una partida tras una desconexión no cuenta como nueva.
 - **Saltar animaciones largas** (presentación y final): solo el anfitrión, o si **todos** los jugadores votan que sí
   (no por mayoría).
+  ✅ v74: `fuente/juego/j_long.js` (`longStart(k,alSaltar)`/`longEnd()`; avisa `{t:'long',on,v,n}` a los celulares).
+  Botón «Saltar» en la tele (`#lgskip`, el anfitrión) y en los celulares (`#lgsk`, `longDraw()` en `app.js`: con la llave
+  de anfitrión salta con `admSend('skip')`; si no, vota `skipv`). Ya lo usa el final (`finSkip()` en `j_fin.js`); la
+  presentación de la entrega 2 debe usarlo igual. Prueba: `tskip`.
 - **Vestidor reorganizado** (mandar muestra antes de hacerlo):
   - Arriba, «Lo que traes puesto» con las casillas en chiquito.
   - Al tocar una casilla se abre solo esa categoría: primero lo que tienes; lo bloqueado se despliega aparte con «Ver X
@@ -334,14 +342,23 @@ Orden:
   - Gratis para todos: partidas jugadas, partidas ganadas, botones ganados, respuestas atinadas.
   - Por logro: racha más larga, veces que atinó la #1, robos hechos, mejor tiempo en el botón.
   - De tienda (los más difíciles): robo más grande, veces en el podio, logro más raro.
+  - Los datos ya existen en el perfil: `c.games`, `c.wins`, `c.bz`, `c.hits`, `c.streakMax`, `c.ones`, `c.steals`,
+    `PF.best`, `c.roboMax` (v74, `PSMX`), veces en el podio = temporadas en `tp` y logro más raro con `lgR()`.
 - **Aura de «Remontada imposible»** (la que parece slime): en el vestidor está muy grande, tapa el nombre y a veces se
   sale del recuadro. Ajustarla para que no tape nada y revisar que ninguna otra aura haga lo mismo en el vestidor, el
   perfil, el inicio, el marcador y el chat.
+  ✅ v74 (`auras.js`, al final del CSS): en chiquito (inicio, marcador, sala, chat, `#me`) el aura se recorta al
+  círculo (`clip-path`) y en el perfil y el vestidor grandes se le da margen para que no tape el nombre. `taura` revisa
+  4 auras (Remontada, Mente de cien, una de rareza e Imparable) en el perfil y el vestidor.
 - **Animación al abrir la app**: muy ligera, de 1 a 2 s como máximo y que no retrase el juego. **Mandar muestra antes.**
 - **Cambiar el link** para que no salga su nombre de usuario: proponerle opciones gratis (por ejemplo, con su Cloudflare)
   y un plan de mudanza para que nadie pierda su perfil y el link viejo mande al nuevo. **No cambiarlo sin su visto bueno.**
 - **Robo grande**: revisar las partidas guardadas (cuántos puntos se roban y cada cuánto). Robo grande = uno que le da la
   vuelta al marcador y está entre los más grandes, para que salga más o menos 1 de cada 5 partidas.
+  ✅ v74 (`j_stats.js`): con 20 000 partidas simuladas, 170 puntos o más da ~1 de cada 5. Cada pantalla guarda el robo
+  más grande de sus últimas 40 partidas (`j-robo`) y, desde 10 partidas, el umbral es el que deja arriba a 1 de cada 5
+  (nunca menos de 60). Al haber uno: `R.bigSteal={t,pts,uid}`, `G.st.bigSteals` y `window.__onBigSteal` (ahí se
+  enganchan los kaiju de la entrega 3). Quien contestó el robo guarda `c.roboMax`. Prueba: `trobo`.
 
 ### Entrega 2: presentación de equipos y final de partida (muestra primero)
 - **Presentación al empezar la partida**, inspirada en las de juegos como Apex:
