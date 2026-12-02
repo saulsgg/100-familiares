@@ -270,7 +270,7 @@ async function playRTC(){if(!RTC_OK||P.pc||MODE!=='play')return;const pc=new RTC
   /* si en 12 s no se abrió, sigue por el servidor y lo vuelve a intentar más tarde (hasta 4 veces) */
   later(12000,()=>{if(P.pc===pc&&!dcOpen(dc)){dropP();P.rtcN=(P.rtcN||0)+1;if(P.rtcN<=4)later(15000*P.rtcN,()=>{if(MODE==='play'&&P.found&&!P.pc&&!dcOpen(P.dc))playRTC()})}})}
 /* tu propio animalito (cada jugador escoge el suyo; se guarda en este celular) */
-P.av=(a=>AVM[a]?a:(()=>{const L=AVS3.filter(x=>!x.secret&&!x.lg&&!x.shop);const r=L[Math.floor(Math.random()*L.length)].id;LS.set('bt-myav',r);return r})())(LS.get('bt-myav',''));
+P.av=(a=>(a=avFix(a),AVM[a]?(LS.set('bt-myav',a),a):(()=>{const L=AVS3.filter(x=>!x.secret&&!x.lg&&!x.shop);const r=L[Math.floor(Math.random()*L.length)].id;LS.set('bt-myav',r);return r})()))(LS.get('bt-myav',''));
 const myAv=()=>P.av;
 function drawMe(){const t=P.team,v=$('#v-play');v.classList.toggle('t1',t===1);
   $('#me').innerHTML=`<i class="me-av${auraCls(PF.eq.a)}">${avSVG(myAvF())}</i>`+`<span>${esc(P.name)}<small>${t>=0?NAMES[t]:P.spec?'👀 Viendo':'Sin equipo'}${PF.eq.t?` · <b class="${titCls(PF.eq.t)}">${esc(lgTitle(PF.eq.t))}</b>`:''}</small></span>`;
@@ -1121,7 +1121,7 @@ $('#nmform').addEventListener('submit',async e=>{e.preventDefault();const v=nmCh
   if(pay){PF.coin-=pay;coinDraw()}nmSet(v[1]);$('#nmform').hidden=true;$('#nmchg').hidden=false;sf('rec',.7);toast(`¡Listo! Ahora te llamas «${v[1]}»`)});
 
 /* ===================== el mismo perfil en varios aparatos (nube.js) ===================== */
-const PSHOOK={get:()=>PF,av:()=>P.av,put:(p,av)=>{LS.set('bt-prof',PF);if(av&&AVM[av]&&av!==P.av){P.av=av;LS.set('bt-myav',av)}},
+const PSHOOK={get:()=>PF,av:()=>P.av,put:(p,av)=>{LS.set('bt-prof',PF);av=avFix(av);if(av&&AVM[av]&&av!==P.av){P.av=av;LS.set('bt-myav',av)}},
   changed:()=>{P.name=PF.nm;try{const a=LS.get('bt-acct',null);if(a&&a.k)ACC.k=a.k;P.uid=LS.get('bt-uid',P.uid)}catch(e){}coinDraw();nmDraw();try{drawMe()}catch(e){}if(!$('#prof').hidden)profDraw();if(MODE==='play')meSend()}};
 psStart(PSHOOK);
 function psBox(html){const b=$('#psbox');b.hidden=false;b.innerHTML=html}

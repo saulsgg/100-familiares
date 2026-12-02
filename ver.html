@@ -2325,6 +2325,21 @@ A.chispita={bg:"#26206e",deco:"<g fill=\"#ffd23f\" opacity=\".85\"><path d=\"M40
 return {A}})();
 const A5=(()=>{const {MI,e1,eI,ck,sh,blob,E,PA,body,dots,star}=A2;const A={};
 
+/* Cacomixtle (animalito secreto; antes ese lugar era del kaiju): carita afilada, ojos enormes con anillos claros,
+   orejas grandes y cola con anillos; de noche con luna */
+A.cacomixtle={bg:'#24365e',deco:'<path d="M164 34 a20 20 0 1 0 12 30 a15 15 0 1 1 -12 -30z" fill="#fff3c4"/><g fill="#fff">'+'<circle cx="36" cy="46" r="2.4"/><circle cx="58" cy="26" r="1.8"/><circle cx="144" cy="84" r="1.8"/><circle cx="28" cy="96" r="1.6"/></g><path d="M0 170 Q40 150 80 166 T200 160 V200 H0Z" fill="#1b2a4a"/>',art:(()=>{const O='#6b5640',F='#c9b49a';
+ const tail='M150 214 C192 200 200 150 176 124 C164 112 148 118 154 132';
+ const ear=`<circle cx="58" cy="64" r="23" fill="${F}" stroke="${O}" stroke-width="5"/><circle cx="60" cy="66" r="13" fill="#f2c4b4"/><circle cx="58" cy="64" r="23" fill="none" stroke="#fbf7f0" stroke-width="3" opacity=".7"/>`;
+ return `<path d="${tail}" fill="none" stroke="${O}" stroke-width="34" stroke-linecap="round"/><path d="${tail}" fill="none" stroke="#fbf7f0" stroke-width="26" stroke-linecap="round"/><path d="${tail}" fill="none" stroke="#3a302a" stroke-width="26" stroke-dasharray="12 13" stroke-linecap="butt"/>
+ ${ear}${MI(ear)}${body(F,O,'#f4ece0',198,50,36)}
+ ${blob('cah',E(100,112,52,46),F,O,'<ellipse cx="116" cy="150" rx="66" ry="26" fill="#b39c80"/><path d="M88 70 Q100 82 112 70 Q106 92 100 96 Q94 92 88 70Z" fill="#a58e72"/>')}
+ <ellipse cx="78" cy="106" rx="19" ry="17" fill="#fbf7f0"/><ellipse cx="122" cy="106" rx="19" ry="17" fill="#fbf7f0"/>
+ <path d="M80 124 Q100 116 120 124 Q114 144 100 148 Q86 144 80 124Z" fill="#f4ece0" stroke="#d8c8b0" stroke-width="2.5"/>
+ ${e1(78,107,12.5,'#2a1e16')}${e1(122,107,12.5,'#2a1e16')}
+ <ellipse cx="100" cy="136" rx="7.5" ry="5.5" fill="#2a1e16"/><ellipse cx="97.5" cy="134" rx="2.6" ry="1.5" fill="#fff" opacity=".7"/>
+ <path d="M100 141 v4 M100 145 q-6 5 -11 0 M100 145 q6 5 11 0" fill="none" stroke="#2a1e16" stroke-width="3" stroke-linecap="round"/>
+ ${sh(70,82,11,5,-30,.45)}${ck(128,42,'#ff8fa0',.5)}`})()};
+
 A.pinguino={bg:'#3aa0e0',deco:'<g fill="#e8f6ff"><path d="M0 160 l30 -22 l26 18 l30 -26 l40 30 l30 -16 l44 22 v34 h-200z" opacity=".85"/></g>',art:(()=>{const O='#14182a',F='#2b3048';
  const fl=`<path d="M56 158 C40 168 34 186 40 200 C52 192 60 180 64 168Z" fill="${F}" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>`;
  return `${body(F,O,null,198,54,40)}<ellipse cx="100" cy="204" rx="34" ry="30" fill="#fff"/>${fl}${MI(fl)}
@@ -2389,15 +2404,6 @@ AV1.potra={bg:'#45b86a',deco:'',art:'<g transform="scale(1.6667)">'+`<path d="M2
     <circle cx="51" cy="65" r="2" fill="#fff"/><circle cx="73" cy="65" r="2" fill="#fff"/><circle cx="47.5" cy="72" r="1" fill="#fff"/><circle cx="69.5" cy="72" r="1" fill="#fff"/>
     <path d="M43 57 q6 -4 11 -1 M77 57 q-6 -4 -11 -1" fill="none" ${SKt}/>`+CHK(42,78)+CHK(78,78)+
     `<path d="M54 82 q6 6 12 0 q-6 3 -12 0z" fill="#e8364f" ${SKt}/>`+'</g>'};
-/* el kaiju se queda con su dibujo de antes hasta la entrega 3 (premios de temporada kaiju) */
-AV1.kaiju={bg:'#2b3a8f',deco:'',art:'<g transform="scale(1.6667)">'+`<g fill="#1b2464"><path d="M5 76 H12 V66 H22 V74 H30 V112 L28 108 A58 58 0 0 1 5 76 Z"/><path d="M115 74 H108 V62 H98 V70 H90 V108 L92 108 A58 58 0 0 0 115 74 Z"/></g>
-    <g fill="#ffd96b"><rect x="14" y="72" width="4" height="5"/><rect x="22" y="82" width="4" height="5"/><rect x="101" y="68" width="4" height="5"/><rect x="96" y="80" width="4" height="5"/></g>
-    <g fill="#ffd23f" ${SK}><path d="M34 42 l-6 -20 l16 10z"/><path d="M52 32 l4 -22 l10 20z"/><path d="M72 32 l14 -18 l2 22z"/><path d="M88 46 l20 -10 l-8 18z"/></g>
-    <path d="M24 106 Q18 70 32 48 Q60 16 90 44 Q104 70 96 106 A58 58 0 0 1 24 106 Z" fill="#ff6b3d" ${SK}/>
-    <path d="M44 116 Q42 96 60 92 Q78 96 76 116 A58 58 0 0 1 44 116 Z" fill="#ffd9a8" ${SK}/><path d="M50 103 h20 M48 110 h24" fill="none" stroke="#e0a060" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M58 38 l3 -14 l6 13z" fill="#fff3d6" ${SKt}/>`+EYEW(46,58,5.4,'#9cf06b')+EYEW(76,58,5.4,'#9cf06b')+
-    `<path d="M40 76 q20 18 42 0 q-21 6 -42 0z" fill="#7a1530" ${SK}/><path d="M44 77 l4 6 l4 -5 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6" fill="#fff" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M30 50 q-4 -4 -2 -10 M92 50 q4 -4 2 -10" fill="none" ${SKt}/>`+'</g>'};
 const AVS3=[
   {id:'ajolote',n:'Ajolote'},
   {id:'jaguar',n:'Jaguar'},
@@ -2417,7 +2423,7 @@ const AVS3=[
   {id:'venado',n:'Venado'},
   {id:'ptero',n:'Pterodáctilo'},
   {id:'potra',n:'Potranca',secret:1},
-  {id:'kaiju',n:'Kaiju',secret:1},
+  {id:'cacomixtle',n:'Cacomixtle',secret:1,snd:'tlacuache'},
   {id:'chispita',n:'Chispita',lg:'travieso'}].map(a=>Object.assign(a,AV1[a.id]));
 /* animalitos de la tiendita (solo salen en tu lista si los compraste) */
 const AVSHOP=[
@@ -2428,9 +2434,12 @@ const AVSHOP=[
   {id:'fenix',n:'Fénix',shop:1,snd:'guacamaya'}].map(a=>Object.assign(a,AV1[a.id]));
 
 AVSHOP.forEach(a=>AVS3.push(a));
+/* animalitos que se cambiaron por otro: quien traía el de antes recibe el nuevo (el kaiju secreto ahora es el cacomixtle) */
+const AVALIAS={kaiju:'cacomixtle'};
+const avFix=id=>{if(typeof id!=='string')return id;const p=id.split('~');return AVALIAS[p[0]]?[AVALIAS[p[0]]].concat(p.slice(1)).join('~'):id};
 const AVM=(()=>{const o={};AVS3.forEach(a=>o[a.id]=a);
   /* "ajolote~sk_oro~ac_corona~fo_mar" (animalito con cosas de la tienda) cuenta como su animalito base */
-  return new Proxy(o,{get:(t,k)=>typeof k==='string'&&!(k in t)&&k.length<64&&k.includes('~')?t[k.split('~')[0]]:t[k]})})();
+  return new Proxy(o,{get:(t,k)=>{if(typeof k!=='string'||k in t)return t[k];if(k.length>=64)return undefined;const b=k.split('~')[0];return t[AVALIAS[b]||b]}})})();
 /* íconos secretos: aparecen al tocar 5 veces el título de la hoja de animalitos */
 function avSecretOn(){try{return localStorage.getItem('av-secret')==='1'}catch(e){return false}}
 function avList(cur){const on=avSecretOn();return AVS3.filter(a=>(a.lg?typeof avLgOk==='function'&&avLgOk(a.lg):a.shop?typeof avOwn==='function'&&avOwn(a.id):!a.secret||on)||(cur||[]).includes(a.id))}

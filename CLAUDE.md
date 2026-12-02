@@ -273,6 +273,8 @@ Orden general del dueño: **primero todo lo técnico** (errores, mecánicas, sis
   video** y se espera su visto bueno.
 - **Antes de cada entrega**, avisarle cuánto tiempo y cuántos tokens va a llevar.
 - Si algo falla y no se puede arreglar, no se publica: se deja en la rama de trabajo y se sigue con lo siguiente.
+- **No detenerse por decisiones chicas**: escoger, anotarlo aquí y seguir. Solo detenerse por cosas que no se puedan
+  deshacer. Las muestras visuales se le mandan, pero **mientras las revisa se sigue con lo técnico**.
 
 Estado al anotar este plan: v71 (las 18 auras) y v72 (cúpulas de la tele al estilo maquinita) ya publicadas. Los
 animalitos del paso 5 ya estaban hechos y probados: se publican sin el kaiju «Lava» ni la celebración «Podio» (que
@@ -288,12 +290,13 @@ Orden:
 5. **Entrega 4: su set «Atemporal»** (muestra primero).
 6. **Revisión final**: todas las pruebas, teles viejas y modo ligero.
 
-### Pendiente aparte: el animalito secreto kaiju se va (propuestas primero)
+### ✅ El animalito secreto kaiju se cambió por el **cacomixtle** (escogido; va en la entrega 1)
 - El kaiju «Lava» será **único y exclusivo del 1.er lugar**, así que el animalito secreto `kaiju` (el easter egg de tocar
-  5 veces el título de la hoja de animalitos) se quita y se cambia por **un animalito secreto nuevo que no sea kaiju**,
-  con el mismo easter egg. **Sin monedas.** Quien ya lo traía recibe el nuevo automáticamente (cambiar `kaiju` por el id
-  nuevo en `bt-myav`, también con piel/accesorio/fondo `kaiju~…`). Se le propusieron ideas; esperar a que escoja y
-  mandar muestra antes de ponerlo.
+  5 veces el título de la hoja de animalitos) se quitó y en su lugar está el **cacomixtle** (`cacomixtle` en `AV1` de
+  `avatars.js`, estilo 1, de noche con luna, cola con anillos; suena como el tlacuache). Sin monedas. Quien ya traía el
+  kaiju recibe el cacomixtle solo: `AVALIAS`/`avFix()` en `avatars.js` (lo usan `AVM`, `P.av` en `app.js`, `PSHOOK` y
+  `meAv()` en `j_me.js`), también con piel/accesorio/fondo `kaiju~…`. Quien ya había descubierto el easter egg lo ve en
+  su hoja (los secretos salen con `av-secret`).
 
 ### Pendiente aparte: Potranca como chica caballo (muestra primero)
 - El dueño no quiso la Potranca como caballo. Rediseñarla como **chica caballo original**, inspirada en el estilo de
