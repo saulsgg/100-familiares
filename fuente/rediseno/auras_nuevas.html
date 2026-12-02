@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Muestra auras nuevas</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../../fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-700.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-800.woff2) format('woff2');font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#1a0b24;--pn:#2a1238;--pn2:#35184a;--ink:#fff5f8;--mute:#c8a8d6;--rosa:#ff2d8a;--tq:#1fd1c1;--oro:#ffb627}
+body{background:var(--bg);font-family:Rubik,sans-serif;color:var(--ink)}
+.sheet{padding:34px 44px 40px;width:max-content;background:radial-gradient(900px 420px at 0 0,rgba(255,45,138,.22),transparent 70%),radial-gradient(800px 420px at 100% 0,rgba(31,209,193,.15),transparent 70%),var(--bg)}
+.sheet h1{font:400 38px 'Lilita One';line-height:1.05}
+.sheet h1 b{color:var(--oro);font-weight:400}
+.sheet>p{font:500 17px Rubik;color:var(--mute);margin-top:8px;max-width:1300px;line-height:1.35}
+.sheet>p b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,316px);gap:22px;margin-top:22px}
+.card{background:var(--pn);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:11px;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 10px 26px rgba(0,0,0,.35)}
+.tag{align-self:flex-start;font:800 12px Rubik;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:10px}
+.tag.mit{background:linear-gradient(90deg,#ff5ce1,#ffd23f,#3fe0cc,#8b5cf6);color:#2a0f3a}
+.tag.sec{background:#b3122e;color:#fff}
+.tag.inf{background:var(--rosa);color:#fff}
+.card h3{font:400 27px 'Lilita One';line-height:1}
+.card h3 small{display:block;font:500 14px Rubik;color:var(--mute);margin-top:5px;line-height:1.25}
+.stage{height:236px;border-radius:18px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#3a1a52,#1f0c2e 72%);overflow:hidden}
+.sizes{display:flex;align-items:center;gap:16px;padding:10px 12px;border-radius:14px;background:#1f0c2e;min-height:72px}
+.sizes small{font:700 12px Rubik;color:var(--mute)}
+.sizes .old{margin-left:auto;display:flex;align-items:center;gap:12px;padding-left:14px;border-left:2px dashed rgba(255,255,255,.12)}
+.card p{font:500 14.5px Rubik;color:#ead8f0;line-height:1.38}
+.card p b{color:#fff}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:10px;font:500 15px Rubik;color:#ead8f0;line-height:1.35}
+.card ul b{color:#fff}
+.card.wide{grid-column:span 2}
+.strip{display:flex;align-items:center;justify-content:space-around;padding:16px 10px;border-radius:16px}
+.strip.dk{background:#1f0c2e}
+.strip.tq{background:linear-gradient(135deg,#3af0de,#0e9fb0)}
+.strip.or{background:linear-gradient(135deg,#ffcf5a,#ff8a1a)}
+/* aura nueva: capa de atrás, animalito, capa de enfrente y el emoji en su circulito */
+.av{position:relative;flex:none;border-radius:50%}
+.av>svg{position:absolute;left:-30%;top:-30%;width:160%;height:160%;overflow:visible;pointer-events:none}
+.av>.an{position:absolute;inset:0;border-radius:50%}
+.av>.an svg{width:100%;height:100%;display:block}
+.av>.em{position:absolute;right:-16%;top:-16%;width:31%;height:31%;display:grid;place-items:center;border-radius:50%;background:#1f0c2e;line-height:1}
+/* aura de hoy (copiada de cmd.css y logros.js) */
+.oldav{display:block;flex:none;width:46px;height:46px}.oldav svg{width:100%;height:100%;display:block}
+.aura{position:relative;border-radius:50%}
+.aura-mit{box-shadow:0 0 0 3px #fff,0 0 16px #ff5ce1;animation:auRain 3s linear infinite}
+.aura-sec{box-shadow:0 0 0 3px #b3122e,0 0 16px #ff2b4d;animation:auBolt 2.4s steps(1) infinite}
+@keyframes auRain{0%{box-shadow:0 0 0 3px #ff5ce1,0 0 16px #ff5ce1}25%{box-shadow:0 0 0 3px #ffd23f,0 0 16px #ffd23f}50%{box-shadow:0 0 0 3px #3fe0cc,0 0 16px #3fe0cc}75%{box-shadow:0 0 0 3px #8b5cf6,0 0 16px #8b5cf6}100%{box-shadow:0 0 0 3px #ff5ce1,0 0 16px #ff5ce1}}
+@keyframes auBolt{0%,86%,92%{box-shadow:0 0 0 3px #b3122e,0 0 14px #ff2b4d}88%,94%{box-shadow:0 0 0 3px #fff,0 0 30px #ff2b4d,0 0 60px #fff}}
+/* video */
+.vid{width:1080px;display:grid;grid-template-columns:repeat(3,360px);background:radial-gradient(700px 400px at 0 0,rgba(255,45,138,.25),transparent 70%),radial-gradient(700px 400px at 100% 0,rgba(31,209,193,.18),transparent 70%),var(--bg)}
+.vc{height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+.vc b{font:400 26px 'Lilita One';text-align:center;line-height:1}
+.vc b small{display:block;font:700 14px Rubik;color:var(--mute);margin-top:4px}
+.vt{padding:30px;align-items:flex-start;justify-content:center;gap:12px}
+.vt h2{font:400 44px 'Lilita One';line-height:1}
+.vt p{font:500 17px Rubik;color:var(--mute);line-height:1.35}
+.tag.leg{background:#ffb020;color:#2a0f3a}
+.grid{grid-template-columns:repeat(3,316px)}
+.sheet>p{max-width:992px}
+.vid{grid-template-columns:repeat(3,360px)}
+</style></head><body><div id="out"></div>
+<script src="lib_ani1.js"></script>
+<script>
+/* ===================== AYUDANTES DE DIBUJO =====================
+   Todo se dibuja en un SVG de -60..260 alrededor del animalito (que va de 0 a 200, centro 100,100, radio 96).
+   Solo animaciones SMIL (sirven igual dentro de una imagen y en Chrome 79). */
+const C=100,R=Math.PI/180,RG='repeatCount="indefinite"';
+const f=n=>+(+n).toFixed(2);
+const pol=(r,a)=>[f(C+r*Math.sin(a*R)),f(C-r*Math.cos(a*R))];          /* 0° = arriba, va con las manecillas */
+const arc=(r,a0,a1)=>{const[x0,y0]=pol(r,a0),[x1,y1]=pol(r,a1);return `M${x0} ${y0}A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1} ${y1}`};
+const spin=(d,rev)=>`<animateTransform attributeName="transform" type="rotate" from="${rev?360:0} 100 100" to="${rev?0:360} 100 100" dur="${d}s" ${RG}/>`;
+const A=(at,v,d,x='')=>`<animate attributeName="${at}" values="${v}" dur="${d}s" ${RG} ${x}/>`;
+const AT=(ty,v,d,x='')=>`<animateTransform attributeName="transform" type="${ty}" values="${v}" dur="${d}s" ${RG} ${x}/>`;
+const circ=(r,st,w,x='')=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${st}" stroke-width="${w}" ${x}/>`;
+const star4=(x,y,r,c)=>`<path d="M${x} ${y-r}Q${f(x+r*.18)} ${f(y-r*.18)} ${x+r} ${y}Q${f(x+r*.18)} ${f(y+r*.18)} ${x} ${y+r}Q${f(x-r*.18)} ${f(y+r*.18)} ${x-r} ${y}Q${f(x-r*.18)} ${f(y-r*.18)} ${x} ${y-r}Z" fill="${c}"/>`;
+const star5=(x,y,r,c,o)=>{const p=[];for(let i=0;i<10;i++){const a=i*36*R,rr=i%2?r*.45:r;p.push(f(x+rr*Math.sin(a))+' '+f(y-rr*Math.cos(a)))}return `<path d="M${p.join('L')}Z" fill="${c}"${o?` stroke="${o}" stroke-width="2" stroke-linejoin="round"`:''}/>`};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mix=(a,b,t)=>{const P=hx(a),Q=hx(b);return '#'+P.map((v,i)=>Math.round(v+(Q[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+/* anillo con los colores corridos (arcoíris) */
+const gring=(r,w,cols,n=36)=>{let s='';for(let i=0;i<n;i++){const t=i/n*cols.length,k=Math.floor(t),c=mix(cols[k%cols.length],cols[(k+1)%cols.length],t-k);s+=`<path d="${arc(r,i*360/n-.7,(i+1)*360/n+.7)}" stroke="${c}" stroke-width="${w}" fill="none"/>`}return s};
+/* cometa: cabeza arriba y la cola hacia atrás (rev: para los que giran al revés) */
+const comet=(r,len,col,w=6,rev,n=9)=>{let s='';const sg=rev?-1:1;for(let i=n-1;i>=0;i--){const a1=-sg*i*len/n,a0=-sg*(i+1)*len/n;s+=`<path d="${sg>0?arc(r,a0,a1+.6):arc(r,a1-.6,a0)}" stroke="${col}" stroke-width="${f(w*(1-i/n*.7))}" stroke-opacity="${f(1-i/n)}" fill="none"/>`}const[x,y]=pol(r,0);return s+`<circle cx="${x}" cy="${y}" r="${w*1.7}" fill="${col}" opacity=".35"/><circle cx="${x}" cy="${y}" r="${w*.75}" fill="#fff"/>`};
+/* brillo suave alrededor (degradado, sin desenfoque: más ligero para las teles) */
+const halo=(p,D,c,rP=108,rO=145,op=.75,rI=94)=>{const id=p+'h'+D.length;D.push(`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="${rO}"><stop offset="${f(rI/rO)}" stop-color="${c}" stop-opacity="0"/><stop offset="${f(rP/rO)}" stop-color="${c}" stop-opacity="${op}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`);return `<circle cx="100" cy="100" r="${rO}" fill="url(#${id})"/>`};
+
+/* ===================== LAS 5 AURAS NUEVAS ===================== */
+const AU={};
+AU.imparable={n:'Imparable',lg:'Gana el botón 5 veces seguidas en una partida',em:'🔥',r:'leg',t:'Racha de fuego',snap:2.1,
+ d:'Un <b>aro de fuego</b> con llamitas que bailan y, arriba, <b>5 botoncitos</b> que se prenden uno tras otro (las 5 seguidas); con el quinto, el aro da un <b>fogonazo</b>.',
+ g(p,D){const fg=p+'fl';D.push(`<linearGradient id="${fg}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff1a8"/><stop offset=".4" stop-color="#ffb020"/><stop offset=".8" stop-color="#ff6a00"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></linearGradient>`);
+  let fl='';for(let i=0;i<14;i++){const a=i*360/14+12,l=17+rnd(i)*12;fl+=`<g transform="rotate(${f(a)} 100 100)"><g transform="translate(100 -2)"><path d="M-8 0Q-6 ${f(-l*.45)} 0 ${f(-l)}Q6 ${f(-l*.45)} 8 0Z" fill="url(#${fg})">${AT('scale','1 1;1.12 1.35;.9 .8;1 1.2;1 1',f(.5+rnd(i+9)*.35))}</path></g></g>`}
+  const T=3,kt='keyTimes="0;.66;.7;1"';
+  const b=`${halo(p,D,'#ff6a00',108,150,.6)}<g>${fl}${spin(9)}</g>${circ(104,'#ff6a00',8)}${circ(109.5,'#ffd23f',2.5)}${circ(98.5,'#fff1a8',2.2)}
+   <circle cx="100" cy="100" r="108" fill="none" stroke="#ffd23f" stroke-width="7" opacity="0">${A('r','108;108;150;150',T,kt)}${A('opacity','0;0;1;0;0',T,'keyTimes="0;.66;.68;.9;1"')}</circle><g opacity="0">${halo(p,D,'#ffd23f',106,160,.9)}${A('opacity','0;0;1;0;0',T,'keyTimes="0;.66;.68;.95;1"')}</g>`;
+  let bt='';for(let i=0;i<5;i++){const[x,y]=pol(129,-48+i*24),t0=f((.2+i*.4)/T);
+   bt+=`<g transform="translate(${x} ${y})"><circle r="9.5" fill="#3a1206" stroke="#ffd23f" stroke-width="2.2"/><circle r="6" fill="#5a2a14"/><g opacity="0">${A('opacity','0;0;1;1;0',T,`keyTimes="0;${t0};${f(+t0+.02)};.9;1"`)}<circle r="13" fill="#ffb020" opacity=".45"/><circle r="6.5" fill="#ffd23f"/><circle cx="-2" cy="-2" r="2.2" fill="#fff"/></g></g>`}
+  return{b,f:bt}}};
+
+AU.gigantes={n:'Mata gigantes',lg:'Gana un Cara a cara contra el campeón de la temporada',em:'⚔️',r:'leg',t:'Corona que cae',snap:1.66,
+ d:'Arriba flota una <b>corona de campeón</b>; cada rato sale una <b>piedrita de resortera</b> desde abajo, le pega con un <b>destello</b> y la corona sale volando dando vueltas… y vuelve a aparecer.',
+ g(p,D){const T=3.2,b=`${halo(p,D,'#8b5cf6',108,150,.6)}${circ(104,'#8b5cf6',7)}${circ(110,'#ffd23f',2.5)}${circ(98.5,'#d9c2ff',2)}`;
+  const cr=`<path d="M-17 9L-20 -9L-9 -1L0 -15L9 -1L20 -9L17 9Z" fill="#ffd23f" stroke="#a86a00" stroke-width="2.4" stroke-linejoin="round"/><rect x="-17" y="7" width="34" height="6" rx="2" fill="#e0a200" stroke="#a86a00" stroke-width="2"/><circle cy="-2" r="3" fill="#ff2d8a"/><circle cx="-10" cy="3" r="2" fill="#1fd1c1"/><circle cx="10" cy="3" r="2" fill="#1fd1c1"/>`;
+  const[cx,cy]=[100,-24],[sx,sy]=pol(150,214),hit=.5;
+  const cz=`<g transform="scale(1.35)">${cr}</g>`;const crown=`<g>${AT('translate',`${cx} ${cy};${cx} ${cy};${cx+6} ${cy-14};${cx+46} ${cy+10};${cx+70} ${cy+70};${cx} ${cy};${cx} ${cy}`,T,`keyTimes="0;${hit};${f(hit+.06)};${f(hit+.18)};.8;.81;1"`)}<g>${AT('rotate','0;0;-25;140;300;0;0',T,`keyTimes="0;${hit};${f(hit+.06)};${f(hit+.18)};.8;.81;1"`)}<g>${AT('scale','1;1;1;1;1;0;0;1',T,`keyTimes="0;${hit};${f(hit+.06)};.6;.8;.81;.88;1"`)}${A('opacity','1;1;1;0;0;1',T,`keyTimes="0;${hit};.7;.8;.81;1"`)}${cz}</g></g></g>`;
+  const st=`<g opacity="0">${A('opacity','0;0;1;1;0;0',T,`keyTimes="0;.22;.24;${hit};${f(hit+.01)};1"`)}<g>${AT('translate',`${sx} ${sy};${sx} ${sy};${f((sx+cx)/2-30)} ${f((sy+cy)/2-10)};${cx-4} ${cy+8};${cx-4} ${cy+8}`,T,`keyTimes="0;.22;.37;${hit};1"`)}<circle cx="9" cy="10" r="4.5" fill="#d9c2ff" opacity=".35"/><circle cx="5" cy="5.5" r="5.5" fill="#d9c2ff" opacity=".55"/><circle r="7.5" fill="#d9c2ff" stroke="#3a1066" stroke-width="2.4"/><circle cx="-2" cy="-2" r="2.2" fill="#fff"/></g></g>`;
+  const fx=`<g opacity="0">${A('opacity','0;0;1;0;0',T,`keyTimes="0;${hit};${f(hit+.01)};${f(hit+.14)};1"`)}${star4(cx-4,cy+8,26,'#fff')}<circle cx="${cx-4}" cy="${cy+8}" r="8" fill="none" stroke="#ffd23f" stroke-width="3">${A('r','8;8;30;30',T,`keyTimes="0;${hit};${f(hit+.14)};1"`)}</circle></g>`;
+  let tw='';[[205,'#ffd23f'],[150,'#d9c2ff'],[300,'#fff']].forEach(([a,c],i)=>{const[x,y]=pol(130,a);tw+=`<g transform="translate(${x} ${y})"><g>${star4(0,0,8,c)}${AT('scale','.2;1;.2',f(1.2+i*.3),`begin="${-i*.4}s"`)}</g></g>`});
+  return{b,f:tw+st+crown+fx}}};
+
+AU.muralla={n:'Muralla',lg:'Gana 10 Cara a cara seguidos',em:'🧱',r:'mit',t:'Muralla de piedra',snap:1.02,
+ d:'El aro es una <b>muralla de ladrillos con almenas</b> que gira despacito. Desde afuera llegan <b>bolas de fuego</b> que <b>rebotan</b> con una chispa y un escudo de luz, y en la muralla se van prendiendo <b>10 piedras doradas</b>, una por cada duelo ganado.',
+ g(p,D){const T=3,bc=['#c2522a','#d4683a','#b04822','#c95f30'];let br='';
+  for(let i=0;i<16;i++){const a=i*22.5;br+=`<path d="${arc(104.5,a+1.2,a+22.5-1.2)}" stroke="${bc[i%4]}" stroke-width="8.5" fill="none"/>`;const a2=a+11.25;br+=`<path d="${arc(113.5,a2+1.2,a2+22.5-1.2)}" stroke="${bc[(i+2)%4]}" stroke-width="8.5" fill="none"/>`}
+  let mr='';for(let i=0;i<8;i++){const a=i*45;mr+=`<path d="${arc(124,a-8,a+8)}" stroke="#5a2412" stroke-width="15" fill="none"/><path d="${arc(124,a-7,a+7)}" stroke="${bc[i%4]}" stroke-width="12" fill="none"/>`}
+  let gd='';for(let i=0;i<10;i++){const[x,y]=pol(109,i*36+18),t0=f(i*.24/T);gd+=`<rect x="${f(x-4)}" y="${f(y-3.2)}" width="8" height="6.4" rx="1.5" fill="#5a2412"><animate attributeName="fill" values="#5a2412;#5a2412;#ffd23f;#ffd23f;#5a2412" keyTimes="0;${t0};${f(+t0+.02)};.92;1" dur="${T}s" ${RG}/></rect>`}
+  const b=`${halo(p,D,'#c2522a',112,152,.55)}<g>${circ(109,'#5a2412',20)}${mr}${br}${gd}${spin(24)}</g>${circ(98,'#e8d9c4',2.2)}`;
+  const shot=(a,bg)=>{const[x0,y0]=pol(178,a),[x1,y1]=pol(136,a),[x2,y2]=pol(165,a+18),k=`keyTimes="0;.32;.6;1" begin="${bg}s"`;
+   return `<g opacity="0">${A('opacity','0;1;1;0;0',T,`keyTimes="0;.05;.45;.62;1" begin="${bg}s"`)}<g>${AT('translate',`${x0} ${y0};${x1} ${y1};${x2} ${y2};${x2} ${y2}`,T,k)}<g transform="rotate(${a} 0 0)"><path d="M-7 2Q0 34 7 2Z" fill="#ff6a00" opacity=".55"/></g><circle r="13" fill="#ff6a00" opacity=".4"/><circle r="8.5" fill="#ffb020"/><circle r="4" fill="#fff6c8"/></g></g>
+    <g opacity="0">${A('opacity','0;0;1;0;0',T,`keyTimes="0;.31;.33;.5;1" begin="${bg}s"`)}<path d="${arc(133,a-26,a+26)}" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" fill="none"/><path d="${arc(138,a-16,a+16)}" stroke="#ffd23f" stroke-width="2.5" stroke-linecap="round" fill="none"/>${star4(x1,y1,15,'#fff')}</g>`};
+  return{b,f:shot(105,0)+shot(220,-1)+shot(325,-2)}}};
+
+AU.bicampeon={n:'Bicampeón',lg:'1er lugar de la temporada dos meses seguidos',em:'🏆',r:'mit',t:'Doble corona',snap:.7,
+ d:'Una <b>corona de laureles</b> dorada con un <b>moño rosa</b> abajo; <b>dos coronitas</b> (una por cada mes) le dan vueltas siempre derechitas, un <b>brillo</b> recorre las hojas y salen <b>destellos</b> dorados.',
+ g(p,D){const lf=(a,io)=>{const[x,y]=pol(io?111:121,a);return `<ellipse cx="${x}" cy="${y}" rx="4.6" ry="9.5" transform="rotate(${f(a+(io?-35:35))} ${x} ${y})" fill="#ffd23f" stroke="#a86a00" stroke-width="1.8"/>`};
+  let lv='';for(let i=0;i<11;i++){const a=192+i*14;lv+=lf(a,i%2)+lf(360-a,i%2)}
+  const bw=(()=>{const[x,y]=pol(118,180);return `<g transform="translate(${x} ${y})"><path d="M0 0C-16 -12 -26 -2 -20 8C-14 14 -6 8 0 0Z" fill="#ff2d8a" stroke="#8a0f45" stroke-width="2"/><path d="M0 0C16 -12 26 -2 20 8C14 14 6 8 0 0Z" fill="#ff2d8a" stroke="#8a0f45" stroke-width="2"/><path d="M-3 2L-12 24L-5 21L-2 27Z M3 2L12 24L5 21L2 27Z" fill="#e0237a" stroke="#8a0f45" stroke-width="1.6" stroke-linejoin="round"/><circle r="4.5" fill="#ff7ab8" stroke="#8a0f45" stroke-width="1.8"/></g>`})();
+  const b=`${halo(p,D,'#ffd23f',110,152,.6)}${circ(104,'#ffd23f',6)}${circ(98.5,'#fff3a8',2.2)}${lv}<g>${comet(116,40,'#fff',4,0,6)}${A('opacity','1;1;0;0',2.4,'keyTimes="0;.5;.55;1"')}${spin(2.4)}</g>${bw}`;
+  const cr=`<path d="M-13 7L-15 -7L-7 -1L0 -12L7 -1L15 -7L13 7Z" fill="#ffd23f" stroke="#a86a00" stroke-width="2.2" stroke-linejoin="round"/><rect x="-13" y="5.5" width="26" height="5" rx="2" fill="#e0a200" stroke="#a86a00" stroke-width="1.8"/><circle cy="-1.5" r="2.4" fill="#ff2d8a"/>`;
+  const orb=(a0)=>{const[x,y]=pol(139,a0);return `<g transform="translate(${x} ${y})"><g>${AT('rotate',`${-a0};${-a0-360}`,7)}<circle r="17" fill="#ffd23f" opacity=".25"/>${cr}</g></g>`};
+  let sp='';for(let i=0;i<6;i++){const[x,y]=pol(140+rnd(i+4)*12,i*60+30);sp+=`<g transform="translate(${x} ${y})"><g>${star4(0,0,7.5,i%2?'#fff':'#ffd23f')}${AT('scale','0;1;0',f(.9+rnd(i)*.6),`begin="${-f(rnd(i+3)*1.2)}s"`)}</g></g>`}
+  return{b,f:`<g>${orb(0)}${orb(180)}${spin(7)}</g>${sp}`}}};
+
+AU.mente={n:'Mente de cien',lg:'En la Ronda Relámpago, que todas tus respuestas sean la número 1',em:'🧠',r:'sec',t:'Cien dijeron',snap:2.4,
+ d:'El aro es un <b>tablero de encuesta con 100 puntitos</b> (las 100 personas). Un <b>«#1» rosa</b> le da la vuelta y los va prendiendo de turquesa; cuando están los 100, todo da un <b>pulso rosa</b> y salen disparados <b>5 «#1»</b>: tus 5 respuestas, todas la número 1.',
+ g(p,D){const T=4,fill=.5;let dt='';
+  for(let i=0;i<100;i++){const[x,y]=pol(108,i*3.6),t0=f(i/100*fill);dt+=`<circle cx="${x}" cy="${y}" r="2.3" fill="#3a2a5a"><animate attributeName="fill" values="#3a2a5a;#3a2a5a;#1fd1c1;#1fd1c1;#ff7ab8;#1fd1c1;#1fd1c1;#3a2a5a" keyTimes="0;${t0};${f(+t0+.005)};${fill};${f(fill+.03)};${f(fill+.12)};.93;1" dur="${T}s" ${RG}/></circle>`}
+  const b=`${halo(p,D,'#1fd1c1',110,150,.55)}<g opacity="0">${halo(p,D,'#ff2d8a',110,165,.9)}${A('opacity','0;0;1;0;0',T,`keyTimes="0;${fill};${f(fill+.03)};${f(fill+.2)};1"`)}</g>${circ(108,'#0c0420',15)}${circ(116,'#1fd1c1',1.5,'opacity=".6"')}${circ(100,'#ff2d8a',1.5,'opacity=".6"')}${dt}
+   <circle cx="100" cy="100" r="116" fill="none" stroke="#ff2d8a" stroke-width="7" opacity="0">${A('r','116;116;156;156',T,`keyTimes="0;${fill};${f(fill+.2)};1"`)}${A('opacity','0;0;1;0;0',T,`keyTimes="0;${fill};${f(fill+.01)};${f(fill+.2)};1"`)}</circle>`;
+  const tag=(s)=>`<rect x="${-15*s}" y="${-10*s}" width="${30*s}" height="${20*s}" rx="${7*s}" fill="#ff2d8a" stroke="#fff" stroke-width="${2*s}"/><text y="${f(6.2*s)}" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="${f(16*s)}" fill="#fff">#1</text>`;
+  const[hx0,hy0]=pol(128,0);
+  const head=`<g>${AT('rotate','0 100 100;360 100 100;360 100 100',T,`keyTimes="0;${fill};1"`)}<g transform="translate(${hx0} ${hy0})"><g>${AT('rotate','0;-360;-360',T,`keyTimes="0;${fill};1"`)}${tag(1.25)}</g></g></g>`;
+  let bu='';for(let i=0;i<5;i++){const a=i*72+36,[x0,y0]=pol(112,a),[x1,y1]=pol(146,a),k=`keyTimes="0;${fill};${f(fill+.08)};.85;1"`;
+   bu+=`<g opacity="0">${A('opacity','0;0;1;1;0;0',T,`keyTimes="0;${fill};${f(fill+.02)};.82;.9;1"`)}<g>${AT('translate',`${x0} ${y0};${x0} ${y0};${x1} ${y1};${x1} ${y1};${x1} ${y1}`,T,k)}<g>${AT('scale','.3;.3;1;1;1',T,k)}${tag(1.05)}</g></g></g>`}
+  return{b,f:head+bu}}};
+
+/* ===================== ARMAR LA HOJA ===================== */
+let UID=0;const AV=k=>S1[k];
+function aura(id,an,S,em=true){const a=AU[id],p='a'+(++UID),D=[],g=a.g(p,D),sn=a.snap||0;
+  const sv=(cl,body,dd)=>`<svg class="${cl}" data-snap="${sn}" viewBox="-60 -60 320 320">${dd?`<defs>${D.join('')}</defs>`:''}${body}</svg>`;
+  const e=em&&a.em&&S>=40?`<span class="em" style="font-size:${f(S*.17)}px;box-shadow:0 0 0 ${S>=90?2.5:1.5}px ${a.r==='sec'?'#ff2b4d':a.r==='mit'?'#ff5ce1':'#ffb020'},0 2px 6px rgba(0,0,0,.5)">${a.em}</span>`:'';
+  return `<div class="av" style="width:${S}px;height:${S}px">${sv('ab',g.b,1)}<div class="an">${AV(an)}</div>${sv('af',g.f)}${e}</div>`}
+/* la de hoy (para comparar; igual que LGAU en logros.js) */
+const LGAU={imparable:{c:['#ff6a00','#ffd23f'],e:'🔥',t:.9},gigantes:{c:['#8b5cf6','#ffd23f'],e:'⚔️',t:1.6},
+  muralla:{c:['#c2522a','#e8d9c4'],e:'🧱',g:'repeating-conic-gradient(#c2522a 0 13deg,#5a2412 13deg 15deg)',s:7,t:1.8},
+  bicampeon:{c:['#ffd23f','#ff2d8a'],e:'🏆',g:'conic-gradient(#ffd23f,#fff3a8,#ffb020,#ff2d8a,#ffd23f)',s:2.2,t:1.4},
+  mente:{c:['#1fd1c1','#ff2d8a'],e:'🧠',g:'conic-gradient(from 0deg,#0c0420,#1fd1c1,#ff2d8a 10%,#0c0420 20%,#1fd1c1)',s:3}};
+(function(){let s='';for(const id in LGAU){const a=LGAU[id],c=a.c,k='aul-'+id;
+  s+=`.${k}{position:relative;isolation:isolate;box-shadow:0 0 0 3px ${c[0]},0 0 14px ${c[0]},0 0 28px ${c[1]}aa;animation:${k} ${a.t||2.2}s ${a.f?'steps(2,end)':'ease-in-out'} infinite}@keyframes ${k}{50%{box-shadow:0 0 0 3px ${c[1]},0 0 20px ${c[1]},0 0 36px ${c[0]}aa}}`+
+   (a.g?`.${k}::before{content:'';position:absolute;top:-6px;right:-6px;bottom:-6px;left:-6px;z-index:-1;border-radius:50%;background:${a.g};animation:aulSpin ${a.s||3}s linear infinite}`:'')+
+   `.${k}::after{content:'${a.e}';position:absolute;right:-7px;top:-9px;font-size:15px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}`}
+ s+='@keyframes aulSpin{to{transform:rotate(1turn)}}';const st=document.createElement('style');st.textContent=s;document.head.appendChild(st)})();
+const ANS=['ajolote','jaguar','quetzal','xolo'];let AI=0;
+const RN={leg:'legendario',mit:'mítico',sec:'secreto'};
+function card(id){const a=AU[id],an=ANS[AI++%4];
+  return `<div class="card"><span class="tag ${a.r}">Logro ${RN[a.r]}</span><h3>${a.t}<small>«${a.n}»: ${a.lg}</small></h3><div class="stage">${aura(id,an,132)}</div>
+   <div class="sizes">${aura(id,an,46)}${aura(id,an,30)}<small>en<br>chiquito</small><div class="old"><small>Hoy</small><i class="oldav aura aul-${id}">${AV(an)}</i></div></div><p>${a.d}</p></div>`}
+const NEW=['imparable','gigantes','muralla','bicampeon','mente'];
+const Q=new URLSearchParams(location.search).get('v');
+if(Q==='vid'){
+  document.getElementById('out').innerHTML=`<div class="vid"><div class="vc vt"><h2>Auras <span style="color:#ffb627">nuevas</span></h2><p>Las 5 de los logros nuevos: 2 legendarias, 2 míticas y 1 secreta.</p></div>${NEW.map((id,i)=>`<div class="vc">${aura(id,ANS[i%4],150)}<b>${AU[id].t}<small>«${AU[id].n}»</small></b></div>`).join('')}</div>`;
+}else{
+  const strip=(cl)=>`<div class="strip ${cl}">${NEW.map((id,i)=>aura(id,ANS[i%4],34)).join('')}</div>`;
+  document.getElementById('out').innerHTML=`
+  <section class="sheet" id="s1"><h1>Muestra: las <b>5 auras nuevas</b></h1>
+   <p>Son las auras propias de los logros nuevos (se escogen en el Vestidor). Van con el <b>mismo estilo que las 13 que ya aprobaste</b>: cosas que se mueven alrededor del animalito y que cuentan la historia del logro. Cada una se ve en <b>grande</b>, en <b>chiquito</b> y, para comparar, <b>cómo se ve hoy</b>. En la imagen salen congeladas en su mejor momento; en el video se ven moviéndose.</p>
+   <div class="grid">${NEW.map(card).join('')}<div class="card"><span class="tag inf">Las 5 en chiquito</span><h3>En el marcador<small>Fondo oscuro, equipo turquesa y equipo naranja</small></h3>${strip('dk')}${strip('tq')}${strip('or')}</div>
+   <div class="card wide"><span class="tag inf">Cómo funcionarían</span><ul>
+    <li>🔥 <b>Las legendarias</b> («Imparable» y «Mata gigantes») llevan una animación <b>más sencilla</b>; las <b>míticas</b> («Muralla» y «Bicampeón») más trabajada, y la <b>secreta</b> («Mente de cien») la mejor, contando su historia.</li>
+    <li>🎨 <b>Cada una conserva sus colores</b> de hoy, así que la carrera de caballos sigue usando esos colores para la estela.</li>
+    <li>📺 <b>Teles viejas y modo ligero</b>: se quedan quietas (sin animación) para que no se trabe nada.</li>
+    <li>😀 El <b>emoji de la esquina</b> se queda, dentro de su circulito.</li></ul></div></div></section>`;
+}
+/* congelar todo en un momento (para las fotos y el video) */
+window.freeze=t=>{document.querySelectorAll('.av>svg').forEach(s=>{try{s.pauseAnimations();s.setCurrentTime(t==null?+s.dataset.snap:t)}catch(e){}})};
+</script></body></html>
