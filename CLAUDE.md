@@ -26,7 +26,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   **sin** líneas `Co-Authored-By` ni menciones de IA.
   `git -c user.name="100 Familiares" -c user.email="saulsgg@users.noreply.github.com" commit -m "vNN: …"`
 - **Guardar y publicar**: guarda tu avance (commit y push) en la **rama de trabajo** siempre que quieras, **sin
-  preguntar**. Solo pide permiso antes de **publicar cambios del juego en `main`**.
+  preguntar**. **Permiso permanente del dueño (dic 2026):** publica en `main` sin preguntar todo lo que pase la **ronda
+  completa de pruebas** (`correr_todas.sh`, todo `ok`). Solo pregúntale antes de publicar **lo visual nuevo que no haya
+  aprobado** (eso va primero como muestra).
 - **Nada de personajes con dueño** (Minion, Godzilla, personajes de anime, etc.): solo diseños **originales inspirados**,
   que no se confundan con el original. Un caballo real de carreras (p. ej. Daitaku Helios) sí puede dar nombre a una skin,
   pero sin copiar el diseño del personaje de Umamusume.
