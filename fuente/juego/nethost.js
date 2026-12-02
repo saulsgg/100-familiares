@@ -46,7 +46,7 @@ function nhMsg(topic,m){const uid=String(m.u||'').slice(0,40);if(!uid)return;
   if(m.t==='rtc-offer'){nhRTC(pl,m);return}
   if(m.t==='typing'||m.t==='answer'){NH.on.msg(pl,m);return}
   if(m.t==='wthrow'){NH.on.wthrow(pl,m);return}
-  if(m.t==='wphoto'){if(topic==='dc'&&NH.on.wphoto)NH.on.wphoto(pl,m);return}
+  if(m.t==='wphoto'){if(topic==='dc'&&NH.on.wphoto){const r=NH.on.wphoto(pl,m);nhTo(pl,r==='ok'?{t:'wphok'}:{t:'wphno',r},1)}return}
   if(m.t==='wph'){if(NH.on.wph)NH.on.wph(pl,m);return}
   if(m.t==='phk'||m.t==='arbv'||m.t==='encr'){if(NH.on[m.t])NH.on[m.t](pl,m);return}
   if(m.t==='flme'||m.t==='fla'||m.t==='fld'){if(NH.on.fl)NH.on.fl(pl,m);return}

@@ -3635,7 +3635,7 @@ function nhMsg(topic,m){const uid=String(m.u||'').slice(0,40);if(!uid)return;
   if(m.t==='rtc-offer'){nhRTC(pl,m);return}
   if(m.t==='typing'||m.t==='answer'){NH.on.msg(pl,m);return}
   if(m.t==='wthrow'){NH.on.wthrow(pl,m);return}
-  if(m.t==='wphoto'){if(topic==='dc'&&NH.on.wphoto)NH.on.wphoto(pl,m);return}
+  if(m.t==='wphoto'){if(topic==='dc'&&NH.on.wphoto){const r=NH.on.wphoto(pl,m);nhTo(pl,r==='ok'?{t:'wphok'}:{t:'wphno',r},1)}return}
   if(m.t==='wph'){if(NH.on.wph)NH.on.wph(pl,m);return}
   if(m.t==='phk'||m.t==='arbv'||m.t==='encr'){if(NH.on[m.t])NH.on[m.t](pl,m);return}
   if(m.t==='flme'||m.t==='fla'||m.t==='fld'){if(NH.on.fl)NH.on.fl(pl,m);return}
@@ -4592,7 +4592,7 @@ var FINPICF=null;function finShow(f){const run=++FINRUN,box=$('#fin'),w=f.w,[a,b
   const list=$('#meds');list.innerHTML='';$('#finmt').hidden=!f.meds.length;
   if(!RM()){$('.j-fin-in',box).animate([{opacity:0,transform:'scale(.85) translateY(30px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.9,.3,1.1)'});
     $('#finav').animate([{transform:'scale(0) rotate(-30deg)'},{transform:'scale(1.25) rotate(8deg)',offset:.6},{transform:'none'}],{duration:800,delay:200,fill:'backwards',easing:'cubic-bezier(.3,1.5,.5,1)'})}
-  sfr('medf',.45);
+  sfr('medf',.22);
   if(f.prize&&w>=0)later(900,()=>{if(run!==FINRUN)return;if(!RM())pz.animate([{opacity:0,transform:'scale(.4) rotate(-6deg)'},{opacity:1,transform:'scale(1.12) rotate(2deg)',offset:.6},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.3,1.5,.5,1)'});sparks(pz,18,true);sfr('pts',.7)});
   $('#finmo').hidden=true;$('#mos').innerHTML='';const mo=Array.isArray(f.mo)?f.mo:[];
   if(mo.length)later(1500+f.meds.length*1300+500,()=>{if(run!==FINRUN)return;$('#finmo').hidden=false;mo.forEach((x,k)=>later(k*700,()=>{if(run!==FINRUN)return;const el=document.createElement('div');el.className='j-mo';
@@ -4600,11 +4600,11 @@ var FINPICF=null;function finShow(f){const run=++FINRUN,box=$('#fin'),w=f.w,[a,b
     if(!RM())el.animate([{opacity:0,transform:'translateY(20px) scale(.95)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.9,.3,1)'})}))});
   f.meds.forEach((m,k)=>later(1500+k*1300,()=>{if(run!==FINRUN)return;const el=document.createElement('div');el.className='l2-med on';
     el.innerHTML=`<div class="l2-md" style="--mc:${m.c}"><i class="rb"></i><span class="dk">${m.ic}</span></div><div class="l2-mt"><b>${esc(m.t)}</b><small>${esc(m.d)}</small></div><span class="j-mav">${m.av&&AVM[m.av]?avSVG(m.av):m.tm>=0?avSVG(AV[m.tm]):''}</span>`;
-    list.appendChild(el);sfr('med',.5);el.style.opacity=1;el.scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'});
+    list.appendChild(el);sfr('med',.22);el.style.opacity=1;el.scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'});
     if(!RM()){el.animate([{opacity:0,transform:'translateX(60px) scale(.9)'},{opacity:1,transform:'translateX(-6px) scale(1.02)',offset:.6},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.9,.3,1)'});
       $('.dk',el).animate([{transform:'translateY(-40px) rotateY(900deg) scale(.6)'},{transform:'translateY(4px) rotateY(60deg) scale(1.1)',offset:.75},{transform:'none'}],{duration:900,easing:'cubic-bezier(.2,.8,.3,1)'})}
     later(700,()=>sparks($('.dk',el),12,true))}));
-  later(1700+f.meds.length*1300,()=>{if(run!==FINRUN)return;sfr('medf',.5);confetti();stage('win',{ms:5000});if(!RM())$('#finav').animate([{transform:'rotate(0)'},{transform:'rotate(360deg) scale(1.15)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,1.4,.5,1)'})})}
+  later(1700+f.meds.length*1300,()=>{if(run!==FINRUN)return;sfr('medf',.26);confetti();stage('win',{ms:5000});if(!RM())$('#finav').animate([{transform:'rotate(0)'},{transform:'rotate(360deg) scale(1.15)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,1.4,.5,1)'})})}
 function finHide(){FINRUN++;$('#fin').hidden=true}
 
 
@@ -4851,10 +4851,10 @@ NH.on.react=(pl,m)=>{const i=m.e|0;if(!(i>=0&&i<REACT.length))return;const now=p
   const e={t:'ev',k:'react',e:i,av:pAv(pl),tm:pl.team,at:now};reactFx(e);NH.P.forEach(p=>{if(!p.local&&p.uid!==pl.uid)nhTo(p,e)})};
 
 /* foto de los ganadores: llega solo por conexión directa y se queda en la memoria (no se guarda) */
-NH.on.wphoto=(pl,m)=>{const img=String(m.img||'');if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img)||img.length>450000)return;if(!R||R.phase!=='end'||!R.fin)return;
+NH.on.wphoto=(pl,m)=>{const img=String(m.img||'');if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img)||img.length>450000)return 'mal';if(!R||R.phase!=='end'||!R.fin)return 'fin';
   if($('#fin').hidden)finShow(R.fin);FINPICF=R.fin;const box=$('#finpic');$('#finpicimg').src=img;$('#finpicby').textContent=`📸 Foto de ${pl.name}`;box.hidden=false;
   if(!RM())box.animate([{opacity:0,transform:'rotate(-14deg) scale(.4)'},{opacity:1,transform:'rotate(4deg) scale(1.06)',offset:.7},{opacity:1,transform:'rotate(3deg) scale(1)'}],{duration:700,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'});
-  sparks(box,30,true);sfr('pts',.7);wphOut(pl,img).catch(()=>{})};
+  sparks(box,30,true);sfr('pts',.7);wphOut(pl,img).catch(()=>{});return 'ok'};
 
 /* foto por el servidor cuando no hay conexión directa: llega en pedazos y cifrada con la clave del QR (el servidor no la puede ver) */
 const WPH={};
@@ -4872,8 +4872,10 @@ NH.on.wph=async(pl,m)=>{const id=String(m.id||''),n=m.n|0,i=m.i|0;if(!id||n<1||n
   const k=pl.uid+':'+id,b=WPH[k]||(WPH[k]={n,iv:String(m.iv||''),parts:[],got:0,at:Date.now()});if(b.parts[i]==null){b.parts[i]=m.d;b.got++}
   Object.keys(WPH).forEach(x=>{if(Date.now()-WPH[x].at>120000)delete WPH[x]});if(b.got<b.n)return;delete WPH[k];
   try{const raw=Uint8Array.from(atob(b.parts.join('')),c=>c.charCodeAt(0)),iv=Uint8Array.from(atob(b.iv),c=>c.charCodeAt(0));
-    const img=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},m.e==='x'&&pl.phk?pl.phk:await wphKey(),raw));NH.on.wphoto(pl,{t:'wphoto',img});nhTo(pl,{t:'wphok'},1)}
-  catch(e){nhTo(pl,{t:'wphno'},1)}};
+    const img=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},m.e==='x'&&pl.phk?pl.phk:await wphKey(),raw));const r=NH.on.wphoto(pl,{t:'wphoto',img});wphTell(pl,r==='ok'?{t:'wphok'}:{t:'wphno',r})}
+  catch(e){wphTell(pl,{t:'wphno'})}};
+/* si la foto llegó por el servidor, la respuesta también va por el servidor (la conexión directa pudo quedar muerta) */
+function wphTell(pl,m){if(NH.net){try{NH.net.pub(NHtp('p/'+pl.uid),m,1);return}catch(e){}}nhTo(pl,m,1)}
 
 /* ===================== LA RONDA SE GUARDA Y EL JUEGO SE ACTUALIZA SOLO ===================== */
 /* --- la ronda en curso se guarda: si esta pantalla se recarga, sigue donde iba --- */

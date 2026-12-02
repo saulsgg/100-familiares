@@ -62,6 +62,9 @@ const ICE=LOCAL?[]:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.c
 const RTC_OK=typeof RTCPeerConnection==='function';
 function gathered(pc,ms){return new Promise(ok=>{if(pc.iceGatheringState==='complete')return ok();const t=later(ms,ok);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);ok()}})})}
 function dcOpen(dc){return dc&&dc.readyState==='open'}
+/* la conexión directa «viva»: abierta y con señal de la pantalla hace poco (la pantalla manda un ping cada 2 s). Al volver
+   de otra app (por ejemplo, de la cámara) puede quedar muerta aunque diga que está abierta: entonces va por el servidor */
+const dcLive=()=>dcOpen(P.dc)&&performance.now()-(P.dcAt||0)<6000;
 async function pathType(pc){try{const st=await pc.getStats();let pair=null;
   st.forEach(r=>{if(r.type==='transport'&&r.selectedCandidatePairId)pair=st.get(r.selectedCandidatePairId)});
   if(!pair)st.forEach(r=>{if(r.type==='candidate-pair'&&r.state==='succeeded'&&(r.nominated||r.selected))pair=r});
@@ -261,11 +264,14 @@ function probe(){if(P.found||MODE!=='play'||!P.net)return;const nb=(P.bi+1)%BROK
   padState('idle',`Buscando la partida ${P.code}…`,'Revisen que la pantalla grande esté abierta y que el código sea el mismo.');
   clearTimeout(P.probeT);P.probeT=later(5000,probe)}
 function hello(){if(P.net)P.net.pub(ptp('h'),{t:'hello',u:P.uid,name:P.name,team:P.team,av:myAvF(),spec:P.spec?1:0,eq:PF.eq,seen:SEEN.slice(-400)},1)}
-function psend(m,q){if(dcOpen(P.dc)){try{P.dc.send(JSON.stringify(m));return}catch(e){}}if(P.net)P.net.pub(ptp('h'),{...m,u:P.uid},q||0)}
+function psend(m,q){if(dcLive()){try{P.dc.send(JSON.stringify(m));return}catch(e){}}if(P.net)P.net.pub(ptp('h'),{...m,u:P.uid},q||0)}
+/* siempre por el servidor (para mandar la foto cuando la conexión directa no contestó) */
+function psendNet(m,q){if(P.net)P.net.pub(ptp('h'),{...m,u:P.uid},q||0);else psend(m,q)}
 function dropP(){try{P.pc&&P.pc.close()}catch(e){}P.pc=null;P.dc=null}
+setInterval(()=>{if(MODE==='play'&&dcOpen(P.dc)&&performance.now()-(P.dcAt||0)>10000){dropP();later(1500,()=>{if(MODE==='play'&&P.found&&!P.pc)playRTC()})}},3000);
 async function playRTC(){if(!RTC_OK||P.pc||MODE!=='play')return;const pc=new RTCPeerConnection({iceServers:ICE});P.pc=pc;const dc=pc.createDataChannel('b',{ordered:true});
-  dc.onopen=()=>{if(P.pc!==pc)return;P.dc=dc;P.rtcN=0;setStat('#pstat','Conectado directo','ok');later(800,async()=>{const k=await pathType(pc);if(P.dc===dc)setStat('#pstat',k==='relevo'?'Conectado por relevo':k==='casa'?'Conectado directo (Wi-Fi)':'Conectado directo','ok')})};dc.onclose=()=>{if(P.dc===dc){P.dc=null;setStat('#pstat','Conectado','ok');later(4000,()=>{if(P.pc===pc){dropP();playRTC()}})}};
-  dc.onmessage=ev=>{let x;try{x=JSON.parse(ev.data)}catch(e){return}if(x&&typeof x==='object')playMsg('dc',x)};
+  dc.onopen=()=>{if(P.pc!==pc)return;P.dc=dc;P.dcAt=performance.now();P.rtcN=0;setStat('#pstat','Conectado directo','ok');later(800,async()=>{const k=await pathType(pc);if(P.dc===dc)setStat('#pstat',k==='relevo'?'Conectado por relevo':k==='casa'?'Conectado directo (Wi-Fi)':'Conectado directo','ok')})};dc.onclose=()=>{if(P.dc===dc){P.dc=null;setStat('#pstat','Conectado','ok');later(4000,()=>{if(P.pc===pc){dropP();playRTC()}})}};
+  dc.onmessage=ev=>{if(P.dc===dc)P.dcAt=performance.now();let x;try{x=JSON.parse(ev.data)}catch(e){return}if(x&&typeof x==='object')playMsg('dc',x)};
   try{await pc.setLocalDescription(await pc.createOffer());await gathered(pc,2500);if(P.pc!==pc)return;psend({t:'rtc-offer',sdp:pc.localDescription.sdp},1)}catch(e){dropP();return}
   /* si en 12 s no se abrió, sigue por el servidor y lo vuelve a intentar más tarde (hasta 4 veces) */
   later(12000,()=>{if(P.pc===pc&&!dcOpen(dc)){dropP();P.rtcN=(P.rtcN||0)+1;if(P.rtcN<=4)later(15000*P.rtcN,()=>{if(MODE==='play'&&P.found&&!P.pc&&!dcOpen(P.dc))playRTC()})}})}
@@ -309,8 +315,8 @@ function playMsg(topic,m){
   if(m.t==='phk'){phxGot(m.pk);return}
   if(m.t==='wphoto'){phGot(m.img,m.by);return}
   if(m.t==='wph'){phIn(m);return}
-  if(m.t==='wphok'){$('#finphnote').textContent='¡Ya sale en la pantalla grande!';return}
-  if(m.t==='wphno'){$('#finphnote').textContent='No se pudo abrir en la pantalla grande (¿entraste con el QR de esta partida?).';return}
+  if(m.t==='wphok'){if(PHW){clearTimeout(PHW.t);PHW=null}$('#finphnote').textContent='¡Ya sale en la pantalla grande!';return}
+  if(m.t==='wphno'){if(PHW){clearTimeout(PHW.t);PHW=null}$('#finphnote').textContent=m.r==='fin'?'La pantalla grande ya no está en el final de la partida, pero aquí la puedes guardar.':'No se pudo abrir en la pantalla grande (¿entraste con el QR de esta partida?).';return}
   if(m.t==='fl'){flpMsg(m);return}
   if(m.t==='chatm'){chatAdd(m);return}
   if(m.t==='chtyp'){if(m.id===CH.id&&m.uid!==P.uid)CH.ty[m.uid]={name:String(m.name||''),at:performance.now()};return}
@@ -492,7 +498,7 @@ function finMe(m){if(!P.found||(P.team<0&&!P.spec))return;FPH=m;phxStart();clear
     $('#finphph').hidden=!(won||tie||(AD&&AD.ok));$('#finphpic').hidden=true;$('#finphcam').hidden=false;$('#finphnote').textContent='';
     const s=$('#finph');s.className='finph'+(won?' won':tie?' tie':'');s.hidden=false;
     if(!RM()){s.animate([{opacity:0},{opacity:1}],{duration:300});$$('.finph-med',s).forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(40px) scale(.9)'},{opacity:1,transform:'none'}],{duration:480,delay:500+k*450,fill:'backwards',easing:'cubic-bezier(.2,.9,.3,1)'}))}
-    vib(won?[60,40,60,40,200]:[60]);if(!gvOn()||!$('#gvf').offsetParent){sf(mine.length?'med':'medf',.45);if(won)later(500,()=>sf('medf',.45))}
+    vib(won?[60,40,60,40,200]:[60]);if(!gvOn()||!$('#gvf').offsetParent){sf(mine.length?'med':'medf',.22);if(won)later(500,()=>sf('medf',.22))}
     $$('.finph-med',s).forEach((e,k)=>later(600+k*450,()=>spk($('.dk',e),14,['#fff','#fff3c4','#ffc42e'])))})}
 $('#finphok').addEventListener('click',()=>{$('#finph').hidden=true});
 
@@ -807,18 +813,25 @@ async function phRelay(img){const kk=LS.get('bt-key',null);if(PHX&&PHX.key)retur
   try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('100f-foto:'+kk.k)),key=await crypto.subtle.importKey('raw',h,'AES-GCM',false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
     const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(img)));let bin='';for(let i=0;i<ct.length;i+=8192)bin+=String.fromCharCode.apply(null,ct.subarray(i,i+8192));
     const b64=btoa(bin),CH=12000,n=Math.ceil(b64.length/CH),id=Date.now().toString(36),iv64=btoa(String.fromCharCode.apply(null,iv));
-    for(let i=0;i<n;i++){psend({t:'wph',id,i,n,iv:iv64,d:b64.slice(i*CH,(i+1)*CH)},1);await new Promise(r=>setTimeout(r,60))}
+    for(let i=0;i<n;i++){psendNet({t:'wph',id,i,n,iv:iv64,d:b64.slice(i*CH,(i+1)*CH)},1);await new Promise(r=>setTimeout(r,60))}
     later(15000,()=>{if($('#finphnote').textContent==='Mandando a la pantalla grande…')$('#finphnote').textContent='No llegó a la pantalla grande. Aquí sí la puedes guardar.'})}
   catch(e){$('#finphnote').textContent='No se pudo mandar a la pantalla grande, pero aquí la puedes guardar.'}}
 async function phRelayX(img){$('#finphnote').textContent='Mandando a la pantalla grande…';try{const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},PHX.key,new TextEncoder().encode(img))),b=nubeB64(ct),iv64=nubeB64(iv),CH=12000,n=Math.ceil(b.length/CH),id=Date.now().toString(36);
-    for(let i=0;i<n;i++){psend({t:'wph',e:'x',id,i,n,iv:iv64,d:b.slice(i*CH,(i+1)*CH)},1);await new Promise(r=>setTimeout(r,60))}
+    for(let i=0;i<n;i++){psendNet({t:'wph',e:'x',id,i,n,iv:iv64,d:b.slice(i*CH,(i+1)*CH)},1);await new Promise(r=>setTimeout(r,60))}
     later(15000,()=>{if($('#finphnote').textContent==='Mandando a la pantalla grande…')$('#finphnote').textContent='No llegó a la pantalla grande. Aquí sí la puedes guardar.'})}catch(e){$('#finphnote').textContent='No se pudo mandar a la pantalla grande, pero aquí la puedes guardar.'}}
+/* mandar la foto: por la conexión directa si está viva, esperando que la pantalla diga que le llegó; si en 4 s no
+   contesta (al abrir la cámara el celular se sale un momento del juego y la conexión directa puede quedar muerta
+   aunque parezca abierta) o si la foto es muy grande para un solo mensaje, va por el servidor */
+let PHW=null;
+function phSend(img){clearTimeout(PHW&&PHW.t);PHW=null;
+  if(dcLive()&&img.length<200000){try{P.dc.send(JSON.stringify({t:'wphoto',img}));$('#finphnote').textContent='Mandando a la pantalla grande…';
+    PHW={img,t:later(4000,()=>{if(PHW&&PHW.img===img){PHW=null;phRelay(img)}})};return}catch(er){}}
+  phRelay(img)}
 $('#finphcam').addEventListener('click',()=>$('#finphf').click());$('#finphre').addEventListener('click',()=>$('#finphf').click());
 $('#finphf').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!FPH)return;
   try{const im=await phLoad(f);const fr=await phFrame(im,FPH);$('#finphimg').src=fr;$('#finphpic').hidden=false;$('#finphcam').hidden=true;
     const small=phScaled(im,640,.72);
-    if(dcOpen(P.dc)){try{P.dc.send(JSON.stringify({t:'wphoto',img:small}));$('#finphnote').textContent='¡Ya sale en la pantalla grande!'}catch(er){phRelay(small)}}
-    else phRelay(small);
+    phSend(small);
     if(!RM())$('#finphpic').animate([{opacity:0,transform:'rotate(-6deg) scale(.8)'},{opacity:1,transform:'rotate(-2deg) scale(1)'}],{duration:420,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'});sf('rec',.7)}
   catch(er){toast('No se pudo abrir esa foto.')}});
 $('#finphsave').addEventListener('click',async()=>{const u=$('#finphimg').src;if(!u)return;

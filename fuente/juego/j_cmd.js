@@ -121,10 +121,10 @@ NH.on.react=(pl,m)=>{const i=m.e|0;if(!(i>=0&&i<REACT.length))return;const now=p
   const e={t:'ev',k:'react',e:i,av:pAv(pl),tm:pl.team,at:now};reactFx(e);NH.P.forEach(p=>{if(!p.local&&p.uid!==pl.uid)nhTo(p,e)})};
 
 /* foto de los ganadores: llega solo por conexión directa y se queda en la memoria (no se guarda) */
-NH.on.wphoto=(pl,m)=>{const img=String(m.img||'');if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img)||img.length>450000)return;if(!R||R.phase!=='end'||!R.fin)return;
+NH.on.wphoto=(pl,m)=>{const img=String(m.img||'');if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img)||img.length>450000)return 'mal';if(!R||R.phase!=='end'||!R.fin)return 'fin';
   if($('#fin').hidden)finShow(R.fin);FINPICF=R.fin;const box=$('#finpic');$('#finpicimg').src=img;$('#finpicby').textContent=`📸 Foto de ${pl.name}`;box.hidden=false;
   if(!RM())box.animate([{opacity:0,transform:'rotate(-14deg) scale(.4)'},{opacity:1,transform:'rotate(4deg) scale(1.06)',offset:.7},{opacity:1,transform:'rotate(3deg) scale(1)'}],{duration:700,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'});
-  sparks(box,30,true);sfr('pts',.7);wphOut(pl,img).catch(()=>{})};
+  sparks(box,30,true);sfr('pts',.7);wphOut(pl,img).catch(()=>{});return 'ok'};
 
 /* foto por el servidor cuando no hay conexión directa: llega en pedazos y cifrada con la clave del QR (el servidor no la puede ver) */
 const WPH={};
@@ -142,5 +142,7 @@ NH.on.wph=async(pl,m)=>{const id=String(m.id||''),n=m.n|0,i=m.i|0;if(!id||n<1||n
   const k=pl.uid+':'+id,b=WPH[k]||(WPH[k]={n,iv:String(m.iv||''),parts:[],got:0,at:Date.now()});if(b.parts[i]==null){b.parts[i]=m.d;b.got++}
   Object.keys(WPH).forEach(x=>{if(Date.now()-WPH[x].at>120000)delete WPH[x]});if(b.got<b.n)return;delete WPH[k];
   try{const raw=Uint8Array.from(atob(b.parts.join('')),c=>c.charCodeAt(0)),iv=Uint8Array.from(atob(b.iv),c=>c.charCodeAt(0));
-    const img=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},m.e==='x'&&pl.phk?pl.phk:await wphKey(),raw));NH.on.wphoto(pl,{t:'wphoto',img});nhTo(pl,{t:'wphok'},1)}
-  catch(e){nhTo(pl,{t:'wphno'},1)}};
+    const img=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},m.e==='x'&&pl.phk?pl.phk:await wphKey(),raw));const r=NH.on.wphoto(pl,{t:'wphoto',img});wphTell(pl,r==='ok'?{t:'wphok'}:{t:'wphno',r})}
+  catch(e){wphTell(pl,{t:'wphno'})}};
+/* si la foto llegó por el servidor, la respuesta también va por el servidor (la conexión directa pudo quedar muerta) */
+function wphTell(pl,m){if(NH.net){try{NH.net.pub(NHtp('p/'+pl.uid),m,1);return}catch(e){}}nhTo(pl,m,1)}
