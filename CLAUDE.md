@@ -357,7 +357,10 @@ Orden:
   círculo (`clip-path`) y en el perfil y el vestidor grandes se le da margen para que no tape el nombre. `taura` revisa
   4 auras (Remontada, Mente de cien, una de rareza e Imparable) en el perfil y el vestidor.
 - **Animación al abrir la app**: muy ligera, de 1 a 2 s como máximo y que no retrase el juego. **Mandar muestra antes.**
-- 📨 **Muestras mandadas (dic 2026), esperando su visto bueno** (están en `fuente/rediseno/`; `?h=video` arma el video):
+- ✅ **Muestras aprobadas (dic 2026)** (vestidor, «Mi tarjeta», logros, entradas y animación al abrir), con un cambio: **en la
+  fila de entradas no se dice qué entrada trae cada quien**. El link nuevo se queda **en pausa hasta nuevo aviso**.
+  Pidió arreglar los animalitos colibrí, guacamaya, iguana, mariposa monarca (daba miedo) y pterodáctilo. La Potranca
+  sale con la siguiente versión. Antes decía: 📨 **Muestras mandadas (dic 2026), esperando su visto bueno** (están en `fuente/rediseno/`; `?h=video` arma el video):
   `vestidor.html` (vestidor con «Lo que traes puesto», categoría abierta, «Ver X por conseguir», «Mi tarjeta» y logros
   compactos con «Cerca de lograrlos»; la tienda casi igual), `entradas.html` (sala de la tele con las entradas por rareza
   y la fila; `?h=tabla` la tabla de qué entrada recibe cada celebración), `abrir.html` (logo de 1.4 s al abrir; se quita
