@@ -129,6 +129,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
    - Una prueba: `CHROME=<ruta de chrome, opcional> python3 fuente/pruebas/tf4.py`. No hace falta ningún PIN: cada prueba
      hace `from pinprueba import PIN,CRE` (PIN y código de prueba) y con eso todos sus navegadores ya traen el cambio.
      Las pruebas nuevas deben empezar igual.
+     Desde la v75 el celular tiene la animación al abrir (1.4 s): si una prueba depende de que los celulares se unan
+     rápido, que la tele «toque» primero (`await g.dispatch_event('body','pointerdown')`) para quitar el aviso del sonido.
      Falla si imprime `NO PASÓ`, `MAL`, `Traceback` o `errores [...]` con algo dentro.
    - Todas (~60 min): `fuente/pruebas/correr_todas.sh`.
    - Las de servidor propio (`tacc`, `tcf`, `tcf2`, `trar`, `tgrp`, `tresc`, `tpin`), con datos limpios:
@@ -310,7 +312,7 @@ Orden:
   travieso): pelo gris plateado con manchitas, orejas de caballo, ojos turquesa, expresión normal y tranquila
   (ojos almendrados medianos que miran al frente, media sonrisa segura; no le gustaron la cara pícara con curita,
   la muy kawaii ni la que se veía bizca), camiseta azul con el «1». Opciones A «pelo esponjado» y B «melena
-  ondulada». ✅ **Escogió la B «melena ondulada»** (dic 2026): ya está en el juego en la rama de trabajo (`AV1.potra` en `avatars.js`; pruebas `tani`, `tcos`, `trace` bien), falta publicarla.
+  ondulada». ✅ **Escogió la B «melena ondulada»** (dic 2026): publicada en la v75 (`AV1.potra` en `avatars.js`; pruebas `tani`, `tcos`, `trace`).
 
 ### Entrega 1: arreglos y sistemas
 - **Fotos del final**: el dueño no puede subirlas cuando está en el mismo internet donde se creó la sala (las de los demás

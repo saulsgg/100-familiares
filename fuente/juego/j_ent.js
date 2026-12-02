@@ -8,13 +8,13 @@
      misma gente no hay. Nunca con una partida en curso o guardada (retomar tras una desconexión no cuenta como nueva).
    - j-entd = {c, at, u}: a quién ya se le hizo en esta sala desde la última partida (para que no se repita si se
      desconecta un rato o se recarga la tele). Se vacía al empezar cada partida. */
-const ENTQ={q:[],busy:false,st:{},gen:0};
-const ENT_H=3*3600e3;
+/* var (no const): la sala se puede dibujar antes de que se lea este archivo (con const sería error de TDZ) */
+var ENTQ={q:[],busy:false,st:{},gen:0},ENT_H=3*3600e3;
 function entDone(){const c=NH.code||'',d=LSx.get('j-entd',null);return d&&d.c===c&&Date.now()-(+d.at||0)<ENT_H?d:{c,at:Date.now(),u:[]}}
 function entOk(p){const r=LSx.get('j-entr',null);if(!r||r.c!==(NH.code||''))return true;if(Date.now()-(+r.at||0)>ENT_H)return true;return (r.u||[]).indexOf(p.uid)<0}
-function entCls(p){const s=ENTQ.st[p.uid];return s==='wait'?'ent-wait':s==='hide'?'ent-hide':s==='play'?'ent-play':''}
+function entCls(p){if(!ENTQ)return'';const s=ENTQ.st[p.uid];return s==='wait'?'ent-wait':s==='hide'?'ent-hide':s==='play'?'ent-play':''}
 function entLive(){return !!R&&R.phase!=='end'||(!R&&typeof hasSaved==='function'&&hasSaved())}
-function entScan(){if($('#lobby').hidden||$('#tab-eq').hidden||!NH.code||entLive())return;
+function entScan(){if(!ENTQ||$('#lobby').hidden||$('#tab-eq').hidden||!NH.code||entLive())return;
   const d=entDone();let ch=false;
   nhPlayers().filter(p=>p.team>=0).forEach(p=>{if(d.u.indexOf(p.uid)>=0)return;const ce=p.eq&&p.eq.ce,t=ce?ENT.tier(ce):-1;
     /* sin entrada no se apunta: si se la pone ya estando en la sala, le sale */

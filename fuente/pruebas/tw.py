@@ -21,7 +21,7 @@ async def main():
         errs=[]
         for modo in ['celulares','pantalla']:
             hc=await b.new_context(viewport={'width':1100,'height':800}); g=await hc.new_page(); g.on('pageerror',lambda e:errs.append('tele '+str(e)))
-            await g.goto(f'http://127.0.0.1:8790/juego.html?modo={modo}&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000); link=await g.text_content('#qrlink')
+            await g.goto(f'http://127.0.0.1:8790/juego.html?modo={modo}&nueva=1'); await g.dispatch_event('body','pointerdown'); await until(g,'__j.NH.net&&__j.NH.net.up',10000); link=await g.text_content('#qrlink')
             P={}
             for n,t in [('Ana',0),('Beto',1)]:
                 c=await b.new_context(viewport={'width':390,'height':844},has_touch=True); pg=await c.new_page(); pg.on('pageerror',lambda e,n=n:errs.append(n+' '+str(e)))

@@ -12,7 +12,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(**CHROME,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
         hc=await b.new_context(viewport={'width':1280,'height':720}); g=await hc.new_page(); errs=[]; g.on('pageerror',lambda e:errs.append(str(e)))
-        await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000); link=await g.text_content('#qrlink')
+        await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1'); await g.dispatch_event('body','pointerdown'); await until(g,'__j.NH.net&&__j.NH.net.up',10000); link=await g.text_content('#qrlink')
         await g.evaluate('__j.CFG.wheel=0;__j.CFG.flash=0'); P={};C={}
         for n,t in [('Ana',0),('Beto',0),('Caro',1)]:
             c=await b.new_context(viewport={'width':390,'height':844},has_touch=True); pg=await c.new_page()
