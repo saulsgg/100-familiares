@@ -309,7 +309,7 @@ Orden:
   travieso): pelo gris plateado con manchitas, orejas de caballo, ojos turquesa, expresión normal y tranquila
   (ojos almendrados medianos que miran al frente, media sonrisa segura; no le gustaron la cara pícara con curita,
   la muy kawaii ni la que se veía bizca), camiseta azul con el «1». Opciones A «pelo esponjado» y B «melena
-  ondulada».
+  ondulada». ✅ **Escogió la B «melena ondulada»** (dic 2026): ponerla en el juego como el dibujo de `potranca` en `AV1`.
 
 ### Entrega 1: arreglos y sistemas
 - **Fotos del final**: el dueño no puede subirlas cuando está en el mismo internet donde se creó la sala (las de los demás
