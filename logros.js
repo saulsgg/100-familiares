@@ -140,7 +140,32 @@ const auraCls=a=>typeof a==='string'?(a===CRE.a?' aura aus-creador':lgAu(a)?' au
 /* lo que un jugador trae puesto, ya revisado (para que nadie mande cosas raras) */
 function eqClean(e){e=e&&typeof e==='object'?e:{};const S=(k,v)=>typeof v==='string'&&shopIt(k,v)?v:'';
   return{t:LGM[e.t]||TPTIT[e.t]||S('ti',e.t)?e.t:'',a:Number.isInteger(e.a)&&e.a>=0&&e.a<RAR.length?e.a:S('au',e.a)||(e.a===CRE.a||lgAu(e.a)?e.a:-1),h:HORSES.some(x=>x.id===e.h)?e.h:S('hz',e.h)||(e.h===CRE.h?CRE.h:''),w:WRITES.some(x=>x.id===e.w)?e.w:S('wr',e.w)||(e.w===CRE.w||lgW(e.w)?e.w:''),
-    sk:S('sk',e.sk),ac:S('ac',e.ac),fo:S('fo',e.fo)||(e.fo===CRE.fo?CRE.fo:''),bu:S('bu',e.bu)||(e.bu===CRE.bu||lgB(e.bu)?e.bu:''),ce:S('ce',e.ce)||(e.ce===CRE.ce?CRE.ce:'')}}
+    sk:S('sk',e.sk),ac:S('ac',e.ac),fo:S('fo',e.fo)||(e.fo===CRE.fo?CRE.fo:''),bu:S('bu',e.bu)||(e.bu===CRE.bu||lgB(e.bu)?e.bu:''),ce:S('ce',e.ce)||(e.ce===CRE.ce?CRE.ce:''),md:mdClean(e.md)}}
+/* ===================== «MI TARJETA» (v75): 2 datos que salen en la presentación de los equipos =====================
+   g 0: gratis · g 1: se abre con el logro lg · g 2: se compra ahí mismo (p fichas; queda en PF.own['td:'+k]).
+   v(p): el valor con el perfil p. Se guardan en eq.md como «k1,k2» (el más viejo primero). */
+const MDAT=[
+  {k:'games',g:0,e:'🎮',n:'Partidas jugadas',v:p=>p.c.games||0},
+  {k:'wins',g:0,e:'🏆',n:'Partidas ganadas',v:p=>p.c.wins||0},
+  {k:'bz',g:0,e:'🔔',n:'Botones ganados',v:p=>p.c.bz||0},
+  {k:'hits',g:0,e:'🎯',n:'Respuestas atinadas',v:p=>p.c.hits||0},
+  {k:'streak',g:1,lg:'ganador',e:'🔥',n:'Racha más larga',v:p=>p.c.streakMax||0},
+  {k:'ones',g:1,lg:'cuates',e:'⭐',n:'Veces que atinó la #1',v:p=>p.c.ones||0},
+  {k:'steals',g:1,lg:'ladron',e:'🕵️',n:'Robos hechos',v:p=>p.c.steals||0},
+  {k:'best',g:1,lg:'veloz',e:'⚡',n:'Mejor tiempo en el botón',v:p=>p.best!=null&&p.best>0?(p.best/1000).toFixed(2)+' s':'—'},
+  {k:'robo',g:2,p:700,e:'💰',n:'Robo más grande',v:p=>p.c.roboMax||0},
+  {k:'podio',g:2,p:1200,e:'🏅',n:'Veces en el podio',v:p=>Object.values(p.tp||{}).filter(x=>x>=1&&x<=3).length},
+  {k:'raro',g:2,p:1200,e:'💎',n:'Logro más raro',v:p=>{const k=lgRarest(p);return k?LGM[k].n:'—'}}];
+const MDM={};MDAT.forEach(x=>MDM[x.k]=x);
+const MDDEF='wins,bz';
+function mdClean(v){const L=String(v||'').split(',').filter((k,i,a)=>MDM[k]&&a.indexOf(k)===i).slice(-2);return L.join(',')}
+/* el logro más raro que tiene el perfil (por la rareza con la que lo sacó; empate: el que va más abajo en la lista) */
+function lgRarest(p){let b=null,br=-1;Object.keys((p&&p.ach)||{}).forEach(k=>{if(!LGM[k])return;const r=lgKept(p,k);if(r>br||(r===br&&LOGROS.indexOf(LGM[k])>LOGROS.indexOf(LGM[b]))){b=k;br=r}});return b}
+/* ¿ya puede usar ese dato? own(k,id) es la función de la tienda del celular */
+function mdOk(p,x,own){return !x?false:x.g===0?true:x.g===1?!!(p.ach&&p.ach[x.lg]):!!(own&&own('td',x.k))}
+/* los 2 datos de la tarjeta con su valor (para mandarlos a la tele) */
+function mdCard(p,own){const s=mdClean((p.eq&&p.eq.md)||MDDEF)||MDDEF;let L=s.split(',').filter(k=>mdOk(p,MDM[k],own));
+  MDDEF.split(',').forEach(k=>{if(L.length<2&&!L.includes(k))L.push(k)});return L.slice(0,2).map(k=>{const x=MDM[k];let v='';try{v=x.v(p)}catch(e){}return{k,e:x.e,n:x.n,v:String(v)}})}
 /* identificador corto y estable de cada pregunta (para recordar cuáles ya vio cada celular) */
 function qid(q){const s=String(q||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
 /* títulos con efecto desde legendario (más raro = más efecto; ver cmd.css) */

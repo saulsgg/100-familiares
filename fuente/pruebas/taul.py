@@ -16,7 +16,7 @@ async def main():
         await A.add_init_script("if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('bt-prof',JSON.stringify({wel:1,coin:10,ach:{gemelos:1,rayo:1,novato:1}}))}")
         await A.goto('http://127.0.0.1:8790/index.html'); await A.wait_for_timeout(800); await A.click('#v-home [data-prof]'); await A.wait_for_timeout(300); await A.click('[data-ptab=v]')
         chips=await A.evaluate('[...document.querySelectorAll("#profeq [data-g=a]")].map(x=>x.dataset.v)'); print('auras:',chips)
-        await A.click('#profeq [data-g="a"][data-v="lg_gemelos"]'); await A.wait_for_timeout(300)
+        await A.evaluate("document.querySelector('#vslots [data-vcat=a]').click()"); await A.click('#profeq [data-g="a"][data-v="lg_gemelos"]'); await A.wait_for_timeout(300)
         print('puesta:',await A.evaluate('__shop.PF.eq.a'),'| avatar del perfil:',await A.evaluate('document.querySelector("#profav").className'))
         await A.screenshot(path='aul_prof.png')
         hc=await b.new_context(viewport={'width':1280,'height':720}); g=await hc.new_page(); g.on('pageerror',lambda e:errs.append('tele '+str(e)))

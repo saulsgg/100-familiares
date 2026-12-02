@@ -910,11 +910,13 @@ function unlHide(){const box=$('#unl');if(box.hidden)return;clearTimeout(box._t)
 $('#unl').addEventListener('click',unlHide);
 /* ===== hoja "Mi perfil" ===== */
 function profOpen(tab){profDraw();ptabSet(tab==='v'||tab==='l'?tab:'p');$('#prof').hidden=false;if(!RM())$('.prof-in').animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1)'})}
+let VCAT='',VLK=false,VOWN={},LGF='near';
 function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=!PF.cre;if(PF.cre)creRes()}}const c=PF.c,got=Object.keys(PF.ach).filter(k=>LGM[k]),rm=pfRmax();
   $('#profav').innerHTML=avSVG(myAvF());$('#profav').className='prof-av'+auraCls(PF.eq.a);$('#proft').textContent=PF.nm||'Tú';$('#nmchg').textContent=PF.nm?`✏️ Cambiar mi nombre · ${NMPRICE} 🪙`:'✏️ Ponerme nombre (gratis)';$('#proftt').textContent=PF.eq.t?'«'+lgTitle(PF.eq.t)+'»':'Sin título';$('#proftt').className=PF.eq.t?titCls(PF.eq.t).trim():'';
   const st=[['🎮','Partidas',c.games||0],['🏆','Ganadas',c.wins||0],['🔔','Botones ganados',c.bz||0],['🎯','Atinadas',c.hits||0],['⭐','La #1',c.ones||0],['🕵️','Robos',c.steals||0],['⚡','Mejor tiempo',PF.best!=null?(PF.best/1000).toFixed(2)+' s':'—'],['🔥','Racha',(c.streak||0)+' (máx. '+(c.streakMax||0)+')']];
   $('#profst').innerHTML=st.map(([i,n,v])=>`<div><span>${i}</span><b>${esc(String(v))}</b><small>${n}</small></div>`).join('');
-  const chip=(g,v,lab,on,col)=>`<button type="button" class="prof-chip${on?' on':''}" data-g="${g}" data-v="${esc(String(v))}" aria-pressed="${on}"${col?` style="--rc:${col}"`:''}>${lab}</button>`;
+  const OWN={},CUR={},LK={},txt=h=>String(h).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+  const chip=(g,v,lab,on,col)=>{if(v!==''&&v!==-1&&v!=='-1')(OWN[g]=OWN[g]||[]).push(String(v));if(on)CUR[g]=lab;return `<button type="button" class="prof-chip${on?' on':''}" data-g="${g}" data-v="${esc(String(v))}" aria-pressed="${on}"${col?` style="--rc:${col}"`:''}>${lab}</button>`};
   const mine=k=>SHOP.filter(x=>x.k===k&&own(k,x.id)).sort((a,b)=>b.r-a.r),sc=x=>RAR[x.r].c,camp=Object.values(PF.tp).includes(1);
   const tit=chip('t','','Ninguno',!PF.eq.t)+(PF.cre?chip('t','tp_creador','👑 El Creador',PF.eq.t==='tp_creador','#ffd23f'):'')+(camp?chip('t','tp_campeon','👑 Campeón de temporada',PF.eq.t==='tp_campeon','#ffd23f'):'')+mine('ti').map(x=>chip('t',x.id,'🛒 '+esc(x.n),PF.eq.t===x.id,sc(x))).join('')+got.sort((a,b)=>lgKept(PF,b)-lgKept(PF,a)).map(k=>chip('t',k,esc(LGM[k].n),PF.eq.t===k,RAR[lgKept(PF,k)].c)).join('');
   const lgc=(g,pre)=>got.filter(k=>lgKept(PF,k)>=4&&LGAU[k]).sort((a,b)=>lgKept(PF,b)-lgKept(PF,a)).map(k=>chip(g,pre+k,`${LGAU[k].e} ${esc(LGM[k].n)}`,PF.eq[g]===pre+k,RAR[lgKept(PF,k)].c)).join('');
@@ -924,22 +926,25 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
   const org=g=>{const t=cosOrigin(g,PF.eq[g],PF);return t?`<p class="prof-org">${esc(t)}</p>`:''};
   const pv=(k,id)=>{try{const s=k==='sk'?avJoin(P.av,id):k==='ac'?avJoin(P.av,'',id):k==='fo'?avJoin(P.av,'','',id):'';return s?`<i class="pv">${avSVG(s)}</i>`:''}catch(e){return''}};
   /* lo que te falta sale con candado y dice de dónde sale (tocarlo lo explica) */
-  const lk=(lab,why,prev)=>`<button type="button" class="prof-chip lk" data-lk="${esc(why||'')}" title="${esc(why||'')}">${prev||''}<span>🔒 ${lab}</span></button>`;
+  const lk=(g,lab,why,prev)=>{(LK[g]=LK[g]||[]).push({w:String(why||''),h:`<button type="button" class="prof-chip lk vc-lr" data-lk="${esc(why||'')}">${prev||''}<span><b>🔒 ${lab}</b><small>${esc(why||'Todavía no lo tienes')}</small></span></button>`});return''};
   const nmx=x=>esc(x.n.replace(/^(Piel|Fondo|Burbuja|Celebración:?|Aura) (de )?/i,'').replace(/^./,c=>c.toUpperCase()));
-  const lockShop=(k,g,T)=>SHOP.filter(x=>x.k===k&&!own(k,x.id)&&(!x.ns||x.tp||x.lg)).sort((a,b)=>a.r-b.r).map(x=>lk((k==='au'?`<i class="prof-dot${auraCls(x.id)}"></i>`:'')+nmx(x),cosOrigin(g,x.id,PF),T?pv(k,x.id):'')).join('');
+  const lockShop=(k,g,T)=>SHOP.filter(x=>x.k===k&&!own(k,x.id)&&(!x.ns||x.tp||x.lg)).sort((a,b)=>a.r-b.r).map(x=>lk(g,(k==='au'?`<i class="prof-dot${auraCls(x.id)}"></i>`:'')+nmx(x),cosOrigin(g,x.id,PF),T?pv(k,x.id):'')).join('');
   const tpNote=k=>{const L=SHOP.filter(x=>x.k===k&&x.tp&&!own(k,x.id));return L.length?`<p class="prof-org lkn">🔒 ${L.map(x=>esc(x.n)).join(' · ')}: 👑 premio de la temporada del mes (set «${esc(TPSET.n)}»). El 1° lugar se lleva el set completo; el 2°, las letras; el 3°, la burbuja.</p>`:''};
-  const box=(cat,lab,T,inner,after)=>`<div data-cat="${cat}"><small>${lab}</small><div class="prof-chips${T?' tiles':''}">${inner}</div>${after||''}</div>`;
+  const lkG=L=>[['🏅','🏅 De logros'],['🛒','🛒 De la tienda (cambia cada día)'],['👑','👑 De temporada y especiales'],['','🎁 Otros']].map(([e,h])=>{const I=L.filter(x=>e?x.w.startsWith(e):!/^(🏅|🛒|👑)/.test(x.w));return I.length?`<h5>${h}</h5>`+I.map(x=>x.h).join(''):''}).join('');
+  const box=(cat,lab,T,inner,after)=>{const L=LK[cat]||[],n=(OWN[cat]||[]).length,o=VLK&&VCAT===cat;
+    return `<div data-cat="${cat}"${VCAT===cat?'':' hidden'}><div class="vc-hd"><button type="button" class="vc-bk" data-vback aria-label="Volver a lo que traes puesto">‹</button><h4>${lab}</h4><span>Tienes ${n} de ${n+L.length}</span></div><small>Lo que tienes</small><div class="prof-chips${T?' tiles':''}">${inner}</div>${after||''}`+
+      (L.length?`<button type="button" class="vc-more${o?' open':''}" data-vmore aria-expanded="${o}">🔒 ${o?'Ocultar':'Ver'} ${L.length} por conseguir ${o?'▴':'▾'}</button><div class="vc-lk"${o?'':' hidden'}>${lkG(L)}</div>`:'')+'</div>'};
   const grp=(k,g,lab,none,ex,more)=>{more=more||'';const L=mine(k),E=(PF.cre&&ex?chip(g,ex[0],ex[1],PF.eq[g]===ex[0],'#ffd23f'):'')+more,T=/^(sk|ac|fo)$/.test(k);
     return box(g,lab,T,chip(g,'',pv(k,'')+none,!PF.eq[g])+E+L.map(x=>chip(g,x.id,pv(k,x.id)+nmx(x),PF.eq[g]===x.id,sc(x))).join('')+lockShop(k,g,T),org(g)+tpNote(k))};
   /* animalitos: los que puedes usar y, con candado, los de la tienda y los de logros (los secretos siguen escondidos) */
   const avOk=a=>a.lg?!!PF.ach[a.lg]:a.shop?own('av',a.id):true,avs=AVS3.filter(a=>!a.secret||avSecretOn()||P.av===a.id||(a.lg&&PF.ach[a.lg]));
   const avWhy=a=>a.lg&&LGM[a.lg]?`🏅 Animalito del logro «${LGM[a.lg].n}» (${RAR[lgR(a.lg)].n}): ${LGM[a.lg].d}`:cosOrigin('av',a.id,PF);
-  const ani=avs.filter(avOk).map(a=>chip('av',a.id,`<i class="pv">${avSVG(a.id)}</i>${esc(a.n)}`,P.av===a.id)).join('')+avs.filter(a=>!avOk(a)).map(a=>lk(esc(a.n),avWhy(a),`<i class="pv">${avSVG(a.id)}</i>`)).join('');
+  const ani=avs.filter(avOk).map(a=>chip('av',a.id,`<i class="pv">${avSVG(a.id)}</i>${esc(a.n)}`,P.av===a.id)).join('')+avs.filter(a=>!avOk(a)).map(a=>lk('av',esc(a.n),avWhy(a),`<i class="pv">${avSVG(a.id)}</i>`)).join('');
   const orgAv=(a=>{const t=a&&(a.lg||a.shop)?avWhy(a):'';return t?`<p class="prof-org">${esc(t)}</p>`:''})(AVM[P.av]);
-  const titLk=(camp?'':lk('👑 Campeón de temporada',cosOrigin('t','tp_campeon',PF)))+SHOP.filter(x=>x.k==='ti'&&!own('ti',x.id)&&!x.ns).sort((a,b)=>a.r-b.r).map(x=>lk('🛒 '+esc(x.n),cosOrigin('t',x.id,PF))).join('');
-  const aurLk=lockShop('au','a',false)+RAR.map((R0,i)=>pfHasR(i)?'':lk(`<i class="prof-dot${auraCls(i)}"></i>${R0.n}`,cosOrigin('a',i,PF))).join('');
-  const horLk=HORSES.map(h=>(h.lg?PF.ach[h.lg]:h.r<0||pfHasR(h.r))?'':lk(esc(h.n),cosOrigin('h',h.id,PF))).join('')+lockShop('hz','h',false);
-  const wriLk=WRITES.map(w=>w.r<0||pfHasR(w.r)?'':lk(esc(w.n),cosOrigin('w',w.id,PF))).join('')+lockShop('wr','w',false);
+  const titLk=(camp?'':lk('t','👑 Campeón de temporada',cosOrigin('t','tp_campeon',PF)))+SHOP.filter(x=>x.k==='ti'&&!own('ti',x.id)&&!x.ns).sort((a,b)=>a.r-b.r).map(x=>lk('t','🛒 '+esc(x.n),cosOrigin('t',x.id,PF))).join('');
+  const aurLk=lockShop('au','a',false)+RAR.map((R0,i)=>pfHasR(i)?'':lk('a',`<i class="prof-dot${auraCls(i)}"></i>${R0.n}`,cosOrigin('a',i,PF))).join('');
+  const horLk=HORSES.map(h=>(h.lg?PF.ach[h.lg]:h.r<0||pfHasR(h.r))?'':lk('h',esc(h.n),cosOrigin('h',h.id,PF))).join('')+lockShop('hz','h',false);
+  const wriLk=WRITES.map(w=>w.r<0||pfHasR(w.r)?'':lk('w',esc(w.n),cosOrigin('w',w.id,PF))).join('')+lockShop('wr','w',false);
   $('#profeq').innerHTML=box('av','Animalito',1,ani,orgAv)+
     box('t','Título',0,tit+titLk,org('t')+'<em>🏅 Cada logro que sacas te da su título</em>')+
     box('a','Aura',0,aur+aurLk,org('a')+tpNote('au')+'<em>🏅 Los logros legendarios o mejores traen su propia aura</em>')+
@@ -947,9 +952,66 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
     box('h','Caballo de carrera',0,hor+horLk,org('h'))+
     box('w','Letras de tus respuestas',0,wri+wriLk,(PF.eq.w?`<div class="prof-wrp">${wrPrev(PF.eq.w)}</div>`:'')+org('w')+tpNote('wr'))+
     grp('bu','bu','Burbuja del chat','Normal',['bu_creador','👑 Del creador'],lgc('bu','bu_lg'))+grp('ce','ce','Celebración al ganar el botón','Ninguna',['ce_creador','👑 Del creador']);
-  $('#profn').textContent=`${got.length} de ${LOGROS.length}`;
-  $('#proflg').innerHTML=(PF.cre?'<div class="prof-rg prof-cre" style="--rc:#ffd23f"><h4>Creador</h4><div class="prof-lg ok"><span class="prof-li">👑</span><div><b class="tit-cre">El Creador</b><small>Hiciste este juego (con ayuda de Claude). Solo existe uno.</small></div></div></div>':'')+RAR.map((R0,i)=>{const L=LOGROS.filter(l=>lgR(l.id)===i);if(!L.length)return'';return `<div class="prof-rg" style="--rc:${R0.c}"><h4>${R0.n} <span class="prof-rgn">${L.length}</span></h4>`+L.map(l=>{const ok=!!PF.ach[l.id],sec=i===6&&!ok,v=lgVal(PF,l),kr=ok?lgKept(PF,l.id):i;
-    return `<div class="prof-lg${ok?' ok':''}${sec?' sec':''}"><span class="prof-li">${ok?UNIC[kr]:sec?'❔':'🔒'}</span><div><b>${sec?'???':esc(l.n)}</b><small>${sec?'Es secreto: descúbrelo jugando':esc(l.d)}</small>${ok&&kr>i?`<small class="prof-kept">⭐ Lo sacaste cuando era ${RAR[kr].n}: te quedas con lo de esa rareza</small>`:''}${ok&&l.hi?`<small class="prof-hi">📜 ${esc(l.hi)}</small>`:''}${l.pasos?lgPasos(l,ok?l.pasos.length:Math.min(l.pasos.length,v)):''}${sec?'':`<small class="prof-gv">🎁 ${esc(lgGives(l,kr))}</small>`}${!ok&&!sec&&l.goal>1?`<i class="prof-pg"><i style="width:${Math.min(100,Math.round(v/l.goal*100))}%"></i></i><small>${Math.min(v,l.goal)} de ${l.goal}</small>`:''}</div></div>`}).join('')+'</div>'}).join('');profExtra()}
+  VOWN=OWN;vSlots(OWN,CUR);mdDraw();lgDraw();profExtra()}
+/* ===================== VESTIDOR (v75): «Lo que traes puesto» en casillas; al tocar una se abre solo esa categoría =====================
+   El número rosa de cada casilla cuenta lo que tienes y todavía no has visto ahí (se guarda en este aparato: bt-vseen). */
+const VNM={av:'Animalito',t:'Título',a:'Aura',sk:'Piel',ac:'Accesorio',fo:'Fondo',h:'Caballo',w:'Letras',bu:'Burbuja',ce:'Celebración'};
+function vSeen(OWN){let s=LS.get('bt-vseen',null);if(!s||typeof s!=='object'){s={};Object.keys(OWN).forEach(g=>s[g]=OWN[g].slice());LS.set('bt-vseen',s)}return s}
+function vSlots(OWN,CUR){const sl=$('#vslots');if(!sl)return;const seen=vSeen(OWN),av=P.av,eq=PF.eq;let any=0;
+  const one=(s,c)=>{try{return `<i class="vsl-av${c||''}">${avSVG(s)}</i>`}catch(e){return''}};
+  const IC={av:one(av),t:`<span class="vsl-tt${eq.t?titCls(eq.t):''}">${eq.t?esc(lgTitle(eq.t)):'—'}</span>`,a:`<i class="prof-dot${auraCls(eq.a)}"></i>`,
+    sk:one(avJoin(av,eq.sk)),ac:one(avJoin(av,'',eq.ac)),fo:one(avJoin(av,'','',eq.fo)),h:(()=>{try{return `<i class="vsl-hz">${horseSVG(0,eq.h||'',1)}</i>`}catch(e){return'🐴'}})(),
+    w:`<span class="vsl-wr">Aa</span>`,bu:eq.bu?`<span class="vsl-bu shop-bu bu-${esc(String(eq.bu).replace(/^bu_/,''))}"><p>…</p></span>`:'<span class="vsl-bu"><p>…</p></span>',ce:'<span class="vsl-e">✨</span>'};
+  const card=mdCard(PF,own);
+  sl.innerHTML=`<p class="vsl-lab">Lo que traes puesto <b>Toca una para cambiarla</b></p><div class="vsl-g">`+Object.keys(VNM).map(g=>{const nw=(OWN[g]||[]).filter(v=>!(seen[g]||[]).includes(v)).length;if(nw)any=1;
+    return `<button type="button" class="vsl" data-vcat="${g}">${nw?`<span class="vsl-nw">+${nw}</span>`:''}<i class="vsl-ic">${IC[g]}</i><b>${VNM[g]}</b><small>${esc(txtOf(CUR[g])||'—')}</small></button>`}).join('')+
+    `<button type="button" class="vsl wide" data-vcat="md"><i class="vsl-ic">🪪</i><span><b>Mi tarjeta</b><small>${esc(card.map(x=>x.e+' '+x.v).join(' · '))}</small></span></button></div>`+(any?'<p class="vsl-tip">💡 El número rosa dice cuántas cosas nuevas tienes en esa casilla.</p>':'');
+  sl.hidden=!!VCAT}
+const txtOf=h=>String(h||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+function vOpen(g){VCAT=g;VLK=false;if(g&&VOWN[g]){const s=LS.get('bt-vseen',{})||{};s[g]=VOWN[g].slice();LS.set('bt-vseen',s)}profDraw();
+  const pi=$('#prof .prof-in');if(pi)pi.scrollTop=0}
+/* ===================== MI TARJETA (v75): 2 datos para la presentación de los equipos =====================
+   Gratis, por logro o de tienda (se compran aquí mismo con dos toques). Un tercer dato cambia al más viejo. */
+function mdDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-cat=md]');if(!d){d=document.createElement('div');d.dataset.cat='md';eqv.appendChild(d)}
+  d.hidden=VCAT!=='md';const card=mdCard(PF,own),ks=card.map(x=>x.k);
+  d.innerHTML=`<div class="vc-hd"><button type="button" class="vc-bk" data-vback aria-label="Volver a lo que traes puesto">‹</button><h4>Mi tarjeta</h4><span>Escoge 2 datos</span></div><p class="md-s">Así sales en la presentación de los equipos</p>
+    <div class="md-card"><div><i class="md-av${auraCls(PF.eq.a)}">${avSVG(myAvF())}</i><b>${esc(PF.nm||P.name||'Tú')}</b><small class="${PF.eq.t?titCls(PF.eq.t).trim():''}">${PF.eq.t?'«'+esc(lgTitle(PF.eq.t))+'»':''}</small>
+    <div class="md-ds">${card.map(x=>`<div><b>${esc(x.v)}</b><small>${x.e} ${esc(x.n)}</small></div>`).join('')}</div></div></div>
+    <div class="md-ops">${[['Gratis para todos',0],['Por logro',1],['De la tienda (los más difíciles)',2]].map(([h,g])=>`<small class="md-og">${h}</small>`+MDAT.filter(x=>x.g===g).map(x=>{const ok=mdOk(PF,x,own),on=ok&&ks.includes(x.k);let v='';try{v=x.v(PF)}catch(e){}
+      return `<button type="button" class="md-op${on?' on':''}${ok?'':' lock'}" data-md="${x.k}" aria-pressed="${on}"><span class="e">${x.e}</span><span class="t">${esc(x.n)}${ok?'':`<small>${x.g===1?'🔒 Logro «'+esc(LGM[x.lg].n)+'»':`<i class="md-buy">🪙 ${x.p}</i>`}</small>`}</span>${ok?`<em>${esc(String(v))}</em>`:''}</button>`}).join('')).join('')}</div>`}
+function mdTap(b){const x=MDM[b.dataset.md];if(!x)return;
+  if(!mdOk(PF,x,own)){if(x.g===1){const l=LGM[x.lg];toast(`🔒 Se abre con el logro «${l.n}»: ${l.d}`);vib(20);return}
+    if((PF.coin||0)<x.p){toast(`Te faltan ${x.p-(PF.coin||0)} 🪙 para «${x.n}»`);vib(20);return}
+    if(b.dataset.cf!=='1'){b.dataset.cf='1';const t=b.querySelector('.md-buy');if(t)t.textContent=`¿Comprar por ${x.p} 🪙? Toca otra vez`;return}
+    PF.coin-=x.p;PF.own['td:'+x.k]=1;try{coinDraw()}catch(e){}sf('rec',.8);vib([30,30,60])}
+  const cur=mdCard(PF,own).map(y=>y.k);if(!cur.includes(x.k)){PF.eq.md=cur.concat(x.k).slice(-2).join(',');PF.eq=eqClean(PF.eq);tick()}
+  pfSave();profDraw();try{drawMe()}catch(e){}if(MODE==='play')meSend()}
+/* ===================== LOGROS COMPACTOS (v75) =====================
+   Arriba los que tienes cerca de lograr; abajo por rareza (se abren al tocar). Al tocar un logro sale qué da. */
+function lgDraw(){const box=$('#proflg');if(!box)return;const got=Object.keys(PF.ach).filter(k=>LGM[k]);
+  const pc=LOGROS.length?Math.round(got.length/LOGROS.length*100):0,rr=lgRarest(PF);
+  $('#profn').textContent=got.length;$('#lgring').style.setProperty('--p',pc+'%');$('#lgsumt').textContent=`${got.length} de ${LOGROS.length} logros`;
+  $('#lgsums').textContent=`Te faltan ${LOGROS.length-got.length}`+(rr?` · el más raro: ${UNIC[lgKept(PF,rr)]} ${LGM[rr].n}`:'');
+  $$('#lgf [data-lf]').forEach(x=>x.classList.toggle('on',x.dataset.lf===LGF));box.dataset.f=LGF;
+  const row=l=>{const i=lgR(l.id),ok=!!PF.ach[l.id],sec=i===6&&!ok,v=lgVal(PF,l),kr=ok?lgKept(PF,l.id):i,pg=!ok&&!sec&&l.goal>1;
+    return `<div class="prof-lg${ok?' ok':''}${sec?' sec':''}" data-lg="${l.id}" style="--rc:${RAR[kr].c}"><span class="prof-li">${ok?UNIC[kr]:sec?'❔':'🔒'}</span><div><b>${sec?'???':esc(l.n)}<small class="lgc-r">${RAR[i].n}</small></b>`+
+      (pg?`<i class="prof-pg"><i style="width:${Math.min(100,Math.round(v/l.goal*100))}%"></i></i>`:'')+
+      `<small>${sec?'Es secreto: descúbrelo jugando':esc(l.d)}${pg?` · ${Math.min(v,l.goal)} de ${l.goal}`:''}</small>${ok&&l.hi?`<small class="prof-hi">📜 ${esc(l.hi)}</small>`:''}${l.pasos?lgPasos(l,ok?l.pasos.length:Math.min(l.pasos.length,v)):''}`+
+      `<div class="lgc-x">${ok&&kr>i?`<small class="prof-kept">⭐ Lo sacaste cuando era ${RAR[kr].n}: te quedas con lo de esa rareza</small>`:''}${sec?'':`<small class="prof-gv">🎁 ${esc(lgGives(l,kr))}</small>`}</div></div></div>`};
+  const near=LOGROS.filter(l=>!PF.ach[l.id]&&lgR(l.id)<6&&l.goal>1).map(l=>[l,lgVal(PF,l)/l.goal]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+  if(near.length<4)LOGROS.filter(l=>!PF.ach[l.id]&&lgR(l.id)<6&&!near.includes(l)).sort((a,b)=>lgR(a.id)-lgR(b.id)).slice(0,4-near.length).forEach(l=>near.push(l));
+  const grp=(i,f,open)=>{const L=LOGROS.filter(l=>lgR(l.id)===i&&f(l));if(!L.length)return'';const n=LOGROS.filter(l=>lgR(l.id)===i&&PF.ach[l.id]).length,t=LOGROS.filter(l=>lgR(l.id)===i).length;
+    return `<details class="prof-rg" style="--rc:${RAR[i].c}"${open?' open':''}><summary><h4>${RAR[i].n} <span class="prof-rgn">${n} de ${t}</span></h4></summary>${L.map(row).join('')}</details>`};
+  const cre=PF.cre?'<div class="prof-rg prof-cre" style="--rc:#ffd23f"><h4>Creador</h4><div class="prof-lg ok"><span class="prof-li">👑</span><div><b class="tit-cre">El Creador</b><small>Hiciste este juego (con ayuda de Claude). Solo existe uno.</small></div></div></div>':'';
+  box.innerHTML=LGF==='near'?`<p class="vsl-lab">Cerca de lograrlos <b>Toca uno para ver qué da</b></p><div class="lgc-near">${near.map(row).join('')||'<p class="prof-org">¡Ya tienes todos!</p>'}</div><p class="vsl-lab">Por rareza</p>`+cre+RAR.map((R0,i)=>grp(i,()=>true,false)).join('')
+    :LGF==='no'?RAR.map((R0,i)=>grp(i,l=>!PF.ach[l.id],true)).join('')||'<p class="prof-org">¡Ya tienes todos! 🎉</p>'
+    :LGF==='ok'?cre+(RAR.map((R0,i)=>grp(i,l=>!!PF.ach[l.id],true)).join('')||'<p class="prof-org">Todavía no tienes logros: ¡a jugar!</p>')
+    :`<p class="prof-org">Los secretos no dicen qué hay que hacer. Cuando sacas uno, aquí sale su historia.</p>`+grp(6,()=>true,true)}
+$('#ptab-v').addEventListener('click',e=>{const s=e.target.closest('[data-vcat]');if(s){ac();vOpen(s.dataset.vcat);return}
+  if(e.target.closest('[data-vback]')){ac();vOpen('');return}
+  if(e.target.closest('[data-vmore]')){ac();VLK=!VLK;profDraw();return}
+  const m=e.target.closest('[data-md]');if(m){ac();mdTap(m)}});
+$('#proflg').addEventListener('click',e=>{if(e.target.closest('summary'))return;const r=e.target.closest('.prof-lg[data-lg]');if(r){r.classList.toggle('op');tick()}});
 /* pasos de un acertijo: ✔ los hechos, la pista del que sigue y los demás escondidos */
 function lgPasos(l,n){return `<ol class="prof-pasos">${l.pasos.map((x,i)=>i<n?`<li class="ok">✔ ${esc(x.n)}</li>`:i===n?`<li class="go"><b>Paso ${i+1}: ${esc(x.n)}</b><small>💡 ${esc(x.p)}</small></li>`:`<li class="no">Paso ${i+1}: ???</li>`).join('')}</ol>`}
 /* acertijo del sol (logro «Daitaku Helios»): los 3 pasos van en orden */
@@ -1297,10 +1359,9 @@ $('#crelb').addEventListener('click',async()=>{const t=LS.get('cre-t',''),n=$('#
 window.__home={homeTab,hiDraw,navSync};
 /* ===================== PERFIL CON PESTAÑAS (rediseño): Mi perfil · Vestidor · Logros ===================== */
 var PTAB='p';
-function ptabSet(t){PTAB=t;['p','v','l'].forEach(k=>{$('#ptab-'+k).hidden=k!==t});$$('#prof [role=tab][data-ptab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ptab===t)));const pi=$('#prof .prof-in');if(pi)pi.scrollTop=0}
+function ptabSet(t){if(t!==PTAB||t==='v'){VCAT='';VLK=false;if(t==='v'&&!$('#prof').hidden)try{profDraw()}catch(e){}}PTAB=t;['p','v','l'].forEach(k=>{$('#ptab-'+k).hidden=k!==t});$$('#prof [role=tab][data-ptab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ptab===t)));const pi=$('#prof .prof-in');if(pi)pi.scrollTop=0}
 $('#prof').addEventListener('click',e=>{const b=e.target.closest('[data-ptab]');if(b){ac();ptabSet(b.dataset.ptab);return}
-  const c=e.target.closest('[data-vcat]');if(c){const d=$(`#profeq [data-cat="${c.dataset.vcat}"]`);if(d)d.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'});return}
-  const f=e.target.closest('[data-lf]');if(f){$$('#lgf [data-lf]').forEach(x=>x.classList.toggle('on',x===f));$('#proflg').dataset.f=f.dataset.lf}});
+  const f=e.target.closest('[data-lf]');if(f){ac();LGF=f.dataset.lf||'near';lgDraw()}});
 $('#vsav').addEventListener('click',()=>{ac();loadSounds();myAvSheet()});
 /* lo nuevo del perfil: tarjeta de Mi perfil, probador del vestidor y resumen de logros */
 function profExtra(){try{
@@ -1308,12 +1369,9 @@ function profExtra(){try{
   const vs=$('#vsav');vs.innerHTML=avSVG(myAvF());vs.className='vs-av'+auraCls(PF.eq.a);$('#vsnm').textContent=PF.nm||'Tú';
   const tt=$('#vstt');tt.textContent=PF.eq.t?lgTitle(PF.eq.t):'Sin título';tt.className=PF.eq.t?titCls(PF.eq.t).trim():'';
   const bu=PF.eq.bu;$('#vsbu').innerHTML=bu?`<span class="shop-bu bu-${esc(String(bu).replace(/^bu_/,''))}"><p>¡Ya me la sé!</p></span>`:'<span class="vs-bub">¡Ya me la sé!</span>';
-  $('#vcats').innerHTML=$$('#profeq>[data-cat]').map(d=>`<button type="button" data-vcat="${d.dataset.cat}">${esc(($('small',d)||{}).textContent||'')}</button>`).join('');
   const got=Object.keys(PF.ach).filter(k=>LGM[k]).length,pc=LOGROS.length?Math.round(got/LOGROS.length*100):0;
   $('#plgbar').style.width=pc+'%';$('#plgn').textContent=`${got} de ${LOGROS.length} ›`;
-  const H=RAR.map((R0,i)=>{const L=LOGROS.filter(l=>lgR(l.id)===i);return[L.length,L.filter(l=>PF.ach[l.id]).length]});
-  $('#lgbar').innerHTML=H.map(([t,h],i)=>t?`<i style="flex:${t};--c:${RAR[i].c};--f:${Math.round(h/t*100)}%"></i>`:'').join('');
-  $('#lgleg').innerHTML=H.map(([t,h],i)=>t?`<span style="--c:${RAR[i].c}">${RAR[i].n} ${h}/${t}</span>`:'').join('')}catch(e){}}
+}catch(e){}}
 /* ===================== INICIO NUEVO (rediseño): pestañas, barra de abajo, saludo y escáner del QR ===================== */
 var HTAB=HTAB||'inicio';
 function homeTab(t){HTAB=t;$('#hinicio').hidden=t!=='inicio';$('#hjugar').hidden=t!=='jugar';$('#joinf').hidden=t!=='jugar';if(t==='jugar')$('#modes').hidden=true;

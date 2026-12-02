@@ -28,7 +28,7 @@ async def main():
         await pg.evaluate('''(()=>{const PF=__shop.PF;["sk:sk_galaxia","ac:ac_corona","fo:fo_mar","au:au_prisma","ti:ti_dueno","wr:arcoiris","hz:cebra","bu:bu_galaxia","ce:ce_corona"].forEach(k=>PF.own[k]=1)})()''')
         await pg.click('#shopx'); await pg.click('#v-home [data-prof]'); await pg.wait_for_timeout(400); await pg.click('[data-ptab=v]')
         for v,g in [('sk_galaxia','sk'),('ac_corona','ac'),('fo_mar','fo'),('au_prisma','a'),('ti_dueno','t'),('cebra','h'),('arcoiris','w'),('bu_galaxia','bu'),('ce_corona','ce')]:
-            await pg.click(f'#profeq [data-g="{g}"][data-v="{v}"]'); await pg.wait_for_timeout(60)
+            await pg.evaluate(f"document.querySelector('#vslots [data-vcat={g}]').click()"); await pg.click(f'#profeq [data-g="{g}"][data-v="{v}"]'); await pg.wait_for_timeout(60)
         print('equipado:',await pg.evaluate('JSON.stringify(__shop.PF.eq)'),'| avatar del perfil con fondo:',await pg.evaluate('document.querySelector("#profav").innerHTML.includes("fg-mar")'),'| clase:',await pg.evaluate('document.querySelector("#profav").className'))
         await pg.screenshot(path='sh_prof.png'); await pg.evaluate('document.querySelector("#prof .prof-in").scrollTop=380'); await pg.wait_for_timeout(200); await pg.screenshot(path='sh_prof2.png')
         # copia del perfil

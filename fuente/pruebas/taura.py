@@ -80,7 +80,7 @@ async def main():
         ok('radial-gradient' in dot,'en los puntitos del vestidor el centro queda oscuro')
         ch=await A.evaluate("(()=>{const d=document.createElement('div');d.className='chat-m';d.innerHTML='<div class=\"bub\"><i class=\"aura aul-rompe auv\"></i></div>';document.body.appendChild(d);const v=getComputedStyle(d.querySelector('i'),'::after').backgroundImage;d.remove();return v})()")
         ok(ch.count('url(')==1,'en el chat (chiquito) va sin el emoji')
-        await A.evaluate("document.querySelector('#profeq [data-cat=a]').scrollIntoView()"); await A.wait_for_timeout(300); await A.screenshot(path='aura_vestidor.png')
+        await A.evaluate("document.querySelector('#vslots [data-vcat=a]').click()"); await A.wait_for_timeout(200); await A.evaluate("document.querySelector('#profeq [data-cat=a]').scrollIntoView()"); await A.wait_for_timeout(300); await A.screenshot(path='aura_vestidor.png')
         print('errores',errs); await b.close()
     if bad: print('NO PASÓ:',bad)
 asyncio.run(main())

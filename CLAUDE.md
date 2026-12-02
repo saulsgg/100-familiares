@@ -43,7 +43,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
     `HTAB`), y abajo la barra `#tabbar` (está fuera de `#v-home` y solo se ve con `body[data-v=home]`; `show()` pone
     `data-v`). Tienda (`#shop`) y Perfil (`#prof`) son páginas completas encima; `navSync()` marca la pestaña. El perfil
     tiene pestañas (`ptabSet()`, `[data-ptab=p|v|l]`; `data-prof="v"` o `"l"` abre directo esa): **para tocar algo del
-    vestidor (`#profeq`) primero hay que abrir `[data-ptab=v]`** (las pruebas ya lo hacen). El vestidor tiene 10 secciones
+    vestidor (`#profeq`) primero hay que abrir `[data-ptab=v]` y luego su casilla `#vslots [data-vcat=G]`** (v75; las pruebas
+    ya lo hacen). El vestidor tiene 10 secciones
     (Animalito, Título, Aura, Piel, Accesorio, Fondo, Caballo, Letras, Burbuja, Celebración): lo que tienes se escoge
     (`data-g`/`data-v`; `g=av` cambia el animalito) y lo que te falta sale con candado (`.prof-chip.lk`, sin `data-g`;
     al tocarlo dice de dónde sale con `cosOrigin()`). Los premios de temporada (`tp:1`) llevan su explicación a la vista
@@ -344,6 +345,14 @@ Orden:
   - Al tocar una casilla se abre solo esa categoría: primero lo que tienes; lo bloqueado se despliega aparte con «Ver X
     por conseguir», conservando las descripciones de dónde sale cada cosa.
   - Revisar si la tienda y los logros también están amontonados y proponer cómo ordenarlos.
+- ✅ v75 **vestidor, «Mi tarjeta» y logros compactos** (`app.js`, estilos al final de `app.css`; prueba `tvest`):
+  arriba las casillas de «Lo que traes puesto» (`vSlots()`; el «+N» rosa cuenta lo nuevo sin ver, `bt-vseen` en este
+  aparato); al tocar una se abre solo esa categoría (`VCAT`, `vOpen()`), lo bloqueado va aparte agrupado por de dónde
+  sale («Ver N por conseguir», `VLK`). «Mi tarjeta» (`mdDraw()`/`mdTap()`; datos en `MDAT`/`mdCard()` de `logros.js`,
+  guardado en `PF.eq.md` como `'k1,k2'`; los de tienda se compran ahí con dos toques y quedan en `PF.own['td:k']`).
+  Logros (`lgDraw()`): anillo con el total, «Cerca de lograrlos», por rareza (`details` cerrados) y filtros
+  `LGF` (cerca / me faltan / ya los tengo / secretos); al tocar uno dice qué da (`.lgc-x`). La presentación de la
+  entrega 2 debe usar `mdCard()` para los 2 datos.
 - **Sección nueva «Mi tarjeta»** en el vestidor: cada jugador elige 2 datos para la presentación de equipos.
   - Gratis para todos: partidas jugadas, partidas ganadas, botones ganados, respuestas atinadas.
   - Por logro: racha más larga, veces que atinó la #1, robos hechos, mejor tiempo en el botón.

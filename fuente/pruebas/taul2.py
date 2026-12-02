@@ -22,7 +22,7 @@ async def main():
         print('capas',await A.evaluate('[...document.body.children].filter(e=>getComputedStyle(e).position=="fixed"&&e.offsetWidth>300).map(e=>e.className+"#"+e.id).join(" ")'));print('dbg',await A.evaluate('[document.querySelector("#profeq")?.innerHTML.length, [...document.querySelectorAll("#profeq [data-g]")].map(x=>x.dataset.g).join("")]'));await A.screenshot(path='dbg.png')
         w=await A.evaluate('[...document.querySelectorAll("#profeq [data-g=w]")].map(x=>x.dataset.v)'); bu=await A.evaluate('[...document.querySelectorAll("#profeq [data-g=bu]")].map(x=>x.dataset.v)')
         print('letras:',w,'| burbujas:',bu)
-        await A.click('#profeq [data-g="w"][data-v="lgtigres"]'); await A.wait_for_timeout(200); await A.click('#profeq [data-g="bu"][data-v="bu_lgrayo"]'); await A.wait_for_timeout(200)
+        await A.evaluate("document.querySelector('#vslots [data-vcat=w]').click()"); await A.click('#profeq [data-g="w"][data-v="lgtigres"]'); await A.wait_for_timeout(200); await A.evaluate("document.querySelector('#vslots [data-vcat=bu]').click()"); await A.click('#profeq [data-g="bu"][data-v="bu_lgrayo"]'); await A.wait_for_timeout(200)
         print('puesto:',await A.evaluate('JSON.stringify(eqClean(__shop.PF.eq))'))
         if 'lgtigres' not in w or 'bu_lgrayo' not in bu or errs: print('NO PASÓ',errs[:2])
         print('errores',errs); await b.close()
