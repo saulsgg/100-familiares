@@ -307,7 +307,8 @@ Orden:
 - Muestras: la 1 (de lado) y la 2 (de frente, colores de Helios) no le gustaron. **Muestra 3** (`potranca.html`): pidió
   basarla en Gold Ship; como no se puede copiar a la de Umamusume, va basada en el **caballo real Gold Ship** (tordillo gris,
   travieso): pelo gris plateado con manchitas, orejas de caballo, ojos turquesa, expresión normal y tranquila
-  (ojos almendrados medianos, media sonrisa; la cara pícara con curita y la muy kawaii no le gustaron), camiseta azul con el «1». Opciones A «pelo esponjado» y B «melena
+  (ojos almendrados medianos que miran al frente, media sonrisa segura; no le gustaron la cara pícara con curita,
+  la muy kawaii ni la que se veía bizca), camiseta azul con el «1». Opciones A «pelo esponjado» y B «melena
   ondulada».
 
 ### Entrega 1: arreglos y sistemas

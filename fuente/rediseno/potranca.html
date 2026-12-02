@@ -46,16 +46,16 @@ function potra(v){
     <path d="M40 176 C46 170 54 166 62 164" fill="none" stroke="${K.Y}" stroke-width="5" stroke-linecap="round"/><path d="M160 176 C154 170 146 166 138 164" fill="none" stroke="${K.Y}" stroke-width="5" stroke-linecap="round"/>
     <rect x="80" y="172" width="40" height="30" rx="6" fill="#fffaf0" stroke="#d6c39a" stroke-width="3"/><text x="100" y="197" font-family="Lilita One,Rubik,sans-serif" font-size="25" text-anchor="middle" fill="${K.top}">1</text>`;
   /* expresión normal (no tan kawaii): ojos almendrados medianos, cejas rectas, boca cerrada con media sonrisa */
-  const ojo=(x,d)=>{const o=x+13*d,n=x-12*d,id=`fg-pto${v}${d>0?'d':'i'}`,f=`M${n} 115 Q${x} 98 ${o} 109 Q${x} 126 ${n} 115Z`;
-    return `<defs><clipPath id="${id}"><path d="${f}"/></clipPath></defs><path d="${f}" fill="#fff"/><g clip-path="url(#${id})"><circle cx="${x+1.5*d}" cy="113" r="9.5" fill="${K.eye}"/><circle cx="${x+1.5*d}" cy="113.5" r="5.5" fill="${K.eyeP}"/><circle cx="${x-2}" cy="109.5" r="2.6" fill="#fff"/></g>
-    <path d="M${n} 115 Q${x} 98 ${o} 109" fill="none" stroke="${K.HO}" stroke-width="3.4" stroke-linecap="round"/><path d="M${n+3*d} 119 Q${x} 124 ${o-3*d} 114" fill="none" stroke="${K.skO}" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
-    <path d="M${x-10*d} 94 Q${x+1*d} 90.5 ${x+12*d} 92.5" fill="none" stroke="${K.HO}" stroke-width="2.8" stroke-linecap="round"/>`};
+  const ojo=(x,d)=>{const o=x+12*d,n=x-11*d,id=`fg-pto${v}${d>0?'d':'i'}`,f=`M${n} 114 Q${x+.5*d} 99 ${o} 111.5 Q${x} 125 ${n} 114Z`;
+    return `<defs><clipPath id="${id}"><path d="${f}"/></clipPath></defs><path d="${f}" fill="#fff"/><g clip-path="url(#${id})"><circle cx="${x}" cy="113.5" r="8.4" fill="${K.eye}" stroke="#0d6f66" stroke-width="1.6"/><circle cx="${x}" cy="113.8" r="4.4" fill="${K.eyeP}"/><circle cx="${x-1.6}" cy="111.6" r="1.7" fill="#fff"/><circle cx="${x+2.4}" cy="116.2" r=".8" fill="#fff" opacity=".8"/></g>
+    <path d="M${n} 114 Q${x+.5*d} 99 ${o} 111.5" fill="none" stroke="${K.HO}" stroke-width="3.4" stroke-linecap="round"/><path d="M${o-1*d} 110.5 l${4*d} -3" stroke="${K.HO}" stroke-width="2.2" stroke-linecap="round"/><path d="M${n+3*d} 117.5 Q${x} 123.5 ${o-3*d} 113.5" fill="none" stroke="${K.skO}" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+    <path d="M${x-9*d} 95.5 Q${x+1*d} 91 ${x+11*d} 93" fill="none" stroke="${K.HO}" stroke-width="3" stroke-linecap="round"/>`};
   const cara=`<defs><clipPath id="fg-ptcara${v}"><ellipse cx="100" cy="106" rx="47" ry="43"/></clipPath></defs><ellipse cx="100" cy="106" rx="47" ry="43" fill="${K.sk}"/>
     <g clip-path="url(#fg-ptcara${v})"><path d="${FP[v]}" transform="translate(0 6)" fill="${K.sks}"/></g><ellipse cx="100" cy="106" rx="47" ry="43" fill="none" stroke="${K.skO}" stroke-width="4.5"/>
-    ${ojo(79,-1)}${ojo(121,1)}
+    ${ojo(81,-1)}${ojo(119,1)}
     <ellipse cx="68" cy="131" rx="7" ry="3.5" fill="#ff8fa6" opacity=".28"/><ellipse cx="132" cy="131" rx="7" ry="3.5" fill="#ff8fa6" opacity=".28"/>
     <path d="M98.5 125 Q100 126.5 101.5 125" fill="none" stroke="${K.skO}" stroke-width="2" stroke-linecap="round"/>
-    <path d="M91 134.5 Q101 138 109 132.5" fill="none" stroke="#8a4a4a" stroke-width="2.8" stroke-linecap="round"/>`;
+    <path d="M94.5 133 Q101 135.5 107 130" fill="none" stroke="#8a4a4a" stroke-width="2.6" stroke-linecap="round"/>`;
   const fleco=v==='a'
     ?`<path d="M50 104 C46 66 72 48 100 48 C130 48 154 66 150 104 C146 96 140 92 134 96 C134 84 124 78 116 86 C114 74 100 72 94 84 C88 74 76 78 74 90 C66 84 54 92 50 104Z" fill="${K.H}" stroke="${K.HO}" stroke-width="4.5" stroke-linejoin="round"/>
        <path d="M96 52 C92 40 98 30 108 26 C106 36 110 44 116 50Z" fill="${K.H}" stroke="${K.HO}" stroke-width="4" stroke-linejoin="round"/>
