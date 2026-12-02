@@ -55,8 +55,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   `juego.css`…). Orden de `j_*.js` en `build.py`; ojo con usar un `const` de un archivo posterior al cargar (TDZ).
 - Compartidos por celular y pantalla: `avatars.js`, `logros.js`, `auras.js`, `tienda.js`, `flash_ui.js`, `cfmq.js`, `nube.js`.
 - **Animalitos** (v73, `avatars.js`): los 25 (17 normales, Potranca y kaiju secretos, Chispita del logro «Travieso» y 5 de la
-  tienda) están en `AV1` en el estilo 1 «Caricatura suave» (menos el kaiju y la Potranca, que siguen con su dibujo de
-  antes agrandado: el kaiju hasta la entrega 3 y la Potranca hasta que se apruebe su muestra de chica caballo), dibujados en 200×200: `{bg, deco, art}` (`deco` = adornos
+  tienda) están en `AV1` en el estilo 1 «Caricatura suave» (la Potranca, desde la v75, es la chica caballo
+  aprobada: gris, melena ondulada; el secreto kaiju se cambió por el cacomixtle), dibujados en 200×200: `{bg, deco, art}` (`deco` = adornos
   del fondo, no salen si traes un fondo de la tienda). `avBox()` arma la placa (color o fondo, adornos, el animalito a
   0.6 recortado al círculo, borde blanco y accesorio) y `avComp()` (`tienda.js`) le pone piel/accesorio/fondo y un número
   a los id que empiezan con «fg-» (por eso los id de recortes son `fg-` + solo letras). Las animaciones (`<animate…/>`,
