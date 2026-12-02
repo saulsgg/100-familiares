@@ -2578,12 +2578,14 @@ const LOGROS=[
 const OLDR={remontada:6};
 const LGM={};LOGROS.forEach(l=>LGM[l.id]=l);
 /* contadores de los logros de la ruleta, el Cara a cara y las rachas del botón (los usan el celular y la pantalla):
-   c = contadores del perfil · e = lo que avisó la pantalla · regresa true si era de estos */
-function lgCount(c,e,v){v=v||{};const add=k=>{c[k]=(c[k]||0)+1};
+   p = el perfil · e = lo que avisó la pantalla · regresa true si era de estos.
+   Las rachas guardan la mejor (bzrun, duelMax: en varios aparatos se queda la más alta, ver PSMX en nube.js) y la racha
+   de duelos que va en curso es de cada aparato (p.drun, no se suma entre aparatos). */
+function lgCount(p,e,v){v=v||{};const c=p.c,add=k=>{c[k]=(c[k]||0)+1};
   switch(e){
     case 'spin':add('spins');return true;
     /* duelo de Cara a cara: lo jugaste; si lo ganaste suma y sigue tu racha (perder o empatar la corta) */
-    case 'duel':add('cara');if(v.won){add('duel');add('duelRun');c.duelMax=Math.max(c.duelMax||0,c.duelRun);if(v.giant)add('giant')}else c.duelRun=0;return true;
+    case 'duel':add('cara');if(v.won){add('duel');p.drun=(+p.drun||0)+1;c.duelMax=Math.max(c.duelMax||0,p.drun);if(v.giant)add('giant')}else p.drun=0;return true;
     /* botones ganados seguidos en una partida (se guarda la mejor racha) */
     case 'bzrun':{const n=Math.min(99,Math.floor(+v.n||0));if(n>(c.bzrun||0))c.bzrun=n;return true}}
   return false}
@@ -3103,7 +3105,7 @@ const nubeValid=s=>/^([a-z]+-){4}\d{2}$/.test(s);
    Cada aparato lleva la cuenta de SU parte (lo que ganó, gastó y jugó ahí) y la sube; el perfil que ves es la suma de
    todas las partes. Así nunca se pierde nada aunque juegues en la compu y en el celular. Lo que traes puesto y tu nombre:
    gana el último que lo cambió. */
-const PSLW=['streak'],PSMX=['streakMax','helios'],PSSETS=['ach','own','col','comp','tp','achr','achc'];
+const PSLW=['streak'],PSMX=['streakMax','helios','bzrun','duelMax'],PSSETS=['ach','own','col','comp','tp','achr','achc'];
 const psLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const psO=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 const psSnap=(p,av)=>({c:Object.assign({},psO(p.c)),coin:+p.coin||0,eq:JSON.stringify(p.eq||{}),nm:p.nm||'',av:av||''});
@@ -4851,7 +4853,7 @@ window.__mePe=(e,v,x)=>{if(!meProf())return;if(x&&x.n!=null){if(MEPEN.has(x.n))r
     case 'gend':add('games');if(v.won){add('wins');add('streak');c.streakMax=Math.max(c.streakMax||0,c.streak);if(v.diff>=300)add('win300');if(v.perfect)add('perfect');if(v.comeback)add('comeback');if(v.edge)add('edge')}
       else if(!v.tie)c.streak=0;{const d=shopDay(),k=v.rd==null||v.rd>=3?1:.5;meCoin(p,k*(COIN.game+(v.won?COIN.win:v.tie?COIN.tie:0))+(p.day!==d?COIN.day:0)+(v.won&&c.streak>=3?COIN.streak:0));p.day=d}break;
     case 'fm':if(v.solo>0)meCoin(p,Math.min(COIN.flMax,Math.round(v.solo/10)));if(v.solo>=150)add('fm150');if(v.team>=200)add('fm200');break;
-    default:if(['steal3','clean','sup','brk','brk4','cmd3'].includes(e))add(e);else if(!lgCount(c,e,v))return}
+    default:if(['steal3','clean','sup','brk','brk4','cmd3'].includes(e))add(e);else if(!lgCount(p,e,v))return}
   meCheck(p);meDone(p)};
 /* botones: lo que cuenta tu celular cuando ganas o empatas el botón */
 const MERS=new Set();

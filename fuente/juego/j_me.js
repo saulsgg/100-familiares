@@ -26,7 +26,7 @@ window.__mePe=(e,v,x)=>{if(!meProf())return;if(x&&x.n!=null){if(MEPEN.has(x.n))r
     case 'gend':add('games');if(v.won){add('wins');add('streak');c.streakMax=Math.max(c.streakMax||0,c.streak);if(v.diff>=300)add('win300');if(v.perfect)add('perfect');if(v.comeback)add('comeback');if(v.edge)add('edge')}
       else if(!v.tie)c.streak=0;{const d=shopDay(),k=v.rd==null||v.rd>=3?1:.5;meCoin(p,k*(COIN.game+(v.won?COIN.win:v.tie?COIN.tie:0))+(p.day!==d?COIN.day:0)+(v.won&&c.streak>=3?COIN.streak:0));p.day=d}break;
     case 'fm':if(v.solo>0)meCoin(p,Math.min(COIN.flMax,Math.round(v.solo/10)));if(v.solo>=150)add('fm150');if(v.team>=200)add('fm200');break;
-    default:if(['steal3','clean','sup','brk','brk4','cmd3'].includes(e))add(e);else if(!lgCount(c,e,v))return}
+    default:if(['steal3','clean','sup','brk','brk4','cmd3'].includes(e))add(e);else if(!lgCount(p,e,v))return}
   meCheck(p);meDone(p)};
 /* botones: lo que cuenta tu celular cuando ganas o empatas el botón */
 const MERS=new Set();

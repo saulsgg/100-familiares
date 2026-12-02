@@ -93,7 +93,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   con solo tener el logro (`own()` en `app.js`) y con candado dice de qué logro sale. Caballos: en `HORSES` con `lg`.
   - v68 (pedazo A): la pantalla avisa `spin` a quien avienta la ruleta (`wSpinFx` en `j_wheel.js`), `duel` a los dos del
     Cara a cara (`caraPe()` en `j_cara.js`; `giant` si le ganó al campeón de la temporada, `__tempChamp`) y `bzrun`
-    con los botones seguidos de la partida (`G.st.bzr` en `j_stats.js`, solo con ronda en curso).
+    con los botones seguidos de la partida (`G.st.bzr` en `j_stats.js`, solo con ronda en curso). Ojo con los perfiles en
+    varios aparatos (`nube.js`): los contadores de `c` se **suman** entre aparatos; las rachas «la mejor» van en `PSMX`
+    (se queda la más alta) y lo que va en curso fuera de `c` (como `p.drun`, la racha de duelos).
 
 ## Armar, probar y publicar
 1. Cambia fuentes. Si tocaste preguntas: `python3 fuente/juego/merge.py`.

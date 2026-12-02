@@ -853,7 +853,7 @@ function onPe(m){const key=P.code+':'+m.n;if(m.n!=null){if(PEN.has(key))return;P
     case 'fm':if(v.solo>0)coinAdd(Math.min(COIN.flMax,Math.round(v.solo/10)));if(v.solo>=150)PF.c.fm150=(PF.c.fm150||0)+1;if(v.team>=200)PF.c.fm200=(PF.c.fm200||0)+1;pfCheck();return;
     case 'temp':tpPrize(v);return;
     case 'comp':compGet(v);return;
-    default:if(lgCount(PF.c,m.e,v))pfCheck();else if(['steal3','clean','sup','brk','brk4','cmd3'].includes(m.e))pfAdd(m.e)}}
+    default:if(lgCount(PF,m.e,v))pfCheck();else if(['steal3','clean','sup','brk','brk4','cmd3'].includes(m.e))pfAdd(m.e)}}
 /* botones: lo cuenta el propio celular con el resultado que le llega */
 const RSD=new Set();
 function pfRes(m){const k=P.code+':'+m.r;if(RSD.has(k))return;

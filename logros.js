@@ -69,12 +69,14 @@ const LOGROS=[
 const OLDR={remontada:6};
 const LGM={};LOGROS.forEach(l=>LGM[l.id]=l);
 /* contadores de los logros de la ruleta, el Cara a cara y las rachas del botón (los usan el celular y la pantalla):
-   c = contadores del perfil · e = lo que avisó la pantalla · regresa true si era de estos */
-function lgCount(c,e,v){v=v||{};const add=k=>{c[k]=(c[k]||0)+1};
+   p = el perfil · e = lo que avisó la pantalla · regresa true si era de estos.
+   Las rachas guardan la mejor (bzrun, duelMax: en varios aparatos se queda la más alta, ver PSMX en nube.js) y la racha
+   de duelos que va en curso es de cada aparato (p.drun, no se suma entre aparatos). */
+function lgCount(p,e,v){v=v||{};const c=p.c,add=k=>{c[k]=(c[k]||0)+1};
   switch(e){
     case 'spin':add('spins');return true;
     /* duelo de Cara a cara: lo jugaste; si lo ganaste suma y sigue tu racha (perder o empatar la corta) */
-    case 'duel':add('cara');if(v.won){add('duel');add('duelRun');c.duelMax=Math.max(c.duelMax||0,c.duelRun);if(v.giant)add('giant')}else c.duelRun=0;return true;
+    case 'duel':add('cara');if(v.won){add('duel');p.drun=(+p.drun||0)+1;c.duelMax=Math.max(c.duelMax||0,p.drun);if(v.giant)add('giant')}else p.drun=0;return true;
     /* botones ganados seguidos en una partida (se guarda la mejor racha) */
     case 'bzrun':{const n=Math.min(99,Math.floor(+v.n||0));if(n>(c.bzrun||0))c.bzrun=n;return true}}
   return false}

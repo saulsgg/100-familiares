@@ -72,7 +72,7 @@ async def main():
         await until(A,'(__pf.PF.c.duel||0)===1',6000); await until(B,'(__pf.PF.c.cara||0)===1',6000)
         ok(await A.evaluate('!!(__pf.PF.ach.manoamano&&__pf.PF.ach.gigantes)'),'Ana: «Mano a mano» y «Mata gigantes» (le ganó al campeón)')
         ok(await B.evaluate('!!__pf.PF.ach.manoamano&&!__pf.PF.ach.gigantes&&!(__pf.PF.c.duel)'),'Beto: «Mano a mano», sin duelo ganado')
-        ok(await A.evaluate('__pf.PF.c.duelMax')==1 and await B.evaluate('(__pf.PF.c.duelRun||0)')==0,'la racha de duelos: Ana 1, Beto 0')
+        ok(await A.evaluate('__pf.PF.c.duelMax')==1 and await B.evaluate('(__pf.PF.drun||0)')==0,'la racha de duelos: Ana 1, Beto 0')
         print('   Ana:',await A.evaluate('JSON.stringify(__pf.PF.c)'))
         # ---- rachas del botón: la pantalla cuenta cuántos seguidos gana cada quien en la partida (Ana ya ganó el del cara a cara)
         ok(await g.evaluate("__j.G.st.bzr&&__j.G.st.bzr.n")==1,'el botón del cara a cara ya cuenta 1 para la racha de Ana')
