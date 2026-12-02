@@ -1,5 +1,6 @@
 /* lo nuevo de cada versión (sale una vez en el celular después de actualizarse) */
-const NEWS=[{v:'botones-v70',t:['🛠️ Arreglos: al actualizarse, la tele y los celulares ya no se pueden quedar recargando sin parar. Y si diriges el juego desde tu celular, la pregunta sale centrada.']},
+const NEWS=[{v:'botones-v71',t:['✨ ¡Auras nuevas! Las míticas y las secretas ahora tienen su propia animación alrededor de tu animalito: ruleta que truena, escudo de racha, muralla de piedra, doble corona, eclipse rojo y muchas más. También las de «Imparable» y «Mata gigantes».']},
+ {v:'botones-v70',t:['🛠️ Arreglos: al actualizarse, la tele y los celulares ya no se pueden quedar recargando sin parar. Y si diriges el juego desde tu celular, la pregunta sale centrada.']},
  {v:'botones-v69',t:['🏅 5 logros nuevos de las temporadas: «Dos casas» (juega en Familia y en Amigos), «Temporadista», «Podio» y el mítico «Bicampeón». Y uno secreto… 🤫','🎁 Premios nuevos: la celebración «Podio» y el caballo «Corona de oro».']},
  {v:'botones-v68',t:['🏅 ¡10 logros nuevos! De la ruleta («Primer giro», «Ruletero»), del Cara a cara («Mano a mano», «Duelista», «Mata gigantes» y el mítico «Muralla») y del botón («En racha», «Imparable», «Por una nariz» y «Jinete»).','🎁 Premios nuevos: el fondo «Línea de meta» y el caballo «Pinto». Búscalos en tu vestidor.']},
  {v:'botones-v67',t:['🏇 Carrera de caballos nueva: caballos con la mantilla de tu equipo, estela con los colores de tu aura y, si llegan casi juntos, ¡foto final con las dos cabezas en la meta!']},

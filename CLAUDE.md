@@ -53,7 +53,15 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
     `app.css` (variables `--card`, `--card2`, `--tq`, `--line`, `--navh`).
 - `juego.html` y `ver.html` **se generan**: no los edites a mano. Fuentes en `fuente/juego/` (`j_*.js`, `body.html`,
   `juego.css`…). Orden de `j_*.js` en `build.py`; ojo con usar un `const` de un archivo posterior al cargar (TDZ).
-- Compartidos por celular y pantalla: `avatars.js`, `logros.js`, `tienda.js`, `flash_ui.js`, `cfmq.js`, `nube.js`.
+- Compartidos por celular y pantalla: `avatars.js`, `logros.js`, `auras.js`, `tienda.js`, `flash_ui.js`, `cfmq.js`, `nube.js`.
+- **Auras nuevas** (v71, `auras.js`): las 18 aprobadas (rareza mítica y secreta, los 9 míticos, los 5 secretos, «Imparable»
+  y «Mata gigantes») se arman al cargar como imágenes SVG animadas (solo SMIL) en dos capas: `::before` atrás del
+  animalito y `::after` enfrente con el emoji en su circulito (160 % del animalito). Usan variables CSS (`--auB`,
+  `--auF`, `--auE` y las quietas `--auBs`/`--auFs` para `.lite`, hechas quitando las animaciones). `auraCls()` les pone
+  la clase `auv` (si `window.AUV` las trae); en chiquito (chat, sala, `#me`) van sin emoji y en los puntitos del
+  vestidor solo la capa de atrás con el centro oscuro. Las demás auras (otras rarezas, legendarias, tienda) siguen con
+  su CSS de siempre. Para agregar una: dibujo en `AU` de `auras.js` (mismo formato que las muestras) y su lista
+  (`MIT`/`SEC`/`LEG`). Prueba: `taura`.
 - Preguntas: `fuente/juego/preguntas_base.json` + `alias_old.txt` + `nuevas*.txt` (formato
   `Pregunta || Respuesta:puntos:otras,formas | …`, puntos de mayor a menor, suma ≤ 100, mínimo 5 respuestas)
   + `nucleo.txt` + `arreglos.txt` − `quitar.txt` → `merge.py` → `preguntas.json`.
@@ -195,9 +203,10 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      botas azules y estrellita. `raceHTML()` pone la clase `au` y `--a1/--a2` en el carril si trae aura (estela con
      chispitas; sin aura, polvito). **Foto final**: `racePhoto()` (si los dos primeros llegan a menos de 25 ms) arma una
      foto con las dos cabezas en la meta, sus tiempos y «¡Por una nariz!». Estilos al final de `race.css`.
-   - ⏸️ **AQUÍ NOS QUEDAMOS** (dic 2026): ya se publicaron los pedazos A (v68) y B (v69) y se le mandó al dueño la
-     **muestra de las 5 auras nuevas** (`fuente/rediseno/auras_nuevas.html`; `?v=vid` es el acomodo del video). El dueño
-     pidió **detenerse ahí**: esperar a que apruebe (o pida cambios) antes de poner las 18 auras en el juego. Orden:
+   - ✅ v70: seguro contra recargas sin parar (`updTried()`) y pregunta centrada en el celular de quien dirige.
+   - ✅ v71: **las 18 auras** en el juego (`auras.js`, ver «Cómo está armado»). Muestra de las 5 nuevas aprobada tal cual.
+   - ⏸️ **AQUÍ NOS QUEDAMOS** (dic 2026): lo que sigue es el punto 3 de abajo (cúpulas de la tele al estilo maquinita).
+     Orden:
      1. **15 logros nuevos** (aprobados; quedarían 57: 7 com, 9 poc, 9 rar, 7 epi, 11 leg, 9 mit, 5 sec). Todos dan su
         título y fichas; los legendarios o más, además su aura, letras y burbuja propias (`LGAU`), más el «extra» que
         diga. Dibujos de los extras: provisionales (anotarlos abajo en «Pendiente para el rediseño»).
@@ -217,8 +226,7 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
           número 1. Historia: «Dicen que cuando se levantaron las encuestas de este juego hubo alguien que contestó
           igualito que la mayoría en todas las preguntas. Nunca se supo quién fue. Si en la Ronda Relámpago todas tus
           respuestas son la número 1, a lo mejor eras tú.»
-     2. **Auras** (paso 4; ~2.5–3.5 h y ~1.7–2.2 M tokens): ✅ muestra de las 5 auras nuevas **mandada** (falta que la
-        apruebe): «Racha de fuego» (Imparable, leg: aro de fuego y 5 botoncitos que se prenden), «Corona que cae»
+     2. ✅ **Auras** (paso 4, publicadas en la v71): muestra de las 5 auras nuevas **aprobada tal cual**: «Racha de fuego» (Imparable, leg: aro de fuego y 5 botoncitos que se prenden), «Corona que cae»
         (Mata gigantes, leg: piedrita de resortera que tumba la corona), «Muralla de piedra» (Muralla, mit: ladrillos con
         almenas, bolas de fuego que rebotan y 10 piedras doradas), «Doble corona» (Bicampeón, mit: laureles, moño rosa y
         dos coronitas) y «Cien dijeron» (Mente de cien, sec: 100 puntitos que prende un «#1» y 5 «#1» que salen
@@ -261,8 +269,8 @@ Dibujos provisionales que se rehacen bien al final (funcionan, pero el arte es s
   `horseSVG()`, del logro «Jinete»): dibujos sencillos (cuadros de meta con listón rosa; caballo blanco con manchas cafés).
 - **Celebración «Podio»** (`ce_podio` en `celebFx()`, del logro «Podio»: tres escalones con medallas y confeti) y
   **caballo «Corona de oro»** (`corona` en `horseSVG()`, del logro «Bicampeón»: dorado, crin morada y coronita).
-- **Auras, letras y burbujas propias de «Imparable», «Mata gigantes», «Muralla», «Bicampeón» y «Mente de cien»**
-  (`LGAU`/`WRIN`): por ahora las de siempre (anillo de colores + emoji); se rehacen con la muestra de las 5 auras nuevas.
+- **Letras y burbujas propias de «Imparable», «Mata gigantes», «Muralla», «Bicampeón» y «Mente de cien»**
+  (`LGAU`/`WRIN`): las de siempre (colores + emoji). Sus auras ya son las nuevas (v71).
 - **Caballo «Daitaku Helios»**: colores parecidos a los de la corredora del anime, diseño propio (sin copiar el personaje).
   ✅ **Escogió la versión con los colores de la corredora** (`personajes.html?h=hel`): pelaje café oscuro `#7a4426`,
   crin y cola cafés con puntas y mechones azul rey `#2f5bff`, mantilla azul `#1f3fbf` con franja amarilla `#ffd23f` y un

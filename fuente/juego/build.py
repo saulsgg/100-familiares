@@ -89,7 +89,7 @@ pre = "const APPV='" + APPV + "';\n" + """const $=(s,r)=>(r||document).querySele
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={mute:false,music:'baja',gm:'j1',anime:true,order:'orden'};const view=()=>'tablero';let introOn=false;let flowTok=0;
 """
-alljs = pre + nj + '\n' + rd(G + 'src/fx.js') + '\n' + rd(APP + 'avatars.js') + '\n' + rd(APP + 'logros.js') + '\n' + rd(APP + 'tienda.js') + '\n' + rd(APP + 'flash_ui.js') + '\n' + rd(APP + 'cfmq.js') + '\n' + rd(H + 'netcore.js') + '\n' + rd(APP + 'nube.js') + '\n' + rd(H + 'nethost.js') + '\n' + js
+alljs = pre + nj + '\n' + rd(G + 'src/fx.js') + '\n' + rd(APP + 'avatars.js') + '\n' + rd(APP + 'logros.js') + '\n' + rd(APP + 'auras.js') + '\n' + rd(APP + 'tienda.js') + '\n' + rd(APP + 'flash_ui.js') + '\n' + rd(APP + 'cfmq.js') + '\n' + rd(H + 'netcore.js') + '\n' + rd(APP + 'nube.js') + '\n' + rd(H + 'nethost.js') + '\n' + js
 
 # ---- navegadores viejitos de teles: equivalentes para CSS moderno (los nuevos usan el original) ----
 import re as _re
@@ -146,7 +146,7 @@ print('juego.html', len(out), 'bytes ·', len(FILES), 'sonidos ·', len(json.loa
 # ---------- pantalla del jugador (va dentro del celular, sin botones de quien dirige) ----------
 import subprocess; subprocess.run(['python3', H + 'mkver.py'], check=True)
 njv = rd(G + 'src/new.js').replace(old, 'const FILES=[];')
-verjs = pre + njv + '\n' + rd(G + 'src/fx.js') + '\n' + rd(APP + 'avatars.js') + '\n' + rd(APP + 'logros.js') + '\n' + rd(APP + 'tienda.js') + '\n' + rd(APP + 'flash_ui.js') + '\n' + rd(H + 'j_verhead.js') + '\n' + flap + '\n' + rel + '\n' + rd(H + 'j_fin.js') + '\n' + rd(H + 'j_ver.js')
+verjs = pre + njv + '\n' + rd(G + 'src/fx.js') + '\n' + rd(APP + 'avatars.js') + '\n' + rd(APP + 'logros.js') + '\n' + rd(APP + 'auras.js') + '\n' + rd(APP + 'tienda.js') + '\n' + rd(APP + 'flash_ui.js') + '\n' + rd(H + 'j_verhead.js') + '\n' + flap + '\n' + rel + '\n' + rd(H + 'j_fin.js') + '\n' + rd(H + 'j_ver.js')
 vhead = head.replace('<title>100 Familiares Dijeron</title>', '<title>100 Familiares · Jugador</title>').replace('<link rel="manifest" href="manifest.webmanifest">\n', '')
 vout = (vhead + '<style>\n' + css + '\n' + rd(H + 'ver.css') + '</style>\n</head>\n<body class="ver">\n' + rd(H + 'body_ver.html') + '\n<script>\n{\n' + verjs + '\n}\n</script>\n</body>\n</html>\n')
 open(APP + 'ver.html', 'w', encoding='utf-8').write(vout)
