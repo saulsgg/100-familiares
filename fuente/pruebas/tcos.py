@@ -58,6 +58,8 @@ async def main():
         # ---- premio de temporada: set del kaiju
         await A.evaluate("__pf.onPe({e:'temp',n:901,v:{m:'2026-10',pl:2,mn:'octubre',pts:400}})"); await A.wait_for_timeout(300)
         ok(await A.evaluate("!!__pf.PF.own['wr:kaiju']&&!__pf.PF.own['au:au_kaiju']&&!__pf.PF.own['bu:bu_kaiju']"),'2° lugar: solo las letras de kaiju')
+        # (desde la v69, quedar en el podio también da el logro «Podio»: sale su tarjeta y se cierra)
+        await until(A,'!!__pf.PF.ach.podio',5000); await A.wait_for_timeout(600); t=await A.text_content('#unlt'); ok('Podio' in t,'2° lugar: logro «Podio» con su celebración: '+t[:80]); await cerrar()
         await A.evaluate("__pf.onPe({e:'temp',n:902,v:{m:'2026-11',pl:1,mn:'noviembre',pts:900}})"); await A.wait_for_timeout(1500)
         ok(await A.evaluate("['au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju'].every(k=>__pf.PF.own[k])"),'1° lugar: el set completo')
         t=await A.text_content('#unlt'); ok('Kaiju' in t,'la tarjeta de campeón dice que trae el set: '+t[:90])
