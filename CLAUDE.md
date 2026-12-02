@@ -81,7 +81,7 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   guardados) y `Cuentas` (nombres únicos, PIN con sal, aprobar aparatos nuevos, y `/cuenta/censo`: cuántos jugadores
   tienen cada logro, solo números). Se publica solo con `.github/workflows/servidor.yml` al cambiar `servidor/`
   (usa los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`).
-- **Logros** (`logros.js`): 52 logros (7 com, 8 poc, 8 rar, 6 epi, 11 leg, 8 mit, 4 sec). Los secretos traen historia (`hi`).
+- **Logros** (`logros.js`): 57 logros (7 com, 9 poc, 9 rar, 7 epi, 11 leg, 9 mit, 5 sec). Los secretos traen historia (`hi`).
   Rareza que se ajusta sola: `RADJ`/`lgR()` con el conteo del servidor (solo baja, máx. 2 escalones, ver `RCAP`/`RMIN`).
   Cada perfil guarda `achr` (rareza con la que sacó cada logro: se queda con sus cosméticos) y `achc` (hasta dónde ya se
   le compensó). Si cambias un logro de rareza a mano, ponlo en `OLDR` para que se compense a quien ya lo tenía.
@@ -96,6 +96,10 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
     con los botones seguidos de la partida (`G.st.bzr` en `j_stats.js`, solo con ronda en curso). Ojo con los perfiles en
     varios aparatos (`nube.js`): los contadores de `c` se **suman** entre aparatos; las rachas «la mejor» van en `PSMX`
     (se queda la más alta) y lo que va en curso fuera de `c` (como `p.drun`, la racha de duelos).
+  - v69 (pedazo B): `lgVal(p,l)` dice cuánto lleva cada logro: contador `k`, cuántas cosas distintas (`set`: `grp` grupos
+    jugados, `tms` meses jugados, `tp` temporadas con premio) o una cuenta (`f`, p. ej. `lgCamps()`: meses seguidos en 1er
+    lugar). `grp` y `tms` los llena `lgGame()` con lo que manda la pantalla al terminar la partida (`gend` con `grp` y `m`)
+    y se juntan entre aparatos (`PSSETS`). La Ronda Relámpago manda `all1` en `fm` («Mente de cien», `j_flash.js`).
 
 ## Armar, probar y publicar
 1. Cambia fuentes. Si tocaste preguntas: `python3 fuente/juego/merge.py`.
@@ -201,7 +205,7 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
           epi «Jinete» (gana 5 fotos finales; extra: caballo «Pinto»), leg «Imparable» (gana el botón 5 veces seguidas
           en una partida), leg «Mata gigantes» (gana un Cara a cara contra el campeón de la temporada, el de la corona),
           mit «Muralla» (gana 10 Cara a cara seguidos).
-        - **Pedazo B** (temporadas, grupos y el secreto; ~1 h y ~0.4–0.6 M tokens): poc «Dos casas» (juega en los dos
+        - ✅ **Pedazo B** publicado en la v69 (prueba `tlgb`): poc «Dos casas» (juega en los dos
           grupos, Familia y Amigos), rar «Temporadista» (juega en 3 temporadas distintas), epi «Podio» (queda entre
           los 3 primeros de una temporada; extra: celebración «Podio»), mit «Bicampeón» (1er lugar de la temporada dos
           meses seguidos; extra: caballo «Corona de oro») y un secreto. **«Dos coronas» se descartó** (ser campeón en
@@ -248,8 +252,10 @@ Dibujos provisionales que se rehacen bien al final (funcionan, pero el arte es s
   bracitos arriba; fondo azul noche `#26206e` con estrellitas. Al animarla: que chisporroteen las chispas.
 - **Fondo «Línea de meta»** (`fo_meta` en `FOND`, del logro «Por una nariz») y **caballo «Pinto»** (`hrPin` en
   `horseSVG()`, del logro «Jinete»): dibujos sencillos (cuadros de meta con listón rosa; caballo blanco con manchas cafés).
-- **Auras, letras y burbujas propias de «Imparable», «Mata gigantes» y «Muralla»** (`LGAU`/`WRIN`): por ahora las de
-  siempre (anillo de colores + emoji); se rehacen con la muestra de las 5 auras nuevas.
+- **Celebración «Podio»** (`ce_podio` en `celebFx()`, del logro «Podio»: tres escalones con medallas y confeti) y
+  **caballo «Corona de oro»** (`corona` en `horseSVG()`, del logro «Bicampeón»: dorado, crin morada y coronita).
+- **Auras, letras y burbujas propias de «Imparable», «Mata gigantes», «Muralla», «Bicampeón» y «Mente de cien»**
+  (`LGAU`/`WRIN`): por ahora las de siempre (anillo de colores + emoji); se rehacen con la muestra de las 5 auras nuevas.
 - **Caballo «Daitaku Helios»**: colores parecidos a los de la corredora del anime, diseño propio (sin copiar el personaje).
   ✅ **Escogió la versión con los colores de la corredora** (`personajes.html?h=hel`): pelaje café oscuro `#7a4426`,
   crin y cola cafés con puntas y mechones azul rey `#2f5bff`, mantilla azul `#1f3fbf` con franja amarilla `#ffd23f` y un

@@ -9,7 +9,7 @@ const meSave=p=>{LSx.set('bt-prof',p);try{psSaved(p,LSx.get('bt-myav',null))}cat
 function meAv(p){const b=LSx.get('bt-myav',null);if(!(typeof b==='string'&&AVM[b]))return null;return avJoin(b,p.eq.sk,p.eq.ac,p.eq.fo)}
 let MEGAIN=0,MET=0;
 function meCoin(p,n){n=Math.round(n);if(!(n>0))return;p.coin=(p.coin||0)+n;MEGAIN+=n}
-function meCheck(p){const nu=[];LOGROS.forEach(l=>{if(p.ach[l.id])return;const v=l.k==='streak'?(p.c.streakMax||0):(p.c[l.k]||0);if(v>=l.goal){p.ach[l.id]=Date.now();p.achr[l.id]=lgR(l.id);nu.push(l)}});
+function meCheck(p){const nu=[];LOGROS.forEach(l=>{if(p.ach[l.id])return;const v=lgVal(p,l);if(v>=l.goal){p.ach[l.id]=Date.now();p.achr[l.id]=lgR(l.id);nu.push(l)}});
   nu.forEach(l=>{const r=lgR(l.id);meCoin(p,COIN.ach[r]);later(400,()=>toast(`${['🏅','🎖️','💎','🔮','👑','🌈','🗝️'][r]||'🏅'} ¡Logro${r===6?' secreto':''}! «${l.n}» · +${COIN.ach[r]} 🪙`))})}
 /* si un logro bajó de rareza: compensación (una sola vez) y se queda con lo que le dio */
 function meRar(){try{if(!meProf())return;const p=meLoad(),r=rarComp(p);if(r.coin>0){meCoin(p,r.coin);r.L.forEach((x,i)=>later(2500+i*2600,()=>toast(`🎁 «${x.l.n}» ahora es ${RAR[x.to].n}: te quedas con lo que te dio y +${x.n} 🪙`)))}meDone(p)}catch(e){}}
@@ -23,9 +23,9 @@ window.__mePe=(e,v,x)=>{if(!meProf())return;if(x&&x.n!=null){if(MEPEN.has(x.n))r
   switch(e){
     case 'q':{if(typeof x.id!=='string')return;let S=LSx.get('bt-seen',[]);if(!Array.isArray(S))S=[];if(!S.includes(x.id)){S.push(x.id);if(S.length>500)S=S.slice(-500);LSx.set('bt-seen',S)}const me=NH.P.get('me');if(me)me.seen=S;return}
     case 'hit':add('hits');if(v.i===0)add('ones');if(v.steal)add('steals');if(v.hive)add('hive');meCoin(p,COIN.hit+(v.i===0?COIN.one:0)+(v.steal?COIN.steal:0));break;
-    case 'gend':add('games');if(v.won){add('wins');add('streak');c.streakMax=Math.max(c.streakMax||0,c.streak);if(v.diff>=300)add('win300');if(v.perfect)add('perfect');if(v.comeback)add('comeback');if(v.edge)add('edge')}
+    case 'gend':add('games');lgGame(p,v);if(v.won){add('wins');add('streak');c.streakMax=Math.max(c.streakMax||0,c.streak);if(v.diff>=300)add('win300');if(v.perfect)add('perfect');if(v.comeback)add('comeback');if(v.edge)add('edge')}
       else if(!v.tie)c.streak=0;{const d=shopDay(),k=v.rd==null||v.rd>=3?1:.5;meCoin(p,k*(COIN.game+(v.won?COIN.win:v.tie?COIN.tie:0))+(p.day!==d?COIN.day:0)+(v.won&&c.streak>=3?COIN.streak:0));p.day=d}break;
-    case 'fm':if(v.solo>0)meCoin(p,Math.min(COIN.flMax,Math.round(v.solo/10)));if(v.solo>=150)add('fm150');if(v.team>=200)add('fm200');break;
+    case 'fm':if(v.solo>0)meCoin(p,Math.min(COIN.flMax,Math.round(v.solo/10)));if(v.solo>=150)add('fm150');if(v.team>=200)add('fm200');if(v.all1)add('mente');break;
     default:if(['steal3','clean','sup','brk','brk4','cmd3'].includes(e))add(e);else if(!lgCount(p,e,v))return}
   meCheck(p);meDone(p)};
 /* botones: lo que cuenta tu celular cuando ganas o empatas el botón */
@@ -42,7 +42,7 @@ function meRes(m){if(MERS.has(m.r)||!meProf())return;const p=meLoad();
 /* nombre de tu perfil ya escrito */
 /* temporada: también cuentas tú (con el id de tu celular) y se te paga el premio aquí */
 {try{const u=LSx.get('bt-uid',null);if(typeof u==='string'&&meProf()){const p=meLoad();let got=0;TEMP.past.slice(0,3).forEach(s=>{const i=s.top.findIndex(x=>x.u===u);if(i>=0&&!p.tp[s.m]){p.tp[s.m]=i+1;tpSetGive(p,i+1);meCoin(p,COIN.tp[i]);got=1;
-      later(1500,()=>toast(`${['🥇','🥈','🥉'][i]} Quedaste ${i+1}° en la temporada de ${mesN(s.m)}${i===0?': título «Campeón de temporada»':''} · +${COIN.tp[i]} 🪙`))}});if(got)meDone(p)}}catch(e){}}
+      later(1500,()=>toast(`${['🥇','🥈','🥉'][i]} Quedaste ${i+1}° en la temporada de ${mesN(s.m)}${i===0?': título «Campeón de temporada»':''} · +${COIN.tp[i]} 🪙`))}});if(got){meCheck(p);meDone(p)}}}catch(e){}}
 meSync();
 window.__j.meLoad=meLoad;window.__j.lgR=id=>lgR(id);window.__j.radj=()=>RADJ;
 later(1200,meRar);later(5000,meRarSync);

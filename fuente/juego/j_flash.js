@@ -46,7 +46,9 @@ function flDouble(){if(!FL)return;FL.dbl=true;cinta('¡PUNTOS DOBLES!',`${NAMES[
   [0,1].forEach(t=>{const pts=FL.sum[t]*2;if(pts>0)later(900+t*500,()=>{G.sc[t]+=pts;saveG();scoreShow();bump($('#tm'+t),1.08);sfr('pts',.8)})});
   /* logros: 150 tú solo, 200 tu equipo (antes de doblar) */
   try{[0,1].forEach(t=>{const solo=[0,1].map(b=>FL.qs.reduce((s,q,k)=>{const i=FL.mi[t][b][k],dup=b===1&&i>=0&&FL.mi[t][0][k]===i;return s+(i>=0&&!dup?q.a[i][1]:0)},0));
-    flPhones(t).forEach(p=>{const ix=FL.pl[t].indexOf(p.uid),mine=ix<0?0:FL.pl[t][0]===FL.pl[t][1]?Math.max(solo[0],solo[1]):solo[ix];pe(p,'fm',{solo:mine,team:FL.sum[t]})})})}catch(e){}
+    /* «Mente de cien» (secreto): en tu tanda, las 5 fueron la #1 (en la segunda tanda, sin repetir la de tu compañero) */
+    const all1=b=>FL.qs.every((q,k)=>FL.mi[t][b][k]===0&&!(b===1&&FL.mi[t][0][k]===0));
+    flPhones(t).forEach(p=>{const ix=FL.pl[t].indexOf(p.uid),mine=ix<0?0:FL.pl[t][0]===FL.pl[t][1]?Math.max(solo[0],solo[1]):solo[ix];pe(p,'fm',{solo:mine,team:FL.sum[t],all1:[0,1].some(b=>FL.pl[t][b]===p.uid&&all1(b))})})})}catch(e){}
   T(5200,()=>flEnd(false))}
 function flEnd(skip){if(!FL)return;clearTimeout(FL.T);const id=FL.id;[0,1].forEach(t=>flPhones(t).forEach(p=>nhTo(p,{t:'fl',id,st:'off'},1)));FL=null;G.flashDone=1;saveG();flDraw(null);
   if(skip)toast('Se saltó la Ronda Relámpago');showEnd()}

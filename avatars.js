@@ -201,7 +201,8 @@ const HSKIN={fuego:['#c2410c','#ffb020'],uni:['#fbf8ff','url(#hrRain)'],fant:['r
   /* de la tiendita */rosa:['#ffb3d1','#ff4f9a'],cebra:['url(#hrZeb)','#1d1d1d'],noche:['#1b1f4a','#7ab8ff'],dorado:['#f2c230','#fff3a8'],choco:['#7a4a26','#2b1a12'],hielo:['#d6f0ff','#5bb6ff'],neon:['#7cff5a','#ff2bd6'],galaxia:['#6a3cff','#c9f7ff'],
   /* del creador */creador:['#f7cf3c','url(#hrRain)'],
   /* del logro «Daitaku Helios»: café oscuro con crin café y azul rey */helios:['#7a4426','url(#hrHel)'],
-  /* del logro «Jinete»: blanco con manchas cafés (dibujo provisional) */pinto:['url(#hrPin)','#3a2416']};
+  /* del logro «Jinete»: blanco con manchas cafés (dibujo provisional) */pinto:['url(#hrPin)','#3a2416'],
+  /* del logro «Bicampeón»: dorado con crin morada y coronita (dibujo provisional) */corona:['#f5c518','#7b2cbf']};
 /* oscurece un color #rrggbb (contornos y patas de atrás); si no es un color simple, usa el de repuesto */
 const hxDk=(c,f,d)=>{const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return d;const n=parseInt(m[1],16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*f).toString(16).padStart(2,'0')).join('')};
 /* galope: [rodilla, casco] medidos desde la cadera (h) o el hombro (f); las patas del otro lado van un cuadro adelantadas */
@@ -234,7 +235,7 @@ function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxD
   <path d="M118 100 C112 76 140 66 170 70 C200 72 226 74 238 78 C246 62 262 44 280 36 C292 24 310 26 320 40 C332 54 342 66 340 76 C338 86 324 88 312 80 C304 76 296 70 292 68 C284 82 274 100 262 120 C266 132 256 140 244 142 C214 154 160 152 132 146 C112 140 108 118 118 100Z" fill="none" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
   ${hz==='noche'?'<g fill="#fff6b0"><circle cx="140" cy="112" r="3.5"/><circle cx="214" cy="128" r="2.6"/><circle cx="232" cy="104" r="2.2"/><circle cx="128" cy="130" r="2"/></g>':''}
   ${legs(0)}
-  <path d="M150 74h56l6 40h-66z" fill="${hel?'#1f3fbf':'currentColor'}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M149 106h63" stroke="${hel?'#ffd23f':'rgba(255,255,255,.45)'}" stroke-width="6"/>
+  <path d="M150 74h56l6 40h-66z" fill="${hel?'#1f3fbf':'currentColor'}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M149 106h63" stroke="${hel||hz==='corona'?'#ffd23f':'rgba(255,255,255,.45)'}" stroke-width="6"/>
   ${hel?sun:num?`<text x="179" y="102" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="30" fill="#fff" stroke="${O}" stroke-width="5" paint-order="stroke">${num}</text>`:''}
   <path d="M166 72C172 62 192 62 198 72" fill="#5a2a14" stroke="${O}" stroke-width="5"/>
   <path class="hr-mane" d="M282 32C266 36 256 48 248 64C242 76 236 88 228 94C232 82 222 84 218 76C228 70 224 62 232 56C222 52 232 40 240 38C234 30 248 26 258 28C254 18 272 16 284 28Z" fill="${m}" stroke="${mo}" stroke-width="5" stroke-linejoin="round"/>
@@ -242,6 +243,7 @@ function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxD
   <path d="M282 30L280 10L294 26Z" fill="${c}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M284 26L283 15L290 24Z" fill="#ffb3c8"/>
   <path d="M286 34C296 28 304 32 304 40C298 38 292 40 288 44Z" fill="${m}" stroke="${mo}" stroke-width="4" stroke-linejoin="round"/>
   ${hz==='uni'?'<path d="M296 30L314 2L305 34Z" fill="#ffe27a" stroke="#c47a00" stroke-width="3" stroke-linejoin="round"/>':''}
+  ${hz==='corona'?'<g transform="rotate(14 297 14)"><path d="M285 24L282 7L290 14L297 2L304 14L312 7L309 24Z" fill="#ffd23f" stroke="#a86a00" stroke-width="2.5" stroke-linejoin="round"/><circle cx="297" cy="16" r="2.6" fill="#ff2d8a"/><circle cx="289" cy="19" r="1.7" fill="#1fd1c1"/><circle cx="305" cy="19" r="1.7" fill="#1fd1c1"/></g>':''}
   ${hel?'<path d="M288 25l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3-5.4 3 1.3-6-4.5-4 6-.6z" fill="#ffd23f" stroke="#a86a00" stroke-width="2" stroke-linejoin="round"/>':''}
   <circle cx="300" cy="50" r="8.5" fill="#24100a"/><circle cx="297" cy="46.5" r="3.4" fill="#fff"/><circle cx="303" cy="53" r="1.5" fill="#fff"/>
   <path d="M292 40q8-4 15 0" stroke="${O}" stroke-width="3.5" fill="none" stroke-linecap="round"/>

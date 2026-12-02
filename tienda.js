@@ -39,7 +39,7 @@ const SHOP=[
   {id:'ti_ninja',k:'ti',r:0,n:'Ninja del Botón'},{id:'ti_capitan',k:'ti',r:2,n:'Capitán del Tablero'},{id:'ti_astro',k:'ti',r:2,n:'Astronauta de las Encuestas'},{id:'ti_mago',k:'ti',r:2,n:'Mago de las Respuestas'},
   {id:'ti_dino',k:'ti',r:3,n:'Rey de los Dinosaurios'},{id:'ti_jefe',k:'ti',r:3,n:'Jefe Final'},
   /* no se venden: los da un logro (lg) */
-  {id:'fo_meta',k:'fo',r:2,n:'Fondo línea de meta',ns:1,lg:'nariz'},
+  {id:'fo_meta',k:'fo',r:2,n:'Fondo línea de meta',ns:1,lg:'nariz'},{id:'ce_podio',k:'ce',r:3,n:'Celebración: podio',ns:1,lg:'podio'},
   /* no se vende: se da como compensación */
   {id:'ti_veterano',k:'ti',r:4,n:'Veterano',ns:1},
   /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
@@ -163,5 +163,9 @@ function celebFx(kind,el){if(!el||!document.body)return;const rm=window.matchMed
       if(!rm&&!lite)lay.animate([{transform:'translate(0,0)'},{transform:'translate(-6px,4px)'},{transform:'translate(5px,-4px)'},{transform:'translate(-3px,2px)'},{transform:'translate(0,0)'}],{duration:260})},t));
     for(let i=0;i<10*N;i++){const a=Math.random()*Math.PI*2,v=80+Math.random()*150;setTimeout(()=>P('<svg width="34" height="48" viewBox="0 0 20 28"><path d="M12 0L2 16h7l-3 12L18 10h-7z" fill="#c084fc" stroke="#f5e9ff" stroke-width="1.2" stroke-linejoin="round"/></svg>',cx,cy,[{transform:'translate(-50%,-50%) scale(.3)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v}px)) scale(1.3) rotate(${(Math.random()-.5)*60}deg)`,opacity:0}],900),600+Math.random()*700)}
     setTimeout(()=>{const t=document.createElement('b');t.className='kai-tx';t.textContent='¡GRRROAAAR!';lay.appendChild(t)},900);lay.classList.add('flash')}
+  else if(kind==='ce_podio'){/* tres escalones que suben (2°, 1° y 3°) y lluvia de confeti (dibujo provisional) */
+    [[-1,'🥈','#c9d3e6',.62],[0,'🥇','#ffd23f',1],[1,'🥉','#e0915a',.42]].forEach(([k,ic,c,h],j)=>setTimeout(()=>{const x=cx+k*Math.min(80,r.width*.3);
+      P(`<b class="pod" style="height:${Math.round(34+46*h)}px;--pc:${c}"><i>${ic}</i></b>`,x,r.bottom,[{transform:'translate(-50%,0)',opacity:0},{transform:'translate(-50%,-100%)',opacity:1,offset:.25},{transform:'translate(-50%,-100%)',opacity:1,offset:.85},{transform:'translate(-50%,-100%)',opacity:0}],2600)},[200,0,400][j]));
+    setTimeout(()=>{for(let i=0;i<30*N;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,v=90+Math.random()*170;P(`<b style="background:${cols[i%6]}"></b>`,cx,r.bottom-60,[{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v+150}px)) rotate(${Math.random()*720}deg)`,opacity:0}],1500+Math.random()*500)}},650)}
   setTimeout(()=>lay.remove(),3400)}
-const CEIC={ce_creador:'👑',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'🪙',ce_pinata:'🪅',ce_kaiju:'🌋'};
+const CEIC={ce_creador:'👑',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'🪙',ce_pinata:'🪅',ce_kaiju:'🌋',ce_podio:'🏆'};

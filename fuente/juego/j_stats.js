@@ -66,7 +66,7 @@ const teamPe=(t,e,v)=>NH.P.forEach(p=>{if(p.team===t)pe(p,e,v)});
 function peGameEnd(w,a,b){if(G.st.gend)return;G.st.gend=1;saveG();const diff=Math.abs(a-b),cb=G.st.cb;
   [0,1].forEach(t=>{const c=G.cmd&&G.cmd[t]||{};if(c.p&&c.s&&c.c)teamPe(t,'cmd3')});
   NH.P.forEach(p=>{if(p.team<0)return;const won=w===p.team;
-    pe(p,'gend',{rd:(G.ri|0)+1,won,tie:w<0,diff,perfect:won&&!(G.st.t[p.team].xx>0),comeback:won&&cb!=null&&(p.team===0?cb<=-200:cb>=200),edge:won&&!!(R&&R.edge&&R.edge.uid===p.uid)})})}
+    pe(p,'gend',{rd:(G.ri|0)+1,won,tie:w<0,diff,perfect:won&&!(G.st.t[p.team].xx>0),comeback:won&&cb!=null&&(p.team===0?cb<=-200:cb>=200),edge:won&&!!(R&&R.edge&&R.edge.uid===p.uid),grp:GR.cur||'',m:mesKey()})})}
 {const f0=finStart;finStart=function(){try{if(R){const[a,b]=G.sc;peGameEnd(a===b?-1:a>b?0:1,a,b)}}catch(e){}return f0.apply(this,arguments)}}
 
 /* ===================== SALÓN DE LA FAMA (es del grupo: se arma con lo de todas sus pantallas, ver j_temp) ===================== */

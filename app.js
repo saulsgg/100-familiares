@@ -832,7 +832,7 @@ let SEEN=(a=>Array.isArray(a)?a.filter(x=>typeof x==='string').slice(-500):[])(L
 const PEN=new Set(),UNQ=[];let UNON=false;
 function pfSave(){LS.set('bt-prof',PF);try{psSaved(PF,P.av)}catch(e){}}
 function pfAdd(k,v){PF.c[k]=(PF.c[k]||0)+(v==null?1:v);pfCheck()}
-function pfCheck(){const nu=[];LOGROS.forEach(l=>{if(PF.ach[l.id])return;const v=l.k==='streak'?(PF.c.streakMax||0):(PF.c[l.k]||0);if(v>=l.goal){PF.ach[l.id]=Date.now();PF.achr[l.id]=lgR(l.id);nu.push(Object.assign({},l,{r:lgR(l.id)}))}});pfSave();if(nu.length)coinAdd(nu.reduce((a,l)=>a+COIN.ach[l.r],0));
+function pfCheck(){const nu=[];LOGROS.forEach(l=>{if(PF.ach[l.id])return;const v=lgVal(PF,l);if(v>=l.goal){PF.ach[l.id]=Date.now();PF.achr[l.id]=lgR(l.id);nu.push(Object.assign({},l,{r:lgR(l.id)}))}});pfSave();if(nu.length)coinAdd(nu.reduce((a,l)=>a+COIN.ach[l.r],0));
   if(nu.length){nu.sort((a,b)=>a.r-b.r).forEach(l=>UNQ.push(l));unlNext();if(!$('#prof').hidden)profDraw()}}
 /* lo que tengo desbloqueado para ponerme */
 const pfRmax=()=>Math.max(-1,...Object.keys(PF.ach).filter(k=>LGM[k]).map(k=>lgKept(PF,k)));
@@ -846,11 +846,11 @@ function onPe(m){const key=P.code+':'+m.n;if(m.n!=null){if(PEN.has(key))return;P
   switch(m.e){
     case 'q':if(typeof m.id==='string'&&!SEEN.includes(m.id)){SEEN.push(m.id);if(SEEN.length>500)SEEN=SEEN.slice(-500);LS.set('bt-seen',SEEN)}return;
     case 'hit':PF.c.hits=(PF.c.hits||0)+1;if(v.i===0)PF.c.ones=(PF.c.ones||0)+1;if(v.steal)PF.c.steals=(PF.c.steals||0)+1;coinAdd(COIN.hit+(v.i===0?COIN.one:0)+(v.steal?COIN.steal:0));if(v.hive)PF.c.hive=(PF.c.hive||0)+1;pfCheck();return;
-    case 'gend':PF.c.games=(PF.c.games||0)+1;if(v.won){PF.c.wins=(PF.c.wins||0)+1;PF.c.streak=(PF.c.streak||0)+1;PF.c.streakMax=Math.max(PF.c.streakMax||0,PF.c.streak);
+    case 'gend':PF.c.games=(PF.c.games||0)+1;lgGame(PF,v);if(v.won){PF.c.wins=(PF.c.wins||0)+1;PF.c.streak=(PF.c.streak||0)+1;PF.c.streakMax=Math.max(PF.c.streakMax||0,PF.c.streak);
         if(v.diff>=300)PF.c.win300=(PF.c.win300||0)+1;if(v.perfect)PF.c.perfect=(PF.c.perfect||0)+1;if(v.comeback)PF.c.comeback=(PF.c.comeback||0)+1;if(v.edge)PF.c.edge=(PF.c.edge||0)+1}
       else if(!v.tie)PF.c.streak=0;later(4000,()=>rarSync(1));
       {const d=shopDay(),k=v.rd==null||v.rd>=3?1:.5;coinAdd(k*(COIN.game+(v.won?COIN.win:v.tie?COIN.tie:0))+(PF.day!==d?COIN.day:0)+(v.won&&PF.c.streak>=3?COIN.streak:0));PF.day=d}pfCheck();return;
-    case 'fm':if(v.solo>0)coinAdd(Math.min(COIN.flMax,Math.round(v.solo/10)));if(v.solo>=150)PF.c.fm150=(PF.c.fm150||0)+1;if(v.team>=200)PF.c.fm200=(PF.c.fm200||0)+1;pfCheck();return;
+    case 'fm':if(v.solo>0)coinAdd(Math.min(COIN.flMax,Math.round(v.solo/10)));if(v.solo>=150)PF.c.fm150=(PF.c.fm150||0)+1;if(v.team>=200)PF.c.fm200=(PF.c.fm200||0)+1;if(v.all1)PF.c.mente=(PF.c.mente||0)+1;pfCheck();return;
     case 'temp':tpPrize(v);return;
     case 'comp':compGet(v);return;
     default:if(lgCount(PF,m.e,v))pfCheck();else if(['steal3','clean','sup','brk','brk4','cmd3'].includes(m.e))pfAdd(m.e)}}
@@ -924,7 +924,7 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
     box('w','Letras de tus respuestas',0,wri+wriLk,(PF.eq.w?`<div class="prof-wrp">${wrPrev(PF.eq.w)}</div>`:'')+org('w')+tpNote('wr'))+
     grp('bu','bu','Burbuja del chat','Normal',['bu_creador','👑 Del creador'],lgc('bu','bu_lg'))+grp('ce','ce','Celebración al ganar el botón','Ninguna',['ce_creador','👑 Del creador']);
   $('#profn').textContent=`${got.length} de ${LOGROS.length}`;
-  $('#proflg').innerHTML=(PF.cre?'<div class="prof-rg prof-cre" style="--rc:#ffd23f"><h4>Creador</h4><div class="prof-lg ok"><span class="prof-li">👑</span><div><b class="tit-cre">El Creador</b><small>Hiciste este juego (con ayuda de Claude). Solo existe uno.</small></div></div></div>':'')+RAR.map((R0,i)=>{const L=LOGROS.filter(l=>lgR(l.id)===i);if(!L.length)return'';return `<div class="prof-rg" style="--rc:${R0.c}"><h4>${R0.n} <span class="prof-rgn">${L.length}</span></h4>`+L.map(l=>{const ok=!!PF.ach[l.id],sec=i===6&&!ok,v=l.k==='streak'?(c.streakMax||0):(c[l.k]||0),kr=ok?lgKept(PF,l.id):i;
+  $('#proflg').innerHTML=(PF.cre?'<div class="prof-rg prof-cre" style="--rc:#ffd23f"><h4>Creador</h4><div class="prof-lg ok"><span class="prof-li">👑</span><div><b class="tit-cre">El Creador</b><small>Hiciste este juego (con ayuda de Claude). Solo existe uno.</small></div></div></div>':'')+RAR.map((R0,i)=>{const L=LOGROS.filter(l=>lgR(l.id)===i);if(!L.length)return'';return `<div class="prof-rg" style="--rc:${R0.c}"><h4>${R0.n} <span class="prof-rgn">${L.length}</span></h4>`+L.map(l=>{const ok=!!PF.ach[l.id],sec=i===6&&!ok,v=lgVal(PF,l),kr=ok?lgKept(PF,l.id):i;
     return `<div class="prof-lg${ok?' ok':''}${sec?' sec':''}"><span class="prof-li">${ok?UNIC[kr]:sec?'❔':'🔒'}</span><div><b>${sec?'???':esc(l.n)}</b><small>${sec?'Es secreto: descúbrelo jugando':esc(l.d)}</small>${ok&&kr>i?`<small class="prof-kept">⭐ Lo sacaste cuando era ${RAR[kr].n}: te quedas con lo de esa rareza</small>`:''}${ok&&l.hi?`<small class="prof-hi">📜 ${esc(l.hi)}</small>`:''}${l.pasos?lgPasos(l,ok?l.pasos.length:Math.min(l.pasos.length,v)):''}${sec?'':`<small class="prof-gv">🎁 ${esc(lgGives(l,kr))}</small>`}${!ok&&!sec&&l.goal>1?`<i class="prof-pg"><i style="width:${Math.min(100,Math.round(v/l.goal*100))}%"></i></i><small>${Math.min(v,l.goal)} de ${l.goal}</small>`:''}</div></div>`}).join('')+'</div>'}).join('');profExtra()}
 /* pasos de un acertijo: ✔ los hechos, la pista del que sigue y los demás escondidos */
 function lgPasos(l,n){return `<ol class="prof-pasos">${l.pasos.map((x,i)=>i<n?`<li class="ok">✔ ${esc(x.n)}</li>`:i===n?`<li class="go"><b>Paso ${i+1}: ${esc(x.n)}</b><small>💡 ${esc(x.p)}</small></li>`:`<li class="no">Paso ${i+1}: ???</li>`).join('')}</ol>`}
@@ -1002,7 +1002,7 @@ function coinFin(){const e=$('#finphco');if(!e)return;const g=PF.ge&&PF.ge.code=
 /* premio de temporada (lo manda la pantalla grande; se cobra una sola vez por mes) */
 function tpPrize(v){if(!v||typeof v.m!=='string'||!/^\d{4}-\d{2}$/.test(v.m)||!(v.pl>=1&&v.pl<=3)||PF.tp[v.m])return;PF.tp[v.m]=v.pl;tpSetGive(PF,v.pl);coinAdd(COIN.tp[v.pl-1]);pfSave();const mn=String(v.mn||v.m).slice(0,20);
   if(v.pl===1){UNQ.push({id:'tp',r:5,ic:'👑',n:'Campeón de temporada',d:`Quedaste en 1er lugar de la temporada de ${mn} (${+v.pts||0} puntos)`,x:`Título «Campeón de temporada» · set completo «${TPSET.n}» (aura, letras, burbuja y celebración) · +${COIN.tp[0]} 🪙`});unlNext()}
-  else toast(`${v.pl===2?'🥈':'🥉'} Quedaste ${v.pl}° en la temporada de ${mn}: ${v.pl===2?'letras':'burbuja'} de kaiju y +${COIN.tp[v.pl-1]} fichas`);if(!$('#prof').hidden)profDraw()}
+  else toast(`${v.pl===2?'🥈':'🥉'} Quedaste ${v.pl}° en la temporada de ${mn}: ${v.pl===2?'letras':'burbuja'} de kaiju y +${COIN.tp[v.pl-1]} fichas`);pfCheck();if(!$('#prof').hidden)profDraw()}
 /* compensación por reiniciar las tablas (cada una se cobra una sola vez) */
 function compGet(v){if(!v||typeof v.id!=='string'||!(v.c>0)||PF.comp[v.id])return;PF.comp[v.id]=1;const c=Math.min(2000,Math.floor(v.c));coinAdd(c);PF.own['ti:ti_veterano']=1;pfSave();
   UNQ.push({id:'comp',r:4,ic:'🎖️',lab:'Compensación',n:'Reiniciamos las tablas',d:String(v.d||'Por lo que ya llevabas jugado antes del reinicio'),x:`+${c} 🪙 · Título «Veterano»`});unlNext();if(!$('#prof').hidden)profDraw()}
