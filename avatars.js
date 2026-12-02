@@ -200,7 +200,8 @@ const COATS=[['#b8622e','#4a2210'],['#7a4426','#2a1208'],['#e8e0d4','#9a8a78'],[
 const HSKIN={fuego:['#c2410c','#ffb020'],uni:['#fbf8ff','url(#hrRain)'],fant:['rgba(210,230,255,.55)','rgba(170,200,255,.75)'],
   /* de la tiendita */rosa:['#ffb3d1','#ff4f9a'],cebra:['url(#hrZeb)','#1d1d1d'],noche:['#1b1f4a','#7ab8ff'],dorado:['#f2c230','#fff3a8'],choco:['#7a4a26','#2b1a12'],hielo:['#d6f0ff','#5bb6ff'],neon:['#7cff5a','#ff2bd6'],galaxia:['#6a3cff','#c9f7ff'],
   /* del creador */creador:['#f7cf3c','url(#hrRain)'],
-  /* del logro «Daitaku Helios»: café oscuro con crin café y azul rey */helios:['#7a4426','url(#hrHel)']};
+  /* del logro «Daitaku Helios»: café oscuro con crin café y azul rey */helios:['#7a4426','url(#hrHel)'],
+  /* del logro «Jinete»: blanco con manchas cafés (dibujo provisional) */pinto:['url(#hrPin)','#3a2416']};
 /* oscurece un color #rrggbb (contornos y patas de atrás); si no es un color simple, usa el de repuesto */
 const hxDk=(c,f,d)=>{const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return d;const n=parseInt(m[1],16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*f).toString(16).padStart(2,'0')).join('')};
 /* galope: [rodilla, casco] medidos desde la cadera (h) o el hombro (f); las patas del otro lado van un cuadro adelantadas */
@@ -218,6 +219,7 @@ function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxD
   const legs=far=>Object.keys(HLEG).map(f=>`<g class="hr-f ${f}">${leg(f,far)}</g>`).join('');
   const defs=(hz==='uni'||hz==='creador'?'<linearGradient id="hrRain" x1="0" x2="1"><stop offset="0" stop-color="#ff5ce1"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#3fe0cc"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>':'')+
     (hel?'<linearGradient id="hrHel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b3a1e"/><stop offset=".58" stop-color="#6b3a1e"/><stop offset=".61" stop-color="#2f5bff"/><stop offset="1" stop-color="#2f5bff"/></linearGradient>':'')+
+    (hz==='pinto'?'<pattern id="hrPin" width="110" height="90" patternUnits="userSpaceOnUse"><rect width="110" height="90" fill="#f6f0e4"/><path d="M6 8C24 0 46 6 44 24C42 40 18 44 8 34C0 26-2 14 6 8Z" fill="#7a4426"/><path d="M62 44C80 36 104 44 102 62C100 78 76 84 64 74C54 66 52 50 62 44Z" fill="#7a4426"/><path d="M80 4C90 0 100 6 98 14C94 20 84 20 80 14Z" fill="#7a4426"/></pattern>':'')+
     (hz==='cebra'?'<pattern id="hrZeb" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="22" height="22" fill="#f4f1ea"/><rect width="9" height="22" fill="#1d1d1d"/></pattern>':'')+
     `<clipPath id="hrBd"><path d="${HBODY}"/></clipPath>`;
   const sun=`<g class="hr-sun"><g stroke="#ffd23f" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<path d="M${(180+14*Math.cos(r)).toFixed(1)} ${(90+14*Math.sin(r)).toFixed(1)}L${(180+19*Math.cos(r)).toFixed(1)} ${(90+19*Math.sin(r)).toFixed(1)}"/>`}).join('')}</g><circle cx="180" cy="90" r="11" fill="#ffd23f" stroke="#c47a00" stroke-width="3"/></g>`;

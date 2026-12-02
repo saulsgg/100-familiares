@@ -81,12 +81,19 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   guardados) y `Cuentas` (nombres únicos, PIN con sal, aprobar aparatos nuevos, y `/cuenta/censo`: cuántos jugadores
   tienen cada logro, solo números). Se publica solo con `.github/workflows/servidor.yml` al cambiar `servidor/`
   (usa los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`).
-- **Logros** (`logros.js`): 42 logros (5 com, 6 poc, 6 rar, 5 epi, 9 leg, 7 mit, 4 sec). Los secretos traen historia (`hi`).
+- **Logros** (`logros.js`): 52 logros (7 com, 8 poc, 8 rar, 6 epi, 11 leg, 8 mit, 4 sec). Los secretos traen historia (`hi`).
   Rareza que se ajusta sola: `RADJ`/`lgR()` con el conteo del servidor (solo baja, máx. 2 escalones, ver `RCAP`/`RMIN`).
   Cada perfil guarda `achr` (rareza con la que sacó cada logro: se queda con sus cosméticos) y `achc` (hasta dónde ya se
   le compensó). Si cambias un logro de rareza a mano, ponlo en `OLDR` para que se compense a quien ya lo tenía.
   `cosOrigin()` dice de dónde sale cada cosmético (vestidor, animalitos y tienda). Un logro nuevo necesita su contador en
-  `app.js` (`onPe`/`pfRes`) **y** en `fuente/juego/j_me.js` (`__mePe`/`meRes`), y si es legendario o más, su aura en `LGAU`.
+  `app.js` (`onPe`/`pfRes`) **y** en `fuente/juego/j_me.js` (`__mePe`/`meRes`), y si es legendario o más, su aura en `LGAU`
+  y sus letras en `WRIN` (`lg<id>`; el id solo con letras minúsculas). Contadores que comparten celular y pantalla:
+  `lgCount()` (avisos `spin`, `duel` y `bzrun` de la pantalla) y `lgPhoto()` (ganar el botón en foto final) en `logros.js`.
+  Premios de logros que son cosas de la tienda (fondos, celebraciones…): pieza en `SHOP` con `ns:1,lg:'<id>'`; se tiene
+  con solo tener el logro (`own()` en `app.js`) y con candado dice de qué logro sale. Caballos: en `HORSES` con `lg`.
+  - v68 (pedazo A): la pantalla avisa `spin` a quien avienta la ruleta (`wSpinFx` en `j_wheel.js`), `duel` a los dos del
+    Cara a cara (`caraPe()` en `j_cara.js`; `giant` si le ganó al campeón de la temporada, `__tempChamp`) y `bzrun`
+    con los botones seguidos de la partida (`G.st.bzr` en `j_stats.js`, solo con ronda en curso).
 
 ## Armar, probar y publicar
 1. Cambia fuentes. Si tocaste preguntas: `python3 fuente/juego/merge.py`.
@@ -185,7 +192,7 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      1. **15 logros nuevos** (aprobados; quedarían 57: 7 com, 9 poc, 9 rar, 7 epi, 11 leg, 9 mit, 5 sec). Todos dan su
         título y fichas; los legendarios o más, además su aura, letras y burbuja propias (`LGAU`), más el «extra» que
         diga. Dibujos de los extras: provisionales (anotarlos abajo en «Pendiente para el rediseño»).
-        - **Pedazo A** (botón, ruleta, carrera y Cara a cara; calculado ~1.5 h y ~0.6–0.9 M tokens): com «Primer giro»
+        - ✅ **Pedazo A** publicado en la v68 (prueba `tlgn`): com «Primer giro»
           (gira la ruleta por primera vez), com «Mano a mano» (juega tu primer Cara a cara), poc «Ruletero» (gira la
           ruleta 25 veces), poc «Duelista» (gana 3 duelos de Cara a cara), rar «Por una nariz» (gana el botón en una
           foto final; extra: fondo «Línea de meta»), rar «En racha» (gana el botón 3 veces seguidas en una partida),
@@ -237,6 +244,10 @@ Dibujos provisionales que se rehacen bien al final (funcionan, pero el arte es s
   ✅ **Escogió «Bengalita»** (`personajes.html?h=d`): una chispa viva como bengala de fiesta; cuerpo de llamita rosa
   `#ff4fa3` con centro amarillo/dorado, chispas que salen de la punta de la cabeza, guiña un ojo y saca la lengua,
   bracitos arriba; fondo azul noche `#26206e` con estrellitas. Al animarla: que chisporroteen las chispas.
+- **Fondo «Línea de meta»** (`fo_meta` en `FOND`, del logro «Por una nariz») y **caballo «Pinto»** (`hrPin` en
+  `horseSVG()`, del logro «Jinete»): dibujos sencillos (cuadros de meta con listón rosa; caballo blanco con manchas cafés).
+- **Auras, letras y burbujas propias de «Imparable», «Mata gigantes» y «Muralla»** (`LGAU`/`WRIN`): por ahora las de
+  siempre (anillo de colores + emoji); se rehacen con la muestra de las 5 auras nuevas.
 - **Caballo «Daitaku Helios»**: colores parecidos a los de la corredora del anime, diseño propio (sin copiar el personaje).
   ✅ **Escogió la versión con los colores de la corredora** (`personajes.html?h=hel`): pelaje café oscuro `#7a4426`,
   crin y cola cafés con puntas y mechones azul rey `#2f5bff`, mantilla azul `#1f3fbf` con franja amarilla `#ffd23f` y un

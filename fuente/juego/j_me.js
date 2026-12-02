@@ -26,14 +26,14 @@ window.__mePe=(e,v,x)=>{if(!meProf())return;if(x&&x.n!=null){if(MEPEN.has(x.n))r
     case 'gend':add('games');if(v.won){add('wins');add('streak');c.streakMax=Math.max(c.streakMax||0,c.streak);if(v.diff>=300)add('win300');if(v.perfect)add('perfect');if(v.comeback)add('comeback');if(v.edge)add('edge')}
       else if(!v.tie)c.streak=0;{const d=shopDay(),k=v.rd==null||v.rd>=3?1:.5;meCoin(p,k*(COIN.game+(v.won?COIN.win:v.tie?COIN.tie:0))+(p.day!==d?COIN.day:0)+(v.won&&c.streak>=3?COIN.streak:0));p.day=d}break;
     case 'fm':if(v.solo>0)meCoin(p,Math.min(COIN.flMax,Math.round(v.solo/10)));if(v.solo>=150)add('fm150');if(v.team>=200)add('fm200');break;
-    default:if(['steal3','clean','sup','brk','brk4','cmd3'].includes(e))add(e);else return}
+    default:if(['steal3','clean','sup','brk','brk4','cmd3'].includes(e))add(e);else if(!lgCount(c,e,v))return}
   meCheck(p);meDone(p)};
 /* botones: lo que cuenta tu celular cuando ganas o empatas el botón */
 const MERS=new Set();
 function meRes(m){if(MERS.has(m.r)||!meProf())return;const p=meLoad();
   if(m.kind==='foul'&&m.foul){MERS.add(m.r);if(m.foul.uid==='me'){p.c.fouls=(p.c.fouls||0)+1;meCheck(p);meDone(p)}return}
   if(m.kind!=='ok'||!Array.isArray(m.list))return;const me=m.list.find(x=>x.uid==='me');if(!me)return;MERS.add(m.r);
-  if(p.best==null||me.rt<p.best)p.best=me.rt;if(m.list[0].uid==='me'){p.c.bz=(p.c.bz||0)+1;meCoin(p,COIN.bz);if(me.rt<180)p.c.rayo=(p.c.rayo||0)+1;if(me.rt<140)p.c.luz=(p.c.luz||0)+1}
+  if(p.best==null||me.rt<p.best)p.best=me.rt;if(m.list[0].uid==='me'){p.c.bz=(p.c.bz||0)+1;meCoin(p,COIN.bz);if(me.rt<180)p.c.rayo=(p.c.rayo||0)+1;if(me.rt<140)p.c.luz=(p.c.luz||0)+1;if(lgPhoto(m.list,'me'))p.c.photo=(p.c.photo||0)+1}
   if(me.rt===333)p.c.t333=(p.c.t333||0)+1;if(m.list.some(x=>x.uid!=='me'&&x.team!==me.team&&x.rt===me.rt))p.c.twin=(p.c.twin||0)+1;meCheck(p);meDone(p)}
 {const l0=NH.on.local;NH.on.local=m=>{if(m&&m.t==='res')try{meRes(m)}catch(e){}l0(m)}}
 /* el jugador de esta pantalla toma tu perfil (si en este aparato hay uno) */

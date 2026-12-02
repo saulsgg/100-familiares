@@ -1,5 +1,6 @@
 /* lo nuevo de cada versión (sale una vez en el celular después de actualizarse) */
-const NEWS=[{v:'botones-v67',t:['🏇 Carrera de caballos nueva: caballos con la mantilla de tu equipo, estela con los colores de tu aura y, si llegan casi juntos, ¡foto final con las dos cabezas en la meta!']},
+const NEWS=[{v:'botones-v68',t:['🏅 ¡10 logros nuevos! De la ruleta («Primer giro», «Ruletero»), del Cara a cara («Mano a mano», «Duelista», «Mata gigantes» y el mítico «Muralla») y del botón («En racha», «Imparable», «Por una nariz» y «Jinete»).','🎁 Premios nuevos: el fondo «Línea de meta» y el caballo «Pinto». Búscalos en tu vestidor.']},
+ {v:'botones-v67',t:['🏇 Carrera de caballos nueva: caballos con la mantilla de tu equipo, estela con los colores de tu aura y, si llegan casi juntos, ¡foto final con las dos cabezas en la meta!']},
  {v:'botones-v66',t:['📺 La tele se estrena con colores «rosa mexicano»: tablero nuevo, reloj de foquitos y animalitos más grandes en el marcador. 🎡 Los números de la ruleta ya siempre se ven derechos. 🔴 El botón de tu celular ahora es tipo maquinita: se prende rosa en el ¡YA! y te muestra tu tiempo.']},
  {v:'botones-v65',t:['🎒 El vestidor ya tiene todo: animalitos, títulos, auras, pieles, accesorios, fondos, caballos, letras, burbujas y celebraciones. Lo que te falta sale con candado y te dice cómo conseguirlo (también el set del kaiju, premio de la temporada).']},
  {v:'botones-v64',t:['🎨 Arreglos del celular nuevo: logo más compacto, títulos con efecto en tu perfil y lo que traes puesto en el vestidor se marca con una palomita.']},

@@ -48,7 +48,7 @@ async def main():
         ok(await A.evaluate('__pf.PF.coin')==280,'al volver a abrir no se paga otra vez')
         await A.evaluate("document.querySelectorAll('.unl').forEach(x=>x.hidden=true)")
         await A.click('#v-home [data-prof]'); await A.wait_for_timeout(500)
-        ok(await A.text_content('#profn')=='3 de 42','hay 42 logros: '+await A.text_content('#profn'))
+        ok(await A.text_content('#profn')=='3 de 52','hay 52 logros: '+await A.text_content('#profn'))
         n=await A.evaluate('[...document.querySelectorAll("#proflg .prof-rg")].map(g=>g.querySelector("h4").textContent).join(" | ")')
         print('    grupos:',n)
         ok(await A.evaluate('[...document.querySelectorAll("#proflg .prof-rg")].some(g=>g.querySelector("h4").textContent.startsWith("Raro")&&g.textContent.includes("Rayo")&&g.textContent.includes("cuando era Legendario"))'),'«Rayo» se ve en Raro y dice que lo sacaste cuando era Legendario')

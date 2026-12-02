@@ -33,11 +33,14 @@ function caraJudge(A,r){
 function caraRes(i){const c=R&&R.cara;if(!c||c.done||c.res[c.k]!=null)return;c.res[c.k]=i;
   if(c.k===0){if(i===0){caraWin(0);return}c.k=1;T(1500,()=>{if(R&&R.phase==='cara')caraAsk()});return}
   const a=c.res[0],b=c.res[1];
-  if(a<0&&b<0){c.done=1;G.caraN=(G.caraN|0)+1;saveG();R.caraP=null;R.cara=null;closeAsk();
+  if(a<0&&b<0){caraPe(c,-1);c.done=1;G.caraN=(G.caraN|0)+1;saveG();R.caraP=null;R.cara=null;closeAsk();
     cinta('¡NINGUNO LE ATINÓ!','Pasan los siguientes dos al botón','c-pink');nhInfo('Cara a cara: nadie atinó','Pasan los siguientes dos');
     T(2600,()=>{if(R&&R.phase==='cara')buzzOpen()});return}
   caraWin(a>=0&&(b<0||a<b)?0:1)}
-function caraWin(k){const c=R.cara;c.done=1;R.caraDone=1;G.caraN=(G.caraN|0)+1;saveG();const uid=c.q[k],t=c.t[k],p=NH.P.get(uid);F.wuid=uid;R.caraP=null;closeAsk();
+/* logros: a los dos se les cuenta el duelo (k: quién ganó, -1 si nadie); ganarle al campeón de la temporada (👑) cuenta aparte */
+function caraPe(c,k){try{const champ=u=>{const p=NH.P.get(u);return!!p&&!!window.__tempChamp&&window.__tempChamp(p.local?p.puid:p.uid)};
+  c.q.forEach((u,i)=>{const p=NH.P.get(u);if(p)pe(p,'duel',{won:i===k,giant:i===k&&champ(c.q[1-i])})})}catch(e){}}
+function caraWin(k){const c=R.cara;caraPe(c,k);c.done=1;R.caraDone=1;G.caraN=(G.caraN|0)+1;saveG();const uid=c.q[k],t=c.t[k],p=NH.P.get(uid);F.wuid=uid;R.caraP=null;closeAsk();
   cinta(`¡${NAMES[t].toUpperCase()} SE QUEDAN CON EL TURNO!`,`${p?p.name:'Su compañero'} ganó el cara a cara`,t?'c-gold':'c-teal');sfr('bz'+t,.9);
   T(2100,()=>{if(R&&R.phase==='cara')ctlStart(t,true)})}
 window.__jc=()=>({on:caraOn(),pair:R&&R.caraP,cara:R&&R.cara&&{q:R.cara.q,k:R.cara.k,res:R.cara.res,done:R.cara.done},n:G.caraN|0,done:R&&R.caraDone,phase:R&&R.phase});

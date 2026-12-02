@@ -38,6 +38,8 @@ const SHOP=[
   /* de las colecciones */
   {id:'ti_ninja',k:'ti',r:0,n:'Ninja del Botón'},{id:'ti_capitan',k:'ti',r:2,n:'Capitán del Tablero'},{id:'ti_astro',k:'ti',r:2,n:'Astronauta de las Encuestas'},{id:'ti_mago',k:'ti',r:2,n:'Mago de las Respuestas'},
   {id:'ti_dino',k:'ti',r:3,n:'Rey de los Dinosaurios'},{id:'ti_jefe',k:'ti',r:3,n:'Jefe Final'},
+  /* no se venden: los da un logro (lg) */
+  {id:'fo_meta',k:'fo',r:2,n:'Fondo línea de meta',ns:1,lg:'nariz'},
   /* no se vende: se da como compensación */
   {id:'ti_veterano',k:'ti',r:4,n:'Veterano',ns:1},
   /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
@@ -125,6 +127,8 @@ const FOND={
   fo_lava:['<radialGradient id="fg-lava" cy=".9"><stop offset="0" stop-color="#ffcf3a"/><stop offset=".5" stop-color="#ff4d00"/><stop offset="1" stop-color="#5a0a00"/></radialGradient>','url(#fg-lava)',''],
   fo_galaxia:['<radialGradient id="fg-galaxia" cx=".35" cy=".3"><stop offset="0" stop-color="#7a4dff"/><stop offset=".55" stop-color="#2a1060"/><stop offset="1" stop-color="#07041a"/></radialGradient>','url(#fg-galaxia)','<g fill="#fff"><circle cx="18" cy="40" r="1.6"/><circle cx="100" cy="30" r="1.3"/><circle cx="96" cy="84" r="1.8"/><circle cx="26" cy="92" r="1.2"/><circle cx="84" cy="14" r="1.1"/><circle cx="12" cy="66" r="1"/></g>'],
   fo_creador:['<radialGradient id="fg-creador"><stop offset="0" stop-color="#fff6c8"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#b36b00"/></radialGradient>','url(#fg-creador)','<g opacity=".35" fill="#fff"><path d="M60 60L50 0h20z"/><path d="M60 60L120 50v20z"/><path d="M60 60L70 120H50z"/><path d="M60 60L0 70V50z"/><path d="M60 60L100 6l14 14z"/><path d="M60 60L114 100l-14 14z"/><path d="M60 60L20 114L6 100z"/><path d="M60 60L6 20L20 6z"/></g><circle cx="60" cy="60" r="55" fill="none" stroke="url(#fg-creador)" stroke-width="0"/>'],
+  /* del logro «Por una nariz»: cuadros de bandera de meta (dibujo provisional) */
+  fo_meta:['<pattern id="fg-meta" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-12 60 60)"><rect width="20" height="20" fill="#fff5f8"/><rect width="10" height="10" fill="#2a1238"/><rect x="10" y="10" width="10" height="10" fill="#2a1238"/></pattern>','url(#fg-meta)','<path d="M-4 88L124 60" stroke="#ff2d8a" stroke-width="9" opacity=".9"/><path d="M-4 88L124 60" stroke="#ffd23f" stroke-width="2.5" stroke-dasharray="6 6"/>'],
   fo_arcoiris:['<linearGradient id="fg-arcoiris" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c9a"/><stop offset=".25" stop-color="#ffd23f"/><stop offset=".5" stop-color="#3fe0cc"/><stop offset=".75" stop-color="#5b8cff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>','url(#fg-arcoiris)','']};
 function avParse(id){const p=String(id||'').split('~');return{b:AVM[p[0]]?p[0]:null,s:SKPAL[p[1]]?p[1]:'',c:ACC[p[2]]?p[2]:'',f:FOND[p[3]]?p[3]:''}}
 const avValid=id=>!!avParse(id).b;

@@ -44,6 +44,9 @@ drawPrize();
 let PEN=0;
 function pe(p,e,v,x){if(!p)return;if(p.local){if(window.__mePe)try{window.__mePe(e,v||{},x||{})}catch(er){}return}nhTo(p,Object.assign({t:'pe',e,v:v||null,n:++PEN},x||{}),1)}
 const teamPe=(t,e,v)=>NH.P.forEach(p=>{if(p.team===t)pe(p,e,v)});
+/* botones ganados seguidos en la partida («En racha» e «Imparable»): si gana otro, empieza de nuevo */
+{const r0=NH.on.result;NH.on.result=res=>{try{if(R&&res.kind==='ok'&&res.list&&res.list.length){const w=res.list[0],b=G.st.bzr&&G.st.bzr.u===w.uid?G.st.bzr:{u:w.uid,n:0};b.n++;G.st.bzr=b;saveG();
+    if(b.n>=2){const p=NH.P.get(w.uid);if(p)pe(p,'bzrun',{n:b.n})}}}catch(e){}r0(res)}}
 /* cada celular recuerda las preguntas que ya vio */
 {const q0=qReveal;qReveal=function(){const r=q0.apply(this,arguments);try{if(R&&R.q&&!R.qSent){R.qSent=1;const id=qid(R.q.q);NH.P.forEach(p=>pe(p,'q',null,{id}));
     grSeen(id)}}catch(e){}return r}}

@@ -40,7 +40,7 @@ window.__j.brk={decide:r=>wLvDecide(r),get:brkGet,set:o=>LSx.set('j-brk',o)};
 /* fuerza del aventón: débil · normal · ¡qué fuerza! · ¡súper giro! · ¡rompiste la ruleta! */
 function wSpinFx(om){const auto=WH.auto;WH.auto=false;if(auto)return;const lv=WH.lv==null?1:WH.lv,k=WLV[lv];
   /* medalla "Brazo de hierro": el aventón más fuerte de la partida */
-  try{const p=R&&R.spinner?NH.P.get(R.spinner):null;if(p){const s=stP(p.uid,p.name,p.team),v=lv*10000+Math.min(9999,Math.round(WH.raw||0));if(s&&(s.arm||0)<v){s.arm=v;saveG()}if(lv>=3)pe(p,'sup');if(lv===4){pe(p,'brk');R.brkBy=p.uid}}}catch(e){}
+  try{const p=R&&R.spinner?NH.P.get(R.spinner):null;if(p){const s=stP(p.uid,p.name,p.team),v=lv*10000+Math.min(9999,Math.round(WH.raw||0));if(s&&(s.arm||0)<v){s.arm=v;saveG()}if(R.spinRemote||p.local)pe(p,'spin');if(lv>=3)pe(p,'sup');if(lv===4){pe(p,'brk');R.brkBy=p.uid}}}catch(e){}
   if(lv===1)return;
   const el=$('#wfx'),st=$('#wst');el.textContent=k.n;el.className='j-wfx on '+k.k;st.classList.remove('fire','fast');void st.offsetWidth;if(lv>=2)st.classList.add(lv>=3?'fire':'fast');
   if(!RM()){if(lv===0)el.animate([{opacity:0,transform:'translate(-50%,-30%) scale(.6)'},{opacity:1,transform:'translate(-50%,-50%) scale(1) rotate(-3deg)',offset:.3},{opacity:1,transform:'translate(-50%,-46%) scale(.96) rotate(4deg)',offset:.7},{opacity:0,transform:'translate(-50%,-20%) scale(.9) rotate(8deg)'}],{duration:2000,easing:'ease-in-out',fill:'forwards'});

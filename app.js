@@ -270,7 +270,7 @@ async function playRTC(){if(!RTC_OK||P.pc||MODE!=='play')return;const pc=new RTC
   /* si en 12 s no se abrió, sigue por el servidor y lo vuelve a intentar más tarde (hasta 4 veces) */
   later(12000,()=>{if(P.pc===pc&&!dcOpen(dc)){dropP();P.rtcN=(P.rtcN||0)+1;if(P.rtcN<=4)later(15000*P.rtcN,()=>{if(MODE==='play'&&P.found&&!P.pc&&!dcOpen(P.dc))playRTC()})}})}
 /* tu propio animalito (cada jugador escoge el suyo; se guarda en este celular) */
-P.av=(a=>AVM[a]?a:(()=>{const L=AVS3.filter(x=>!x.secret);const r=L[Math.floor(Math.random()*L.length)].id;LS.set('bt-myav',r);return r})())(LS.get('bt-myav',''));
+P.av=(a=>AVM[a]?a:(()=>{const L=AVS3.filter(x=>!x.secret&&!x.lg&&!x.shop);const r=L[Math.floor(Math.random()*L.length)].id;LS.set('bt-myav',r);return r})())(LS.get('bt-myav',''));
 const myAv=()=>P.av;
 function drawMe(){const t=P.team,v=$('#v-play');v.classList.toggle('t1',t===1);
   $('#me').innerHTML=`<i class="me-av${auraCls(PF.eq.a)}">${avSVG(myAvF())}</i>`+`<span>${esc(P.name)}<small>${t>=0?NAMES[t]:P.spec?'👀 Viendo':'Sin equipo'}${PF.eq.t?` · <b class="${titCls(PF.eq.t)}">${esc(lgTitle(PF.eq.t))}</b>`:''}</small></span>`;
@@ -853,13 +853,13 @@ function onPe(m){const key=P.code+':'+m.n;if(m.n!=null){if(PEN.has(key))return;P
     case 'fm':if(v.solo>0)coinAdd(Math.min(COIN.flMax,Math.round(v.solo/10)));if(v.solo>=150)PF.c.fm150=(PF.c.fm150||0)+1;if(v.team>=200)PF.c.fm200=(PF.c.fm200||0)+1;pfCheck();return;
     case 'temp':tpPrize(v);return;
     case 'comp':compGet(v);return;
-    default:if(['steal3','clean','sup','brk','brk4','cmd3'].includes(m.e))pfAdd(m.e)}}
+    default:if(lgCount(PF.c,m.e,v))pfCheck();else if(['steal3','clean','sup','brk','brk4','cmd3'].includes(m.e))pfAdd(m.e)}}
 /* botones: lo cuenta el propio celular con el resultado que le llega */
 const RSD=new Set();
 function pfRes(m){const k=P.code+':'+m.r;if(RSD.has(k))return;
   if(m.kind==='foul'&&m.foul){RSD.add(k);if(m.foul.uid===P.uid)pfAdd('fouls');return}
   if(m.kind!=='ok'||!Array.isArray(m.list))return;const me=m.list.find(x=>x.uid===P.uid);if(!me)return;RSD.add(k);
-  if(PF.best==null||me.rt<PF.best)PF.best=me.rt;if(m.list[0].uid===P.uid){PF.c.bz=(PF.c.bz||0)+1;coinAdd(COIN.bz);if(me.rt<180)PF.c.rayo=(PF.c.rayo||0)+1;if(me.rt<140)PF.c.luz=(PF.c.luz||0)+1;if(String(P.av).split('~')[0]==='potra'&&(PF.c.helios||0)===1){if(!PF.helg||PF.helg.c!==P.code)PF.helg={c:P.code,n:0};if(++PF.helg.n>=3)helStep(2)}}
+  if(PF.best==null||me.rt<PF.best)PF.best=me.rt;if(m.list[0].uid===P.uid){PF.c.bz=(PF.c.bz||0)+1;coinAdd(COIN.bz);if(me.rt<180)PF.c.rayo=(PF.c.rayo||0)+1;if(me.rt<140)PF.c.luz=(PF.c.luz||0)+1;if(lgPhoto(m.list,P.uid))PF.c.photo=(PF.c.photo||0)+1;if(String(P.av).split('~')[0]==='potra'&&(PF.c.helios||0)===1){if(!PF.helg||PF.helg.c!==P.code)PF.helg={c:P.code,n:0};if(++PF.helg.n>=3)helStep(2)}}
   if(me.rt===333)PF.c.t333=(PF.c.t333||0)+1;if(m.list.some(x=>x.uid!==P.uid&&x.team!==me.team&&x.rt===me.rt))PF.c.twin=(PF.c.twin||0)+1;pfCheck()}
 /* ===== animación al desbloquear (solo en tu celular; mientras más raro, más espectacular) ===== */
 const UNIC=['🏅','🎖️','💎','🔮','👑','🌈','🗝️'];
@@ -902,7 +902,7 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
   /* lo que te falta sale con candado y dice de dónde sale (tocarlo lo explica) */
   const lk=(lab,why,prev)=>`<button type="button" class="prof-chip lk" data-lk="${esc(why||'')}" title="${esc(why||'')}">${prev||''}<span>🔒 ${lab}</span></button>`;
   const nmx=x=>esc(x.n.replace(/^(Piel|Fondo|Burbuja|Celebración:?|Aura) (de )?/i,'').replace(/^./,c=>c.toUpperCase()));
-  const lockShop=(k,g,T)=>SHOP.filter(x=>x.k===k&&!own(k,x.id)&&(!x.ns||x.tp)).sort((a,b)=>a.r-b.r).map(x=>lk((k==='au'?`<i class="prof-dot${auraCls(x.id)}"></i>`:'')+nmx(x),cosOrigin(g,x.id,PF),T?pv(k,x.id):'')).join('');
+  const lockShop=(k,g,T)=>SHOP.filter(x=>x.k===k&&!own(k,x.id)&&(!x.ns||x.tp||x.lg)).sort((a,b)=>a.r-b.r).map(x=>lk((k==='au'?`<i class="prof-dot${auraCls(x.id)}"></i>`:'')+nmx(x),cosOrigin(g,x.id,PF),T?pv(k,x.id):'')).join('');
   const tpNote=k=>{const L=SHOP.filter(x=>x.k===k&&x.tp&&!own(k,x.id));return L.length?`<p class="prof-org lkn">🔒 ${L.map(x=>esc(x.n)).join(' · ')}: 👑 premio de la temporada del mes (set «${esc(TPSET.n)}»). El 1° lugar se lleva el set completo; el 2°, las letras; el 3°, la burbuja.</p>`:''};
   const box=(cat,lab,T,inner,after)=>`<div data-cat="${cat}"><small>${lab}</small><div class="prof-chips${T?' tiles':''}">${inner}</div>${after||''}</div>`;
   const grp=(k,g,lab,none,ex,more)=>{more=more||'';const L=mine(k),E=(PF.cre&&ex?chip(g,ex[0],ex[1],PF.eq[g]===ex[0],'#ffd23f'):'')+more,T=/^(sk|ac|fo)$/.test(k);
@@ -988,7 +988,7 @@ $('#pstat').addEventListener('click',()=>{const t=STAT_I[$('#pstat').title];if(t
 /* cuánto da cada cosa: una partida normal deja como 55–70 fichas */
 function myAvF(){return avJoin(P.av,PF.eq.sk,PF.eq.ac,PF.eq.fo)}
 window.avOwn=id=>own('av',id);
-const own=(k,id)=>!!PF.own[k+':'+id];
+const own=(k,id)=>!!PF.own[k+':'+id]||(x=>!!x&&!!x.lg&&!!PF.ach[x.lg])(shopGet(k,id));
 let COINQ=0,COINT=0;
 function coinDraw(){$$('[data-coins]').forEach(b=>b.textContent=String(PF.coin||0))}
 function coinAdd(n){n=Math.round(n);if(!(n>0))return;PF.coin=(PF.coin||0)+n;if(!PF.ge||PF.ge.code!==P.code)PF.ge={code:P.code,n:0};PF.ge.n+=n;pfSave();coinDraw();
