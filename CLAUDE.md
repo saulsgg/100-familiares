@@ -55,8 +55,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   `juego.css`…). Orden de `j_*.js` en `build.py`; ojo con usar un `const` de un archivo posterior al cargar (TDZ).
 - Compartidos por celular y pantalla: `avatars.js`, `logros.js`, `auras.js`, `tienda.js`, `flash_ui.js`, `cfmq.js`, `nube.js`.
 - **Animalitos** (v73, `avatars.js`): los 25 (17 normales, Potranca y kaiju secretos, Chispita del logro «Travieso» y 5 de la
-  tienda) están en `AV1` en el estilo 1 «Caricatura suave» (menos el kaiju, que sigue con su dibujo de antes agrandado
-  hasta la entrega 3), dibujados en 200×200: `{bg, deco, art}` (`deco` = adornos
+  tienda) están en `AV1` en el estilo 1 «Caricatura suave» (menos el kaiju y la Potranca, que siguen con su dibujo de
+  antes agrandado: el kaiju hasta la entrega 3 y la Potranca hasta que se apruebe su muestra de chica caballo), dibujados en 200×200: `{bg, deco, art}` (`deco` = adornos
   del fondo, no salen si traes un fondo de la tienda). `avBox()` arma la placa (color o fondo, adornos, el animalito a
   0.6 recortado al círculo, borde blanco y accesorio) y `avComp()` (`tienda.js`) le pone piel/accesorio/fondo y un número
   a los id que empiezan con «fg-» (por eso los id de recortes son `fg-` + solo letras). Las animaciones (`<animate…/>`,
@@ -219,7 +219,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      ¡YA! (`.l3-bz.l3-go`), turquesa hundida con foquitos turquesa la que gana (`.l3-half.win`), gris la que se adelanta.
    - ✅ v73: **paso 5, animalitos en el estilo 1** (ver «Cómo está armado» → Animalitos) + Chispita «Bengalita» y los
      dibujos de los logros nuevos rehechos (fondo «Línea de meta», caballos «Pinto» y «Corona de oro»). Por el PLAN NUEVO,
-     el kaiju (animalito y su set) y la celebración «Podio» se quedaron como estaban: cambian en las entregas 1 y 3.
+     el kaiju (animalito y su set) y la celebración «Podio» se quedaron como estaban: cambian en las entregas 1 y 3. La
+     Potranca también sigue con su dibujo de antes (el dueño la quiere como chica caballo; ver «Pendiente aparte»).
      Helios ya estaba hecho desde la v67.
    - ⏸️ Lo que quedaba del punto 4 se reacomodó en el **PLAN NUEVO** (sección de abajo). Notas de cómo iba:
      1. **15 logros nuevos** (aprobados; quedarían 57: 7 com, 9 poc, 9 rar, 7 epi, 11 leg, 9 mit, 5 sec). Todos dan su
@@ -286,6 +287,20 @@ Orden:
    celebración «Podio»).
 5. **Entrega 4: su set «Atemporal»** (muestra primero).
 6. **Revisión final**: todas las pruebas, teles viejas y modo ligero.
+
+### Pendiente aparte: el animalito secreto kaiju se va (propuestas primero)
+- El kaiju «Lava» será **único y exclusivo del 1.er lugar**, así que el animalito secreto `kaiju` (el easter egg de tocar
+  5 veces el título de la hoja de animalitos) se quita y se cambia por **un animalito secreto nuevo que no sea kaiju**,
+  con el mismo easter egg. **Sin monedas.** Quien ya lo traía recibe el nuevo automáticamente (cambiar `kaiju` por el id
+  nuevo en `bt-myav`, también con piel/accesorio/fondo `kaiju~…`). Se le propusieron ideas; esperar a que escoja y
+  mandar muestra antes de ponerlo.
+
+### Pendiente aparte: Potranca como chica caballo (muestra primero)
+- El dueño no quiso la Potranca como caballo. Rediseñarla como **chica caballo original**, inspirada en el estilo de
+  anime de carreras de chicas caballo: orejas y cola de caballo, ropa de corredora y pose de carrera, con los colores de
+  Daitaku Helios (café oscuro y azul rey, amarillo, sol y estrellita). Que no se parezca a ninguna personaje real de ese
+  anime (ni su peinado, ni su uniforme, ni su logo). Conserva el «1» de la pista del acertijo del sol. **Mandar muestra
+  antes de ponerla en el juego**; mientras, sigue con su dibujo de antes.
 
 ### Entrega 1: arreglos y sistemas
 - **Fotos del final**: el dueño no puede subirlas cuando está en el mismo internet donde se creó la sala (las de los demás
@@ -384,8 +399,15 @@ Reglas del tema:
 - Letras que aparecen rebobinando, al revés, hasta quedar en su lugar. Muy épicas.
 - Burbuja con una manecilla de luz que recorre el borde y da un «tic» al mandar el mensaje.
 - Fondo: túnel del tiempo, anillos de luz que pasan lento.
-- Entrada: la sala se congela en gris, suena un tic, aparece él y el tiempo vuelve a correr.
 - Caballo que en la carrera deja ecos de sí mismo desfasados en el tiempo.
+- **Todo el set sencillo pero muy bien trabajado, que no llame tanto la atención.** Sin frases ni efectos copiados de
+  otras series.
+- **Entrada (reemplaza lo anterior)**: no hace fila. Si entra mientras otra entrada se está reproduciendo (por ejemplo, el
+  aliento de lava), todo se congela y se pone gris a media acción; suena un tic suave, aparece él con una onda de luz leve
+  y luego el color y el tiempo regresan. Las animaciones de los demás **se pausan, no se cortan**, y al reanudarse siguen
+  exactamente en el mismo cuadro donde se quedaron, sin saltos ni errores; la pausa y la vuelta a la normalidad deben
+  verse muy suaves y bonitas. Dura ~2 s. En teles viejas y modo ligero: solo el gris y aparecer. **Probar el caso de
+  entrar justo a mitad de una entrada larga de otro jugador.**
 
 ## Pendiente para el rediseño (punto 4)
 ✅ Todo lo de esta lista ya se rehízo en la v73 (se deja como referencia de los diseños escogidos).

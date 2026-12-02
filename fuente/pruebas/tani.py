@@ -35,7 +35,7 @@ async def main():
         await A.evaluate("document.documentElement.classList.add('lite')")
         r2=json.loads(await A.evaluate(C)); ok(r2['anim']==0 and not r2['bad'],'en modo ligero se quedan quietos')
         await A.evaluate("document.documentElement.classList.remove('lite')")
-        ok(await A.evaluate("!!AVM.potra&&AVM.potra.art.includes('>1</text>')"),'la Potranca sigue corriendo con el número 1 (pista del acertijo)')
+        ok(await A.evaluate("!!AVM.potra&&/>1<\\/text>/.test(AVM.potra.art)"),'la Potranca sigue corriendo con el número 1 (pista del acertijo)')
         ok(await A.evaluate("AVS3.filter(a=>!a.secret&&!a.lg&&!a.shop).length===17&&AVSHOP.length===5"),'17 normales, 3 secretos o de logro y 5 de la tienda')
         g=await (await b.new_context(viewport={'width':1280,'height':720})).new_page(); g.on('pageerror',lambda e:errs.append('tele '+str(e)))
         await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000)

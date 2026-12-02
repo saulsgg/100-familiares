@@ -2325,20 +2325,6 @@ A.chispita={bg:"#26206e",deco:"<g fill=\"#ffd23f\" opacity=\".85\"><path d=\"M40
 return {A}})();
 const A5=(()=>{const {MI,e1,eI,ck,sh,blob,E,PA,body,dots,star}=A2;const A={};
 
-/* Potranca: potrilla de carreras con su camiseta del número 1 (la pista del acertijo del sol) */
-A.potra={bg:'#45b86a',deco:'<g fill="#5cc47c"><path d="M0 150 h200 v50 h-200z"/></g><g stroke="#fff" stroke-width="4" opacity=".55"><path d="M0 146 h200"/></g>',art:(()=>{const O='#5a2c14',F='#a8622e';
- const ear=`<path d="M70 66 L62 26 Q86 38 88 60Z" fill="${F}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M72 58 L68 36 Q82 44 82 56Z" fill="#ffb3c4"/>`;
- return `<path d="M36 214 C36 168 62 146 100 146 C138 146 164 168 164 214Z" fill="#fff" stroke="#9aa3b8" stroke-width="5" stroke-linejoin="round"/>
- <path d="M66 150 l34 22 l34 -22" fill="none" stroke="#e8364f" stroke-width="7" stroke-linejoin="round"/>
- <rect x="82" y="168" width="36" height="25" rx="5" fill="#fff" stroke="#2b1840" stroke-width="3"/><text x="100" y="188" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="20" fill="#2b1840">1</text>
- <g transform="translate(17 -8) scale(.83)">${ear}${MI(ear)}${blob('poh',PA('M100 52 C136 52 152 80 148 112 C146 132 140 150 132 164 C124 176 112 180 100 180 C88 180 76 176 68 164 C60 150 54 132 52 112 C48 80 64 52 100 52Z'),F,O,'<ellipse cx="118" cy="170" rx="66" ry="30" fill="#93542a"/>')}
- <path d="M100 156 C82 156 70 166 70 176 C80 182 90 184 100 184 C110 184 120 182 130 176 C130 166 118 156 100 156Z" fill="#f3d6bc" stroke="#c49a76" stroke-width="3"/>
- <ellipse cx="90" cy="168" rx="4" ry="3" fill="${O}"/><ellipse cx="110" cy="168" rx="4" ry="3" fill="${O}"/>
- <path d="M100 74 l-8 18 l8 6 l8 -6z" fill="#fff6e8" stroke="#d9c4a8" stroke-width="2"/>
- <path d="M68 62 C78 42 104 36 124 46 C112 46 106 52 104 62 C96 54 82 54 68 62Z" fill="#4a2410" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
- <path d="M120 50 l12 -8 l2 12z M120 50 l4 14 l-11 -6z" fill="#ff4d6d" stroke="#a5122a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="121" cy="52" r="3.6" fill="#ffd23f" stroke="#a5122a" stroke-width="2"/>
- ${sh(72,86,11,5,-30,.4)}${eI(78,116,12,'#7a4ad8','#2a1440')}${eI(122,116,12,'#7a4ad8','#2a1440')}${ck(138,44,'#ff7a8a',.5)}</g>`})()};
-
 A.pinguino={bg:'#3aa0e0',deco:'<g fill="#e8f6ff"><path d="M0 160 l30 -22 l26 18 l30 -26 l40 30 l30 -16 l44 22 v34 h-200z" opacity=".85"/></g>',art:(()=>{const O='#14182a',F='#2b3048';
  const fl=`<path d="M56 158 C40 168 34 186 40 200 C52 192 60 180 64 168Z" fill="${F}" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>`;
  return `${body(F,O,null,198,54,40)}<ellipse cx="100" cy="204" rx="34" ry="30" fill="#fff"/>${fl}${MI(fl)}
@@ -2388,6 +2374,21 @@ A.fenix={bg:'#7a1530',deco:'<g fill="#9a2040"><circle cx="30" cy="60" r="10"/><c
 
 return {A}})();
 return Object.assign({},A2.A,A3.A,A4.A,A5.A)})();
+/* la Potranca sigue con su dibujo de antes hasta que se apruebe su muestra de chica caballo */
+AV1.potra={bg:'#45b86a',deco:'',art:'<g transform="scale(1.6667)">'+`<path d="M21 103 Q12 58 32 40 Q60 22 88 40 Q108 58 99 103 A58 58 0 0 1 21 103 Z" fill="#7a3f22" ${SK}/>
+    <path d="M52 86 v14 h16 v-14" fill="#ffe0c8" ${SKt}/>
+    <path d="M24 106 Q36 98 50 97 H70 Q84 98 96 106 A58 58 0 0 1 24 106 Z" fill="#fff" ${SK}/><path d="M44 98 l16 13 l16 -13" fill="none" stroke="#e8364f" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="51" y="104" width="18" height="11" rx="3" fill="#fff" ${SKt}/><text x="60" y="113" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="9" fill="${OL}">1</text>
+    <ellipse cx="60" cy="64" rx="26" ry="28" fill="#ffe0c8" ${SK}/>
+    <path d="M32 58 q-2 -28 28 -30 q30 2 28 30 q-6 -6 -10 -15 q-4 10 -12 12 q2 -8 -2 -14 q-6 12 -16 14 q4 -6 2 -12 q-8 10 -18 15z" fill="#8a4a28" ${SK}/>
+    <path d="M38 34 q-10 -14 -7 -26 q14 6 17 22z" fill="#8a4a28" ${SK}/><path d="M37 29 q-5 -9 -4 -16 q7 5 9 12z" fill="#ffb3c4"/>
+    <path d="M82 34 q10 -14 7 -26 q-14 6 -17 22z" fill="#8a4a28" ${SK}/><path d="M83 29 q5 -9 4 -16 q-7 5 -9 12z" fill="#ffb3c4"/>
+    <path d="M86 28 l9 -6 l1 9 z M86 28 l2 10 l-8 -4z" fill="#ff4d6d" ${SKt}/><circle cx="86" cy="30" r="2.6" fill="#ffd23f" ${SKt}/>
+    <g ${SKt}><ellipse cx="49" cy="68" rx="5.6" ry="7.4" fill="#8a52e0"/><ellipse cx="71" cy="68" rx="5.6" ry="7.4" fill="#8a52e0"/></g>
+    <ellipse cx="49" cy="69.5" rx="2.6" ry="3.6" fill="${OL}"/><ellipse cx="71" cy="69.5" rx="2.6" ry="3.6" fill="${OL}"/>
+    <circle cx="51" cy="65" r="2" fill="#fff"/><circle cx="73" cy="65" r="2" fill="#fff"/><circle cx="47.5" cy="72" r="1" fill="#fff"/><circle cx="69.5" cy="72" r="1" fill="#fff"/>
+    <path d="M43 57 q6 -4 11 -1 M77 57 q-6 -4 -11 -1" fill="none" ${SKt}/>`+CHK(42,78)+CHK(78,78)+
+    `<path d="M54 82 q6 6 12 0 q-6 3 -12 0z" fill="#e8364f" ${SKt}/>`+'</g>'};
 /* el kaiju se queda con su dibujo de antes hasta la entrega 3 (premios de temporada kaiju) */
 AV1.kaiju={bg:'#2b3a8f',deco:'',art:'<g transform="scale(1.6667)">'+`<g fill="#1b2464"><path d="M5 76 H12 V66 H22 V74 H30 V112 L28 108 A58 58 0 0 1 5 76 Z"/><path d="M115 74 H108 V62 H98 V70 H90 V108 L92 108 A58 58 0 0 0 115 74 Z"/></g>
     <g fill="#ffd96b"><rect x="14" y="72" width="4" height="5"/><rect x="22" y="82" width="4" height="5"/><rect x="101" y="68" width="4" height="5"/><rect x="96" y="80" width="4" height="5"/></g>
