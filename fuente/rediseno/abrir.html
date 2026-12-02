@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Muestra al abrir</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../../fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-700.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:Rubik,sans-serif;color:#fff5f8;overflow:hidden}
+#ph{width:390px;height:844px;position:relative;overflow:hidden;background:#1a0b24}
+#ph iframe{position:absolute;inset:0;width:390px;height:844px;border:0}
+/* ===== la animación (lo que iría en el juego) ===== */
+#spl{position:absolute;inset:0;z-index:99;display:grid;place-items:center;background:#1a0b24;overflow:hidden;cursor:pointer}
+#spl::before,#spl::after{content:'';position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(10px);opacity:0;animation:sp-l 1.5s ease-out forwards}
+#spl::before{left:-260px;top:-180px;background:radial-gradient(circle,rgba(255,45,138,.55),transparent 65%)}
+#spl::after{right:-260px;bottom:-160px;background:radial-gradient(circle,rgba(31,209,193,.45),transparent 65%);animation-delay:.08s}
+@keyframes sp-l{0%{opacity:0;transform:scale(.6)}35%{opacity:1;transform:none}100%{opacity:1}}
+.sl{position:relative;display:grid;justify-items:center;line-height:.9;font-family:'Lilita One'}
+.sl b{position:relative;font-size:150px;font-weight:400;background:linear-gradient(180deg,#fff3b0,#ffc42e 55%,#d98a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #6b3f00;animation:sp-100 .55s cubic-bezier(.2,1.5,.45,1) .12s both;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+.sl b i{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 48%,transparent 60%) no-repeat;background-size:250% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal;animation:sp-sh .5s ease-in-out .72s both}
+.sl span{font-size:56px;color:#fff;animation:sp-up .4s cubic-bezier(.2,1.3,.4,1) .34s both;filter:drop-shadow(0 5px 0 rgba(0,0,0,.35))}
+.sl em{font-style:normal;font-size:36px;color:#ff2d8a;animation:sp-up .4s cubic-bezier(.2,1.5,.4,1) .46s both}
+@keyframes sp-100{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+@keyframes sp-up{0%{transform:translateY(18px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes sp-sh{0%{background-position:130% 0}100%{background-position:-30% 0}}
+.spk{position:absolute;left:50%;top:50%;width:0;height:0}
+.spk i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;opacity:0;animation:sp-k .6s ease-out .3s both}
+@keyframes sp-k{0%{transform:rotate(var(--a)) translateX(30px) scale(1.2);opacity:0}8%{opacity:1}100%{transform:rotate(var(--a)) translateX(var(--d)) scale(.2);opacity:0}}
+#spl.out{animation:sp-out .4s ease-in forwards}
+@keyframes sp-out{to{opacity:0;transform:scale(1.08)}}
+/* modo ligero (teles y celulares lentos): sin brillos ni chispitas, solo aparece y se va */
+.lite #spl::before,.lite #spl::after,.lite .spk,.lite .sl b i{display:none}
+.lite .sl b,.lite .sl span,.lite .sl em{animation:sp-fd .25s ease-out both}
+@keyframes sp-fd{from{opacity:0}to{opacity:1}}
+/* rótulos de la muestra */
+#cap{position:absolute;left:12px;right:12px;bottom:18px;z-index:200;background:rgba(10,4,16,.9);border:1px solid #ffffff38;border-radius:14px;padding:9px 12px;font:700 14px Rubik;text-align:center;transition:opacity .3s}
+#t{position:absolute;right:10px;top:10px;z-index:200;font:700 12px Rubik;background:#0009;border-radius:99px;padding:4px 10px}
+</style></head><body>
+<div id="ph"><iframe id="app" src="../../index.html"></iframe><div id="cap" style="opacity:0"></div><div id="t"></div></div>
+<script>
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* así iría en el juego: se pinta encima (la app carga atrás al mismo tiempo), dura 1.4 s y se quita sola o al tocar */
+function splash(lite){const d=document.createElement('div');d.id='spl';
+  d.innerHTML='<div class="sl"><b>100<i>100</i></b><span>Familiares</span><em>dijeron</em><div class="spk">'+
+    Array.from({length:12},(_,i)=>`<i style="--a:${i*30}deg;--d:${120+(i%3)*30}px;background:${['#ffb627','#ff2d8a','#1fd1c1'][i%3]}"></i>`).join('')+'</div></div>';
+  const P=$('#ph');P.classList.toggle('lite',!!lite);P.appendChild(d);let gone=false;
+  const bye=()=>{if(gone)return;gone=true;d.classList.add('out');setTimeout(()=>d.remove(),400)};
+  d.addEventListener('pointerdown',bye);setTimeout(bye,lite?700:1000);return d}
+const t0=()=>performance.now();
+async function video(){await sleep(1800);
+  $('#t').textContent='Normal';$('#cap').style.opacity=1;$('#cap').textContent='Al abrir la app: 1.4 s y listo';
+  splash(false);await sleep(2600);
+  $('#cap').textContent='Si tocas la pantalla, se quita al instante';await sleep(900);splash(false);await sleep(450);
+  const r=$('#ph').getBoundingClientRect();$('#spl').dispatchEvent(new PointerEvent('pointerdown'));await sleep(1800);
+  $('#t').textContent='Modo ligero';$('#cap').textContent='Teles viejas y modo ligero: solo aparece y se va (1 s)';await sleep(700);splash(true);await sleep(2400);$('#cap').style.opacity=0;await sleep(400);window.DONE=1}
+const H=new URLSearchParams(location.search).get('h');
+if(H==='video')video();
+else if(H==='frames'){window.FR=async ms=>{$('#app').style.visibility='visible';const d=splash(false);d.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=ms});return 1}}
+</script></body></html>

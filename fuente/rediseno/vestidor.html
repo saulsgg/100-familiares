@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Muestra vestidor</title>
+<link rel="stylesheet" href="../../cmd.css">
+<style>
+@font-face{font-family:'Lilita One';src:url(../../fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-700.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-800.woff2) format('woff2');font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#1a0b24;--card:#2a1238;--card2:#35184a;--ink:#fff5f8;--mute:#c8a8d6;--rosa:#ff2d8a;--tq:#1fd1c1;--oro:#ffb627;--line:rgba(255,255,255,.09)}
+body{background:var(--bg);font-family:Rubik,sans-serif;color:var(--ink)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sheet{padding:30px 40px 40px;width:max-content;background:radial-gradient(900px 420px at 0 0,rgba(255,45,138,.2),transparent 70%),radial-gradient(800px 420px at 100% 0,rgba(31,209,193,.13),transparent 70%),var(--bg)}
+.sheet h1{font:400 36px 'Lilita One'}.sheet h1 b{color:var(--oro);font-weight:400}
+.sheet>p{font:500 16px Rubik;color:var(--mute);margin-top:6px;max-width:2000px;line-height:1.35}.sheet>p b{color:var(--ink)}
+.row{display:flex;gap:26px;margin-top:22px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:10px;width:390px}
+.col h2{font:400 22px 'Lilita One';display:flex;gap:8px;align-items:center}.col h2 i{font-style:normal;background:var(--rosa);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font:800 16px Rubik;flex:none}
+.col>p{font:500 13.5px Rubik;color:var(--mute);line-height:1.35;min-height:54px}.col>p b{color:var(--ink)}
+/* ===== el celular ===== */
+.ph{width:390px;height:844px;border-radius:38px;overflow:hidden;position:relative;background:radial-gradient(420px 300px at 0 0,rgba(255,45,138,.18),transparent 70%),radial-gradient(380px 300px at 100% 10%,rgba(31,209,193,.12),transparent 70%),var(--bg);box-shadow:0 0 0 2px #3a1f4c,0 18px 40px rgba(0,0,0,.5)}
+.scr{position:absolute;left:0;right:0;top:0;bottom:66px;overflow:hidden;padding:16px 16px 0}
+.tabb{position:absolute;left:0;right:0;bottom:0;height:66px;background:#160920;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;font:700 11px Rubik;color:var(--mute)}
+.tabb span{display:flex;flex-direction:column;align-items:center;gap:3px}.tabb span i{font-style:normal;font-size:20px;filter:grayscale(1) brightness(1.6)}.tabb .on{color:var(--rosa)}.tabb .on i{filter:none}
+.top{display:flex;align-items:center;gap:10px}.top h3{font:400 28px 'Lilita One';flex:1}
+.coin{background:#2a1a08;border:2px solid var(--oro);border-radius:99px;padding:3px 12px;font:400 20px 'Lilita One';color:var(--oro)}
+.x{width:38px;height:38px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:18px}
+.ptabs{display:flex;background:var(--card);border-radius:16px;padding:4px;margin-top:12px;border:1px solid var(--line)}
+.ptabs span{flex:1;text-align:center;padding:9px 0;border-radius:12px;font:700 14px Rubik;color:var(--mute)}.ptabs .on{background:var(--rosa);color:#fff}
+/* tú, como te ven */
+.me{display:flex;align-items:center;gap:22px;background:var(--card);border-radius:22px;padding:22px 18px 22px 30px;margin-top:12px;border:1px solid var(--line)}
+.av{display:block;width:78px;height:78px;border-radius:50%;flex:none}.av svg{width:100%;height:100%;display:block;clip-path:circle(50% at 50% 50%)}
+.me .nm{font:400 26px 'Lilita One';display:block}.me .tt{font:700 13px Rubik;color:var(--oro)}.me small{display:block;font:500 12px Rubik;color:var(--mute);margin-top:4px}
+.lab{font:800 12px Rubik;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 2px 8px;display:flex;justify-content:space-between}
+.lab b{color:var(--tq);letter-spacing:0;text-transform:none;font-weight:700}
+/* casillas en chiquito */
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;min-width:0}
+.sl .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#1f0c2e;overflow:visible;position:relative}
+.sl .ic svg{width:100%;height:100%;clip-path:circle(50% at 50% 50%)}
+.sl b{font:700 11.5px Rubik}.sl small{font:500 10px Rubik;color:var(--mute);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
+.sl .nw{position:absolute;top:-5px;right:-3px;background:var(--rosa);border-radius:99px;font:800 10px Rubik;padding:1px 6px}
+.sl.wide{grid-column:span 2;flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 10px;background:linear-gradient(135deg,#3a1450,#26103a);border-color:rgba(255,182,39,.45)}
+.sl.wide .ic{background:rgba(255,182,39,.15);font-size:22px}.sl.wide div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.sl.wide small{padding:0}
+.sl.tap{outline:3px solid var(--rosa);outline-offset:2px}
+.mini-tt{font:800 10px Rubik;color:var(--oro);background:rgba(255,182,39,.14);border-radius:8px;padding:4px 5px;line-height:1.1;text-align:center}
+.mini-wr{font:400 22px 'Lilita One';background:linear-gradient(#fff2a8,#ffb627);-webkit-background-clip:text;color:transparent}
+.mini-bu{width:36px;height:24px;border-radius:12px 12px 12px 3px;background:linear-gradient(135deg,#7a3cff,#ff2d8a);box-shadow:0 0 0 2px #fff3}
+.dot{display:block;width:26px;height:26px;border-radius:50%;background:#1f0c2e}
+.tip{margin-top:12px;background:rgba(31,209,193,.1);border:1px dashed rgba(31,209,193,.5);border-radius:14px;padding:9px 12px;font:500 12px Rubik;color:#bff5ef;line-height:1.35}
+/* una categoría abierta */
+.cat{position:absolute;left:0;right:0;bottom:66px;top:64px;background:#200d2d;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.5);padding:14px 16px 16px;overflow:hidden;border-top:1px solid #ffffff1a}
+.cat .hd{display:flex;align-items:center;gap:10px}.cat .hd .bk{width:34px;height:34px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font:800 18px Rubik}
+.cat .hd h4{font:400 24px 'Lilita One';flex:1}.cat .hd span{font:700 12px Rubik;color:var(--mute)}
+.cat .pv{display:flex;align-items:center;gap:20px;background:var(--card);border-radius:18px;padding:16px 14px 16px 24px;margin-top:10px}
+.cat .pv .av{width:62px;height:62px}.cat .pv b{font:400 19px 'Lilita One';display:block}.cat .pv small{font:500 11.5px Rubik;color:var(--mute);line-height:1.3;display:block;margin-top:2px}
+.own{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ch{background:var(--card);border:2px solid transparent;border-radius:14px;padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 11.5px Rubik;text-align:center;position:relative;line-height:1.15}
+.ch .dot{width:30px;height:30px}.ch.on{border-color:var(--rosa);background:#3b1446}.ch.on::after{content:'✓';position:absolute;top:-7px;right:-6px;background:var(--rosa);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font:800 12px Rubik}
+.more{margin-top:12px;width:100%;border:1.5px dashed rgba(255,255,255,.25);border-radius:14px;padding:11px;font:700 14px Rubik;color:var(--mute);display:flex;justify-content:center;gap:8px}
+.more.open{border-style:solid;border-color:var(--rosa);color:var(--ink);background:#2c1038}
+.lk{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.lk h5{font:800 11px Rubik;letter-spacing:.07em;text-transform:uppercase;color:var(--oro);margin:6px 2px 0}
+.lr{display:flex;gap:10px;align-items:center;background:#2a1238aa;border-radius:12px;padding:7px 10px}
+.lr .dot{width:28px;height:28px;flex:none;filter:grayscale(.75) brightness(.8)}
+.lr b{font:700 12.5px Rubik;display:block}.lr small{font:500 11px Rubik;color:var(--mute);line-height:1.25;display:block}
+/* mi tarjeta */
+.card{margin:12px auto 0;width:220px;border-radius:20px;background:linear-gradient(160deg,#ff2d8a 0%,#7a1f6e 45%,#2a1238 100%);padding:2px;box-shadow:0 10px 28px rgba(255,45,138,.25)}
+.card>div{border-radius:18px;background:linear-gradient(180deg,#3b1450,#22102f);padding:20px 12px 10px;display:flex;flex-direction:column;align-items:center}
+.card .av{width:70px;height:70px}.card .nm{font:400 22px 'Lilita One';margin-top:16px}.card .tt{font:700 11.5px Rubik;color:var(--oro)}
+.card .ds{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin-top:10px}
+.card .d{background:rgba(0,0,0,.28);border-radius:12px;padding:6px 4px;text-align:center}.card .d b{font:400 21px 'Lilita One';display:block;line-height:1.1}.card .d small{font:700 9.5px Rubik;color:var(--mute)}
+.card .d.n{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.opts .og{grid-column:1/-1}
+.op{display:flex;align-items:center;gap:7px;background:var(--card);border:2px solid transparent;border-radius:12px;padding:6px 7px;font:700 12px Rubik;text-align:left;line-height:1.15;min-height:46px;position:relative}
+.op .e{font-size:17px;width:22px;text-align:center;flex:none}.op .t{flex:1;text-align:left}.op em{font:400 16px 'Lilita One';font-style:normal;color:var(--tq)}
+.op.on{border-color:var(--rosa);background:#3b1446}.op .k{width:22px;height:22px;border-radius:50%;border:2px solid #ffffff40;display:grid;place-items:center;font:800 11px Rubik;flex:none}
+.op.on .k{background:var(--rosa);border-color:var(--rosa)}.op .k{position:absolute;top:-7px;left:-6px;width:20px;height:20px;background:#2a1238}.op:not(.on) .k{display:none}
+.op.lock{opacity:.8}.op.lock .t small{display:block;font:500 10.5px Rubik;color:var(--mute)}.op.lock em{color:var(--mute);font-size:15px}
+.op .buy{background:var(--oro);color:#3a2200;border-radius:99px;padding:2px 7px;font:800 10.5px Rubik;display:inline-block;margin-top:3px}
+.og{font:800 10.5px Rubik;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:7px 2px 1px}
+/* logros compactos */
+.sum{background:var(--card);border-radius:18px;padding:12px 14px;margin-top:12px;display:flex;align-items:center;gap:14px;border:1px solid var(--line)}
+.ring{width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--rosa) 0 26%,#ffffff1c 26%);display:grid;place-items:center;flex:none}
+.ring b{width:50px;height:50px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:400 18px 'Lilita One'}
+.sum div b{font:400 20px 'Lilita One';display:block}.sum div small{font:500 12px Rubik;color:var(--mute)}
+.fil{display:flex;gap:6px;margin-top:10px}.fil span{border-radius:99px;padding:7px 11px;font:700 12.5px Rubik;background:var(--card);border:1px solid var(--line);white-space:nowrap}.fil .on{background:var(--rosa);border-color:var(--rosa)}
+.lg{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 10px;border-left:4px solid var(--rc)}
+.lg .i{font-size:22px;width:26px;text-align:center}.lg div{flex:1;min-width:0}.lg b{font:700 13.5px Rubik;display:flex;justify-content:space-between;gap:6px}.lg b small{font:700 11px Rubik;color:var(--rc)}
+.lg .bar{height:7px;border-radius:9px;background:#ffffff18;margin-top:5px;overflow:hidden}.lg .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--tq),#8ff7ec);border-radius:9px}
+.lg .sub{font:500 11px Rubik;color:var(--mute);margin-top:3px}
+.lg.op2{flex-wrap:wrap}.lg .det{flex-basis:100%;font:500 11.5px Rubik;color:#ffe7b0;background:#0003;border-radius:10px;padding:7px 9px;line-height:1.3}
+.grp{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;font:700 13.5px Rubik;border-left:4px solid var(--rc)}.grp small{color:var(--mute);font-weight:500}
+.list{display:flex;flex-direction:column;gap:6px}
+/* dedo del video */
+#fing{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.35);border:3px solid #fff;z-index:50;pointer-events:none;transition:left .55s cubic-bezier(.4,.1,.3,1),top .55s cubic-bezier(.4,.1,.3,1),transform .15s;left:300px;top:900px;box-shadow:0 0 18px #0008}
+#fing.t{transform:scale(.72)}
+.anim-up{animation:up .38s cubic-bezier(.2,.8,.3,1)}@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.anim-fd{animation:fd .3s}@keyframes fd{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#cap{position:absolute;left:12px;right:12px;bottom:76px;z-index:60;background:rgba(10,4,16,.88);border:1px solid #ffffff30;border-radius:14px;padding:9px 12px;font:700 14px Rubik;text-align:center;transition:opacity .3s}
+</style></head><body>
+<div id="root"></div>
+<script src="../../avatars.js"></script><script src="../../logros.js"></script><script src="../../auras.js"></script><script src="../../tienda.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const AV='ajolote',AU='lg_imparable',ac=x=>auraCls(x);
+const PF={ach:{novato:1,acierto:1,boton1:1,veloz:1,cuates:1,fiel:1,atinado:1,triunfo:1,ganador:1,rey:1,rayo:1,imparable:1,remontada:1,gemelos:1,ladron:0},c:{},eq:{}};
+const svg=id=>avSVG(id);
+const TABB=`<div class="tabb"><span><i>🏠</i>Inicio</span><span><i>🎮</i>Jugar</span><span><i>🛒</i>Tienda</span><span class="on"><i>👤</i>Perfil</span></div>`;
+const HEAD=t=>`<div class="top"><h3>Perfil</h3><span class="coin">🪙 1640</span><span class="x">✕</span></div><div class="ptabs">${['Mi perfil','Vestidor','Logros'].map(x=>`<span class="${x===t?'on':''}">${x}</span>`).join('')}</div>`;
+/* ---- 1) vestidor: lo que traes puesto ---- */
+function slots(tap){
+  const S=[['av','Animalito','Ajolote',`<i class="ic">${svg(AV)}</i>`],['t','Título','Rey del botón',`<i class="ic"><span class="mini-tt">Rey del botón</span></i>`],['a','Aura','Imparable',`<i class="ic"><i class="dot${ac(AU)}" style="width:32px;height:32px"></i></i>`,1],
+    ['sk','Piel','Oro',`<i class="ic">${svg(AV+'~sk_oro')}</i>`],['ac','Accesorio','Corona',`<i class="ic">${svg(AV+'~~ac_corona')}</i>`],['fo','Fondo','Galaxia',`<i class="ic">${svg(AV+'~~~fo_galaxia')}</i>`],
+    ['h','Caballo','De fuego',`<i class="ic" style="background:#2a1238">${horseSVG(0,'fuego',1)}</i>`],['w','Letras','De oro',`<i class="ic"><span class="mini-wr">Aa</span></i>`],['bu','Burbuja','Galaxia',`<i class="ic"><span class="mini-bu"></span></i>`],
+    ['e','Entrada','Chispas',`<i class="ic" style="font-size:24px">✨</i>`,2]];
+  return `<div class="slots">${S.map(([k,n,v,ic,nw])=>`<button class="sl${tap===k?' tap':''}" data-s="${k}">${nw?`<span class="nw">+${nw}</span>`:''}${ic}<b>${n}</b><small>${v}</small></button>`).join('')}
+    <button class="sl wide${tap==='mt'?' tap':''}" data-s="mt"><i class="ic">🪪</i><div><b>Mi tarjeta</b><small>🔔 88 · ⚡ 0.15 s</small></div></button></div>`}
+function meBox(){return `<div class="me"><i class="av${ac(AU)}">${svg(AV+'~sk_oro~ac_corona~fo_galaxia')}</i><div><b class="nm">Ana</b><span class="tt">«Rey del botón»</span><small>Así te ven en la sala y en el juego</small></div></div>`}
+function scrTop(tap){return `${HEAD('Vestidor')}${meBox()}<div class="lab">Lo que traes puesto <b>Toca una para cambiarla</b></div>${slots(tap)}
+  <div class="tip">💡 El número rosa dice cuántas cosas nuevas tienes en esa casilla.</div>`}
+/* ---- 2) y 3) una categoría abierta (Aura) ---- */
+const auraOwn=[[AU,'Imparable'],['lg_remontada','Remontada imposible'],['lg_rayo','Rayo'],['lg_gemelos','Gemelos'],[4,'Legendaria'],[3,'Épica'],[2,'Rara'],[1,'Poco común'],[0,'Común']];
+function catScr(open,sel){sel=sel==null?AU:sel;const cur=auraOwn.find(x=>x[0]===sel);
+  const owned=`<div class="own">${[['','Ninguna']].concat(auraOwn).map(([id,n])=>`<button class="ch${id===sel?' on':''}" data-a="${id}"><i class="dot${id===''?'':ac(id)}"></i>${n}</button>`).join('')}</div>`;
+  const nLk=lockList().reduce((a,g)=>a+g[1].length,0);
+  return `<div class="cat ${open==='up'?'anim-up':''}"><div class="hd"><span class="bk">‹</span><h4>Aura</h4><span>Tienes ${auraOwn.length} de ${auraOwn.length+nLk}</span></div>
+    ${open==='list'?'':`<div class="pv"><i class="av${ac(sel)}">${svg(AV)}</i><div><b>${cur?cur[1]:''}</b><small>${esc(cosOrigin('a',sel,PF)||'')}</small></div></div><div class="lab">Lo que tienes</div>${owned}`}
+    <button class="more${open==='list'?' open':''}" data-more>🔒 ${open==='list'?'Ocultar':'Ver'} ${nLk} por conseguir ${open==='list'?'▴':'▾'}</button>
+    ${open==='list'?`<div class="lk anim-fd">${lockList().map(([h,L])=>`<h5>${h}</h5>`+L.slice(0,h[0]==='🛒'?5:4).map(x=>`<div class="lr"><i class="dot${ac(x.id)}"></i><div><b>${x.n}</b><small>${esc(x.o)}</small></div></div>`).join('')+(L.length>(h[0]==='🛒'?5:4)?`<small style="font:600 11px Rubik;color:var(--mute);padding-left:6px">… y ${L.length-(h[0]==='🛒'?5:4)} más</small>`:'')).join('')}</div>`:''}</div>`}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function lockList(){
+  const lg=Object.keys(LGAU).filter(k=>!PF.ach[k]&&LGM[k]&&lgR(k)>=4).map(k=>({id:'lg_'+k,n:LGM[k].n,o:cosOrigin('a','lg_'+k,PF)}));
+  const sh=SHOP.filter(x=>x.k==='au'&&!x.ns).sort((a,b)=>a.r-b.r).map(x=>({id:x.id,n:x.n.replace(/^Aura (de )?/i,'').replace(/^./,c=>c.toUpperCase()),o:cosOrigin('a',x.id,PF)}));
+  const rr=[5,6].map(i=>({id:i,n:RAR[i].n,o:cosOrigin('a',i,PF)}));
+  const tp=SHOP.filter(x=>x.k==='au'&&x.tp).map(x=>({id:x.id,n:x.n,o:'👑 Premio del 1er lugar de la temporada del mes (set «'+TPSET.n+'»)'}));
+  return [['🏅 De logros',rr.concat(lg)],['🛒 De la tienda (cambia cada día)',sh],['👑 De temporada',tp]]}
+/* ---- 4) mi tarjeta ---- */
+const DATA=[
+  {g:'Gratis para todos',L:[['games','🎮','Partidas jugadas','57'],['wins','🏆','Partidas ganadas','31'],['bz','🔔','Botones ganados','88'],['hits','🎯','Respuestas atinadas','140']]},
+  {g:'Por logro',L:[['streak','🔥','Racha más larga','6',''],['ones','⭐','Veces que atinó la #1','40',''],['steals','🕵️','Robos hechos','12','Logro «Ladronzuelo»'],['best','⚡','Mejor tiempo en el botón','0.15 s','']]},
+  {g:'De la tienda',L:[['robo','💰','Robo más grande','185',700],['podio','🏅','Veces en el podio','0',1200],['raro','💎','Logro más raro','Gemelos',1200]]}];
+const DM={};DATA.forEach(g=>g.L.forEach(x=>DM[x[0]]=x));
+function tarjeta(sel,fresh){const d=sel.map(k=>DM[k]);
+  return `<div class="card"><div><i class="av${ac(AU)}">${svg(AV+'~sk_oro~ac_corona~fo_galaxia')}</i><b class="nm">Ana</b><span class="tt">«Rey del botón»</span>
+    <div class="ds">${d.map(x=>`<div class="d${x[0]===fresh?' n':''}"><b>${x[3]}</b><small>${x[1]} ${x[2]}</small></div>`).join('')}</div></div></div>`}
+function tarjScr(sel,fresh){return `<div class="cat" style="top:12px"><div class="hd"><span class="bk">‹</span><h4>Mi tarjeta</h4><span>Escoge 2 datos</span></div>
+  <div style="font:500 12px Rubik;color:var(--mute);text-align:center;margin-top:4px">Así sales en la presentación de los equipos</div>${tarjeta(sel,fresh)}
+  <div class="opts" style="margin-top:8px">${DATA.map(g=>`<div class="og">${g.g}</div>`+g.L.map(x=>{const lk=(g.g==='Por logro'&&x[4])||(g.g==='De la tienda');const i=sel.indexOf(x[0]);
+    return lk?`<button class="op lock" data-d="${x[0]}"><span class="e">${x[1]}</span><span class="t">${x[2]}<small>${g.g==='Por logro'?'🔒 '+x[4]:`<span class="buy">🪙 ${x[4]}</span>`}</small></span></button>`
+      :`<button class="op${i>=0?' on':''}" data-d="${x[0]}"><span class="k">${i>=0?i+1:''}</span><span class="e">${x[1]}</span><span class="t">${x[2]}</span><em>${x[3]}</em></button>`}).join('')).join('')}</div></div>`}
+/* ---- 5) logros más ordenados ---- */
+function logScr(openId){
+  const near=[['trueno','🔔',.88],['triunfador','🏆',.8],['maestro','🕵️',.6],['enciclo','🎯',.55]].filter(x=>LGM[x[0]]).map(([id,ic,f])=>[id,ic,Math.max(1,Math.round(LGM[id].goal*f))]);
+  const R=i=>RAR[i].c;
+  return `${HEAD('Logros')}<div class="sum"><div class="ring"><b>15</b></div><div><b>15 de 57 logros</b><small>Te faltan 42 · el más raro: 🗝️ Gemelos</small></div></div>
+  <div class="fil"><span class="on">⏳ Cerca</span><span>Me faltan</span><span>Ya los tengo</span><span>❔ Secretos</span></div>
+  <div class="lab">Cerca de lograrlos <b>toca uno para ver qué da</b></div><div class="list">${near.map(([id,ic,v])=>{const l=LGM[id],r=lgR(id);
+    return `<div class="lg${openId===id?' op2':''}" style="--rc:${R(r)}"><span class="i">${ic}</span><div><b>${l.n}<small>${RAR[r].n}</small></b><div class="bar"><i style="width:${Math.min(100,Math.round(v/l.goal*100))}%"></i></div><div class="sub">${esc(l.d)} · ${Math.min(v,l.goal)} de ${l.goal}</div></div>${openId===id?`<div class="det anim-fd">🎁 ${esc(lgGives(l,r))}</div>`:''}</div>`}).join('')}</div>
+  <div class="lab">Por rareza</div><div class="list">${RAR.map((x,i)=>{const L=LOGROS.filter(l=>lgR(l.id)===i),n=L.filter(l=>PF.ach[l.id]).length;return `<div class="grp" style="--rc:${x.c}"><span>${x.n}</span><small>${n} de ${L.length} ▸</small></div>`}).slice(0,5).join('')}</div>`}
+/* lo que da un logro (igual que en app.js) */
+const UNIC=['🏅','🎖️','💎','🔮','👑','🌈','🗝️'];
+function lgGives(l,r){const g=['título «'+l.n+'»'];if(l.pr)g.push(l.pr);if(r>=4&&LGAU[l.id])g.push('aura, letras y burbuja propias');g.push('aura '+RAR[r].n.toLowerCase());return 'Da: '+g.join(' · ')+' · +'+COIN.ach[r]+' 🪙'}
+/* ===== armar ===== */
+const ph=(inner,extra)=>`<div class="ph"><div class="scr">${inner}</div>${extra||''}${TABB}</div>`;
+const Q=new URLSearchParams(location.search);
+if(Q.get('h')==='video'){document.body.style.background='#000';$('#root').innerHTML=`<div class="ph" id="P"><div class="scr" id="S"></div><div id="X"></div>${TABB}<div id="fing"></div><div id="cap"></div></div>`;
+  document.body.style.margin='0';$('#P').style.borderRadius='0';$('#P').style.boxShadow='none'}
+else{
+  const cols=[
+    ['1','Lo que traes puesto','Arriba ves <b>cómo te ven</b> y tus <b>10 casillas en chiquito</b> (más «Mi tarjeta»). Todo cabe en una pantalla, sin bajar.',ph(scrTop())],
+    ['2','Tocas una casilla','Se abre <b>solo esa categoría</b>: primero <b>lo que tienes</b>, con tu animalito de muestra y de dónde salió.',ph(scrTop('a'),catScr())],
+    ['3','«Ver por conseguir»','Lo bloqueado va <b>aparte y escondido</b>; al abrirlo, ordenado por <b>de dónde sale</b> (logros, tienda, temporada) con su explicación.',ph(scrTop('a'),catScr('list'))],
+    ['4','Mi tarjeta','Escoges <b>2 datos</b> para la presentación. 4 gratis, 4 que se abren con un logro y 3 de tienda (los más difíciles).',ph(scrTop('mt'),tarjScr(['bz','best']))],
+    ['5','Logros (propuesta)','Renglones <b>compactos</b>: primero los que tienes <b>cerca de lograr</b> con su barrita; lo que da cada uno sale al tocarlo.',ph(logScr('trueno'))]];
+  $('#root').innerHTML=`<div class="sheet"><h1>Vestidor <b>reorganizado</b> y «Mi tarjeta» — muestra</h1>
+    <p>Con los dibujos, auras y explicaciones reales del juego. <b>La tienda no está amontonada</b> (vitrina, estantes y álbum ya están bien): solo propongo marcar «Ya lo tienes» en los estantes y hacer más chicos los botones de precio.</p>
+    <div class="row">${cols.map(([n,h,p,x])=>`<div class="col"><h2><i>${n}</i>${h}</h2><p>${p}</p>${x}</div>`).join('')}</div></div>`}
+/* ===== video: recorrido con un dedito ===== */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function tapAt(sel,cap){const P=$('#P').getBoundingClientRect(),e=typeof sel==='string'?$(sel):sel;if(!e)return;const r=e.getBoundingClientRect(),f=$('#fing');
+  if(cap!=null)say(cap);f.style.left=(r.left-P.left+r.width/2-22)+'px';f.style.top=(r.top-P.top+r.height/2-22)+'px';await sleep(700);f.classList.add('t');await sleep(160);f.classList.remove('t');await sleep(120)}
+function say(t){$('#cap').textContent=t;$('#cap').style.opacity=t?1:0}
+async function video(){const S=$('#S'),X=$('#X');S.innerHTML=scrTop();say('Así se ve el vestidor nuevo: lo que traes puesto, en chiquito');await sleep(2600);
+  await tapAt('[data-s=a]','Tocas «Aura»…');X.innerHTML=catScr('up');await sleep(500);say('…y se abre solo esa categoría: primero lo que tienes');await sleep(1600);
+  await tapAt('[data-a="lg_remontada"]','Escoges otra');X.innerHTML=catScr(null,'lg_remontada');await sleep(1500);
+  await tapAt('[data-a="'+AU+'"]','');X.innerHTML=catScr(null,AU);await sleep(700);
+  await tapAt('[data-more]','Lo que te falta está aparte: «Ver por conseguir»');X.innerHTML=catScr('list');await sleep(3200);
+  await tapAt('.cat .bk','Regresas a tus casillas');X.innerHTML='';await sleep(900);
+  await tapAt('[data-s=mt]','«Mi tarjeta»: escoge 2 datos para la presentación');let sel=['bz','best'];X.innerHTML=tarjScr(sel);X.firstChild.classList.add('anim-up');await sleep(1900);
+  await tapAt('[data-d=wins]','Tocas otro dato y cambia el más viejo');sel=['best','wins'];X.innerHTML=tarjScr(sel,'wins');await sleep(1500);
+  await tapAt('[data-d=ones]','');sel=['wins','ones'];X.innerHTML=tarjScr(sel,'ones');await sleep(1300);
+  await tapAt('[data-d=steals]','Los de logro dicen qué logro los abre');await sleep(1700);
+  await tapAt('[data-d=robo]','Los más difíciles se compran');await sleep(1700);
+  await tapAt('.cat .bk','');X.innerHTML='';S.innerHTML=logScr();say('Logros: primero los que tienes cerca de lograr');await sleep(2400);
+  await tapAt('.lg','Al tocar uno ves lo que da');S.innerHTML=logScr('trueno');await sleep(2600);say('');window.DONE=1}
+if(Q.get('h')==='video')setTimeout(video,600);
+</script></body></html>
