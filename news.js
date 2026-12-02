@@ -1,5 +1,6 @@
 /* lo nuevo de cada versión (sale una vez en el celular después de actualizarse) */
-const NEWS=[{v:'botones-v72',t:['🔴 En la tele, los botones de cada equipo ahora son tipo maquinita, igual que el de tu celular: foquitos alrededor, rosa en el ¡YA! y turquesa para el que gana.']},
+const NEWS=[{v:'botones-v73',t:['🎨 ¡Animalitos nuevos! Los 25 tienen dibujo nuevo: más tiernos, con su cuerpecito y sus chapitas. El kaiju ahora ruge de lava y Chispita es una bengalita que chisporrotea.','🏁 También se ven mejor el fondo «Línea de meta», los caballos «Pinto» y «Corona de oro» y la celebración «Podio».']},
+ {v:'botones-v72',t:['🔴 En la tele, los botones de cada equipo ahora son tipo maquinita, igual que el de tu celular: foquitos alrededor, rosa en el ¡YA! y turquesa para el que gana.']},
  {v:'botones-v71',t:['✨ ¡Auras nuevas! Las míticas y las secretas ahora tienen su propia animación alrededor de tu animalito: ruleta que truena, escudo de racha, muralla de piedra, doble corona, eclipse rojo y muchas más. También las de «Imparable» y «Mata gigantes».']},
  {v:'botones-v70',t:['🛠️ Arreglos: al actualizarse, la tele y los celulares ya no se pueden quedar recargando sin parar. Y si diriges el juego desde tu celular, la pregunta sale centrada.']},
  {v:'botones-v69',t:['🏅 5 logros nuevos de las temporadas: «Dos casas» (juega en Familia y en Amigos), «Temporadista», «Podio» y el mítico «Bicampeón». Y uno secreto… 🤫','🎁 Premios nuevos: la celebración «Podio» y el caballo «Corona de oro».']},
