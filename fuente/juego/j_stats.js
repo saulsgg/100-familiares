@@ -98,9 +98,23 @@ function stMiss(A){const t=moN(A.text);if(!R||t.length<4||new Set(t.replace(/ /g
   R.q.a.forEach(a=>{[a[0]].concat(a[2]||[]).forEach(x=>{best=Math.max(best,jac(T,tri(x)))})});if(best>.3)return;
   const mo=G_mo(),c=mo.rnd;if(c&&(c.sim<best||(c.sim===best&&c.txt.length>=A.text.length)))return;mo.rnd={by:A.by||NAMES[A.t]||'',txt:String(A.text).slice(0,60),q:R.q.q,sim:best};saveG()}
 /* el robo más grande (y récord) */
-{const r2=stReveal;stReveal=function(i){if(R&&R.phase==='steal'&&R.by)R.stealBy=R.by.name;return r2.apply(this,arguments)}}
+{const r2=stReveal;stReveal=function(i){if(R&&R.phase==='steal'&&R.by){R.stealBy=R.by.name;R.stealUid=R.by.uid}return r2.apply(this,arguments)}}
 {const a2=award;award=function(t){try{if(R&&R.phase==='steal'&&t!==R.ctl&&!R.stealRec){R.stealRec=1;const pts=(R.bank||0)*(R.m||1),who=R.stealBy?`${R.stealBy} (${NAMES[t]})`:losN(t,1),mo=G_mo();
     if(pts>0&&(!mo.steal||pts>mo.steal.pts)){mo.steal={who,pts,q:R.q.q};saveG()}if(pts>0)fameRec('steal',{who,pts},(a,b)=>a.pts>b.pts)}}catch(e){}return a2.apply(this,arguments)}}
+/* ===== ROBO GRANDE: un robo que le da la vuelta al marcador y está entre los más grandes de esta pantalla =====
+   La idea es que salga más o menos 1 de cada 5 partidas. Cada pantalla guarda el robo más grande que volteó el marcador
+   en cada partida (las últimas 40, en j-robo; 0 si no hubo) y el umbral es el que deja arriba a 1 de cada 5. Con menos
+   de 10 partidas usa 170 puntos (sale de simular 20 000 partidas con las preguntas del juego: ~1 de cada 5).
+   R.bigSteal queda marcado (y window.__onBigSteal se entera) para los momentos especiales de los premios de temporada.
+   Además, a quien contestó el robo se le avisa cuántos puntos se robó («robo más grande» de su tarjeta). */
+const ROBO={def:170,min:60,n:40};
+const roboHist=()=>{const a=LSx.get('j-robo',[]);return Array.isArray(a)?a.filter(x=>typeof x==='number'&&x>=0).slice(-ROBO.n):[]};
+function roboUmbral(){const h=roboHist();if(h.length<10)return ROBO.def;const s=h.slice().sort((a,b)=>b-a);const v=s[Math.max(0,Math.ceil(h.length/5)-1)];return Math.max(ROBO.min,v!=null?v:ROBO.def)}
+{const a3=award;award=function(t){try{if(R&&R.phase==='steal'&&t!==R.ctl&&!R.roboChk){R.roboChk=1;const pts=(R.bank||0)*(R.m||1),lead=G.sc[t]-G.sc[1-t];
+    if(lead<=0&&lead+pts>0){G.st.roboMax=Math.max(G.st.roboMax||0,pts);if(pts>=roboUmbral()){R.bigSteal={t,pts,uid:R.stealUid||null};G.st.bigSteals=(G.st.bigSteals||0)+1;if(window.__onBigSteal)try{window.__onBigSteal(R.bigSteal)}catch(e){}}saveG()}
+    if(pts>0&&R.stealUid){const p=NH.P.get(R.stealUid);if(p)pe(p,'robo',{pts})}}}catch(e){}return a3.apply(this,arguments)}}
+{const f0=finStart;finStart=function(){try{if(G.st&&!G.st.roboC){G.st.roboC=1;const h=roboHist();h.push(G.st.roboMax||0);LSx.set('j-robo',h.slice(-ROBO.n))}}catch(e){}return f0.apply(this,arguments)}}
+window.__j.robo={umbral:()=>roboUmbral(),hist:()=>roboHist(),set:h=>LSx.set('j-robo',h)};
 /* ⭐ desde el celular del anfitrión: "esto hay que recordarlo" */
 function moStar(){if(!R)return;const mo=G_mo(),txt=R.lastHit&&Date.now()-R.lastHit.at<45000?R.lastHit.txt:mo.lastMiss&&Date.now()-mo.lastMiss.at<45000?mo.lastMiss.txt:`Pregunta: ${R.q.q}`;
   mo.stars.push({txt,q:R.q.q});mo.stars=mo.stars.slice(-3);saveG();toast('⭐ ¡Momento guardado para el final!');try{pop($('#say').hidden?$('#board'):$('#say'),'⭐ ¡Momento!','l2-gd')}catch(e){}}

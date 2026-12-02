@@ -227,7 +227,14 @@ css='.auv{--auE:none}'+css+'.aura.auv{position:relative;isolation:isolate;box-sh
   '.chat-m .bub>i.auv::after,.j-pav.auv::after,.me-av.auv::after,.ver .j-hud .tk>i.auv::after{background-image:var(--auF)!important}.lite .chat-m .bub>i.auv::after,.lite .j-pav.auv::after,.lite .me-av.auv::after,.lite .ver .j-hud .tk>i.auv::after{background-image:var(--auFs)!important}'+
   '.prof-dot.auv::before,.prof-dot.auv::after{left:-25%!important;top:-25%!important;width:150%!important;height:150%!important}.prof-dot.auv::after{background-image:radial-gradient(circle,#1f0c2e 0 29%,rgba(31,12,46,0) 30%)!important}'+
   /* las fichas del equipo conservan su anillo de color */
-  '.tk>i.aura.auv{box-shadow:0 0 0 3px var(--tc,#ffd76a)}';
+  '.tk>i.aura.auv{box-shadow:0 0 0 3px var(--tc,#ffd76a)}'+
+  /* en chiquito (inicio, sala, chat, quien contesta, juntas, relámpago): solo lo cercano al aro, sin lo que queda lejos
+     ni el emoji, para que no tape nombres ni se salga del recuadro */
+  (()=>{const C=['.hi-av','.j-sayav','.tk>i','.fl-p>i','.chat-m .bub>i','.j-pav','.me-av'].map(x=>x+'.auv');
+    return C.map(x=>x+'::before,'+x+'::after').join(',')+'{clip-path:circle(40% at 50% 50%)}'+
+      C.map(x=>x+'::after').join(',')+'{background-image:var(--auF)!important}'+C.map(x=>'.lite '+x+'::after').join(',')+'{background-image:var(--auFs)!important}'})()+
+  /* en grande (tu perfil y el vestidor): espacio alrededor para que el aura completa quepa sin tapar tu nombre */
+  '.pme .prof-av.auv{margin:30px 0 34px}.vstage .vs-av.auv{margin:26px 30px 30px 22px}';
 const st=document.createElement('style');st.id='auv-css';st.textContent=css;document.head.appendChild(st);
 window.AUV=V;
 }catch(e){try{console.warn('auras',e)}catch(er){}}})();

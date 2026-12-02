@@ -84,7 +84,9 @@ function lgCount(p,e,v){v=v||{};const c=p.c,add=k=>{c[k]=(c[k]||0)+1};
     /* duelo de Cara a cara: lo jugaste; si lo ganaste suma y sigue tu racha (perder o empatar la corta) */
     case 'duel':add('cara');if(v.won){add('duel');p.drun=(+p.drun||0)+1;c.duelMax=Math.max(c.duelMax||0,p.drun);if(v.giant)add('giant')}else p.drun=0;return true;
     /* botones ganados seguidos en una partida (se guarda la mejor racha) */
-    case 'bzrun':{const n=Math.min(99,Math.floor(+v.n||0));if(n>(c.bzrun||0))c.bzrun=n;return true}}
+    case 'bzrun':{const n=Math.min(99,Math.floor(+v.n||0));if(n>(c.bzrun||0))c.bzrun=n;return true}
+    /* el robo más grande que has contestado (para «Mi tarjeta») */
+    case 'robo':{const n=Math.min(99999,Math.floor(+v.pts||0));if(n>(c.roboMax||0))c.roboMax=n;return true}}
   return false}
 /* cuánto llevas de un logro: un contador (k), cuántas cosas distintas (set: grupos, meses, temporadas con premio) o una cuenta (f) */
 function lgVal(p,l){p=p||{};const c=p.c||{};if(l.f)return +l.f(p)||0;if(l.set){const o=p[l.set];return o&&typeof o==='object'?Object.keys(o).length:0}

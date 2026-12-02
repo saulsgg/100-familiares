@@ -14,7 +14,7 @@ bad=[]
 def ok(c,msg):
     print(('ok  ' if c else 'MAL ')+msg)
     if not c: bad.append(msg)
-ACH=['novato','rayo','rompe','imparable','gigantes','muralla','bicampeon','mente','tigres','travieso','gemelos']
+ACH=['novato','rayo','rompe','remontada','imparable','gigantes','muralla','bicampeon','mente','tigres','travieso','gemelos']
 CHECK="""(async()=>{const ids=Object.keys(window.AUV||{}),out={n:ids.length,bad:[]};const box=document.createElement('div');document.body.appendChild(box);
   for(const id of ids){const cl=id==='mit'?'aura aura-mit auv':id==='sec'?'aura aura-sec auv':'aura aul-'+id+' auv';const e=document.createElement('i');e.className=cl;e.style.cssText='display:block;width:60px;height:60px';box.appendChild(e);
     const b=getComputedStyle(e,'::before').backgroundImage,a=getComputedStyle(e,'::after').backgroundImage,cs=getComputedStyle(e);
@@ -63,6 +63,18 @@ async def main():
         pa=await A.evaluate("(()=>{const e=document.querySelector('#profav');return{c:e.className,a:getComputedStyle(e,'::after').backgroundImage}})()")
         ok('auv' in pa['c'] and pa['a'].count('url(')==2,'en tu perfil (grande) va la capa de enfrente con el emoji: '+pa['c'])
         await A.screenshot(path='aura_perfil.png')
+        # el aura (160 % del animalito) no tapa el nombre en tu perfil ni en el vestidor, ni se sale de la tarjeta
+        OVL='''(([a,b,box])=>{const r=document.querySelector(a).getBoundingClientRect(),n=document.querySelector(b).getBoundingClientRect(),k=document.querySelector(box).getBoundingClientRect(),e=r.width*.3,o={l:r.left-e,t:r.top-e,r:r.right+e,b:r.bottom+e};
+          const hit=!(n.right<=o.l||n.left>=o.r||n.bottom<=o.t||n.top>=o.b);return {hit,out:o.l<k.left-1||o.r>k.right+1||o.t<k.top-1||o.b>k.bottom+1}})'''
+        for au in ['lg_remontada','lg_mente','5','lg_imparable']:
+            await A.evaluate("document.querySelector('[data-ptab=v]').click()"); await A.wait_for_timeout(200)
+            await A.evaluate(f"document.querySelector('#profeq [data-g=a][data-v=\"{au}\"]').click()"); await A.wait_for_timeout(300)
+            cls=await A.evaluate("document.querySelector('#vsav').className")
+            r2=await A.evaluate(OVL+"(['#vsav','#vsnm','.vstage'])")
+            await A.evaluate("document.querySelector('[data-ptab=p]').click()"); await A.wait_for_timeout(250)
+            r1=await A.evaluate(OVL+"(['#profav','#proft','.pme'])")
+            ok('auv' in cls and not r1['hit'] and not r2['hit'] and not r1['out'] and not r2['out'],f'{au}: el aura no tapa el nombre ni se sale ({cls}; perfil {r1}, vestidor {r2})')
+        await A.evaluate("document.querySelector('[data-ptab=p]').click()")
         await A.click('[data-ptab=v]'); await A.wait_for_timeout(300)
         dot=await A.evaluate("getComputedStyle(document.querySelector('#profeq .prof-dot.auv'),'::after').backgroundImage")
         ok('radial-gradient' in dot,'en los puntitos del vestidor el centro queda oscuro')

@@ -2732,7 +2732,9 @@ function lgCount(p,e,v){v=v||{};const c=p.c,add=k=>{c[k]=(c[k]||0)+1};
     /* duelo de Cara a cara: lo jugaste; si lo ganaste suma y sigue tu racha (perder o empatar la corta) */
     case 'duel':add('cara');if(v.won){add('duel');p.drun=(+p.drun||0)+1;c.duelMax=Math.max(c.duelMax||0,p.drun);if(v.giant)add('giant')}else p.drun=0;return true;
     /* botones ganados seguidos en una partida (se guarda la mejor racha) */
-    case 'bzrun':{const n=Math.min(99,Math.floor(+v.n||0));if(n>(c.bzrun||0))c.bzrun=n;return true}}
+    case 'bzrun':{const n=Math.min(99,Math.floor(+v.n||0));if(n>(c.bzrun||0))c.bzrun=n;return true}
+    /* el robo más grande que has contestado (para «Mi tarjeta») */
+    case 'robo':{const n=Math.min(99999,Math.floor(+v.pts||0));if(n>(c.roboMax||0))c.roboMax=n;return true}}
   return false}
 /* cuánto llevas de un logro: un contador (k), cuántas cosas distintas (set: grupos, meses, temporadas con premio) o una cuenta (f) */
 function lgVal(p,l){p=p||{};const c=p.c||{};if(l.f)return +l.f(p)||0;if(l.set){const o=p[l.set];return o&&typeof o==='object'?Object.keys(o).length:0}
@@ -3158,7 +3160,14 @@ css='.auv{--auE:none}'+css+'.aura.auv{position:relative;isolation:isolate;box-sh
   '.chat-m .bub>i.auv::after,.j-pav.auv::after,.me-av.auv::after,.ver .j-hud .tk>i.auv::after{background-image:var(--auF)!important}.lite .chat-m .bub>i.auv::after,.lite .j-pav.auv::after,.lite .me-av.auv::after,.lite .ver .j-hud .tk>i.auv::after{background-image:var(--auFs)!important}'+
   '.prof-dot.auv::before,.prof-dot.auv::after{left:-25%!important;top:-25%!important;width:150%!important;height:150%!important}.prof-dot.auv::after{background-image:radial-gradient(circle,#1f0c2e 0 29%,rgba(31,12,46,0) 30%)!important}'+
   /* las fichas del equipo conservan su anillo de color */
-  '.tk>i.aura.auv{box-shadow:0 0 0 3px var(--tc,#ffd76a)}';
+  '.tk>i.aura.auv{box-shadow:0 0 0 3px var(--tc,#ffd76a)}'+
+  /* en chiquito (inicio, sala, chat, quien contesta, juntas, relámpago): solo lo cercano al aro, sin lo que queda lejos
+     ni el emoji, para que no tape nombres ni se salga del recuadro */
+  (()=>{const C=['.hi-av','.j-sayav','.tk>i','.fl-p>i','.chat-m .bub>i','.j-pav','.me-av'].map(x=>x+'.auv');
+    return C.map(x=>x+'::before,'+x+'::after').join(',')+'{clip-path:circle(40% at 50% 50%)}'+
+      C.map(x=>x+'::after').join(',')+'{background-image:var(--auF)!important}'+C.map(x=>'.lite '+x+'::after').join(',')+'{background-image:var(--auFs)!important}'})()+
+  /* en grande (tu perfil y el vestidor): espacio alrededor para que el aura completa quepa sin tapar tu nombre */
+  '.pme .prof-av.auv{margin:30px 0 34px}.vstage .vs-av.auv{margin:26px 30px 30px 22px}';
 const st=document.createElement('style');st.id='auv-css';st.textContent=css;document.head.appendChild(st);
 window.AUV=V;
 }catch(e){try{console.warn('auras',e)}catch(er){}}})();
