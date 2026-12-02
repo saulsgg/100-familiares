@@ -1305,6 +1305,11 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .l3-half.early .l3-cap,.l3-half.l3-foul .l3-cap{filter:grayscale(1) brightness(.55)}
 .lite .l3-leds i{animation:none!important}
 
+/* ===================== saltar animaciones largas (botón del anfitrión en la tele) ===================== */
+.j-lgskip{position:fixed;right:18px;bottom:18px;z-index:120;display:flex;align-items:center;gap:8px;padding:10px 18px;border:0;border-radius:999px;background:rgba(26,11,36,.88);color:#fff5f8;font:800 18px Rubik,sans-serif;font:800 clamp(14px,1.6vw,18px) Rubik,sans-serif;box-shadow:0 0 0 2px #ff2d8a,0 8px 20px rgba(0,0,0,.45);cursor:pointer}
+.j-lgskip small{font:700 .8em Rubik,sans-serif;color:#ffb627}
+.j-lgskip:focus-visible{outline:3px solid #1fd1c1;outline-offset:3px}
+
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
   background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 26%,transparent 80%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#24813f 0 34px,#2b9049 34px 68px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
@@ -3458,8 +3463,18 @@ var FINPICF=null;function finShow(f){const run=++FINRUN,box=$('#fin'),w=f.w,[a,b
     if(!RM()){el.animate([{opacity:0,transform:'translateX(60px) scale(.9)'},{opacity:1,transform:'translateX(-6px) scale(1.02)',offset:.6},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.9,.3,1)'});
       $('.dk',el).animate([{transform:'translateY(-40px) rotateY(900deg) scale(.6)'},{transform:'translateY(4px) rotateY(60deg) scale(1.1)',offset:.75},{transform:'none'}],{duration:900,easing:'cubic-bezier(.2,.8,.3,1)'})}
     later(700,()=>sparks($('.dk',el),12,true))}));
+  /* animación larga: el anfitrión (o todos los jugadores) la pueden saltar; al terminar sola ya no hay nada que saltar */
+  const endT=Math.max(1700+f.meds.length*1300,mo.length?2000+f.meds.length*1300+mo.length*700:0)+400;
+  if(typeof longStart==='function'){longStart('fin',()=>finSkip(f));later(endT,()=>{if(run===FINRUN)longEnd()})}
   later(1700+f.meds.length*1300,()=>{if(run!==FINRUN)return;sfr('medf',.26);confetti();stage('win',{ms:5000});if(!RM())$('#finav').animate([{transform:'rotate(0)'},{transform:'rotate(360deg) scale(1.15)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,1.4,.5,1)'})})}
-function finHide(){FINRUN++;$('#fin').hidden=true}
+function finHide(){FINRUN++;$('#fin').hidden=true;if(typeof longEnd==='function')longEnd()}
+/* saltar el final: se cancela lo que faltaba y aparecen de una vez todas las medallas y los momentos */
+function finSkip(f){FINRUN++;const list=$('#meds');list.innerHTML='';
+  f.meds.forEach(m=>{const el=document.createElement('div');el.className='l2-med on';el.style.opacity=1;
+    el.innerHTML=`<div class="l2-md" style="--mc:${m.c}"><i class="rb"></i><span class="dk">${m.ic}</span></div><div class="l2-mt"><b>${esc(m.t)}</b><small>${esc(m.d)}</small></div><span class="j-mav">${m.av&&AVM[m.av]?avSVG(m.av):m.tm>=0?avSVG(AV[m.tm]):''}</span>`;list.appendChild(el)});
+  const mo=Array.isArray(f.mo)?f.mo:[];$('#mos').innerHTML='';$('#finmo').hidden=!mo.length;
+  mo.forEach(x=>{const el=document.createElement('div');el.className='j-mo';el.innerHTML=`<span>${x.ic}</span><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div>`;$('#mos').appendChild(el)});
+  sfr('medf',.2)}
 
 
 /* ===================== EL JUEGO EN VIVO EN EL CELULAR DE CADA JUGADOR ===================== */

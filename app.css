@@ -893,3 +893,8 @@ body[data-v=home] .aviso{bottom:calc(var(--navh) + 12px + env(safe-area-inset-bo
 .pad.early .cap,.pad.foul .cap{filter:grayscale(1) brightness(.55)}
 .lite .pad.go .dome .leds i{animation:none}
 .pad.go .dome .ring{display:none}
+
+/* saltar animaciones largas de la tele (votar o, si eres el anfitrión, saltar) */
+.lgsk{position:fixed;right:14px;bottom:calc(var(--navh,0px) + 16px);z-index:70;padding:10px 16px;border:0;border-radius:999px;background:var(--card2,#35184a);color:#fff5f8;font:800 15px Rubik,sans-serif;box-shadow:0 0 0 2px #ff2d8a,0 8px 20px rgba(0,0,0,.45)}
+.lgsk small{font-weight:700;color:#ffb627}
+.lgsk:disabled{box-shadow:0 0 0 2px #1fd1c1,0 8px 20px rgba(0,0,0,.45);opacity:.92}

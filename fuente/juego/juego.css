@@ -420,3 +420,8 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .l3-half.win .l3-leds i{background:#7af5ea;box-shadow:0 0 10px #1fd1c1}
 .l3-half.early .l3-cap,.l3-half.l3-foul .l3-cap{filter:grayscale(1) brightness(.55)}
 .lite .l3-leds i{animation:none!important}
+
+/* ===================== saltar animaciones largas (botón del anfitrión en la tele) ===================== */
+.j-lgskip{position:fixed;right:18px;bottom:18px;z-index:120;display:flex;align-items:center;gap:8px;padding:10px 18px;border:0;border-radius:999px;background:rgba(26,11,36,.88);color:#fff5f8;font:800 clamp(14px,1.6vw,18px) Rubik,sans-serif;box-shadow:0 0 0 2px #ff2d8a,0 8px 20px rgba(0,0,0,.45);cursor:pointer}
+.j-lgskip small{font:700 .8em Rubik,sans-serif;color:#ffb627}
+.j-lgskip:focus-visible{outline:3px solid #1fd1c1;outline-offset:3px}

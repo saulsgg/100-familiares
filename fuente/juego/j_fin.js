@@ -20,6 +20,16 @@ var FINPICF=null;function finShow(f){const run=++FINRUN,box=$('#fin'),w=f.w,[a,b
     if(!RM()){el.animate([{opacity:0,transform:'translateX(60px) scale(.9)'},{opacity:1,transform:'translateX(-6px) scale(1.02)',offset:.6},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.9,.3,1)'});
       $('.dk',el).animate([{transform:'translateY(-40px) rotateY(900deg) scale(.6)'},{transform:'translateY(4px) rotateY(60deg) scale(1.1)',offset:.75},{transform:'none'}],{duration:900,easing:'cubic-bezier(.2,.8,.3,1)'})}
     later(700,()=>sparks($('.dk',el),12,true))}));
+  /* animación larga: el anfitrión (o todos los jugadores) la pueden saltar; al terminar sola ya no hay nada que saltar */
+  const endT=Math.max(1700+f.meds.length*1300,mo.length?2000+f.meds.length*1300+mo.length*700:0)+400;
+  if(typeof longStart==='function'){longStart('fin',()=>finSkip(f));later(endT,()=>{if(run===FINRUN)longEnd()})}
   later(1700+f.meds.length*1300,()=>{if(run!==FINRUN)return;sfr('medf',.26);confetti();stage('win',{ms:5000});if(!RM())$('#finav').animate([{transform:'rotate(0)'},{transform:'rotate(360deg) scale(1.15)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,1.4,.5,1)'})})}
-function finHide(){FINRUN++;$('#fin').hidden=true}
+function finHide(){FINRUN++;$('#fin').hidden=true;if(typeof longEnd==='function')longEnd()}
+/* saltar el final: se cancela lo que faltaba y aparecen de una vez todas las medallas y los momentos */
+function finSkip(f){FINRUN++;const list=$('#meds');list.innerHTML='';
+  f.meds.forEach(m=>{const el=document.createElement('div');el.className='l2-med on';el.style.opacity=1;
+    el.innerHTML=`<div class="l2-md" style="--mc:${m.c}"><i class="rb"></i><span class="dk">${m.ic}</span></div><div class="l2-mt"><b>${esc(m.t)}</b><small>${esc(m.d)}</small></div><span class="j-mav">${m.av&&AVM[m.av]?avSVG(m.av):m.tm>=0?avSVG(AV[m.tm]):''}</span>`;list.appendChild(el)});
+  const mo=Array.isArray(f.mo)?f.mo:[];$('#mos').innerHTML='';$('#finmo').hidden=!mo.length;
+  mo.forEach(x=>{const el=document.createElement('div');el.className='j-mo';el.innerHTML=`<span>${x.ic}</span><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div>`;$('#mos').appendChild(el)});
+  sfr('medf',.2)}
 

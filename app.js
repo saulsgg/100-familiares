@@ -315,6 +315,7 @@ function playMsg(topic,m){
   if(m.t==='phk'){phxGot(m.pk);return}
   if(m.t==='wphoto'){phGot(m.img,m.by);return}
   if(m.t==='wph'){phIn(m);return}
+  if(m.t==='long'){longDraw(m);return}
   if(m.t==='wphok'){if(PHW){clearTimeout(PHW.t);PHW=null}$('#finphnote').textContent='¡Ya sale en la pantalla grande!';return}
   if(m.t==='wphno'){if(PHW){clearTimeout(PHW.t);PHW=null}$('#finphnote').textContent=m.r==='fin'?'La pantalla grande ya no está en el final de la partida, pero aquí la puedes guardar.':'No se pudo abrir en la pantalla grande (¿entraste con el QR de esta partida?).';return}
   if(m.t==='fl'){flpMsg(m);return}
@@ -819,6 +820,13 @@ async function phRelay(img){const kk=LS.get('bt-key',null);if(PHX&&PHX.key)retur
 async function phRelayX(img){$('#finphnote').textContent='Mandando a la pantalla grande…';try{const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},PHX.key,new TextEncoder().encode(img))),b=nubeB64(ct),iv64=nubeB64(iv),CH=12000,n=Math.ceil(b.length/CH),id=Date.now().toString(36);
     for(let i=0;i<n;i++){psendNet({t:'wph',e:'x',id,i,n,iv:iv64,d:b.slice(i*CH,(i+1)*CH)},1);await new Promise(r=>setTimeout(r,60))}
     later(15000,()=>{if($('#finphnote').textContent==='Mandando a la pantalla grande…')$('#finphnote').textContent='No llegó a la pantalla grande. Aquí sí la puedes guardar.'})}catch(e){$('#finphnote').textContent='No se pudo mandar a la pantalla grande, pero aquí la puedes guardar.'}}
+/* animaciones largas en la tele (presentación y final): el anfitrión las salta; los demás votan y se salta si TODOS votan */
+let LGV={on:0,k:'',mine:false};
+function longDraw(m){let b=$('#lgsk');if(!b){b=document.createElement('button');b.type='button';b.id='lgsk';b.className='lgsk';b.hidden=true;document.body.appendChild(b);
+    b.addEventListener('click',()=>{if(!LGV.on)return;tick();if(AD&&AD.ok){admSend('skip');return}if(LGV.mine)return;LGV.mine=true;psend({t:'skipv'},1);longDraw(Object.assign({},LGV.m,{v:(LGV.m.v||0)+1}))})}
+  if(!m.on){LGV={on:0,k:'',mine:false};b.hidden=true;return}if(LGV.k!==m.k||!LGV.on)LGV.mine=false;LGV.on=1;LGV.k=m.k;LGV.m=m;b.hidden=false;
+  const host=AD&&AD.ok,n=+m.n||0,v=+m.v||0;b.disabled=!host&&LGV.mine;
+  b.innerHTML=host?'⏭️ Saltar <small>(anfitrión)</small>':LGV.mine?`⏳ Esperando a los demás <small>${v} de ${n}</small>`:`⏭️ Saltar${v?` <small>${v} de ${n} quieren</small>`:''}`}
 /* mandar la foto: por la conexión directa si está viva, esperando que la pantalla diga que le llegó; si en 4 s no
    contesta (al abrir la cámara el celular se sale un momento del juego y la conexión directa puede quedar muerta
    aunque parezca abierta) o si la foto es muy grande para un solo mensaje, va por el servidor */

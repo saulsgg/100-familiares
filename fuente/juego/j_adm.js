@@ -40,6 +40,7 @@ function admCmd(m,pl){const c=m.c;
   else if(c==='blkdel')blkDel(m.q);
   else if(c==='ncclr')LSx.set('j-nocount',[]);
   else if(c==='star')moStar();
+  else if(c==='skip'){if(typeof longSkip==='function')longSkip()}
   else if(c==='lite'){if(['auto','on','off'].includes(m.v)){liteMode(m.v);liteDraw()}}
   else if(c==='hide'){ADM.hide=!!m.v;LSx.set('adm-hide',ADM.hide);admBody()}
   else if(c==='cfg'){const b=$(`.j-cfg[data-k="${String(m.k).replace(/[^a-z]/g,'')}"] button[data-v="${String(m.v).replace(/[^a-z0-9]/g,'')}"]`);if(b)b.click()}
