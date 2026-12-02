@@ -304,6 +304,11 @@ Orden:
   Daitaku Helios (café oscuro y azul rey, amarillo, sol y estrellita). Que no se parezca a ninguna personaje real de ese
   anime (ni su peinado, ni su uniforme, ni su logo). Conserva el «1» de la pista del acertijo del sol. **Mandar muestra
   antes de ponerla en el juego**; mientras, sigue con su dibujo de antes.
+- Muestras: la 1 (de lado) y la 2 (de frente, colores de Helios) no le gustaron. **Muestra 3** (`potranca.html`): pidió
+  basarla en Gold Ship; como no se puede copiar a la de Umamusume, va basada en el **caballo real Gold Ship** (tordillo gris,
+  travieso): pelo gris plateado con manchitas, orejas de caballo, ojos turquesa, cara contenta al estilo de los
+  animalitos (la cara pícara con curita no le gustó), camiseta azul con el «1». Opciones A «pelo esponjado» y B «melena
+  ondulada».
 
 ### Entrega 1: arreglos y sistemas
 - **Fotos del final**: el dueño no puede subirlas cuando está en el mismo internet donde se creó la sala (las de los demás
