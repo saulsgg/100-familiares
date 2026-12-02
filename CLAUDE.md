@@ -351,6 +351,15 @@ Orden:
   círculo (`clip-path`) y en el perfil y el vestidor grandes se le da margen para que no tape el nombre. `taura` revisa
   4 auras (Remontada, Mente de cien, una de rareza e Imparable) en el perfil y el vestidor.
 - **Animación al abrir la app**: muy ligera, de 1 a 2 s como máximo y que no retrase el juego. **Mandar muestra antes.**
+- 📨 **Muestras mandadas (dic 2026), esperando su visto bueno** (están en `fuente/rediseno/`; `?h=video` arma el video):
+  `vestidor.html` (vestidor con «Lo que traes puesto», categoría abierta, «Ver X por conseguir», «Mi tarjeta» y logros
+  compactos con «Cerca de lograrlos»; la tienda casi igual), `entradas.html` (sala de la tele con las entradas por rareza
+  y la fila; `?h=tabla` la tabla de qué entrada recibe cada celebración), `abrir.html` (logo de 1.4 s al abrir; se quita
+  al tocar) y `potranca.html` (chica caballo, opciones A «diadema» y B «visera»).
+  Decisiones chicas (cambiarlas si el dueño dice): en «Mi tarjeta», racha más larga sale con «Ganador», veces que atinó
+  la #1 con «Ojo para la #1», robos hechos con «Ladronzuelo» y mejor tiempo con «Dedo veloz»; los de tienda cuestan
+  700 (robo más grande), 1200 (veces en el podio) y 1200 (logro más raro), y se compran ahí mismo. Al tocar un tercer
+  dato se cambia el más viejo. Cada celebración pasa a la entrada del mismo nombre y rareza.
 - **Cambiar el link** para que no salga su nombre de usuario: proponerle opciones gratis (por ejemplo, con su Cloudflare)
   y un plan de mudanza para que nadie pierda su perfil y el link viejo mande al nuevo. **No cambiarlo sin su visto bueno.**
 - **Robo grande**: revisar las partidas guardadas (cuántos puntos se roban y cada cuánto). Robo grande = uno que le da la
