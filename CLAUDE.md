@@ -54,6 +54,14 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 - `juego.html` y `ver.html` **se generan**: no los edites a mano. Fuentes en `fuente/juego/` (`j_*.js`, `body.html`,
   `juego.css`…). Orden de `j_*.js` en `build.py`; ojo con usar un `const` de un archivo posterior al cargar (TDZ).
 - Compartidos por celular y pantalla: `avatars.js`, `logros.js`, `auras.js`, `tienda.js`, `flash_ui.js`, `cfmq.js`, `nube.js`.
+- **Animalitos** (v73, `avatars.js`): los 25 (17 normales, Potranca y kaiju secretos, Chispita del logro «Travieso» y 5 de la
+  tienda) están en `AV1` en el estilo 1 «Caricatura suave», dibujados en 200×200: `{bg, deco, art}` (`deco` = adornos
+  del fondo, no salen si traes un fondo de la tienda). `avBox()` arma la placa (color o fondo, adornos, el animalito a
+  0.6 recortado al círculo, borde blanco y accesorio) y `avComp()` (`tienda.js`) le pone piel/accesorio/fondo y un número
+  a los id que empiezan con «fg-» (por eso los id de recortes son `fg-` + solo letras). Las animaciones (`<animate…/>`,
+  kaiju y Chispita) se quitan en modo ligero (`avArt()`). La Potranca lleva su camiseta con el «1» (pista del acertijo
+  del sol). Para dibujar uno nuevo: helpers `e1`/`eI` (ojos), `ck` (chapitas), `sh` (brillo), `blob` (forma con sombra
+  recortada y contorno), `body` (cuerpecito). Prueba: `tani`.
 - **Auras nuevas** (v71, `auras.js`): las 18 aprobadas (rareza mítica y secreta, los 9 míticos, los 5 secretos, «Imparable»
   y «Mata gigantes») se arman al cargar como imágenes SVG animadas (solo SMIL) en dos capas: `::before` atrás del
   animalito y `::after` enfrente con el emoji en su circulito (160 % del animalito). Usan variables CSS (`--auB`,
@@ -205,8 +213,13 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      foto con las dos cabezas en la meta, sus tiempos y «¡Por una nariz!». Estilos al final de `race.css`.
    - ✅ v70: seguro contra recargas sin parar (`updTried()`) y pregunta centrada en el celular de quien dirige.
    - ✅ v71: **las 18 auras** en el juego (`auras.js`, ver «Cómo está armado»). Muestra de las 5 nuevas aprobada tal cual.
-   - ⏸️ **AQUÍ NOS QUEDAMOS** (dic 2026): lo que sigue es el punto 3 de abajo (cúpulas de la tele al estilo maquinita).
-     Orden:
+   - ✅ v72: **cúpulas de la tele al estilo maquinita** (`.l3-leds` con 20 foquitos y `.l3-capya` en `body.html`; estilos
+     al final de `fuente/juego/juego.css`): base morada, apagada al esperar, rosa con «¡YA!» y foquitos que parpadean en el
+     ¡YA! (`.l3-bz.l3-go`), turquesa hundida con foquitos turquesa la que gana (`.l3-half.win`), gris la que se adelanta.
+   - ✅ v73: **paso 5, animalitos en el estilo 1** (ver «Cómo está armado» → Animalitos) + kaiju «Lava», Chispita
+     «Bengalita» y los dibujos de los logros nuevos rehechos (fondo «Línea de meta», caballos «Pinto» y «Corona de oro»,
+     celebración «Podio»). Helios ya estaba hecho con su diseño aprobado desde la v67.
+   - ⏸️ **AQUÍ NOS QUEDAMOS**: falta el paso 6 (revisión final). Orden de lo que se pidió:
      1. **15 logros nuevos** (aprobados; quedarían 57: 7 com, 9 poc, 9 rar, 7 epi, 11 leg, 9 mit, 5 sec). Todos dan su
         título y fichas; los legendarios o más, además su aura, letras y burbuja propias (`LGAU`), más el «extra» que
         diga. Dibujos de los extras: provisionales (anotarlos abajo en «Pendiente para el rediseño»).
@@ -250,7 +263,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 5. Conexión: si alguien sigue viendo mucho ping, revisar con el registro de red de la sala (tocar el estado de conexión).
 
 ## Pendiente para el rediseño (punto 4)
-Dibujos provisionales que se rehacen bien al final (funcionan, pero el arte es sencillo):
+✅ Todo lo de esta lista ya se rehízo en la v73 (se deja como referencia de los diseños escogidos).
+Dibujos que se rehicieron al final:
 - **Kaiju del set de temporada** (`aus-kaiju`, letras `kaiju`, `bu_kaiju`, `ce_kaiju` y el animalito secreto `kaiju`):
   el dueño mandó una imagen de referencia (kaiju rechoncho y simpático, de pie con los brazos abiertos, escamas,
   **picos de cristal que brillan** en la espalda y la cola, panza clara y **rugiendo**). Úsala como referencia de
