@@ -193,8 +193,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      botas azules y estrellita. `raceHTML()` pone la clase `au` y `--a1/--a2` en el carril si trae aura (estela con
      chispitas; sin aura, polvito). **Foto final**: `racePhoto()` (si los dos primeros llegan a menos de 25 ms) arma una
      foto con las dos cabezas en la meta, sus tiempos y «¡Por una nariz!». Estilos al final de `race.css`.
-   - ⏸️ **AQUÍ NOS QUEDAMOS** (dic 2026): el dueño pidió **no empezar nada hasta después del sábado**, cuando se le
-     reinicia el límite. Es trabajo grande: ir **por pedazos, uno por sesión, en este orden**:
+   - ⏸️ **AQUÍ NOS QUEDAMOS** (dic 2026): ya se publicaron los pedazos A (v68) y B (v69) y se le mandó al dueño la
+     **muestra de las 5 auras nuevas** (`fuente/rediseno/auras_nuevas.html`; `?v=vid` es el acomodo del video). El dueño
+     pidió **detenerse ahí**: esperar a que apruebe (o pida cambios) antes de poner las 18 auras en el juego. Orden:
      1. **15 logros nuevos** (aprobados; quedarían 57: 7 com, 9 poc, 9 rar, 7 epi, 11 leg, 9 mit, 5 sec). Todos dan su
         título y fichas; los legendarios o más, además su aura, letras y burbuja propias (`LGAU`), más el «extra» que
         diga. Dibujos de los extras: provisionales (anotarlos abajo en «Pendiente para el rediseño»).
@@ -214,8 +215,12 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
           número 1. Historia: «Dicen que cuando se levantaron las encuestas de este juego hubo alguien que contestó
           igualito que la mayoría en todas las preguntas. Nunca se supo quién fue. Si en la Ronda Relámpago todas tus
           respuestas son la número 1, a lo mejor eras tú.»
-     2. **Auras** (paso 4; ~2.5–3.5 h y ~1.7–2.2 M tokens): primero mandar **muestra de las 5 auras nuevas**
-        (Imparable, Mata gigantes, Muralla, Bicampeón y el secreto) y, ya aprobadas, poner las 18 en el juego.
+     2. **Auras** (paso 4; ~2.5–3.5 h y ~1.7–2.2 M tokens): ✅ muestra de las 5 auras nuevas **mandada** (falta que la
+        apruebe): «Racha de fuego» (Imparable, leg: aro de fuego y 5 botoncitos que se prenden), «Corona que cae»
+        (Mata gigantes, leg: piedrita de resortera que tumba la corona), «Muralla de piedra» (Muralla, mit: ladrillos con
+        almenas, bolas de fuego que rebotan y 10 piedras doradas), «Doble corona» (Bicampeón, mit: laureles, moño rosa y
+        dos coronitas) y «Cien dijeron» (Mente de cien, sec: 100 puntitos que prende un «#1» y 5 «#1» que salen
+        disparados). Ya aprobadas, poner las 18 en el juego.
         Son las auras de rareza `aura-mit`/`aura-sec` (`cmd.css`) y las auras propias de los logros míticos y secretos
         (`LGAU` en `logros.js`, clases `aul-…`), con la «mejor animación» de los secretos (pendiente desde la v54).
         - ✅ **Muestra de las 13 aprobada tal cual** (dic 2026). La muestra: `fuente/rediseno/auras.html` (hoja con
