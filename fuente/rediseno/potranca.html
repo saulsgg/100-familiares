@@ -8,76 +8,68 @@
 body{background:#1a0b24;font-family:Rubik,sans-serif;color:#fff5f8}
 .sheet{padding:30px 40px 36px;width:max-content;background:radial-gradient(900px 420px at 0 0,rgba(255,45,138,.2),transparent 70%),radial-gradient(800px 420px at 100% 0,rgba(31,209,193,.13),transparent 70%),#1a0b24}
 h1{font:400 36px 'Lilita One'}h1 b{color:#ffb627;font-weight:400}
-.sheet>p{font:500 16px Rubik;color:#c8a8d6;margin-top:6px;max-width:1380px;line-height:1.4}.sheet>p b{color:#fff5f8}
-.row{display:flex;gap:28px;margin-top:22px}
-.op{background:#2a1238;border-radius:26px;padding:18px 22px;width:660px}
+.sheet>p{font:500 16px Rubik;color:#c8a8d6;margin-top:6px;max-width:1300px;line-height:1.4}.sheet>p b{color:#fff5f8}
+.row{display:flex;gap:28px;margin-top:22px;align-items:stretch}
+.op{background:#2a1238;border-radius:26px;padding:18px 22px}
 .op h2{font:400 26px 'Lilita One';display:flex;gap:10px;align-items:center}.op h2 i{font-style:normal;background:#ff2d8a;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font:700 18px Rubik}
-.op>p{font:500 14px Rubik;color:#c8a8d6;margin-top:4px;line-height:1.35}
-.st{display:flex;align-items:flex-end;gap:18px;margin-top:10px}
-.full{width:330px;height:440px;border-radius:20px;background:linear-gradient(#2f5bff22,#ffd23f14);display:grid;place-items:center}
-.avs{display:flex;flex-direction:column;gap:14px;align-items:center}
-.avs .c{border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #fff}
-.avs small{font:700 13px Rubik;color:#c8a8d6}
-.mini{display:flex;gap:12px;align-items:center}
-.cmp{display:flex;gap:18px;align-items:center;margin-top:16px;background:#2a1238;border-radius:20px;padding:12px 20px;width:max-content}
-.cmp small{font:600 14px Rubik;color:#c8a8d6;max-width:420px;line-height:1.35}
+.op>p{font:500 14px Rubik;color:#c8a8d6;margin-top:4px;line-height:1.35;max-width:560px}
+.st{display:flex;align-items:center;gap:24px;margin-top:14px}
+.big svg{width:300px;height:300px;display:block}
+.avs{display:flex;flex-direction:column;gap:10px;align-items:center}.avs small{font:700 13px Rubik;color:#c8a8d6}
+.mini{display:flex;gap:10px;align-items:center}
+.cmp{margin-top:18px;background:#2a1238;border-radius:22px;padding:14px 20px;display:flex;gap:16px;align-items:center}
+.cmp div{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 13px Rubik;color:#c8a8d6}
+.cmp svg{width:96px;height:96px}
+.cmp>small{font:600 14px Rubik;color:#c8a8d6;max-width:300px;line-height:1.35}
 </style></head><body><div id="root"></div>
-<script src="../../avatars.js"></script>
+<script src="../../avatars.js"></script><script src="../../tienda.js"></script>
 <script>
-const eI=(x,y,r,iris,pc)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${iris}"/><circle cx="${x}" cy="${y+1}" r="${r*.68}" fill="${pc||'#24160c'}"/><circle cx="${x-r*.35}" cy="${y-r*.38}" r="${r*.36}" fill="#fff"/><circle cx="${x+r*.36}" cy="${y+r*.36}" r="${r*.16}" fill="#fff"/>`;
-const sh=(x,y,rx,ry,a,o)=>`<ellipse cx="${x}" cy="${y}" rx="${rx||15}" ry="${ry||6}" transform="rotate(${a==null?-22:a} ${x} ${y})" fill="#fff" opacity="${o||.45}"/>`;
-/* ===== Potranca: chica caballo original (estilo 1), colores de Daitaku Helios ===== */
-const C={O:'#b8694a',sk:'#ffe2cc',sks:'#f6c6a8',H:'#6e3b20',HO:'#3d1d0c',Hs:'#552c16',B:'#2f5bff',Bd:'#1c3cb8',Y:'#ffd23f',Yd:'#b8860b',top:'#1f3fbf',topO:'#12287a',sho:'#24206b',bib:'#fff8ec'};
-const limb=(d,c,o,w)=>`<path d="${d}" fill="none" stroke="${o}" stroke-width="${w+7}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const star=(x,y,r,f,o)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}return `<path d="${p}Z" fill="${f}" stroke="${o}" stroke-width="2" stroke-linejoin="round"/>`};
-const sun=(x,y,r)=>`<g>${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `<line x1="${(x+Math.cos(a)*r*1.25).toFixed(1)}" y1="${(y+Math.sin(a)*r*1.25).toFixed(1)}" x2="${(x+Math.cos(a)*r*1.75).toFixed(1)}" y2="${(y+Math.sin(a)*r*1.75).toFixed(1)}" stroke="#ff9a1a" stroke-width="${(r*.35).toFixed(1)}" stroke-linecap="round"/>`}).join('')}<circle cx="${x}" cy="${y}" r="${r}" fill="${C.Y}" stroke="#ff9a1a" stroke-width="${(r*.25).toFixed(1)}"/></g>`;
-function cuerpo(){
-  /* cola de caballo (sale atrás de la cintura), brazo y pierna de atrás */
-  const cola=`<path d="M104 236 C78 222 44 236 26 266 C44 258 58 256 70 260 C52 270 42 288 44 304 C62 284 84 266 106 250Z" fill="${C.H}" stroke="${C.HO}" stroke-width="4.5" stroke-linejoin="round"/>
-    <path d="M40 270 C50 262 60 260 70 260" fill="none" stroke="${C.B}" stroke-width="5" stroke-linecap="round"/><path d="M46 300 C52 288 58 280 66 274" fill="none" stroke="${C.B}" stroke-width="5" stroke-linecap="round"/>`;
-  const brazoAtras=limb('M108 182 L86 208 L66 196',C.sks,C.O,13)+`<circle cx="64" cy="195" r="8" fill="${C.sks}" stroke="${C.O}" stroke-width="3.5"/>`;
-  const piernaAtras=limb('M108 240 L90 280',C.sks,C.O,15)+limb('M90 280 L56 298',C.Bd,'#10246e',14)+`<path d="M40 288 C44 280 56 282 62 290 C60 302 46 304 38 298Z" fill="${C.Y}" stroke="${C.Yd}" stroke-width="3.5" stroke-linejoin="round"/>`;
-  /* torso: camiseta azul con franja amarilla y el dorsal con el 1 */
-  const torso=`<path d="M100 172 Q132 158 162 172 L154 238 Q122 248 96 236 Z" fill="${C.top}" stroke="${C.topO}" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M100 196 L158 196 L156 208 L98 210 Z" fill="${C.Y}"/>
-    <rect x="110" y="200" width="38" height="30" rx="5" fill="${C.bib}" stroke="#c9b48a" stroke-width="2.5" transform="rotate(-4 129 215)"/>
-    <text x="129" y="226" font-family="Lilita One" font-size="27" text-anchor="middle" fill="${C.top}" transform="rotate(-4 129 215)">1</text>
-    <path d="M118 170 Q132 182 146 170" fill="none" stroke="${C.Y}" stroke-width="4" stroke-linecap="round"/>`;
-  const short=`<path d="M96 232 Q122 244 154 234 L158 256 L134 262 L124 250 L104 262 L92 254Z" fill="${C.sho}" stroke="#141040" stroke-width="4.5" stroke-linejoin="round"/>`;
-  const piernaFrente=limb('M136 252 L164 276',C.sk,C.O,16)+limb('M164 276 L154 312',C.B,C.Bd,15)+`<path d="M146 312 C150 304 166 304 178 310 C182 318 176 324 160 323 C150 323 144 320 146 312Z" fill="${C.Y}" stroke="${C.Yd}" stroke-width="3.5" stroke-linejoin="round"/>`;
-  const brazoFrente=limb('M156 182 L182 208 L200 188',C.sk,C.O,14)+`<circle cx="202" cy="186" r="9" fill="${C.sk}" stroke="${C.O}" stroke-width="3.5"/><path d="M166 190 L174 200" stroke="${C.Y}" stroke-width="5" stroke-linecap="round"/>`;
-  return {atras:cola+brazoAtras+piernaAtras,frente:torso+short+piernaFrente+brazoFrente}}
-function cabeza(v){
-  const orejas=`<path d="M100 78 C90 54 94 34 104 22 C116 36 120 56 116 80Z" fill="${C.H}" stroke="${C.HO}" stroke-width="4.5" stroke-linejoin="round"/><path d="M104 70 C100 56 101 44 105 34 C111 44 112 58 110 72Z" fill="#ffb3c1"/>
-    <path d="M160 76 C164 52 174 34 188 24 C194 40 190 62 178 82Z" fill="${C.H}" stroke="${C.HO}" stroke-width="4.5" stroke-linejoin="round"/><path d="M168 72 C171 56 177 44 185 36 C187 48 184 62 177 74Z" fill="#ffb3c1"/>`;
-  const pelAtras=v==='a'
-    ?`<path d="M86 116 C80 64 196 58 192 114 L196 156 Q186 168 172 158 L170 136 L108 136 L104 158 Q90 166 82 154 Z" fill="${C.H}" stroke="${C.HO}" stroke-width="4.5" stroke-linejoin="round"/><path d="M84 150 Q92 160 104 156" fill="none" stroke="${C.B}" stroke-width="5" stroke-linecap="round"/><path d="M174 156 Q186 162 195 152" fill="none" stroke="${C.B}" stroke-width="5" stroke-linecap="round"/>`
-    :`<path d="M88 118 C82 64 196 58 190 116 L192 138 Q180 146 172 138 L106 138 Q96 146 86 138 Z" fill="${C.H}" stroke="${C.HO}" stroke-width="4.5" stroke-linejoin="round"/>`;
-  const cara=`<defs><clipPath id="fg-ptc${v}"><ellipse cx="138" cy="120" rx="46" ry="42"/></clipPath></defs><ellipse cx="138" cy="120" rx="46" ry="42" fill="${C.sk}"/><g clip-path="url(#fg-ptc${v})"><ellipse cx="160" cy="160" rx="60" ry="22" fill="${C.sks}"/></g><ellipse cx="138" cy="120" rx="46" ry="42" fill="none" stroke="${C.O}" stroke-width="4.5"/>`;
-  const ojos=`${eI(120,124,10.5,'#e8961c','#3a1c08')}${eI(158,124,10.5,'#e8961c','#3a1c08')}<path d="M110 106 Q120 101 129 105" fill="none" stroke="${C.HO}" stroke-width="3.5" stroke-linecap="round"/><path d="M149 105 Q158 101 168 106" fill="none" stroke="${C.HO}" stroke-width="3.5" stroke-linecap="round"/>
-    <ellipse cx="108" cy="141" rx="9" ry="5" fill="#ff6f9f" opacity=".5"/><ellipse cx="170" cy="141" rx="9" ry="5" fill="#ff6f9f" opacity=".5"/>
-    <path d="M131 140 Q139 154 148 140 Z" fill="#8a2a3a" stroke="${C.O}" stroke-width="2.5" stroke-linejoin="round"/><path d="M135 146 Q139 150 144 146" fill="#ff8fa8"/>`;
-  const fleco=v==='a'
-    ?`<path d="M90 110 C86 72 120 60 140 62 C170 62 194 78 190 110 C184 98 178 94 170 98 C166 88 158 84 150 92 C146 82 136 80 130 92 C124 84 114 86 110 98 C102 94 94 100 90 110Z" fill="${C.H}" stroke="${C.HO}" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M150 92 C152 80 162 72 172 70" fill="none" stroke="${C.B}" stroke-width="6" stroke-linecap="round"/><path d="M92 116 Q88 134 96 150" fill="${C.H}" stroke="${C.HO}" stroke-width="4"/><path d="M186 114 Q192 132 184 150" fill="${C.H}" stroke="${C.HO}" stroke-width="4"/>
-      ${sh(118,74,14,5,-14,.35)}
-      <path d="M94 86 Q140 56 188 84" fill="none" stroke="${C.Yd}" stroke-width="11" stroke-linecap="round"/><path d="M94 86 Q140 56 188 84" fill="none" stroke="${C.Y}" stroke-width="7" stroke-linecap="round"/>${sun(140,69,6)}${star(110,96,7,'#ffe066','#c98a00')}`
-    :`<path d="M90 112 C86 78 116 70 140 70 C168 70 194 82 190 112 C186 102 180 100 174 104 C172 96 164 92 158 98 C154 90 144 90 140 98 C134 92 124 94 120 102 C112 98 100 102 90 112Z" fill="${C.H}" stroke="${C.HO}" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M158 98 C158 90 164 84 172 82" fill="none" stroke="${C.B}" stroke-width="6" stroke-linecap="round"/>
-      <path d="M92 88 Q140 70 190 88" fill="none" stroke="#10246e" stroke-width="15" stroke-linecap="round"/><path d="M92 88 Q140 70 190 88" fill="none" stroke="${C.B}" stroke-width="10" stroke-linecap="round"/>
-      <path d="M118 84 C146 76 184 80 210 96 C200 106 170 98 148 96 C132 95 120 94 118 84Z" fill="${C.Y}" stroke="${C.Yd}" stroke-width="4" stroke-linejoin="round"/><path d="M130 88 C150 84 176 86 196 96" fill="none" stroke="#fff3a8" stroke-width="3" stroke-linecap="round"/>
-      ${sun(112,84,5.5)}${star(176,104,6,'#ffe066','#c98a00')}`;
-  return orejas+pelAtras+cara+ojos+fleco}
-function potraFull(v){const b=cuerpo();return `<g>${b.atras}${b.frente}<path d="M126 158 L132 172 L144 172 L146 156Z" fill="${C.sks}" stroke="${C.O}" stroke-width="3"/>${cabeza(v)}</g>
-  <g stroke="#ffffff66" stroke-width="4" stroke-linecap="round"><line x1="8" y1="190" x2="34" y2="190"/><line x1="2" y1="214" x2="22" y2="214"/><line x1="14" y1="320" x2="34" y2="320"/></g>`}
-/* el animalito (200×200, como los demás del estilo 1): pecho para arriba, con el 1 a la vista */
-const potraBg='#2f5bff',potraDeco=`<circle cx="164" cy="38" r="16" fill="${C.Y}"/>${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `<line x1="${(164+Math.cos(a)*21).toFixed(1)}" y1="${(38+Math.sin(a)*21).toFixed(1)}" x2="${(164+Math.cos(a)*28).toFixed(1)}" y2="${(38+Math.sin(a)*28).toFixed(1)}" stroke="${C.Y}" stroke-width="4" stroke-linecap="round"/>`}).join('')}<path d="M0 178 L200 160" stroke="#ffffff55" stroke-width="4"/><path d="M0 196 L200 180" stroke="#ffffff55" stroke-width="4"/><circle cx="30" cy="52" r="2.4" fill="#fff"/><circle cx="50" cy="28" r="1.8" fill="#fff"/>`;
-const potraArt=v=>{const b=cuerpo();return `<g transform="translate(-27 -20.6) scale(.92)">${b.atras}${b.frente}<path d="M126 158 L132 172 L144 172 L146 156Z" fill="${C.sks}" stroke="${C.O}" stroke-width="3"/>${cabeza(v)}</g>`};
-const avc=(v,s)=>`<svg class="c" width="${s}" height="${s}" viewBox="0 0 200 200"><defs><clipPath id="fg-pcl${v}${s}"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#fg-pcl${v}${s})"><rect width="200" height="200" fill="${potraBg}"/>${potraDeco}${potraArt(v)}</g></svg>`;
-const op=(v,n,t,d)=>`<div class="op"><h2><i>${n}</i>${t}</h2><p>${d}</p><div class="st"><div class="full"><svg width="310" height="430" viewBox="0 0 240 340">${potraFull(v)}</svg></div>
-  <div class="avs">${avc(v,150)}<small>En tu perfil</small><div class="mini">${avc(v,64)}${avc(v,36)}</div><small>En la sala y el chat</small></div></div></div>`;
-document.getElementById('root').innerHTML=`<div class="sheet"><h1>Potranca como <b>chica caballo</b> — muestra</h1>
-  <p>Diseño <b>original</b> en el estilo 1 (contorno de color, sombra de un tono, ojos grandes con dos brillitos y chapitas), con los colores de Daitaku Helios: <b>café oscuro y azul rey</b>, amarillo, <b>sol</b> y <b>estrellita</b>. Orejas y cola de caballo, ropa de corredora (camiseta azul con franja amarilla, short, calcetas azules y tenis amarillos) y <b>pose de carrera</b>. Conserva el <b>«1»</b> del acertijo del sol en el dorsal. No usa el uniforme, el peinado ni el logo de ningún personaje del anime. Escoge una:</p>
-  <div class="row">${op('a','A','Melena corta con diadema','Pelo a la barbilla con puntas azules, diadema amarilla con un solecito y pasador de estrella.')}${op('b','B','Visera de corredora','Pelo corto despeinado y visera deportiva azul y amarilla con un solecito; las orejas quedan libres arriba.')}</div>
-  <div class="cmp"><svg width="80" height="80" viewBox="0 0 200 200" style="border-radius:50%;box-shadow:0 0 0 3px #fff"><rect width="200" height="200" fill="${AVM.potra.bg}"/>${AVM.potra.deco||''}<g transform="translate(40 40) scale(.6)">${AVM.potra.art}</g></svg><small>La de ahora (su dibujo de antes). Se queda así hasta que apruebes una de las dos.</small></div></div>`;
+/* ===== Potranca: chica caballo original, de frente como los demás animalitos (estilo 1), colores de Daitaku Helios ===== */
+const eI=(x,y,r,iris,pc)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${iris}"/><circle cx="${x}" cy="${y+1}" r="${r*.66}" fill="${pc||'#24160c'}"/><circle cx="${x-r*.36}" cy="${y-r*.38}" r="${r*.38}" fill="#fff"/><circle cx="${x+r*.38}" cy="${y+r*.36}" r="${r*.17}" fill="#fff"/>`;
+const sh=(x,y,rx,ry,a,o)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${x} ${y})" fill="#fff" opacity="${o||.4}"/>`;
+const K={sk:'#ffe4d2',skO:'#c97f62',sks:'#f9c9ae',H:'#7a4426',HO:'#43200e',Hs:'#5f3219',Hl:'#9a5a33',B:'#2f5bff',Bd:'#1c3cb8',Y:'#ffd23f',Yd:'#c48a00',top:'#1f3fbf',topO:'#12287a'};
+const star=(x,y,r)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.46:r;p+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}return `<path d="${p}Z" fill="#ffe066" stroke="${K.Yd}" stroke-width="2" stroke-linejoin="round"/>`};
+const sunClip=(x,y,r)=>`${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `<path d="M${(x+Math.cos(a-.22)*r*1.1).toFixed(1)} ${(y+Math.sin(a-.22)*r*1.1).toFixed(1)} L${(x+Math.cos(a)*r*1.75).toFixed(1)} ${(y+Math.sin(a)*r*1.75).toFixed(1)} L${(x+Math.cos(a+.22)*r*1.1).toFixed(1)} ${(y+Math.sin(a+.22)*r*1.1).toFixed(1)}Z" fill="#ffb627" stroke="${K.Yd}" stroke-width="1.6" stroke-linejoin="round"/>`}).join('')}<circle cx="${x}" cy="${y}" r="${r}" fill="${K.Y}" stroke="${K.Yd}" stroke-width="2"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.3}" fill="#fff8c0"/>`;
+/* orejas de caballo: puntiagudas, un poco hacia afuera */
+const oreja=(x,y,a)=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x-13} ${y+14} C${x-16} ${y-6} ${x-8} ${y-26} ${x} ${y-36} C${x+8} ${y-26} ${x+16} ${y-6} ${x+13} ${y+14}Z" fill="${K.H}" stroke="${K.HO}" stroke-width="4.5" stroke-linejoin="round"/><path d="M${x-6} ${y+8} C${x-8} ${y-6} ${x-4} ${y-18} ${x} ${y-24} C${x+4} ${y-18} ${x+8} ${y-6} ${x+6} ${y+8}Z" fill="#f2a08c"/></g>`;
+function potra(v){
+  /* la cola de caballo asoma atrás del hombro, ondeando como si fuera corriendo */
+  const cola=`<path d="M136 198 C146 172 160 150 166 118 C176 128 182 144 180 160 C188 150 194 136 194 120 C204 150 194 184 164 204Z" fill="${K.H}" stroke="${K.HO}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M182 156 C188 146 192 134 194 122" fill="none" stroke="${K.B}" stroke-width="6" stroke-linecap="round"/><path d="M150 186 C160 166 168 148 172 128" fill="none" stroke="${K.Hl}" stroke-width="3.5" stroke-linecap="round" opacity=".8"/><path d="M164 190 C174 174 180 162 184 148" fill="none" stroke="${K.Hl}" stroke-width="3" stroke-linecap="round" opacity=".6"/>`;
+  /* pelo de atrás */
+  const atras=v==='a'
+    ?`<path d="M44 108 C40 62 66 38 100 38 C134 38 160 62 156 108 C158 128 162 146 156 158 C146 154 140 144 138 132 L62 132 C60 144 54 154 44 158 C38 146 42 128 44 108Z" fill="${K.H}" stroke="${K.HO}" stroke-width="4.5" stroke-linejoin="round"/>
+       <path d="M46 152 C50 148 54 142 56 136" fill="none" stroke="${K.B}" stroke-width="5" stroke-linecap="round"/><path d="M154 152 C150 148 146 142 144 136" fill="none" stroke="${K.B}" stroke-width="5" stroke-linecap="round"/>`
+    :`<path d="M46 108 C42 62 66 38 100 38 C134 38 158 62 154 108 C156 122 156 134 150 142 C144 138 140 132 138 126 L62 126 C60 132 56 138 50 142 C44 134 44 122 46 108Z" fill="${K.H}" stroke="${K.HO}" stroke-width="4.5" stroke-linejoin="round"/>
+       <path d="M50 138 C54 134 57 130 58 126" fill="none" stroke="${K.B}" stroke-width="5" stroke-linecap="round"/><path d="M150 138 C146 134 143 130 142 126" fill="none" stroke="${K.B}" stroke-width="5" stroke-linecap="round"/>`;
+  /* cuerpecito: camiseta de corredora azul con franja amarilla y el dorsal con el 1 */
+  const cuerpo=`<rect x="90" y="140" width="20" height="22" rx="6" fill="${K.sks}" stroke="${K.skO}" stroke-width="4"/>
+    <path d="M28 204 C30 178 48 162 76 158 C84 166 116 166 124 158 C152 162 170 178 172 204Z" fill="${K.top}" stroke="${K.topO}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M76 158 C84 168 116 168 124 158" fill="none" stroke="${K.Y}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M40 176 C46 170 54 166 62 164" fill="none" stroke="${K.Y}" stroke-width="5" stroke-linecap="round"/><path d="M160 176 C154 170 146 166 138 164" fill="none" stroke="${K.Y}" stroke-width="5" stroke-linecap="round"/>
+    <rect x="80" y="172" width="40" height="30" rx="6" fill="#fffaf0" stroke="#d6c39a" stroke-width="3"/><text x="100" y="197" font-family="Lilita One,Rubik,sans-serif" font-size="25" text-anchor="middle" fill="${K.top}">1</text>`;
+  /* cara */
+  const cara=`<defs><clipPath id="fg-ptcara${v}"><ellipse cx="100" cy="106" rx="47" ry="43"/></clipPath></defs><ellipse cx="100" cy="106" rx="47" ry="43" fill="${K.sk}"/>
+    <g clip-path="url(#fg-ptcara${v})"><path d="M40 80 L160 80 L160 98 Q100 112 40 98Z" fill="${K.sks}"/></g><ellipse cx="100" cy="106" rx="47" ry="43" fill="none" stroke="${K.skO}" stroke-width="4.5"/>
+    ${eI(80,112,12,'#e8961c','#3b1a08')}${eI(120,112,12,'#e8961c','#3b1a08')}
+    <ellipse cx="68" cy="129" rx="9" ry="5.5" fill="#ff7fa6" opacity=".55"/><ellipse cx="132" cy="129" rx="9" ry="5.5" fill="#ff7fa6" opacity=".55"/>
+    <path d="M91 128 Q100 141 109 128 Z" fill="#8a2a3a" stroke="${K.skO}" stroke-width="2.5" stroke-linejoin="round"/><path d="M95 134 Q100 138 105 134" fill="#ff8fa8"/>`;
+  /* fleco y mechones de la cara */
+  const fleco=`<path d="M52 104 C48 68 72 50 100 50 C128 50 152 68 148 104 C143 94 136 90 129 95 C126 83 117 78 110 86 C106 76 94 76 90 86 C83 78 74 83 71 95 C64 90 57 94 52 104Z" fill="${K.H}" stroke="${K.HO}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M110 86 C111 72 119 60 133 54 C130 66 130 80 129 95 C125 87 117 83 110 86Z" fill="${K.B}" stroke="${K.HO}" stroke-width="3.5" stroke-linejoin="round"/><path d="M116 80 C118 72 122 66 128 62" fill="none" stroke="#7d9bff" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M53 98 C47 116 49 132 57 142 C60 128 61 114 60 100Z" fill="${K.H}" stroke="${K.HO}" stroke-width="4" stroke-linejoin="round"/><path d="M147 98 C153 116 151 132 143 142 C140 128 139 114 140 100Z" fill="${K.H}" stroke="${K.HO}" stroke-width="4" stroke-linejoin="round"/>
+    ${sh(78,62,13,5,-24,.35)}${v==='a'?star(66,82,7)+sunClip(136,64,7):`<path d="M53 84 Q100 58 147 84" fill="none" stroke="${K.Yd}" stroke-width="13" stroke-linecap="round"/><path d="M53 84 Q100 58 147 84" fill="none" stroke="${K.Y}" stroke-width="8.5" stroke-linecap="round"/><path d="M60 80 Q100 60 140 80" fill="none" stroke="#fff3a8" stroke-width="2.2" stroke-linecap="round"/>${sunClip(100,71,6.5)}${star(130,76,5.5)}`}`;
+  return `<g transform="translate(12 14) scale(.88)">${cola}${atras}${oreja(64,48,-20)}${oreja(136,48,20)}${cuerpo}${cara}${fleco}</g>`}
+const BG='#2f5bff',DECO=`<path d="M0 150 L200 128 L200 200 L0 200Z" fill="#2a4fe0"/><path d="M0 164 L200 142" stroke="#ffffff66" stroke-width="3"/><path d="M0 184 L200 162" stroke="#ffffff66" stroke-width="3"/>
+  <circle cx="34" cy="40" r="15" fill="${K.Y}" opacity=".9"/><circle cx="34" cy="40" r="22" fill="${K.Y}" opacity=".25"/><g fill="#fff"><circle cx="168" cy="30" r="2.2"/><circle cx="182" cy="66" r="1.6"/><circle cx="18" cy="90" r="1.6"/></g>
+  <g stroke="#ffffff88" stroke-width="3.5" stroke-linecap="round"><line x1="8" y1="104" x2="26" y2="104"/><line x1="4" y1="118" x2="18" y2="118"/></g>`;
+/* la placa igual que en el juego (avBox: círculo, adornos, dibujo recortado y borde blanco) */
+const plate=(v,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="${BG}"/><g transform="scale(.6)"><defs><clipPath id="fg-pl${v}${s}"><circle cx="100" cy="100" r="96"/></clipPath></defs><g clip-path="url(#fg-pl${v}${s})">${DECO}${potra(v)}</g></g><circle cx="60" cy="60" r="58" fill="none" stroke="#fff" stroke-width="3.5"/></svg>`;
+const op=(v,n,t,d)=>`<div class="op"><h2><i>${n}</i>${t}</h2><p>${d}</p><div class="st"><div class="big">${plate(v,300)}</div>
+  <div class="avs">${plate(v,120)}<small>En tu perfil</small><div class="mini">${plate(v,64)}${plate(v,36)}</div><small>En la sala y el chat</small></div></div></div>`;
+const vecinos=['ajolote','jaguar','xolo','venado','tlacuache'];
+document.getElementById('root').innerHTML=`<div class="sheet"><h1>Potranca como <b>chica caballo</b> — muestra 2</h1>
+  <p>Ahora de frente y en el mismo estilo que los demás animalitos (cabeza grande, formas sencillas, contorno de color, ojos con dos brillitos y chapitas). Colores de Daitaku Helios: <b>café oscuro y azul rey</b>, amarillo, <b>sol</b> y <b>estrellita</b>. Orejas de caballo, su <b>cola de caballo</b> ondeando atrás del hombro como si fuera corriendo, camiseta de corredora y el <b>«1»</b> del acertijo en el dorsal. Escoge una:</p>
+  <div class="row">${op('a','A','Melena','Pelo a los hombros con puntas azules, pasador de sol y estrellita.')}${op('b','B','Banda deportiva','Pelo a la barbilla con puntas azules y banda amarilla de corredora con un solecito.')}</div>
+  <div class="cmp">${vecinos.map(id=>`<div>${avSVG(id)}${AVM[id].n}</div>`).join('')}<div>${plate('a',96)}Potranca A</div><div>${plate('b',96)}Potranca B</div><small>Así se ve junto a los demás animalitos.</small></div></div>`;
 </script></body></html>
