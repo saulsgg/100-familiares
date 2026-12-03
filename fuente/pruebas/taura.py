@@ -52,7 +52,8 @@ async def main():
         await g.evaluate("document.querySelector('.j-pav.auv').scrollIntoView({block:'center'})"); await g.wait_for_timeout(400); await g.screenshot(path='aura_sala.png')
         # modo ligero: la versión quieta
         s0=await g.evaluate("getComputedStyle(document.querySelector('.j-pav.aul-mente'),'::before').backgroundImage")
-        await g.evaluate("document.documentElement.classList.add('lite')"); await g.wait_for_timeout(200)
+        await g.evaluate("document.documentElement.classList.add('lite')")
+        await _u(g,"getComputedStyle(document.querySelector('.j-pav.aul-mente'),'::before').backgroundImage.indexOf('blob:')>=0",3000)   # con la máquina ocupada tarda un poco
         s1=await g.evaluate("getComputedStyle(document.querySelector('.j-pav.aul-mente'),'::before').backgroundImage")
         ok(s0!=s1 and 'blob:' in s1,'en modo ligero cambia a la imagen quieta')
         await g.screenshot(path='aura_sala_lite.png'); await g.evaluate("document.documentElement.classList.remove('lite')")

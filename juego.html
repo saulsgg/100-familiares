@@ -5009,12 +5009,17 @@ function entDone(){const c=NH.code||'',d=LSx.get('j-entd',null);return d&&d.c===
 function entOk(p){const r=LSx.get('j-entr',null);if(!r||r.c!==(NH.code||''))return true;if(Date.now()-(+r.at||0)>ENT_H)return true;return (r.u||[]).indexOf(p.uid)<0}
 function entCls(p){if(!ENTQ)return'';const s=ENTQ.st[p.uid];return s==='wait'?'ent-wait':s==='hide'?'ent-hide':s==='play'?'ent-play':''}
 function entLive(){return !!R&&R.phase!=='end'||(!R&&typeof hasSaved==='function'&&hasSaved())}
+/* quien juega desde esta pantalla (uid 'me', con el perfil de este aparato): con las mismas reglas, pero su entrada espera
+   a que la tele ya se vea y se oiga (v79). Antes le salía al abrir la página, a escondidas y sin sonido. */
+function entMeReady(){try{if(performance.now()<2500)return false;const g=$('#sndg');if(g&&!g.hidden)return false;
+  return !!SND_TAPPED||!!(AC&&AC.state==='running')}catch(e){return false}}
 function entScan(){if(!ENTQ||$('#lobby').hidden||$('#tab-eq').hidden||!NH.code||entLive())return;
-  const d=entDone();let ch=false;
+  const d=entDone();let ch=false,wait=false;
   nhPlayers().filter(p=>p.team>=0).forEach(p=>{if(d.u.indexOf(p.uid)>=0)return;const ce=p.eq&&p.eq.ce,t=ce?ENT.tier(ce):-1;
     /* sin entrada no se apunta: si se la pone ya estando en la sala, le sale */
-    if(t<0)return;d.u.push(p.uid);ch=true;if(!entOk(p))return;entArrive(p,ce,t)});
-  if(ch){d.at=Date.now();LSx.set('j-entd',d)}}
+    if(t<0)return;if(p.local&&!entMeReady()){wait=true;return}d.u.push(p.uid);ch=true;if(!entOk(p))return;entArrive(p,ce,t)});
+  if(ch){d.at=Date.now();LSx.set('j-entd',d)}
+  if(wait&&!ENTQ.meT)ENTQ.meT=setTimeout(()=>{ENTQ.meT=0;entScan()},700)}
 function entArrive(p,ce,t){const it={uid:p.uid,ce,t,short:false,gen:ENTQ.gen};
   if(t<=1){entPlay(it);return}
   ENTQ.q.push(it);ENTQ.st[p.uid]='wait';if(ENTQ.q.length>2)ENTQ.q.forEach(x=>x.short=true);drawLobby();entPump()}

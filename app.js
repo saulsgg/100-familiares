@@ -689,21 +689,21 @@ async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEn
 function admHello(){if(AD.k&&MODE==='play'&&P.found)psend({t:'adm-hi',k:AD.k,black:LS.get('adm-black',[])},1)}
 function admUI(){$('#admk').hidden=MODE!=='play'||AD.ok;$('#admt').hidden=!(MODE==='play'&&AD.ok)}
 /* PIN */
-function pinOpen(){if(Date.now()<AD.until){toast(`Muchos intentos. Espera ${Math.ceil((AD.until-Date.now())/1000)} s`);return}AD.pin='';pinPad();pinDots();$('#pinmsg').textContent='Escribe tu PIN';$('#pin').hidden=false}
+function pinOpen(){if(Date.now()<AD.until){toast(`Muchos intentos. Espera ${Math.ceil((AD.until-Date.now())/1000)} s`);return}AD.pin='';pinPad();pinDots();$('#pinmsg').textContent='Escribe tu PIN';$('#pin').hidden=false;encUnder()}
 function pinPad(){const d=[...'0123456789'];for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
   $('#pinpad').innerHTML=d.slice(0,9).map(x=>`<button type="button" class="pin-k" data-d="${x}">${x}</button>`).join('')+`<span></span><button type="button" class="pin-k" data-d="${d[9]}">${d[9]}</button><button type="button" class="pin-k pin-del" data-d="del" aria-label="Borrar">⌫</button>`}
 function pinDots(){$$('#pindots i').forEach((e,k)=>e.classList.toggle('on',k<AD.pin.length))}
 $('#pinpad').addEventListener('pointerdown',e=>{const b=e.target.closest('.pin-k');if(!b)return;e.preventDefault();const d=b.dataset.d;
   if(d==='del')AD.pin=AD.pin.slice(0,-1);else if(AD.pin.length<4)AD.pin+=d;pinDots();if(AD.pin.length===4)pinTry()});
-$('#pinx').addEventListener('click',()=>{AD.pin='';$('#pin').hidden=true});
+$('#pinx').addEventListener('click',()=>{AD.pin='';pinHide()});
 $('#admk').addEventListener('click',pinOpen);
 async function pinTry(){const pin=AD.pin;AD.pin='';pinDots();$('#pinmsg').textContent='Revisando…';const r=await admPost('anfitrion',{pin});
-  if(r.e==='bloqueado'){AD.until=Date.now()+(r.s||60)*1000;LS.set('adm-until',AD.until);$('#pin').hidden=true;toast(`Muchos intentos. Espera ${Math.ceil((r.s||60)/60)} min`);return}
+  if(r.e==='bloqueado'){AD.until=Date.now()+(r.s||60)*1000;LS.set('adm-until',AD.until);pinHide();toast(`Muchos intentos. Espera ${Math.ceil((r.s||60)/60)} min`);return}
   if(r.e==='red'||r.e==='sinclave'){$('#pinmsg').textContent=r.e==='red'?'Sin conexión con el servidor: intenta otra vez':'El PIN todavía no está listo';pinPad();return}
   const k=r.ok&&admKeyFmt(r.t)?r.t:'';
-  if(!k){AD.fails++;LS.set('adm-fails',AD.fails);vib([60,40,60]);if(AD.fails>=3){AD.fails=0;LS.set('adm-fails',0);AD.until=Date.now()+60000;LS.set('adm-until',AD.until);$('#pin').hidden=true;toast('PIN incorrecto. Espera un minuto');return}
+  if(!k){AD.fails++;LS.set('adm-fails',AD.fails);vib([60,40,60]);if(AD.fails>=3){AD.fails=0;LS.set('adm-fails',0);AD.until=Date.now()+60000;LS.set('adm-until',AD.until);pinHide();toast('PIN incorrecto. Espera un minuto');return}
     $('#pinmsg').textContent='PIN incorrecto';pinPad();return}
-  AD.fails=0;LS.set('adm-fails',0);AD.k=k;LS.set('adm-k',k);$('#pin').hidden=true;vib(40);toast('🔑 Listo: este celular es el anfitrión');admHello()}
+  AD.fails=0;LS.set('adm-fails',0);AD.k=k;LS.set('adm-k',k);pinHide();vib(40);toast('🔑 Listo: este celular es el anfitrión');admHello()}
 /* mensajes de la pantalla */
 function admMsg(m){if(m.t==='adm-ok'){AD.ok=true;admUI();return}if(m.t==='adm-no'){AD.k='';LS.set('adm-k','');AD.ok=false;admUI();toast('La pantalla no reconoció tu llave: vuelve a poner el PIN');return}
   if(m.t==='adm-st'){AD.st=m;if(Array.isArray(m.black))LS.set('adm-black',m.black);if(!$('#adm').hidden)admDraw()}}
@@ -711,8 +711,12 @@ const admSend=(c,o)=>{psend(Object.assign({t:'adm',c},o||{}),1);tick();vib(15)};
 /* doble toque para lo delicado */
 function admTwice(key,el,msg){const now=Date.now();if(AD.conf[key]&&now-AD.conf[key]<3500){AD.conf[key]=0;return true}AD.conf[key]=now;if(el){const t=el.textContent;el.textContent=msg||'¿Seguro? Toca otra vez';el.classList.add('warn');later(3500,()=>{if(el.isConnected){el.textContent=t;el.classList.remove('warn')}})}return false}
 /* panel */
-function admOpen(){admDraw();const a=$('#adm');a.hidden=false;if(!RM())a.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1)'})}
-function admClose(){$('#adm').hidden=true;AD.cover=false}
+function admOpen(){admDraw();const a=$('#adm');a.hidden=false;encUnder();if(!RM())a.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1)'})}
+function admClose(){$('#adm').hidden=true;AD.cover=false;encUnder()}
+/* la pregunta de encuesta (abajo, encima de todo) no debe tapar el panel del anfitrión ni el teclado del PIN: mientras
+   están abiertos se esconde y regresa al cerrarlos */
+function pinHide(){$('#pin').hidden=true;encUnder()}
+function encUnder(){const e=$('#encb');if(e)e.style.visibility=!$('#adm').hidden||!$('#pin').hidden?'hidden':''}
 $('#admt').addEventListener('click',()=>{$('#adm').hidden?admOpen():admClose()});$('#admx').addEventListener('click',admClose);
 $('.adm-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;AD.tab=b.dataset.tab;$$('.adm-tabs [data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));admDraw()});
 const AB=(cmd,label,cls,extra)=>`<button type="button" class="adm-b ${cls||''}" data-c="${cmd}" ${extra||''}>${label}</button>`;
@@ -1254,7 +1258,7 @@ window.__acc={nmClaim,nmSet,accWatch,ACC};setInterval(accWatch,20000);later(4000
 let ENCID=null;function encShow(m){if(typeof m.q!=='string'||!Number.isInteger(m.id))return;let d=$('#encb');if(!d){d=document.createElement('form');d.id='encb';d.className='encb';d.autocomplete='off';document.body.appendChild(d);
     d.addEventListener('submit',e=>{e.preventDefault();const a=$('#enci').value.trim();if(a.length<2){$('#enci').focus();return}psend({t:'encr',id:ENCID,a:a.slice(0,30)},1);d.hidden=true;ENCID=null;toast('¡Gracias! Tu respuesta es secreta.');sf('rec',.5)});
     d.addEventListener('click',e=>{if(e.target.closest('[data-es]')){psend({t:'encr',id:ENCID,skip:1},1);d.hidden=true;ENCID=null}})}
-  ENCID=m.id;d.innerHTML=`<b>📋 Encuesta rápida <small>(nadie ve quién contestó qué)</small></b><p>${esc(m.q)}</p><div><input id="enci" maxlength="30" placeholder="Lo primero que se te ocurra" enterkeyhint="send"><button type="submit" class="ghost sm">Mandar</button></div><button type="button" class="encx" data-es="1">Saltar</button>`;d.hidden=false;sf('pa',.4)}
+  ENCID=m.id;d.innerHTML=`<b>📋 Encuesta rápida <small>(nadie ve quién contestó qué)</small></b><p>${esc(m.q)}</p><div><input id="enci" maxlength="30" placeholder="Lo primero que se te ocurra" enterkeyhint="send"><button type="submit" class="ghost sm">Mandar</button></div><button type="button" class="encx" data-es="1">Saltar</button>`;d.hidden=false;encUnder();sf('pa',.4)}
 /* ===================== CONTEO DE LOGROS: el servidor cuenta cuántos jugadores tienen cada logro (solo números) =====================
    Con eso, lo que sale fácil baja de rareza solo (logros.js) y a quien ya lo tenía se le compensa. En las pruebas no se manda nada al servidor de verdad. */
 const RARAPI=CFAPI;
