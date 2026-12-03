@@ -134,10 +134,10 @@ body{background:#000;font-family:Rubik,sans-serif;color:var(--ink);overflow:hidd
 const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms)),R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#ffb627','#7a5cff','#35e08a','#fff5f8'];
 const W0='#e9fdff',CY='#8ff6ff',MD='#43d6ef',VI='#b3a6ff';
 /* =====================================================================================================
-   AURA «Reloj holográfico» (mismo formato que auras.js: SVG de -60..260, el animalito va de 0 a 200).
-   Atrás: halo, carátula con marcas, anillos de luz (uno con las manecillas del reloj y otro al revés), números
-   digitales y dos manecillas finas que a veces giran en sentidos opuestos y a veces se congelan con un pulso de luz
-   (mientras se congelan, los números se van a «00»). Enfrente: la órbita inclinada y un brillo de vidrio.
+   AURA «Reloj detenido» (mismo formato que auras.js: SVG de -60..260, el animalito va de 0 a 200).
+   Un reloj sencillo alrededor del animalito: sus dos manecillas giran en sentido horario, se detienen de golpe (todo
+   se pone gris y sale una onda), giran al revés, se vuelven a detener y siguen; al seguir, el color regresa con una
+   onda rápida. Enfrente solo un brillo de vidrio.
    Todo con SMIL (sirve dentro de una imagen y en Chrome 79). ===================================================== */
 const AC=100,RD=Math.PI/180,RG='repeatCount="indefinite"',fx=n=>+(+n).toFixed(2);
 const pol=(r,a)=>[fx(AC+r*Math.sin(a*RD)),fx(AC-r*Math.cos(a*RD))];
@@ -146,37 +146,36 @@ const SVGW=(D,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 320 
 const SEG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
 function segs(x,y,on,w=8,h=14){const m=h/2,P={a:`M${x+1.6} ${y}H${x+w-1.6}`,b:`M${x+w} ${y+1.6}V${y+m-1.3}`,c:`M${x+w} ${y+m+1.3}V${y+h-1.6}`,d:`M${x+1.6} ${y+h}H${x+w-1.6}`,e:`M${x} ${y+m+1.3}V${y+h-1.6}`,f:`M${x} ${y+1.6}V${y+m-1.3}`,g:`M${x+1.6} ${y+m}H${x+w-1.6}`};return[...on].map(k=>P[k]).join('')}
 const num2=(cx,cy,s)=>segs(cx-10,cy-7,SEG[s[0]])+segs(cx+2,cy-7,SEG[s[1]]);
-function auraAtm(){const D=[],T=12,K='0;.3;.38;.66;.74;1',KS='.42 0 .28 1;0 0 1 1;.42 0 .28 1;0 0 1 1;.42 0 .28 1';
+function auraAtm(){const D=[],T=10,GR='#c9ced8',GD='#7d8594';
+  /* un ciclo de 10 s: horario → se detiene → al revés → se detiene → horario otra vez (y empieza de nuevo) */
+  const K='0;.26;.42;.66;.8;1',KS='.5 0 1 1;0 0 1 1;.5 0 1 1;0 0 1 1;.45 0 .4 1';
   const rot=v=>`<animateTransform attributeName="transform" type="rotate" values="${v.map(a=>a+' 100 100').join(';')}" keyTimes="${K}" calcMode="spline" keySplines="${KS}" dur="${T}s" ${RG}/>`;
-  const PK='0;.3;.31;.38;.66;.67;.74;1',pv=(a,b)=>[a,a,b,a,a,b,a,a].join(';');
-  D.push(`<radialGradient id="atH" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="158"><stop offset=".6" stop-color="${MD}" stop-opacity="0"/><stop offset=".69" stop-color="${MD}" stop-opacity=".55"/><stop offset="1" stop-color="${MD}" stop-opacity="0"/></radialGradient>`,
-    `<linearGradient id="atA" gradientUnits="userSpaceOnUse" x1="100" y1="44" x2="100" y2="-50"><stop offset="0" stop-color="${CY}" stop-opacity="0"/><stop offset=".5" stop-color="${CY}"/><stop offset="1" stop-color="#fff"/></linearGradient>`,
-    `<linearGradient id="atB" gradientUnits="userSpaceOnUse" x1="100" y1="40" x2="100" y2="-28"><stop offset="0" stop-color="${VI}" stop-opacity="0"/><stop offset="1" stop-color="${VI}"/></linearGradient>`);
-  let b=`<circle cx="100" cy="100" r="158" fill="url(#atH)" opacity=".55"><animate attributeName="opacity" values="${pv('.55','1')}" keyTimes="${PK}" dur="${T}s" ${RG}/></circle>`;
-  /* carátula: 60 marquitas y 12 grandes */
-  let mi='',ma='';for(let i=0;i<60;i++){const big=i%5===0,[x0,y0]=pol(big?108:111,i*6),[x1,y1]=pol(big?118:115,i*6);if(big)ma+=`M${x0} ${y0}L${x1} ${y1}`;else mi+=`M${x0} ${y0}L${x1} ${y1}`}
-  b+=`<path d="${mi}" stroke="${CY}" stroke-width="1.1" stroke-linecap="round" opacity=".45"/><path d="${ma}" stroke="${W0}" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>`;
-  /* anillos de luz: uno va con las manecillas y otro al revés (también se congelan) */
-  b+=`<g>${[0,120,240].map(a=>`<path d="${arc(126,a+8,a+86)}" stroke="${CY}" stroke-width="2.6" stroke-linecap="round" fill="none"/>`).join('')}${rot([0,110,110,200,200,360])}</g>`;
-  b+=`<g><circle cx="100" cy="100" r="135" fill="none" stroke="${VI}" stroke-width="1.6" stroke-dasharray="1.4 7.4" opacity=".75"/>${[30,210].map(a=>`<path d="${arc(135,a,a+26)}" stroke="${VI}" stroke-width="3" stroke-linecap="round" fill="none"/>`).join('')}${rot([0,-70,-70,-120,-120,-360])}</g>`;
-  b+=`<circle cx="100" cy="100" r="143" fill="none" stroke="${MD}" stroke-width=".8" opacity=".35"/>`;
-  /* números digitales; mientras se congela el tiempo se ponen en «00» */
-  const NP=[[100,-49,'12'],[249,100,'03'],[100,249,'06'],[-49,100,'09']];
-  const dim=NP.map(([x,y])=>num2(x,y,'88')).join(''),nn=NP.map(([x,y,s])=>num2(x,y,s)).join(''),zz=NP.map(([x,y])=>num2(x,y,'00')).join('');
-  const DK='0;.3;.305;.31;.38;.66;.665;.67;.74',DS=`dur="${T}s" ${RG} calcMode="discrete" keyTimes="${DK}"`;
-  b+=`<path d="${dim}" stroke="${CY}" stroke-width="2" stroke-linecap="round" fill="none" opacity=".12"/>`+
-    `<path d="${nn}" stroke="${CY}" stroke-width="2" stroke-linecap="round" fill="none"><animate attributeName="opacity" values="1;0;1;0;1;0;1;0;1" ${DS}/></path>`+
-    `<path d="${zz}" stroke="${W0}" stroke-width="2" stroke-linecap="round" fill="none" opacity="0"><animate attributeName="opacity" values="0;1;0;1;0;1;0;1;0" ${DS}/></path>`;
-  /* las dos manecillas finas (solo se ve lo que sale del animalito) */
-  b+=`<g><path d="M100 4V-50" stroke="url(#atA)" stroke-width="2.6" stroke-linecap="round"/><circle cx="100" cy="-50" r="3.2" fill="#fff"/>${rot([0,250,250,430,430,720])}</g>`;
-  b+=`<g><path d="M100 4V-28" stroke="url(#atB)" stroke-width="4.2" stroke-linecap="round"/>${rot([0,-130,-130,-40,-40,-360])}</g>`;
-  /* aro del animalito y el pulso de luz cuando se congela */
-  b+=`<circle cx="100" cy="100" r="100.5" fill="none" stroke="${W0}" stroke-width="1.8" opacity=".9"><animate attributeName="stroke-width" values="${pv('1.8','5')}" keyTimes="${PK}" dur="${T}s" ${RG}/></circle>`;
-  [.3,.66].forEach(t=>{const k=`0;${fx(t-.001)};${t};${fx(t+.07)};1`;b+=`<circle cx="100" cy="100" r="104" fill="none" stroke="#fff" stroke-width="3" opacity="0"><animate attributeName="r" values="104;104;104;156;156" keyTimes="${k}" dur="${T}s" ${RG}/><animate attributeName="opacity" values="0;0;.95;0;0" keyTimes="${k}" dur="${T}s" ${RG}/><animate attributeName="stroke-width" values="3;3;4;.6;.6" keyTimes="${k}" dur="${T}s" ${RG}/></circle>`});
-  /* enfrente: la órbita inclinada (pasa por delante del animalito) y un brillo de vidrio */
-  const orb=(d,o)=>`<g transform="translate(100 100) rotate(-14)"><path d="${d}" stroke="${CY}" stroke-width="1.7" fill="none" stroke-dasharray="5 9" stroke-linecap="round" opacity="${o}"><animate attributeName="stroke-dashoffset" values="0;-140" dur="5s" ${RG}/></path></g>`;
-  b+=orb('M-153 0A153 30 0 0 1 153 0',.6);
-  const f=orb('M153 0A153 30 0 0 1 -153 0',.55)+`<path d="${arc(99,292,338)}" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".45"/>`;
+  /* mientras está detenido todo se pone gris (sin invertir colores) */
+  const FK='0;.26;.29;.42;.45;.66;.69;.8;.83;1',fz=(a,b)=>`values="${[a,a,b,b,a,a,b,b,a,a].join(';')}" keyTimes="${FK}" dur="${T}s" ${RG}`;
+  const col=(a,b,at='stroke')=>`<animate attributeName="${at}" ${fz(a,b)}/>`;
+  D.push(`<radialGradient id="atH" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="150"><stop offset=".62" stop-color="${MD}" stop-opacity="0"/><stop offset=".74" stop-color="${MD}" stop-opacity=".5"/><stop offset="1" stop-color="${MD}" stop-opacity="0"/></radialGradient>`);
+  let b=`<circle cx="100" cy="100" r="150" fill="url(#atH)"><animate attributeName="opacity" ${fz('1','.18')}/></circle>`;
+  /* carátula: aro, 60 puntitos y 12 marcas (las de 12, 3, 6 y 9 más largas; un rombito en las 12) */
+  let mi='',ma='',mb='';for(let i=0;i<60;i++){const a=i*6;if(i%5){const[x,y]=pol(114,a);mi+=`M${x} ${y}h.01`}else{const big=i%15===0,[x0,y0]=pol(big?106:109,a),[x1,y1]=pol(120,a);const sg=`M${x0} ${y0}L${x1} ${y1}`;if(big)mb+=sg;else ma+=sg}}
+  b+=`<g fill="none" stroke-linecap="round" stroke="${CY}">${col(CY,GR)}
+    <circle cx="100" cy="100" r="126" stroke-width="1.6" opacity=".8"/><circle cx="100" cy="100" r="103.5" stroke-width="1" opacity=".5"/>
+    <path d="${mi}" stroke-width="2.2" opacity=".55"/><path d="${ma}" stroke-width="2.6"/><path d="${mb}" stroke="${W0}" stroke-width="3.6">${col(W0,'#eef0f4')}</path></g>
+    <path d="M100 -36l5 7-5 7-5-7z" fill="${W0}">${col(W0,GR,'fill')}</path>`;
+  /* las dos manecillas: el centro queda detrás del animalito, se ve lo que sale de él */
+  const hand=(len,w,base,v,c,tip)=>`<g stroke="${c}" fill="${c}">${col(c,GR)}${col(c,GR,'fill')}<path d="M100 96V${100-len}" stroke-width="${w}" stroke-linecap="round"/>${tip}
+    ${rot(v.map(a=>a+base))}</g>`;
+  b+=hand(122,6.5,300,[0,40,40,-30,-30,0],VI,`<path d="M100 ${100-122-7}l4.5 8h-9z"/>`);
+  b+=hand(146,2.8,60,[0,330,330,-90,-90,360],W0,`<circle cx="100" cy="${100-146}" r="3.6"/>`);
+  /* destellito en las puntas cuando se frenan */
+  const fl=(t,len,base,ang)=>{const[x,y]=pol(len,base+ang),k=`0;${fx(t-.001)};${t};${fx(t+.06)};1`;
+    return `<circle cx="${x}" cy="${y}" r="3" fill="#fff" opacity="0"><animate attributeName="r" values="3;3;3;11;11" keyTimes="${k}" dur="${T}s" ${RG}/><animate attributeName="opacity" values="0;0;.95;0;0" keyTimes="${k}" dur="${T}s" ${RG}/></circle>`};
+  b+=fl(.26,146,60,330)+fl(.26,122,300,40)+fl(.66,146,60,-90)+fl(.66,122,300,-30);
+  /* el aro del animalito y las ondas: al detenerse sale una onda gris despacio; al seguir, una de color rápido */
+  b+=`<circle cx="100" cy="100" r="100.5" fill="none" stroke="${W0}" stroke-width="1.8" opacity=".9">${col(W0,'#fff')}<animate attributeName="stroke-width" ${fz('1.8','3.4')}/></circle>`;
+  const wave=(t,d,c,w0)=>{const k=`0;${fx(t-.001)};${t};${fx(t+d)};1`;return `<circle cx="100" cy="100" r="102" fill="none" stroke="${c}" opacity="0"><animate attributeName="r" values="102;102;102;158;158" keyTimes="${k}" dur="${T}s" ${RG}/><animate attributeName="opacity" values="0;0;.9;0;0" keyTimes="${k}" dur="${T}s" ${RG}/><animate attributeName="stroke-width" values="${w0};${w0};${w0};.5;.5" keyTimes="${k}" dur="${T}s" ${RG}/></circle>`};
+  b+=wave(.26,.12,'#f2f4f8',5)+wave(.66,.12,'#f2f4f8',5)+wave(.42,.05,CY,3.5)+wave(.8,.05,CY,3.5);
+  /* enfrente: solo un brillo de vidrio */
+  const f=`<path d="${arc(99,292,338)}" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".45"/>`;
   return{b:SVGW(D.join(''),b),f:SVGW(D.join(''),f)}}
 /* versión quieta (modo ligero y mientras alguien congela el tiempo) */
 const still=s=>{try{const d=new DOMParser().parseFromString(s,'image/svg+xml');['animate','animateTransform'].forEach(tg=>{const L=d.getElementsByTagName(tg);for(let i=L.length-1;i>=0;i--){const an=L[i],pa=an.parentNode,v=String(an.getAttribute('values')||'').split(';')[0].trim();
@@ -348,7 +347,7 @@ async function entLite(){document.documentElement.classList.add('lite');room();a
 /* ===== el video ===== */
 async function video(){perfil();await sleep(400);
   say('Título «Atemporal»: brillo frío y, de vez en cuando, su eco que se rebobina');await sleep(3800);
-  say('Aura: reloj holográfico','Anillos de luz, números digitales y dos manecillas que a veces giran al revés y a veces se congelan con un pulso de luz');await sleep(5200);
+  say('Aura: un reloj sencillo','Sus manecillas giran a veces en sentido horario y a veces al revés; a ratos se detienen de golpe, todo se pone gris un instante y el color regresa al seguir');await sleep(10400);
   say('Fondo: túnel del tiempo, con anillos de luz que pasan lento');await sleep(3000);
   say('Burbuja: una manecilla de luz recorre el borde','Al mandar un mensaje da una vuelta rápida y hace «tic»');await sleep(1600);
   msg('Max','tlacuache~~~fo_tunel','Ahí viene 👀',1,1);await sleep(2600);
@@ -358,5 +357,5 @@ async function video(){perfil();await sleep(400);
   await entSola();await entMitad();await entLite();say('');window.DONE=1}
 window.SHOT={perfil,letras,write,carrera,correr,entSola,entMitad,entLite,room,arrive,PL,VT};
 const H=new URLSearchParams(location.search).get('h');
-if(H==='video')setTimeout(video,400);else if(H==='letras'){letras()}else if(H==='carrera'){carrera()}else if(H==='sala'){room()}else perfil();
+if(H==='video')setTimeout(video,400);else if(H==='aura'){perfil();setTimeout(()=>say('Aura «Atemporal»: un reloj sencillo','Gira en sentido horario, se detiene de golpe (todo gris), gira al revés, se vuelve a detener y el color regresa al seguir'),300);setTimeout(()=>window.DONE=1,21000)}else if(H==='letras'){letras()}else if(H==='carrera'){carrera()}else if(H==='sala'){room()}else perfil();
 </script></body></html>
