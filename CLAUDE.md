@@ -285,7 +285,7 @@ cambian con este plan; el kaiju se queda con su dibujo de antes hasta la entrega
 
 Orden:
 1. **Entrega 1: arreglos y sistemas.**
-2. ✅ **Entrega 2: presentación de equipos y final de partida** (v76).
+2. ✅ **Entrega 2: presentación de equipos y final de partida** (v76, publicada: 77 pruebas ok).
 3. **Entrega 4: su set «Atemporal»** (muestra primero). **Cambio de orden del dueño (dic 2026): va antes que los kaijus.**
 4. **Entrega 3: premios de temporada kaiju** (muestra primero). **El mes 2 tiene que estar listo antes de que termine
    diciembre.**
@@ -494,6 +494,22 @@ Reglas del tema:
   exactamente en el mismo cuadro donde se quedaron, sin saltos ni errores; la pausa y la vuelta a la normalidad deben
   verse muy suaves y bonitas. Dura ~2 s. En teles viejas y modo ligero: solo el gris y aparecer. **Probar el caso de
   entrar justo a mitad de una entrada larga de otro jugador.**
+- 📨 **Muestra mandada (dic 2026), esperando su visto bueno**: `fuente/rediseno/atemporal.html` (`?h=video` arma el video;
+  `?h=letras`, `?h=carrera`, `?h=sala`). Ahí está cada pieza ya en el formato del juego: aura `auraAtm()` (formato de
+  `AU` en `auras.js`: carátula, anillos que también se congelan, números de 7 segmentos que se van a «00» al congelarse,
+  manecillas con `keyTimes` y órbita inclinada atrás/enfrente), título `.tit-atm`, burbuja `.bu-atm` (cono de luz que
+  gira detrás de un borde de 2 px; `.tic` al mandar), letras `wrAtmIn()` (orden al revés, cada letra regresa volteada con
+  sus ecos en `text-shadow` calculados en sus propias medidas, se voltea y se clava; luz al final), fondo `tunel()`
+  (formato de `FOND`; en modo ligero hay que quitarle los `<animate>`), caballo `HSKIN.atemporal` con 2 ecos
+  (`.hr-echo`, un cuadro y dos cuadros atrás del galope, que se atrasan y lo alcanzan) y la entrada `atm()`.
+  Decisiones chicas: ids de siempre (`cr`, `creador`, `fo_creador`, `bu_creador`, `ce_creador`, `tp_creador`) con el
+  dibujo nuevo, así nadie pierde nada; el código del creador sigue dando el set (PF.cre) y abriendo su panel.
+- **Parte técnica adelantada** (sin publicar hasta que apruebe; estaba en una copia aparte del repo): reloj de las
+  entradas que se puede frenar y pausar (`CK`, `tset`/`wait`/`reg`/`speed` dentro de `ENT` en `tienda.js`; todas sus
+  animaciones y esperas van con él, también el medio segundo de la fila en `j_ent.js`), la entrada como tier 4 (no hace
+  fila; `ENT.atm`: capa gris con `mix-blend-mode:saturation`, `body.ent-frz` pausa lo de CSS y pone las auras quietas,
+  `pauseAnimations()` a los SVG, copia de la tarjeta con su estilo calculado, el color regresa con una máscara
+  redonda desde él) y la prueba `tatm`.
 
 ## Pendiente para el rediseño (punto 4)
 ✅ Todo lo de esta lista ya se rehízo en la v73 (se deja como referencia de los diseños escogidos).
