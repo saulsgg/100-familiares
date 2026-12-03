@@ -131,3 +131,49 @@ function finMoments(meds){const mo=G.st.mo||{},out=[];let b=null;Object.values(G
     const T=G.st.t,k=T[0].streak>=T[1].streak?0:1;if(T[k].streak>=3)fameRec('streak',{who:NAMES[k],n:T[k].streak},(x,y)=>x.n>y.n)}catch(e){}
   return f1.apply(this,arguments)}}
 window.__j.moStar=()=>moStar();window.__j.fame=()=>FAME;
+/* ===================== ENTREGA 2: datos para la presentación de equipos y el final (v76) =====================
+   Se juntan durante la partida (en G.st, que se guarda con la partida):
+   - pts de cada jugador: los puntos de las respuestas que escribió (con el ×2/×3 de la ronda) → el podio.
+   - mo.rnd (la respuesta más random = el momento divertido) ahora con uid y equipo de quien la escribió.
+   - mo.steal (el robo más grande) ahora con quién (uid), la respuesta del robo, el marcador de antes y si lo volteó.
+   - bestM: por cuánto le ganó al segundo en su botón más rápido.
+   - mo.one: la mejor respuesta = la #1 de la encuesta con más puntos que alguien atinó desde su celular.
+   Al terminar con ganador, j-champ (por grupo) guarda quiénes ganaron: «Campeones vigentes» en la siguiente presentación
+   (el equipo que traiga más de ellos; con empate en la partida siguen los de antes). */
+{const r3=stReveal;stReveal=function(i){try{if(R&&R.q&&R.q.a[i]){const steal=R.phase==='steal',t=steal?1-R.ctl:R.ctl,a=R.q.a[i];
+    if(steal)R.stealAns={i,txt:a[0],pts:a[1]};
+    if(R.by&&(t===0||t===1)){const s=stP(R.by.uid,R.by.name,t);if(s)s.pts=(s.pts||0)+a[1]*(R.m||1);
+      if(i===0){const mo=G_mo(),c=mo.one;if(!c||a[1]>c.pts)mo.one={uid:R.by.uid,name:R.by.name,t,q:R.q.q,txt:a[0],pts:a[1]}}}}}catch(e){}return r3.apply(this,arguments)}}
+{const m1=stMiss;stMiss=function(A){const b=G_mo().rnd,r=m1.apply(this,arguments);try{const mo=G_mo();if(mo.rnd&&mo.rnd!==b){mo.rnd.uid=A.writer||(A.uids&&A.uids[0])||null;mo.rnd.t=A.t;saveG()}}catch(e){}return r}}
+{const a4=award;award=function(t){let x=null;try{if(R&&R.phase==='steal'&&t!==R.ctl)x={pts:(R.bank||0)*(R.m||1),sc:G.sc.slice(),uid:R.stealUid||null,ans:R.stealAns||null,b:G_mo().steal}}catch(e){}
+  const r=a4.apply(this,arguments);
+  try{const mo=G_mo();if(x&&mo.steal&&mo.steal!==x.b){const d=x.sc[t]-x.sc[1-t];Object.assign(mo.steal,{uid:x.uid,t,ans:x.ans,sc:x.sc,flip:d<=0&&d+x.pts>0});saveG()}}catch(e){}return r}}
+/* (los que tocan tarde, hasta 2.2 s después, llegan por NH.on.late: también cuentan para «le ganó por…») */
+function stBestM(res){try{if(res&&res.kind==='ok'&&res.list&&res.list.length){const w=res.list[0],s=G.st.p[w.uid],n=res.list[1];
+    if(s&&w.rt>=0&&s.best===w.rt){s.bestM=n&&n.rt>=0?Math.max(0,n.rt-w.rt):null;saveG()}}}catch(e){}}
+{const r5=NH.on.result;NH.on.result=res=>{r5(res);stBestM(res)}}
+{const l5=NH.on.late;NH.on.late=(res,chg)=>{l5(res,chg);stBestM(res)}}
+{const f2=finStart;finStart=function(){try{if(R&&G.st&&!G.st.champ){G.st.champ=1;const[a,b]=G.sc;if(a!==b){const w=a>b?0:1,u=nhPlayers().filter(p=>p.team===w).map(p=>p.uid);
+    if(u.length){const c=LSx.get('j-champ',{})||{};c[GR.cur||'']={u,at:Date.now()};LSx.set('j-champ',c)}}}}catch(e){}return f2.apply(this,arguments)}}
+function champTeam(){const c=(LSx.get('j-champ',{})||{})[GR.cur||''];if(!c||!Array.isArray(c.u))return -1;
+  const n=[0,1].map(t=>nhPlayers().filter(p=>p.team===t&&c.u.indexOf(p.uid)>=0).length);return n[0]===n[1]?-1:n[0]>n[1]?0:1}
+/* los 2 datos de «Mi tarjeta» (el celular los manda; el jugador de la tele los saca de su perfil) */
+function presMd(p){let L=p&&p.md;if(p&&p.local){try{const pr=meProf();if(pr){pr.c=pr.c||{};L=mdCard(pr,(k,id)=>!!(pr.own&&pr.own[k+':'+id]))}}catch(e){}}
+  return (Array.isArray(L)?L:[]).map(x=>{const m=x&&MDM[x.k];return m?{k:x.k,e:m.e,n:m.n,v:String(x.v)}:null}).filter(Boolean).slice(0,2)}
+function presP(p){const ti=pTit(p);return{uid:p.uid,n:p.name,av:pAv(p),au:pAu(p),ti,tc:ti&&p.eq?titCls(p.eq.t).trim():'',md:presMd(p)}}
+/* presentación: los dos equipos con sus jugadores (los que tienen equipo) y quién trae la corona */
+function presData(){return{champ:champTeam(),teams:[0,1].map(t=>({t,n:NAMES[t],c:TCOL[t],av:AV[t],P:nhPlayers().filter(p=>p.team===t).map(presP)}))}}
+/* final: marcador, podio (del equipo ganador; con empate, de todos) y los momentos que sí hubo, en orden */
+function finData(){const[a,b]=G.sc,w=a===b?-1:a>b?0:1,mo=G.st.mo||{},S=G.st.p||{};
+  const who=(uid,name,t)=>{const p=uid?NH.P.get(uid):null,s=(uid&&S[uid])||{};const o=p?presP(p):{uid,n:name||s.name||'',av:s.av&&AVM[s.av]?s.av:AV[t>=0?t:0],au:-1,ti:'',tc:'',md:[]};o.tm=t!=null&&t>=0?t:p?p.team:s.team;if(!o.n)o.n=name||s.name||'';return o};
+  const ids=new Set(Object.keys(S));nhPlayers().forEach(p=>{if(p.team>=0)ids.add(p.uid)});
+  const pod=[...ids].map(uid=>{const s=S[uid]||{},p=NH.P.get(uid),t=p&&p.team>=0?p.team:s.team;return{uid,t,pts:s.pts||0,hits:s.hits||0,wins:s.wins||0,name:s.name}})
+    .filter(x=>(x.t===0||x.t===1)&&(w<0||x.t===w)).sort((x,y)=>y.pts-x.pts||y.hits-x.hits||y.wins-x.wins).slice(0,3).map(x=>Object.assign(who(x.uid,x.name,x.t),{pts:x.pts}));
+  const hl=[];
+  if(mo.rnd)hl.push(Object.assign(who(mo.rnd.uid,mo.rnd.by,mo.rnd.t),{k:'fun',txt:mo.rnd.txt,q:mo.rnd.q}));
+  if(mo.steal&&mo.steal.pts>0)hl.push(Object.assign(who(mo.steal.uid,'',mo.steal.t),{k:'robo',pts:mo.steal.pts,q:mo.steal.q,ans:mo.steal.ans||null,sc:mo.steal.sc||null,flip:!!mo.steal.flip,team:mo.steal.uid?'':String(mo.steal.who||'')}));
+  let f=null;Object.keys(S).forEach(uid=>{const s=S[uid];if(s.best!=null&&s.best>=0&&(!f||s.best<S[f].best))f=uid});
+  if(f)hl.push(Object.assign(who(f,S[f].name,S[f].team),{k:'fast',ms:S[f].best,by:S[f].bestM!=null?S[f].bestM:null}));
+  if(mo.one)hl.push(Object.assign(who(mo.one.uid,mo.one.name,mo.one.t),{k:'one',txt:mo.one.txt,pts:mo.one.pts,q:mo.one.q}));
+  return{w,sc:[a,b],names:NAMES.slice(),pod,hl}}
+window.__j.e2={presData:()=>presData(),finData:()=>finData(),champTeam:()=>champTeam()};

@@ -2880,6 +2880,8 @@ function mdOk(p,x,own){return !x?false:x.g===0?true:x.g===1?!!(p.ach&&p.ach[x.lg
 /* los 2 datos de la tarjeta con su valor (para mandarlos a la tele) */
 function mdCard(p,own){const s=mdClean((p.eq&&p.eq.md)||MDDEF)||MDDEF;let L=s.split(',').filter(k=>mdOk(p,MDM[k],own));
   MDDEF.split(',').forEach(k=>{if(L.length<2&&!L.includes(k))L.push(k)});return L.slice(0,2).map(k=>{const x=MDM[k];let v='';try{v=x.v(p)}catch(e){}return{k,e:x.e,n:x.n,v:String(v)}})}
+/* lo que llega a la tele: [{k,v}] (máx. 2, solo datos que existen; el nombre y el emoji los pone la tele con MDM) */
+function mdcClean(a){if(!Array.isArray(a))return null;const o=[];a.slice(0,6).forEach(x=>{if(o.length>=2||!x||typeof x!=='object'||!MDM[x.k]||o.some(y=>y.k===x.k))return;o.push({k:x.k,v:String(x.v==null?'':x.v).slice(0,24)})});return o.length?o:null}
 /* identificador corto y estable de cada pregunta (para recordar cuáles ya vio cada celular) */
 function qid(q){const s=String(q||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
 /* títulos con efecto desde legendario (más raro = más efecto; ver cmd.css) */

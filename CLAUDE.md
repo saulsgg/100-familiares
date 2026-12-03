@@ -407,6 +407,18 @@ Orden:
     título y sus 2 datos elegidos («Mi tarjeta»).
   - Después un «VS», y quien ganó la partida pasada sale con corona de «Campeones vigentes».
   - Unos 8 a 10 s en total.
+- 📨 **Muestra mandada (dic 2026), esperando su visto bueno**: `fuente/rediseno/entrega2.html` (`?h=video` arma el video,
+  `?h=hoja` la descripción). Le dije que hacerla en el juego son unas 4–5 h y 4–6 M de tokens.
+- ✅ **Parte técnica (datos)**, sin esperar la muestra: el celular manda sus 2 datos de «Mi tarjeta» con su valor (`md` en
+  `hello`/`me`, `mdSend()` en `app.js`); la tele los limpia con `mdcClean()` (`logros.js`) y los guarda en el jugador.
+  Al final de `j_stats.js`: puntos de cada quien (`G.st.p[uid].pts`: lo que valen las respuestas que escribió, con el ×2/×3),
+  momento divertido (`mo.rnd` con uid y equipo), robo más grande (`mo.steal` con uid, respuesta, marcador de antes y
+  `flip`), más rápido (`best` y `bestM` = por cuánto le ganó al segundo, también con los que tocan tarde) y mejor
+  respuesta (`mo.one`: la #1 con más puntos atinada desde un celular). `presData()`, `finData()` y `champTeam()` (en las
+  pruebas: `__j.e2`). `j-champ` guarda por grupo quiénes ganaron. Prueba: `te2d`.
+  Decisiones chicas (cambiarlas si el dueño dice): el podio es del equipo ganador por esos puntos (con empate, de todos);
+  con empate en la partida siguen los campeones de antes; la corona va al equipo que traiga más campeones de la partida
+  pasada (si traen los mismos, nadie); a un celular viejo sin datos de tarjeta le salen sin datos.
 - **Final de partida** con rediseño total en «Rosa mexicano»:
   - Podio del equipo ganador con auras e iconos animados.
   - Después 3 o 4 momentos destacados de unos 4 s cada uno: el momento divertido, el robo más grande, el más rápido en
