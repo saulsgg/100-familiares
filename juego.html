@@ -1402,6 +1402,7 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 #shw .sh-pl b{display:block;font:400 30px 'Lilita One',Rubik,sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #shw .sh-pl span{display:block;font:800 14px Rubik,sans-serif;min-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #shw .sh-pl small{display:block;font:800 13px Rubik,sans-serif;margin-top:2px}
+#shw .sh-pl .sh-why{display:block;font:800 14px Rubik,sans-serif;font-style:normal;color:#ffd23f;margin-top:5px;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 #shw .sh-hl{position:absolute;left:140px;top:70px;width:1000px;height:570px;border-radius:30px;background:linear-gradient(165deg,#3a1a50,#24102f);border:3px solid var(--hc);box-shadow:0 0 40px -6px var(--hc);overflow:hidden;opacity:0;box-sizing:border-box}
 #shw .sh-hl .sh-k{position:absolute;left:30px;top:24px;font:800 14px Rubik,sans-serif;letter-spacing:.14em;color:#c8a8d6}
 #shw .sh-hl .sh-k i{font-style:normal;color:var(--hc)}
@@ -1450,6 +1451,13 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .fx-mvl{animation:fxMvl 1.4s ease-in-out infinite}
 @keyframes fxMvl{0%,100%{filter:drop-shadow(0 0 10px #ff8a1a) drop-shadow(0 0 26px rgba(255,90,10,.75))}50%{filter:drop-shadow(0 0 18px #ffc060) drop-shadow(0 0 44px rgba(255,90,10,.95))}}
 .lite .fx-mvl{animation:none;filter:drop-shadow(0 0 12px #ff8a1a)}
+/* el letrero del robo cuando trae el poder de Lava (fxHoldCinta(…,'fx-fire') en j_fxp.js): franjas de brasa y letras de fuego */
+.rib.fx-fire{background:repeating-linear-gradient(-45deg,#5a1206 0 26px,#4a0e05 26px 52px);border-color:#ff8a1a;box-shadow:0 0 0 4px rgba(255,120,30,.55),0 0 46px rgba(255,90,20,.65),0 18px 40px rgba(0,0,0,.5)}
+.rib.fx-fire b{color:#fff1c2;text-shadow:0 0 6px #ffd23f,0 0 16px #ff8a1a,0 0 34px #ff4a10,0 4px 0 #7a1a05;animation:fxRibF .5s ease-in-out infinite alternate}
+.rib.fx-fire small{color:#ffd9a8}
+@keyframes fxRibF{to{text-shadow:0 0 9px #ffe58a,0 0 24px #ff9a2a,0 0 46px #ff5a10,0 4px 0 #7a1a05}}
+.lite .rib.fx-fire b{animation:none}
+
 
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
@@ -1877,8 +1885,8 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 @keyframes ausKai{0%,70%{box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75)}72%{box-shadow:0 0 0 4px #e9d5ff,0 0 26px #a855f7,0 0 46px #a855f7}76%{box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75)}79%{box-shadow:0 0 0 4px #fff,0 0 30px #c084fc,0 0 50px #7c3aed}}
 .aus-kaiju::before{content:'';position:absolute;top:-7px;right:-7px;bottom:-7px;left:-7px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(#ff6b1a 0 8deg,#2a1033 8deg 20deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);animation:kaiSpin 7s linear infinite}
 @keyframes kaiSpin{to{transform:rotate(-1turn)}}
-/* la cabeza del kaiju «Lava» (img/kaiju/lava_head.webp) se asoma por detrás, arriba a la derecha, y cada 6 s ruge */
-.aus-kaiju::after{content:'';position:absolute;right:-20%;top:-24%;width:50%;height:50%;z-index:-1;pointer-events:none;background:url(img/kaiju/lava_head.webp) center/contain no-repeat;transform-origin:20% 90%;filter:drop-shadow(0 0 4px rgba(255,107,26,.7));animation:ausKaiH 6s ease-in-out infinite}
+/* insignia del aura del kaiju «Lava»: un cristal de ámbar (img/kaiju/lava_cristal.svg; dic 2026, antes era su cabeza y repetía la cara del icono) se asoma arriba a la derecha y cada 6 s salta */
+.aus-kaiju::after{content:'';position:absolute;right:-20%;top:-24%;width:50%;height:50%;z-index:-1;pointer-events:none;background:url(img/kaiju/lava_cristal.svg) center/contain no-repeat;transform-origin:50% 90%;filter:drop-shadow(0 0 5px rgba(255,160,40,.9));animation:ausKaiH 6s ease-in-out infinite}
 @keyframes ausKaiH{0%,66%,100%{transform:translateY(0)}33%{transform:translateY(-4%)}70%{transform:rotate(-12deg) scale(1.14)}86%{transform:rotate(-9deg) scale(1.1)}}
 .prof-av.aus-kaiju::after,.vs-av.aus-kaiju::after{right:-24%;top:-22%;width:54%;height:54%}
 .prof-dot.aus-kaiju::after{display:none}
@@ -5348,20 +5356,22 @@ function stMiss(A){const t=moN(A.text);if(!R||t.length<4||new Set(t.replace(/ /g
 {const r2=stReveal;stReveal=function(i){if(R&&R.phase==='steal'&&R.by){R.stealBy=R.by.name;R.stealUid=R.by.uid}return r2.apply(this,arguments)}}
 {const a2=award;award=function(t){try{if(R&&R.phase==='steal'&&t!==R.ctl&&!R.stealRec){R.stealRec=1;const pts=(R.bank||0)*(R.m||1),who=R.stealBy?`${R.stealBy} (${NAMES[t]})`:losN(t,1),mo=G_mo();
     if(pts>0&&(!mo.steal||pts>mo.steal.pts)){mo.steal={who,pts,q:R.q.q};saveG()}if(pts>0)fameRec('steal',{who,pts},(a,b)=>a.pts>b.pts)}}catch(e){}return a2.apply(this,arguments)}}
-/* ===== ROBO GRANDE: un robo que le da la vuelta al marcador y está entre los más grandes de esta pantalla =====
-   La idea es que salga más o menos 1 de cada 5 partidas. Cada pantalla guarda el robo más grande que volteó el marcador
-   en cada partida (las últimas 40, en j-robo; 0 si no hubo) y el umbral es el que deja arriba a 1 de cada 5. Con menos
-   de 10 partidas usa 170 puntos (sale de simular 20 000 partidas con las preguntas del juego: ~1 de cada 5).
+/* ===== ROBO GRANDE: un robo que de verdad le da la vuelta al marcador (el equipo iba PERDIENDO antes del robo y queda
+   arriba; empatados no cuenta) y está entre los más grandes de esta pantalla =====
+   Desde dic 2026 (lo pidió el dueño: que sea sorpresa, no seguido) sale más o menos 1 de cada 9 partidas. Cada pantalla
+   guarda el robo más grande que volteó el marcador en cada partida (las últimas 40, en j-robo2; 0 si no hubo) y el
+   umbral es el que deja arriba a 1 de cada 9, nunca menos de 100. Con menos de 10 partidas usa 170 puntos (simulando
+   20 000 partidas con las preguntas del juego, 170 con esta regla da ~1 de cada 9 o 10).
    R.bigSteal queda marcado (y window.__onBigSteal se entera) para los momentos especiales de los premios de temporada.
    Además, a quien contestó el robo se le avisa cuántos puntos se robó («robo más grande» de su tarjeta). */
-const ROBO={def:170,min:60,n:40};
-const roboHist=()=>{const a=LSx.get('j-robo',[]);return Array.isArray(a)?a.filter(x=>typeof x==='number'&&x>=0).slice(-ROBO.n):[]};
-function roboUmbral(){const h=roboHist();if(h.length<10)return ROBO.def;const s=h.slice().sort((a,b)=>b-a);const v=s[Math.max(0,Math.ceil(h.length/5)-1)];return Math.max(ROBO.min,v!=null?v:ROBO.def)}
+const ROBO={def:170,min:100,n:40,k:9,ls:'j-robo2'};
+const roboHist=()=>{const a=LSx.get(ROBO.ls,[]);return Array.isArray(a)?a.filter(x=>typeof x==='number'&&x>=0).slice(-ROBO.n):[]};
+function roboUmbral(){const h=roboHist();if(h.length<10)return ROBO.def;const s=h.slice().sort((a,b)=>b-a);const v=s[Math.max(0,Math.ceil(h.length/ROBO.k)-1)];return Math.max(ROBO.min,v!=null?v:ROBO.def)}
 {const a3=award;award=function(t){try{if(R&&R.phase==='steal'&&t!==R.ctl&&!R.roboChk){R.roboChk=1;const pts=(R.bank||0)*(R.m||1),lead=G.sc[t]-G.sc[1-t];
-    if(lead<=0&&lead+pts>0){G.st.roboMax=Math.max(G.st.roboMax||0,pts);if(pts>=roboUmbral()){R.bigSteal={t,pts,uid:R.stealUid||null};G.st.bigSteals=(G.st.bigSteals||0)+1;if(window.__onBigSteal)try{window.__onBigSteal(R.bigSteal)}catch(e){}}saveG()}
+    if(lead<0&&lead+pts>0){G.st.roboMax=Math.max(G.st.roboMax||0,pts);if(pts>=roboUmbral()){R.bigSteal={t,pts,uid:R.stealUid||null};G.st.bigSteals=(G.st.bigSteals||0)+1;if(window.__onBigSteal)try{window.__onBigSteal(R.bigSteal)}catch(e){}}saveG()}
     if(pts>0&&R.stealUid){const p=NH.P.get(R.stealUid);if(p)pe(p,'robo',{pts})}}}catch(e){}return a3.apply(this,arguments)}}
-{const f0=finStart;finStart=function(){try{if(G.st&&!G.st.roboC){G.st.roboC=1;const h=roboHist();h.push(G.st.roboMax||0);LSx.set('j-robo',h.slice(-ROBO.n))}}catch(e){}return f0.apply(this,arguments)}}
-window.__j.robo={umbral:()=>roboUmbral(),hist:()=>roboHist(),set:h=>LSx.set('j-robo',h)};
+{const f0=finStart;finStart=function(){try{if(G.st&&!G.st.roboC){G.st.roboC=1;const h=roboHist();h.push(G.st.roboMax||0);LSx.set(ROBO.ls,h.slice(-ROBO.n))}}catch(e){}return f0.apply(this,arguments)}}
+window.__j.robo={umbral:()=>roboUmbral(),hist:()=>roboHist(),set:h=>LSx.set(ROBO.ls,h)};
 /* ⭐ desde el celular del anfitrión: "esto hay que recordarlo" */
 function moStar(){if(!R)return;const mo=G_mo(),txt=R.lastHit&&Date.now()-R.lastHit.at<45000?R.lastHit.txt:mo.lastMiss&&Date.now()-mo.lastMiss.at<45000?mo.lastMiss.txt:`Pregunta: ${R.q.q}`;
   mo.stars.push({txt,q:R.q.q});mo.stars=mo.stars.slice(-3);saveG();toast('⭐ ¡Momento guardado para el final!');try{pop($('#say').hidden?$('#board'):$('#say'),'⭐ ¡Momento!','l2-gd')}catch(e){}}
@@ -5380,7 +5390,8 @@ function finMoments(meds){const mo=G.st.mo||{},out=[];let b=null;Object.values(G
 window.__j.moStar=()=>moStar();window.__j.fame=()=>FAME;
 /* ===================== ENTREGA 2: datos para la presentación de equipos y el final (v76) =====================
    Se juntan durante la partida (en G.st, que se guarda con la partida):
-   - pts de cada jugador: los puntos de las respuestas que escribió (con el ×2/×3 de la ronda) → el podio.
+   - pts de cada jugador: los puntos de las respuestas que escribió (con el ×2/×3 de la ronda; si se robó los puntos,
+     todo lo que se robó) → el podio, con el «por qué» (why) debajo del nombre.
    - mo.rnd (la respuesta más random = el momento divertido) ahora con uid y equipo de quien la escribió.
    - mo.steal (el robo más grande) ahora con quién (uid), la respuesta del robo, el marcador de antes y si lo volteó.
    - bestM: por cuánto le ganó al segundo en su botón más rápido.
@@ -5394,7 +5405,10 @@ window.__j.moStar=()=>moStar();window.__j.fame=()=>FAME;
 {const m1=stMiss;stMiss=function(A){const b=G_mo().rnd,r=m1.apply(this,arguments);try{const mo=G_mo();if(mo.rnd&&mo.rnd!==b){mo.rnd.uid=A.writer||(A.uids&&A.uids[0])||null;mo.rnd.t=A.t;saveG()}}catch(e){}return r}}
 {const a4=award;award=function(t){let x=null;try{if(R&&R.phase==='steal'&&t!==R.ctl)x={pts:(R.bank||0)*(R.m||1),m:R.m||1,sc:G.sc.slice(),uid:R.stealUid||null,ans:R.stealAns||null,b:G_mo().steal}}catch(e){}
   const r=a4.apply(this,arguments);
-  try{const mo=G_mo();if(x&&mo.steal&&mo.steal!==x.b){const d=x.sc[t]-x.sc[1-t];Object.assign(mo.steal,{uid:x.uid,t,ans:x.ans,sc:x.sc,m:x.m,flip:d<=0&&d+x.pts>0});saveG()}}catch(e){}return r}}
+  try{const mo=G_mo();if(x&&mo.steal&&mo.steal!==x.b){const d=x.sc[t]-x.sc[1-t];Object.assign(mo.steal,{uid:x.uid,t,ans:x.ans,sc:x.sc,m:x.m,flip:d<=0&&d+x.pts>0});saveG()}}catch(e){}
+  /* (dic 2026) quien se roba los puntos se queda con todo lo que ganó su equipo con ese robo (no solo lo que valía su
+     respuesta): así el MVP no sale con menos puntos que el SVP cuando ganaron por un robo. robo = su robo más grande */
+  try{const s=x&&x.uid&&G.st.p[x.uid];if(s){const ap=x.ans?(x.ans.pts||0)*x.m:0;s.pts=(s.pts||0)+Math.max(0,x.pts-ap);s.robo=Math.max(s.robo||0,x.pts);saveG()}}catch(e){}return r}}
 /* (los que tocan tarde, hasta 2.2 s después, llegan por NH.on.late: también cuentan para «le ganó por…») */
 function stBestM(res){try{if(res&&res.kind==='ok'&&res.list&&res.list.length){const w=res.list[0],s=G.st.p[w.uid],n=res.list[1];
     if(s&&w.rt>=0&&s.best===w.rt){s.bestM=n&&n.rt>=0?Math.max(0,n.rt-w.rt):null;saveG()}}}catch(e){}}
@@ -5417,7 +5431,9 @@ function finData(){const[a,b]=G.sc,w=a===b?-1:a>b?0:1,mo=G.st.mo||{},S=G.st.p||{
   /* MVP: el mejor del equipo que ganó; SVP: el mejor del que perdió (con empate, el mejor de cada equipo y MVP el de más puntos) */
   const cmp=(x,y)=>y.pts-x.pts||y.hits-x.hits||y.wins-x.wins,all=[...ids].map(uid=>{const s=S[uid]||{},p=NH.P.get(uid),t=p&&p.team>=0?p.team:s.team;return{uid,t,pts:s.pts||0,hits:s.hits||0,wins:s.wins||0,name:s.name}}),
     best=t=>all.filter(x=>x.t===t).sort(cmp)[0]||null,two=w>=0?[best(w),best(1-w)]:[best(0),best(1)].filter(Boolean).sort(cmp);
-  const pod=[];two.forEach((x,i)=>{if(x)pod.push(Object.assign(who(x.uid,x.name,x.t),{pts:x.pts,r:i?'SVP':'MVP'}))});
+  /* por qué: lo que más hizo (se robó…, respuestas atinadas, botones ganados) */
+  const why=x=>{const s=S[x.uid]||{},L=[],n=(k,a,b)=>k+' '+(k===1?a:b);if(s.robo>0)L.push(`Se robó ${s.robo} puntos`);if(s.hits>0&&!(s.robo>0&&s.hits===1))L.push(n(s.hits,'respuesta','respuestas'));if(s.wins>0)L.push(n(s.wins,'botón ganado','botones ganados'));return L[0]?L[0]+(L[1]&&(L[0]+L[1]).length<24?' · '+L[1]:''):''};
+  const pod=[];two.forEach((x,i)=>{if(x)pod.push(Object.assign(who(x.uid,x.name,x.t),{pts:x.pts,r:i?'SVP':'MVP',why:why(x)}))});
   const hl=[];
   if(mo.rnd)hl.push(Object.assign(who(mo.rnd.uid,mo.rnd.by,mo.rnd.t),{k:'fun',txt:mo.rnd.txt,q:mo.rnd.q}));
   if(mo.steal&&mo.steal.pts>0)hl.push(Object.assign(who(mo.steal.uid,'',mo.steal.t),{k:'robo',pts:mo.steal.pts,m:mo.steal.m||1,q:mo.steal.q,ans:mo.steal.ans||null,sc:mo.steal.sc||null,flip:!!mo.steal.flip,team:mo.steal.uid?'':String(mo.steal.who||'')}));
@@ -5517,7 +5533,7 @@ async function finPod(st,d,run){st.innerHTML='';const lt=shLite(),w=d.w,tc=w>=0?
   d.pod.forEach((p,k)=>{const mvp=p.r==='MVP',H=mvp?170:110,sz=mvp?170:128,X=two?(k?300:0):150,tcol=TCOL[p.tm>=0?p.tm:0];
     const stp=shEl(pod,`<div class="sh-step${mvp?' sh-mvp':''}" style="left:${X}px;height:${H}px"><em>${p.r}</em><small>${p.pts} ${p.pts===1?'punto':'puntos'}</small></div>`);
     shAn(stp,lt?[{opacity:0},{opacity:1}]:[{transform:'scaleY(0)'},{transform:'scaleY(1.06)',offset:.7},{transform:'scaleY(1)'}],{duration:500,delay:600+k*200,easing:'cubic-bezier(.2,1,.4,1)'});
-    const pl=shEl(pod,`<div class="sh-pl" style="left:${X}px;top:${648-H-sz-124}px">${shAv(p.av,p.au,sz)}<b>${esc(p.n||d.names[p.tm]||'')}</b><span class="${p.tc||''}">${p.ti?'«'+esc(p.ti)+'»':''}</span><small style="color:${tcol}">${esc(d.names[p.tm]||'')}</small></div>`);if(mvp)mpl=pl;
+    const pl=shEl(pod,`<div class="sh-pl" style="left:${X}px;top:${648-H-sz-124}px">${shAv(p.av,p.au,sz)}<b>${esc(p.n||d.names[p.tm]||'')}</b><span class="${p.tc||''}">${p.ti?'«'+esc(p.ti)+'»':''}</span><small style="color:${tcol}">${esc(d.names[p.tm]||'')}</small>${p.why?`<i class="sh-why">${esc(p.why)}</i>`:''}</div>`);if(mvp)mpl=pl;
     shAn(pl,lt?[{opacity:0},{opacity:1}]:[{transform:'translateY(-260px)',opacity:0},{transform:'translateY(10px)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:650,delay:1150+k*200,easing:'cubic-bezier(.3,1.2,.5,1)'});
     if(!lt)shAn(pl.querySelector('.sh-av'),[{transform:'none'},{transform:`translateY(${mvp?-18:-10}px) rotate(${k%2?4:-4}deg)`},{transform:'none'}],{duration:mvp?620:760,delay:2000+k*120,iterations:5,easing:'ease-in-out',fill:'none'})});
   setTimeout(()=>{if(SHW.run===run)shConf(st,50,2600)},1800);
@@ -5622,7 +5638,7 @@ window.__j.pow={of:pwOf,team:pwTeam,clean:pwCleanWin,pick:pwEndPick,go:pwGo,st:p
    solo va en su icono). Todo es puro efecto que le pasa DE VERDAD al tablero y a las tarjetas (la ficha misma se
    calienta, se deforma y gotea…), no rayas dibujadas encima.
    Aquí va lo que comparten todos los paquetes de efectos (FXP en j_fxp.js): un canvas de toda la pantalla con
-   partículas (kFx), la luz que ilumina la pantalla, el temblor (kQuake), los sonidos (KSND/kSnd), el rayo en capas
+   partículas (kFx), la luz que ilumina la pantalla, el temblor (kQuake), los sonidos (kSnd: solo archivos del dueño en FXSND), el rayo en capas
    (kBeam), la explosión (kBoom), brasas (kEmbers), ondas (kRing), filtros SVG para deformar elementos de verdad (fxFilt),
    la estela de los puntos que vuelan (fxHoldFly) y las capas de los poderes (fxLay/fxStop).
    El reloj sale de kNow(): en una entrada usa el de ENT, así «Atemporal» lo puede congelar. */
@@ -5641,62 +5657,15 @@ function kQuake(sh,amp,dur,bl,lit,fl){sh=sh.filter(Boolean);fl=(fl||[]).filter(B
   sh.forEach(e=>{if(!e.animate)return;try{const a=e.animate(fl.indexOf(e)>=0&&hf?KF:K,{duration:dur,easing:'linear'});if(rg&&window.ENT&&ENT.reg)ENT.reg(a)}catch(x){}})}
 
 
-/* ===== sonidos (hechos con el sintetizador de la tele; si el dueño manda archivos, se usan esos) ===== */
-let KCU=null;const kCurve=()=>{if(!KCU){KCU=new Float32Array(512);for(let i=0;i<512;i++)KCU[i]=Math.tanh(2.6*(i/511*2-1))}return KCU};
-const KSND={
-  /* pisotón pesado (p = fuerza): golpe grave, retumbo y piedritas */
-  stomp:(t,p)=>{p=p||1;osc(t,58,1.1,'sine',.42*p,{to:22,tt:.9,wet:.4});osc(t,112,.22,'triangle',.14*p,{to:40,wet:.2});noise(t,.55,.2*p,'lowpass',230,.9,{wet:.4});noise(t,.05,.06*p,'bandpass',1100,1);
-    for(let i=0;i<7;i++)noise(t+.08+Math.random()*.6,.03,.025*p,'highpass',2500+Math.random()*3000,1);noise(t+.1,1.3,.06*p,'lowpass',140,.6,{wet:.5})},
-  /* zumbido eléctrico que va subiendo mientras se cargan los cristales (d = segundos) */
-  hum:(t,d)=>{d=d||.9;try{const g=AC.createGain(),f=AC.createBiquadFilter(),am=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain(),V=[l];
-      [[55,'sawtooth',0],[55.6,'square',0],[110.3,'sawtooth',-6]].forEach(z=>{const s=AC.createOscillator();s.type=z[1];s.detune.value=z[2];s.frequency.setValueAtTime(z[0],t);s.frequency.exponentialRampToValueAtTime(z[0]*4.2,t+d);s.connect(am);V.push(s)});
-      am.gain.value=.55;l.type='square';l.frequency.setValueAtTime(11,t);l.frequency.linearRampToValueAtTime(44,t+d);lg.gain.value=.45;l.connect(lg);lg.connect(am.gain);
-      f.type='bandpass';f.Q.value=1.8;f.frequency.setValueAtTime(260,t);f.frequency.exponentialRampToValueAtTime(2600,t+d);
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+d*.25);g.gain.exponentialRampToValueAtTime(.11,t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+.15);
-      am.connect(f);f.connect(g);out(g,.3);V.forEach(s=>{s.start(t);s.stop(t+d+.2)})}catch(e){}
-    for(let i=0;i<16;i++){const u=Math.pow(Math.random(),.55);noise(t+u*d,.02,.025+.05*u,'highpass',2500+4000*u,1.2)}
-    osc(t,38,d,'sine',.1,{to:64,a:d*.7,wet:.2})},
-  /* cada cristal que se enciende (i = cuál: va subiendo de tono) */
-  ting:(t,i)=>{const f=480*Math.pow(1.12,i||0);osc(t,f,.4,'triangle',.04,{wet:.6});osc(t,f*2.01,.18,'sine',.018,{wet:.6});noise(t,.05,.025,'highpass',7000,1)},
-  /* rugido grave (gruñido con varias voces ásperas, nada de chillido) */
-  roar:t=>{const D=1.55;[68,84,101,136].forEach((f0,i)=>{try{const s=AC.createOscillator(),w=AC.createWaveShaper(),f1=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();
-      s.type='sawtooth';s.frequency.setValueAtTime(f0*.8,t);s.frequency.linearRampToValueAtTime(f0*1.15,t+.35);s.frequency.linearRampToValueAtTime(f0,t+.9);s.frequency.exponentialRampToValueAtTime(f0*.62,t+D);
-      l.frequency.value=17+i*5;lg.gain.value=f0*.06;l.connect(lg);lg.connect(s.frequency);w.curve=kCurve();
-      f1.type='bandpass';f1.Q.value=2.2;f1.frequency.setValueAtTime(380+i*160,t);f1.frequency.linearRampToValueAtTime(900+i*220,t+.35);f1.frequency.exponentialRampToValueAtTime(300+i*90,t+D);
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.075,t+.22);g.gain.setValueAtTime(.075,t+.95);g.gain.exponentialRampToValueAtTime(.0001,t+D);
-      s.connect(w);w.connect(f1);f1.connect(g);out(g,.5);s.start(t);l.start(t);s.stop(t+D+.05);l.stop(t+D+.05)}catch(e){}});
-    noise(t,D*.9,.1,'bandpass',420,.8,{wet:.5});osc(t,44,D,'sine',.18,{to:30,a:.2,wet:.4})},
-  /* el disparo del aliento: golpe de aire y fuego que ruge y aletea mientras dura (d = segundos) */
-  blast:(t,d)=>{d=d||.9;noise(t,.35,.24,'lowpass',5000,.6,{wet:.3});
-    try{const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();s.buffer=NZ;s.loop=true;
-      f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(900,t);l.type='sawtooth';l.frequency.value=7;lg.gain.value=320;l.connect(lg);lg.connect(f.frequency);
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.06);g.gain.setValueAtTime(.18,t+d*.85);g.gain.exponentialRampToValueAtTime(.0001,t+d+.4);
-      s.connect(f);f.connect(g);out(g,.4);s.start(t,Math.random()*.5);l.start(t);s.stop(t+d+.45);l.stop(t+d+.45)}catch(e){}
-    noise(t,d+.3,.1,'lowpass',260,.8,{wet:.4});osc(t,36,d+.3,'sine',.2,{to:28,vib:5,wet:.3});
-    for(let i=0;i<18;i++)noise(t+Math.random()*d,.02,.04,'highpass',3500,1)},
-  /* la explosión donde pega */
-  explo:t=>{try{const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NZ;s.loop=true;f.type='lowpass';f.Q.value=.7;f.frequency.setValueAtTime(3200,t);f.frequency.exponentialRampToValueAtTime(180,t+1);env(g,t,.28,.006,1.1);s.connect(f);f.connect(g);out(g,.5);s.start(t,Math.random()*.5);s.stop(t+1.2)}catch(e){}
-    osc(t,48,1.1,'sine',.38,{to:20,wet:.5});for(let i=0;i<10;i++)noise(t+.05+Math.random()*.8,.025,.04,'highpass',3000,1)},
-  sizzle:t=>noise(t,1,.045,'highpass',5200,.6,{wet:.2}),
-  /* fuego que prende de golpe (fuerte): golpe de aire, rugido de llamas y crujido */
-  ignite:(t,p)=>{p=p||1;noise(t,.5,.3*p,'lowpass',4200,.5,{wet:.3});osc(t,52,.9,'sine',.34*p,{to:24,wet:.45});
-    try{const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NZ;s.loop=true;f.type='bandpass';f.Q.value=.6;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(1600,t+.25);f.frequency.exponentialRampToValueAtTime(500,t+1.4);
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.26*p,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);s.connect(f);f.connect(g);out(g,.4);s.start(t,Math.random()*.5);s.stop(t+1.6)}catch(e){}
-    for(let i=0;i<14;i++)noise(t+.05+Math.random()*1.1,.02,.05*p,'highpass',2800+Math.random()*3000,1)},
-  /* llamas que crepitan (d = segundos) */
-  crackle:(t,d)=>{d=d||1.5;noise(t,d,.06,'bandpass',700,.5,{wet:.3});for(let i=0;i<Math.round(d*26);i++)noise(t+Math.random()*d,.012+Math.random()*.02,.03+Math.random()*.05,'highpass',1800+Math.random()*5000,1)},
-  /* algo que vuela con fuego (los puntos) */
-  whoosh:(t,d)=>{d=d||.7;try{const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NZ;s.loop=true;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(2400,t+d*.7);f.frequency.exponentialRampToValueAtTime(900,t+d);
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+d*.6);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);out(g,.3);s.start(t,Math.random()*.5);s.stop(t+d+.05)}catch(e){}},
-  /* roca que truena y se raja (la entrada) */
-  rock:(t,p)=>{p=p||1;osc(t,70,.5,'sine',.22*p,{to:34,wet:.4});noise(t,.35,.12*p,'lowpass',600,.8,{wet:.3});for(let i=0;i<6;i++)noise(t+Math.random()*.25,.025,.07*p,'bandpass',900+Math.random()*1800,1.5)}};
+/* ===== sonidos: SOLO los archivos que mande el dueño (dic 2026: los hechos con código se quitaron porque sonaban mal).
+   Mientras no haya archivo para un nombre, ese momento va callado. Para poner uno: FXSND.<nombre>='snd/<archivo>.mp3'.
+   Nombres que piden los efectos: ignite, crackle, sizzle, whoosh, hum, roar, blast, explo, rock, ting, stomp. ===== */
 const KBUF={};
 /* archivos de sonido que mande el dueño (nombre → url); si hay uno, se usa en vez del sintetizado */
 var FXSND={};
-function kSnd(n,d,a){try{if(S.mute||!ac())return;const t=AC.currentTime+.02+(d||0)/1000,u=FXSND[n];
-  if(u){const b=KBUF[n];if(b&&b.duration){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=.5;s.connect(g);out(g,.2);s.start(t);return}
-    if(!b){KBUF[n]=1;fetch(u).then(r=>r.arrayBuffer()).then(x=>new Promise((ok,no)=>AC.decodeAudioData(x,ok,no))).then(x=>{KBUF[n]=x}).catch(()=>{})}}
-  KSND[n](t,a)}catch(e){}}
+function kSnd(n,d,a){try{const u=FXSND[n];if(!u||S.mute||!ac())return;const t=AC.currentTime+.02+(d||0)/1000,b=KBUF[n];
+  if(b&&b.duration){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=.5*(a>0?Math.min(1.5,a):1);s.connect(g);out(g,.2);s.start(t);return}
+  if(!b){KBUF[n]=1;fetch(u).then(r=>r.arrayBuffer()).then(x=>new Promise((ok,no)=>AC.decodeAudioData(x,ok,no))).then(x=>{KBUF[n]=x}).catch(()=>{})}}catch(e){}}
 
 /* ===== reloj y curvas ===== */
 const kNow=()=>{try{if(window.ENT&&ENT.now)return ENT.now()}catch(e){}return performance.now()};
@@ -5829,8 +5798,10 @@ let FXHOLD=null;
   setTimeout(()=>{const n0=document.querySelectorAll('body > .fly').length;fc.apply(window,a);const L=document.querySelectorAll('body > .fly');try{h.on&&h.on(L.length>n0?L[L.length-1]:null)}catch(e){}},h.ms)}}
 function fxHoldFly(ms,on){FXHOLD={ms,on}}
 /* lo mismo con el letrero de los puntos («¡+80 para…!»): sale cuando ya terminó el efecto, para que no lo tape */
-let FXHC=0;{const c0=cinta;cinta=function(){const h=FXHC,a=arguments;if(!h)return c0.apply(this,a);FXHC=0;setTimeout(()=>c0.apply(window,a),h)}}
-function fxHoldCinta(ms){FXHC=ms}
+/* fxHoldCinta(ms,cls): el siguiente letrero («¡+80 para…!», cinta en new.js) espera ms y sale con la clase cls (p. ej. fx-fire) */
+let FXHC=null;{const c0=cinta;cinta=function(){const h=FXHC,a=arguments;if(!h)return c0.apply(this,a);FXHC=null;
+  setTimeout(()=>{c0.apply(window,a);if(h.cls){const r=$('#rib');if(r)r.classList.add(h.cls)}},h.ms)}}
+function fxHoldCinta(ms,cls){FXHC={ms:ms||0,cls:cls||''}}
 /* estela que sigue a un elemento mientras se mueve (f(E,x,y,vx,vy,dt) suelta las partículas) */
 function fxTrail(E,el,f){let lx=null,ly=null;E.d((x,t,dt)=>{if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   if(lx!=null&&dt>0)f(E,cx,cy,(cx-lx)/dt,(cy-ly)/dt,dt);lx=cx;ly=cy;return true})}
@@ -5838,7 +5809,7 @@ function fxTrail(E,el,f){let lx=null,ly=null;E.d((x,t,dt)=>{if(!el||!el.isConnec
 const fxRect=el=>{try{return el.getBoundingClientRect()}catch(e){return{left:0,top:0,width:0,height:0,right:0,bottom:0}}};
 /* ¿modo ligero? */
 const fxLite=()=>{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
-window.__j.efx={snd:KSND,fx:kFx,beam:kBeam,quake:kQuake,lay:fxLay,stop:fxStop,files:FXSND,fly:(t,pts)=>flyChip($('#bv'),$('#ts'+t),'+'+pts,t?'gold':'teal',800,()=>{})};
+window.__j.efx={snd:kSnd,fx:kFx,beam:kBeam,quake:kQuake,lay:fxLay,stop:fxStop,files:FXSND,fly:(t,pts)=>flyChip($('#bv'),$('#ts'+t),'+'+pts,t?'gold':'teal',800,()=>{})};
 
 /* ===================== PAQUETES DE EFECTOS POR SET (dic 2026) =====================
    Cada set de temporada define aquí, EN UN SOLO LUGAR, sus efectos: FXP[fx] (fx = el de su set en TPSETS, tienda.js) con
@@ -5892,7 +5863,7 @@ FXP.lava=(()=>{
   function st(o){return new Promise(res=>{const t=o.t===1?1:0,bd=$('#board'),sc=$('#ts'+t),tm=$('#tm'+t);
     const tiles=R&&bd?R.rev.slice(0,R.n).map((v,i)=>v?tile(i):null).filter(e=>e&&e.offsetWidth>0):[];
     if(o.lite||!bd){const F=fxLay('pw-lava'),v=kP(F,'width:100%;height:100%;background:radial-gradient(circle at 50% 55%,rgba(255,150,60,.35),rgba(255,70,10,.2) 55%,rgba(120,20,0,.05))');
-      kA(v,[{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1700});kSnd('ignite',0,.7);
+      kA(v,[{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1700});kSnd('ignite',0,.7);fxHoldCinta(0,'fx-fire');
       tiles.forEach(e=>kA(e,[{filter:'none'},{filter:'sepia(1) saturate(5) hue-rotate(-25deg) brightness(1.3)',offset:.25},{filter:'sepia(1) saturate(5) hue-rotate(-25deg) brightness(1.3)',offset:.6},{filter:'none'}],{duration:1700,fill:'none'}));
       setTimeout(()=>{fxDone(F);res()},1800);return}
     const F=fxLay('pw-lava'),E=kFx(F),END=4500,t0=kNow(),br=fxRect(bd),bc=[br.left+br.width/2,br.top+br.height/2],sid=(Date.now()%1e6).toString(36);
@@ -5903,7 +5874,7 @@ FXP.lava=(()=>{
       return{el,w,h,f,M,ov,dp:f.querySelector('feDisplacementMap'),ca:f.querySelector('[result=a]'),cb:f.querySelector('[result=b]'),co:f.querySelector('feComposite:not([result])'),P:[...ov.querySelectorAll('path')],dt:kR(0,140)}});
     const undo=fxUndo(()=>T.forEach(z=>{z.el.style.filter='';z.el.style.zIndex='';z.ov.remove();z.f.remove()}));
     /* los puntos: esperan a que la ficha ya esté ardiendo y vuelan con estela de fuego */
-    let chip=null,lp=null,landed=0;fxHoldFly(1350,el=>{chip=el;if(el)el.classList.add('fx-fire');kSnd('whoosh',0,.8)});fxHoldCinta(3600);
+    let chip=null,lp=null,landed=0;fxHoldFly(1350,el=>{chip=el;if(el)el.classList.add('fx-fire');kSnd('whoosh',0,.8)});fxHoldCinta(3600,'fx-fire');
     E.d((x,tt,dt)=>{const a=tt-t0;if(a>END){undo();return false}
       const heat=sm(kC(a/650,0,1))*(1-sm(kC((a-2500)/1100,0,1))),chr=.8*sm(kC((a-2300)/500,0,1))*(1-sm(kC((a-3200)/1000,0,1))),
         melt=ezio(kC((a-450)/1500,0,1))*(1-ezio(kC((a-2350)/1150,0,1))),crk=kC((a-100)/600,0,1),cool=kC((a-2400)/1200,0,1),gone=kC((a-3500)/600,0,1),
@@ -5931,26 +5902,31 @@ FXP.lava=(()=>{
       return true});
     setTimeout(()=>{undo();fxDone(F);res()},END+80)})}
 
-  /* ===== PODER «MVP»: aliento de lava súper épico que entra desde fuera de la pantalla y pega en su tarjeta ===== */
+  /* ===== PODER «MVP»: aliento de lava súper épico que SALE del icono del MVP hacia arriba (dic 2026: antes entraba) =====
+     Carga en su icono (se calienta, brillo que crece y partículas que se le juntan) → rugido → el aliento sale de su icono
+     hacia arriba y se va por la orilla de arriba → explosión de salida, luz naranja, temblor, brasas que caen de arriba y
+     su tarjeta se queda brillando. Ligero: solo su tarjeta se calienta y brilla, con un pulso naranja (sin rayo). */
   function mv(o){return new Promise(res=>{const lite=!!o.lite,pl=o.el,av=pl&&(pl.querySelector('.sh-av')||pl);if(!av){res();return}
-    const W=innerWidth,H=innerHeight,tgt=()=>{const r=fxRect(av);return[r.left+r.width/2,r.top+r.height/2,r.width]},T0=tgt(),fromL=T0[0]>W*.5,shk=[$('#shw')].filter(Boolean);
-    /* de dónde entra: muy afuera de la orilla (arriba del lado contrario) y el punto donde cruza la orilla (ahí se carga) */
-    const M0=[fromL?-W*.2:W*1.2,H*.06],ex=fromL?W*.012:W*.988,uu=(ex-M0[0])/(T0[0]-M0[0]),M=[ex,M0[1]+(T0[1]-M0[1])*uu];
-    const F=fxLay('pw-lava fx-top'),END=lite?2300:4700;setTimeout(()=>{fxDone(F);res()},END);
-    const glow=()=>{av.classList.add('fx-mvl');kA(pl,[{filter:'brightness(3) sepia(.8) saturate(3)',transform:'translate(0,0)'},{filter:'brightness(1.6) sepia(.4)',transform:'translate(-10px,6px)',offset:.15},{transform:'translate(8px,-5px)',offset:.3},{transform:'translate(-4px,3px)',offset:.45},{filter:'none',transform:'none'}],{duration:900,fill:'none'})};
-    if(lite){kSnd('ignite',0,.8);setTimeout(()=>{if(!F.isConnected)return;kBeamLite(F,M0[0],M0[1],T0[0],T0[1],1300,H)},250);setTimeout(()=>{if(F.isConnected)glow()},520);return}
+    const W=innerWidth,H=innerHeight,tgt=()=>{const r=fxRect(av);return[r.left+r.width/2,r.top+r.height/2,r.width]},T0=tgt(),sd=T0[0]<W*.5?-1:1,shk=[$('#shw')].filter(Boolean);
+    /* a dónde va: muy arriba, afuera de la pantalla, un poco hacia su lado */
+    const TG=[T0[0]+sd*H*.32,-H*.35];
+    const F=fxLay('pw-lava fx-top'),END=lite?1800:4700;setTimeout(()=>{fxDone(F);res()},END);
+    const glow=()=>{av.classList.add('fx-mvl')},heat=(ms)=>kA(av,[{filter:'none'},{filter:'brightness(1.5) sepia(.6) saturate(2.2)',offset:.7},{filter:'brightness(2.4) sepia(.8) saturate(3)'}],{duration:ms,fill:'none'});
+    if(lite){heat(700);setTimeout(()=>{if(!F.isConnected)return;glow();const r=T0[2]*1.6,f=kP(F,`left:${T0[0]-r}px;top:${T0[1]-r}px;width:${r*2}px;height:${r*2}px;border-radius:50%;background:radial-gradient(circle,rgba(255,224,138,.9),rgba(255,120,30,.55) 40%,rgba(255,80,0,0) 70%)`);
+      kA(f,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(1.25)'}],{duration:900})},650);return}
     const E=kFx(F),t0=kNow(),vg=kP(F,`width:${W}px;height:${H}px;background:radial-gradient(circle at ${T0[0]|0}px ${T0[1]|0}px,rgba(8,2,10,0) ${T0[2]*.75|0}px,rgba(8,2,10,.45) ${T0[2]*1.6|0}px,rgba(8,2,10,.66) ${W*.55|0}px)`);F.insertBefore(vg,F.firstChild);
     kA(vg,[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.62},{opacity:0}],{duration:END});
-    /* carga: brillo en la orilla que crece y partículas que se juntan ahí */
-    kSnd('hum',0,1.25);
-    E.d((x,t,dt)=>{const u=(t-t0)/1350;if(u>=1)return false;const r=H*(.07+.3*u*u)*(1+.08*Math.sin(t*.05)),gi=kSpr('glow');x.globalCompositeOperation='lighter';x.globalAlpha=.6+.4*u;x.drawImage(gi,M[0]-r,M[1]-r,r*2,r*2);x.globalAlpha=.35*u;x.drawImage(gi,M[0]-r*2.2,M[1]-r*2.2,r*4.4,r*4.4);
-      E.bl=Math.max(E.bl,.35*u);E.lc=M;
-      for(let n=Math.floor(dt*(40+220*u*u)+Math.random());n>0;n--){const a=kR(fromL?-1.3:Math.PI-1.3,fromL?1.3:Math.PI+1.3),rr=H*kR(.18,.55),x0=M[0]+Math.cos(a)*rr,y0=M[1]+Math.sin(a)*rr;
-        E.p({x0,y0,x:x0,y:y0,hm:()=>M,sw:kR(-.4,.4)*rr,life:kR(420,720),s:kR(2.5,5.5),a:1,fi:.2,fo:.3,tr:.04,col:'#ffe2a0',spr:'spark'})}return true});
+    /* carga: su icono se calienta, brillo que crece en él y partículas que se le juntan */
+    kSnd('hum',0,1.25);heat(1350);
+    E.d((x,t,dt)=>{const u=(t-t0)/1350;if(u>=1)return false;const q=tgt(),r=q[2]*(.5+.9*u*u)*(1+.08*Math.sin(t*.05)),gi=kSpr('glow');x.globalCompositeOperation='lighter';x.globalAlpha=.45+.5*u;x.drawImage(gi,q[0]-r,q[1]-r,r*2,r*2);x.globalAlpha=.3*u;x.drawImage(gi,q[0]-r*2.2,q[1]-r*2.2,r*4.4,r*4.4);
+      E.bl=Math.max(E.bl,.3*u);E.lc=[q[0],q[1]];
+      for(let n=Math.floor(dt*(40+200*u*u)+Math.random());n>0;n--){const a=kR(0,Math.PI*2),rr=q[2]*kR(1.2,3),x0=q[0]+Math.cos(a)*rr,y0=q[1]+Math.sin(a)*rr;
+        E.p({x0,y0,x:x0,y:y0,hm:()=>{const z=tgt();return[z[0],z[1]]},sw:kR(-.4,.4)*rr,life:kR(420,720),s:kR(2.5,5.5),a:1,fi:.2,fo:.3,tr:.04,col:'#ffe2a0',spr:'spark'})}return true});
     const Tm=(ms,f)=>setTimeout(()=>{if(F.isConnected)try{f()}catch(e){}},ms);
-    Tm(1050,()=>{kSnd('roar');kQuake(shk,5,520)});
-    Tm(1350,()=>{kSnd('blast',0,1.3);kQuake(shk,17,1300,2.3,1,shk);
-      kBeam(E,()=>M0,()=>{const q=tgt();return[q[0],q[1]]},1300,H*.09,{hit:(hx,hy)=>{kBoom(E,hx,hy,T0[2]*.55);glow()},end:()=>{kEmbers(E,110,0,1900);E.flash(T0[0],T0[1],.5,900)}})});
+    Tm(1050,()=>{kSnd('roar');kQuake(shk,5,520);kA(pl,[{transform:'none'},{transform:'translateY(6px) scale(1.04,.96)',offset:.5},{transform:'none'}],{duration:300,fill:'none'})});
+    Tm(1350,()=>{kSnd('blast',0,1.3);kQuake(shk,17,1300,2.3,1,shk);glow();
+      kBoom(E,T0[0],T0[1],T0[2]*.45);
+      kBeam(E,()=>{const q=tgt();return[q[0],q[1]-q[2]*.15]},()=>TG,1500,H*.09,{end:()=>{kEmbers(E,120,0,1900);E.flash(T0[0],T0[1],.5,900)}})});
     /* brasas que suben de su tarjeta mientras brilla */
     Tm(1700,()=>E.d((x,t,dt)=>{if(t-t0>END-300)return false;const q=tgt();for(let n=Math.floor(dt*26+Math.random());n>0;n--)E.p({x:q[0]+kR(-.5,.5)*q[2],y:q[1]+kR(-.3,.5)*q[2],vx:kR(-20,20),vy:-kR(40,110),g:-20,life:kR(800,1500),s:kR(2,4),a:1,fl:1,ph:kR(0,6),spr:'glow',tr:.04,col:'#ff9a30'});return true}))})}
 

@@ -277,8 +277,8 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 @keyframes ausKai{0%,70%{box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75)}72%{box-shadow:0 0 0 4px #e9d5ff,0 0 26px #a855f7,0 0 46px #a855f7}76%{box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75)}79%{box-shadow:0 0 0 4px #fff,0 0 30px #c084fc,0 0 50px #7c3aed}}
 .aus-kaiju::before{content:'';position:absolute;top:-7px;right:-7px;bottom:-7px;left:-7px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(#ff6b1a 0 8deg,#2a1033 8deg 20deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);animation:kaiSpin 7s linear infinite}
 @keyframes kaiSpin{to{transform:rotate(-1turn)}}
-/* la cabeza del kaiju «Lava» (img/kaiju/lava_head.webp) se asoma por detrás, arriba a la derecha, y cada 6 s ruge */
-.aus-kaiju::after{content:'';position:absolute;right:-20%;top:-24%;width:50%;height:50%;z-index:-1;pointer-events:none;background:url(img/kaiju/lava_head.webp) center/contain no-repeat;transform-origin:20% 90%;filter:drop-shadow(0 0 4px rgba(255,107,26,.7));animation:ausKaiH 6s ease-in-out infinite}
+/* insignia del aura del kaiju «Lava»: un cristal de ámbar (img/kaiju/lava_cristal.svg; dic 2026, antes era su cabeza y repetía la cara del icono) se asoma arriba a la derecha y cada 6 s salta */
+.aus-kaiju::after{content:'';position:absolute;right:-20%;top:-24%;width:50%;height:50%;z-index:-1;pointer-events:none;background:url(img/kaiju/lava_cristal.svg) center/contain no-repeat;transform-origin:50% 90%;filter:drop-shadow(0 0 5px rgba(255,160,40,.9));animation:ausKaiH 6s ease-in-out infinite}
 @keyframes ausKaiH{0%,66%,100%{transform:translateY(0)}33%{transform:translateY(-4%)}70%{transform:rotate(-12deg) scale(1.14)}86%{transform:rotate(-9deg) scale(1.1)}}
 .prof-av.aus-kaiju::after,.vs-av.aus-kaiju::after{right:-24%;top:-22%;width:54%;height:54%}
 .prof-dot.aus-kaiju::after{display:none}

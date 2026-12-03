@@ -486,6 +486,7 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 #shw .sh-pl b{display:block;font:400 30px 'Lilita One',Rubik,sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #shw .sh-pl span{display:block;font:800 14px Rubik,sans-serif;min-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #shw .sh-pl small{display:block;font:800 13px Rubik,sans-serif;margin-top:2px}
+#shw .sh-pl .sh-why{display:block;font:800 14px Rubik,sans-serif;font-style:normal;color:#ffd23f;margin-top:5px;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 #shw .sh-hl{position:absolute;left:140px;top:70px;width:1000px;height:570px;border-radius:30px;background:linear-gradient(165deg,#3a1a50,#24102f);border:3px solid var(--hc);box-shadow:0 0 40px -6px var(--hc);overflow:hidden;opacity:0;box-sizing:border-box}
 #shw .sh-hl .sh-k{position:absolute;left:30px;top:24px;font:800 14px Rubik,sans-serif;letter-spacing:.14em;color:#c8a8d6}
 #shw .sh-hl .sh-k i{font-style:normal;color:var(--hc)}
@@ -534,3 +535,10 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .fx-mvl{animation:fxMvl 1.4s ease-in-out infinite}
 @keyframes fxMvl{0%,100%{filter:drop-shadow(0 0 10px #ff8a1a) drop-shadow(0 0 26px rgba(255,90,10,.75))}50%{filter:drop-shadow(0 0 18px #ffc060) drop-shadow(0 0 44px rgba(255,90,10,.95))}}
 .lite .fx-mvl{animation:none;filter:drop-shadow(0 0 12px #ff8a1a)}
+/* el letrero del robo cuando trae el poder de Lava (fxHoldCinta(…,'fx-fire') en j_fxp.js): franjas de brasa y letras de fuego */
+.rib.fx-fire{background:repeating-linear-gradient(-45deg,#5a1206 0 26px,#4a0e05 26px 52px);border-color:#ff8a1a;box-shadow:0 0 0 4px rgba(255,120,30,.55),0 0 46px rgba(255,90,20,.65),0 18px 40px rgba(0,0,0,.5)}
+.rib.fx-fire b{color:#fff1c2;text-shadow:0 0 6px #ffd23f,0 0 16px #ff8a1a,0 0 34px #ff4a10,0 4px 0 #7a1a05;animation:fxRibF .5s ease-in-out infinite alternate}
+.rib.fx-fire small{color:#ffd9a8}
+@keyframes fxRibF{to{text-shadow:0 0 9px #ffe58a,0 0 24px #ff9a2a,0 0 46px #ff5a10,0 4px 0 #7a1a05}}
+.lite .rib.fx-fire b{animation:none}
+

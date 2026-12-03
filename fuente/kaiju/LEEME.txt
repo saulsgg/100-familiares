@@ -87,8 +87,8 @@ referencia que hace el dueño en Gemini, se calca a vector y se lleva al estilo 
    - PISOTONES PESADOS: tiembla toda la pantalla, cae polvo de arriba y en el suelo quedan grietas anchas que brillan y
      se van apagando.
    - SONIDO PROPIO (nada de películas): carga, rugido, disparo, pisotón y golpe. Volumen moderado y se calla con el modo
-     silencio del juego. Mientras no haya archivos, se sintetizan (KSND en j_kai.js); los del dueño van en KAI.<kj>.snd
-     ({nombre: url}) y se usan en lugar del sintetizado.
+     silencio del juego. Dic 2026: los sintetizados con código se QUITARON (sonaban mal); solo suenan los archivos que
+     mande el dueño (de Pixabay), en FXSND de j_fx.js ({nombre: url}). Sin archivo, ese momento va callado.
    - TELES VIEJAS Y MODO LIGERO: versión simple (silueta quieta, rayo de CSS, sin temblor ni partículas).
    Cómo está hecho en j_kai.js (para copiarlo a otro kaiju):
    - kHead(): tres canvas: la silueta (las piezas pintadas de oscuro, cuello que se desvanece y desenfoque que baja al
@@ -101,8 +101,8 @@ referencia que hace el dueño en Gemini, se calca a vector y se lleva al estilo 
      kQuake() tiembla todo junto y pone el desenfoque. Todo va con kNow() para que «Atemporal» lo pueda congelar.
    Hoy el motor está en fuente/juego/j_fx.js (sin kHead, kFog ni kStomp) y los efectos de cada set en j_fxp.js.
    - Para grabar el video de muestra: el entorno de las pruebas pinta muy lento (sin tarjeta de video), así que se graba
-     en cámara lenta (el tiempo de la página al 20 %) y luego se acelera con ffmpeg; el sonido se arma aparte con los
-     mismos sonidos de KSND en el momento en que sonaron. Con los servidores de prueba prendidos:
+     en cámara lenta (el tiempo de la página al 20 %) y luego se acelera con ffmpeg (sin sonido). Con los servidores de
+     prueba prendidos:
      python3 demo/grabar.py   y luego   python3 demo/armar.py   (deja /tmp/kaiju_demo/demo.mp4; DEMO=otra/carpeta
      para cambiarla). grabar.py juega una partida de verdad (entrada, robo grande, final con MVP) y llama a
      __j.fxp.lava para lo demás; para otro set, cambiar el perfil de quien lo trae y __j.fxp.<fx>.

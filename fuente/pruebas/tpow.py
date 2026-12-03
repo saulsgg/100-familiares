@@ -25,13 +25,13 @@ PROF={'Ana':{'wel':1,'coin':0,'c':{},'ach':{},'own':{},'eq':{}},
 FX="""window.__pwc=[];(()=>{const rec=m=>o=>{__pwc.push([m,o.p.name,o.t,o.pts||0,performance.now(),!!(o.el&&o.el.closest&&o.el.closest('#shw'))]);return m==='st'||m==='pf'?null:new Promise(r=>setTimeout(r,1500))};
   const P={};['st','mv','cl','pf','rm'].forEach(m=>P[m]=rec(m));__j.pow.fx={lava:P,tst:P};
   const W=__j.pow.pwr;W.t_pf={id:'t_pf',m:'pf',fx:'tst',r:2};W.t_rm={id:'t_rm',m:'rm',fx:'tst',r:3}})()"""
-LIST="(()=>{const R=__j.R,L=['Perro','Gato','Pájaro','Tortuga','Pez','Hámster','Iguana','Ratón'];for(let i=0;i<R.n;i++)R.q.a[i]=[L[i%L.length],[70,10,8,5,3,2,1,1][i],[]]})()"
+LIST="(()=>{const R=__j.R,L=['Perro','Gato','Pájaro','Tortuga','Pez','Hámster','Iguana','Ratón'];for(let i=0;i<R.n;i++)R.q.a[i]=[L[i%L.length],[95,8,6,5,3,2,1,1][i],[]]})()"
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(**CHROME,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
         errs=[]
         g=await (await b.new_context(viewport={'width':1280,'height':720})).new_page(); g.on('pageerror',lambda e:errs.append('tele '+str(e)))
-        await g.add_init_script("localStorage.setItem('j-robo',JSON.stringify([0,0,0,0,0,0,0,0,0,0]))")
+        await g.add_init_script("localStorage.setItem('j-robo2',JSON.stringify([0,0,0,0,0,0,0,0,0,0]))")
         await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000); await g.evaluate('__j.CFG.flash=0'); link=await g.text_content('#qrlink')
         await g.dispatch_event('body','pointerdown')
         await g.click('.j-tabs [data-tab="aj"]'); await g.click('.j-cfg[data-k="wheel"] [data-v="0"]'); await g.click('.j-cfg[data-k="secs"] [data-v="30"]'); await g.click('.j-cfg[data-k="rounds"] [data-v="3"]'); await g.click('.j-tabs [data-tab="eq"]')
@@ -137,11 +137,11 @@ async def main():
         await until(g,'__j.R.rev[0]',12000); await g.wait_for_timeout(800)
         for k in range(3):
             await until(g,'__j.R.phase==="play"&&!__j.R.grace&&!document.querySelector("#say").classList.contains("grace")',12000); await g.wait_for_timeout(400); await g.click('#ctl [data-a="x"]'); await g.wait_for_timeout(1200)
-        await until(g,'__j.R.phase==="steal"',12000)
+        await until(g,'__j.R.phase==="steal"',12000); await g.evaluate('__j.G.sc=[10,0]')   # robo grande = iban perdiendo
         await until(B,OPEN,20000); await B.click('#aski'); await B.keyboard.type('Tortuga',delay=20); await B.keyboard.press('Enter')
         await until(g,'__j.R.phase==="done"',15000); await g.wait_for_timeout(500)
         c=json.loads(await g.evaluate('JSON.stringify(__pwc)'))
-        ok([x[:4] for x in c]==[['st','Beto',1,75*m]],'robo grande: sale el poder de Beto, con los puntos (%s)'%[x[:4] for x in c])
+        ok([x[:4] for x in c]==[['st','Beto',1,100*m]],'robo grande: sale el poder de Beto, con los puntos (%s)'%[x[:4] for x in c])
         await g.evaluate('window.__onBigSteal({t:1,pts:500,uid:%s})'%json.dumps(U['Beto']))
         ok(len(await g.evaluate('__pwc'))==1,'como mucho uno durante el juego')
         await g.wait_for_timeout(2200); await g.click('#ctl [data-a=end]')

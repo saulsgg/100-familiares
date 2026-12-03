@@ -3,7 +3,7 @@
    solo va en su icono). Todo es puro efecto que le pasa DE VERDAD al tablero y a las tarjetas (la ficha misma se
    calienta, se deforma y gotea…), no rayas dibujadas encima.
    Aquí va lo que comparten todos los paquetes de efectos (FXP en j_fxp.js): un canvas de toda la pantalla con
-   partículas (kFx), la luz que ilumina la pantalla, el temblor (kQuake), los sonidos (KSND/kSnd), el rayo en capas
+   partículas (kFx), la luz que ilumina la pantalla, el temblor (kQuake), los sonidos (kSnd: solo archivos del dueño en FXSND), el rayo en capas
    (kBeam), la explosión (kBoom), brasas (kEmbers), ondas (kRing), filtros SVG para deformar elementos de verdad (fxFilt),
    la estela de los puntos que vuelan (fxHoldFly) y las capas de los poderes (fxLay/fxStop).
    El reloj sale de kNow(): en una entrada usa el de ENT, así «Atemporal» lo puede congelar. */
@@ -22,62 +22,15 @@ function kQuake(sh,amp,dur,bl,lit,fl){sh=sh.filter(Boolean);fl=(fl||[]).filter(B
   sh.forEach(e=>{if(!e.animate)return;try{const a=e.animate(fl.indexOf(e)>=0&&hf?KF:K,{duration:dur,easing:'linear'});if(rg&&window.ENT&&ENT.reg)ENT.reg(a)}catch(x){}})}
 
 
-/* ===== sonidos (hechos con el sintetizador de la tele; si el dueño manda archivos, se usan esos) ===== */
-let KCU=null;const kCurve=()=>{if(!KCU){KCU=new Float32Array(512);for(let i=0;i<512;i++)KCU[i]=Math.tanh(2.6*(i/511*2-1))}return KCU};
-const KSND={
-  /* pisotón pesado (p = fuerza): golpe grave, retumbo y piedritas */
-  stomp:(t,p)=>{p=p||1;osc(t,58,1.1,'sine',.42*p,{to:22,tt:.9,wet:.4});osc(t,112,.22,'triangle',.14*p,{to:40,wet:.2});noise(t,.55,.2*p,'lowpass',230,.9,{wet:.4});noise(t,.05,.06*p,'bandpass',1100,1);
-    for(let i=0;i<7;i++)noise(t+.08+Math.random()*.6,.03,.025*p,'highpass',2500+Math.random()*3000,1);noise(t+.1,1.3,.06*p,'lowpass',140,.6,{wet:.5})},
-  /* zumbido eléctrico que va subiendo mientras se cargan los cristales (d = segundos) */
-  hum:(t,d)=>{d=d||.9;try{const g=AC.createGain(),f=AC.createBiquadFilter(),am=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain(),V=[l];
-      [[55,'sawtooth',0],[55.6,'square',0],[110.3,'sawtooth',-6]].forEach(z=>{const s=AC.createOscillator();s.type=z[1];s.detune.value=z[2];s.frequency.setValueAtTime(z[0],t);s.frequency.exponentialRampToValueAtTime(z[0]*4.2,t+d);s.connect(am);V.push(s)});
-      am.gain.value=.55;l.type='square';l.frequency.setValueAtTime(11,t);l.frequency.linearRampToValueAtTime(44,t+d);lg.gain.value=.45;l.connect(lg);lg.connect(am.gain);
-      f.type='bandpass';f.Q.value=1.8;f.frequency.setValueAtTime(260,t);f.frequency.exponentialRampToValueAtTime(2600,t+d);
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+d*.25);g.gain.exponentialRampToValueAtTime(.11,t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+.15);
-      am.connect(f);f.connect(g);out(g,.3);V.forEach(s=>{s.start(t);s.stop(t+d+.2)})}catch(e){}
-    for(let i=0;i<16;i++){const u=Math.pow(Math.random(),.55);noise(t+u*d,.02,.025+.05*u,'highpass',2500+4000*u,1.2)}
-    osc(t,38,d,'sine',.1,{to:64,a:d*.7,wet:.2})},
-  /* cada cristal que se enciende (i = cuál: va subiendo de tono) */
-  ting:(t,i)=>{const f=480*Math.pow(1.12,i||0);osc(t,f,.4,'triangle',.04,{wet:.6});osc(t,f*2.01,.18,'sine',.018,{wet:.6});noise(t,.05,.025,'highpass',7000,1)},
-  /* rugido grave (gruñido con varias voces ásperas, nada de chillido) */
-  roar:t=>{const D=1.55;[68,84,101,136].forEach((f0,i)=>{try{const s=AC.createOscillator(),w=AC.createWaveShaper(),f1=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();
-      s.type='sawtooth';s.frequency.setValueAtTime(f0*.8,t);s.frequency.linearRampToValueAtTime(f0*1.15,t+.35);s.frequency.linearRampToValueAtTime(f0,t+.9);s.frequency.exponentialRampToValueAtTime(f0*.62,t+D);
-      l.frequency.value=17+i*5;lg.gain.value=f0*.06;l.connect(lg);lg.connect(s.frequency);w.curve=kCurve();
-      f1.type='bandpass';f1.Q.value=2.2;f1.frequency.setValueAtTime(380+i*160,t);f1.frequency.linearRampToValueAtTime(900+i*220,t+.35);f1.frequency.exponentialRampToValueAtTime(300+i*90,t+D);
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.075,t+.22);g.gain.setValueAtTime(.075,t+.95);g.gain.exponentialRampToValueAtTime(.0001,t+D);
-      s.connect(w);w.connect(f1);f1.connect(g);out(g,.5);s.start(t);l.start(t);s.stop(t+D+.05);l.stop(t+D+.05)}catch(e){}});
-    noise(t,D*.9,.1,'bandpass',420,.8,{wet:.5});osc(t,44,D,'sine',.18,{to:30,a:.2,wet:.4})},
-  /* el disparo del aliento: golpe de aire y fuego que ruge y aletea mientras dura (d = segundos) */
-  blast:(t,d)=>{d=d||.9;noise(t,.35,.24,'lowpass',5000,.6,{wet:.3});
-    try{const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();s.buffer=NZ;s.loop=true;
-      f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(900,t);l.type='sawtooth';l.frequency.value=7;lg.gain.value=320;l.connect(lg);lg.connect(f.frequency);
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.06);g.gain.setValueAtTime(.18,t+d*.85);g.gain.exponentialRampToValueAtTime(.0001,t+d+.4);
-      s.connect(f);f.connect(g);out(g,.4);s.start(t,Math.random()*.5);l.start(t);s.stop(t+d+.45);l.stop(t+d+.45)}catch(e){}
-    noise(t,d+.3,.1,'lowpass',260,.8,{wet:.4});osc(t,36,d+.3,'sine',.2,{to:28,vib:5,wet:.3});
-    for(let i=0;i<18;i++)noise(t+Math.random()*d,.02,.04,'highpass',3500,1)},
-  /* la explosión donde pega */
-  explo:t=>{try{const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NZ;s.loop=true;f.type='lowpass';f.Q.value=.7;f.frequency.setValueAtTime(3200,t);f.frequency.exponentialRampToValueAtTime(180,t+1);env(g,t,.28,.006,1.1);s.connect(f);f.connect(g);out(g,.5);s.start(t,Math.random()*.5);s.stop(t+1.2)}catch(e){}
-    osc(t,48,1.1,'sine',.38,{to:20,wet:.5});for(let i=0;i<10;i++)noise(t+.05+Math.random()*.8,.025,.04,'highpass',3000,1)},
-  sizzle:t=>noise(t,1,.045,'highpass',5200,.6,{wet:.2}),
-  /* fuego que prende de golpe (fuerte): golpe de aire, rugido de llamas y crujido */
-  ignite:(t,p)=>{p=p||1;noise(t,.5,.3*p,'lowpass',4200,.5,{wet:.3});osc(t,52,.9,'sine',.34*p,{to:24,wet:.45});
-    try{const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NZ;s.loop=true;f.type='bandpass';f.Q.value=.6;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(1600,t+.25);f.frequency.exponentialRampToValueAtTime(500,t+1.4);
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.26*p,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);s.connect(f);f.connect(g);out(g,.4);s.start(t,Math.random()*.5);s.stop(t+1.6)}catch(e){}
-    for(let i=0;i<14;i++)noise(t+.05+Math.random()*1.1,.02,.05*p,'highpass',2800+Math.random()*3000,1)},
-  /* llamas que crepitan (d = segundos) */
-  crackle:(t,d)=>{d=d||1.5;noise(t,d,.06,'bandpass',700,.5,{wet:.3});for(let i=0;i<Math.round(d*26);i++)noise(t+Math.random()*d,.012+Math.random()*.02,.03+Math.random()*.05,'highpass',1800+Math.random()*5000,1)},
-  /* algo que vuela con fuego (los puntos) */
-  whoosh:(t,d)=>{d=d||.7;try{const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NZ;s.loop=true;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(2400,t+d*.7);f.frequency.exponentialRampToValueAtTime(900,t+d);
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+d*.6);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);out(g,.3);s.start(t,Math.random()*.5);s.stop(t+d+.05)}catch(e){}},
-  /* roca que truena y se raja (la entrada) */
-  rock:(t,p)=>{p=p||1;osc(t,70,.5,'sine',.22*p,{to:34,wet:.4});noise(t,.35,.12*p,'lowpass',600,.8,{wet:.3});for(let i=0;i<6;i++)noise(t+Math.random()*.25,.025,.07*p,'bandpass',900+Math.random()*1800,1.5)}};
+/* ===== sonidos: SOLO los archivos que mande el dueño (dic 2026: los hechos con código se quitaron porque sonaban mal).
+   Mientras no haya archivo para un nombre, ese momento va callado. Para poner uno: FXSND.<nombre>='snd/<archivo>.mp3'.
+   Nombres que piden los efectos: ignite, crackle, sizzle, whoosh, hum, roar, blast, explo, rock, ting, stomp. ===== */
 const KBUF={};
 /* archivos de sonido que mande el dueño (nombre → url); si hay uno, se usa en vez del sintetizado */
 var FXSND={};
-function kSnd(n,d,a){try{if(S.mute||!ac())return;const t=AC.currentTime+.02+(d||0)/1000,u=FXSND[n];
-  if(u){const b=KBUF[n];if(b&&b.duration){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=.5;s.connect(g);out(g,.2);s.start(t);return}
-    if(!b){KBUF[n]=1;fetch(u).then(r=>r.arrayBuffer()).then(x=>new Promise((ok,no)=>AC.decodeAudioData(x,ok,no))).then(x=>{KBUF[n]=x}).catch(()=>{})}}
-  KSND[n](t,a)}catch(e){}}
+function kSnd(n,d,a){try{const u=FXSND[n];if(!u||S.mute||!ac())return;const t=AC.currentTime+.02+(d||0)/1000,b=KBUF[n];
+  if(b&&b.duration){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=.5*(a>0?Math.min(1.5,a):1);s.connect(g);out(g,.2);s.start(t);return}
+  if(!b){KBUF[n]=1;fetch(u).then(r=>r.arrayBuffer()).then(x=>new Promise((ok,no)=>AC.decodeAudioData(x,ok,no))).then(x=>{KBUF[n]=x}).catch(()=>{})}}catch(e){}}
 
 /* ===== reloj y curvas ===== */
 const kNow=()=>{try{if(window.ENT&&ENT.now)return ENT.now()}catch(e){}return performance.now()};
@@ -210,8 +163,10 @@ let FXHOLD=null;
   setTimeout(()=>{const n0=document.querySelectorAll('body > .fly').length;fc.apply(window,a);const L=document.querySelectorAll('body > .fly');try{h.on&&h.on(L.length>n0?L[L.length-1]:null)}catch(e){}},h.ms)}}
 function fxHoldFly(ms,on){FXHOLD={ms,on}}
 /* lo mismo con el letrero de los puntos («¡+80 para…!»): sale cuando ya terminó el efecto, para que no lo tape */
-let FXHC=0;{const c0=cinta;cinta=function(){const h=FXHC,a=arguments;if(!h)return c0.apply(this,a);FXHC=0;setTimeout(()=>c0.apply(window,a),h)}}
-function fxHoldCinta(ms){FXHC=ms}
+/* fxHoldCinta(ms,cls): el siguiente letrero («¡+80 para…!», cinta en new.js) espera ms y sale con la clase cls (p. ej. fx-fire) */
+let FXHC=null;{const c0=cinta;cinta=function(){const h=FXHC,a=arguments;if(!h)return c0.apply(this,a);FXHC=null;
+  setTimeout(()=>{c0.apply(window,a);if(h.cls){const r=$('#rib');if(r)r.classList.add(h.cls)}},h.ms)}}
+function fxHoldCinta(ms,cls){FXHC={ms:ms||0,cls:cls||''}}
 /* estela que sigue a un elemento mientras se mueve (f(E,x,y,vx,vy,dt) suelta las partículas) */
 function fxTrail(E,el,f){let lx=null,ly=null;E.d((x,t,dt)=>{if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   if(lx!=null&&dt>0)f(E,cx,cy,(cx-lx)/dt,(cy-ly)/dt,dt);lx=cx;ly=cy;return true})}
@@ -219,4 +174,4 @@ function fxTrail(E,el,f){let lx=null,ly=null;E.d((x,t,dt)=>{if(!el||!el.isConnec
 const fxRect=el=>{try{return el.getBoundingClientRect()}catch(e){return{left:0,top:0,width:0,height:0,right:0,bottom:0}}};
 /* ¿modo ligero? */
 const fxLite=()=>{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
-window.__j.efx={snd:KSND,fx:kFx,beam:kBeam,quake:kQuake,lay:fxLay,stop:fxStop,files:FXSND,fly:(t,pts)=>flyChip($('#bv'),$('#ts'+t),'+'+pts,t?'gold':'teal',800,()=>{})};
+window.__j.efx={snd:kSnd,fx:kFx,beam:kBeam,quake:kQuake,lay:fxLay,stop:fxStop,files:FXSND,fly:(t,pts)=>flyChip($('#bv'),$('#ts'+t),'+'+pts,t?'gold':'teal',800,()=>{})};

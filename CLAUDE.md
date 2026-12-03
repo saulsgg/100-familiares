@@ -55,6 +55,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
     brillan; y el icono animado) → `cmp.py` (captura junto a 3 animalitos) → con su visto bueno `put_icon.py` y
     `export.py` (la línea de `KAI` que imprimía era para `j_kai.js`, que ya no existe: desde el cambio de rumbo de dic 2026
     el kaiju solo va en su icono y en la tele todo son efectos, ver «Efectos especiales» abajo).
+- **Demo rápida primero (regla del dueño, dic 2026; vale para todo)**: antes de hacer algo visual grande, mandarle una
+  **demo rápida y sencilla** (máximo 20 a 30 minutos de trabajo, aunque se vea a medio hacer) solo para ver si se entendió
+  la idea. Con su luz verde, se termina y se pule. **Nunca tardar horas en una demo antes de que él la vea.**
 - El juego tiene que seguir funcionando en teles viejas (LG con Chrome 79): nada de sintaxis/APIs nuevas sin respaldo
   (`fuente/juego/errbox.js` trae los parches) y el modo ligero (`lite.css`) apaga animaciones pesadas.
 
@@ -405,7 +408,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     MVP > remontada > ganar sin robos). El MVP sale dentro del final nuevo (`SHW.pwMv` en `finPod`, `j_show.js`); los
     otros dos antes del final, que los espera (máx. `PWMAX`). Se guarda en `G.st.pw` y `G.st.dfx` (remontada).
   - **Motor de efectos** (`fuente/juego/j_fx.js`, antes en `j_kai.js`): canvas de partículas `kFx`, temblor `kQuake`,
-    sonidos sintetizados `KSND` (+ `FXSND` para los archivos del dueño), aliento `kBeam`, explosión `kBoom`, brasas
+    sonidos `kSnd` (dic 2026: **sin sonidos hechos con código**, el dueño los quitó; solo suenan los archivos que él mande, en `FXSND`; sin archivo va callado), aliento `kBeam`, explosión `kBoom`, brasas
     `kEmbers`, capas `fxLay`/`fxStop` (encima del juego; con la clase `fx-top` encima del final `#shw`, como el MVP) (se quitan al saltar el final o empezar otra ronda), filtros SVG `fxFilt`,
     `fxHoldFly` (detiene los puntos que vuelan para que salgan cuando la ficha ya arde) y `fxLite()` (modo ligero o tele
     vieja `tvlow`). `__j.efx` para las pruebas (`__j.fx` es de la ruleta).

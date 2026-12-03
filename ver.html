@@ -1370,6 +1370,7 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 #shw .sh-pl b{display:block;font:400 30px 'Lilita One',Rubik,sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #shw .sh-pl span{display:block;font:800 14px Rubik,sans-serif;min-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #shw .sh-pl small{display:block;font:800 13px Rubik,sans-serif;margin-top:2px}
+#shw .sh-pl .sh-why{display:block;font:800 14px Rubik,sans-serif;font-style:normal;color:#ffd23f;margin-top:5px;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 #shw .sh-hl{position:absolute;left:140px;top:70px;width:1000px;height:570px;border-radius:30px;background:linear-gradient(165deg,#3a1a50,#24102f);border:3px solid var(--hc);box-shadow:0 0 40px -6px var(--hc);overflow:hidden;opacity:0;box-sizing:border-box}
 #shw .sh-hl .sh-k{position:absolute;left:30px;top:24px;font:800 14px Rubik,sans-serif;letter-spacing:.14em;color:#c8a8d6}
 #shw .sh-hl .sh-k i{font-style:normal;color:var(--hc)}
@@ -1418,6 +1419,13 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .fx-mvl{animation:fxMvl 1.4s ease-in-out infinite}
 @keyframes fxMvl{0%,100%{filter:drop-shadow(0 0 10px #ff8a1a) drop-shadow(0 0 26px rgba(255,90,10,.75))}50%{filter:drop-shadow(0 0 18px #ffc060) drop-shadow(0 0 44px rgba(255,90,10,.95))}}
 .lite .fx-mvl{animation:none;filter:drop-shadow(0 0 12px #ff8a1a)}
+/* el letrero del robo cuando trae el poder de Lava (fxHoldCinta(…,'fx-fire') en j_fxp.js): franjas de brasa y letras de fuego */
+.rib.fx-fire{background:repeating-linear-gradient(-45deg,#5a1206 0 26px,#4a0e05 26px 52px);border-color:#ff8a1a;box-shadow:0 0 0 4px rgba(255,120,30,.55),0 0 46px rgba(255,90,20,.65),0 18px 40px rgba(0,0,0,.5)}
+.rib.fx-fire b{color:#fff1c2;text-shadow:0 0 6px #ffd23f,0 0 16px #ff8a1a,0 0 34px #ff4a10,0 4px 0 #7a1a05;animation:fxRibF .5s ease-in-out infinite alternate}
+.rib.fx-fire small{color:#ffd9a8}
+@keyframes fxRibF{to{text-shadow:0 0 9px #ffe58a,0 0 24px #ff9a2a,0 0 46px #ff5a10,0 4px 0 #7a1a05}}
+.lite .rib.fx-fire b{animation:none}
+
 
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
@@ -1845,8 +1853,8 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 @keyframes ausKai{0%,70%{box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75)}72%{box-shadow:0 0 0 4px #e9d5ff,0 0 26px #a855f7,0 0 46px #a855f7}76%{box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75)}79%{box-shadow:0 0 0 4px #fff,0 0 30px #c084fc,0 0 50px #7c3aed}}
 .aus-kaiju::before{content:'';position:absolute;top:-7px;right:-7px;bottom:-7px;left:-7px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(#ff6b1a 0 8deg,#2a1033 8deg 20deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);animation:kaiSpin 7s linear infinite}
 @keyframes kaiSpin{to{transform:rotate(-1turn)}}
-/* la cabeza del kaiju «Lava» (img/kaiju/lava_head.webp) se asoma por detrás, arriba a la derecha, y cada 6 s ruge */
-.aus-kaiju::after{content:'';position:absolute;right:-20%;top:-24%;width:50%;height:50%;z-index:-1;pointer-events:none;background:url(img/kaiju/lava_head.webp) center/contain no-repeat;transform-origin:20% 90%;filter:drop-shadow(0 0 4px rgba(255,107,26,.7));animation:ausKaiH 6s ease-in-out infinite}
+/* insignia del aura del kaiju «Lava»: un cristal de ámbar (img/kaiju/lava_cristal.svg; dic 2026, antes era su cabeza y repetía la cara del icono) se asoma arriba a la derecha y cada 6 s salta */
+.aus-kaiju::after{content:'';position:absolute;right:-20%;top:-24%;width:50%;height:50%;z-index:-1;pointer-events:none;background:url(img/kaiju/lava_cristal.svg) center/contain no-repeat;transform-origin:50% 90%;filter:drop-shadow(0 0 5px rgba(255,160,40,.9));animation:ausKaiH 6s ease-in-out infinite}
 @keyframes ausKaiH{0%,66%,100%{transform:translateY(0)}33%{transform:translateY(-4%)}70%{transform:rotate(-12deg) scale(1.14)}86%{transform:rotate(-9deg) scale(1.1)}}
 .prof-av.aus-kaiju::after,.vs-av.aus-kaiju::after{right:-24%;top:-22%;width:54%;height:54%}
 .prof-dot.aus-kaiju::after{display:none}

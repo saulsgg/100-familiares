@@ -73,7 +73,8 @@ async def main():
         H={x['k']:x for x in fd['hl']}
         print('   momentos:',json.dumps([{k:v for k,v in x.items() if k in ('k','n','txt','pts','ms','by','flip','sc','ans')} for x in fd['hl']],ensure_ascii=False))
         ok(fd['w']==1 and fd['sc'][1]==(40+8)*m and fd['sc'][0]==0,'ganó Beto con el robo (%s puntos)'%((40+8)*m))
-        ok([(x['n'],x['r']) for x in fd['pod']]==[('Beto','MVP'),('Ana','SVP')] and fd['pod'][0]['pts']==8*m and fd['pod'][1]['pts']==40*m,'MVP: Beto (el mejor del que ganó, con la Tortuga) y SVP: Ana (la mejor del que perdió, con la #1)')
+        ok([(x['n'],x['r']) for x in fd['pod']]==[('Beto','MVP'),('Ana','SVP')] and fd['pod'][0]['pts']==48*m and fd['pod'][1]['pts']==40*m,'MVP: Beto (el mejor del que ganó: se queda con todo lo que se robó) y SVP: Ana (la mejor del que perdió, con la #1)')
+        ok(fd['pod'][0].get('why','').startswith('Se robó %d puntos'%(48*m)) and 'respuesta' in fd['pod'][1].get('why',''),'el podio dice por qué: %s / %s'%(fd['pod'][0].get('why'),fd['pod'][1].get('why')))
         st=json.loads(await g.evaluate('JSON.stringify(__j.G.st.p)'))
         ok(st[U['Ana']]['pts']==40*m,'a Ana se le cuentan sus puntos (la #1) aunque su equipo no se los quedó')
         ok([x['k'] for x in fd['hl']]==['fun','robo','fast','one'],'los 4 momentos en orden: divertido, robo, más rápido y mejor respuesta')
