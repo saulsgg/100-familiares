@@ -444,7 +444,12 @@ Orden:
   van con la **dirección nueva** (ver «Reglas del tema»). Antes de seguir: **3 direcciones rápidas del kaiju Lava, solo
   imagen**, para que escoja; **no gastar en animaciones hasta que apruebe el estilo**. Lo técnico de esa muestra (cómo
   se arman las entradas, los momentos del tablero, las letras y las burbujas) se puede reusar con los dibujos nuevos.
-  📨 **3 direcciones de Lava mandadas (dic 2026), esperando que escoja** (`fuente/rediseno/lava3.html?d=a|b|c`, solo
+  ✅ **Escogió la C «Coloso bajo la tormenta», en su PRIMERA versión** (dic 2026): desde la calle, casi de frente, cuerpo
+  enorme como montaña, cabeza alta con corona de 4 cuernos y abanico de cristales detrás («parece una versión poderosa
+  de Godzilla»; las encorvadas A y B parecían salamandras). Las versiones con cuerpo en V y contornos en la cabeza NO le
+  gustaron. Afinada sin cambiar ángulo ni forma: boca rugiendo con colmillos (no sonrisa), púas oscuras en quijada y
+  hombros, garras largas. Esa es la base del estilo para todos los kaijus.
+  Antes: 📨 3 direcciones de Lava mandadas (dic 2026) (`fuente/rediseno/lava3.html?d=a|b|c`, solo
   imagen): A «Sombra en el humo» (de pie, contraluz), B «Grietas de magma» (encorvado, grietas de lava, luz desde el
   piso) y C «Coloso bajo la tormenta» (desde la calle, casi de frente, tormenta de ceniza con rayos). Cada una trae
   cómo se vería de icono. Siluetas armadas con «tubos» de grosor variable y cristales que salen de la orilla.

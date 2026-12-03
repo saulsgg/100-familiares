@@ -198,32 +198,42 @@ function dirB(){SEED=33;const id='B';
 
 /* ================== DIRECCIÓN C: coloso bajo la tormenta (desde el piso, casi de frente) ================== */
 function dirC(){SEED=47;const id='C';
-  /* desde la calle, casi de frente: patas enormes abajo (están más cerca), cintura angosta, hombros anchos con joroba y la cabeza agachada entre ellos */
-  const legL=tube([[584,452],[536,540],[478,632],[446,744]],[150,160,172,224]),legR=tube([[696,452],[744,540],[802,632],[834,744]],[150,160,172,214]);
-  const thL=ell(578,472,82,92,20),thR=ell(702,472,82,92,-20);
-  const torso=`<path d="M572 476 C550 424 530 362 514 314 C502 278 472 254 452 238 C470 198 520 172 572 164 C600 152 680 152 708 164 C760 172 810 198 828 238 C808 254 778 278 766 314 C750 362 730 424 708 476 Z"/>`;
-  const hump=ell(640,166,124,62,0);
-  const tail=tube([[730,500],[880,560],[1020,630],[1150,690],[1300,712]],[130,120,100,72,40]);
-  const armL=tube([[472,252],[442,322],[432,382],[448,432]],[98,88,70,56]),armR=tube([[808,252],[838,322],[848,382],[832,432]],[98,88,70,56]);
-  /* cabeza vista desde abajo: ceja pesada, hocico hacia nosotros, quijada abierta en V, cuernos hacia afuera */
-  const H=[[588,192],[612,178],[640,186],[668,178],[692,192],[708,216],[700,238],[686,246],[594,246],[580,238],[572,216]];
-  const jaw=[[606,266],[640,282],[674,266],[688,276],[672,304],[640,324],[608,304],[592,276]];
-  let horns=P(tube([[592,198],[540,176],[500,130],[488,74],[506,40]],[30,26,18,10,1],10))+P(tube([[688,198],[740,176],[780,130],[792,74],[774,40]],[30,26,18,10,1],10))+poly([[606,182],[600,160],[618,180]])+poly([[674,180],[680,160],[662,182]]);
-  const mouthC=`<path d="M606 242 L640 238 L674 242 L668 268 L640 284 L612 268Z"/>`;let teeth='';[[608,243],[618,241],[628,240],[640,239],[652,240],[662,241],[672,243]].forEach(([x,y],i)=>{teeth+=poly([[x-4.5,y-1],[x,y+rr(11,16)],[x+4.5,y-1]])});
-  [[614,268],[624,275],[634,280],[646,280],[656,275],[666,268]].forEach(([x,y])=>{teeth+=poly([[x-4,y+3],[x,y-rr(10,14)],[x+4,y+3]])});
-  const eL=eye(616,214,26,4,22,['#ff9a1a','#fff4cf','#fff']),eR=eye(664,214,26,4,-22,['#ff9a1a','#fff4cf','#fff']);
-  /* cristales: abanico detrás de la joroba y los hombros, y en la cola */
-  const fanL=[[640,108],[590,116],[540,138],[492,178],[454,228],[440,290]],fanR=[[640,108],[690,116],[740,138],[788,178],[826,228],[840,290]];
-  const body=`<g id="bd${id}">${P(tail)}${P(legL)}${P(legR)}${thL}${thR}${torso}${hump}${P(armL)}${P(armR)}${claws(448,432,100,3,42,22)}${claws(832,432,80,3,42,22)}
-    ${poly(H)}${poly(jaw)}${horns}${poly([[576,222],[546,212],[574,238]])}${poly([[704,222],[734,212],[706,238]])}</g>`;
+  /* (la que escogió el dueño: la primera) desde la calle, casi de frente: cuerpo enorme como montaña, cabeza alta con
+     corona de cuernos y abanico de cristales detrás. Afinada: hombros y brazos marcados, garras largas, púas oscuras,
+     boca abierta rugiendo (no sonrisa) y vapor que le sale de la boca */
+  const legL=tube([[560,470],[504,560],[436,650],[404,740]],[172,174,194,242]),legR=tube([[740,470],[796,560],[862,650],[896,740]],[172,174,194,232]);
+  const torso=tube([[650,520],[650,400],[648,290],[646,210]],[300,284,236,172]);
+  const hips=ell(650,500,186,106,0),chest=ell(648,300,152,122,0);
+  const delL=ell(532,268,64,54,-28),delR=ell(764,268,64,54,28);
+  const tail=tube([[760,520],[920,560],[1060,640],[1180,700],[1300,712]],[140,130,110,80,40]);
+  const armL=tube([[534,296],[496,358],[482,416]],[98,80,56]),armR=tube([[762,296],[800,358],[814,416]],[98,80,56]);
+  const neck=tube([[648,230],[648,175]],[150,120]);
+  /* cabeza: frente ancha, quijada fuerte; la boca se abre hacia abajo (rugido) */
+  const H=[[560,150],[590,112],[620,96],[648,92],[676,96],[706,112],[736,150],[724,186],[706,212],[680,226],[648,230],[616,226],[590,212],[572,186]];
+  const jaw=[[586,198],[612,222],[648,232],[684,222],[710,198],[706,242],[680,272],[648,286],[616,272],[590,242]];
+  let horns=P(tube([[580,124],[540,80],[520,30],[534,-10]],[32,25,14,1],10))+P(tube([[716,124],[756,80],[776,30],[762,-10]],[32,25,14,1],10))+P(tube([[606,104],[596,60],[606,24]],[22,15,1],8))+P(tube([[690,104],[700,60],[690,24]],[22,15,1],8));
+  /* púas oscuras: quijada, hombros, codos y antebrazos (se recortan con la luz de borde) */
+  const spk=(x,y,a,l,w)=>{const r=a*Math.PI/180,dx=Math.cos(r),dy=Math.sin(r);return poly([[x-dy*w,y+dx*w],[x+dx*l,y+dy*l],[x+dy*w,y-dx*w]])};
+  const spikes=spk(566,170,190,42,9)+spk(574,198,170,34,8)+spk(730,170,-10,42,9)+spk(722,198,10,34,8)
+    +spk(488,252,215,40,12)+spk(472,282,200,30,10)+spk(808,252,-35,40,12)+spk(824,282,-20,30,10)
+    +spk(452,360,190,34,10)+spk(458,392,180,26,8)+spk(844,360,-10,34,10)+spk(838,392,0,26,8)
+    +spk(470,600,200,30,10)+spk(830,600,-20,30,10);
+  const mouthC=`<path d="M598 216 Q648 202 698 216 L692 234 Q648 262 604 234Z"/>`;let teeth='';
+  for(let x=603;x<694;x+=8){const t=(x-598)/100,y=216-28*t*(1-t),c=(t<.2||t>.8)?rr(16,20):rr(8,12);teeth+=poly([[x-3.6,y-1],[x,y+c],[x+3.6,y-1]])}
+  for(let x=609;x<690;x+=8.5){const t=(692-x)/88,y=234+56*t*(1-t)-6*0,c=(t<.22||t>.78)?rr(14,18):rr(7,11);teeth+=poly([[x-3.6,y+2],[x,y-c],[x+3.6,y+2]])}
+  const eL=eye(616,152,32,4.6,24,['#ff9a1a','#fff4cf','#fff']),eR=eye(680,152,32,4.6,-24,['#ff9a1a','#fff4cf','#fff']);
+  /* cristales: abanico detrás de los hombros y en la cola */
+  const fanL=[[640,250],[600,220],[560,240],[520,300],[500,380],[520,460]],fanR=[[656,250],[696,220],[736,240],[776,300],[796,380],[776,460]];
+  const body=`<g id="bd${id}">${P(tail)}${P(legL)}${P(legR)}${hips}${P(torso)}${chest}${delL}${delR}${P(armL)}${P(armR)}${claws(482,416,96,4,54,17)}${claws(814,416,84,4,54,17)}
+    ${claws(380,720,200,3,60,18)}${claws(920,720,-20,3,60,18)}${P(neck)}${poly(H)}${poly(jaw)}${horns}${spikes}</g>`;
   const HIT=hitTester(body);
-  const CL=crystals(fanL,{n:6,t0:.1,t1:.95,h:t=>170-t*90,side:-1,tilt:14,inset:20,bw:.22,hit:HIT}),CRr=crystals(fanR,{n:6,t0:.1,t1:.95,h:t=>170-t*90,side:1,tilt:14,inset:20,bw:.22,hit:HIT});
+  const CL=crystals(fanL,{n:8,t0:.08,t1:.95,h:t=>138-t*72,side:-1,tilt:-6,inset:30,bw:.22,hit:HIT}),CRr=crystals(fanR,{n:8,t0:.08,t1:.95,h:t=>138-t*72,side:1,tilt:-6,inset:30,bw:.22,hit:HIT});
   const tl=[[780,500],[920,540],[1060,620],[1180,682],[1300,694]],CT=crystals(tl,{n:12,t0:.1,t1:.97,h:t=>60-t*40,side:1,tilt:30,inset:12,bw:.28,hit:HIT});
   const cs=crystalSVG([...CL,...CRr,...CT],['#ff8a1a','#ffd23f','#fffbe0']);
   HIT.done();
   /* rayos de la tormenta de ceniza */
   const bolt=(x,y,n,s)=>{let d=`M${x} ${y}`;for(let i=0;i<n;i++){x+=rr(-s,s);y+=rr(s*.8,s*1.6);d+=`L${f1(x)} ${f1(y)}`}return d};
-  const ct=city(-20,1300,724,30,110,.1,12);
+  const ct=city(-20,1300,724,60,170,.1,12);
   return `<svg width="1280" height="720" viewBox="0 0 1280 720"><defs>${GLOW}${FX(id,{dx:4,dy:4,rim:'#e6d4ff',rim2:'#ff9a5a',r2o:.4,hc:[.75,.55,1],hd:3,hb:20,ho:.6})}
    ${SMOKE('smC','0.004 0.006',5,21,2.5,-1.0)}${SMOKE('smC2','0.008 0.012',4,22,2.3,-1.1)}${SMOKE('fogC','0.006 0.025',3,23,2.5,-1)}
    <linearGradient id="bgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0718"/><stop offset=".55" stop-color="#1e0a1e"/><stop offset=".9" stop-color="#5a1608"/><stop offset="1" stop-color="#c2400e"/></linearGradient>
@@ -239,8 +249,8 @@ function dirC(){SEED=47;const id='C';
    <use href="#bd${id}" filter="url(#halo${id})"/>
    <g fill="#08050a" filter="url(#rim${id})">${body}</g>
    <g mask="url(#mk${id})">${cs.front}</g>
-   <path d="M${H.map(pt).join('L')}Z" fill="none" stroke="#c9b4ff" stroke-width="1.6" opacity=".45"/><path d="M${jaw.map(pt).join('L')}Z" fill="none" stroke="#ff9a4a" stroke-width="2" opacity=".55"/>
-   <ellipse cx="640" cy="272" rx="60" ry="40" fill="#ff7a1a" opacity=".35" filter="url(#gl2)"/><g fill="url(#mC)" filter="url(#gl)">${mouthC}</g><g fill="url(#mC)">${mouthC}</g><g fill="#08050a">${teeth}</g>${eL.glow}${eR.glow}${eL.core}${eR.core}
+   <g fill="url(#mC)" filter="url(#gl)">${mouthC}</g><g fill="url(#mC)">${mouthC}</g><g fill="#08050a">${teeth}</g>${eL.glow}${eR.glow}${eL.core}${eR.core}
+   <ellipse cx="648" cy="232" rx="70" ry="26" fill="#ff7a1a" opacity=".3" filter="url(#gl2)"/>
    <rect width="1280" height="720" fill="url(#skC)" filter="url(#smC2)" opacity=".35"/>
    <g fill="#040205">${ct.s}</g><g fill="#ffc27a" opacity=".7">${ct.w}</g>
    <rect y="590" width="1280" height="130" fill="#3a1208" filter="url(#fogC)" opacity=".85"/>
@@ -248,7 +258,7 @@ function dirC(){SEED=47;const id='C';
 
 const D={a:[dirA,'A','«Sombra en el humo»','De pie, contra una pared de humo encendido. Silueta negra con luz de borde; brillan los ojos, la boca y los cristales del lomo.','330 110 240 240'],
   b:[dirB,'B','«Grietas de magma»','Encorvado y rugiendo, la cabeza muy abajo. Piel de roca negra con grietas de lava que brillan; lo alumbra la lava desde el piso.','266 236 236 236'],
-  c:[dirC,'C','«Coloso bajo la tormenta»','Visto desde la calle, casi de frente, mirándonos hacia abajo. Tormenta de ceniza con rayos; abanico de cristales detrás de los hombros.','530 70 220 220']};
+  c:[dirC,'C','«Coloso bajo la tormenta»','Visto desde la calle, casi de frente, mirándonos hacia abajo. Tormenta de ceniza con rayos; abanico de cristales detrás de los hombros.','520 0 260 260']};
 const q=new URLSearchParams(location.search),k=(q.get('d')||'a').toLowerCase(),C=D[k]||D.a;
 const svg=C[0]();
 document.getElementById('st').innerHTML=svg+`<div class="lbl"><b>${C[1]}</b>${C[2]}<small>${C[3]}</small></div>
