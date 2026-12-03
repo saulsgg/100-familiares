@@ -344,6 +344,9 @@ Orden:
   efectos van en capas aparte (`.ent-l`) encima de la tarjeta. Las que esperan: `li.ent-wait` con «entrando…» (sin decir
   cuál traen). Las de pantalla completa (kaiju y la del creador) son una plantilla: el kaiju «Lava» tendrá la suya en la
   entrega 3 y el set «Atemporal» en la entrega 4. Ya no hay celebración al ganar el botón. Prueba: `tent`.
+  ✅ v78 (pidió el dueño, aplica a **todas** las entradas): ya no sale «¡LLEGÓ EL CAMPEÓN!» ni la foto en un cuadro
+  grande; pasa la animación y al terminar aparece una luz en su lugar de la sala y ahí aparece el jugador (`full()` en
+  `tienda.js`). `tent` y `tcre` revisan que no haya letrero.
 - **Saltar animaciones largas** (presentación y final): solo el anfitrión, o si **todos** los jugadores votan que sí
   (no por mayoría).
   ✅ v74: `fuente/juego/j_long.js` (`longStart(k,alSaltar)`/`longEnd()`; avisa `{t:'long',on,v,n}` a los celulares).
