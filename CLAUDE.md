@@ -22,9 +22,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
     `{b:llave, adm:{s,h}, cre:{s,h}}`, donde `h = PBKDF2-SHA256(valor, s, 10000)` y `s` es una sal al azar (el código del
     creador va en minúsculas, sin acentos ni nada que no sea letra o número). Cada llave sirve una sola vez y al usarla
     las llaves de anfitrión de antes dejan de servir.
-- **Commits**: autor `100 Familiares <saulsgg@users.noreply.github.com>`, mensaje corto en español,
-  **sin** líneas `Co-Authored-By` ni menciones de IA.
-  `git -c user.name="100 Familiares" -c user.email="saulsgg@users.noreply.github.com" commit -m "vNN: …"`
+- **Commits** (dic 2026: al dueño no le molesta que se vea que se hizo con IA): a nombre de Claude
+  (`Claude <noreply@anthropic.com>`), mensaje corto en español, con las líneas de atribución que pida el entorno
+  (`Co-Authored-By`, `Claude-Session`). Los commits de antes se quedan como están (no reescribir el historial).
 - **Guardar y publicar**: guarda tu avance (commit y push) en la **rama de trabajo** siempre que quieras, **sin
   preguntar**. **Permiso permanente del dueño (dic 2026):** publica en `main` sin preguntar todo lo que pase la **ronda
   completa de pruebas** (`correr_todas.sh`, todo `ok`). Solo pregúntale antes de publicar **lo visual nuevo que no haya
@@ -146,8 +146,6 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
    versión y sigue igual, no lo vuelve a intentar en 15 min. **Antes de publicar revisa que
    `version.txt` diga la versión real**: si se sube otra cosa (como el `botones-prueba` de las pruebas), los celulares
    se recargan solos sin parar. Commit con el autor de arriba y push a `main`. GitHub Pages publica solo.
-   Si la rama de trabajo trae commits con mensajes automáticos (por ejemplo «Merge … into claude/…»), no adelantes `main`
-   a la rama: copia encima de `main` solo los commits nuevos (cherry-pick) para que no llegue ninguna mención de IA.
 
 ## Lo que sigue (lo pidió el dueño, en este orden: primero lo que molesta, al final lo estético)
 1. **Logros, rarezas y cosméticos**
