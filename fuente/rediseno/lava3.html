@@ -218,9 +218,9 @@ function dirC(){SEED=47;const id='C';
     +spk(488,252,215,40,12)+spk(472,282,200,30,10)+spk(808,252,-35,40,12)+spk(824,282,-20,30,10)
     +spk(452,360,190,34,10)+spk(458,392,180,26,8)+spk(844,360,-10,34,10)+spk(838,392,0,26,8)
     +spk(470,600,200,30,10)+spk(830,600,-20,30,10);
-  const mouthC=`<path d="M598 216 Q648 202 698 216 L692 234 Q648 262 604 234Z"/>`;let teeth='';
-  for(let x=603;x<694;x+=8){const t=(x-598)/100,y=216-28*t*(1-t),c=(t<.2||t>.8)?rr(16,20):rr(8,12);teeth+=poly([[x-3.6,y-1],[x,y+c],[x+3.6,y-1]])}
-  for(let x=609;x<690;x+=8.5){const t=(692-x)/88,y=234+56*t*(1-t)-6*0,c=(t<.22||t>.78)?rr(14,18):rr(7,11);teeth+=poly([[x-3.6,y+2],[x,y-c],[x+3.6,y+2]])}
+  /* boca cerrada: dientes apretados y la lava se asoma entre ellos (zigzag que brilla); comisuras hacia abajo */
+  let sm='';for(let k=0;k<=16;k++){const t=k/16,x=606+t*84,y=228-9*4*t*(1-t)+(k%2?1.4:-1.2)*(k&&k<16?1:0);sm+=(k?'L':'M')+f1(x)+' '+f1(y)}
+  const mouthC=`<path d="${sm}" fill="none" stroke="#ff6a10" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/><path d="${sm}" fill="none" stroke="#ffb347" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="${sm}" fill="none" stroke="#fff1c0" stroke-width=".9" stroke-linejoin="round" opacity=".9"/>`;let teeth='';
   const eL=eye(616,152,32,4.6,24,['#ff9a1a','#fff4cf','#fff']),eR=eye(680,152,32,4.6,-24,['#ff9a1a','#fff4cf','#fff']);
   /* cristales: abanico detrás de los hombros y en la cola */
   const fanL=[[640,250],[600,220],[560,240],[520,300],[500,380],[520,460]],fanR=[[656,250],[696,220],[736,240],[776,300],[796,380],[776,460]];
@@ -250,7 +250,7 @@ function dirC(){SEED=47;const id='C';
    <g fill="#08050a" filter="url(#rim${id})">${body}</g>
    <g mask="url(#mk${id})">${cs.front}</g>
    <g fill="url(#mC)" filter="url(#gl)">${mouthC}</g><g fill="url(#mC)">${mouthC}</g><g fill="#08050a">${teeth}</g>${eL.glow}${eR.glow}${eL.core}${eR.core}
-   <ellipse cx="648" cy="232" rx="70" ry="26" fill="#ff7a1a" opacity=".3" filter="url(#gl2)"/>
+   <ellipse cx="648" cy="224" rx="60" ry="18" fill="#ff7a1a" opacity=".22" filter="url(#gl2)"/>
    <rect width="1280" height="720" fill="url(#skC)" filter="url(#smC2)" opacity=".35"/>
    <g fill="#040205">${ct.s}</g><g fill="#ffc27a" opacity=".7">${ct.w}</g>
    <rect y="590" width="1280" height="130" fill="#3a1208" filter="url(#fogC)" opacity=".85"/>
