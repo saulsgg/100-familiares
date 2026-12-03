@@ -3883,7 +3883,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
       else(ROOM[k]||((X,el,ms)=>CARD[k](el,card(X,el,true),ms)))(X,el,ms)}
     else{/* las que tienen su propia entrada (ENT.X[k](capa,tarjeta,ms,o,lite), p. ej. el marco de Lava en j_fxp.js) */
       let own=false;if(XFX[k])try{XFX[k](lay(X,'ent-full'),el,ms,o,lite);own=true}catch(e){}
-      if(!own){snd('rec',.8);full(X,FULL[k]?k:'kaiju',el,ms,o,lite)}tset(()=>{try{o.reveal&&o.reveal()}catch(e){}flash(el,FULL[k]?FULL[k].glow:'#ff8a1a',500)},ms*.86)}
+      if(!own){snd('rec',.8);full(X,FULL[k]?k:'kaiju',el,ms,o,lite)}tset(()=>{try{o.reveal&&o.reveal()}catch(e){}if(!own)flash(el,FULL[k]?FULL[k].glow:'#ff8a1a',500)},ms*.86)}   /* las propias (Lava) no: su efecto no se sale de la fila */
     await wait(ms+60);X.L.forEach(d=>d.remove());RUN=RUN.filter(d=>X.L.indexOf(d)<0)}
   function stop(){if(AT)atmOff(AT);RUN.forEach(d=>d.remove());RUN=[];ANI.forEach(a=>{try{a.cancel()}catch(e){}});ANI=[];CK.T.forEach(x=>clearTimeout(x.id));CK.T=[];CK.A=[];CK.v=vnow();CK.t0=rnow();CK.rate=1}
   return{fx,tier,stop,MS,ICO,X:XFX,speed,wait,tset,reg,now:vnow,rate:()=>CK.rate}})();

@@ -420,10 +420,12 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     se carga en la tarjeta del MVP, rugido, y el aliento en capas sale de su icono hacia arriba y fuera de la pantalla;
     la tarjeta se queda brillando (`.fx-mvl`); va en una capa `fx-top` encima del final; en ligero solo el brillo, sin
     rayo. Ganar sin robos = destello, temblor corto y lluvia de brasas. Entrada (`ENT.X.kaiju`, 3.6 s; dic 2026, 2.ª idea
-    del dueño, 📨 demo rápida mandada): ya no es un marco encimado: **el borde mismo de la fila** del jugador en la sala
-    se vuelve de roca (un SVG justo sobre su borde, con su curva), le corren grietas de magma en zigzag desde abajo, le
-    brotan 4 cristalitos de ámbar en las esquinas, suelta brasas y tiembla poquito; al final se enfría y vuelve a ser el
-    borde normal (en ligero, solo un brillo naranja del borde). Lava ya no tiene sonidos: solo los archivos del dueño
+    del dueño, 📨 2.ª demo rápida mandada): ya no es un marco encimado: **el borde mismo de la fila** del jugador en la
+    sala se vuelve de roca **con su mismo tamaño y forma, sin salirse** (todo va en una caja recortada a la fila que la
+    sigue en cada cuadro; si la fila cambia de tamaño se vuelve a armar en el mismo momento), le corren grietas de magma
+    en zigzag desde abajo que brillan solo hacia adentro, le salen 4 cristalitos metidos en las esquinas, suelta brasas
+    cortitas y tiembla poquito la sala; al final se enfría y vuelve a ser el borde normal (en ligero, solo un brillo
+    naranja por dentro del borde). Las entradas propias (`XFX`) ya no llevan el destello de afuera al terminar. Lava ya no tiene sonidos: solo los archivos del dueño
     (`FXSND`). La insignia del aura de Lava es un cristal (`img/kaiju/lava_cristal.svg`), ya no la cara. Todo con su versión ligera. Para otro set solo se agrega su objeto `FXP.hielo={…}`.
   - Se quitaron `j_kai.js`, `j_tpm.js` (sus momentos pasaron a poderes), las imágenes de la cabeza y el cuerpo del kaiju
     (solo queda `lava_head.webp` para el aura y la burbuja) y la prueba `ttpm`. Prueba nueva: `tpow`.

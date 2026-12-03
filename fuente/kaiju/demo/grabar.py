@@ -9,7 +9,8 @@ from tapp import until as _u,hit
 OUT=os.environ.get('DEMO','/tmp/kaiju_demo')+'/v2'   # fuera del repo
 os.makedirs(OUT,exist_ok=True)
 K=float(os.environ.get('K','0.2'))   # cámara lenta durante los efectos
-RAPIDA=os.environ.get('RAPIDA')=='1'   # demo rápida: solo la entrada y el MVP (sin el robo grande)
+RM=os.environ.get('RAPIDA','')   # demo rápida: '1' = entrada y MVP; '2' = entrada y robo grande (con la regla nueva)
+RAPIDA=RM=='1'
 async def until(pg,e,ms=15000):
     r=await _u(pg,e,ms)
     if not r: print('NO LLEGÓ',e)
@@ -27,7 +28,9 @@ HOOK="""(()=>{const O=window.AudioContext;if(O){const W=function(a){const c=a?ne
  window.__setK=k=>{const v=vnow(),d=T.dv0+(dn()-T.dr0)*T.K;T.v0=v;T.r0=pn();T.dv0=d;T.dr0=dn();T.K=k;return[dn(),d]};})()"""
 LOG="""(()=>{window.__ksl=[];const K=__j.efx.snd;Object.keys(K).forEach(n=>{const f=K[n];K[n]=function(t,a){try{__ksl.push([n,Date.now()+(t-__ac.currentTime)*1000,a==null?null:a])}catch(e){}return f.apply(this,arguments)}})})()"""
 OPEN='!document.querySelector("#ask").hidden&&!document.querySelector("#aski").disabled'
-LIST="(()=>{const R=__j.R,L=['Perro','Gato','Pájaro','Tortuga','Pez','Hámster','Iguana','Ratón'];for(let i=0;i<R.n;i++)R.q.a[i]=[L[i%L.length],[46,22,12,8,5,4,2,1][i],[]]})()"
+LIST="(()=>{const R=__j.R,L=['Perro','Gato','Pájaro','Tortuga','Pez','Hámster','Iguana','Ratón'];for(let i=0;i<R.n;i++)R.q.a[i]=[L[i%L.length],[46,30,26,8,5,4,2,1][i],[]]})()"
+# el robo grande solo cuenta si quien roba iba perdiendo y queda arriba: los Dorados van 40 a 120 (el robo de 102 o más les da la vuelta)
+SC="(()=>{__j.G.sc=[120,40];[0,1].forEach(t=>{const e=document.querySelector('#ts'+t);e.dataset.v=__j.G.sc[t];e.textContent=__j.G.sc[t]})})()"
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
@@ -74,7 +77,7 @@ async def main():
         await g.evaluate("document.querySelector('#lobok').click()"); await g.evaluate('__j.G.ri=2')
         for q in P.values(): await until(q,'__bt.P.phase==="go"',25000)
         await hit(P['Ana']); await P['Beto'].wait_for_timeout(200); await hit(P['Beto'])
-        await until(g,'__j.R&&__j.R.phase==="play"',15000); await g.wait_for_timeout(1500); await g.evaluate(LIST)
+        await until(g,'__j.R&&__j.R.phase==="play"',15000); await g.wait_for_timeout(1500); await g.evaluate(LIST); await g.evaluate(SC)
         for ans in ['Perro','Gato']:
             who=None
             for _ in range(100):
@@ -92,12 +95,16 @@ async def main():
             await P['Beto'].keyboard.press('Enter'); await g.wait_for_timeout(5000)
         # ---- 3. el robo grande de verdad (cámara lenta)
         if not RAPIDA:
-          M['b0']=await cap('Poder «Robo grande» de Lava: Fichas derretidas'); await g.wait_for_timeout(1000)
+          M['b0']=await cap('Robo grande de Lava: los Dorados iban perdiendo 40 a 120 y con el robo quedan arriba'); await g.wait_for_timeout(1000)
           await slow(K); await P['Beto'].keyboard.press('Enter')
           await until(g,'!!__j.R.bigSteal',8000/K); await W(5200)
           await slow(1)
           await cap('Modo ligero: robo grande'); await g.wait_for_timeout(700)
           await g.evaluate("void __j.fxp.lava.st({t:1,lite:true})"); await g.wait_for_timeout(2000)
+          if RM=='2':
+            M['b1']=await cap('')
+            json.dump({'T0':T0,'cal':cal,'M':M,'MK':MK,'K':K,'snd':[]},open(OUT+'/tl.json','w')); print('errores',errs)
+            await ctx.close(); await b.close(); return
           await cap('Poder «Ganar sin que les roben» de Lava: Lluvia de brasas'); await g.wait_for_timeout(1000)
           await slow(K); await g.evaluate("void __j.fxp.lava.cl({t:1})"); await W(3100); await slow(1)
           await cap('Modo ligero: ganar sin que les roben'); await g.wait_for_timeout(700)
