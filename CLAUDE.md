@@ -440,7 +440,15 @@ Orden:
   `w` del set del 1er lugar; robo grande con `__onBigSteal` y ganar sin que les roben con `G.st.rob`; una vez por
   partida cada uno; el final espera al de ganar, máx. 4 s). Decisiones chicas: «traer puesto el set» = traer su aura (o
   su animalito, cuando lo tenga); al 2.° y 3.° de noviembre se les suma lo nuevo sin quitarles lo de antes.
-- 📨 **Muestra mandada (dic 2026), esperando su visto bueno** (meses 1 y 2): `fuente/rediseno/kaijus.html`
+- ❌ **Primera muestra (meses 1 y 2) rechazada** (dic 2026): los kaijus y el aliento se veían kawaii y gorditos. Ahora
+  van con la **dirección nueva** (ver «Reglas del tema»). Antes de seguir: **3 direcciones rápidas del kaiju Lava, solo
+  imagen**, para que escoja; **no gastar en animaciones hasta que apruebe el estilo**. Lo técnico de esa muestra (cómo
+  se arman las entradas, los momentos del tablero, las letras y las burbujas) se puede reusar con los dibujos nuevos.
+  📨 **3 direcciones de Lava mandadas (dic 2026), esperando que escoja** (`fuente/rediseno/lava3.html?d=a|b|c`, solo
+  imagen): A «Sombra en el humo» (de pie, contraluz), B «Grietas de magma» (encorvado, grietas de lava, luz desde el
+  piso) y C «Coloso bajo la tormenta» (desde la calle, casi de frente, tormenta de ceniza con rayos). Cada una trae
+  cómo se vería de icono. Siluetas armadas con «tubos» de grosor variable y cristales que salen de la orilla.
+  Primera muestra (como referencia): `fuente/rediseno/kaijus.html`
   (`?h=video` arma el video; `?h=hoja`, `?h=iconos`, `?h=piezas`, `?h=sala`, `?h=tablero`). Dibujos en `lib_kai.js`
   (`KJ.lava/meca/dragon/polilla/simio/ptero`, 240×254, con `{roar}`, `{pound}`, `{flap}`…), piezas en `kai_set.js`
   (`KS`: iconos animados `lavaIcon`/`mecaIcon`, auras `AUK` con la cabeza que se asoma y ruge, burbujas `bu-kj<k>`,
@@ -451,7 +459,16 @@ Orden:
   fuegos artificiales.
 Reglas del tema:
 - Monstruos **originales**, inspirados en los clásicos, sin copiar diseños ni nombres.
-- Kaijus **agresivos, no tiernos**, conservando el estilo 1.
+- Kaijus **imponentes, no tiernos**. **Ya NO van en el estilo 1** (lo quitó el dueño, dic 2026). Dirección nueva para
+  todos los kaijus:
+  - **Estilo silueta**: cuerpo casi negro recortado contra luz o humo; solo brillan ojos, picos y aliento.
+  - **Proporciones de monstruo, no de muñeco**: altos, cola larga, cabeza baja, brazos cortos y poderosos; nada de
+    cachetes ni ojos grandes y redondos.
+  - **Vistos desde abajo** para que se vean gigantes, con luz de borde, partículas, humo y brasas.
+- **Aliento de lava**: primero carga (los picos se encienden uno por uno desde la cola hasta la cabeza); luego un rayo
+  con centro blanco y orilla naranja que brilla, con ondas de calor, chispas y una onda expansiva al pegar.
+- Para que no se confunda con Godzilla (personaje con dueño): nada de picos azules ni placas como hojas; Lava lleva
+  cuernos, picos de cristal ámbar y grietas de magma, y una cabeza claramente distinta.
 - Nada de recolores: cada premio es único.
 - Cada kaiju tiene su «movimiento estrella» muy bien hecho, sin que opaque lo demás.
 - Los momentos especiales en la tele solo salen a quien trae puesto el set del 1.er lugar, como mucho 1 o 2 veces por
