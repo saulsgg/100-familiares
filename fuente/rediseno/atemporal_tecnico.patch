@@ -1,0 +1,301 @@
+diff --git a/cmd.css b/cmd.css
+index 35188c4..4f968f2 100644
+--- a/cmd.css
++++ b/cmd.css
+@@ -270,6 +270,13 @@ button.ctk:active .ctk-d{transform:scale(.88)}
+ .lite .aus-kaiju,.lite .aus-kaiju::before,.lite .j-say.w-kaiju #saytx .l2-c,.lite .wrp.w-kaiju .l2-c{animation:none}
+ /* ===== entradas (v75; efectos: ENT en tienda.js) ===== */
+ .ent-l{position:fixed;pointer-events:none;z-index:96}
++/* «Atemporal» congela todo (ENT en tienda.js): las animaciones de CSS se pausan y las auras se quedan quietas; lo suyo
++   (.ent-a) sigue andando. En chiquito el aura va sin emoji (como en auras.js). */
++.ent-frz *,.ent-frz *::before,.ent-frz *::after{animation-play-state:paused!important}
++.ent-frz .ent-a,.ent-frz .ent-a *,.ent-frz .ent-a *::before,.ent-frz .ent-a *::after{animation-play-state:running!important}
++.ent-frz .aura.auv::before{background-image:var(--auBs)!important}.ent-frz .aura.auv::after{background-image:var(--auE),var(--auFs)!important}
++.ent-frz .j-pav.auv::after,.ent-frz .hi-av.auv::after,.ent-frz .j-sayav.auv::after,.ent-frz .tk>i.auv::after,.ent-frz .me-av.auv::after{background-image:var(--auFs)!important}
++.ent-frz .ent-a .aura.auv::before{background-image:var(--auB)!important}.ent-frz .ent-a .aura.auv::after{background-image:var(--auF)!important}
+ .ent-c{overflow:hidden}.ent-c.out{overflow:visible}
+ .ent-room,.ent-full{left:0;top:0;width:100%;height:100%;overflow:hidden}.ent-full{z-index:97}
+ .ent-p{position:absolute;left:0;top:0;display:block;font-style:normal;line-height:1;will-change:transform,opacity}
+diff --git a/fuente/juego/j_ent.js b/fuente/juego/j_ent.js
+index a75f6a2..0e5c6df 100644
+--- a/fuente/juego/j_ent.js
++++ b/fuente/juego/j_ent.js
+@@ -1,6 +1,7 @@
+ /* ===================== ENTRADAS EN LA SALA DE ESPERA (v75) =====================
+    Cuando alguien llega a la sala (ya con equipo) y trae entrada (eq.ce), sale su entrada (los efectos: ENT en tienda.js).
+-   - Común a épica y legendarias: todas a la vez. Míticas y de pantalla completa: en fila, por orden de llegada, una por una
++   - Común a épica y legendarias: todas a la vez. «Atemporal» (tier 4, el set del dueño): no hace fila; congela en gris a
++     las que se estén reproduciendo (se pausan y luego siguen en el mismo cuadro: reloj CK de ENT en tienda.js). Míticas y de pantalla completa: en fila, por orden de llegada, una por una
+      con medio segundo entre cada una. Las que esperan brillan con «entrando…» (sin decir qué entrada traen) y, si hay más de
+      2 esperando, van en versión corta (1.5 s). Al arrancar la partida se saltan las que falten (entSkip).
+    - Solo en «la primera partida de la noche» (j-entr = {c: código de la sala, at, u: quiénes jugaron la última partida}):
+@@ -21,13 +22,15 @@ function entScan(){if(!ENTQ||$('#lobby').hidden||$('#tab-eq').hidden||!NH.code||
+     if(t<0)return;d.u.push(p.uid);ch=true;if(!entOk(p))return;entArrive(p,ce,t)});
+   if(ch){d.at=Date.now();LSx.set('j-entd',d)}}
+ function entArrive(p,ce,t){const it={uid:p.uid,ce,t,short:false,gen:ENTQ.gen};
+-  if(t<=1){entPlay(it);return}
++  /* las de tarjeta y «Atemporal» (el set del dueño: no hace fila, congela a las demás) salen luego luego */
++  if(t<=1||t===4){entPlay(it);return}
+   ENTQ.q.push(it);ENTQ.st[p.uid]='wait';if(ENTQ.q.length>2)ENTQ.q.forEach(x=>x.short=true);drawLobby();entPump()}
+ async function entPump(){if(ENTQ.busy)return;const it=ENTQ.q.shift();if(!it)return;ENTQ.busy=true;const g=ENTQ.gen;
+   try{await entPlay(it)}catch(e){}
+-  await new Promise(r=>setTimeout(r,500));if(g!==ENTQ.gen)return;ENTQ.busy=false;entPump()}
++  await (ENT.wait?ENT.wait(500):new Promise(r=>setTimeout(r,500)));if(g!==ENTQ.gen)return;   /* con el reloj de las entradas: si alguien congela el tiempo, también se espera */
++  ENTQ.busy=false;entPump()}
+ async function entPlay(it){const p=NH.P.get(it.uid);if(!p||it.gen!==ENTQ.gen){delete ENTQ.st[it.uid];return}
+-  ENTQ.st[it.uid]=it.t===3?'hide':'play';drawLobby();
++  ENTQ.st[it.uid]=it.t>=3?'hide':'play';drawLobby();
+   const li=$(`#lteams li[data-uid="${CSS&&CSS.escape?CSS.escape(it.uid):it.uid}"]`),show=()=>{if(ENTQ.st[it.uid]==='hide'){ENTQ.st[it.uid]='play';drawLobby()}};
+   if(li&&!$('#lobby').hidden){const ti=pTit(p);
+     await ENT.fx(it.ce,li,{ms:it.short?1500:0,short:it.short,room:$('#lobby .j-lin'),snd:(n,v)=>sfr(n,v),reveal:show,
+diff --git a/fuente/pruebas/tatm.py b/fuente/pruebas/tatm.py
+new file mode 100644
+index 0000000..a2cb35c
+--- /dev/null
++++ b/fuente/pruebas/tatm.py
+@@ -0,0 +1,88 @@
++import os,sys
++HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
++CHROME={'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else {}
++from pinprueba import PIN,CRE
++# Entrada «Atemporal» (el set del dueño): no hace fila. Si llega mientras otra entrada se está reproduciendo, todo se frena
++# hasta congelarse y se pone gris, aparece él y el color y el tiempo regresan. Las animaciones de los demás se PAUSAN (no se
++# cortan) y luego siguen exactamente en el mismo cuadro; la fila también se espera. Al arrancar la partida se quita todo.
++import asyncio,json
++from playwright.async_api import async_playwright
++from tapp import until as _u
++async def until(pg,e,ms=15000):
++    r=await _u(pg,e,ms)
++    if not r: raise SystemExit('NO PASÓ: '+e)
++bad=[]
++def ok(c,msg):
++    print(('ok  ' if c else 'MAL ')+msg)
++    if not c: bad.append(msg)
++def prof(ce,cre=0): return json.dumps({'wel':1,'coin':0,'c':{},'ach':{},'own':({'ce:'+ce:1} if ce and ce!='ce_creador' else {}),'eq':({'ce':ce} if ce else {}),**({'cre':1} if cre else {})})
++REC='''window.__rec=[];window.__t0=performance.now();setInterval(()=>{const q=s=>document.querySelectorAll(s).length;
++  __rec.push({t:Math.round(performance.now()-__t0),full:q('.ent-full'),room:q('.ent-room'),a:q('.ent-a'),frz:document.body.classList.contains('ent-frz')?1:0,rate:ENT.rate(),q:ENTQ.q.length,
++    wait:q('#lteams li.ent-wait')})},40)'''
++# tiempo de la animación de la tarjeta grande de la pantalla completa (la de «¡LLEGÓ EL CAMPEÓN!»)
++BIG='(()=>{const b=document.querySelector(".ent-full .ent-big");const a=b&&b.parentNode.getAnimations&&b.parentNode.getAnimations()[0];return a?[Math.round(a.currentTime),a.playState]:null})()'
++async def main():
++    async with async_playwright() as p:
++        b=await p.chromium.launch(**CHROME,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
++        errs=[]
++        g=await (await b.new_context(viewport={'width':1280,'height':720})).new_page(); g.on('pageerror',lambda e:errs.append('tele '+str(e)))
++        await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000); await g.evaluate('__j.CFG.flash=0'); link=await g.text_content('#qrlink')
++        await g.dispatch_event('body','pointerdown')
++        await g.click('.j-tabs [data-tab="aj"]'); await g.click('.j-cfg[data-k="wheel"] [data-v="0"]'); await g.click('.j-tabs [data-tab="eq"]')
++        ok(await g.evaluate('ENT.tier("ce_creador")')==4,'la entrada del set del dueño es aparte (no hace fila)')
++        P={}
++        async def join(n,ce,cre=0):
++            c=await b.new_context(viewport={'width':390,'height':844},has_touch=True); pg=await c.new_page(); pg.on('pageerror',lambda e,n=n:errs.append(n+' '+str(e)))
++            await pg.add_init_script(f"if(!sessionStorage.getItem('x')){{sessionStorage.setItem('x',1);localStorage.setItem('bt-prof',{json.dumps(prof(ce,cre))});localStorage.setItem('news-seen',JSON.stringify('botones-v99'))}}")
++            await pg.goto('http://'+link); await pg.fill('#pname',n); await pg.click('#joinf .big'); await until(pg,'!document.querySelector("#pick").hidden',15000)
++            P[n]=pg; return pg
++        for n,ce,cre in [('Hugo','ce_kaiju',0),('Ana','ce_arcoiris',0),('Max','ce_creador',1)]: await join(n,ce,cre)
++        await g.evaluate(REC)
++        # ---- Hugo llega con su entrada de pantalla completa; Ana se forma; a la mitad llega Max
++        await P['Hugo'].click('#pteams [data-t="1"]'); await until(g,'!!document.querySelector(".ent-full .ent-big")',6000); await g.wait_for_timeout(250)
++        await P['Ana'].click('#pteams [data-t="0"]'); await until(g,'ENTQ.q.length===1',5000)
++        await g.wait_for_timeout(300); b0=await g.evaluate(BIG)
++        await P['Max'].click('#pteams [data-t="0"]'); await until(g,'document.body.classList.contains("ent-frz")',5000)
++        ok(await g.evaluate('ENTQ.q.length')==1 and not await g.evaluate('[...document.querySelectorAll("#lteams li.ent-wait")].some(l=>l.textContent.includes("Max"))'),'Max no se forma: entra luego luego')
++        await until(g,'ENT.rate()===0',3000); f1=await g.evaluate(BIG); await g.wait_for_timeout(600); f2=await g.evaluate(BIG)
++        print('   tarjeta grande de Hugo: antes',b0,'congelada',f1,f2)
++        ok(f1 and f2 and f1[1]=='paused' and f1[0]==f2[0],'la entrada de Hugo se queda en pausa a media acción (no se corta): %s'%f1)
++        ok(b0 and f1[0]>b0[0] and f1[0]<3600,'…en el mismo punto donde iba (iba en %s ms y se congeló en %s ms)'%(b0 and b0[0],f1[0]))
++        ok(await g.evaluate('!!document.querySelector(".ent-full .ent-big")'),'su pantalla completa sigue ahí (no se quitó)')
++        gr=await g.evaluate('[...document.querySelectorAll(".ent-a")].map(d=>getComputedStyle(d).mixBlendMode).filter(m=>m==="saturation").length')
++        ok(gr==1,'todo se pone gris')
++        ok(await g.evaluate('[...document.querySelectorAll(".ent-a")].some(d=>/Max/.test(d.textContent))'),'y aparece la tarjeta de Max encima, en color')
++        await g.screenshot(path='atm_congela.png')
++        await until(g,'!document.body.classList.contains("ent-frz")&&ENT.rate()===1',4000)
++        f3=await g.evaluate(BIG); await g.wait_for_timeout(250); f4=await g.evaluate(BIG)
++        ok(f3 and f4 and f4[1]=='running' and f4[0]>f3[0]>=f2[0],'después sigue exactamente desde donde se quedó: %s → %s → %s'%(f2[0],f3[0],f4[0]))
++        await until(g,'!document.querySelector(".ent-a")',3000)
++        ok(not await g.evaluate('document.querySelector("#lteams li.ent-hide")&&[...document.querySelectorAll("#lteams li.ent-hide")].some(l=>l.textContent.includes("Max"))'),'su tarjeta de la sala ya se ve')
++        await until(g,'!ENTQ.busy&&!ENTQ.q.length&&!document.querySelector(".ent-l")',15000); await g.wait_for_timeout(200)
++        r=await g.evaluate('__rec')
++        fz=[x['t'] for x in r if x['frz']]; full=[x['t'] for x in r if x['full']]; room=[x['t'] for x in r if x['room']]
++        dfz=(max(fz)-min(fz)) if fz else 0; dfull=(max(full)-min(full)) if full else 0
++        print('   congelado %d ms · pantalla completa de Hugo %d ms · la de Ana empezó %s ms después'%(dfz,dfull,room and full and room[0]-max(full)))
++        ok(1000<=dfz<=2200,'la entrada de Max dura ~2 s (%d ms congelado)'%dfz)
++        ok(dfull>=3600+dfz*.5,'la de Hugo duró lo suyo más lo que estuvo congelada (%d ms)'%dfull)
++        ok(room and full and room[0]>max(full)+350,'la que esperaba en la fila (Ana) salió después, con su medio segundo')
++        ok(all(x['q']>=1 for x in r if x['frz']),'mientras, la fila se esperó')
++        # ---- si arrancan la partida a media congelada, se quita todo
++        await g.evaluate('(()=>{const p=__ent.nhPlayers().find(p=>p.name==="Ana");__ent.entArrive(p,"ce_arcoiris",2)})()'); await g.wait_for_timeout(500)
++        await g.evaluate('(()=>{const p=__ent.nhPlayers().find(p=>p.name==="Max");__ent.entArrive(p,"ce_creador",4)})()'); await until(g,'ENT.rate()===0',3000)
++        await g.click('#lobok'); await g.wait_for_timeout(250)
++        ok(await g.evaluate('!document.querySelector(".ent-a,.ent-l")&&!document.body.classList.contains("ent-frz")&&ENT.rate()===1'),'al arrancar la partida a media entrada se quita todo y el tiempo vuelve a la normalidad')
++        # ---- modo ligero: solo el gris y aparecer
++        await g.evaluate('document.documentElement.classList.add("lite")')
++        t=await g.evaluate('''(async()=>{const li=document.querySelector("#lteams li[data-uid]")||document.body;const t0=performance.now();const pr=ENT.fx("ce_creador",li,{p:{n:"Max"}});
++          await new Promise(r=>setTimeout(r,60));const g=[...document.querySelectorAll(".ent-a")].find(d=>getComputedStyle(d).mixBlendMode==="saturation");const op=g?+getComputedStyle(g).opacity:0;
++          const hand=!!document.querySelector(".ent-a i");await pr;return [performance.now()-t0,op,hand]})()''')
++        ok(t[1]==1 and not t[2] and t[0]<1800,'modo ligero: el gris de una vez, sin manecilla, y aparece (%d ms)'%t[0])
++        await g.evaluate('document.documentElement.classList.remove("lite")')
++        # ---- en la tienda/vestidor del celular: muestra chiquita, sin congelar nada
++        A=P['Max']; await A.evaluate('document.querySelector("#unl")&&(document.querySelector("#unl").hidden=true)')
++        t=await A.evaluate('(async()=>{const el=document.querySelector("#me")||document.body;const pr=ENT.fx("ce_creador",el,{prev:1});const c=!!document.querySelector(".ent-c"),f=document.body.classList.contains("ent-frz");await pr;return [c,f]})()')
++        ok(t[0] and not t[1],'muestra de la tienda: chiquita, dentro de su caja y sin congelar el celular')
++        print('errores',errs); await b.close()
++    if bad: print('NO PASÓ:',bad)
++asyncio.run(main())
+diff --git a/tienda.js b/tienda.js
+index a0be91d..dadabd2 100644
+--- a/tienda.js
++++ b/tienda.js
+@@ -180,11 +180,21 @@ const CEIC={ce_creador:'👑',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆
+ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#ffb627','#7a5cff','#35e08a','#fff5f8'],MS=[1000,1500,2000,3600];
+   let RUN=[],ANI=[];
+   const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+-  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+-  const tier=id=>{if(id==='ce_creador')return 3;const x=typeof SHOPM!=='undefined'&&SHOPM['ce:'+id];return !x?-1:x.tp||x.r>=6?3:x.r===5?2:x.r===4?1:0};
++  /* reloj de las entradas: se puede frenar hasta pausarse y volver a arrancar (la entrada «Atemporal» congela a las que se
++     estén reproduciendo y luego siguen exactamente donde se quedaron). Las esperas (tset/wait) y las animaciones (an/elAn)
++     van con él: CK.v = tiempo del reloj cuando cambió la velocidad, CK.t0 = cuándo fue (tiempo real), CK.rate = velocidad. */
++  const CK={v:0,t0:0,rate:1,T:[],A:[]},rnow=()=>performance.now(),vnow=()=>CK.v+(rnow()-CK.t0)*CK.rate;
++  const arm=x=>{clearTimeout(x.id);x.id=0;if(CK.rate>0)x.id=setTimeout(()=>{CK.T=CK.T.filter(y=>y!==x);try{x.fn()}catch(e){}},Math.max(0,(x.at-vnow())/CK.rate))};
++  const tset=(fn,ms)=>{const x={fn,at:vnow()+(ms||0),id:0};CK.T.push(x);arm(x);return x};
++  const wait=ms=>new Promise(r=>tset(r,ms));
++  const reg=a=>{if(!a)return a;CK.A.push(a);try{if(CK.rate<=0)a.pause();else if(CK.rate!==1)a.playbackRate=CK.rate}catch(e){}return a};
++  function speed(r){CK.v=vnow();CK.t0=rnow();CK.rate=Math.max(0,+r||0);CK.T.forEach(arm);
++    CK.A=CK.A.filter(a=>a.playState!=='finished'&&a.playState!=='idle');
++    CK.A.forEach(a=>{try{if(CK.rate<=0){if(a.playState!=='paused')a.pause()}else{a.playbackRate=CK.rate;if(a.playState==='paused')a.play()}}catch(e){}})}
++  const tier=id=>{if(id==='ce_creador')return 4;const x=typeof SHOPM!=='undefined'&&SHOPM['ce:'+id];return !x?-1:x.tp||x.r>=6?3:x.r===5?2:x.r===4?1:0};
+   const lay=(X,c)=>{const d=document.createElement('div');d.className='ent-l '+c;d.setAttribute('aria-hidden','true');document.body.appendChild(d);X.L.push(d);RUN.push(d);return d};
+   /* con varios cuadros, la curva va en cada tramo (si no, la curva se come los tiempos) */
+-  const an=(e,k,o)=>{o=Object.assign({fill:'forwards',easing:'ease-out'},o);if(k.length>2){const ez=o.easing;o.easing='linear';k=k.map(f=>Object.assign({easing:ez},f))}try{return e.animate(k,o)}catch(x){return null}};
++  const an=(e,k,o)=>{o=Object.assign({fill:'forwards',easing:'ease-out'},o);if(k.length>2){const ez=o.easing;o.easing='linear';k=k.map(f=>Object.assign({easing:ez},f))}try{return reg(e.animate(k,o))}catch(x){return null}};
+   const elAn=(e,k,o)=>{if(!e||!e.animate)return;const a=an(e,k,Object.assign({fill:'none'},o));if(a)ANI.push(a)};
+   const mk=(h,html,css)=>{const e=document.createElement('i');e.className='ent-p';e.innerHTML=html||'';if(css)e.style.cssText+=css;h.appendChild(e);return e};
+   const avOf=el=>el.querySelector('.j-pav,.av,.shop-ce,svg');
+@@ -206,7 +216,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
+       for(let i=0;i<7;i++){const col=RC[i%5],e=mk(c.fx,`<svg width="${26*k}" height="${44*k}" viewBox="0 0 26 44"><ellipse cx="13" cy="13" rx="11" ry="13" fill="${col}"/><ellipse cx="9" cy="8" rx="3" ry="4" fill="#fff8"/><path d="M13 26 q-3 8 0 18" stroke="#fff9" fill="none"/></svg>`),x=R(70,w-30);
+         an(e,[{transform:`translate(${x}px,${h+10}px)`},{transform:`translate(${x+R(-16,16)}px,${-50*k}px)`}],{duration:ms*R(.8,1),delay:R(0,200),easing:'ease-in'})}},
+     fuegos(el,c,ms){flash(el,'#ffb627',ms);bounce(el,ms);const{w,h}=c,k=sc(c,1);
+-      for(let b=0;b<3;b++){const cx=R(110,w-40),cy=R(14,h-14),col=RC[b];setTimeout(()=>{for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r=R(22,34)*k,e=mk(c.fx,'',`width:5px;height:5px;border-radius:50%;background:${col};box-shadow:0 0 6px ${col}`);
++      for(let b=0;b<3;b++){const cx=R(110,w-40),cy=R(14,h-14),col=RC[b];tset(()=>{for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r=R(22,34)*k,e=mk(c.fx,'',`width:5px;height:5px;border-radius:50%;background:${col};box-shadow:0 0 6px ${col}`);
+         an(e,[{transform:`translate(${cx}px,${cy}px) scale(1)`,opacity:1},{transform:`translate(${cx+Math.cos(a)*r}px,${cy+Math.sin(a)*r+8}px) scale(.4)`,opacity:0}],{duration:ms*.55,easing:'cubic-bezier(.1,.8,.3,1)'})}},b*ms*.17)}},
+     monedas(el,c,ms){flash(el,'#ffb627',ms);bounce(el,ms);const{w,h}=c;
+       for(let i=0;i<16;i++){const e=mk(c.fx,'🪙',`font-size:${sc(c,R(14,20))}px`),x=R(60,w-16);an(e,[{transform:`translate(${x}px,-24px) rotateY(0deg)`},{transform:`translate(${x}px,${h}px) rotateY(720deg)`}],{duration:ms*R(.55,.8),delay:R(0,ms*.3),easing:'ease-in'})}},
+@@ -214,7 +224,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
+       const b=mk(c.fx,`<svg width="60" height="${h}" viewBox="0 0 60 80" preserveAspectRatio="none"><path d="M34 0 L14 38 L30 38 L20 80 L48 30 L32 30 L44 0Z" fill="#fff6a0" stroke="#ffd23f" stroke-width="2"/></svg>`,'filter:drop-shadow(0 0 8px #ffe066)');
+       an(b,[{transform:`translate(${ax-30}px,${-h}px)`,opacity:1},{transform:`translate(${ax-30}px,0px)`,opacity:1,offset:.18},{transform:`translate(${ax-30}px,0px)`,opacity:1,offset:.3},{transform:`translate(${ax-30}px,0px)`,opacity:0}],{duration:ms*.7,easing:'linear'});
+       const f=mk(c.fx,'',`width:${w}px;height:${h}px;background:#fff`);an(f,[{opacity:0},{opacity:.85,offset:.2},{opacity:0,offset:.5},{opacity:0}],{duration:ms});
+-      setTimeout(()=>{bounce(el,ms*.8);for(let i=0;i<12;i++){const a=R(0,Math.PI*2),e=mk(c.fx,'','width:3px;height:10px;background:#ffe066;border-radius:2px');an(e,[{transform:`translate(${ax}px,${h/2}px) rotate(${a}rad)`,opacity:1},{transform:`translate(${ax+Math.cos(a)*40}px,${h/2+Math.sin(a)*30}px) rotate(${a}rad)`,opacity:0}],{duration:ms*.4})}},ms*.18)},
++      tset(()=>{bounce(el,ms*.8);for(let i=0;i<12;i++){const a=R(0,Math.PI*2),e=mk(c.fx,'','width:3px;height:10px;background:#ffe066;border-radius:2px');an(e,[{transform:`translate(${ax}px,${h/2}px) rotate(${a}rad)`,opacity:1},{transform:`translate(${ax+Math.cos(a)*40}px,${h/2+Math.sin(a)*30}px) rotate(${a}rad)`,opacity:0}],{duration:ms*.4})}},ms*.18)},
+     podio(el,c,ms){flash(el,'#ffb627',ms);bounce(el,ms);const{w,h}=c,k=Math.min(1,h/44),pw=120*k,ph=44*k,x=w-pw-14;
+       const P=mk(c.fx,`<svg width="${pw}" height="${ph}" viewBox="0 0 120 44"><rect x="0" y="20" width="38" height="24" rx="4" fill="#c0c7d6"/><rect x="41" y="6" width="38" height="38" rx="4" fill="#ffd23f"/><rect x="82" y="26" width="38" height="18" rx="4" fill="#d08b4c"/><text x="60" y="34" font-size="20" text-anchor="middle" font-family="Lilita One,Arial Black,sans-serif" fill="#7a4a00">1</text><text x="19" y="39" font-size="14" text-anchor="middle" font-family="Lilita One,Arial Black,sans-serif" fill="#555">2</text><text x="101" y="41" font-size="12" text-anchor="middle" font-family="Lilita One,Arial Black,sans-serif" fill="#5a2a00">3</text></svg>`);
+       an(P,[{transform:`translate(${x}px,${h}px)`},{transform:`translate(${x}px,${h-ph}px)`,offset:.3},{transform:`translate(${x}px,${h-ph}px)`,offset:.85},{transform:`translate(${x}px,${h}px)`}],{duration:ms});
+@@ -225,20 +235,20 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
+       flash(el,'#ffd23f',ms);const cr=mk(c.fx,'👑',`font-size:${64*k}px;filter:drop-shadow(0 4px 8px #0008)`);
+       an(cr,[{transform:`translate(${ax-34*k}px,${-120*k}px) rotate(-14deg)`,opacity:0},{transform:`translate(${ax-34*k}px,${-58*k}px) rotate(6deg)`,opacity:1,offset:.45},{transform:`translate(${ax-22*k}px,${-34*k}px) scale(.6) rotate(0deg)`,opacity:1,offset:.7},{transform:`translate(${ax-22*k}px,${-34*k}px) scale(.6)`,opacity:0}],{duration:ms,easing:'cubic-bezier(.3,1.3,.5,1)'});
+       for(let i=0;i<14;i++){const e=mk(c.fx,'✦',`color:#ffd23f;font-size:${R(10,18)*k}px`),a=R(0,Math.PI*2);an(e,[{transform:`translate(${ax}px,${h/2}px)`,opacity:0},{transform:`translate(${ax+Math.cos(a)*R(60,110)*k}px,${h/2+Math.sin(a)*R(50,80)*k}px)`,opacity:1,offset:.6},{transform:`translate(${ax+Math.cos(a)*R(60,110)*k}px,${h/2+Math.sin(a)*R(50,80)*k}px)`,opacity:0}],{duration:ms*.65,delay:ms*.35})}
+-      setTimeout(()=>bounce(el,ms*.6),ms*.45)},
++      tset(()=>bounce(el,ms*.6),ms*.45)},
+     pinata(el,c,ms){const{w,h}=c,k=sc(c,1),x0=w*.55;
+       const p=mk(c.fx,'🪅',`font-size:${46*k}px;transform-origin:50% 0`);an(p,[{transform:`translate(${x0}px,${-70*k}px) rotate(-20deg)`},{transform:`translate(${x0}px,${-62*k}px) rotate(20deg)`,offset:.25},{transform:`translate(${x0}px,${-62*k}px) rotate(-12deg)`,offset:.42},{transform:`translate(${x0}px,${-62*k}px) scale(1.3)`,opacity:1,offset:.5},{transform:`translate(${x0}px,${-62*k}px) scale(1.6)`,opacity:0,offset:.56},{transform:`translate(${x0}px,${-62*k}px)`,opacity:0}],{duration:ms});
+-      setTimeout(()=>{flash(el,'#ff2d8a',ms*.5);bounce(el,ms*.5);const S=['🍬','🍭','🍫','⭐','🍬'];for(let i=0;i<20;i++){const e=mk(c.fx,S[i%5],`font-size:${R(14,20)*k}px`),x=x0+R(-120,140);
++      tset(()=>{flash(el,'#ff2d8a',ms*.5);bounce(el,ms*.5);const S=['🍬','🍭','🍫','⭐','🍬'];for(let i=0;i<20;i++){const e=mk(c.fx,S[i%5],`font-size:${R(14,20)*k}px`),x=x0+R(-120,140);
+         an(e,[{transform:`translate(${x0+10}px,${-40*k}px)`},{transform:`translate(${x}px,${R(-70,-30)*k}px)`,offset:.3},{transform:`translate(${x+R(-10,10)}px,${h+R(10,30)}px) rotate(${R(-180,180)}deg)`,opacity:0}],{duration:ms*.5,easing:'cubic-bezier(.2,.6,.6,1)'})}},ms*.5)},
+     /* versiones chiquitas de las grandes (para la tienda) */
+     arcoiris(el,c,ms){flash(el,'#ffffff',ms);bounce(el,ms);const{w,h}=c,B=['#ff3b5c','#ff9a2e','#ffe14d','#3ee07a','#2fb6ff','#9a5cff'];
+       const s=mk(c.fx,`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${B.map((b,i)=>`<path d="M ${-10+i*8} ${h+10} A ${w/2+10-i*8} ${h*.9-i*6} 0 0 1 ${w+10-i*8} ${h+10}" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>`).join('')}</svg>`);
+       s.querySelectorAll('path').forEach((e,i)=>an(e,[{strokeDashoffset:100},{strokeDashoffset:0,offset:.5},{strokeDashoffset:0,offset:.8},{strokeDashoffset:-100}],{duration:ms,delay:i*30,easing:'ease-in-out'}))},
+     kaiju(el,c,ms){const{w,h}=c,k=sc(c,1);const bg=mk(c.fx,'',`width:${w}px;height:${h}px;background:radial-gradient(${w}px ${h*1.4}px at 50% 120%,#ff5a1f,#7a1408 55%,transparent 90%)`);an(bg,[{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}],{duration:ms});
+-      [.1,.35].forEach(t=>setTimeout(()=>elAn(el,[{transform:'translate(0,0)'},{transform:'translate(-4px,3px)'},{transform:'translate(4px,-3px)'},{transform:'translate(-2px,2px)'},{transform:'translate(0,0)'}],{duration:300}),ms*t));
++      [.1,.35].forEach(t=>tset(()=>elAn(el,[{transform:'translate(0,0)'},{transform:'translate(-4px,3px)'},{transform:'translate(4px,-3px)'},{transform:'translate(-2px,2px)'},{transform:'translate(0,0)'}],{duration:300}),ms*t));
+       for(let i=0;i<18;i++){const e=mk(c.fx,'',`width:${R(3,6)}px;height:${R(3,6)}px;border-radius:50%;background:${['#ffd23f','#ff8a1a','#ff4d1a'][i%3]};box-shadow:0 0 6px #ff8a1a`),x=R(0,w);an(e,[{transform:`translate(${x}px,${h+4}px)`,opacity:1},{transform:`translate(${x+R(-20,20)}px,${R(0,h*.6)}px)`,opacity:0}],{duration:R(ms*.4,ms*.8),delay:R(0,ms*.4)})}
+       const t=mk(c.fx,'🌋',`font-size:${40*k}px`);an(t,[{transform:`translate(${w-70*k}px,${h}px)`,opacity:0},{transform:`translate(${w-70*k}px,${h/2-20*k}px)`,opacity:1,offset:.3},{transform:`translate(${w-70*k}px,${h/2-20*k}px)`,opacity:1,offset:.8},{transform:`translate(${w-70*k}px,${h/2-20*k}px)`,opacity:0}],{duration:ms});bounce(el,ms)},
+-    creador(el,c,ms){CARD.corona(el,c,ms);setTimeout(()=>CARD.confeti(el,c,ms*.6),ms*.3)}
++    creador(el,c,ms){CARD.corona(el,c,ms);tset(()=>CARD.confeti(el,c,ms*.6),ms*.3)}
+   };
+   /* ---- mítica: toma toda la sala un instante, con su luz ---- */
+   const ROOM={
+@@ -263,7 +273,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
+   };
+   function full(X,k,el,ms,o,lite){const T=FULL[k],W=innerWidth,H=innerHeight,F=lay(X,'ent-full'),p=o.p||{};
+     const bg=mk(F,'',`width:${W}px;height:${H}px;background:${T.bg}`);an(bg,[{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.85},{opacity:0}],{duration:ms});
+-    if(!lite){if(T.shake&&!o.short&&o.room)[.12,.3].forEach(t=>setTimeout(()=>{elAn(o.room,[{transform:'none'},{transform:'translate(-7px,5px)'},{transform:'translate(6px,-4px)'},{transform:'translate(-4px,3px)'},{transform:'translate(3px,-2px)'},{transform:'none'}],{duration:420});elAn(F,[{transform:'none'},{transform:'translate(-7px,5px)'},{transform:'translate(6px,-4px)'},{transform:'none'}],{duration:420})},ms*t));
++    if(!lite){if(T.shake&&!o.short&&o.room)[.12,.3].forEach(t=>tset(()=>{elAn(o.room,[{transform:'none'},{transform:'translate(-7px,5px)'},{transform:'translate(6px,-4px)'},{transform:'translate(-4px,3px)'},{transform:'translate(3px,-2px)'},{transform:'none'}],{duration:420});elAn(F,[{transform:'none'},{transform:'translate(-7px,5px)'},{transform:'translate(6px,-4px)'},{transform:'none'}],{duration:420})},ms*t));
+       for(let i=0;i<40;i++){const e=mk(F,'',`width:${R(4,8)}px;height:${R(4,8)}px;border-radius:50%;background:${T.p[i%3]};box-shadow:0 0 8px ${T.glow}`),x=R(0,W);
+         if(T.up)an(e,[{transform:`translate(${x}px,${H+20}px)`,opacity:1},{transform:`translate(${x+R(-60,60)}px,${R(H*.1,H*.55)}px)`,opacity:0}],{duration:R(ms*.4,ms*.8),delay:R(0,ms*.5)});
+         else{const y=R(0,H);an(e,[{transform:`translate(${x}px,${y}px) scale(0)`,opacity:0},{transform:`translate(${x}px,${y}px) scale(1.3)`,opacity:1,offset:.5},{transform:`translate(${x}px,${y-30}px) scale(.3)`,opacity:0}],{duration:R(ms*.3,ms*.6),delay:R(0,ms*.6)})}}}
+@@ -273,17 +283,70 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
+     an(big,[{transform:'translateY(300px) scale(.2)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.32},{transform:'scale(1)',opacity:1,offset:.45},{transform:'scale(1)',opacity:1,offset:.78},{transform:`translate(${dx}px,${dy}px) scale(.18)`,opacity:.2}],{duration:ms,easing:'cubic-bezier(.3,1.2,.5,1)'});
+     const t=mk(F,E(T.tx),`left:0;width:${W}px;top:${Math.max(10,H*.04)}px;text-align:center;font:400 ${Math.round(Math.min(54,W/16))}px 'Lilita One',Arial Black,sans-serif;color:${T.tc};text-shadow:0 4px 0 ${T.sh},0 0 30px ${T.glow}`);
+     an(t,[{opacity:0,transform:'scale(1.4)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:1,transform:'scale(1)',offset:.78},{opacity:0,transform:'scale(1)'}],{duration:ms})}
++  /* ---- «Atemporal» (el set del dueño, tier 4): no hace fila. Lo que se esté moviendo se va frenando hasta congelarse y
++     todo se pone gris; suena un tic suave; aparece su tarjeta (se dibuja como una manecilla que da la vuelta) con una onda
++     de luz leve, y el color y el tiempo regresan desde donde está él. Las entradas de los demás se pausan (no se cortan) y
++     luego siguen en el mismo cuadro: sus animaciones y esperas van con el reloj CK. ~2 s. Ligero: solo el gris y aparecer.
++     Sus capas llevan «ent-a» (no se congelan); body.ent-frz pausa las animaciones de CSS y pone las auras quietas. ---- */
++  let AT=null;
++  const ramp=(X,ms,fn)=>new Promise(res=>{if(!(ms>0)){fn(1);res();return}const t0=rnow(),st=()=>{if(AT!==X){res();return}const k=Math.min(1,(rnow()-t0)/ms);fn(k);if(k<1)requestAnimationFrame(st);else res()};requestAnimationFrame(st)});
++  const rwait=ms=>new Promise(r=>setTimeout(r,ms));
++  const svgs=on=>{const L=document.querySelectorAll('svg');for(let i=0;i<L.length;i++){const v=L[i];if(v.closest&&v.closest('.ent-a'))continue;try{on?v.pauseAnimations():v.unpauseAnimations()}catch(e){}}};
++  const frz=on=>{try{document.body.classList.toggle('ent-frz',!!on);svgs(on)}catch(e){}};
++  /* copia de la tarjeta con su estilo ya calculado (así se ve igual aunque quede fuera de la sala) */
++  function cardCopy(el){const c=el.cloneNode(true);c.innerHTML=c.innerHTML.replace(/(fg-[a-z]+-\w+)/g,'$1a');c.removeAttribute('id');
++    const A=[el].concat([].slice.call(el.querySelectorAll('*'))),B=[c].concat([].slice.call(c.querySelectorAll('*')));
++    if(A.length===B.length)A.forEach((n,i)=>{const cs=getComputedStyle(n),st=B[i].style;for(let j=0;j<cs.length;j++){const k=cs[j];if(k==='visibility'||k.indexOf('animation')===0||k.indexOf('transition')===0)continue;try{st.setProperty(k,cs.getPropertyValue(k))}catch(e){}}});
++    c.classList.remove('ent-hide','ent-wait','ent-play');c.classList.add('ent-a');return c}
++  function atmOff(X){if(AT!==X)return;X.L.forEach(d=>{try{d.remove()}catch(e){}});frz(false);AT=null}
++  async function atm(el,o,lite){if(AT){try{o.reveal&&o.reveal()}catch(e){}return}const X={L:[]};AT=X;
++    const W=innerWidth,H=innerHeight,r=el.getBoundingClientRect(),a=avOf(el),q=a?a.getBoundingClientRect():r,ax=q.left+q.width/2,ay=q.top+q.height/2,cx=ax-r.left,cy=ay-r.top;
++    const L=(z,css,html)=>{const d=document.createElement('div');d.className='ent-a';d.setAttribute('aria-hidden','true');d.style.cssText=`position:fixed;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;z-index:${z};`+(css||'');if(html)d.innerHTML=html;document.body.appendChild(d);X.L.push(d);return d};
++    const snd=(n,v)=>{try{o.snd&&o.snd(n,v)}catch(e){}};
++    /* 1) se frena todo y se pone gris */
++    const gray=L(98,'background:#808080;mix-blend-mode:saturation;opacity:0'),dim=L(99,'background:rgba(6,14,26,.3);opacity:0');frz(true);
++    await ramp(X,lite?0:420,k=>{const e=1-Math.pow(1-k,3);gray.style.opacity=e;dim.style.opacity=e;speed(1-e)});speed(0);if(AT!==X)return;
++    /* 2) tic y aparece él */
++    snd('tic',.6);const cl=cardCopy(el);cl.style.position='fixed';cl.style.left=r.left+'px';cl.style.top=r.top+'px';cl.style.width=r.width+'px';cl.style.height=r.height+'px';cl.style.margin='0';cl.style.zIndex=101;cl.style.visibility='visible';cl.style.pointerEvents='none';
++    cl.setAttribute('aria-hidden','true');document.body.appendChild(cl);X.L.push(cl);
++    if(lite){await rwait(1100)}
++    else{const hw=L(102,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;overflow:hidden;border-radius:${getComputedStyle(el).borderRadius||'14px'}`,
++        `<i style="position:absolute;left:${cx}px;top:${cy}px;width:3px;height:${Math.round(r.width*1.2)}px;margin-left:-1.5px;transform-origin:50% 0;background:linear-gradient(#fff,rgba(191,248,255,.9) 30%,rgba(143,246,255,0));box-shadow:0 0 10px #8ff6ff;border-radius:2px"></i>`),hd=hw.firstChild;
++      const wv=L(100,'',`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;overflow:visible"><circle cx="${ax}" cy="${ay}" r="20" fill="none" stroke="#bff8ff" stroke-width="2"/><circle cx="${ax}" cy="${ay}" r="20" fill="none" stroke="#8ff6ff" stroke-width="8" opacity=".18"/></svg>`),wc=[].slice.call(wv.querySelectorAll('circle'));
++      wc.forEach(c=>c.style.opacity=0);
++      await ramp(X,560,k=>{const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,g=e*360,m=`conic-gradient(from 0deg at ${cx}px ${cy}px,#000 ${g}deg,rgba(0,0,0,0) ${g+.6}deg)`;cl.style.webkitMaskImage=m;cl.style.maskImage=m;hd.style.transform=`rotate(${g+180}deg)`;hd.style.opacity=k<.85?1:(1-k)/.15});
++      if(AT!==X)return;cl.style.webkitMaskImage=cl.style.maskImage='none';hw.remove();
++      try{cl.animate([{transform:'scale(1)',filter:'brightness(1.8)'},{transform:'scale(1.05)',filter:'brightness(1.4)',offset:.25},{transform:'scale(1)',filter:'brightness(1)'}],{duration:450,easing:'ease-out'})}catch(e){}
++      ramp(X,760,k=>{const e=1-Math.pow(1-k,2);wc.forEach((c,i)=>{c.setAttribute('r',20+e*(i?380:420));c.style.opacity=(1-k)*(i?1:.75)})});
++      await rwait(420)}
++    if(AT!==X)return;
++    /* 3) el color y el tiempo regresan desde donde está él */
++    frz(false);const D=Math.hypot(Math.max(ax,W-ax),Math.max(ay,H-ay))+200;
++    const rg=lite?null:L(100,'',`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0"><circle cx="${ax}" cy="${ay}" r="0" fill="none" stroke="#bff8ff" stroke-width="2" opacity=".55"/></svg>`).querySelector('circle');
++    await ramp(X,lite?0:720,k=>{const e=k*k*(3-2*k),rr=e*D,m=`radial-gradient(circle at ${ax}px ${ay}px,rgba(0,0,0,0) ${rr}px,#000 ${rr+150}px)`;gray.style.webkitMaskImage=gray.style.maskImage=m;dim.style.webkitMaskImage=dim.style.maskImage=m;
++      if(rg){rg.setAttribute('r',rr+60);rg.style.opacity=.55*(1-k)}speed(Math.min(1,k*k*1.2))});
++    speed(1);if(AT!==X)return;
++    /* su tarjeta regresa a su lugar (si otra entrada de pantalla completa sigue, queda debajo hasta que termine) */
++    try{o.reveal&&o.reveal()}catch(e){}X.L.forEach(d=>{if(d!==cl)d.remove()});X.L=[cl];
++    try{cl.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'})}catch(e){}await rwait(350);atmOff(X)}
++  /* versión chiquita (vista previa de la tienda y el vestidor): la tarjeta se pone gris, la manecilla da la vuelta y regresa el color */
++  CARD.creador=function(el,c,ms){const{w,h,ax}=c;elAn(el,[{filter:'grayscale(0)'},{filter:'grayscale(1) brightness(.8)',offset:.15},{filter:'grayscale(1) brightness(.8)',offset:.55},{filter:'grayscale(0)'}],{duration:ms});
++    const hd=mk(c.fx,'',`left:${ax}px;top:${h/2}px;width:3px;height:${w}px;margin-left:-1.5px;transform-origin:50% 0;background:linear-gradient(#fff,rgba(143,246,255,0));box-shadow:0 0 8px #8ff6ff;border-radius:2px`);
++    an(hd,[{transform:'rotate(180deg)',opacity:0},{transform:'rotate(180deg)',opacity:1,offset:.2},{transform:'rotate(540deg)',opacity:1,offset:.6},{transform:'rotate(540deg)',opacity:0,offset:.7}],{duration:ms,easing:'ease-in-out'});
++    const rg=mk(c.fx,'',`left:${ax-20}px;top:${h/2-20}px;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #bff8ff,0 0 12px #8ff6ff`);
++    an(rg,[{transform:'scale(.3)',opacity:0},{transform:'scale(.3)',opacity:0,offset:.58},{transform:'scale(.6)',opacity:1,offset:.62},{transform:'scale(5)',opacity:0}],{duration:ms})};
+   const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'🪙',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'👑'};
+   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
+     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
+-    let ms=o.ms||MS[t];if(o.prev)ms=Math.min(ms,1600);if(lite)ms=Math.min(ms,[800,1000,1200,2200][t]);
++    if(t===4&&!o.prev)return atm(el,o,lite);
++    let ms=o.ms||MS[Math.min(t,3)];if(o.prev)ms=Math.min(ms,1600);if(lite)ms=Math.min(ms,[800,1000,1200,2200][Math.min(t,3)]);
+     const X={L:[]},snd=(n,v)=>{try{o.snd&&o.snd(n,v)}catch(e){}};
+-    if(o.prev||t<=1){const c=card(X,el,t===1);
++    if(o.prev||t<=1){const c=card(X,el,t===1);if(t===4)c.fx.className+=' ent-a';
+       if(lite){flash(el,'#ffb627',ms);const e=mk(c.fx,ICO[k]||'✨',`font-size:${Math.min(40,c.h*.7)}px`);an(e,[{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(.5)`,opacity:0},{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(1)`,opacity:1,offset:.3},{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(1)`,opacity:0}],{duration:ms})}
+       else CARD[k](el,c,ms);if(t===1&&!o.prev)snd('qok',.45)}
+     else if(t===2){snd('rec',.6);if(lite){flash(el,'#ffffff',ms);const RF=lay(X,'ent-room'),g=mk(RF,'',`width:${innerWidth}px;height:${innerHeight}px;background:rgba(255,255,255,.18)`);an(g,[{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:ms})}
+       else(ROOM[k]||((X,el,ms)=>CARD[k](el,card(X,el,true),ms)))(X,el,ms)}
+-    else{snd('rec',.8);full(X,FULL[k]?k:'kaiju',el,ms,o,lite);setTimeout(()=>{try{o.reveal&&o.reveal()}catch(e){}flash(el,FULL[k]?FULL[k].glow:'#ff8a1a',500)},ms*.86)}
++    else{snd('rec',.8);full(X,FULL[k]?k:'kaiju',el,ms,o,lite);tset(()=>{try{o.reveal&&o.reveal()}catch(e){}flash(el,FULL[k]?FULL[k].glow:'#ff8a1a',500)},ms*.86)}
+     await wait(ms+60);X.L.forEach(d=>d.remove());RUN=RUN.filter(d=>X.L.indexOf(d)<0)}
+-  function stop(){RUN.forEach(d=>d.remove());RUN=[];ANI.forEach(a=>{try{a.cancel()}catch(e){}});ANI=[]}
+-  return{fx,tier,stop,MS,ICO}})();
++  function stop(){if(AT)atmOff(AT);RUN.forEach(d=>d.remove());RUN=[];ANI.forEach(a=>{try{a.cancel()}catch(e){}});ANI=[];CK.T.forEach(x=>clearTimeout(x.id));CK.T=[];CK.A=[];CK.v=vnow();CK.t0=rnow();CK.rate=1}
++  return{fx,tier,stop,MS,ICO,speed,wait,tset,reg,rate:()=>CK.rate}})();

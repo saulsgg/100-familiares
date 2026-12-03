@@ -509,7 +509,8 @@ Reglas del tema:
   animaciones y esperas van con él, también el medio segundo de la fila en `j_ent.js`), la entrada como tier 4 (no hace
   fila; `ENT.atm`: capa gris con `mix-blend-mode:saturation`, `body.ent-frz` pausa lo de CSS y pone las auras quietas,
   `pauseAnimations()` a los SVG, copia de la tarjeta con su estilo calculado, el color regresa con una máscara
-  redonda desde él) y la prueba `tatm`.
+  redonda desde él) y la prueba `tatm`. ✅ Probada (pasa `tatm`) y guardada como parche en
+  `fuente/rediseno/atemporal_tecnico.patch` (se aplica con `git apply` cuando apruebe la muestra; no publicar antes).
 
 ## Pendiente para el rediseño (punto 4)
 ✅ Todo lo de esta lista ya se rehízo en la v73 (se deja como referencia de los diseños escogidos).
