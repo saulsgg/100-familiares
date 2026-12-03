@@ -450,6 +450,12 @@ Orden:
   gustaron. Afinada sin cambiar ángulo ni forma: boca rugiendo con colmillos (no sonrisa), púas oscuras en quijada y
   hombros, garras largas. Esa es la base del estilo para todos los kaijus. La boca abierta se veía rara: va **cerrada** (dientes
   apretados con una línea de lava entre ellos y las comisuras hacia abajo; esperando su visto bueno).
+  📨 **Kaijus de diciembre en ese estilo (solo dibujo, dic 2026)**: `fuente/rediseno/kaijus2.html?k=meca|simio|ptero`
+  (herramientas en `lib_sil.js`, las mismas de `lava3.html`). Mecakaiju: postura del Coloso pero de placas con orillas
+  rectas, casco de reptil con visera, ojos de ranura y reactor rojos, tubos de escape en la espalda y cola de segmentos.
+  Titán simio: de pie, cabeza baja entre hombros enormes, pelo con orilla deshilachada (filtro), luz de luna verdosa y
+  hacha = cristal ámbar de Lava con mango de hueso. Pterokaiju: volando, visto desde abajo, alas que dejan pasar la luz
+  de la tormenta (venas azules), cresta y garras de las alas en azul eléctrico. Esperando que diga qué cambia.
   Antes: 📨 3 direcciones de Lava mandadas (dic 2026) (`fuente/rediseno/lava3.html?d=a|b|c`, solo
   imagen): A «Sombra en el humo» (de pie, contraluz), B «Grietas de magma» (encorvado, grietas de lava, luz desde el
   piso) y C «Coloso bajo la tormenta» (desde la calle, casi de frente, tormenta de ceniza con rayos). Cada una trae
