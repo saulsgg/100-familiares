@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Muestra kaijus</title>
+<link rel="stylesheet" href="../../cmd.css">
+<style>
+@font-face{font-family:'Lilita One';src:url(../../fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-700.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a0b24;color:#fff5f8;font-family:Rubik,sans-serif}
+.hoja{display:flex;flex-wrap:wrap;gap:18px;padding:24px;width:1280px}
+.hoja figure{background:#2a1238;border-radius:22px;padding:12px;text-align:center}
+.hoja figcaption{font:400 22px 'Lilita One';margin-top:4px}
+.av{display:block;border-radius:50%}.av svg{width:100%;height:100%;display:block}
+.icn{width:200px;height:200px;display:block}
+.chat{width:420px;display:flex;flex-direction:column;gap:30px;background:#1a0b24;border-radius:18px;padding:40px 18px 16px}
+.msg{display:flex;align-items:flex-end;gap:8px}
+.msg>i{width:34px;height:34px;border-radius:50%;flex:none;display:block}.msg>i svg{width:100%;height:100%;display:block;clip-path:circle(50% at 50% 50%)}
+.msg p{position:relative;max-width:300px;padding:9px 14px;border-radius:16px 16px 16px 4px;background:#35184a;font:500 16px Rubik;line-height:1.3}
+.msg p b{display:block;font:800 12px Rubik;color:#1fd1c1;margin-bottom:2px}
+.rows{display:flex;flex-direction:column;gap:18px}
+.saytx{display:flex;gap:22px;font:400 46px/1 'Lilita One';padding:10px 14px 10px 90px;background:#2a1238;border-radius:18px;position:relative;min-height:84px;align-items:center}
+.saytx em{position:absolute;left:12px;top:6px;font:800 11px Rubik;color:#c8a8d6;font-style:normal;letter-spacing:.08em}
+.l2-w{display:flex;gap:4px}
+.saytx .l2-c{display:grid;place-items:center;width:42px;height:60px;border-radius:7px;background:linear-gradient(180deg,#44195c 50%,#3a1550 50%);box-shadow:0 2px 0 rgba(0,0,0,.5)}
+.saytx .l2-c i{font-style:normal;display:block}
+/* ====== escenas de tele (1280×720) ====== */
+#tv{width:1280px;height:720px;position:relative;overflow:hidden;background:radial-gradient(700px 400px at 10% 0,rgba(255,45,138,.22),transparent 70%),radial-gradient(700px 400px at 100% 100%,rgba(31,209,193,.16),transparent 70%),#140820}
+#cap{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;z-index:95;background:rgba(10,4,16,.92);border:1px solid #ffffff38;border-radius:16px;padding:10px 22px;font:700 20px Rubik;text-align:center;max-width:1100px;transition:opacity .3s;white-space:nowrap}
+#cap small{display:block;font:500 15px Rubik;color:#c8a8d6;margin-top:2px}
+#tag{position:absolute;right:24px;top:18px;z-index:95;font:800 14px Rubik;background:#ffffff14;border-radius:99px;padding:6px 14px;color:#c8a8d6}
+.pt{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity}
+#room{position:absolute;left:40px;top:26px;right:40px;bottom:26px;border-radius:26px;background:#2a1238;border:3px solid #ffd36b;box-shadow:0 0 40px rgba(255,182,39,.2);padding:20px 24px}
+#room h1{font:400 40px 'Lilita One';display:flex;align-items:center;gap:14px}#room h1 small{font:700 15px Rubik;background:#ffffff14;border-radius:99px;padding:6px 14px;color:#c8a8d6}
+.qr{position:absolute;left:24px;top:96px;width:250px;height:330px;background:#fff8ee;border-radius:20px;padding:16px;color:#3a1440;text-align:center;font:700 14px Rubik}
+.qr .q{width:218px;height:218px;background:repeating-conic-gradient(#1a0b24 0 25%,#fff 0 50%) 0 0/27px 27px;border-radius:6px;opacity:.9}
+.qr b{display:block;font:400 34px 'Lilita One';color:#c2185b;letter-spacing:.12em;margin-top:8px}
+.teams{position:absolute;left:296px;right:24px;top:96px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.team{border-radius:20px;border:3px solid #1fd1c1;padding:10px 12px;min-height:440px;background:#2f1440}.team.d{border-color:#ffb627}
+.team h2{font:400 28px 'Lilita One';color:#1fd1c1;margin:0 0 10px 6px}.team.d h2{color:#ffb627}
+.pl{display:flex;flex-direction:column;gap:8px}
+.cd{position:relative;display:flex;align-items:center;gap:14px;background:#3c1d52;border-radius:16px;padding:6px 12px 6px 16px;height:58px;isolation:isolate}
+.cd .av{width:40px;height:40px;border-radius:50%;flex:none;display:block}.cd .av svg{width:100%;height:100%;display:block;clip-path:circle(50% at 50% 50%)}
+.cd b{font:800 17px Rubik}.cd small{display:block;font:700 13px Rubik;color:#ffb627}
+.cd .auv::before,.cd .auv::after{clip-path:circle(40% at 50% 50%)}
+.cd.new{animation:cin .35s ease-out}@keyframes cin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.cd.hide{visibility:hidden}
+.go{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:linear-gradient(#ffd36b,#ffb627);color:#3a2200;border-radius:16px;padding:12px 40px;font:400 26px 'Lilita One';box-shadow:0 6px 0 #b9770a}
+#full{position:absolute;left:0;top:0;width:1280px;height:720px;z-index:60;pointer-events:none;overflow:hidden}
+#shake{position:absolute;left:0;top:0;width:1280px;height:720px}
+/* tablero */
+.sb{position:absolute;top:24px;width:330px;height:96px;border-radius:22px;background:#2a1238;border:3px solid #1fd1c1;display:flex;align-items:center;gap:14px;padding:0 18px}
+.sb.t0{left:40px}.sb.t1{right:40px;border-color:#ffb627;flex-direction:row-reverse}
+.sb .av{width:62px;height:62px;border-radius:50%;flex:none}.sb .av svg{width:100%;height:100%;display:block;clip-path:circle(50% at 50% 50%)}
+.sb .auv::before,.sb .auv::after{clip-path:circle(40% at 50% 50%)}
+.sb h3{font:400 24px 'Lilita One';color:#1fd1c1}.sb.t1 h3{color:#ffb627}.sb .sc{margin-left:auto;font:400 52px 'Lilita One'}.sb.t1 .sc{margin:0 auto 0 0}
+.qq{position:absolute;left:390px;right:390px;top:30px;height:84px;border-radius:20px;border:3px solid #ff2d8a;background:#2a1238;display:grid;place-items:center;text-align:center;font:400 25px/1.15 'Lilita One';padding:0 16px}
+.brd{position:absolute;left:110px;right:110px;top:150px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,96px);gap:14px;padding:22px;border-radius:26px;background:#2a1238;border:3px solid #4a2266}
+.tile{position:relative;border-radius:16px;background:#3c1d52;display:flex;align-items:center;padding:0 20px;font:400 34px 'Lilita One';color:#ff5ca8;overflow:hidden}
+.tile .n{width:52px;height:52px;border-radius:50%;background:#ff2d8a;color:#fff;display:grid;place-items:center;font-size:30px;margin-right:16px;flex:none}
+.tile.on{background:linear-gradient(90deg,#4a1d66,#3c1d52)}.tile .p{margin-left:auto;color:#ffb627}
+.tile .burn{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;opacity:0}
+.bank{position:absolute;left:50%;top:600px;transform:translateX(-50%);font:400 40px 'Lilita One';color:#ffb627;background:#2a1238;border:3px solid #ffb627;border-radius:18px;padding:4px 28px}
+</style></head><body><div id="out"></div>
+<script src="../../avatars.js"></script><script src="../../logros.js"></script><script src="../../auras.js"></script><script src="../../tienda.js"></script>
+<script src="lib_kai.js"></script><script src="kai_set.js"></script><script src="kai_fx.js"></script>
+<script>
+const $=s=>document.querySelector(s);let U=0;
+const SV=(inner,w,h,vb)=>`<svg width="${w}" height="${h}" viewBox="${vb||'0 0 240 254'}" overflow="visible">${inner}</svg>`;
+function iconos(){const st=document.createElement('style');st.textContent=KS.auraCSS();document.head.appendChild(st);
+  const A=(av,k,s)=>`<i class="av aura auv aul-kj${k}" style="width:${s}px;height:${s}px">${avSVG(av)}</i>`;
+  $('#out').innerHTML=`<div class="hoja" style="align-items:center;gap:60px;padding:60px">
+   <figure><div class="icn">${KS.lavaIcon('li')}</div><figcaption>Lava (icono)</figcaption></figure>
+   <figure><div class="icn">${KS.mecaIcon('mi')}</div><figcaption>Mecakaiju (icono)</figcaption></figure>
+   <figure style="padding:70px">${A('ajolote','lava',200)}<figcaption style="margin-top:70px">Aura Lava</figcaption></figure>
+   <figure style="padding:70px">${A('tlacuache','meca',200)}<figcaption style="margin-top:70px">Aura Meca</figcaption></figure>
+   <figure>${A('ajolote','lava',44)} ${A('tlacuache','meca',44)}<figcaption>chiquitas</figcaption></figure></div>`}
+const NM={lava:'Lava',meca:'Mecakaiju',dragon:'Dragón del trueno',polilla:'Polilla de luz',simio:'Titán simio',ptero:'Pterokaiju'};
+function addCSS(t){const st=document.createElement('style');st.textContent=t;document.head.appendChild(st)}
+const words=t=>t.split(' ').map(w=>`<span class="l2-w">${[...w].map(c=>`<span class="l2-c"><i>${c}</i></span>`).join('')}</span>`).join('');
+function piezas(){addCSS(KS.buCSS()+KS.LCSS);const K=Object.keys(NM),TX={lava:'¡Esa la sabía!',meca:'Objetivo: la número 1',dragon:'¡Tres veces sí!',polilla:'Yo dije «luz»',simio:'¡Robo! 💪',ptero:'Ya casi ganamos'};
+  const AVS=['ajolote','tlacuache','perro','gato','conejo','cacomixtle'];
+  $('#out').innerHTML=`<div class="hoja" style="width:1500px;align-items:flex-start"><div class="chat">${K.map((k,i)=>`<div class="msg bu-kj${k}"><i>${avSVG(AVS[i])}</i><p><b>${NM[k]}</b>${TX[k]}</p></div>`).join('')}</div>
+   <div class="rows" style="width:1000px">${K.map(k=>`<div class="saytx w-kj${k}" data-k="${k}"><em>${NM[k].toUpperCase()}</em>${words(k==='simio'?'GORILA':k==='meca'?'ROBOT':k==='ptero'?'AVIÓN':k==='polilla'?'LÁMPARA':k==='dragon'?'TORMENTA':'VOLCÁN')}</div>`).join('')}</div></div>`;
+  window.playL=()=>document.querySelectorAll('.saytx').forEach(b=>KS.WRK[b.dataset.k](b,{shake:b}))}
+/* ===== escenas de la tele ===== */
+let AUREG=0;function regAura(){if(AUREG)return;AUREG=1;addCSS(KS.auraCSS())}
+const AUC=k=>k?` aura auv aul-kj${k}`:'';
+function cap(){$('#tv').insertAdjacentHTML('beforeend','<div id="cap" style="opacity:0"></div><div id="tag">Muestra · premios de temporada kaiju</div>')}
+function say(t,s){const c=$('#cap');if(!c)return;c.innerHTML=t+(s?`<small>${s}</small>`:'');c.style.opacity=t?1:0}
+function tvOn(){if(!$('#tv')){$('#out').innerHTML='<div id="tv"></div>'}}
+function sala(){tvOn();regAura();$('#tv').innerHTML=`<div id="shake"><div id="room"><h1>Sala de la partida <small>👪 Familia</small></h1>
+  <div class="qr"><div class="q"></div>Escaneen con la cámara<b>6LY9</b></div>
+  <div class="teams"><div class="team"><h2>Turquesas</h2><div class="pl" id="t0"></div></div><div class="team d"><h2>Dorados</h2><div class="pl" id="t1"></div></div></div>
+  <div class="go">¡Listo, a jugar!</div></div></div><div id="full"></div>`;cap()}
+function card(n,av,tm,t,au,hide){const d=document.createElement('div');d.className='cd new'+(hide?' hide':'');d.id='c-'+n;
+  d.innerHTML=`<i class="av${AUC(au)}">${avSVG(av)}</i><div><b>${n}</b><small>«${t}»</small></div>`;$('#t'+tm).appendChild(d);return d}
+async function entra(n,av,tm,t,k,au){const d=card(n,av,tm,t,au,1);await KF.ENT[k](d)}
+function tablero(){tvOn();regAura();const A=[['Perro',38],['Gato',24],['Pájaro',12],['Pez',9],['Tortuga',7],['Hámster',5],['Conejo',3],['Iguana',2]];
+  $('#tv').innerHTML=`<div id="shake"><div class="sb t0"><i class="av${AUC('lava')}">${avSVG('ajolote')}</i><div><h3>Turquesas</h3></div><div class="sc">120</div></div>
+   <div class="sb t1"><i class="av${AUC('meca')}">${avSVG('tlacuache')}</i><div><h3>Dorados</h3></div><div class="sc">150</div></div>
+   <div class="qq">Una mascota que tenga mucha gente</div>
+   <div class="brd">${A.map(([a,p],i)=>`<div class="tile${i<5?' on':''}"><div class="n">${i+1}</div>${i<5?`${a}<span class="p">${p}</span>`:''}<div class="burn"></div></div>`).join('')}</div>
+   <div class="bank">Robo: 90 × 2</div></div><div id="full"></div>`;cap()}
+function hoja(){const L=[['Lava',p=>KJ.lava.full(p)],['Lava rugiendo',p=>KJ.lava.full(p,{roar:1})],['Mecakaiju',p=>KJ.meca.full(p)],['Mecakaiju rugiendo',p=>KJ.meca.full(p,{roar:1})],['Dragón del trueno',p=>KJ.dragon.full(p)],['Dragón rugiendo',p=>KJ.dragon.full(p,{roar:1})],['Polilla de luz',p=>KJ.polilla.full(p)],['Titán simio',p=>KJ.simio.full(p)],['Titán golpe de pecho',p=>KJ.simio.full(p,{pound:1,roar:1})],['Pterokaiju',p=>KJ.ptero.full(p)],['Pterokaiju chillando',p=>KJ.ptero.full(p,{roar:1})]];
+  $('#out').innerHTML=`<div class="hoja">${L.map(([n,fn])=>`<figure>${SV(fn('k'+(++U)),260,276)}<figcaption>${n}</figcaption></figure>`).join('')}</div>`}
+/* ===== el video ===== */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const PLC={lava:['Noviembre','1.er lugar'],dragon:['Noviembre','2.° lugar'],polilla:['Noviembre','3.er lugar'],meca:['Diciembre','1.er lugar'],simio:['Diciembre','2.° lugar'],ptero:['Diciembre','3.er lugar']};
+function vScene(html){tvOn();$('#tv').innerHTML=`<div id="vs" style="position:absolute;left:0;top:0;width:1280px;height:720px">${html}</div>`;cap()}
+function galeria(roar){const R=(k,p)=>k==='polilla'?KJ.polilla.full(p,{flap:1}):k==='simio'?KJ.simio.full(p,roar?{pound:1,roar:1}:{}):KJ[k].full(p,roar?{roar:1}:{});
+  const row=(ks,m)=>`<div class="vrow"><h4>${m}</h4>${ks.map(k=>`<figure data-k="${k}">${SV(R(k,'g'+k+(++U)),180,190)}<figcaption>${NM[k]}<small>${PLC[k][1]}</small></figcaption></figure>`).join('')}</div>`;
+  return `<h2 class="vt">Premios de temporada · tema kaiju</h2>${row(['lava','dragon','polilla'],'Mes 1 · noviembre<small>mejoras (ya repartido)</small>')}${row(['meca','simio','ptero'],'Mes 2 · diciembre<small>nuevo</small>')}`}
+function vRoar(on){document.querySelectorAll('#vs figure[data-k]').forEach(f=>{const k=f.dataset.k;const R=k==='polilla'?KJ.polilla.full('r'+(++U),{flap:1}):k==='simio'?KJ.simio.full('r'+(++U),on?{pound:1,roar:1}:{}):KJ[k].full('r'+(++U),on?{roar:1}:{});f.firstElementChild.outerHTML=SV(R,180,190)})}
+let BUREG=0;
+async function video(){addCSS(`.vt{position:absolute;left:0;right:0;top:22px;text-align:center;font:400 40px 'Lilita One';color:#ffb627}
+ .vrow{position:absolute;left:40px;right:40px;display:flex;align-items:center;gap:26px}.vrow:nth-of-type(1){top:86px}.vrow:nth-of-type(2){top:340px}
+ .vrow h4{width:250px;font:400 30px/1.1 'Lilita One';color:#1fd1c1}.vrow h4 small{display:block;font:700 15px Rubik;color:#c8a8d6;margin-top:6px}
+ .vrow figure{width:280px;height:240px;background:#2a1238;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px}
+ .vrow figcaption{font:400 22px 'Lilita One';text-align:center}.vrow figcaption small{display:block;font:700 13px Rubik;color:#ffb627}
+ .vic .icn svg{clip-path:circle(50% at 50% 50%)}.vic{position:absolute;top:150px;display:flex;flex-direction:column;align-items:center;gap:14px;font:400 24px 'Lilita One'}.vic small{font:700 14px Rubik;color:#c8a8d6}`);
+  regAura();
+  /* 1. galería */
+  vScene(galeria(0));say('Monstruos originales: agresivos, no tiernos, pero en el estilo de los animalitos','Cada uno es único (nada de recolores) y tiene su movimiento estrella');await sleep(3200);
+  vRoar(1);say('Así se ven rugiendo');await sleep(2200);vRoar(0);await sleep(300);
+  /* 2. iconos y auras */
+  vScene(`<h2 class="vt">Lo del 1.er lugar: icono animado y aura</h2>
+   <div class="vic" style="left:70px"><div class="icn" style="width:220px;height:220px">${KS.lavaIcon('vli')}</div>Lava<small>icono: respira, echa vapor y ruge</small></div>
+   <div class="vic" style="left:350px"><div class="icn" style="width:220px;height:220px">${KS.mecaIcon('vmi')}</div>Mecakaiju<small>icono: luces, visor y núcleo que late</small></div>
+   <div class="vic" style="left:700px;top:200px"><i class="av aura auv aul-kjlava" style="width:170px;height:170px">${avSVG('ajolote')}</i><span style="margin-top:56px">Aura de Lava</span><small>con cualquier animalito</small></div>
+   <div class="vic" style="left:990px;top:200px"><i class="av aura auv aul-kjmeca" style="width:170px;height:170px">${avSVG('tlacuache')}</i><span style="margin-top:56px">Aura del Mecakaiju</span><small>con cualquier animalito</small></div>`);
+  say('Icono animado y aura con el kaiju a la vista','En el aura se asoma su cabeza y de vez en cuando ruge');await sleep(7000);
+  /* 3. burbujas y letras */
+  if(!BUREG){BUREG=1;addCSS(KS.buCSS()+KS.LCSS)}const K=Object.keys(NM),TX={lava:'¡Esa la sabía!',meca:'Objetivo: la número 1',dragon:'¡Tres veces sí!',polilla:'Yo dije «luz»',simio:'¡Robo! 💪',ptero:'Ya casi ganamos'};
+  const AVS=['ajolote','tlacuache','perro','gato','conejo','cacomixtle'],WD={lava:'VOLCÁN',meca:'ROBOT',dragon:'TORMENTA',polilla:'LÁMPARA',simio:'GORILA',ptero:'AVIÓN'};
+  vScene(`<div style="position:absolute;left:24px;top:24px;display:flex;gap:18px;align-items:flex-start"><div class="chat" style="gap:20px;padding-top:34px">${K.map((k,i)=>`<div class="msg bu-kj${k}"><i>${avSVG(AVS[i])}</i><p><b>${NM[k]}</b>${TX[k]}</p></div>`).join('')}</div>
+   <div class="rows" style="width:780px;gap:10px">${K.map(k=>`<div class="saytx w-kj${k}" data-k="${k}" style="min-height:72px;font-size:40px"><em>${NM[k].toUpperCase()}</em>${words(WD[k])}</div>`).join('')}</div></div>`);
+  say('Letras y burbujas de los seis','Las letras salen cuando contestan; el Pterokaiju da un chillido suave al pasar volando');
+  const pl=()=>document.querySelectorAll('#vs .saytx').forEach(b=>KS.WRK[b.dataset.k](b,{shake:b}));await sleep(500);pl();await sleep(3300);pl();await sleep(3200);
+  /* 4. entradas */
+  const EN=[['lava','Entrada de Lava (1.er lugar de noviembre)','Entra caminando con dos pisotones que hacen temblar la sala, ruge y su aliento de lava deja la tarjeta'],
+   ['dragon','Entrada del Dragón del trueno (2.° de noviembre)','Sus tres cabezas rugen y los tres rayos dejan la tarjeta'],
+   ['meca','Entrada del Mecakaiju (1.er lugar de diciembre)','Aterriza con propulsores, escanea con su láser rojo e imprime la tarjeta de arriba a abajo'],
+   ['simio','Entrada del Titán simio (2.° de diciembre)','Golpes de pecho y un hachazo con su hacha de cristal (una placa de la espalda de Lava, con diseño propio)']];
+  for(const [k,t,s] of EN){sala();card('Ana','gato',0,'Rápida',null);card('Beto','perro',1,'Ladronzuelo',null);say(t,s);await sleep(500);await entra('Hugo','ajolote',1,'Subcampeón',k,null);await sleep(700)}
+  /* 5. momentos en el tablero */
+  const MO=[['lavaSteal',{t:0,pts:180},'Robo grande con Lava puesto','Sale por un lado y lanza su aliento sobre el tablero: las fichas se queman un poco y los puntos vuelan a su equipo'],
+   ['lavaWin',{t:0},'Ganar la partida sin que les roben (Lava)','Pisotón con rugido, sencillo'],
+   ['mecaSteal',{t:1,pts:180},'Robo grande con el Mecakaiju puesto','Fija la mira en las fichas y les lanza misiles; los puntos vuelan a su equipo'],
+   ['mecaWin',{t:1},'Ganar la partida sin que les roben (Mecakaiju)','Sale con sus propulsores, carga su núcleo y dispara su rayo al cielo con fuegos artificiales']];
+  for(const [f,o,t,s] of MO){tablero();say(t,s);await sleep(700);await KF[f](o);await sleep(800)}
+  tablero();say('Estos momentos solo le salen a quien trae puesto el set del 1.er lugar','Como mucho una vez cada uno por partida');await sleep(3000);
+  /* 6. modo ligero */
+  document.documentElement.classList.add('lite');sala();card('Ana','gato',0,'Rápida',null);card('Beto','perro',1,'Ladronzuelo',null);say('Teles viejas y modo ligero: versión sencilla','Aparece, ruge y deja la tarjeta, sin efectos pesados');await sleep(400);await entra('Hugo','ajolote',1,'Subcampeón','meca',null);await sleep(400);
+  tablero();say('Teles viejas y modo ligero: versión sencilla');await sleep(400);await KF.lavaSteal({t:0,pts:180});await sleep(900);document.documentElement.classList.remove('lite');say('');window.DONE=1}
+const H=new URLSearchParams(location.search).get('h')||'hoja';
+const SC={hoja,iconos,piezas,sala,tablero,video:()=>setTimeout(video,400)};SC[H]&&SC[H]();
+</script></body></html>

@@ -440,6 +440,15 @@ Orden:
   `w` del set del 1er lugar; robo grande con `__onBigSteal` y ganar sin que les roben con `G.st.rob`; una vez por
   partida cada uno; el final espera al de ganar, máx. 4 s). Decisiones chicas: «traer puesto el set» = traer su aura (o
   su animalito, cuando lo tenga); al 2.° y 3.° de noviembre se les suma lo nuevo sin quitarles lo de antes.
+- 📨 **Muestra mandada (dic 2026), esperando su visto bueno** (meses 1 y 2): `fuente/rediseno/kaijus.html`
+  (`?h=video` arma el video; `?h=hoja`, `?h=iconos`, `?h=piezas`, `?h=sala`, `?h=tablero`). Dibujos en `lib_kai.js`
+  (`KJ.lava/meca/dragon/polilla/simio/ptero`, 240×254, con `{roar}`, `{pound}`, `{flap}`…), piezas en `kai_set.js`
+  (`KS`: iconos animados `lavaIcon`/`mecaIcon`, auras `AUK` con la cabeza que se asoma y ruge, burbujas `bu-kj<k>`,
+  letras `w-kj<k>` con `WRK`) y efectos de la tele en `kai_fx.js` (`KF.ENT[k]` entradas de Lava, Dragón, Meca y Simio;
+  `lavaSteal`/`lavaWin`/`mecaSteal`/`mecaWin` para `TPFX`; sonidos en `SND`; versión sencilla con `html.lite`). Todo en
+  sintaxis de Chrome 79. Decisiones chicas: el hacha del Titán simio es un cristal de la espalda de Lava con mango propio;
+  el chillido del Pterokaiju suena con sus letras; el Mecakaiju al ganar sin que les roben dispara su rayo al cielo con
+  fuegos artificiales.
 Reglas del tema:
 - Monstruos **originales**, inspirados en los clásicos, sin copiar diseños ni nombres.
 - Kaijus **agresivos, no tiernos**, conservando el estilo 1.
