@@ -470,6 +470,12 @@ Orden:
   con cejas en V y los dientes apretados con las comisuras hacia abajo. Meca: metal con reflejo de cromo de corte duro
   (`plate()`), visera en V, hocico con dientes de acero, pistones y costillas de placas. Ptero: alas con picos y
   desgarrones, pico con dientes, ceja y cresta azul.
+  🔁 **Cambio de plan (dic 2026): el arte de los kaijus serán imágenes generadas en Gemini** que hace el dueño y nos pasa
+  (se le escribe el prompt de cada uno: diseño propio, sin nombrar personajes con dueño, **fondo verde liso `#00FF00`**
+  para recortarlo, cuerpo completo sin cortar, sin humo/chispas/brillo en el fondo). Con cada imagen: recortarla (quitar
+  el verde y su reflejo en las orillas), sacar el icono de la cabeza y ponerla en el juego con los efectos animados encima
+  (ojos, grietas y cristales que laten, vapor, brasas, rayos; quieta en modo ligero). Lo visual nuevo va como muestra antes
+  de publicar. Primero: Lava («Coloso bajo la tormenta»).
   mandada (`kaijus2.html?k=lava|meca|simio|ptero`; Lava ya vive ahí también): cada pieza lleva volumen con `VOL()` de
   `lib_sil.js` (orilla que mira a la luz, textura en relieve con feTurbulence + feDiffuseLighting) sobre la silueta de
   siempre; Lava con grietas de magma y placas en el vientre; meca sin aletas, sin cuchillas en la cara, sin sierra en la
