@@ -305,11 +305,17 @@ cambian con este plan; el kaiju se queda con su dibujo de antes hasta la entrega
 
 Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
 1. ✅ **Entrega 1: arreglos y sistemas.** ✅ **Entrega 2** (v76). ✅ Entradas sin letrero ni cuadro grande (v78).
-2. **Kaiju «Lava»** con el estilo aprobado: en el juego y publicarlo solo (sin esperar al Dragón ni a la Polilla), y
-   mandarle el video de sus momentos en la tele.
+2. ✅ **Kaiju «Lava»** con el estilo aprobado, publicado en la v79. **Ahora (pidió el dueño): animarlo como personaje**
+   (pasos, respiración, cola, cabeza que se levanta, boca que se abre). Las piezas se recortaron de la imagen aprobada
+   (cabeza, torso, brazos, piernas, cola) y al dueño se le mandaron 7 prompts de edición para Gemini con lo que no existe
+   en la imagen (boca abierta, cuello, pecho detrás de los brazos, cadera detrás de las piernas, base de la cola,
+   uniones). El esqueleto (`kRig()` en `j_kai.js`, `KAI.lava.parts`, imágenes `img/kaiju/lava_p_*`) está armado en la
+   rama de trabajo con piezas provisionales (con huecos); falta enchufar las piezas completas cuando lleguen sus imágenes
+   y mandarle el video antes de publicarlo.
 3. **Los demás kaijus y premios de temporada, EN PAUSA** hasta que el dueño diga: no hacer prompts ni modelos de ningún
    otro kaiju (Dragón, Polilla, Meca, Simio, Ptero, Leviatán…). Cuando se retome: el método de «Ilustraciones nuevas».
-4. **Entrada de quien juega desde la pantalla**: que también tenga su entrada, con las mismas reglas.
+4. ✅ **Entrada de quien juega desde la pantalla** (v79): mismas reglas; espera a que la tele ya se vea y se oiga
+   (`entMeReady()` en `j_ent.js`). Prueba: `tentme`.
 5. **Su set «Atemporal»** (lo acordado; video antes de publicar).
 6. **Revisión final**: todas las pruebas, teles viejas y modo ligero.
 - El **cambio de link** sigue en pausa hasta que el dueño diga.
