@@ -3669,7 +3669,9 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
   const reg=a=>{if(!a)return a;CK.A.push(a);try{if(CK.rate<=0)a.pause();else if(CK.rate!==1)a.playbackRate=CK.rate}catch(e){}return a};
   function speed(r){CK.v=vnow();CK.t0=rnow();CK.rate=Math.max(0,+r||0);CK.T.forEach(arm);
     CK.A=CK.A.filter(a=>a.playState!=='finished'&&a.playState!=='idle');
-    CK.A.forEach(a=>{try{if(CK.rate<=0){if(a.playState!=='paused')a.pause()}else{a.playbackRate=CK.rate;if(a.playState==='paused')a.play()}}catch(e){}})}
+    /* al reanudar: play() la deja «pendiente» un cuadro; si en ese cuadro se le vuelve a cambiar la velocidad, Chrome la
+       sigue dejando pendiente y no avanza mientras la velocidad sube (se quedaba quieta y luego seguía de golpe) */
+    CK.A.forEach(a=>{try{if(CK.rate<=0){if(a.playState!=='paused')a.pause()}else if(a.playState==='paused'){a.playbackRate=CK.rate;a.play()}else if(!a.pending)a.playbackRate=CK.rate}catch(e){}})}
   const tier=id=>{if(id==='ce_creador')return 4;const x=typeof SHOPM!=='undefined'&&SHOPM['ce:'+id];return !x?-1:x.tp||x.r>=6?3:x.r===5?2:x.r===4?1:0};
   const lay=(X,c)=>{const d=document.createElement('div');d.className='ent-l '+c;d.setAttribute('aria-hidden','true');document.body.appendChild(d);X.L.push(d);RUN.push(d);return d};
   /* con varios cuadros, la curva va en cada tramo (si no, la curva se come los tiempos) */
