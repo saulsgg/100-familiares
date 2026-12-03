@@ -448,7 +448,8 @@ Orden:
   enorme como montaña, cabeza alta con corona de 4 cuernos y abanico de cristales detrás («parece una versión poderosa
   de Godzilla»; las encorvadas A y B parecían salamandras). Las versiones con cuerpo en V y contornos en la cabeza NO le
   gustaron. Afinada sin cambiar ángulo ni forma: boca rugiendo con colmillos (no sonrisa), púas oscuras en quijada y
-  hombros, garras largas. Esa es la base del estilo para todos los kaijus.
+  hombros, garras largas. Esa es la base del estilo para todos los kaijus. La boca abierta se veía rara: va **cerrada** (dientes
+  apretados con una línea de lava entre ellos y las comisuras hacia abajo; esperando su visto bueno).
   Antes: 📨 3 direcciones de Lava mandadas (dic 2026) (`fuente/rediseno/lava3.html?d=a|b|c`, solo
   imagen): A «Sombra en el humo» (de pie, contraluz), B «Grietas de magma» (encorvado, grietas de lava, luz desde el
   piso) y C «Coloso bajo la tormenta» (desde la calle, casi de frente, tormenta de ceniza con rayos). Cada una trae
@@ -542,6 +543,12 @@ Reglas del tema:
   (`.hr-echo`, un cuadro y dos cuadros atrás del galope, que se atrasan y lo alcanzan) y la entrada `atm()`.
   Decisiones chicas: ids de siempre (`cr`, `creador`, `fo_creador`, `bu_creador`, `ce_creador`, `tp_creador`) con el
   dibujo nuevo, así nadie pierde nada; el código del creador sigue dando el set (PF.cre) y abriendo su panel.
+- **Lo que dijo de la muestra (dic 2026)**: el **caballo está muy bien** (se queda así). El **aura no le gustó**: la quiere
+  más sencilla, un reloj cuyas manecillas giran a veces en sentido horario, a veces al revés, y a ratos se detienen
+  (inspirado en el tiempo detenido de cierto villano de anime, sin copiar su frase ni la esfera que invierte colores).
+  📨 Aura nueva mandada (`auraAtm()` en `atemporal.html`, `?h=aura`): reloj con aro, marcas y dos manecillas (el centro
+  queda detrás del animalito); ciclo de 10 s horario → se frena de golpe (todo gris + onda) → al revés → se frena → sigue
+  (el color regresa con una onda rápida). Falta que diga si le gustan el título, las letras, la burbuja y el túnel.
 - **Parte técnica adelantada** (sin publicar hasta que apruebe; estaba en una copia aparte del repo): reloj de las
   entradas que se puede frenar y pausar (`CK`, `tset`/`wait`/`reg`/`speed` dentro de `ENT` en `tienda.js`; todas sus
   animaciones y esperas van con él, también el medio segundo de la fila en `j_ent.js`), la entrada como tier 4 (no hace
