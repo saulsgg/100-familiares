@@ -305,13 +305,14 @@ cambian con este plan; el kaiju se queda con su dibujo de antes hasta la entrega
 
 Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
 1. ✅ **Entrega 1: arreglos y sistemas.** ✅ **Entrega 2** (v76). ✅ Entradas sin letrero ni cuadro grande (v78).
-2. ✅ **Kaiju «Lava»** con el estilo aprobado, publicado en la v79. **Ahora (pidió el dueño): animarlo con video** hecho
-   por el dueño en Gemini (Veo) a partir del kaiju calcado en alta resolución, sobre **fondo verde liso** (para recortarlo
-   y que se vea encima de la sala y el tablero), horizontal, de 8 s (se recortan: entrada ~4 s, robo ~3.5 s, ganar ~2.5 s).
-   Cuando lleguen: quitar el verde, comprimir a WebM con transparencia (que cargue rápido), ponerlos en sus momentos
-   (`j_kai.js`) y dejar la versión de imagen y efectos de ahora para teles viejas, modo ligero y teles que no muestren
-   video con transparencia. **Lo de armarlo por piezas quedó en pausa** (el esqueleto `kRig()` y las piezas provisionales
-   están solo en una copia aparte, sin publicar).
+2. ✅ **Kaiju «Lava»** con el estilo aprobado, publicado en la v79. **Ahora (dic 2026, pidió el dueño): sus momentos con
+   efectos y apariciones parciales** (ver la regla de abajo): entrada = sala oscura, tres pisotones con temblor y polvo,
+   solo los ojos naranjas y la silueta de los cuernos asomando por la orilla, y el aliento de lava barre desde fuera de
+   la pantalla; al irse el humo aparece el jugador · robo grande (lo más trabajado del set) = asoma solo la cabeza de lado
+   (recortada del calcado, con la boca abierta), se encienden los cristales y lanza el aliento sobre el tablero; las
+   fichas se queman y los puntos vuelan · ganar sin robos = pisotón, temblor, rugido y lluvia de brasas · el icono es el
+   único lugar con el kaiju completo, con animación suave. El esqueleto por piezas (`kRig()` en `j_kai.js`) se usa solo
+   para la cabeza que asoma y el icono. Los videos de Gemini (Veo) ya no hacen falta. Demo antes de publicar.
 3. **Los demás kaijus y premios de temporada, EN PAUSA** hasta que el dueño diga: no hacer prompts ni modelos de ningún
    otro kaiju (Dragón, Polilla, Meca, Simio, Ptero, Leviatán…). Cuando se retome: el método de «Ilustraciones nuevas».
 4. ✅ **Entrada de quien juega desde la pantalla** (v79): mismas reglas; espera a que la tele ya se vea y se oiga
@@ -486,6 +487,9 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
 - Las muestras de antes de los otros kaijus (`fuente/rediseno/kaijus*.html`, `lib_kai.js`, `kai_set.js`, `kai_fx.js`)
   quedan solo como idea de los movimientos (entradas, robo, letras, burbujas); los dibujos se rehacen con el método.
 Reglas del tema:
+- **Regla para todos los kaijus (dic 2026, la pidió el dueño)**: en la tele **nunca el modelo completo caminando** (se ve
+  artificial). Cada kaiju sale con **sus efectos característicos y solo una parte asomando** (cabeza, garra, cola, alas o
+  sombra), como en las películas de monstruos. El kaiju completo solo va en su icono, con animación suave.
 - Monstruos **originales**, inspirados en los clásicos, sin copiar diseños ni nombres.
 - **Cómo se dibujan (lo que manda, dic 2026)**: con el método de «Ilustraciones nuevas» (arriba, en «Reglas del dueño»
   y `fuente/kaiju/LEEME.txt`): dibujo de caricatura del dueño hecho en Gemini → `dib_clases.py` → `dib_estilo.py`.
