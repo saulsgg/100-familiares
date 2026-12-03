@@ -1,5 +1,5 @@
-<g fill="#fff" opacity=".3">
-<ellipse cx="606" cy="144" rx="22" ry="7" transform="rotate(-18 606 144)"/>
+<g data-h="head" fill="#fff" opacity=".32" filter="url(#fg-khb)"><ellipse cx="606" cy="144" rx="22" ry="7" transform="rotate(-18 606 144)"/><ellipse cx="655" cy="160" rx="9" ry="3.5" transform="rotate(-8 655 160)"/></g>
+<g data-h="body" fill="#fff" opacity=".3" filter="url(#fg-khb)">
 <ellipse cx="470" cy="345" rx="32" ry="10" transform="rotate(-35 470 345)"/>
 <ellipse cx="385" cy="425" rx="18" ry="6" transform="rotate(-25 385 425)"/>
 <ellipse cx="372" cy="640" rx="24" ry="8" transform="rotate(-72 372 640)"/>

@@ -14,7 +14,7 @@ body{margin:0;background:#1a0b24;font:600 16px system-ui;color:#fff5f8;padding:2
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch();pg=await b.new_page(viewport={'width':1240,'height':1000},device_scale_factor=1)
-        await pg.set_content(HTML)
+        await pg.goto('file://'+ROOT+'/version.js');await pg.set_content(HTML)
         await pg.add_script_tag(path=ROOT+'/avatars.js')
         await pg.evaluate('''([art,deco])=>{const a=AVM.lava;a.art=art;a.deco=deco;a.bg='#b23a2e';
           const ids=['jaguar','ajolote','cacomixtle','lava'];

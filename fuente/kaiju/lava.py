@@ -94,7 +94,23 @@ for i in range(1,n+1):
     mid=pts[np.argsort(np.abs((pts-c)@ax))[:max(3,len(pts)//10)]].mean(0)
     cl.append({'tip':tip.tolist(),'base':base.tolist(),'w':wid,'mid':mid.tolist()})
 res['claws']=cl
+
+# ---------- acabado: tono más oscuro (panza, bajo los brazos, cola, bajo la quijada) y cristales que brillan por dentro
+def cast(src,dst,dx,dy):return dst&shift(src,dx,dy)&~src
+DEEP={}
+DEEP['torso']=cast(DM['arm'],DM['torso'],10,18)|cast(DM['head'],DM['torso'],4,18)|(DM['torso']&(np.mgrid[0:1000,0:1000][0]>688))|(DM['torso']&nd.binary_dilation(DM['barm'],disk(14)))
+DEEP['tail']=(DM['tail']&~shift(DM['tail'],-2,-15))|(DM['tail']&nd.binary_dilation(DM['fleg'],disk(26)))
+DEEP['barm']=DM['barm']&~shift(DM['barm'],0,-11)
+DEEP['bleg']=cast(DM['torso'],DM['bleg'],6,16)
+DEEP['fleg']=cast(DM['arm'],DM['fleg'],8,16)
+for k in list(DEEP):
+    m=smooth(DEEP[k]&DM[k],2.5,.5);m=keep(m,70);DEEP[k]=nd.binary_dilation(m,disk(2))&nd.binary_dilation(DM[k],disk(5))
+    res['parts'][k]['dp']=trace(DEEP[k],1,-x0,-y0,simp=1.2)[0]
+crv=cr&A
+ce1=smooth(nd.binary_erosion(crd,disk(10)),1.5);ce1=keep(ce1,40)
+ce2=smooth(nd.binary_erosion(crd,disk(19)),1.5);ce2=keep(ce2,30)
+res['cr']['e1']=trace(ce1,1,-x0,-y0,simp=1.0,speck=8)[0];res['cr']['e2']=trace(ce2,1,-x0,-y0,simp=1.0,speck=8)[0]
 json.dump(res,open('res.json','w'))
 np.savez_compressed('vis.npz',**vis,cr=cr,A=A,B=B)
-np.savez_compressed('draw.npz',**{'d_'+k:v for k,v in DM.items()},**{'s_'+k:v for k,v in SHM.items()},**{f'hd{i}':v for i,v in enumerate(HD)},**{f'hs{i}':v for i,v in enumerate(HS)},crd=crd,csh=csh)
+np.savez_compressed('draw.npz',**{'d_'+k:v for k,v in DM.items()},**{'s_'+k:v for k,v in SHM.items()},**{f'hd{i}':v for i,v in enumerate(HD)},**{f'hs{i}':v for i,v in enumerate(HS)},**{'p_'+k:v for k,v in DEEP.items()},crd=crd,csh=csh,ce1=ce1,ce2=ce2)
 print('ok',res['box'],len(cl),'garras')

@@ -5,5 +5,12 @@ Se corre aquí mismo, en este orden (Python con numpy, pillow, scipy, scikit-ima
   python3 lava.py       partes del cuerpo (marcadas a mano), sombras y calcado con vtracer (tr.py)
   python3 build_svg.py  arma lava.svg (y lava_glow.svg): púas, garras, grietas, cara (face.svg) y brillos (hl.svg)
   python3 icon.py       el icono 200x200 (icon_art.svg, icon_deco.svg) para AV1.lava en avatars.js
+  python3 put_icon.py   lo pone en AV1.lava de avatars.js (después correr fuente/juego/build.py)
   python3 export.py     pasa el vector a img/kaiju/*.webp (cuerpo, brillo, resplandor, luz de borde y cabeza)
   python3 cmp.py c.png  captura de comparación junto a 3 animalitos, en grande y en chiquito (regla 4)
+
+Acabado (dic 2026, lo pidió el dueño): cuerpo morado oscuro con 3 tonos (base, sombra suave abajo a la derecha y tono
+hondo en panza, bajo los brazos y en la cola: 'dp' de lava.py) + contorno; brillos blancos difuminados (hl.svg y
+hornhl.svg); ojos naranjas con degradado, halo y puntito de luz y boca con lava (face.svg); grietas más gruesas con
+brillo naranja; cristales con centro claro, brillo ámbar y orilla naranja ('e1'/'e2' de lava.py). El cuerpo completo
+usa desenfoques (se pasa a imagen); el icono no lleva filtros (la orilla suave es un trazo transparente).

@@ -15,13 +15,16 @@ f1=lambda v:('%.1f'%v).rstrip('0').rstrip('.')
 fi=lambda v:'%d'%round(v)
 P=lambda p:fi(p[0]*s+OX)+','+fi(p[1]*s+OY)
 def tr_(m,simp=2.0):return trace(m&disk,s,OX,OY,simp=simp,speck=12)[0]
-C={'body':('#5d4b9e','#42347c','#2b1d55'),'cr':('#fff0c4','#ffad33','#a8500e'),'hn':('#3b2e58','#281e40','#1b1033')}
+# mismos colores que el cuerpo completo (build_svg.py); sin filtros: la orilla suave de las sombras es un trazo transparente
+C={'body':('#44366f','#35295c','#251b45','#160e2e'),'cr':('#ff8a1f','#ffbf4d','#fff2c4','#9a3f0c'),'hn':('#2c2244','#1e1733','#100a20')}
 W=5
-def blob(id,d,sh,col,anim='',lw=None,op=None):
-    f,sc,o=col;lw=W if lw is None else lw
+def soft(d,c,w=3.5):return f'<path d="{d}" fill="{c}" stroke="{c}" stroke-width="{w}" stroke-opacity=".4" stroke-linejoin="round"/>'
+def blob(id,d,sh,col,anim='',lw=None,op=None,dp=None,sf=True):
+    f,sc,o=col[0],col[1],col[-1];lw=W if lw is None else lw
     st=f'<path d="{op}" fill="none" stroke="{o}" stroke-width="{f1(lw)}" stroke-linejoin="round" stroke-linecap="round"/>' if op else f'<use href="#fg-{id}" fill="none" stroke="{o}" stroke-width="{f1(lw)}" stroke-linejoin="round"/>'
+    inner=(soft(sh,sc) if sf else f'<path d="{sh}" fill="{sc}"/>')+(soft(dp,col[2]) if dp else '')
     return (f'<path id="fg-{id}" d="{d}" fill="{f}">{anim}</path><clipPath id="fg-{id}c"><use href="#fg-{id}"/></clipPath>'
-            f'<path d="{sh}" fill="{sc}" clip-path="url(#fg-{id}c)"/>'+st)
+            f'<g clip-path="url(#fg-{id}c)">{inner}</g>'+st)
 def line(d,col,w=W):return ''
 def cone(base,tip,w,bend=0.):
     b=np.array(base,float);t=np.array(tip,float);dv=t-b;L=np.hypot(*dv);u=dv/L;n=np.array([-u[1],u[0]])
@@ -34,7 +37,7 @@ def cone(base,tip,w,bend=0.):
 cid=[0]
 def conep(base,tip,w,bend,col,lw):
     d,sh=cone(base,tip,w,bend);cid[0]+=1;op=d[:d.index('Z')]
-    return blob(f'kk{cid[0]}',d,sh,col,lw=lw,op=op)
+    return blob(f'kk{cid[0]}',d,sh,col,lw=lw,op=op,sf=False)
 H=lambda p:(p[0]/2,p[1]/2)
 SP=[((791,582),(736,467),40,.04),((1083,375),(995,347),34,.05),((1103,463),(1059,507),24,-.05),
     ((1237,505),(1219,571),28,.05),((1286,512),(1283,565),22,0),((1323,522),(1335,588),28,-.05),((1358,505),(1390,565),24,-.06),
@@ -42,7 +45,7 @@ SP=[((791,582),(736,467),40,.04),((1083,375),(995,347),34,.05),((1103,463),(1059
 def spk(L):
     ds=[cone(H(b),H(t),w*.85,bd) for b,t,w,bd in L];cid[0]+=1
     d=''.join(x[0] for x in ds);sh=''.join(x[1] for x in ds);op=''.join(x[0][:x[0].index('Z')] for x in ds)
-    return blob(f'kk{cid[0]}',d,sh,C['hn'],lw=W*.7,op=op)
+    return blob(f'kk{cid[0]}',d,sh,C['hn'],lw=W*.7,op=op,sf=False)
 # grietas del torso que caen en el círculo
 sk=np.load('sk.npy');sk=skeletonize(nd.binary_dilation(sk,np.ones((5,5),bool)))
 V=np.load('vis.npz');to=V['torso']
@@ -53,10 +56,12 @@ for Pl in lines(sk,minlen=22,spur=10,eps=1.8):
 crk=''.join(cr_)
 o=[]
 # cristales (laten)
-o.append(blob('kc',tr_(D['crd']),tr_(D['csh']),C['cr'],'<animate attributeName="fill" values="#fff0c4;#fffbe8;#fff0c4" dur="2.4s" repeatCount="indefinite"/>')+line(tr_(D['crd']),C['cr'][2]))
+o.append(f'<path id="fg-kc" d="{tr_(D["crd"])}" fill="{C["cr"][0]}"/><clipPath id="fg-kcc"><use href="#fg-kc"/></clipPath><g clip-path="url(#fg-kcc)">'
+  +soft(tr_(D['ce1']),C['cr'][1],5)+f'<path d="{tr_(D["ce2"])}" fill="{C["cr"][2]}" stroke="{C["cr"][2]}" stroke-width="5" stroke-opacity=".4" stroke-linejoin="round"><animate attributeName="opacity" values="1;.55;1" dur="2.4s" repeatCount="indefinite"/></path></g>'
+  f'<use href="#fg-kc" fill="none" stroke="{C["cr"][3]}" stroke-width="{W}" stroke-linejoin="round"/>')
 # torso con grietas y púas de la espalda y el hombro
 dT=tr_(D['d_torso'])
-o.append(blob('kt',dT,tr_(D['s_torso']),C['body'])+(f'<g clip-path="url(#fg-kt)" fill="none" stroke-linecap="round"><path d="{crk}" stroke="#ff7a1a" stroke-width="3.1"/><path d="{crk}" stroke="#ffd34a" stroke-width="1.2"/></g>' if crk else '')+line(dT,C['body'][2]))
+o.append(blob('kt',dT,tr_(D['s_torso']),C['body'],dp=tr_(D['p_torso']))+(f'<g clip-path="url(#fg-ktc)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="{crk}" stroke="#ff6a10" stroke-width="11" stroke-opacity=".18"/><path d="{crk}" stroke="#ff6a10" stroke-width="7" stroke-opacity=".28"/><path d="{crk}" stroke="#ff7a1a" stroke-width="4.2"/><path d="{crk}" stroke="#ffd34a" stroke-width="1.6"/></g>' if crk else ''))
 o.append(spk([SP[0],SP[8],SP[7]]))
 # cabeza (ruge): púas de la quijada, cuernos, cabeza, cara
 hg=spk(SP[1:7])
@@ -64,8 +69,9 @@ hd=np.any([D[f'hd{i}'] for i in range(4)],axis=0);hs=np.any([D[f'hs{i}'] for i i
 hg+=blob('kh',tr_(hd,1.4),tr_(hs,1.4),C['hn'],lw=W*.9)
 dH=tr_(D['d_head'],1.4)
 hg+=blob('kd',dH,tr_(D['s_head'],1.8),C['body'])
-face=re.sub(r'(\d+\.\d)\d*',r'\1',open('face.svg').read()).replace('stroke="#1e1438"','stroke="#2b1d55"')
-hl='<g fill="#fff" opacity=".3"><ellipse cx="606" cy="144" rx="22" ry="7" transform="rotate(-18 606 144)"/></g>'
+face=re.sub(r'(\d+\.\d)\d*',r'\1',open('face.svg').read())
+hl=re.search(r'<g data-h="head".*?</g>',open('hl.svg').read(),re.S).group(0).replace(' filter="url(#fg-khb)"','').replace(' data-h="head"','')
+hl+='<g fill="#fff" opacity=".22">'+open('hornhl.svg').read().strip()+'</g>'
 hg+=f'<g transform="translate({f1(OX)} {f1(OY)}) scale({s})">{face}{hl}</g>'
 # brillo de ojos y boca (pulsa; al rugir se prende)
 def gp(x,y):return P((x,y))
@@ -83,7 +89,10 @@ steam=''.join(f'<circle cx="{f1(nx)}" cy="{f1(ny)}" r="3" fill="url(#fg-kais)" o
 defs=('<defs><radialGradient id="fg-kaie"><stop offset="0" stop-color="#fff6c0"/><stop offset=".35" stop-color="#ffb020"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/></radialGradient>'
       '<radialGradient id="fg-kaim"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".4" stop-color="#ff8a1a" stop-opacity=".9"/><stop offset="1" stop-color="#ff4d00" stop-opacity="0"/></radialGradient>'
       '<radialGradient id="fg-kais"><stop offset="0" stop-color="#e8e2f0" stop-opacity=".8"/><stop offset="1" stop-color="#c8c0d4" stop-opacity="0"/></radialGradient></defs>')
-art=defs+'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.4;0 0" dur="3.4s" repeatCount="indefinite"/>'+''.join(o)+roar+'</g>'+steam
+rayo=('<g opacity="0"><animate attributeName="opacity" values="0;0;1;.2;1;0;0" keyTimes="0;.71;.72;.735;.75;.8;1" dur="6s" repeatCount="indefinite"/><rect width="200" height="200" fill="#b9c8ff" opacity=".35"/>'
+ '<path d="M176 0 L168 22 L178 26 L160 58 L170 62 L150 96" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>')
+# el rayo va en el dibujo (no en el fondo) para que el modo ligero lo apague
+art=defs+rayo+'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.4;0 0" dur="3.4s" repeatCount="indefinite"/>'+''.join(o)+roar+'</g>'+steam
 # los id de recortes deben ser fg- + solo letras (avComp les pone número): cambiar los números por letras
 def ab(m):
     n=int(m.group(2));t=''
@@ -97,6 +106,5 @@ open('icon_art.svg','w').write(art);print(len(art),'bytes')
 deco=('<defs><radialGradient id="fg-kail" cy="1" r=".75"><stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#ff7a2e" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a2e" stop-opacity="0"/></radialGradient></defs>'
  '<rect width="200" height="200" fill="url(#fg-kail)"/><g fill="#8a2634"><ellipse cx="26" cy="34" rx="58" ry="22"/><ellipse cx="170" cy="22" rx="66" ry="24"/><ellipse cx="96" cy="8" rx="50" ry="16"/></g>'
  '<g fill="#ffd27a"><circle cx="26" cy="120" r="3"/><circle cx="178" cy="132" r="2.5"/><circle cx="16" cy="78" r="2"/><circle cx="186" cy="90" r="2"/></g>'
- '<g opacity="0"><animate attributeName="opacity" values="0;0;1;.2;1;0;0" keyTimes="0;.71;.72;.735;.75;.8;1" dur="6s" repeatCount="indefinite"/><rect width="200" height="200" fill="#b9c8ff" opacity=".35"/>'
- '<path d="M176 0 L168 22 L178 26 L160 58 L170 62 L150 96" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>')
+)
 open('icon_deco.svg','w').write(deco)

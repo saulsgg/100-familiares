@@ -1,17 +1,21 @@
-import json,numpy as np,sys,math,os
+import json,numpy as np,sys,math,os,re
 sys.path.insert(0,'.')
 from skel import lines
 from scipy import ndimage as nd
 from skimage.morphology import skeletonize
 R=json.load(open('res.json'));x0,y0,BW,BH=R['box'];W=R['W']
 vis=np.load('vis.npz')
-C={'body':('#5d4b9e','#42347c','#2b1d55'),'cr':('#fff0c4','#ffad33','#a8500e'),
-   'hn':('#3b2e58','#281e40','#1b1033'),'bone':('#efe4ef','#c0afcc','#4a3964')}
+# cuerpo: base, sombra, tono hondo (panza, bajo los brazos, cola) y contorno; cristales: orilla, brillo y centro
+C={'body':('#44366f','#35295c','#251b45','#160e2e'),'cr':('#ff8a1f','#ffbf4d','#fff2c4','#9a3f0c'),
+   'hn':('#2c2244','#1e1733','#100a20'),'bone':('#efe4ef','#c0afcc','#4a3964')}
+BL='<filter id="fg-ksb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter><filter id="fg-khb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="fg-kgb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>'
 f1=lambda v:('%.1f'%v).rstrip('0').rstrip('.')
 def pt(p):return f1(p[0]-x0)+','+f1(p[1]-y0)
-def blob(id,d,sh,col):
-    f,s,o=col
-    return f'<clipPath id="fg-{id}"><path d="{d}"/></clipPath><path d="{d}" fill="{f}"/><path d="{sh}" fill="{s}" clip-path="url(#fg-{id})"/>'
+def blob(id,d,sh,col,dp=None):
+    f,s=col[0],col[1]
+    soft=' filter="url(#fg-ksb)"' if id[0]!='k' else ''
+    deep=f'<path d="{dp}" fill="{col[2]}" filter="url(#fg-ksb)"/>' if dp else ''
+    return f'<clipPath id="fg-{id}"><path d="{d}"/></clipPath><path d="{d}" fill="{f}"/><g clip-path="url(#fg-{id})"><path d="{sh}" fill="{s}"{soft}/>{deep}</g>'
 def line(d,col,w=W):return f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{f1(w)}" stroke-linejoin="round"/>'
 # ---- conos limpios (púas y garras): base dentro del cuerpo, punta afilada, curva suave
 def cone(base,tip,w,bend=0.):
@@ -75,29 +79,32 @@ def cracks(k):
     if k not in crk:return ''
     d=''.join(crk[k])
     return (f'<g clip-path="url(#fg-{k})" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-            f'<path d="{d}" stroke="#ff7a1a" stroke-width="{f1(W*.62)}"/><path d="{d}" stroke="#ffd34a" stroke-width="{f1(W*.24)}"/></g>')
+            f'<path d="{d}" stroke="#ff6a10" stroke-width="{f1(W*2.6)}" opacity=".55" filter="url(#fg-kgb)"/>'
+            f'<path d="{d}" stroke="#ff7a1a" stroke-width="{f1(W*.88)}"/><path d="{d}" stroke="#ffd34a" stroke-width="{f1(W*.34)}"/></g>')
 def part(k):
-    p=R['parts'][k];return blob(k,p['d'],p['sh'],C['body'])+cracks(k)+line(p['d'],C['body'][2])
+    p=R['parts'][k];return blob(k,p['d'],p['sh'],C['body'],p.get('dp'))+cracks(k)+line(p['d'],C['body'][3])
+HHL=f'<g transform="translate({-x0} {-y0})"><g data-h="horn" fill="#fff" opacity=".22" filter="url(#fg-khb)">'+open('hornhl.svg').read()+'</g></g>'
 o=[]
-c=R['cr'];o.append(blob('cr',c['d'],c['sh'],C['cr'])+line(c['d'],C['cr'][2]))
+c=R['cr'];o.append(f'<clipPath id="fg-cr"><path d="{c["d"]}"/></clipPath><path d="{c["d"]}" fill="{C["cr"][0]}"/><g clip-path="url(#fg-cr)">'
+  f'<path d="{c["e1"]}" fill="{C["cr"][1]}" filter="url(#fg-khb)"/><path d="{c["e2"]}" fill="{C["cr"][2]}" filter="url(#fg-khb)"/></g>'+line(c['d'],C['cr'][3]))
 o.append(part('tail')+''.join(CL.get('tail',[])))
 o.append(part('barm')+''.join(CL.get('barm',[]))+spikes('barm'))
 o.append(part('bleg')+''.join(CL.get('bleg',[])))
 o.append(part('torso')+''.join(CL.get('torso',[]))+spikes('back')+spikes('frill')+spikes('right')+spikes('chin'))
 o.append(part('fleg')+''.join(CL.get('fleg',[])))
 for i,h in enumerate(R['horns']):o.append(blob(f'h{i}',h['d'],h['sh'],C['hn'])+line(h['d'],C['hn'][2],W*.9))
+o.append(HHL)
 o.append(part('head'))
 o.append(part('arm')+spikes('farm')+''.join(CL.get('arm',[])))
-HEADONLY=spikes('frill')+spikes('chin')+''.join(blob(f'h{i}',h['d'],h['sh'],C['hn'])+line(h['d'],C['hn'][2],W*.9) for i,h in enumerate(R['horns']))+part('head')
-FACE0=open('face.svg').read().replace('stroke="#1e1438"','stroke="#2b1d55"');FACE=FACE0+open('hl.svg').read()
+HEADONLY=spikes('frill')+spikes('chin')+''.join(blob(f'h{i}',h['d'],h['sh'],C['hn'])+line(h['d'],C['hn'][2],W*.9) for i,h in enumerate(R['horns']))+HHL+part('head')
+FACE0=open('face.svg').read();HL=open('hl.svg').read();FACE=FACE0+HL
 o.append(f'<g transform="translate({-x0} {-y0})">{FACE}</g>')
-svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {BW} {BH}">'+''.join(o)+'</svg>'
+svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {BW} {BH}"><defs>{BL}</defs>'+''.join(o)+'</svg>'
 open('lava.svg','w').write(svg)
-open('lava_head.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {BW} {BH}">'+HEADONLY+f'<g transform="translate({-x0} {-y0})">{FACE0}<ellipse cx="606" cy="144" rx="22" ry="7" transform="rotate(-18 606 144)" fill="#fff" opacity=".3"/></g></svg>')
+HL1=re.search(r'<g data-h="head".*?</g>',HL,re.S).group(0)
+open('lava_head.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {BW} {BH}"><defs>{BL}</defs>'+HEADONLY+f'<g transform="translate({-x0} {-y0})">{FACE0}{HL1}</g></svg>')
 # capa que brilla (para mezclar en «screen»): lo que no brilla va en negro
-import re
 g=svg
-for c in ['#5d4b9e','#42347c','#2b1d55','#1e1438','#3b2e58','#281e40','#1b1033','#efe4ef','#c0afcc','#4a3964','#a8500e','#3a0d1a','#7a2a08']:g=g.replace(f'"{c}"','"#000"')
-g=g.replace('"#fff0c4"','"#ffc85a"').replace('"#ffad33"','"#ff8a1a"')
-g=re.sub(r'<g fill="#fff" opacity="\.3">.*?</g>','',g,flags=re.S)
+for c in list(C['body'])+list(C['hn'])+list(C['bone'])+[C['cr'][3],'#1e1438','#3a0d1a','#7a2a08','#fff']:g=g.replace(f'"{c}"','"#000"')
+g=re.sub(r'<g data-h=.*?</g>','',g,flags=re.S)
 open('lava_glow.svg','w').write(g);print(len(svg),'bytes', {k:len(v) for k,v in crk.items()})
