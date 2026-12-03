@@ -51,3 +51,17 @@ function TOON(id,o){/* o.b = bandas [dx,dy,color,opacidad,despeinado] de la más
   <feTurbulence type="fractalNoise" baseFrequency="${o.hf||'0.18 0.03'}" numOctaves="2" seed="${o.seed||4}" result="nz"/>
   ${o.b.map((b,n)=>r(n,b)).join('')}
   <feMerge><feMergeNode in="SourceGraphic"/>${o.b.map((b,n)=>`<feMergeNode in="L${n}"/>`).join('')}</feMerge></filter>`}
+/* placas (celdas de Voronoi) para piel de roca o escamas grandes */
+function clipHP(Q,m,n){const out=[];for(let i=0;i<Q.length;i++){const a=Q[i],b=Q[(i+1)%Q.length],da=(a[0]-m[0])*n[0]+(a[1]-m[1])*n[1],db=(b[0]-m[0])*n[0]+(b[1]-m[1])*n[1];
+  if(da<=0)out.push(a);if((da<0&&db>0)||(da>0&&db<0)){const t=da/(da-db);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return out}
+function voro(L,g,j,sx){sx=sx||1;const xs=L.map(p=>p[0]),ys=L.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),S=[];let row=0;
+  for(let y=y0-g;y<=y1+g;y+=g*.86,row++)for(let x=x0-g+(row%2)*g*sx*.5;x<=x1+g;x+=g*sx){const p=[x+rr(-j,j)*g*sx,y+rr(-j,j)*g];
+    if(pip(L,p)||pip(L,[p[0]+g,p[1]])||pip(L,[p[0]-g,p[1]])||pip(L,[p[0],p[1]+g])||pip(L,[p[0],p[1]-g]))S.push(p)}
+  return S.map(s=>{let Q=[[s[0]-2*g*sx,s[1]-2*g],[s[0]+2*g*sx,s[1]-2*g],[s[0]+2*g*sx,s[1]+2*g],[s[0]-2*g*sx,s[1]+2*g]];
+    S.forEach(n=>{if(n===s)return;const dx=n[0]-s[0],dy=n[1]-s[1];if(Math.abs(dx)>3*g*sx||Math.abs(dy)>3*g)return;Q=clipHP(Q,[(s[0]+n[0])/2,(s[1]+n[1])/2],[dx,dy])});return{s,Q}})}
+/* orillas de cada placa: las que miran a la luz (un poquito hacia adentro) y las del otro lado */
+function cellLines(cells,lx,ly,ins){let hi='',lo='',all='';cells.forEach(c=>{const Q=c.Q,N=Q.length;if(N<3)return;let cx=0,cy=0;Q.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=N;cy/=N;
+  const s=sarea(Q)>0?1:-1;all+=dP(Q);
+  for(let i=0;i<N;i++){const a=Q[i],b=Q[(i+1)%N],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=dy/l*s,ny=-dx/l*s,f=nx*lx+ny*ly,
+    ia=[a[0]+(cx-a[0])*ins,a[1]+(cy-a[1])*ins],ib=[b[0]+(cx-b[0])*ins,b[1]+(cy-b[1])*ins];
+    if(f>.3)hi+=`M${pt(ia)}L${pt(ib)}`;else if(f<-.3)lo+=`M${pt(ia)}L${pt(ib)}`}});return{hi,lo,all}}

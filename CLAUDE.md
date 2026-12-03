@@ -460,6 +460,16 @@ Orden:
   hacha = cristal ámbar de Lava con mango de hueso. Pterokaiju: volando, visto desde abajo, alas que dejan pasar la luz
   de la tormenta (venas azules), cresta y garras de las alas en azul eléctrico.
   Lo que dijo (dic 2026): «se ven muy ocultos», el simio feo, el ptero pasable, el meca con muchos picos. 📨 Versión 2
+  Después (dic 2026): la versión 2 «parece de plastilina» (por el volumen suave de `VOL()`); pidió más presupuesto,
+  que se vean **agresivos y filosos**. 📨 Versión 3 mandada: `fuente/rediseno/kaijus3.html?k=lava|meca|simio|ptero` con
+  herramientas nuevas en `lib_fil.js`: sombreado de **corte duro** tipo cómic (`TOON()`: bandas del lado de la luz,
+  filo brillante y rebote cálido de abajo, despeinadas con ruido), orillas con picos/pelo (`jag()`), mechones
+  (`strands()`), tinta que se adelgaza (`taper()`), tubos con puntas redondas (`tubeL()`) y placas de Voronoi
+  (`voro()`/`cellLines()`) para piel de roca. Simio: pelo erizado, gruñido con colmillos, cicatrices que brillan,
+  helicópteros (`heli()`) y reflectores. Lava: placas de roca solo del lado de la luz, grietas de magma, cabeza blindada
+  con cejas en V y los dientes apretados con las comisuras hacia abajo. Meca: metal con reflejo de cromo de corte duro
+  (`plate()`), visera en V, hocico con dientes de acero, pistones y costillas de placas. Ptero: alas con picos y
+  desgarrones, pico con dientes, ceja y cresta azul.
   mandada (`kaijus2.html?k=lava|meca|simio|ptero`; Lava ya vive ahí también): cada pieza lleva volumen con `VOL()` de
   `lib_sil.js` (orilla que mira a la luz, textura en relieve con feTurbulence + feDiffuseLighting) sobre la silueta de
   siempre; Lava con grietas de magma y placas en el vientre; meca sin aletas, sin cuchillas en la cara, sin sierra en la
