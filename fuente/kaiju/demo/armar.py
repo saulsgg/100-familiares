@@ -23,6 +23,7 @@ def kat(real):
 # la entrada va con acercamiento a la columna de los Dorados (la sala completa se ve chiquita en 1920×1080)
 segs=[];ranges=[('a0','a1','crop=960:540:780:190,scale=1920:1080:flags=lanczos'),('b0','b1',''),('c0','c1','')];vr=[]
 for a,b,z in ranges:
+    if a not in tl['M']:continue
     r0,r1=tl['M'][a][0],tl['M'][b][0];vr.append((tl['M'][a][1],tl['M'][b][1]))
     pts=sorted([r0,r1]+[m[0] for m in MK if r0<m[0]<r1])
     for x,y in zip(pts,pts[1:]):segs.append((vt(x),vt(y),kat(x),z))

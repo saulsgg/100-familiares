@@ -330,7 +330,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
    🔁 **Ese video no le convenció; se rehízo (dic 2026)** con la regla nueva de abajo («Estilo de los momentos»):
    cabeza como sombra entre niebla (solo brillan ojos y cristales), carga de cristales de la cola a la cabeza, aliento
    en capas de 18 % del alto con explosión, luz, temblor con desenfoque y brasas, pisotones con polvo y grietas que se
-   enfrían, fichas al rojo y quemadas, y sonidos propios sintetizados (`KSND`; sus archivos irían en `KAI.lava.snd`).
+   enfrían, fichas al rojo y quemadas, y sonidos propios sintetizados (después se quitaron: ver «Efectos especiales»).
    La entrada dura 4 s (`kaiEnt.ms`, lo lee `tienda.js` con `XFX[k].ms`). 📨 **Demo mandada, SIN publicar, esperando
    su visto bueno.** Cómo grabar la demo: `fuente/kaiju/demo/` (ver el paso 7 del LEEME).
    🔁 **CAMBIO DE RUMBO (dic 2026, lo pidió el dueño; manda sobre lo de arriba y sobre las reglas de los kaijus):**
@@ -415,12 +415,16 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
   - **Paquetes por set** (`fuente/juego/j_fxp.js`, un solo lugar): `FXP.<fx> = {st, mv, cl, pf, rm, ce, entMs, ent}`.
     Lava: robo grande = la ficha misma se derrite (filtro SVG con mapa de desplazamiento que la escurre como cera, la
     pone al rojo y luego quemada, con sus grietas que brillan dentro de la ficha), llamas, humo y gotas; los puntos
-    vuelan con estela de fuego y estallan en el marcador; luz naranja y temblor. MVP = carga en la orilla, rugido (solo
-    sonido), aliento en capas desde fuera de la pantalla hasta la tarjeta del MVP, explosión y la tarjeta se queda
-    brillando (`.fx-mvl`). Ganar sin robos = destello, temblor corto y lluvia de brasas. Entrada (`ENT.X.kaiju`, 3.6 s):
-    marco de piedras facetadas que salen de abajo, grietas de magma en zigzag que se encienden desde abajo, cristales de
-    ámbar de 3 tonos que se prenden uno por uno, brasas, temblor ligero; la tarjeta aparece a 1.25 s y al final el marco
-    se enfría y se desmorona. Todo con su versión ligera. Para otro set solo se agrega su objeto `FXP.hielo={…}`.
+    vuelan con estela de fuego y estallan en el marcador; luz naranja y temblor; el letrero del robo sale con fuego
+    (`fxHoldCinta(ms,'fx-fire')`, `.rib.fx-fire`). MVP (dic 2026, lo corrigió el dueño: **sale del icono**, no entra):
+    se carga en la tarjeta del MVP, rugido, y el aliento en capas sale de su icono hacia arriba y fuera de la pantalla;
+    la tarjeta se queda brillando (`.fx-mvl`); va en una capa `fx-top` encima del final; en ligero solo el brillo, sin
+    rayo. Ganar sin robos = destello, temblor corto y lluvia de brasas. Entrada (`ENT.X.kaiju`, 3.6 s; dic 2026, 2.ª idea
+    del dueño, 📨 demo rápida mandada): ya no es un marco encimado: **el borde mismo de la fila** del jugador en la sala
+    se vuelve de roca (un SVG justo sobre su borde, con su curva), le corren grietas de magma en zigzag desde abajo, le
+    brotan 4 cristalitos de ámbar en las esquinas, suelta brasas y tiembla poquito; al final se enfría y vuelve a ser el
+    borde normal (en ligero, solo un brillo naranja del borde). Lava ya no tiene sonidos: solo los archivos del dueño
+    (`FXSND`). La insignia del aura de Lava es un cristal (`img/kaiju/lava_cristal.svg`), ya no la cara. Todo con su versión ligera. Para otro set solo se agrega su objeto `FXP.hielo={…}`.
   - Se quitaron `j_kai.js`, `j_tpm.js` (sus momentos pasaron a poderes), las imágenes de la cabeza y el cuerpo del kaiju
     (solo queda `lava_head.webp` para el aura y la burbuja) y la prueba `ttpm`. Prueba nueva: `tpow`.
   - Video demo: `fuente/kaiju/demo/grabar.py` y `armar.py` (ver el paso 7 del LEEME).
@@ -534,6 +538,11 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
   más grande de sus últimas 40 partidas (`j-robo`) y, desde 10 partidas, el umbral es el que deja arriba a 1 de cada 5
   (nunca menos de 60). Al haber uno: `R.bigSteal={t,pts,uid}`, `G.st.bigSteals` y `window.__onBigSteal` (ahí se
   enganchan los kaiju de la entrega 3). Quien contestó el robo guarda `c.roboMax`. Prueba: `trobo`.
+  🔁 Dic 2026 (lo pidió el dueño: que sea sorpresa, ~1 de cada 8 a 10 partidas): solo cuenta si el equipo que roba **iba
+  perdiendo y queda arriba** (de verdad le da la vuelta); umbral = el que deja arriba a 1 de cada 9 de las últimas 40
+  partidas (`ROBO` en `j_stats.js`, guardado en `j-robo2`), 170 hasta tener 10 partidas y nunca menos de 100.
+  Simulado: ~1 de cada 9 a 10 partidas. En el final, quien roba se lleva todos los puntos del robo (`G.st.p[uid].pts`) y
+  el MVP/SVP dice por qué (`why` en `finData`: «Se robó N puntos», respuestas, botones; `.sh-why`).
 
 ### Entrega 2: presentación de equipos y final de partida (muestra primero)
 - **Presentación al empezar la partida**, inspirada en las de juegos como Apex:

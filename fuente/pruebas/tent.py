@@ -61,7 +61,7 @@ async def main():
         ok(max(x['room']+x['full'] for x in r)==1,'de la fila sale una a la vez')
         ok(max(x['wait'] for x in r)>=3,'mientras, las demás brillan esperando (%d)'%max(x['wait'] for x in r))
         ok(max(x['short'] for x in r)>=3,'con más de 2 esperando van en versión corta')
-        ok(any(x['full'] and x['hide'] for x in r),'en la de pantalla completa su tarjeta aparece al final')
+        ok(any(x['full'] and not x['hide'] for x in r),'la de Lava sale en su propia fila (dic 2026: su borde se vuelve roca, la tarjeta se ve desde el principio)')
         # tramos de cada entrada de la fila y la pausa entre ellas
         segs=[];cur=None
         for x in r:
