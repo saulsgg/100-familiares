@@ -305,13 +305,13 @@ cambian con este plan; el kaiju se queda con su dibujo de antes hasta la entrega
 
 Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
 1. ✅ **Entrega 1: arreglos y sistemas.** ✅ **Entrega 2** (v76). ✅ Entradas sin letrero ni cuadro grande (v78).
-2. ✅ **Kaiju «Lava»** con el estilo aprobado, publicado en la v79. **Ahora (pidió el dueño): animarlo como personaje**
-   (pasos, respiración, cola, cabeza que se levanta, boca que se abre). Las piezas se recortaron de la imagen aprobada
-   (cabeza, torso, brazos, piernas, cola) y al dueño se le mandaron 7 prompts de edición para Gemini con lo que no existe
-   en la imagen (boca abierta, cuello, pecho detrás de los brazos, cadera detrás de las piernas, base de la cola,
-   uniones). El esqueleto (`kRig()` en `j_kai.js`, `KAI.lava.parts`, imágenes `img/kaiju/lava_p_*`) está armado en la
-   rama de trabajo con piezas provisionales (con huecos); falta enchufar las piezas completas cuando lleguen sus imágenes
-   y mandarle el video antes de publicarlo.
+2. ✅ **Kaiju «Lava»** con el estilo aprobado, publicado en la v79. **Ahora (pidió el dueño): animarlo con video** hecho
+   por el dueño en Gemini (Veo) a partir del kaiju calcado en alta resolución, sobre **fondo verde liso** (para recortarlo
+   y que se vea encima de la sala y el tablero), horizontal, de 8 s (se recortan: entrada ~4 s, robo ~3.5 s, ganar ~2.5 s).
+   Cuando lleguen: quitar el verde, comprimir a WebM con transparencia (que cargue rápido), ponerlos en sus momentos
+   (`j_kai.js`) y dejar la versión de imagen y efectos de ahora para teles viejas, modo ligero y teles que no muestren
+   video con transparencia. **Lo de armarlo por piezas quedó en pausa** (el esqueleto `kRig()` y las piezas provisionales
+   están solo en una copia aparte, sin publicar).
 3. **Los demás kaijus y premios de temporada, EN PAUSA** hasta que el dueño diga: no hacer prompts ni modelos de ningún
    otro kaiju (Dragón, Polilla, Meca, Simio, Ptero, Leviatán…). Cuando se retome: el método de «Ilustraciones nuevas».
 4. ✅ **Entrada de quien juega desde la pantalla** (v79): mismas reglas; espera a que la tele ya se vea y se oiga
