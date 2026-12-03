@@ -1402,6 +1402,8 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .kai-p{position:absolute;left:0;top:0;display:block;pointer-events:none}
 .kai-hw{position:absolute;left:0;top:0;will-change:transform}
 .kai-hw canvas{position:absolute;left:0;top:0;display:block}
+.kai-hf{position:absolute;left:0;top:0;width:100%;height:100%}
+.kai-blm{filter:blur(9px);opacity:.9}
 .kai-bm b{position:absolute;left:0;top:0;width:100%;height:100%}
 .kai-bm0{background:linear-gradient(180deg,rgba(255,90,10,0),rgba(255,90,10,.4) 30%,rgba(255,140,40,.55) 50%,rgba(255,90,10,.4) 70%,rgba(255,90,10,0));-webkit-clip-path:polygon(0 25%,100% -30%,100% 130%,0 75%);clip-path:polygon(0 25%,100% -30%,100% 130%,0 75%)}
 .kai-bm1{background:linear-gradient(180deg,rgba(255,70,10,0),rgba(255,80,10,.85) 18%,#ff9a2a 34%,#fff1c0 46%,#fff 50%,#fff1c0 54%,#ff9a2a 66%,rgba(255,80,10,.85) 82%,rgba(255,70,10,0));-webkit-clip-path:polygon(0 38%,100% 8%,100% 92%,0 62%);clip-path:polygon(0 38%,100% 8%,100% 92%,0 62%)}
@@ -3835,7 +3837,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
     if(t===4&&!o.prev)return atm(el,o,lite);
-    let ms=o.ms||MS[Math.min(t,3)];if(o.prev)ms=Math.min(ms,1600);if(lite)ms=Math.min(ms,[800,1000,1200,2200][Math.min(t,3)]);
+    let ms=o.ms||(t>=3&&!o.prev&&XFX[k]&&XFX[k].ms)||MS[Math.min(t,3)];if(o.prev)ms=Math.min(ms,1600);if(lite)ms=Math.min(ms,[800,1000,1200,2200][Math.min(t,3)]);
     const X={L:[]},snd=(n,v)=>{try{o.snd&&o.snd(n,v)}catch(e){}};
     if(o.prev||t<=1){const c=card(X,el,t===1);if(t===4)c.fx.className+=' ent-a';
       if(lite){flash(el,'#ffb627',ms);const e=mk(c.fx,ICO[k]||'✨',`font-size:${Math.min(40,c.h*.7)}px`);an(e,[{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(.5)`,opacity:0},{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(1)`,opacity:1,offset:.3},{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(1)`,opacity:0}],{duration:ms})}

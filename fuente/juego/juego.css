@@ -518,6 +518,8 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .kai-p{position:absolute;left:0;top:0;display:block;pointer-events:none}
 .kai-hw{position:absolute;left:0;top:0;will-change:transform}
 .kai-hw canvas{position:absolute;left:0;top:0;display:block}
+.kai-hf{position:absolute;left:0;top:0;width:100%;height:100%}
+.kai-blm{filter:blur(9px);opacity:.9}
 .kai-bm b{position:absolute;left:0;top:0;width:100%;height:100%}
 .kai-bm0{background:linear-gradient(180deg,rgba(255,90,10,0),rgba(255,90,10,.4) 30%,rgba(255,140,40,.55) 50%,rgba(255,90,10,.4) 70%,rgba(255,90,10,0));-webkit-clip-path:polygon(0 25%,100% -30%,100% 130%,0 75%);clip-path:polygon(0 25%,100% -30%,100% 130%,0 75%)}
 .kai-bm1{background:linear-gradient(180deg,rgba(255,70,10,0),rgba(255,80,10,.85) 18%,#ff9a2a 34%,#fff1c0 46%,#fff 50%,#fff1c0 54%,#ff9a2a 66%,rgba(255,80,10,.85) 82%,rgba(255,70,10,0));-webkit-clip-path:polygon(0 38%,100% 8%,100% 92%,0 62%);clip-path:polygon(0 38%,100% 8%,100% 92%,0 62%)}

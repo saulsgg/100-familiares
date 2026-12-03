@@ -322,6 +322,12 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
    robo la boca queda en la orilla del tablero de su lado y el cuello se va por la esquina; ganar sin robos ya no
    enseña al kaiju (solo pisotón con grieta de lava, rugido y brasas); el icono conserva su encuadre (pecho para arriba)
    y solo se le agregó la quijada (8°). Lo de antes (cuerpo completo caminando) está en git (v79) por si lo pide.
+   🔁 **Ese video no le convenció; se rehízo (dic 2026)** con la regla nueva de abajo («Estilo de los momentos»):
+   cabeza como sombra entre niebla (solo brillan ojos y cristales), carga de cristales de la cola a la cabeza, aliento
+   en capas de 18 % del alto con explosión, luz, temblor con desenfoque y brasas, pisotones con polvo y grietas que se
+   enfrían, fichas al rojo y quemadas, y sonidos propios sintetizados (`KSND`; sus archivos irían en `KAI.lava.snd`).
+   La entrada dura 4 s (`kaiEnt.ms`, lo lee `tienda.js` con `XFX[k].ms`). 📨 **Demo mandada, SIN publicar, esperando
+   su visto bueno.** Cómo grabar la demo: `fuente/kaiju/demo/` (ver el paso 7 del LEEME).
 3. **Los demás kaijus y premios de temporada, EN PAUSA** hasta que el dueño diga: no hacer prompts ni modelos de ningún
    otro kaiju (Dragón, Polilla, Meca, Simio, Ptero, Leviatán…). Cuando se retome: el método de «Ilustraciones nuevas».
 4. ✅ **Entrada de quien juega desde la pantalla** (v79): mismas reglas; espera a que la tele ya se vea y se oiga
@@ -509,6 +515,19 @@ Reglas del tema:
 - **Regla para todos los kaijus (dic 2026, la pidió el dueño)**: en la tele **nunca el modelo completo caminando** (se ve
   artificial). Cada kaiju sale con **sus efectos característicos y solo una parte asomando** (cabeza, garra, cola, alas o
   sombra), como en las películas de monstruos. El kaiju completo solo va en su icono, con animación suave.
+- **Estilo de los momentos de TODOS los kaijus (regla del dueño, dic 2026; detalle en el paso 7 de
+  `fuente/kaiju/LEEME.txt`)**:
+  1. **La parte que asoma es una sombra**: silueta oscura que sale de la oscuridad entre humo y niebla, orillas
+     difuminadas, solo brillan los ojos y los cristales; se mueve lento y con peso (levanta la cabeza, abre la quijada),
+     nunca se desliza como calcomanía.
+  2. **Carga antes del ataque** (entrada y robo grande): los cristales se encienden uno por uno de la cola a la cabeza,
+     la boca brilla cada vez más y se le juntan partículas de luz.
+  3. **El ataque es lo más épico del juego**: rayo de al menos 15 % del alto, en capas (blanco, amarillo, naranja, rojo),
+     que parpadea y ondula, con gotas, humo y ondas de calor; explosión con salpicadura al pegar, luz que ilumina toda la
+     pantalla, temblor fuerte con desenfoque y brasas después; en el robo grande las fichas al rojo y quemadas un momento.
+  4. **Pisotones pesados**: tiembla toda la pantalla, cae polvo de arriba y quedan grietas anchas que brillan y se apagan.
+  5. **Sonido propio** (nada de Godzilla ni de otras películas), volumen moderado y se calla con el modo silencio.
+  6. **Teles viejas y modo ligero**: versión simple.
 - **Método para cada kaiju nuevo (lo pidió el dueño, dic 2026)**: él genera la imagen en Gemini adjuntando la de Lava
   como referencia de estilo → se calca y se lleva al estilo (pasos 1 a 4 de `fuente/kaiju/LEEME.txt`) → se arma el
   esqueleto **solo de la parte que va a asomar** (cabeza con quijada, garra, cola o alas; paso 6: `asoma.py` y `kHead()`)

@@ -63,6 +63,40 @@ referencia que hace el dueño en Gemini, se calca a vector y se lleva al estilo 
    600 mil a 900 mil tokens (calcar y estilo ≈ 1.5 h; piezas ≈ 1 h; sus efectos y probar ≈ 1 a 1.5 h). Si asoma otra
    parte (garra, cola, alas) súmale ≈ 1 hora por armar su esqueleto nuevo. Un 2.° o 3.er lugar (solo letras, burbuja y
    entrada sencilla) ≈ 1.5 a 2 horas y unos 300 mil tokens.
+   - python3 cristales.py kj=<nombre>   (después de asoma.py) recorta solo los cristales de las piezas
+     (img/kaiju/<nombre>_h_{neck,top}_c.webp) e imprime la línea cr: de KAI. Los cuadros de cada cristal van en
+     PEEK['crys'] de kcfg.py, en orden de la cola a la cabeza (es el orden en que se encienden).
+
+7. EL ESTILO DE LOS MOMENTOS (regla del dueño para TODOS los kaijus, dic 2026, cuando rehízo los de Lava):
+   - LA PARTE QUE ASOMA ES UNA SOMBRA: nada de la cabeza a colores. Silueta oscura que sale de la oscuridad entre humo y
+     niebla, con orillas difuminadas (sin orillas duras). Solo brillan los ojos y los cristales (o lo que brille de ese
+     kaiju). Se mueve lento y con peso: levanta la cabeza y abre la quijada, nunca se desliza como calcomanía.
+   - CARGA ANTES DEL ATAQUE (en la entrada y en el robo grande): los cristales se encienden uno por uno, de la cola a la
+     cabeza, mientras la boca brilla cada vez más y partículas de luz se juntan en ella; un zumbido que va subiendo.
+   - EL ATAQUE ES LO MÁS ÉPICO DEL JUEGO: rayo grueso (al menos 15 % del alto de la pantalla) en capas (centro blanco,
+     amarillo, naranja y rojo por fuera) que parpadea y ondula, con gotas, humo y ondas de calor. Al pegar: explosión con
+     salpicadura, luz que ilumina toda la pantalla, temblor fuerte con desenfoque durante el rayo y brasas que caen
+     después. En el robo grande las fichas se ponen al rojo y quedan quemadas un momento.
+   - PISOTONES PESADOS: tiembla toda la pantalla, cae polvo de arriba y en el suelo quedan grietas anchas que brillan y
+     se van apagando.
+   - SONIDO PROPIO (nada de películas): carga, rugido, disparo, pisotón y golpe. Volumen moderado y se calla con el modo
+     silencio del juego. Mientras no haya archivos, se sintetizan (KSND en j_kai.js); los del dueño van en KAI.<kj>.snd
+     ({nombre: url}) y se usan en lugar del sintetizado.
+   - TELES VIEJAS Y MODO LIGERO: versión simple (silueta quieta, rayo de CSS, sin temblor ni partículas).
+   Cómo está hecho en j_kai.js (para copiarlo a otro kaiju):
+   - kHead(): tres canvas: la silueta (las piezas pintadas de oscuro, cuello que se desvanece y desenfoque que baja al
+     salir), lo que brilla (ojos, cristales que se encienden con chg, boca por dentro) y su brillo borroso. Pose en
+     o.st (hd cabeza, jw quijada, br respira, nk cuello, vis, bl desenfoque, chg carga, mg boca, eye); o.to() la lleva
+     con la curva 'hv' (pesada). o.at(punto, pieza) da dónde queda un punto del dibujo en la pantalla.
+   - kFx(): un canvas de pantalla completa para todo lo demás (partículas con E.p, dibujos con E.d, destellos, la luz
+     naranja de la pantalla). Efectos: kFog/kFogBank (niebla), kDustTop (polvo de arriba), kCrack (grietas que se
+     enfrían), kStomp, kCharge, kRoar, kBeam (el rayo en capas), kBoom (la explosión), kEmbers (brasas), kRing (ondas).
+     kQuake() tiembla todo junto y pone el desenfoque. Todo va con kNow() para que «Atemporal» lo pueda congelar.
+   - Para grabar el video de muestra: el entorno de las pruebas pinta muy lento (sin tarjeta de video), así que se graba
+     en cámara lenta (el tiempo de la página al 20 %) y luego se acelera con ffmpeg; el sonido se arma aparte con los
+     mismos sonidos de KSND en el momento en que sonaron. Con los servidores de prueba prendidos:
+     python3 demo/grabar.py   y luego   python3 demo/armar.py   (deja /tmp/kaiju_demo/demo.mp4; DEMO=otra/carpeta
+     para cambiarla). Para otro kaiju, cambiar en grabar.py el perfil de quien trae el set y las llamadas a __j.kai.
 
 Herramientas: tr.py (calca una máscara con vtracer), skel.py (esqueleto de una máscara a líneas), rend.py (svg a png).
 Se necesita Python con numpy, pillow, scipy, scikit-image, vtracer y playwright.

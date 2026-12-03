@@ -55,7 +55,11 @@ CFG={
       fill=90,                               # cuánto se rellena el cuello debajo de la cabeza
       fade=((-.42,.91),40,170),              # el cuello se desvanece: dirección, desde dónde y en cuánto
       cut=(676,318,50,40),                   # a la derecha (donde iba el brazo de enfrente) también se desvanece
-      icon_jaw=8),                           # en el icono, cuántos grados abre la boca al rugir
+      icon_jaw=8,
+      # cristales que se encienden uno por uno al cargar el aliento, en orden de la cola a la cabeza:
+      # (pieza, x0, y0, x1, y1) en coordenadas del svg; pieza 'neck' o 'top' (la cabeza, que gira)
+      crys=[('neck',259,155,383,340),('neck',383,155,439,340),('neck',439,155,483,340),('neck',483,155,536,340),
+            ('neck',671,309,734,406),('top',544,110,573,135),('top',613,58,701,195)]),                           # en el icono, cuántos grados abre la boca al rugir
 ),
 }
 import sys
