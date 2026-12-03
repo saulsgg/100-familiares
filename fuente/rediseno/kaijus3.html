@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Kaijus filosos</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../../fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Rubik';src:url(../../fonts/rubik-700.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff5f8;font-family:Rubik,sans-serif}
+#st{position:relative;width:1280px;height:720px;overflow:hidden;background:#000}
+#st>svg{position:absolute;left:0;top:0}
+.lbl{position:absolute;left:30px;top:24px;font:400 38px/1 'Lilita One';text-shadow:0 2px 10px #000,0 0 30px #000}
+.lbl b{display:inline-block;font:400 22px/1 'Lilita One';background:#ff2d8a;color:#fff;border-radius:10px;padding:6px 10px;margin-right:10px;vertical-align:6px}
+.lbl small{display:block;font:700 15px/1.35 Rubik;color:#e6d6e0;margin-top:10px;max-width:440px;text-shadow:0 1px 6px #000}
+.ico{position:absolute;left:30px;bottom:28px;text-align:center;font:700 12px Rubik;color:#e0d0dc;text-shadow:0 1px 4px #000}
+.ico i{display:block;width:120px;height:120px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 0 0 3px #0008,0 6px 20px #000;margin-bottom:6px;background:#000}
+.ico i svg{display:block;width:100%;height:100%}
+.tag{position:absolute;right:22px;bottom:18px;font:800 13px Rubik;background:#0009;border-radius:99px;padding:6px 12px;color:#c8a8d6}
+</style></head><body><div id="st"></div>
+<script src="lib_sil.js"></script>
+<script src="lib_fil.js"></script>
+<script>
+const MX=650,mirL=L=>L.map(p=>[2*MX-p[0],p[1]]).reverse();
+const LX=-.6,LY=-.8;/* luz de la luna: arriba a la izquierda */
+/* una pieza: relleno con sombreado duro + mechones oscuros + mechones de luz + tinta */
+function piece(L,o){o=o||{};const d=dP(L),f=o.f==null?'tnS':o.f;let s=`<g${f?` filter="url(#${f})"`:''}><path d="${d}" fill="${o.fill||'#0e1216'}"/></g>`;
+  if(o.dark)s+=`<path d="${strands(L,Object.assign({ok:null},o.dark))}" fill="#04060a" opacity=".85"/>`;
+  if(o.lite)s+=`<path d="${strands(L,Object.assign({ok:litSide(L,LX,LY,o.lite.d||14)},o.lite))}" fill="${o.lite.c||'#7f96a0'}"/>`;
+  if(o.ink!==0)s+=`<path d="${d}" fill="none" stroke="#020305" stroke-width="${o.ink||2.6}" stroke-linejoin="round"/>`;
+  return s}
+function heli(x,y,f,k){k=k||1;return `<g transform="translate(${x} ${y}) scale(${f*k} ${k})"><path d="M-14 -2Q-12 -9 0 -9Q12 -9 14 -2L13 4Q0 8 -12 4Z M12 -2L34 -5L36 -1L13 3Z M30 -8L33 -8L36 2L33 2Z" fill="#020305"/><path d="M-26 -12H26" stroke="#020305" stroke-width="1.6"/><path d="M0 -9V-12M-6 8H8M-4 4V8M6 4V8" stroke="#020305" stroke-width="1.4"/>
+  <circle cx="35" cy="-4" r="1.8" fill="#ff3a2a" filter="url(#em)"/><circle cx="-12" cy="2" r="1.4" fill="#fff"/></g><path d="M${x-10*f} ${y+4}L${x-80*f} ${y+190}L${x-30*f} ${y+200}Z" fill="#eaffff" opacity=".06"/>`}
+const fan=(k,b)=>p=>(b==null?90:b)+(p[0]-MX)*(k||.06);
+
+/* ================== TITÁN SIMIO (2.° de diciembre) ================== */
+function simio(){SEED=83;const id='S';
+  const fur=(L,top,side,down)=>jag(L,{step:13,w:.5,down:down==null?.55:down,len:(b,n)=>n[1]<-.35?rr(6,top):(Math.abs(n[0])>.5?rr(4,side):rr(3,8))});
+  /* piernas (casi tapadas por la ciudad) y torso */
+  const legL=fur(tubeL([[586,500],[560,610],[544,740]],[168,154,156]),12,16),legR=mirL(legL);
+  const torso=fur(crc([[460,230],[840,230],[874,300],[852,392],[810,470],[770,536],[650,560],[530,536],[490,470],[448,392],[426,300]],6),10,18);
+  /* trapecios: lomo de pelo erizado (lomo plateado) */
+  const trap=jag(crc([[596,150],[704,150],[772,168],[840,202],[874,240],[650,300],[426,240],[460,202],[528,168]],6),{step:11,w:.42,down:.15,len:(b,n)=>n[1]<-.2?rr(10,26):rr(3,8)});
+  const pecL=[[506,290],[548,264],[604,262],[648,282],[650,336],[632,366],[590,380],[546,372],[516,346],[502,318]],pecR=mirL(pecL);
+  const abs=jag(crc([[566,378],[650,368],[734,378],[770,430],[764,490],[728,534],[650,552],[572,534],[536,490],[530,430]],5),{step:12,w:.5,down:.8,len:(b,n)=>n[1]>.3?rr(5,12):0});
+  const delL=fur(crc([[532,210],[490,200],[444,212],[410,242],[394,284],[398,328],[424,356],[462,354],[496,324],[518,282],[532,246]],6),22,14,.35),delR=mirL(delL);
+  const uaL=fur(tubeL([[448,310],[412,372],[384,432]],[118,106,98]),8,14),uaR=mirL(uaL);
+  /* antebrazos enormes con pelo largo que cuelga del lado de afuera */
+  const faL=jag(tubeL([[382,420],[380,486],[396,560]],[122,128,84]),{step:12,w:.45,down:.85,len:(b,n)=>n[0]<-.3?rr(14,36):(n[0]>.3?rr(4,10):rr(3,7))}),faR=mirL(faL);
+  const fistL=[[354,560],[392,552],[436,556],[452,580],[448,608],[430,624],[404,628],[376,626],[356,614],[346,588]],fistR=mirL(fistL);
+  /* cabeza baja entre los hombros, con cresta */
+  const head=jag(crc([[650,120],[676,128],[698,146],[710,168],[716,192],[712,214],[704,236],[694,254],[672,268],[650,272],[628,268],[606,254],[596,236],[588,214],[584,192],[590,168],[602,146],[624,128]],5),{step:9,w:.5,down:.2,len:(b,n)=>n[1]<-.3?rr(6,13):(Math.abs(n[0])>.6&&b[1]<230?rr(5,11):0)});
+  const brow=[[578,174],[606,154],[632,158],[650,174],[668,158],[694,154],[722,174],[720,190],[694,186],[668,194],[650,206],[632,194],[606,186],[580,190]];
+  const muz=crc([[606,206],[628,200],[650,206],[672,200],[694,206],[704,224],[700,246],[686,262],[650,270],[614,262],[600,246],[596,224]],4);
+  const nose=[[632,206],[650,203],[668,206],[676,219],[666,228],[650,223],[634,228],[624,219]];
+  /* hacha: cristal ámbar del lomo de Lava, con mango de hueso */
+  const haft=tubeL([[850,690],[884,580],[940,410],[998,236]],[24,28,26,22]);
+  const bladeO=[[990,250],[1012,226],[1040,212],[1062,186],[1080,150],[1088,118],[1100,152],[1118,172],[1146,180],[1130,206],[1124,236],[1150,256],[1132,280],[1140,316],[1150,350],[1118,342],[1092,318],[1070,300],[1040,290],[1010,290],[984,282]];
+  const facets=[[[992,256],[1052,232],[1088,118],[1062,186]],[[1052,232],[1124,236],[1100,152]],[[1052,232],[1124,236],[1150,256],[1092,318]],[[1010,288],[1052,232],[1092,318],[1150,350]]];
+  const shards=[[[1084,140],[1072,82],[1100,128]],[[1138,196],[1186,168],[1146,214]],[[1136,286],[1188,300],[1140,318]],[[1104,330],[1120,384],[1092,338]]];
+  const ct=city(-20,1300,726,60,170,.07,47);
+  /* cicatrices de zarpazo (quemadas por Lava; todavía brillan tantito) */
+  const scars=[[[536,300],[566,334],[602,372]],[[556,292],[588,330],[624,364]],[[578,288],[608,320],[642,350]]].map(P=>taper(P,7));
+  const eL=eye(626,195,24,4.2,16,['#ffcc4a','#fff4c8','#fff']),eR=eye(674,195,24,4.2,-16,['#ffcc4a','#fff4c8','#fff']);
+  /* mechones */
+  const DK=(n,len,k)=>({n,len,w:3.2,ang:fan(k)}),LT=(n,len,c,d,k)=>({n,len,w:3,ang:fan(k),c:c||'#6f8790',d:d||16});
+  const pecInk=`<path d="${taper([[506,322],[530,362],[590,384],[634,370],[652,340]],9)}${taper([[794,322],[770,362],[710,384],[666,370],[648,340]],9)}${taper([[512,300],[548,268],[600,262]],2.4)}" fill="#020305"/>`;
+  const parts=[
+    piece(legL,{dark:DK(40,20),lite:LT(30,18)}),piece(legR,{dark:DK(40,20),lite:LT(18,18),f:'tnR'}),
+    piece(torso,{dark:DK(160,22),lite:LT(40,18)}),
+    piece(abs,{fill:'#0e1216',dark:DK(60,14,.02),lite:LT(24,12,'#4c626b',10,.02),ink:0,f:''}),
+    piece(trap,{dark:{n:120,len:22,w:3.4,ang:p=>p[0]<MX?235-(MX-p[0])*.12:305+(p[0]-MX)*.12},lite:LT(70,20,'#9fb6bc',18,.4)}),
+    piece(pecL,{fill:'#12171b',dark:DK(30,14,.04),lite:LT(40,14,'#7f969e',14,.04),ink:0}),piece(pecR,{fill:'#12171b',dark:DK(30,14,.04),lite:LT(24,14,'#7f969e',14,.04),ink:0,f:'tnR'}),pecInk,
+    piece(uaL,{dark:DK(50,20,.2),lite:LT(40,18)}),piece(uaR,{dark:DK(50,20,.2),lite:LT(20,18),f:'tnR'}),
+    piece(delL,{dark:DK(80,22,.3),lite:LT(70,20,'#9fb6bc',18,.3)}),piece(delR,{dark:DK(80,22,.3),lite:LT(40,20,'#9fb6bc',18,.3),f:'tnR'}),
+    piece(faL,{dark:DK(90,26,.25),lite:LT(60,22,'#8aa2aa',16,.25)}),piece(faR,{dark:DK(90,26,.25),lite:LT(30,22,'#8aa2aa',16,.25),f:'tnR'}),
+    piece(fistL,{fill:'#141a1e',ink:2.4}),
+    piece(head,{dark:{n:60,len:14,w:2.8,ang:p=>p[1]<190?270+(p[0]-MX)*.6:90+(p[0]-MX)*.5},lite:LT(50,12,'#9fb6bc',12,.5)}),
+    piece(muz,{fill:'#121719',ink:2.2,f:'tnM'}),piece(brow,{fill:'#1e262b',f:'tnB',ink:2.4})].join('');
+  const handR=piece(fistR,{fill:'#141a1e',ink:2.4,f:'tnR'});
+  /* cara: nariz, boca gruñendo con los dientes apretados y colmillos */
+  const face=`${piece(nose,{fill:'#07090b',ink:2})}<ellipse cx="640" cy="219" rx="6" ry="4" fill="#000" transform="rotate(-20 640 219)"/><ellipse cx="660" cy="219" rx="6" ry="4" fill="#000" transform="rotate(20 660 219)"/>
+    <path d="M610 238Q630 230 650 236Q670 230 690 238L684 254Q650 262 616 254Z" fill="#2a0606" stroke="#020305" stroke-width="2.4"/>
+    <path d="M620 240L680 240L678 247L622 247Z" fill="#d8d0bc"/><path d="M622 248L678 248L674 254Q650 258 626 254Z" fill="#c4bca6"/>
+    <path d="M630 240v7M640 240v7M650 240v7M660 240v7M670 240v7M634 248v6M646 248v7M654 248v7M666 248v6M620 247.5H680" stroke="#3a3228" stroke-width="1.2"/>
+    <path d="M622 238L632 238L627 262Z" fill="#efe8d4" stroke="#020305" stroke-width="1.4"/><path d="M668 238L678 238L673 262Z" fill="#efe8d4" stroke="#020305" stroke-width="1.4"/>
+    <path d="M612 236Q626 226 642 232M688 236Q674 226 658 232" stroke="#020305" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="${taper([[628,204],[618,222],[612,236]],3)}${taper([[672,204],[682,222],[688,236]],3)}${taper([[640,170],[650,180],[660,170]],3)}${taper([[640,199],[650,203],[660,199]],2.2)}${taper([[642,194],[650,197],[658,194]],1.8)}${taper([[624,212],[612,206],[604,212]],2.4)}${taper([[676,212],[688,206],[696,212]],2.4)}" fill="#020305"/>`;
+  const absInk=`<path d="${taper([[650,392],[648,470],[650,540]],4)}${taper([[544,500],[600,544],[680,550],[742,516]],5)}${taper([[650,286],[650,330],[650,362]],5)}" fill="#020305"/>`;
+  const knk=[[356,560,452],[848,560,944]].map(([a,y,b])=>[0,1,2,3].map(k=>{const x=a+(b-a)*(k+.5)/4;return taper([[x,y],[x+1,y+14],[x,y+28]],3)}).join('')).join('');
+  const nails=[[360,616],[384,620],[408,620],[432,616]].map(([x,y])=>`<path d="M${x-7} ${y-3}L${x+7} ${y-3}L${x+2} ${y+9}Z" fill="#c9c2ae" stroke="#020305" stroke-width="1.2"/>`).join('');
+  return `<svg width="1280" height="720" viewBox="0 0 1280 720"><defs>${GLOW}
+   ${TOON('S',{b:[[22,28,'#1c262c',1,16],[11,14,'#3c5058',1,12],[0,-2.2,'#ff6a20',.45],[2.4,3,'#d8f2f0',1,3]],hf:'0.22 0.035',s:1})}
+   ${TOON('R',{b:[[18,22,'#1a2328',1,16],[9,12,'#33454d',1,12],[-4,-1.5,'#ff8a2a',.85],[2,2.6,'#b8dcdc',1,3]],hf:'0.22 0.035',s:1,seed:6})}
+   ${TOON('M',{b:[[7,9,'#26323a',1,6],[1.8,2.2,'#a8c4c8']],s:.8,hf:'0.3 0.3'})}
+   ${TOON('B',{b:[[0,6,'#4a5c64'],[0,-3,'#000',.6],[0,2.4,'#e8fbf8']],s:.8})}
+   ${SMOKE('smS','0.004 0.007',5,51,2.6,-1.0)}${SMOKE('smS2','0.009 0.014',4,52,2.3,-1.15)}${SMOKE('fogS','0.006 0.03',3,53,2.6,-1)}
+   <linearGradient id="bgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b12"/><stop offset=".55" stop-color="#0d1a22"/><stop offset=".85" stop-color="#3a2418"/><stop offset="1" stop-color="#7a3414"/></linearGradient>
+   <linearGradient id="skS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a7c86"/><stop offset=".45" stop-color="#22363e"/><stop offset=".8" stop-color="#5a3a26"/><stop offset="1" stop-color="#a0501c"/></linearGradient>
+   <radialGradient id="moS" cx="19.5%" cy="36%" r="42%"><stop offset="0" stop-color="#f0fffa" stop-opacity=".75"/><stop offset=".14" stop-color="#bfeee0" stop-opacity=".38"/><stop offset="1" stop-color="#bfeee0" stop-opacity="0"/></radialGradient>
+   <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#eaffff" stop-opacity=".0"/><stop offset=".25" stop-color="#eaffff" stop-opacity=".16"/><stop offset="1" stop-color="#eaffff" stop-opacity=".02"/></linearGradient>
+   <linearGradient id="axS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffc42e"/><stop offset="1" stop-color="#ff6a10"/></linearGradient>
+   <linearGradient id="bone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc6b0"/><stop offset=".5" stop-color="#8a8270"/><stop offset="1" stop-color="#3a3428"/></linearGradient></defs>
+   <rect width="1280" height="720" fill="url(#bgS)"/><rect width="1280" height="720" fill="url(#moS)"/>
+   <circle cx="250" cy="262" r="58" fill="#f2fffa" opacity=".9"/><circle cx="250" cy="262" r="58" fill="#eafff8" filter="url(#gl2)" opacity=".7"/>
+   <rect width="1280" height="720" fill="url(#skS)" filter="url(#smS)"/>
+      <g filter="url(#gl2)" fill="#ff8a1a" opacity=".85">${poly(bladeO)}</g>
+   <g fill="url(#bone)" stroke="#020305" stroke-width="2.4">${poly(haft)}</g>
+   <g fill="#3a2414" stroke="#020305" stroke-width="1.6">${[[912,500],[930,450],[968,330],[986,282]].map(([x,y])=>`<path d="M${x-16} ${y-4}L${x+16} ${y+6}L${x+14} ${y+14}L${x-18} ${y+4}Z"/>`).join('')}</g>
+   <use href="#bd${id}" filter="url(#halo${id})"/>
+   <ellipse cx="650" cy="330" rx="300" ry="260" fill="#9ad6d0" opacity=".10" filter="url(#gl2)"/>
+   <g id="bd${id}">${parts}</g>
+   <path d="${scars.join('')}" fill="#ff9a3a" filter="url(#gl)" opacity=".8"/><path d="${scars.join('')}" fill="#ffd27a"/>
+   ${absInk}<path d="${knk}" fill="#020305"/>${nails}
+   ${face}${eL.glow}${eR.glow}${eL.core}${eR.core}
+   ${handR}
+   <g filter="url(#gl)" fill="#ffb347">${poly(bladeO)}</g>${poly(bladeO,'fill="url(#axS)" stroke="#5a1e04" stroke-width="2"')}
+   <g fill="#fff6c8" opacity=".55">${facets.slice(0,2).map(f=>poly(f)).join('')}</g><g fill="#c4500c" opacity=".45">${facets.slice(2).map(f=>poly(f)).join('')}</g>
+   <g fill="url(#axS)" stroke="#5a1e04" stroke-width="1.6">${shards.map(f=>poly(f)).join('')}</g>
+   <g fill="#fffbe8" filter="url(#em)">${[[1088,118],[1146,180],[1150,256],[1150,350],[1072,82],[1186,168],[1188,300],[1120,384]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g>
+   <ellipse cx="1070" cy="250" rx="170" ry="190" fill="#ff9a2a" opacity=".12" filter="url(#gl2)"/>
+   <g style="mix-blend-mode:screen"><path d="M250 730L548 268L602 300Z" fill="url(#beam)"/><path d="M1080 730L716 176L676 200Z" fill="url(#beam)"/>
+    <ellipse cx="576" cy="290" rx="40" ry="26" fill="#eaffff" opacity=".18" filter="url(#gl)" transform="rotate(-30 576 290)"/><ellipse cx="694" cy="190" rx="30" ry="20" fill="#eaffff" opacity=".2" filter="url(#gl)"/></g>
+   ${heli(470,150,1)}${heli(880,104,-1)}${heli(1210,232,-1,.7)}
+   <rect width="1280" height="720" fill="url(#skS)" filter="url(#smS2)" opacity=".22"/>
+   <g fill="#030507">${ct.s}</g><g fill="#ffd08a" opacity=".5">${ct.w}</g>
+   <rect y="610" width="1280" height="110" fill="#6a2a10" filter="url(#fogS)" opacity=".75"/>
+   <g filter="url(#em)">${embers(70,[0,80,1280,720],['#ffe0a0','#ff9a3a','#e8fff0'],2,1)}</g></svg>`}
+const D={simio:[simio,'2.°','Titán simio','Gorila gigante, encorvado y gruñendo con los colmillos de fuera. Lomo de pelo erizado, cicatrices de zarpazo que todavía brillan y su hacha: un cristal del lomo de Lava con mango de hueso.','505 60 290 290']};
+const q=new URLSearchParams(location.search),k=(q.get('k')||'simio').toLowerCase(),C=D[k]||D.simio;
+const svg=C[0]();
+document.getElementById('st').innerHTML=svg+`<div class="lbl"><b>${C[1]}</b>${C[2]}<small>${C[3]}</small></div>
+ <div class="ico"><i>${svg.replace('width="1280" height="720" viewBox="0 0 1280 720"',`width="120" height="120" viewBox="${C[4]}" preserveAspectRatio="xMidYMid slice"`).replace(/id="/g,'id="i').replace(/url\(#/g,'url(#i').replace(/href="#/g,'href="#i')}</i>Así se vería de icono</div>
+ <div class="tag">Muestra · kaijus filosos (sin animar)</div>`;
+window.DONE=1;
+</script></body></html>
