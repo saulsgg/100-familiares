@@ -9,13 +9,21 @@ async def until(pg,e,ms=15000):
     r=await _u(pg,e,ms)
     if not r: raise SystemExit('NO PASÓ: '+e)
 OPEN='!document.querySelector("#ask").hidden&&!document.querySelector("#aski").disabled'
+TV=[None]
 async def ans(pg,t):
-    await until(pg,OPEN,12000); await pg.click('#aski'); await pg.keyboard.type(t,delay=15); await pg.keyboard.press('Enter')
+    if not await _u(pg,OPEN,12000):
+        # diagnóstico: qué tenía la tele y el celular cuando no se abrió el recuadro
+        try: print('DIAG tele',await TV[0].evaluate('JSON.stringify({ph:__j.R&&__j.R.phase,ck:__j.CK.run,gr:__j.R&&!!__j.R.grace,sdA:__j.R&&__j.R.sdA,hud:__j.R&&!!__j.R.hud,thief:__j.R&&__j.R.thief,say:(document.querySelector("#say")||{}).className})'))
+        except Exception as e: print('DIAG tele error',e)
+        try: print('DIAG cel',await pg.evaluate('JSON.stringify({ph:__bt.P.phase,hid:document.querySelector("#ask").hidden,dis:document.querySelector("#aski").disabled,cls:document.querySelector("#ask").className})'))
+        except Exception as e: print('DIAG cel error',e)
+        raise SystemExit('NO PASÓ: '+OPEN)
+    await pg.click('#aski'); await pg.keyboard.type(t,delay=15); await pg.keyboard.press('Enter')
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(**CHROME,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
         errs=[]
-        hc=await b.new_context(viewport={'width':1280,'height':720}); g=await hc.new_page(); g.on('pageerror',lambda e:errs.append('tele '+str(e)))
+        hc=await b.new_context(viewport={'width':1280,'height':720}); g=await hc.new_page(); g.on('pageerror',lambda e:errs.append('tele '+str(e))); TV[0]=g
         await g.goto('http://127.0.0.1:8790/juego.html?modo=pantalla&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000); await g.evaluate('__j.CFG.flash=0'); link=await g.text_content('#qrlink')
         await g.click('.j-tabs [data-tab="aj"]'); await g.click('.j-cfg[data-k="wheel"] [data-v="0"]'); await g.click('.j-cfg[data-k="rounds"] [data-v="3"]'); await g.click('.j-cfg[data-k="secs"] [data-v="30"]'); await g.click('.j-tabs [data-tab="eq"]')
         P={}
