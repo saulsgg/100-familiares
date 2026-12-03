@@ -327,6 +327,16 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
 4. ✅ **Entrada de quien juega desde la pantalla** (v79): mismas reglas; espera a que la tele ya se vea y se oiga
    (`entMeReady()` en `j_ent.js`). Prueba: `tentme`.
 5. **Su set «Atemporal»** (lo acordado; video antes de publicar).
+   📨 **Hecho en la rama de trabajo, SIN publicar (esperando su visto bueno con el video)**: el set completo ya está en el
+   juego con los ids de siempre (nadie pierde nada): aura `AU.creador` (reloj de bolsillo, `auras.js`; sin emoji enfrente),
+   título `tp_creador` «Atemporal» (`.tit-atm`, dorado), letras `wrAtmIn()` (`WRIN.creador` con `f`, `logros.js`),
+   burbuja `bu_creador` (relojito con tic; `.tic` al mandar, `chatAdd` en `app.js`), fondo `fo_creador` = túnel del
+   tiempo (`FOND` en `tienda.js`), caballo `HSKIN.creador` con 2 ecos (`.hr-echo`, `raceHTML` en `avatars.js`) y la
+   entrada `ENT.atm` (tier 4, no hace fila; reloj `CK` de `ENT`; congela y pausa a las demás). Pruebas: `tatm`, `tcre`,
+   `taura` (19 auras). Decisiones chicas: las letras se quedan turquesa como en la muestra aprobada; el caballo del
+   creador no lleva estela de aura (lleva sus ecos); ya no hay celebración `ce_creador` al ganar (son entradas); en el
+   celular todo dice «🕰️ Atemporal» en vez de «👑 Del creador». Lo único que faltaba aprobar de la muestra era la
+   entrada (reloj de bolsillo que dibuja la tarjeta): va así en el video.
 6. **Revisión final**: todas las pruebas, teles viejas y modo ligero.
 - El **cambio de link** sigue en pausa hasta que el dueño diga.
 
@@ -602,6 +612,7 @@ Reglas del tema:
   `pauseAnimations()` a los SVG, copia de la tarjeta con su estilo calculado, el color regresa con una máscara
   redonda desde él) y la prueba `tatm`. ✅ Probada (pasa `tatm`) y guardada como parche en
   `fuente/rediseno/atemporal_tecnico.patch` (se aplica con `git apply` cuando apruebe la muestra; no publicar antes).
+  ✅ Ya aplicado en la rama de trabajo (ver el punto 5 del PLAN NUEVO).
 
 ## Pendiente para el rediseño (punto 4)
 ✅ Todo lo de esta lista ya se rehízo en la v73 (se deja como referencia de los diseños escogidos).
