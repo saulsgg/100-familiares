@@ -41,7 +41,7 @@ async def main():
         ok(True,'en cuanto la tele ya se oye, le sale su entrada')
         await until(g,'!document.querySelector(".ent-l")',4000); await g.wait_for_timeout(1500)
         r=await g.evaluate('__rec'); ok(r[-1]['done'],'y queda anotada (no se repite)')
-        n=sum(1 for i in range(1,len(r)) if r[i]['l'] and not r[i-1]['l']); ok(n==1,'sale una sola vez: %d'%n)
+        n=sum(1 for i in range(len(r)) if r[i]['l'] and (i==0 or not r[i-1]['l'])); ok(n==1,'sale una sola vez: %d'%n)   # (con la máquina ocupada puede empezar en la primera medición)
         # mismas reglas: «Jugar otra vez» con la misma gente no tiene entrada
         await g.evaluate("localStorage.setItem('j-entr',JSON.stringify({c:__j.NH.code,at:Date.now(),u:['me']}))")
         ok(not await g.evaluate("__ent.entOk({uid:'me'})"),'mismas reglas: si jugó la partida anterior en esta sala, no hay')
