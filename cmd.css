@@ -273,9 +273,3 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .ent-c{overflow:hidden}.ent-c.out{overflow:visible}
 .ent-room,.ent-full{left:0;top:0;width:100%;height:100%;overflow:hidden}.ent-full{z-index:97}
 .ent-p{position:absolute;left:0;top:0;display:block;font-style:normal;line-height:1;will-change:transform,opacity}
-.ent-big{padding:3px;border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.ent-big>div{border-radius:24px;padding:22px 20px 20px;text-align:center;color:#fff5f8}
-.ent-big .ent-bav{display:block;width:150px;height:150px;margin:18px auto 26px;border-radius:50%}.ent-big .ent-bav svg{width:100%;height:100%;display:block;border-radius:50%}
-.ent-big b{display:block;font:400 44px 'Lilita One',Arial Black,sans-serif;line-height:1.05}
-.ent-big small{display:block;font:700 18px Rubik,sans-serif;margin-top:4px}
-.ent-big em{display:block;font:800 14px Rubik,sans-serif;font-style:normal;color:#ffb38a;margin-top:8px;letter-spacing:.1em}

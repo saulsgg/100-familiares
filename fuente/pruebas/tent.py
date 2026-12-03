@@ -75,7 +75,7 @@ async def main():
         d=await g.evaluate('(JSON.parse(localStorage.getItem("j-entd"))||{u:[]}).u.length'); ok(d==6,'se anota a quién ya se le hizo (no se repite si se desconecta): %d'%d)
         # ---- la de pantalla completa en grande (kaiju, plantilla)
         await g.evaluate('ENTQ.st={}'); await g.evaluate('(()=>{const li=[...document.querySelectorAll("#lteams li")].find(l=>l.textContent.includes("Eli"));ENT.fx("ce_kaiju",li,{p:{n:"Eli",t:"",av:"ajolote"}})})()')
-        await g.wait_for_timeout(1500); ok('¡LLEGÓ EL CAMPEÓN!' in (await g.evaluate('(document.querySelector(".ent-full")||{}).textContent||""')),'pantalla completa: «¡LLEGÓ EL CAMPEÓN!»')
+        await g.wait_for_timeout(1500); ok(await g.evaluate('!!document.querySelector(".ent-full")&&!document.querySelector(".ent-big")&&!/LLEG/.test(document.querySelector(".ent-full").textContent)'),'pantalla completa: sin anuncio ni cuadro aparte (pidió el dueño)')
         await g.screenshot(path='ent_full.png'); await until(g,'!document.querySelector(".ent-l")',5000)
         # ---- mítica en grande
         await g.evaluate('(()=>{const li=[...document.querySelectorAll("#lteams li")].find(l=>l.textContent.includes("Caro"));ENT.fx("ce_arcoiris",li,{})})()'); await g.wait_for_timeout(900); await g.screenshot(path='ent_mit.png')

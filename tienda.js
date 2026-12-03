@@ -270,23 +270,20 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
   /* ---- pantalla completa (secretas, de temporada y el set del dueño). Plantilla: el kaiju «Lava» tendrá la suya en la
      entrega 3 y el set «Atemporal» del dueño la suya en la entrega 4. ---- */
   const FULL={
-    kaiju:{bg:'radial-gradient(80vw 70vh at 50% 110%,#ff5a1f,#7a1408 45%,#1a0505 85%)',tx:'¡LLEGÓ EL CAMPEÓN!',sub:'👑 CAMPEÓN DE TEMPORADA',tc:'#ffd23f',sh:'#7a1408',glow:'#ff8a1a',
-      card:'linear-gradient(160deg,#ffb627,#ff4d1a 50%,#5a1208)',inner:'linear-gradient(#3a1010,#1a0606)',p:['#ffd23f','#ff8a1a','#ff4d1a'],up:1,shake:1},
-    creador:{bg:'radial-gradient(80vw 70vh at 50% 50%,#5a2a7a,#2a1238 50%,#12061a 90%)',tx:'¡LLEGÓ EL CREADOR!',sub:'👑 EL CREADOR',tc:'#ffd23f',sh:'#5a2a00',glow:'#ffd23f',
-      card:'linear-gradient(160deg,#fff3b0,#ffc42e 50%,#b06d00)',inner:'linear-gradient(#3a1a4a,#1a0b24)',p:['#ffd23f','#ff2d8a','#1fd1c1'],up:0,shake:0}
+    kaiju:{bg:'radial-gradient(80vw 70vh at 50% 110%,#ff5a1f,#7a1408 45%,#1a0505 85%)',glow:'#ff8a1a',p:['#ffd23f','#ff8a1a','#ff4d1a'],up:1,shake:1},
+    creador:{bg:'radial-gradient(80vw 70vh at 50% 50%,#5a2a7a,#2a1238 50%,#12061a 90%)',glow:'#ffd23f',p:['#ffd23f','#ff2d8a','#1fd1c1'],up:0,shake:0}
   };
+  /* (dic 2026, pidió el dueño: sin anuncio ni cuadro aparte; pasa la animación y al final el jugador aparece directo en
+     su lugar de la sala, con un destello en su tarjeta) */
   function full(X,k,el,ms,o,lite){const T=FULL[k],W=innerWidth,H=innerHeight,F=lay(X,'ent-full'),p=o.p||{};
     const bg=mk(F,'',`width:${W}px;height:${H}px;background:${T.bg}`);an(bg,[{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.85},{opacity:0}],{duration:ms});
     if(!lite){if(T.shake&&!o.short&&o.room)[.12,.3].forEach(t=>setTimeout(()=>{elAn(o.room,[{transform:'none'},{transform:'translate(-7px,5px)'},{transform:'translate(6px,-4px)'},{transform:'translate(-4px,3px)'},{transform:'translate(3px,-2px)'},{transform:'none'}],{duration:420});elAn(F,[{transform:'none'},{transform:'translate(-7px,5px)'},{transform:'translate(6px,-4px)'},{transform:'none'}],{duration:420})},ms*t));
       for(let i=0;i<40;i++){const e=mk(F,'',`width:${R(4,8)}px;height:${R(4,8)}px;border-radius:50%;background:${T.p[i%3]};box-shadow:0 0 8px ${T.glow}`),x=R(0,W);
         if(T.up)an(e,[{transform:`translate(${x}px,${H+20}px)`,opacity:1},{transform:`translate(${x+R(-60,60)}px,${R(H*.1,H*.55)}px)`,opacity:0}],{duration:R(ms*.4,ms*.8),delay:R(0,ms*.5)});
         else{const y=R(0,H);an(e,[{transform:`translate(${x}px,${y}px) scale(0)`,opacity:0},{transform:`translate(${x}px,${y}px) scale(1.3)`,opacity:1,offset:.5},{transform:`translate(${x}px,${y-30}px) scale(.3)`,opacity:0}],{duration:R(ms*.3,ms*.6),delay:R(0,ms*.6)})}}}
-    const bw=Math.min(420,W*.8),big=mk(F,`<div class="ent-big" style="width:${bw}px;background:${T.card}"><div style="background:${T.inner}"><i class="ent-bav${typeof auraCls==='function'?auraCls(p.au):''}">${typeof avSVG==='function'?avSVG(p.av||'ajolote'):''}</i><b>${E(p.n)}</b>${p.t?`<small class="${E(p.tc||'')}" style="color:${T.tc}">«${E(p.t)}»</small>`:''}<em>${T.sub}</em></div></div>`);
-    const L=(W-bw)/2,Tp=Math.max(H*.14,70);big.style.left=L+'px';big.style.top=Tp+'px';
-    const cr=el.getBoundingClientRect(),dx=cr.left-L,dy=cr.top-Tp;
-    an(big,[{transform:'translateY(300px) scale(.2)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.32},{transform:'scale(1)',opacity:1,offset:.45},{transform:'scale(1)',opacity:1,offset:.78},{transform:`translate(${dx}px,${dy}px) scale(.18)`,opacity:.2}],{duration:ms,easing:'cubic-bezier(.3,1.2,.5,1)'});
-    const t=mk(F,E(T.tx),`left:0;width:${W}px;top:${Math.max(10,H*.04)}px;text-align:center;font:400 ${Math.round(Math.min(54,W/16))}px 'Lilita One',Arial Black,sans-serif;color:${T.tc};text-shadow:0 4px 0 ${T.sh},0 0 30px ${T.glow}`);
-    an(t,[{opacity:0,transform:'scale(1.4)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:1,transform:'scale(1)',offset:.78},{opacity:0,transform:'scale(1)'}],{duration:ms})}
+    /* al final: una luz donde está su lugar, y ahí aparece */
+    const cr=el.getBoundingClientRect(),gl=mk(F,'',`left:${cr.left-40}px;top:${cr.top-40}px;width:${cr.width+80}px;height:${cr.height+80}px;border-radius:40px;background:radial-gradient(closest-side,${T.glow},transparent)`);
+    an(gl,[{opacity:0},{opacity:0,offset:.7},{opacity:.9,offset:.86},{opacity:0}],{duration:ms})}
   const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'🪙',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'👑'};
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
