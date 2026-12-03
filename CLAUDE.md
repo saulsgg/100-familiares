@@ -567,6 +567,10 @@ Reglas del tema:
   bolsillo antiguo (esfera de esmalte oscuro, números romanos con IIII, bisel de oro moleteado, corona arriba, manecillas
   de oro; al detenerse el oro se pone gris); burbuja con filo de oro doble y un relojito en la esquina cuya manecilla hace
   tic cada segundo y se rebobina una vuelta al mandar. Decisión chica: el título pasó a dorado para que haga juego.
+  ✅ **El estilo del set quedó aprobado** (dic 2026: aura de reloj de bolsillo, burbuja, título dorado, letras, túnel y
+  caballo). 📨 **Falta la entrada**: mandada en estilo clásico (`atm()` y `bigClock()` en `atemporal.html`, `?h=ent`): todo
+  se frena y se pone gris, en su lugar aparece un reloj de bolsillo de oro cuyas manecillas se rebobinan y, siguiendo a la
+  grande, se dibuja su tarjeta; tic, onda dorada y el color regresa desde él (sin tarjeta grande ni letrero, como la v78).
 - **Parte técnica adelantada** (sin publicar hasta que apruebe; estaba en una copia aparte del repo): reloj de las
   entradas que se puede frenar y pausar (`CK`, `tset`/`wait`/`reg`/`speed` dentro de `ENT` en `tienda.js`; todas sus
   animaciones y esperas van con él, también el medio segundo de la fila en `j_ent.js`), la entrada como tier 4 (no hace

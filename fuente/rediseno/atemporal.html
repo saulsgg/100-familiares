@@ -62,7 +62,6 @@ body{background:#000;font-family:Rubik,sans-serif;color:var(--ink);overflow:hidd
 .frz,.frz *,.frz *::before,.frz *::after{animation-play-state:paused!important}
 .frz .auv::before{background-image:var(--auBs)!important}.frz .auv::after{background-image:var(--auE),var(--auFs)!important}
 .atm-hw{position:absolute;overflow:hidden;border-radius:16px;pointer-events:none;z-index:89}
-.atm-hand{position:absolute;width:3px;height:420px;margin-left:-1.5px;transform-origin:50% 0;background:linear-gradient(#fff,rgba(191,248,255,.9) 30%,rgba(143,246,255,0));box-shadow:0 0 10px #8ff6ff;border-radius:2px}
 /* ====== escena: perfil ====== */
 .pcard{position:absolute;left:40px;top:96px;width:400px;height:520px;border-radius:26px;background:linear-gradient(170deg,#35184a,#24102f);border:2px solid #ffffff1a;text-align:center;padding-top:96px}
 .bigav{display:block;width:200px;height:200px;margin:0 auto;border-radius:50%}.bigav svg{width:100%;height:100%;display:block}
@@ -251,11 +250,9 @@ const FX={
    const bg=mk(F,'','left:0;top:0;width:1280px;height:720px;background:radial-gradient(800px 500px at 50% 110%,#ff5a1f,#7a1408 45%,#1a0505 85%)');an(bg,[{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.85},{opacity:0}],{duration:ms});
    if(!short)[0.12,0.3].forEach(t=>VT.set(()=>{const s=$('#shake');s.classList.remove('sh');void s.offsetWidth;s.classList.add('sh');F.classList.remove('sh');void F.offsetWidth;F.classList.add('sh')},ms*t));
    for(let i=0;i<40;i++){const e=mk(F,'',`width:${R(4,8)}px;height:${R(4,8)}px;border-radius:50%;background:${['#ffd23f','#ff8a1a','#ff4d1a'][i%3]};box-shadow:0 0 8px #ff8a1a`);const x=R(0,1280);an(e,[{transform:`translate(${x}px,740px)`,opacity:1},{transform:`translate(${x+R(-60,60)}px,${R(80,400)}px)`,opacity:0}],{duration:R(ms*.4,ms*.8),delay:R(0,ms*.5),easing:'ease-out'})}
-   const big=mk(F,`<div style="width:420px;background:linear-gradient(160deg,#ffb627,#ff4d1a 50%,#5a1208);padding:3px;border-radius:26px"><div style="border-radius:24px;background:linear-gradient(#3a1010,#1a0606);padding:26px 20px 20px;text-align:center"><i class="av${AUC(p.a)}" style="display:block;width:150px;height:150px;margin:20px auto 30px;border-radius:50%">${avSVG(p.av)}</i><div style="font:400 44px 'Lilita One'">${p.n}</div><div style="font:700 18px Rubik;color:#ffd23f">«${p.t}»</div><div style="font:800 14px Rubik;color:#ffb38a;margin-top:8px;letter-spacing:.1em">👑 CAMPEÓN DE NOVIEMBRE</div></div></div>`);
-   big.style.left='430px';big.style.top='120px';
-   const cr=d.getBoundingClientRect(),T=$('#tv').getBoundingClientRect(),dx=cr.left-T.left-430,dy=cr.top-T.top-120;
-   an(big,[{transform:'scale(.2) translateY(300px)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.32},{transform:'scale(1)',opacity:1,offset:.45},{transform:'scale(1)',opacity:1,offset:.78},{transform:`translate(${dx}px,${dy}px) scale(.18)`,opacity:.2}],{duration:ms,easing:'cubic-bezier(.3,1.2,.5,1)'});
-   const t=mk(F,'¡LLEGÓ EL CAMPEÓN!',"left:0;width:1280px;top:40px;text-align:center;font:400 54px 'Lilita One';color:#ffd23f;text-shadow:0 4px 0 #7a1408,0 0 30px #ff8a1a");an(t,[{opacity:0,transform:'scale(1.4)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:1,transform:'scale(1)',offset:.78},{opacity:0,transform:'scale(1)'}],{duration:ms});
+   /* al final (como en el juego desde la v78): una luz donde está su lugar, y ahí aparece; sin tarjeta grande ni letrero */
+   const cr=d.getBoundingClientRect(),T=$('#tv').getBoundingClientRect(),gl=mk(F,'',`left:${cr.left-T.left-40}px;top:${cr.top-T.top-40}px;width:${cr.width+80}px;height:${cr.height+80}px;border-radius:40px;background:radial-gradient(closest-side,#ff8a1a,transparent)`);
+   an(gl,[{opacity:0},{opacity:0,offset:.7},{opacity:.9,offset:.86},{opacity:0}],{duration:ms});
    await VT.wait(ms*.86);d.classList.remove('hide');flash(d,'#ff8a1a',500);await VT.wait(ms*.14);F.style.display='none';F.innerHTML=''}
 };
 /* ===== la sala y la fila (igual que en el juego) ===== */
@@ -275,11 +272,22 @@ async function pump(){if(busy)return;const it=Q.shift();if(!it)return;busy=true;
 async function play(p,d,t,short){const ms=short?1500:DUR[t];d.classList.add('play');if(t===3)d.classList.add('hide');const fx=d.querySelector('.fx');
   try{await FX[p.e](d,fx,ms,short)}catch(e){console.log(e)}d.classList.remove('play','hide');fx.innerHTML=''}
 /* =====================================================================================================
-   ENTRADA «Atemporal»: no hace fila. Todo se va frenando hasta congelarse y se pone gris; suena un tic suave; aparece
-   él (su tarjeta se dibuja como una manecilla de reloj que da la vuelta) con una onda de luz leve; y el color y el
-   tiempo regresan desde donde está él. Lo que se estaba moviendo se pausa (no se corta) y sigue en el mismo cuadro.
+   ENTRADA «Atemporal»: no hace fila. Todo se va frenando hasta congelarse y se pone gris; en su lugar aparece un reloj
+   de bolsillo de oro cuyas manecillas se rebobinan, y siguiendo a la grande se dibuja su tarjeta; tic, onda dorada
+   leve, y el color y el tiempo regresan desde donde está él. Lo que se estaba moviendo se pausa (no se corta) y sigue en el mismo cuadro.
    ~2 s. Modo ligero: solo el gris y aparecer.
    ===================================================================================================== */
+function bigClock(cx,cy,R0){const RN=['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'],gw=c=>c==='I'?4.4:9.6,H=18;let nm='',tk='';
+  RN.forEach((t,k)=>{const W=[...t].reduce((a,c)=>a+gw(c),0)+([...t].length-1)*2;let x=-W/2,d='';[...t].forEach(c=>{const w=gw(c);if(c==='I')d+=`M${fx(x+w/2)} 0V${H}`;if(c==='V')d+=`M${fx(x)} 0L${fx(x+w/2)} ${H}L${fx(x+w)} 0`;if(c==='X')d+=`M${fx(x)} 0L${fx(x+w)} ${H}M${fx(x+w)} 0L${fx(x)} ${H}`;x+=w+2});
+    d+=`M${fx(-W/2-1.5)} 0H${fx(W/2+1.5)}M${fx(-W/2-1.5)} ${H}H${fx(W/2+1.5)}`;nm+=`<path transform="rotate(${k*30} ${cx} ${cy}) translate(${cx} ${cy-R0+8})" d="${d}"/>`});
+  for(let i=0;i<60;i++){const a=i*6*RD,r1=R0+30,r2=R0+(i%5?34:37);tk+=`M${fx(cx+r1*Math.sin(a))} ${fx(cy-r1*Math.cos(a))}L${fx(cx+r2*Math.sin(a))} ${fx(cy-r2*Math.cos(a))}`}
+  return `<defs><linearGradient id="bcG" gradientUnits="userSpaceOnUse" x1="${cx-R0}" y1="${cy-R0}" x2="${cx+R0}" y2="${cy+R0}"><stop offset="0" stop-color="#fff2b8"/><stop offset=".35" stop-color="#e2b04e"/><stop offset=".6" stop-color="#9a6a1e"/><stop offset="1" stop-color="#e8c060"/></linearGradient></defs>
+    <circle cx="${cx}" cy="${cy}" r="${R0+42}" fill="rgba(20,12,26,.55)" stroke="url(#bcG)" stroke-width="10"/><circle cx="${cx}" cy="${cy}" r="${R0+47}" fill="none" stroke="#7a5418" stroke-width="1.5"/>
+    <g stroke="#e9c46a" fill="none"><path d="${tk}" stroke-width="1.3"/><circle cx="${cx}" cy="${cy}" r="${R0+30}" stroke-width="1"/><g stroke-width="2">${nm}</g></g>
+    <rect x="${cx-10}" y="${cy-R0-62}" width="20" height="12" rx="3" fill="url(#bcG)" stroke="#7a5418"/>
+    <g class="hh"><path d="M${cx-3.4} ${cy}L${cx-2} ${cy-R0+30}A9 9 0 1 1 ${cx+2} ${cy-R0+30}L${cx+3.4} ${cy}Z" fill="#e9c46a" stroke="#7a5418" stroke-width="1"/></g>
+    <g class="hm"><path d="M${cx-2.4} ${cy}L${cx-1.2} ${cy-R0-14}L${cx} ${cy-R0-26}L${cx+1.2} ${cy-R0-14}L${cx+2.4} ${cy}Z" fill="#f2d27a" stroke="#7a5418" stroke-width="1"/></g>
+    <circle cx="${cx}" cy="${cy}" r="6" fill="#e9c46a" stroke="#7a5418"/>`}
 let ACtx=null;function tic(){try{ACtx=ACtx||new AudioContext();const t=ACtx.currentTime,o=ACtx.createOscillator(),g=ACtx.createGain();o.type='sine';o.frequency.setValueAtTime(2400,t);o.frequency.exponentialRampToValueAtTime(1400,t+.05);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(ACtx.destination);o.start(t);o.stop(t+.1)}catch(e){}}
 const ramp=(ms,fn)=>new Promise(res=>{if(ms<=0){fn(1);res();return}const t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);fn(k);if(k<1)requestAnimationFrame(st);else res()};requestAnimationFrame(st)});
 function freeze(on){['#shake','#room-fx','#full'].forEach(s=>{const e=$(s);if(e)e.classList.toggle('frz',on)});document.querySelectorAll('#shake svg,#room-fx svg,#full svg').forEach(s=>{try{on?s.pauseAnimations():s.unpauseAnimations()}catch(e){}})}
@@ -287,22 +295,28 @@ async function atm(p,d,lite){const tv=$('#tv'),T=tv.getBoundingClientRect(),r=d.
   const X=r.left-T.left,Y=r.top-T.top,ax=a.left-T.left+a.width/2,ay=a.top-T.top+a.height/2,cx=ax-X,cy=ay-Y;d.classList.add('hide');
   const LY=[],L=(z,css,html)=>{const e=document.createElement('div');e.style.cssText=`position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none;z-index:${z};`+(css||'');if(html)e.innerHTML=html;tv.appendChild(e);LY.push(e);return e};
   /* 1) se frena todo y se pone gris */
-  const gray=L(84,'background:#808080;mix-blend-mode:saturation;opacity:0'),dim=L(85,'background:rgba(6,14,26,.3);opacity:0');freeze(true);
+  const gray=L(84,'background:#808080;mix-blend-mode:saturation;opacity:0'),dim=L(85,'background:rgba(24,16,8,.28);opacity:0');freeze(true);
   await ramp(lite?0:420,k=>{const e=1-Math.pow(1-k,3);gray.style.opacity=e;dim.style.opacity=e;VT.speed(Math.max(0,1-e))});VT.speed(0);
   /* 2) tic y aparece él */
   tic();const cl=d.cloneNode(true);cl.innerHTML=cl.innerHTML.replace(/(fg-[a-z]+-)(\w+)/g,'$1$2c');cl.classList.remove('hide','new','wait','play');cl.removeAttribute('id');cl.style.cssText=`position:absolute;left:${X}px;top:${Y}px;width:${r.width}px;height:${r.height}px;z-index:88;margin:0`;tv.appendChild(cl);LY.push(cl);
   if(lite){cl.animate([{opacity:0},{opacity:1}],{duration:200,fill:'backwards'});await sleep(1100)}
-  else{const hw=L(89,`left:${X}px;top:${Y}px;width:${r.width}px;height:${r.height}px;overflow:hidden;border-radius:16px`,`<i class="atm-hand" style="left:${cx}px;top:${cy}px"></i>`),hd=hw.firstChild;
-    const wv=L(86,'',`<svg width="1280" height="720" style="position:absolute;left:0;top:0;overflow:visible"><circle cx="${ax}" cy="${ay}" r="20" fill="none" stroke="#bff8ff" stroke-width="2"/><circle cx="${ax}" cy="${ay}" r="20" fill="none" stroke="#8ff6ff" stroke-width="8" opacity=".18"/></svg>`),wc=[...wv.querySelectorAll('circle')];
-    wc.forEach(c=>c.style.opacity=0);
-    await ramp(560,k=>{const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,g=e*360,m=`conic-gradient(from 0deg at ${cx}px ${cy}px,#000 ${g}deg,rgba(0,0,0,0) ${g+.6}deg)`;cl.style.webkitMaskImage=m;cl.style.maskImage=m;hd.style.transform=`rotate(${g+180}deg)`;hd.style.opacity=k<.85?1:(1-k)/.15});
-    cl.style.webkitMaskImage=cl.style.maskImage='none';hw.remove();
-    cl.animate([{transform:'scale(1)',filter:'brightness(1.8)'},{transform:'scale(1.05)',filter:'brightness(1.4)',offset:.25},{transform:'scale(1)',filter:'brightness(1)'}],{duration:450,easing:'ease-out'});
-    ramp(760,k=>{const e=1-Math.pow(1-k,2);wc.forEach((c,i)=>{c.setAttribute('r',20+e*(i?380:420));c.style.opacity=(1-k)*(i?1:.75)})});
+  else{/* un reloj de bolsillo de oro aparece en su lugar; sus manecillas se rebobinan y, siguiendo a la grande, se
+       dibuja su tarjeta; al llegar, tic y una onda dorada */
+    const ck=L(89,'',`<svg width="1280" height="720" style="position:absolute;left:0;top:0;overflow:visible">${bigClock(ax,ay,118)}</svg>`),cs=ck.querySelector('svg'),hM=cs.querySelector('.hm'),hH=cs.querySelector('.hh');
+    const hw=L(88.5,`left:${X}px;top:${Y}px;width:${r.width}px;height:${r.height}px;overflow:hidden;border-radius:16px`);
+    const wv=L(86,'',`<svg width="1280" height="720" style="position:absolute;left:0;top:0;overflow:visible"><circle cx="${ax}" cy="${ay}" r="20" fill="none" stroke="#ffe6a0" stroke-width="2.4"/><circle cx="${ax}" cy="${ay}" r="20" fill="none" stroke="#e9c46a" stroke-width="9" opacity=".18"/></svg>`),wc=[...wv.querySelectorAll('circle')];
+    wc.forEach(c=>c.style.opacity=0);cs.style.opacity=0;
+    await ramp(180,k=>{cs.style.opacity=k;cs.style.transform=`scale(${.85+.15*k})`;cs.style.transformOrigin=`${ax}px ${ay}px`});
+    await ramp(620,k=>{const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,g=e*360,m=`conic-gradient(from 0deg at ${cx}px ${cy}px,#000 ${g}deg,rgba(0,0,0,0) ${g+.6}deg)`;cl.style.webkitMaskImage=m;cl.style.maskImage=m;
+      hM.setAttribute('transform',`rotate(${-e*720} ${ax} ${ay})`);hH.setAttribute('transform',`rotate(${-e*60} ${ax} ${ay})`)});
+    cl.style.webkitMaskImage=cl.style.maskImage='none';hw.remove();tic();
+    cl.animate([{transform:'scale(1)',filter:'brightness(1.6)'},{transform:'scale(1.05)',filter:'brightness(1.3)',offset:.25},{transform:'scale(1)',filter:'brightness(1)'}],{duration:450,easing:'ease-out'});
+    ramp(760,k=>{const e=1-Math.pow(1-k,2);wc.forEach((c,i)=>{c.setAttribute('r',20+e*(i?380:420));c.style.opacity=(1-k)*(i?1:.8)})});
+    ramp(420,k=>{cs.style.opacity=1-k;cs.style.transform=`scale(${1+.12*k})`});
     await sleep(420)}
   /* 3) el color y el tiempo regresan desde donde está él */
   freeze(false);const Dm=Math.hypot(Math.max(ax,1280-ax),Math.max(ay,720-ay))+200;
-  const rg=lite?null:L(87,'',`<svg width="1280" height="720" style="position:absolute;left:0;top:0"><circle cx="${ax}" cy="${ay}" r="0" fill="none" stroke="#bff8ff" stroke-width="2" opacity=".55"/></svg>`).querySelector('circle');
+  const rg=lite?null:L(87,'',`<svg width="1280" height="720" style="position:absolute;left:0;top:0"><circle cx="${ax}" cy="${ay}" r="0" fill="none" stroke="#ffe6a0" stroke-width="2.4" opacity=".6"/></svg>`).querySelector('circle');
   await ramp(lite?0:720,k=>{const e=k*k*(3-2*k),rr=e*Dm,m=`radial-gradient(circle at ${ax}px ${ay}px,rgba(0,0,0,0) ${rr}px,#000 ${rr+150}px)`;gray.style.webkitMaskImage=gray.style.maskImage=m;dim.style.webkitMaskImage=dim.style.maskImage=m;
     if(rg){rg.setAttribute('r',rr+60);rg.style.opacity=.55*(1-k)}VT.speed(Math.min(1,k*k*1.2))});
   VT.speed(1);LY.forEach(e=>{if(e!==cl)e.remove()});
@@ -345,7 +359,7 @@ async function correr(L,scale){const hr=$('.hr');hr.querySelectorAll('.hr-lane')
   await sleep(L[L.length-1].rt*scale+200)}
 /* ===== escena 4: entradas ===== */
 async function entSola(){room();await sleep(200);['Ana','Beto','Caro','Dani'].forEach(n=>card(PL[n]));await sleep(900);
-  say('Entrada «Atemporal»: no hace fila','Todo se frena y se pone gris, suena un tic suave, aparece él y el color y el tiempo regresan desde donde está');await sleep(1300);
+  say('Entrada «Atemporal»: no hace fila','Todo se frena y se pone gris; en su lugar aparece un reloj de bolsillo cuyas manecillas se rebobinan y van dibujando su tarjeta; tic, y el color y el tiempo regresan desde él');await sleep(1300);
   arrive(PL.Max);await sleep(2600)}
 async function entMitad(){room();await sleep(200);['Ana','Beto','Caro','Dani'].forEach(n=>card(PL[n]));await sleep(600);
   say('Si llega a la mitad de otra entrada larga…','Aquí entra «Mente de cien» con la pantalla completa (la plantilla de temporada)');await sleep(1200);
@@ -368,5 +382,5 @@ async function video(){perfil();await sleep(400);
   await entSola();await entMitad();await entLite();say('');window.DONE=1}
 window.SHOT={perfil,letras,write,carrera,correr,entSola,entMitad,entLite,room,arrive,PL,VT};
 const H=new URLSearchParams(location.search).get('h');
-if(H==='video')setTimeout(video,400);else if(H==='aura'){perfil();setTimeout(()=>say('Aura «Atemporal»: reloj de bolsillo antiguo','Gira en sentido horario, se detiene de golpe (el oro se pone gris), gira al revés, se vuelve a detener y el oro regresa'),300);setTimeout(()=>say('Burbuja: filo de oro y un relojito','Su manecilla hace tic cada segundo; al mandar un mensaje se rebobina una vuelta'),11000);setTimeout(()=>msg('Max','tlacuache~~~fo_tunel','Ahí viene 👀',1,1),12500);setTimeout(()=>window.DONE=1,21000)}else if(H==='letras'){letras()}else if(H==='carrera'){carrera()}else if(H==='sala'){room()}else perfil();
+if(H==='video')setTimeout(video,400);else if(H==='ent')setTimeout(async()=>{cap();await entSola();await entMitad();await entLite();say('');window.DONE=1},400);else if(H==='aura'){perfil();setTimeout(()=>say('Aura «Atemporal»: reloj de bolsillo antiguo','Gira en sentido horario, se detiene de golpe (el oro se pone gris), gira al revés, se vuelve a detener y el oro regresa'),300);setTimeout(()=>say('Burbuja: filo de oro y un relojito','Su manecilla hace tic cada segundo; al mandar un mensaje se rebobina una vuelta'),11000);setTimeout(()=>msg('Max','tlacuache~~~fo_tunel','Ahí viene 👀',1,1),12500);setTimeout(()=>window.DONE=1,21000)}else if(H==='letras'){letras()}else if(H==='carrera'){carrera()}else if(H==='sala'){room()}else perfil();
 </script></body></html>
