@@ -1,5 +1,5 @@
 """Arma la demo: recorta la grabación, quita la cámara lenta (vuelve a velocidad real) y le pone el sonido del
-sintetizador (hecho aparte con los mismos sonidos de j_kai.js, en el momento exacto en que sonaron)."""
+sintetizador (hecho aparte con los mismos sonidos de j_fx.js, en el momento exacto en que sonaron)."""
 import os,sys,json,glob,subprocess,base64,asyncio,re
 from PIL import Image
 D=os.path.dirname(os.path.abspath(__file__));B=os.environ.get('DEMO','/tmp/kaiju_demo');V=sys.argv[1] if len(sys.argv)>1 else B+'/v2';OUTF=sys.argv[2] if len(sys.argv)>2 else B+'/demo.mp4'
@@ -21,7 +21,7 @@ def kat(real):
     for m in MK:
         if m[0]<=real:k=m[2]
     return k
-segs=[];ranges=[('a0','a1'),('b0','b1')];vr=[]
+segs=[];ranges=[('a0','a1'),('b0','b1'),('c0','c1')];vr=[]
 for a,b in ranges:
     r0,r1=tl['M'][a][0],tl['M'][b][0];vr.append((tl['M'][a][1],tl['M'][b][1]))
     pts=sorted([r0,r1]+[m[0] for m in MK if r0<m[0]<r1])
@@ -41,7 +41,7 @@ for (v0,v1) in vr:
     off+=(v1-v0)/1000
 print('sonidos',len(EV))
 base=open(D+'/synth_base.js').read().replace('new(window.AudioContext||window.webkitAudioContext)()','new OfflineAudioContext(2,Math.ceil(44100*DUR),44100)')
-src=open(os.path.join(D,'..','..','juego','j_kai.js')).read()
+src=open(os.path.join(D,'..','..','juego','j_fx.js')).read()
 ks=src[src.index('let KCU=null;'):src.index('const KBUF={};')]
 JS="""async()=>{const DUR=%f;%s
 %s

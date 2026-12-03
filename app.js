@@ -958,7 +958,7 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
     box('h','Caballo de carrera',0,hor+horLk,org('h'))+
     box('w','Letras de tus respuestas',0,wri+wriLk,(PF.eq.w?`<div class="prof-wrp">${wrPrev(PF.eq.w)}</div>`:'')+org('w')+tpNote('wr'))+
     grp('bu','bu','Burbuja del chat','Normal',['bu_creador','🕰️ Atemporal'],lgc('bu','bu_lg'))+grp('ce','ce','Entrada en la sala de espera','Ninguna',['ce_creador','🕰️ Atemporal']);
-  VOWN=OWN;vSlots(OWN,CUR);mdDraw();lgDraw();profExtra()}
+  VOWN=OWN;vSlots(OWN,CUR);mdDraw();pwDraw();lgDraw();profExtra()}
 /* ===================== VESTIDOR (v75): «Lo que traes puesto» en casillas; al tocar una se abre solo esa categoría =====================
    El número rosa de cada casilla cuenta lo que tienes y todavía no has visto ahí (se guarda en este aparato: bt-vseen). */
 const VNM={av:'Animalito',t:'Título',a:'Aura',sk:'Piel',ac:'Accesorio',fo:'Fondo',h:'Caballo',w:'Letras',bu:'Burbuja',ce:'Entrada'};
@@ -971,10 +971,12 @@ function vSlots(OWN,CUR){const sl=$('#vslots');if(!sl)return;const seen=vSeen(OW
   const card=mdCard(PF,own);
   sl.innerHTML=`<p class="vsl-lab">Lo que traes puesto <b>Toca una para cambiarla</b></p><div class="vsl-g">`+Object.keys(VNM).map(g=>{const nw=(OWN[g]||[]).filter(v=>!(seen[g]||[]).includes(v)).length;if(nw)any=1;
     return `<button type="button" class="vsl" data-vcat="${g}">${nw?`<span class="vsl-nw">+${nw}</span>`:''}<i class="vsl-ic">${IC[g]}</i><b>${VNM[g]}</b><small>${esc(txtOf(CUR[g])||'—')}</small></button>`}).join('')+
-    `<button type="button" class="vsl wide" data-vcat="md"><i class="vsl-ic">🪪</i><span><b>Mi tarjeta</b><small>${esc(card.map(x=>x.e+' '+x.v).join(' · '))}</small></span></button></div>`+(any?'<p class="vsl-tip">💡 El número rosa dice cuántas cosas nuevas tienes en esa casilla.</p>':'');
+    `<button type="button" class="vsl wide" data-vcat="md"><i class="vsl-ic">🪪</i><span><b>Mi tarjeta</b><small>${esc(card.map(x=>x.e+' '+x.v).join(' · '))}</small></span></button>`+
+    (()=>{const pw=PF.eq.pw||{},n=PWM.filter(m=>pw[m.k]).length,nw=PWR.filter(x=>own('pw',x.id)&&!(seen.pw||[]).includes(x.id)).length;if(nw)any=1;
+      return `<button type="button" class="vsl wide" data-vcat="pw">${nw?`<span class="vsl-nw">+${nw}</span>`:''}<i class="vsl-ic">⚡</i><span><b>Poder</b><small>${n?esc(PWM.filter(m=>pw[m.k]).map(m=>PWRM[pw[m.k]].e+' '+m.n).join(' · ')):'Efectos en la tele para momentos raros'}</small></span></button>`})()+`</div>`+(any?'<p class="vsl-tip">💡 El número rosa dice cuántas cosas nuevas tienes en esa casilla.</p>':'');
   sl.hidden=!!VCAT}
 const txtOf=h=>String(h||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-function vOpen(g){VCAT=g;VLK=false;if(g&&VOWN[g]){const s=LS.get('bt-vseen',{})||{};s[g]=VOWN[g].slice();LS.set('bt-vseen',s)}profDraw();
+function vOpen(g){VCAT=g;VLK=false;if(g==='pw'){const s=LS.get('bt-vseen',{})||{};s.pw=PWR.filter(x=>own('pw',x.id)).map(x=>x.id);LS.set('bt-vseen',s)}if(g&&VOWN[g]){const s=LS.get('bt-vseen',{})||{};s[g]=VOWN[g].slice();LS.set('bt-vseen',s)}profDraw();
   const pi=$('#prof .prof-in');if(pi)pi.scrollTop=0}
 /* ===================== MI TARJETA (v75): 2 datos para la presentación de los equipos =====================
    Gratis, por logro o de tienda (se compran aquí mismo con dos toques). Un tercer dato cambia al más viejo. */
@@ -985,6 +987,20 @@ function mdDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-c
     <div class="md-ds">${card.map(x=>`<div><b>${esc(x.v)}</b><small>${x.e} ${esc(x.n)}</small></div>`).join('')}</div></div></div>
     <div class="md-ops">${[['Gratis para todos',0],['Por logro',1],['De la tienda (los más difíciles)',2]].map(([h,g])=>`<small class="md-og">${h}</small>`+MDAT.filter(x=>x.g===g).map(x=>{const ok=mdOk(PF,x,own),on=ok&&ks.includes(x.k);let v='';try{v=x.v(PF)}catch(e){}
       return `<button type="button" class="md-op${on?' on':''}${ok?'':' lock'}" data-md="${x.k}" aria-pressed="${on}"><span class="e">${x.e}</span><span class="t">${esc(x.n)}${ok?'':`<small>${x.g===1?'🔒 Logro «'+esc(LGM[x.lg].n)+'»':`<i class="md-buy">🪙 ${x.p}</i>`}</small>`}</span>${ok?`<em>${esc(String(v))}</em>`:''}</button>`}).join('')).join('')}</div>`}
+/* ===================== PODER (dic 2026): un efecto por momento (PWM/PWR en tienda.js) =====================
+   Lo que tienes se escoge (o «Ninguno»); lo que te falta sale con candado y dice de dónde sale. */
+function pwDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-cat=pw]');if(!d){d=document.createElement('div');d.dataset.cat='pw';eqv.appendChild(d)}
+  d.hidden=VCAT!=='pw';if(d.hidden){d.innerHTML='';return}const pw=PF.eq.pw||{},col=x=>RAR[x.r]?RAR[x.r].c:'',why=x=>tpWhere('pw:'+x.id)?tpTxt('pw:'+x.id):'🎁 Todavía no se puede conseguir';
+  d.innerHTML=`<div class="vc-hd"><button type="button" class="vc-bk" data-vback aria-label="Volver a lo que traes puesto">‹</button><h4>Poder</h4><span>Uno por momento</span></div>
+    <p class="md-s">Efectos en la tele para momentos raros de la partida. Puedes combinar poderes de distintos sets. Salen como mucho 2 por partida y, si se juntan, sale el más raro.</p>`+
+    PWM.map(m=>{const L=PWR.filter(x=>x.m===m.k),mine=L.filter(x=>own('pw',x.id)),lk=L.filter(x=>!own('pw',x.id)),cur=pw[m.k]&&PWRM[pw[m.k]];
+      return `<section class="pw-m"><h5>${m.e} ${esc(m.n)}</h5><small class="pw-d">${esc(m.d)}</small><div class="md-ops">`+
+        `<button type="button" class="md-op pw-op${cur?'':' on'}" data-pw="${m.k}" data-pv="" aria-pressed="${!cur}"><span class="e">∅</span><span class="t">Ninguno</span></button>`+
+        mine.map(x=>{const on=!!cur&&cur.id===x.id;return `<button type="button" class="md-op pw-op${on?' on':''}" data-pw="${m.k}" data-pv="${x.id}" aria-pressed="${on}" style="--rc:${col(x)}"><span class="e">${x.e}</span><span class="t">${esc(x.n)}<small>${esc(RAR[x.r].n)}</small></span></button>`}).join('')+
+        lk.map(x=>`<button type="button" class="md-op lock pw-lk" data-pwlk="${esc(why(x))}"><span class="e">🔒</span><span class="t">${esc(x.n)}<small>${esc(why(x))}</small></span></button>`).join('')+`</div>`+
+        (cur?`<p class="prof-org">${cur.e} ${esc(cur.n)}: ${esc(cur.d)}. ${esc(why(cur))}.</p>`:'')+(L.length?'':`<p class="pw-none">Todavía no hay poderes para este momento: saldrán con los próximos sets.</p>`)+`</section>`}).join('')}
+function pwTap(b){const m=b.dataset.pw,v=b.dataset.pv||'';if(!PWMM[m])return;if(v&&(!PWRM[v]||!own('pw',v)))return;PF.eq.pw=Object.assign({},PF.eq.pw||{});if(v)PF.eq.pw[m]=v;else delete PF.eq.pw[m];
+  PF.eq=eqClean(PF.eq);pfSave();profDraw();tick();if(MODE==='play')meSend()}
 function mdTap(b){const x=MDM[b.dataset.md];if(!x)return;
   if(!mdOk(PF,x,own)){if(x.g===1){const l=LGM[x.lg];toast(`🔒 Se abre con el logro «${l.n}»: ${l.d}`);vib(20);return}
     if((PF.coin||0)<x.p){toast(`Te faltan ${x.p-(PF.coin||0)} 🪙 para «${x.n}»`);vib(20);return}
@@ -1016,7 +1032,9 @@ function lgDraw(){const box=$('#proflg');if(!box)return;const got=Object.keys(PF
 $('#ptab-v').addEventListener('click',e=>{const s=e.target.closest('[data-vcat]');if(s){ac();vOpen(s.dataset.vcat);return}
   if(e.target.closest('[data-vback]')){ac();vOpen('');return}
   if(e.target.closest('[data-vmore]')){ac();VLK=!VLK;profDraw();return}
-  const m=e.target.closest('[data-md]');if(m){ac();mdTap(m)}});
+  const m=e.target.closest('[data-md]');if(m){ac();mdTap(m);return}
+  const pw=e.target.closest('[data-pw]');if(pw){ac();pwTap(pw);return}
+  const pl=e.target.closest('[data-pwlk]');if(pl){toast(pl.dataset.pwlk||'Todavía no lo tienes');vib(20)}});
 $('#proflg').addEventListener('click',e=>{if(e.target.closest('summary'))return;const r=e.target.closest('.prof-lg[data-lg]');if(r){r.classList.toggle('op');tick()}});
 /* pasos de un acertijo: ✔ los hechos, la pista del que sigue y los demás escondidos */
 function lgPasos(l,n){return `<ol class="prof-pasos">${l.pasos.map((x,i)=>i<n?`<li class="ok">✔ ${esc(x.n)}</li>`:i===n?`<li class="go"><b>Paso ${i+1}: ${esc(x.n)}</b><small>💡 ${esc(x.p)}</small></li>`:`<li class="no">Paso ${i+1}: ???</li>`).join('')}</ol>`}

@@ -44,7 +44,13 @@ referencia que hace el dueño en Gemini, se calca a vector y se lleva al estilo 
                                      KAI para fuente/juego/j_kai.js (copiarla ahí)
    python3 ../juego/build.py         y las pruebas (tani, tent, ttpm, tcos, taura)
 
-6. LA PARTE QUE ASOMA (regla del dueño, dic 2026): en la tele NUNCA el kaiju completo caminando (se ve artificial).
+** CAMBIO DE RUMBO (dic 2026, lo pidió el dueño; manda sobre los pasos 5 a 7): en la tele NO sale ningún modelo (ni el
+   kaiju, ni la cabeza, ni la sombra). El kaiju solo es su icono (pasos 1 a 4 y put_icon.py). Todo lo demás son efectos
+   que le pasan de verdad al tablero y a las tarjetas, en el paquete de su set: FXP.<fx> en fuente/juego/j_fxp.js (con
+   el motor de fuente/juego/j_fx.js), y sus poderes en PWR de tienda.js (ver CLAUDE.md, «Efectos especiales»). Lo de
+   abajo (export.py, asoma.py, cristales.py, kHead) queda solo como historia: j_kai.js y sus imágenes ya no existen.
+
+6. (YA NO SE USA) LA PARTE QUE ASOMA (regla del dueño, dic 2026): en la tele NUNCA el kaiju completo caminando (se ve artificial).
    Cada momento va con sus efectos característicos y solo una parte asomando (cabeza, garra, cola, alas o sombra), como
    en las películas de monstruos. El kaiju completo solo va en su icono, con animación suave.
    - ref/<nombre>_partes.webp: de qué parte es cada pixel de las imágenes de la tele (gris = 30 × número de la parte en
@@ -67,7 +73,8 @@ referencia que hace el dueño en Gemini, se calca a vector y se lleva al estilo 
      (img/kaiju/<nombre>_h_{neck,top}_c.webp) e imprime la línea cr: de KAI. Los cuadros de cada cristal van en
      PEEK['crys'] de kcfg.py, en orden de la cola a la cabeza (es el orden en que se encienden).
 
-7. EL ESTILO DE LOS MOMENTOS (regla del dueño para TODOS los kaijus, dic 2026, cuando rehízo los de Lava):
+7. EL ESTILO DE LOS MOMENTOS (regla del dueño para TODOS los kaijus, dic 2026; lo de la parte que asoma y la sombra
+   ya no va; lo demás sí: carga, ataque en capas, luz, temblor, brasas, sonido propio y versión simple):
    - LA PARTE QUE ASOMA ES UNA SOMBRA: nada de la cabeza a colores. Silueta oscura que sale de la oscuridad entre humo y
      niebla, con orillas difuminadas (sin orillas duras). Solo brillan los ojos y los cristales (o lo que brille de ese
      kaiju). Se mueve lento y con peso: levanta la cabeza y abre la quijada, nunca se desliza como calcomanía.
@@ -92,11 +99,13 @@ referencia que hace el dueño en Gemini, se calca a vector y se lleva al estilo 
      naranja de la pantalla). Efectos: kFog/kFogBank (niebla), kDustTop (polvo de arriba), kCrack (grietas que se
      enfrían), kStomp, kCharge, kRoar, kBeam (el rayo en capas), kBoom (la explosión), kEmbers (brasas), kRing (ondas).
      kQuake() tiembla todo junto y pone el desenfoque. Todo va con kNow() para que «Atemporal» lo pueda congelar.
+   Hoy el motor está en fuente/juego/j_fx.js (sin kHead, kFog ni kStomp) y los efectos de cada set en j_fxp.js.
    - Para grabar el video de muestra: el entorno de las pruebas pinta muy lento (sin tarjeta de video), así que se graba
      en cámara lenta (el tiempo de la página al 20 %) y luego se acelera con ffmpeg; el sonido se arma aparte con los
      mismos sonidos de KSND en el momento en que sonaron. Con los servidores de prueba prendidos:
      python3 demo/grabar.py   y luego   python3 demo/armar.py   (deja /tmp/kaiju_demo/demo.mp4; DEMO=otra/carpeta
-     para cambiarla). Para otro kaiju, cambiar en grabar.py el perfil de quien trae el set y las llamadas a __j.kai.
+     para cambiarla). grabar.py juega una partida de verdad (entrada, robo grande, final con MVP) y llama a
+     __j.fxp.lava para lo demás; para otro set, cambiar el perfil de quien lo trae y __j.fxp.<fx>.
 
 Herramientas: tr.py (calca una máscara con vtracer), skel.py (esqueleto de una máscara a líneas), rend.py (svg a png).
 Se necesita Python con numpy, pillow, scipy, scikit-image, vtracer y playwright.

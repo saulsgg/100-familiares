@@ -53,7 +53,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
     pixel) → `dib_estilo.py` (lo lleva al estilo del juego: contorno grueso y parejo, una sombra grande, sin rayitas,
     líneas que brillan gruesas con centro claro, cristales en 3 tonos, la cara con sus líneas, ojos de ranura que
     brillan; y el icono animado) → `cmp.py` (captura junto a 3 animalitos) → con su visto bueno `put_icon.py` y
-    `export.py` (y la línea de `KAI` que imprime, en `j_kai.js`).
+    `export.py` (la línea de `KAI` que imprimía era para `j_kai.js`, que ya no existe: desde el cambio de rumbo de dic 2026
+    el kaiju solo va en su icono y en la tele todo son efectos, ver «Efectos especiales» abajo).
 - El juego tiene que seguir funcionando en teles viejas (LG con Chrome 79): nada de sintaxis/APIs nuevas sin respaldo
   (`fuente/juego/errbox.js` trae los parches) y el modo ligero (`lite.css`) apaga animaciones pesadas.
 
@@ -66,7 +67,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
     tiene pestañas (`ptabSet()`, `[data-ptab=p|v|l]`; `data-prof="v"` o `"l"` abre directo esa): **para tocar algo del
     vestidor (`#profeq`) primero hay que abrir `[data-ptab=v]` y luego su casilla `#vslots [data-vcat=G]`** (v75; las pruebas
     ya lo hacen). El vestidor tiene 10 secciones
-    (Animalito, Título, Aura, Piel, Accesorio, Fondo, Caballo, Letras, Burbuja, Celebración): lo que tienes se escoge
+    (Animalito, Título, Aura, Piel, Accesorio, Fondo, Caballo, Letras, Burbuja, Celebración), más «Mi tarjeta» y «Poder»
+    (efectos en la tele, ver «Efectos especiales»): lo que tienes se escoge
     (`data-g`/`data-v`; `g=av` cambia el animalito) y lo que te falta sale con candado (`.prof-chip.lk`, sin `data-g`;
     al tocarlo dice de dónde sale con `cosOrigin()`). Los premios de temporada (`tp:1`) llevan su explicación a la vista
     (`.lkn`). Los animalitos secretos siguen escondidos hasta descubrirlos. La tienda pone el destacado
@@ -328,6 +330,8 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
    enfrían, fichas al rojo y quemadas, y sonidos propios sintetizados (`KSND`; sus archivos irían en `KAI.lava.snd`).
    La entrada dura 4 s (`kaiEnt.ms`, lo lee `tienda.js` con `XFX[k].ms`). 📨 **Demo mandada, SIN publicar, esperando
    su visto bueno.** Cómo grabar la demo: `fuente/kaiju/demo/` (ver el paso 7 del LEEME).
+   🔁 **CAMBIO DE RUMBO (dic 2026, lo pidió el dueño; manda sobre lo de arriba y sobre las reglas de los kaijus):**
+   ver «Efectos especiales: poderes y entradas con marco» más abajo. Ya no hay cabeza ni sombra en la tele.
 3. **Los demás kaijus y premios de temporada, EN PAUSA** hasta que el dueño diga: no hacer prompts ni modelos de ningún
    otro kaiju (Dragón, Polilla, Meca, Simio, Ptero, Leviatán…). Cuando se retome: el método de «Ilustraciones nuevas».
 4. ✅ **Entrada de quien juega desde la pantalla** (v79): mismas reglas; espera a que la tele ya se vea y se oiga
@@ -345,6 +349,78 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
    entrada (reloj de bolsillo que dibuja la tarjeta): va así en el video.
 6. **Revisión final**: todas las pruebas, teles viejas y modo ligero.
 - El **cambio de link** sigue en pausa hasta que el dueño diga.
+
+### Efectos especiales: poderes y entradas con marco (CAMBIO DE RUMBO, dic 2026 — ESTO MANDA)
+- **Regla general**: **nada de modelos animados en pantalla** (ni el kaiju completo, ni la cabeza, ni la sombra). El modelo
+  del kaiju solo se queda en su **icono**. Todo lo demás es **puro efecto que interactúa de verdad con el tablero y las
+  tarjetas** (la ficha misma se calienta, se deforma, gotea…), no líneas dibujadas encima (en la demo anterior el rayo
+  solo pintaba rayas sobre las fichas y se veía mal). Esto reemplaza la «parte que asoma» y la «sombra» de las reglas de
+  los kaijus (lo que sí sigue: carga, rayo épico en capas, luz, temblor, brasas, sonido propio y versión simple).
+- **Entradas con marco temático animado**: las mejores entradas (temporada, míticas y secretas) son la tarjeta del
+  jugador apareciendo con un marco animado de su tema. Al terminar, el jugador queda en su lugar de la sala, sin anuncio
+  ni cuadro grande. La entrada del set «Atemporal» se queda como está.
+  - **Lava**: borde de roca con grietas de magma que se encienden, cristales de ámbar brillando y brasas saliendo, con
+    temblor ligero y sonido.
+  - Las míticas y secretas que ya existen se pasan a este estilo, cada una con su tema, **pero primero se le manda la
+    lista con la idea de cada una**. Solo existe una mítica («Arcoíris»; secretas no hay). 📨 Idea mandada (dic 2026),
+    esperando su visto bueno: marco de cristal que se llena de luz como prisma, ola de colores por el borde, destellos y
+    estrellitas en las esquinas, arco de luz que queda arriba, acorde de campanitas.
+- **Categoría nueva del vestidor «Poder»**, con su casilla por momento; cada jugador escoge un efecto por casilla y
+  puede combinar efectos de distintos sets. Momentos:
+  - **Robo grande**: cuando ese jugador hace un robo grande.
+  - **MVP**: cuando queda MVP al final.
+  - **Ganar sin que les roben**: su equipo gana la partida sin que les roben.
+  - **Tablero perfecto**: su equipo destapa todas las respuestas sin ningún ✕.
+  - **Remontada**: su equipo gana después de ir perdiendo por mucho.
+  - Para que no canse: **máximo 1 o 2 poderes por partida**; si se juntan, **sale el más raro**. Cada poder dice en el
+    vestidor qué hace y de dónde sale. Otro momento igual de raro: **proponérselo antes de agregarlo** (📨 propuestos:
+    «Rompe ruletas» y «Por una nariz»; esperan su respuesta).
+- **Poderes del set de Lava** (premio del 1.er lugar de temporada; se le dan al 1.° de noviembre):
+  - **Robo grande**: las fichas robadas se incendian y se derriten de verdad: la ficha misma al rojo vivo, grietas
+    brillantes, se deforma y gotea como cera, llamas y humo, y luego regresa a la normalidad. Los puntos vuelan al
+    marcador del equipo con estela de fuego, la pantalla se tiñe de naranja y tiembla, y suena fuerte.
+  - **MVP**: aliento de lava súper épico, sin modelo, que entra desde fuera de la pantalla. Carga (brillo y partículas
+    que se juntan) → rayo de al menos 15 % del alto, en capas (blanco, amarillo, naranja, rojo), que ondula como lava
+    viva, con gotas, humo y ondas de calor → impacto en la tarjeta del MVP, que queda brillando, con explosión, luz
+    naranja en toda la pantalla, temblor y brasas cayendo.
+  - **Ganar sin que les roben**: lluvia de brasas, destello y temblor corto.
+- **Paquete de efectos por set**: todo en un solo lugar del código; cada set futuro solo define sus efectos (Lava: fuego
+  y lava; otros: hielo, rayo, etc.).
+- Teles viejas y modo ligero: versión simple. Sonidos: los que pase el dueño (mientras, los provisionales).
+- **No publicar**: primero un video del robo grande, el MVP y la entrada de Lava. Cálculo que se le dio: 7 a 8 h y 2 a
+  2.5 millones de tokens.
+- 📨 **Hecho en la rama de trabajo, SIN publicar (esperando su visto bueno con el video)**. Cómo quedó:
+  - **Datos** (`tienda.js`, compartido): `PWM` = los 5 momentos (`st` robo grande, `mv` MVP, `cl` ganar sin que les roben,
+    `pf` tablero perfecto, `rm` remontada = ganar tras ir 100 puntos o más abajo al empezar alguna ronda) y `PWR` = los
+    poderes (`{id,m,fx,r,e,n,d}`: momento, paquete, rareza, emoji, nombre y qué hace). Se tienen con `own['pw:<id>']`
+    (salen en `TPSETS`, p. ej. `pw:lava_st` en el 1.er lugar de `2026-11`; `tpFix` se los dio solo al 1.° de noviembre) y
+    se traen puestos en `eq.pw = {momento: id}` (`pwClean` en `eqClean`). `pwGot()` pone solo el poder nuevo si esa
+    casilla estaba vacía.
+  - **Vestidor** (`app.js`, `pwDraw()`/`pwTap()`; estilos `.pw-*` al final de `app.css`): casilla ancha «⚡ Poder»
+    (`#vslots [data-vcat=pw]`) y adentro una sección por momento (qué es, «Ninguno», los que tienes y los bloqueados con
+    candado que dicen de dónde salen; lo que traes dice qué hace). Los momentos sin poderes todavía dicen que saldrán
+    con los próximos sets.
+  - **Tele, cuándo sale cada uno** (`fuente/juego/j_pow.js`): máximo 2 por partida, 1 durante el juego (robo grande o
+    tablero perfecto, el primero) y 1 al final (el más raro de MVP, remontada y ganar sin robos; si empatan,
+    MVP > remontada > ganar sin robos). El MVP sale dentro del final nuevo (`SHW.pwMv` en `finPod`, `j_show.js`); los
+    otros dos antes del final, que los espera (máx. `PWMAX`). Se guarda en `G.st.pw` y `G.st.dfx` (remontada).
+  - **Motor de efectos** (`fuente/juego/j_fx.js`, antes en `j_kai.js`): canvas de partículas `kFx`, temblor `kQuake`,
+    sonidos sintetizados `KSND` (+ `FXSND` para los archivos del dueño), aliento `kBeam`, explosión `kBoom`, brasas
+    `kEmbers`, capas `fxLay`/`fxStop` (se quitan al saltar el final o empezar otra ronda), filtros SVG `fxFilt`,
+    `fxHoldFly` (detiene los puntos que vuelan para que salgan cuando la ficha ya arde) y `fxLite()` (modo ligero o tele
+    vieja `tvlow`). `__j.efx` para las pruebas (`__j.fx` es de la ruleta).
+  - **Paquetes por set** (`fuente/juego/j_fxp.js`, un solo lugar): `FXP.<fx> = {st, mv, cl, pf, rm, ce, entMs, ent}`.
+    Lava: robo grande = la ficha misma se derrite (filtro SVG con mapa de desplazamiento que la escurre como cera, la
+    pone al rojo y luego quemada, con sus grietas que brillan dentro de la ficha), llamas, humo y gotas; los puntos
+    vuelan con estela de fuego y estallan en el marcador; luz naranja y temblor. MVP = carga en la orilla, rugido (solo
+    sonido), aliento en capas desde fuera de la pantalla hasta la tarjeta del MVP, explosión y la tarjeta se queda
+    brillando (`.fx-mvl`). Ganar sin robos = destello, temblor corto y lluvia de brasas. Entrada (`ENT.X.kaiju`, 3.6 s):
+    marco de piedras facetadas que salen de abajo, grietas de magma en zigzag que se encienden desde abajo, cristales de
+    ámbar de 3 tonos que se prenden uno por uno, brasas, temblor ligero; la tarjeta aparece a 1.25 s y al final el marco
+    se enfría y se desmorona. Todo con su versión ligera. Para otro set solo se agrega su objeto `FXP.hielo={…}`.
+  - Se quitaron `j_kai.js`, `j_tpm.js` (sus momentos pasaron a poderes), las imágenes de la cabeza y el cuerpo del kaiju
+    (solo queda `lava_head.webp` para el aura y la burbuja) y la prueba `ttpm`. Prueba nueva: `tpow`.
+  - Video demo: `fuente/kaiju/demo/grabar.py` y `armar.py` (ver el paso 7 del LEEME).
 
 ### ✅ El animalito secreto kaiju se cambió por el **cacomixtle** (escogido; va en la entrega 1)
 - El kaiju «Lava» será **único y exclusivo del 1.er lugar**, así que el animalito secreto `kaiju` (el easter egg de tocar
@@ -489,12 +565,13 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     el botón y la mejor respuesta.
 
 ### Entrega 3: premios de temporada, tema kaiju (muestra primero)
-- ✅ **Parte técnica** (publicada en la v77; prueba `ttpm`): un set por mes en `TPSETS` (`tienda.js`; `tpSetOf(m)`,
+- ✅ **Parte técnica** (publicada en la v77; prueba `ttpm`, hoy `tpow`): un set por mes en `TPSETS` (`tienda.js`; `tpSetOf(m)`,
   `tpSetGive(p,pl,m)`, `tpWhere`/`tpTxt` para decir de qué mes y lugar sale cada pieza). Si al set de un mes se le
   agregan piezas, a quien ya lo ganó se le dan solas (`tpFix`: al abrir el celular, al juntar el perfil de la nube y en
   `meLoad`). Momentos en la tele: `fuente/juego/j_tpm.js` (`TPFX[fx]={steal,win}`; solo a quien trae puesta una pieza
   `w` del set del 1er lugar; robo grande con `__onBigSteal` y ganar sin que les roben con `G.st.rob`; una vez por
-  partida cada uno; el final espera al de ganar, máx. 4 s). Decisiones chicas: «traer puesto el set» = traer su aura (o
+  partida cada uno; el final espera al de ganar, máx. 4 s; **desde el cambio de rumbo esto son los poderes**, ver «Efectos
+  especiales»). Decisiones chicas: «traer puesto el set» = traer su aura (o
   su animalito, cuando lo tenga); al 2.° y 3.° de noviembre se les suma lo nuevo sin quitarles lo de antes.
 - **Historia corta de los dibujos de los kaijus** (todo eso quedó en git y en `fuente/rediseno/`): la primera muestra
   (estilo 1, kawaii) se rechazó; luego direcciones a mano con código (silueta, «Coloso bajo la tormenta», versiones
@@ -504,7 +581,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
   con `dib_clases.py` → `dib_estilo.py` (ver `fuente/kaiju/LEEME.txt`). ✅ Aprobado tal cual (dic 2026).
 - **Lava en el juego** (rama de trabajo, para publicar): el icono `AV1.lava` (200×200 del estilo aprobado: respira, le
   laten los ojos, echa vapor y ruge con un rayo) va en el set del 1.er lugar (`av:lava` en `TPSETS['2026-11']`, `tp:1` en
-  `AVSHOP`; `tani` cuenta 26). En la tele (`fuente/juego/j_kai.js`): las capas `img/kaiju/lava*.webp` (cuerpo, lo que
+  `AVSHOP`; `tani` cuenta 26). (Ya no: desde el cambio de rumbo la tele solo usa efectos, ver «Efectos especiales».) En la tele (`fuente/juego/j_kai.js`): las capas `img/kaiju/lava*.webp` (cuerpo, lo que
   brilla, brillo borroso, luz de borde y cabeza; salen de `export.py`), `KAI.lava` con sus puntos, la entrada `ENT.X.kaiju`
   (registro `XFX` en `tienda.js` para entradas propias de pantalla completa), el robo grande y ganar sin robos
   (`TPFX.lava`). El aura (`.aus-kaiju`) y la burbuja usan `lava_head.webp`. Al poner «Atemporal», el parche
@@ -531,7 +608,8 @@ Reglas del tema:
 - **Método para cada kaiju nuevo (lo pidió el dueño, dic 2026)**: él genera la imagen en Gemini adjuntando la de Lava
   como referencia de estilo → se calca y se lleva al estilo (pasos 1 a 4 de `fuente/kaiju/LEEME.txt`) → se arma el
   esqueleto **solo de la parte que va a asomar** (cabeza con quijada, garra, cola o alas; paso 6: `asoma.py` y `kHead()`)
-  → sus efectos. Nunca el modelo completo caminando. Costo calculado (está en el LEEME): uno con cabeza que asoma ≈ 3 a
+  → sus efectos. (**Ya no**, cambio de rumbo dic 2026: nada asoma; el kaiju solo es su icono y lo demás son efectos en
+  su paquete de `j_fxp.js`.) Nunca el modelo completo caminando. Costo calculado (está en el LEEME): uno con cabeza que asoma ≈ 3 a
   4 h y 600 a 900 mil tokens; con otra parte (garra, cola, alas) ≈ 1 h más; un 2.° o 3.er lugar sencillo ≈ 1.5 a 2 h.
 - Monstruos **originales**, inspirados en los clásicos, sin copiar diseños ni nombres.
 - **Cómo se dibujan (lo que manda, dic 2026)**: con el método de «Ilustraciones nuevas» (arriba, en «Reglas del dueño»

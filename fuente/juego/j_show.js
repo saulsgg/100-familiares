@@ -84,15 +84,17 @@ async function finPod(st,d,run){st.innerHTML='';const lt=shLite(),w=d.w,tc=w>=0?
   shAn(bn,lt?[{opacity:0},{opacity:1}]:[{transform:'translateY(-80px) scale(1.4)',opacity:0},{transform:'translateY(4px) scale(.98)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.2,1.3,.4,1)'});
   const[a,b]=d.sc,sc=shEl(st,`<div class="sh-score">${esc(d.names[0])} <b${w===0?' class="sh-w"':''} style="--tc:${TCOL[0]}">${a}</b> · <b${w===1?' class="sh-w"':''} style="--tc:${TCOL[1]}">${b}</b> ${esc(d.names[1])}</div>`);shAn(sc,[{opacity:0},{opacity:1}],{duration:400,delay:400});
   shSnd('medf',.25);shConf(st,70,3200);
-  const two=d.pod.length>1,pod=shEl(st,'<div class="sh-pod"></div>');
+  const two=d.pod.length>1,pod=shEl(st,'<div class="sh-pod"></div>');let mpl=null;
   d.pod.forEach((p,k)=>{const mvp=p.r==='MVP',H=mvp?170:110,sz=mvp?170:128,X=two?(k?300:0):150,tcol=TCOL[p.tm>=0?p.tm:0];
     const stp=shEl(pod,`<div class="sh-step${mvp?' sh-mvp':''}" style="left:${X}px;height:${H}px"><em>${p.r}</em><small>${p.pts} ${p.pts===1?'punto':'puntos'}</small></div>`);
     shAn(stp,lt?[{opacity:0},{opacity:1}]:[{transform:'scaleY(0)'},{transform:'scaleY(1.06)',offset:.7},{transform:'scaleY(1)'}],{duration:500,delay:600+k*200,easing:'cubic-bezier(.2,1,.4,1)'});
-    const pl=shEl(pod,`<div class="sh-pl" style="left:${X}px;top:${648-H-sz-124}px">${shAv(p.av,p.au,sz)}<b>${esc(p.n||d.names[p.tm]||'')}</b><span class="${p.tc||''}">${p.ti?'«'+esc(p.ti)+'»':''}</span><small style="color:${tcol}">${esc(d.names[p.tm]||'')}</small></div>`);
+    const pl=shEl(pod,`<div class="sh-pl" style="left:${X}px;top:${648-H-sz-124}px">${shAv(p.av,p.au,sz)}<b>${esc(p.n||d.names[p.tm]||'')}</b><span class="${p.tc||''}">${p.ti?'«'+esc(p.ti)+'»':''}</span><small style="color:${tcol}">${esc(d.names[p.tm]||'')}</small></div>`);if(mvp)mpl=pl;
     shAn(pl,lt?[{opacity:0},{opacity:1}]:[{transform:'translateY(-260px)',opacity:0},{transform:'translateY(10px)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:650,delay:1150+k*200,easing:'cubic-bezier(.3,1.2,.5,1)'});
     if(!lt)shAn(pl.querySelector('.sh-av'),[{transform:'none'},{transform:`translateY(${mvp?-18:-10}px) rotate(${k%2?4:-4}deg)`},{transform:'none'}],{duration:mvp?620:760,delay:2000+k*120,iterations:5,easing:'ease-in-out',fill:'none'})});
   setTimeout(()=>{if(SHW.run===run)shConf(st,50,2600)},1800);
-  await at(5500)}
+  /* el poder «MVP» de quien quedó MVP (j_pow.js): sale cuando su tarjeta ya cayó, y el final lo espera */
+  let pw=null;if(SHW.pwMv&&mpl){const f=SHW.pwMv;SHW.pwMv=null;pw=at(2100).then(()=>SHW.run===run?f(mpl,st):null).catch(()=>{})}
+  await at(5500);if(pw){await pw;await at(0)}}
 function shTile(n,txt,pts,css){const L=String(txt).length;return `<div class="sh-tile" style="${css||''}"><span class="sh-n">${n}</span><span class="sh-tx" style="font-size:${L>22?24:L>15?30:36}px">${esc(txt)}</span><span class="sh-p">${pts}</span></div>`}
 function shQ(q,css){return `<div class="sh-lab sh-q" style="${css}">«${esc(q)}»</div>`}
 async function finHl(st,d,i,run){st.innerHTML='';const o=d.hl[i],lt=shLite(),n=d.hl.length,tm=o.tm>=0?o.tm:0,nm=o.n||d.names[tm]||'',

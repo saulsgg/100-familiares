@@ -30,7 +30,7 @@ async def main():
         await A.click('#v-home [data-prof]'); await A.wait_for_timeout(400); await A.click('[data-ptab=v]'); await A.wait_for_timeout(300)
         # ---- casillas de «Lo que traes puesto»
         n=await A.evaluate('document.querySelectorAll("#vslots [data-vcat]").length')
-        ok(n==11,'arriba salen las 10 casillas y «Mi tarjeta»: %d'%n)
+        ok(n==12,'arriba salen las 10 casillas, «Mi tarjeta» y «Poder»: %d'%n)
         ok(await vis('#vslots') and await A.evaluate('[...document.querySelectorAll("#profeq [data-cat]")].every(x=>x.hidden)'),'al entrar al vestidor no hay ninguna categoría abierta')
         ok(not await A.evaluate('!!document.querySelector("#vslots .vsl-nw")'),'la primera vez no salen números de cosas nuevas')
         # algo nuevo: sale el número rosa en su casilla

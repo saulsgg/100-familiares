@@ -1,4 +1,6 @@
-"""Graba la demo de los momentos del kaiju en cámara lenta (ver LEEME.txt, paso 7). Necesita fuente/pruebas/servidores.sh."""
+"""Graba la demo de los efectos de Lava en cámara lenta (ver LEEME.txt, paso 7): la entrada con marco y los poderes
+(robo grande de verdad en una partida, ganar sin que les roben y el MVP dentro del final nuevo), más su versión ligera.
+Necesita fuente/pruebas/servidores.sh."""
 import os,sys,asyncio,json,time
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','pruebas'))
 from pinprueba import PIN,CRE
@@ -12,7 +14,7 @@ async def until(pg,e,ms=15000):
     if not r: print('NO LLEGÓ',e)
 PROF={'Ana':{'wel':1,'coin':0,'c':{},'ach':{},'own':{},'eq':{}},
       'Caro':{'wel':1,'coin':0,'c':{},'ach':{},'own':{},'eq':{}},
-      'Beto':{'wel':1,'coin':0,'c':{},'ach':{},'own':{'av:lava':1,'au:au_kaiju':1,'ce:ce_kaiju':1,'bu:bu_kaiju':1,'wr:kaiju':1},'tp':{'2026-11':1},'eq':{'a':'au_kaiju','ce':'ce_kaiju','bu':'bu_kaiju','w':'kaiju'}}}
+      'Beto':{'wel':1,'coin':0,'c':{},'ach':{},'own':{},'tp':{'2026-11':1},'eq':{'a':'au_kaiju','ce':'ce_kaiju','bu':'bu_kaiju','w':'kaiju'}}}   # el set (y sus poderes) se los da tpFix
 AVS={'Ana':'ajolote','Caro':'jaguar','Beto':'lava'}
 HOOK="""(()=>{const O=window.AudioContext;if(O){const W=function(a){const c=a?new O(a):new O();window.__ac=c;return c};W.prototype=O.prototype;window.AudioContext=W;window.webkitAudioContext=W}
  const pn=performance.now.bind(performance),dn=Date.now,st=window.setTimeout.bind(window),si=window.setInterval.bind(window),raf=window.requestAnimationFrame.bind(window);
@@ -22,7 +24,9 @@ HOOK="""(()=>{const O=window.AudioContext;if(O){const W=function(a){const c=a?ne
  window.setInterval=function(f,ms){const a=[].slice.call(arguments,2);return si(function(){if(typeof f==='function')f.apply(this,a)},Math.max(1,+ms||0)/T.K)};
  window.requestAnimationFrame=cb=>raf(()=>cb(vnow()));
  window.__setK=k=>{const v=vnow(),d=T.dv0+(dn()-T.dr0)*T.K;T.v0=v;T.r0=pn();T.dv0=d;T.dr0=dn();T.K=k;return[dn(),d]};})()"""
-LOG="""(()=>{window.__ksl=[];const K=__j.kai.snd;Object.keys(K).forEach(n=>{const f=K[n];K[n]=function(t,a){try{__ksl.push([n,Date.now()+(t-__ac.currentTime)*1000,a==null?null:a])}catch(e){}return f.apply(this,arguments)}})})()"""
+LOG="""(()=>{window.__ksl=[];const K=__j.efx.snd;Object.keys(K).forEach(n=>{const f=K[n];K[n]=function(t,a){try{__ksl.push([n,Date.now()+(t-__ac.currentTime)*1000,a==null?null:a])}catch(e){}return f.apply(this,arguments)}})})()"""
+OPEN='!document.querySelector("#ask").hidden&&!document.querySelector("#aski").disabled'
+LIST="(()=>{const R=__j.R,L=['Perro','Gato','Pájaro','Tortuga','Pez','Hámster','Iguana','Ratón'];for(let i=0;i<R.n;i++)R.q.a[i]=[L[i%L.length],[46,22,12,8,5,4,2,1][i],[]]})()"
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
@@ -30,12 +34,12 @@ async def main():
         ctx=await b.new_context(viewport={'width':1920,'height':1080},record_video_dir=OUT,record_video_size={'width':1920,'height':1080})
         g=await ctx.new_page(); T0=time.time(); g.on('pageerror',lambda e:errs.append('tele '+str(e)))
         cdp=await ctx.new_cdp_session(g); await cdp.send('Animation.enable')
-        await g.add_init_script("localStorage.setItem('j-robo',JSON.stringify([0,0,0,0,0,0,0,0,0,0]));localStorage.setItem('lite','off')")
+        await g.add_init_script("localStorage.setItem('j-robo',JSON.stringify([0,0,0,0,0,0,0,0,0,0]));localStorage.setItem('lite','off');localStorage.setItem('j-e2','0')")
         await g.add_init_script(HOOK)
         await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000); await g.evaluate('__j.CFG.flash=0'); link=await g.text_content('#qrlink')
         await g.dispatch_event('body','pointerdown')
-        await g.click('.j-tabs [data-tab="aj"]'); await g.click('.j-cfg[data-k="wheel"] [data-v="0"]'); await g.click('.j-cfg[data-k="secs"] [data-v="30"]'); await g.click('.j-cfg[data-k="rounds"] [data-v="3"]'); await g.click('.j-tabs [data-tab="eq"]')
-        await g.evaluate("__j.kai.pre('lava')"); await g.evaluate(LOG)
+        await g.click('.j-tabs [data-tab="aj"]'); await g.click('.j-cfg[data-k="wheel"] [data-v="0"]'); await g.click('.j-cfg[data-k="secs"] [data-v="60"]'); await g.click('.j-cfg[data-k="rounds"] [data-v="3"]'); await g.click('.j-tabs [data-tab="eq"]')
+        await g.evaluate(LOG)
         cal=await g.evaluate("""()=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:9999;background:#ff00ff';document.body.appendChild(d);const t=__realNow();setTimeout(()=>d.remove(),400);return t}""")
         await g.wait_for_timeout(600)
         MK=[]   # cambios de velocidad: [tiempo real, tiempo del juego, K]
@@ -54,39 +58,55 @@ async def main():
         await until(g,'[...__j.NH.P.values()].filter(p=>p.team>=0).length===2',8000); await g.wait_for_timeout(2500)
         M={}
         W=lambda ms: g.wait_for_timeout(int(ms/K))
-        # ---- 1. la entrada (en cámara lenta)
+        # ---- 1. la entrada con marco (en cámara lenta) y la ligera
         M['a0']=await cap('Entrada de Lava (1.er lugar)'); await g.wait_for_timeout(1300)
         await slow(K)
         await P['Beto'].click('#pteams [data-t="1"]')
         await until(g,'!!document.querySelector(".ent-full")',8000/K)
-        await until(g,'!document.querySelector(".ent-l")',14000/K); await W(900)
+        await until(g,'!document.querySelector(".ent-l")',14000/K); await W(700)
         await slow(1)
         await cap('Modo ligero (teles viejas): entrada'); await g.wait_for_timeout(900)
         await g.evaluate('(()=>{const li=[...document.querySelectorAll("#lteams li")].find(l=>l.textContent.includes("Beto"));ENT.fx("ce_kaiju",li,{lite:true,p:{n:"Beto"}})})()')
-        await g.wait_for_timeout(2700)
+        await g.wait_for_timeout(2500)
         M['a1']=await cap('')
-        # ---- 2. a jugar (esto no sale en el video)
-        await g.click('#lobok')
+        # ---- 2. a jugar (esto no sale en el video): Ana y Caro destapan dos, fallan tres y Beto se roba los puntos
+        await g.evaluate("document.querySelector('#lobok').click()"); await g.evaluate('__j.G.ri=2')
         for q in P.values(): await until(q,'__bt.P.phase==="go"',25000)
         await hit(P['Ana']); await P['Beto'].wait_for_timeout(200); await hit(P['Beto'])
-        await until(g,'__j.R&&__j.R.phase==="play"',15000); await g.wait_for_timeout(1500)
-        await until(P['Ana'],'!document.querySelector("#ask").hidden&&!document.querySelector("#aski").disabled',20000)
-        await P['Ana'].click('#aski'); ans=await g.evaluate('__j.R.q.a[0][0]'); await P['Ana'].keyboard.type(ans,delay=30); await P['Ana'].keyboard.press('Enter'); await g.wait_for_timeout(3500)
-        # ---- 3. robo grande y ganar sin robos (en cámara lenta)
+        await until(g,'__j.R&&__j.R.phase==="play"',15000); await g.wait_for_timeout(1500); await g.evaluate(LIST)
+        for ans in ['Perro','Gato']:
+            who=None
+            for _ in range(100):
+                for n in ('Ana','Caro'):
+                    if await P[n].evaluate(OPEN): who=P[n];break
+                if who: break
+                await g.wait_for_timeout(200)
+            await who.click('#aski'); await who.keyboard.type(ans,delay=30); await who.keyboard.press('Enter'); await g.wait_for_timeout(3200)
+        for k in range(3):
+            await until(g,'__j.R.phase==="play"&&!__j.R.grace&&!document.querySelector("#say").classList.contains("grace")',12000); await g.wait_for_timeout(400); await g.click('#ctl [data-a="x"]'); await g.wait_for_timeout(1300)
+        await until(g,'__j.R.phase==="steal"',12000)
         await g.evaluate("window.__ckp=setInterval(()=>{try{ckPause()}catch(e){}},100)")
-        M['b0']=await cap('Robo grande'); await g.wait_for_timeout(1200)
-        await slow(K)
-        await g.evaluate("void(window.__st=__j.kai.steal({t:1}))"); await W(5000)
+        await until(P['Beto'],OPEN,20000); await P['Beto'].click('#aski'); await P['Beto'].keyboard.type('Pájaro',delay=30)
+        # ---- 3. el robo grande de verdad (cámara lenta)
+        M['b0']=await cap('Poder «Robo grande» de Lava: Fichas derretidas'); await g.wait_for_timeout(1000)
+        await slow(K); await P['Beto'].keyboard.press('Enter')
+        await until(g,'!!__j.R.bigSteal',8000/K); await W(5200)
         await slow(1)
-        await cap('Ganar sin que les roben'); await g.wait_for_timeout(1200)
-        await slow(K)
-        await g.evaluate("void(window.__st=__j.kai.win({t:1}))"); await W(3800)
-        await slow(1)
-        await cap('Modo ligero (teles viejas): robo grande'); await g.wait_for_timeout(900)
-        await g.evaluate("void(window.__st=__j.kai.steal({t:1,lite:true}))"); await g.wait_for_timeout(2300)
-        await cap('Modo ligero: ganar sin que les roben'); await g.wait_for_timeout(800)
-        await g.evaluate("void(window.__st=__j.kai.win({t:1,lite:true}))"); await g.wait_for_timeout(1800)
+        await cap('Modo ligero: robo grande'); await g.wait_for_timeout(700)
+        await g.evaluate("void __j.fxp.lava.st({t:1,lite:true})"); await g.wait_for_timeout(2000)
+        await cap('Poder «Ganar sin que les roben» de Lava: Lluvia de brasas'); await g.wait_for_timeout(1000)
+        await slow(K); await g.evaluate("void __j.fxp.lava.cl({t:1})"); await W(3100); await slow(1)
+        await cap('Modo ligero: ganar sin que les roben'); await g.wait_for_timeout(700)
+        await g.evaluate("void __j.fxp.lava.cl({t:1,lite:true})"); await g.wait_for_timeout(1600)
         M['b1']=await cap('')
+        # ---- 4. el final: Beto queda MVP y sale su aliento de lava (cámara lenta)
+        await g.evaluate("localStorage.setItem('j-e2','1')"); await g.wait_for_timeout(2500)
+        await g.click('#ctl [data-a=end]')
+        await until(g,'__j.show.on',15000); M['c0']=await cap('Poder «MVP» de Lava: Aliento de lava'); await g.wait_for_timeout(300)
+        await slow(K); await until(g,'!!document.querySelector(".pw-lava")',12000/K); await W(5400); await slow(1)
+        await cap('Modo ligero: MVP'); await g.wait_for_timeout(600)
+        await g.evaluate("(()=>{const e=document.querySelector('#shw .fx-mvl');const c=e&&(e.closest('.sh-pl')||e.parentNode);if(e)e.classList.remove('fx-mvl');__j.fxp.lava.mv({el:c||e,t:1,lite:true})})()"); await g.wait_for_timeout(2500)
+        M['c1']=await cap('')
         ksl=await g.evaluate('__ksl')
         json.dump({'T0':T0,'cal':cal,'M':M,'MK':MK,'K':K,'snd':ksl},open(OUT+'/tl.json','w'))
         print('sonidos',len(ksl),'errores',errs)
