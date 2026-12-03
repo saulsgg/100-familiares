@@ -173,7 +173,9 @@ $('#clk').addEventListener('click',()=>{ac();loadSounds().then(()=>{if(R&&(R.pha
 $('#salab').addEventListener('click',openLobby);
 $('#lobok').addEventListener('click',()=>{try{entStart()}catch(e){}$('#lobby').hidden=true;ac();loadSounds();if(!R){const rs=rLoad();if(rs){restoreRound(rs);return}/* la partida pasada ya terminó: empieza una nueva */if(G.ended){resetG();[0,1].forEach(t=>{$('#ts'+t).dataset.v=0;$('#ts'+t).textContent=0})}else if(G.fin===G.ri){G.ri++;saveG()}
   /* al empezar la partida: por qué premio se juega */
-  if(G.ri===0&&!G.sc[0]&&!G.sc[1]&&CFG.prize){cinta('🎁 ¡SE JUEGA POR UN PREMIO!',CFG.prize,'c-pink');nhInfo('🎁 Se juega por: '+CFG.prize,'');T(2700,startRound)}else startRound()}});
+  const go=()=>{if(G.ri===0&&!G.sc[0]&&!G.sc[1]&&CFG.prize){cinta('🎁 ¡SE JUEGA POR UN PREMIO!',CFG.prize,'c-pink');nhInfo('🎁 Se juega por: '+CFG.prize,'');T(2700,startRound)}else startRound()};
+  /* v76: al empezar una partida nueva, la presentación de equipos (j_show.js) */
+  if(G.ri===0&&!G.sc[0]&&!G.sc[1]&&typeof presRun==='function')presRun(go);else go()}});
 $('#lteams').addEventListener('click',e=>{const b=e.target.closest('.tav');if(b)openSheet(+b.dataset.t)});
 $('#avgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;AV[SHEET]=b.dataset.av;LSx.set('bt-av',AV);nhSetAv(AV);drawTeamAvs();openSheet(SHEET);drawLobby();play(SY.pick);loadOneAnimal(AV[SHEET])});
 $('#avclose').addEventListener('click',()=>{$('#avsheet').hidden=true});
@@ -184,7 +186,7 @@ document.addEventListener('click',e=>{const tl=e.target.closest('#board .tile');
     if(R.phase==='play'||R.phase==='steal')reveal(i);else if(R.phase==='done')reveal(i,true);else toast('Primero salen la pregunta y los botones.')});return}
   const a=e.target.closest('#ctl [data-a]');if(!a)return;ac();loadSounds().then(()=>{const k=a.dataset.a;
     if(k==='start')startRound();else if(k==='sala')openLobby();else if(k==='x')strike();else if(k==='swap'){if(R&&R.phase==='play'){R.ctl=1-R.ctl;setTurn(R.ctl);play(SY.pick);closeAsk('Cambiaron el turno');clearGrace();hideSay();ckReset();R.order=orderFor(R.ctl,null);R.ai=0;T(500,turnStart);nhInfo(`Contestan ${losN(R.ctl)}`,scoreLine())}}
-    else if(k==='buzz'){ckReset();buzzOpen()}else if(k==='rest')revealRest();else if(k==='next'){G.ri++;saveG();startRound()}else if(k==='new')newGame();else if(k==='end')showEnd();else if(k==='flskip')flEnd(true);else if(k==='again'){finHide();resetG();[0,1].forEach(t=>{$('#ts'+t).dataset.v=0;$('#ts'+t).textContent=0});startRound()}else if(k==='skip'){if(R&&R.phase!=='play'&&R.phase!=='steal'&&R.phase!=='done')startRound(true)}})});
+    else if(k==='buzz'){ckReset();buzzOpen()}else if(k==='rest')revealRest();else if(k==='next'){G.ri++;saveG();startRound()}else if(k==='new')newGame();else if(k==='end')showEnd();else if(k==='flskip')flEnd(true);else if(k==='again'){finHide();resetG();[0,1].forEach(t=>{$('#ts'+t).dataset.v=0;$('#ts'+t).textContent=0});if(typeof presRun==='function')presRun(()=>startRound());else startRound()}else if(k==='skip'){if(R&&R.phase!=='play'&&R.phase!=='steal'&&R.phase!=='done')startRound(true)}})});
 addEventListener('keydown',e=>{if(!$('#bz').hidden&&!BZ.net){if(/^[aqz]$/i.test(e.key))bzPress(0);else if(/^[lpm]$/i.test(e.key))bzPress(1)}else if(!$('#wov').hidden&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(WH.res)wClose();else wAuto()}});
 new ResizeObserver(()=>marquee($('#marq'))).observe($('#marq'));
 let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=later(150,()=>{if(!$('#wov').hidden){wFace();wRim()}})});

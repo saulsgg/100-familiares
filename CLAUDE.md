@@ -285,12 +285,12 @@ cambian con este plan; el kaiju se queda con su dibujo de antes hasta la entrega
 
 Orden:
 1. **Entrega 1: arreglos y sistemas.**
-2. **Entrega 2: presentación de equipos y final de partida** (muestra primero).
-3. **Entrega 3: premios de temporada kaiju** (muestra primero). **El mes 2 tiene que estar listo antes de que termine
+2. ✅ **Entrega 2: presentación de equipos y final de partida** (v76).
+3. **Entrega 4: su set «Atemporal»** (muestra primero). **Cambio de orden del dueño (dic 2026): va antes que los kaijus.**
+4. **Entrega 3: premios de temporada kaiju** (muestra primero). **El mes 2 tiene que estar listo antes de que termine
    diciembre.**
-4. Lo que quedaba: cúpulas del botón en la tele (✅ v72) y redibujar los animalitos (paso 5; sin el kaiju «Lava» ni la
+5. Lo que quedaba: cúpulas del botón en la tele (✅ v72) y redibujar los animalitos (✅ paso 5; sin el kaiju «Lava» ni la
    celebración «Podio»).
-5. **Entrega 4: su set «Atemporal»** (muestra primero).
 6. **Revisión final**: todas las pruebas, teles viejas y modo ligero.
 
 ### ✅ El animalito secreto kaiju se cambió por el **cacomixtle** (escogido; va en la entrega 1)
@@ -407,8 +407,15 @@ Orden:
     título y sus 2 datos elegidos («Mi tarjeta»).
   - Después un «VS», y quien ganó la partida pasada sale con corona de «Campeones vigentes».
   - Unos 8 a 10 s en total.
-- 📨 **Muestra mandada (dic 2026), esperando su visto bueno**: `fuente/rediseno/entrega2.html` (`?h=video` arma el video,
-  `?h=hoja` la descripción). Le dije que hacerla en el juego son unas 4–5 h y 4–6 M de tokens.
+- ✅ **v76: presentación y final en el juego** (`fuente/juego/j_show.js`, estilos al final de `juego.css` con prefijo `sh-`:
+  ojo, hay clases viejas como `.who{display:none}` en otros CSS). Muestra aprobada: `fuente/rediseno/entrega2.html`.
+  Escenario de 1280×720 escalado a la pantalla (`#shw`, debajo del botón Saltar). `presRun(cb)` sale al empezar partida
+  nueva (`#lobok` con `G.ri===0` y marcador en cero, y «Jugar otra vez»); tarjetas en 1 fila hasta 3 jugadores y en 2
+  filas compactas de 4 a 8. El final: `finStart` guarda `SHW.fin=finData()` y `finShow` primero corre `finPlay()` (MVP/SVP
+  y momentos) y luego el resumen de siempre (`#fin`); saltar lleva directo al resumen con todo (`finSkip`). Las dos usan
+  `longStart('pres'|'fin')`. Modo ligero: sin rayitos/confeti/partículas. **En las pruebas va apagado** (`pinprueba.py`
+  pone `localStorage j-e2=0`); las de esto (`te2v`) ponen `j-e2=1`. Para revisarlo a ojo: `__j.show.presRun()` y
+  `__j.show.fin(d)` con un `d` como el de `finData()`. Decisión chica: también sale con «Jugar otra vez».
 - ✅ **Parte técnica (datos)**, sin esperar la muestra: el celular manda sus 2 datos de «Mi tarjeta» con su valor (`md` en
   `hello`/`me`, `mdSend()` en `app.js`); la tele los limpia con `mdcClean()` (`logros.js`) y los guarda en el jugador.
   Al final de `j_stats.js`: puntos de cada quien (`G.st.p[uid].pts`: lo que valen las respuestas que escribió, con el ×2/×3),
@@ -416,7 +423,8 @@ Orden:
   `flip`), más rápido (`best` y `bestM` = por cuánto le ganó al segundo, también con los que tocan tarde) y mejor
   respuesta (`mo.one`: la #1 con más puntos atinada desde un celular). `presData()`, `finData()` y `champTeam()` (en las
   pruebas: `__j.e2`). `j-champ` guarda por grupo quiénes ganaron. Prueba: `te2d`.
-  Decisiones chicas (cambiarlas si el dueño dice): el podio es del equipo ganador por esos puntos (con empate, de todos);
+  Aprobado por el dueño (con su cambio: en vez del podio de 3, **MVP** = el mejor del equipo ganador y **SVP** = el mejor
+  del que perdió; con empate, el mejor de cada equipo). Reglas:
   con empate en la partida siguen los campeones de antes; la corona va al equipo que traiga más campeones de la partida
   pasada (si traen los mismos, nadie); a un celular viejo sin datos de tarjeta le salen sin datos.
 - **Final de partida** con rediseño total en «Rosa mexicano»:

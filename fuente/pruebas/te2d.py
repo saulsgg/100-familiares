@@ -69,11 +69,11 @@ async def main():
         await until(g,'__j.R.phase==="done"',15000); await g.wait_for_timeout(2600); await g.click('#ctl [data-a=end]')
         await until(g,'!document.querySelector("#fin").hidden',10000); await g.wait_for_timeout(500)
         fd=json.loads(await g.evaluate('JSON.stringify(__j.e2.finData())'))
-        print('   final:',json.dumps({k:fd[k] for k in ('w','sc')}),'podio',[(x['n'],x['pts']) for x in fd['pod']])
+        print('   final:',json.dumps({k:fd[k] for k in ('w','sc')}),'podio',[(x['n'],x.get('r'),x['pts']) for x in fd['pod']])
         H={x['k']:x for x in fd['hl']}
         print('   momentos:',json.dumps([{k:v for k,v in x.items() if k in ('k','n','txt','pts','ms','by','flip','sc','ans')} for x in fd['hl']],ensure_ascii=False))
         ok(fd['w']==1 and fd['sc'][1]==(40+8)*m and fd['sc'][0]==0,'ganó Beto con el robo (%s puntos)'%((40+8)*m))
-        ok([x['n'] for x in fd['pod']]==['Beto'] and fd['pod'][0]['pts']==8*m,'el podio es del equipo ganador, con los puntos que hizo cada quien (Beto: la Tortuga)')
+        ok([(x['n'],x['r']) for x in fd['pod']]==[('Beto','MVP'),('Ana','SVP')] and fd['pod'][0]['pts']==8*m and fd['pod'][1]['pts']==40*m,'MVP: Beto (el mejor del que ganó, con la Tortuga) y SVP: Ana (la mejor del que perdió, con la #1)')
         st=json.loads(await g.evaluate('JSON.stringify(__j.G.st.p)'))
         ok(st[U['Ana']]['pts']==40*m,'a Ana se le cuentan sus puntos (la #1) aunque su equipo no se los quedó')
         ok([x['k'] for x in fd['hl']]==['fun','robo','fast','one'],'los 4 momentos en orden: divertido, robo, más rápido y mejor respuesta')

@@ -45,6 +45,9 @@ async def prep(ctx):
     """Le pone el PIN de prueba a un navegador (contexto) que ya existe."""
     if not REAL:
         await ctx.route(_URL, _server)
+    # la presentación de equipos y el final animado (v76) tardan unos 30 s: se apagan en las pruebas que no son de eso
+    # (las de eso ponen localStorage j-e2 = 1)
+    await ctx.add_init_script("try{if(localStorage.getItem('j-e2')===null)localStorage.setItem('j-e2','0')}catch(e){}")
     return ctx
 
 
