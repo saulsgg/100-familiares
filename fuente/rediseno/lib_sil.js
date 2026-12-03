@@ -77,3 +77,15 @@ function SMOKE(id,fq,oct,seed,k,b){return `<filter id="${id}" x="0" y="0" width=
 function eye(x,y,len,h,ang,col){const a=ang*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),px=-dy,py=dx;const p0=[x-dx*len/2,y-dy*len/2],p1=[x+dx*len/2,y+dy*len/2];
   const d=`M${pt(p0)}Q${pt([x+px*h*-1.4,y+py*h*-1.4])} ${pt(p1)}Q${pt([x+px*h*.9,y+py*h*.9])} ${pt(p0)}Z`;
   return{glow:`<path d="${d}" fill="${col[0]}" filter="url(#gl)" transform="translate(0 0)"/><path d="${d}" fill="${col[0]}" filter="url(#gl2)" opacity=".8"/>`,core:`<path d="${d}" fill="${col[1]}"/><path d="M${pt(add(p0,[dx,dy],len*.25))}L${pt(add(p1,[dx,dy],-len*.2))}" stroke="${col[2]}" stroke-width="${f1(h*.5)}" stroke-linecap="round"/>`}}
+/* volumen para que se vea el cuerpo (no solo la silueta): cada pieza se aclara en la orilla que mira a la luz,
+   lleva textura en relieve y se oscurece hacia adentro */
+function VOL(id,o){return `<filter id="vol${id}" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="${o.b||9}" result="bl"/><feOffset in="bl" dx="${o.dx}" dy="${o.dy}" result="blo"/>
+  <feComposite in="SourceAlpha" in2="blo" operator="arithmetic" k2="1" k3="-1" result="edge"/>
+  <feFlood flood-color="${o.c}" flood-opacity="${o.o||.8}"/><feComposite in2="edge" operator="in" result="lit"/>
+  <feGaussianBlur in="SourceAlpha" stdDeviation="${o.b2||16}" result="bl2"/><feComposite in="SourceAlpha" in2="bl2" operator="arithmetic" k2="1" k3="-1" result="e2"/>
+  <feFlood flood-color="${o.c2||o.c}" flood-opacity="${o.o2||.35}"/><feComposite in2="e2" operator="in" result="lit2"/>
+  <feTurbulence type="fractalNoise" baseFrequency="${o.tf||.05}" numOctaves="3" seed="${o.seed||3}" result="n"/>
+  <feDiffuseLighting in="n" surfaceScale="${o.ts||2.4}" lighting-color="#ffffff" result="dl"><feDistantLight azimuth="${o.az||225}" elevation="${o.el||52}"/></feDiffuseLighting>
+  <feComposite in="dl" in2="SourceAlpha" operator="in" result="tx"/><feBlend in="SourceGraphic" in2="tx" mode="multiply" result="base"/>
+  <feMerge><feMergeNode in="base"/><feMergeNode in="lit2"/><feMergeNode in="lit"/></feMerge></filter>`}

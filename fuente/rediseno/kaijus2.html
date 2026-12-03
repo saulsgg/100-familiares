@@ -24,6 +24,71 @@ function edges(L,lx,ly,th){let a=0;for(let i=0;i<L.length;i++){const p=L[i],q=L[
   for(let i=0;i<L.length;i++){const p=L[i],q=L[(i+1)%L.length],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1,nx=dy/l*s,ny=-dx/l*s;if(nx*lx+ny*ly>th)d+=`M${pt(p)}L${pt(q)}`}return d}
 function plates(list,lx,ly){let fill='',hi='',lo='';list.forEach(([L,c])=>{fill+=poly(L,`fill="${c||'#0b0a12'}"`);hi+=edges(L,lx,ly,.25);lo+=edges(L,-lx,-ly,.35)});return{fill,hi,lo}}
 
+/* ================== LAVA (1.° de noviembre): el «Coloso bajo la tormenta» ================== */
+function lava(){SEED=47;const id='C';
+  /* (la que escogió el dueño: la primera) desde la calle, casi de frente: cuerpo enorme como montaña, cabeza alta con
+     corona de cuernos y abanico de cristales detrás. Afinada: hombros y brazos marcados, garras largas, púas oscuras,
+     boca abierta rugiendo (no sonrisa) y vapor que le sale de la boca */
+  const legL=tube([[560,470],[504,560],[436,650],[404,740]],[172,174,194,242]),legR=tube([[740,470],[796,560],[862,650],[896,740]],[172,174,194,232]);
+  const torso=tube([[650,520],[650,400],[648,290],[646,210]],[300,284,236,172]);
+  const hips=ell(650,500,186,106,0),chest=ell(648,300,152,122,0);
+  const delL=ell(532,268,64,54,-28),delR=ell(764,268,64,54,28);
+  const tail=tube([[760,520],[920,560],[1060,640],[1180,700],[1300,712]],[140,130,110,80,40]);
+  const armL=tube([[534,296],[496,358],[482,416]],[98,80,56]),armR=tube([[762,296],[800,358],[814,416]],[98,80,56]);
+  const neck=tube([[648,230],[648,175]],[150,120]);
+  /* cabeza: frente ancha, quijada fuerte; la boca se abre hacia abajo (rugido) */
+  const H=[[560,150],[590,112],[620,96],[648,92],[676,96],[706,112],[736,150],[724,186],[706,212],[680,226],[648,230],[616,226],[590,212],[572,186]];
+  const jaw=[[586,198],[612,222],[648,232],[684,222],[710,198],[706,242],[680,272],[648,286],[616,272],[590,242]];
+  let horns=P(tube([[580,124],[540,80],[520,30],[534,-10]],[32,25,14,1],10))+P(tube([[716,124],[756,80],[776,30],[762,-10]],[32,25,14,1],10))+P(tube([[606,104],[596,60],[606,24]],[22,15,1],8))+P(tube([[690,104],[700,60],[690,24]],[22,15,1],8));
+  /* púas oscuras: quijada, hombros, codos y antebrazos (se recortan con la luz de borde) */
+  const spk=(x,y,a,l,w)=>{const r=a*Math.PI/180,dx=Math.cos(r),dy=Math.sin(r);return poly([[x-dy*w,y+dx*w],[x+dx*l,y+dy*l],[x+dy*w,y-dx*w]])};
+  const spikes=spk(566,170,190,42,9)+spk(574,198,170,34,8)+spk(730,170,-10,42,9)+spk(722,198,10,34,8)
+    +spk(488,252,215,40,12)+spk(472,282,200,30,10)+spk(808,252,-35,40,12)+spk(824,282,-20,30,10)
+    +spk(452,360,190,34,10)+spk(458,392,180,26,8)+spk(844,360,-10,34,10)+spk(838,392,0,26,8)
+    +spk(470,600,200,30,10)+spk(830,600,-20,30,10);
+  /* boca cerrada: dientes apretados y la lava se asoma entre ellos (zigzag que brilla); comisuras hacia abajo */
+  let sm='';for(let k=0;k<=16;k++){const t=k/16,x=606+t*84,y=228-9*4*t*(1-t)+(k%2?1.4:-1.2)*(k&&k<16?1:0);sm+=(k?'L':'M')+f1(x)+' '+f1(y)}
+  const mouthC=`<path d="${sm}" fill="none" stroke="#ff6a10" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/><path d="${sm}" fill="none" stroke="#ffb347" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="${sm}" fill="none" stroke="#fff1c0" stroke-width=".9" stroke-linejoin="round" opacity=".9"/>`;let teeth='';
+  const eL=eye(616,152,32,4.6,24,['#ff9a1a','#fff4cf','#fff']),eR=eye(680,152,32,4.6,-24,['#ff9a1a','#fff4cf','#fff']);
+  /* cristales: abanico detrás de los hombros y en la cola */
+  const fanL=[[640,250],[600,220],[560,240],[520,300],[500,380],[520,460]],fanR=[[656,250],[696,220],[736,240],[776,300],[796,380],[776,460]];
+  const body=`<g id="bd${id}">${P(tail)}${P(legL)}${P(legR)}${hips}${P(torso)}${chest}${delL}${delR}${P(armL)}${P(armR)}${claws(482,416,96,4,54,17)}${claws(814,416,84,4,54,17)}
+    ${claws(380,720,200,3,60,18)}${claws(920,720,-20,3,60,18)}${P(neck)}${poly(H)}${poly(jaw)}${horns}${spikes}</g>`;
+  const HIT=hitTester(body);
+  const crk=cracks(16,[470,250,830,700],9)+cracks(6,[900,560,1220,700],6);
+  const CL=crystals(fanL,{n:8,t0:.08,t1:.95,h:t=>138-t*72,side:-1,tilt:-6,inset:30,bw:.22,hit:HIT}),CRr=crystals(fanR,{n:8,t0:.08,t1:.95,h:t=>138-t*72,side:1,tilt:-6,inset:30,bw:.22,hit:HIT});
+  const tl=[[780,500],[920,540],[1060,620],[1180,682],[1300,694]],CT=crystals(tl,{n:12,t0:.1,t1:.97,h:t=>60-t*40,side:1,tilt:30,inset:12,bw:.28,hit:HIT});
+  const cs=crystalSVG([...CL,...CRr,...CT],['#ff8a1a','#ffd23f','#fffbe0']);
+  HIT.done();
+  /* rayos de la tormenta de ceniza */
+  const bolt=(x,y,n,s)=>{let d=`M${x} ${y}`;for(let i=0;i<n;i++){x+=rr(-s,s);y+=rr(s*.8,s*1.6);d+=`L${f1(x)} ${f1(y)}`}return d};
+  const ct=city(-20,1300,724,60,170,.1,12);
+  return `<svg width="1280" height="720" viewBox="0 0 1280 720"><defs>${GLOW}${VOL(id,{dx:6,dy:6,b:8,c:'#b9a2ff',o:.34,c2:'#ff7a2a',o2:.14,b2:20,tf:.06,ts:4.5,az:225,el:42,seed:7})}<mask id="bm${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="720"><use href="#bd${id}" fill="#fff"/></mask><linearGradient id="skin${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="720"><stop offset="0" stop-color="#2e2430"/><stop offset=".45" stop-color="#1e1416"/><stop offset="1" stop-color="#3e180a"/></linearGradient>${FX(id,{dx:4,dy:4,rim:'#e6d4ff',rim2:'#ff9a5a',r2o:.4,hc:[.75,.55,1],hd:3,hb:20,ho:.6})}
+   ${SMOKE('smC','0.004 0.006',5,21,2.5,-1.0)}${SMOKE('smC2','0.008 0.012',4,22,2.3,-1.1)}${SMOKE('fogC','0.006 0.025',3,23,2.5,-1)}
+   <linearGradient id="bgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0718"/><stop offset=".55" stop-color="#1e0a1e"/><stop offset=".9" stop-color="#5a1608"/><stop offset="1" stop-color="#c2400e"/></linearGradient>
+   <linearGradient id="skC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a5a"/><stop offset=".5" stop-color="#1e1028"/><stop offset="1" stop-color="#7a2a10"/></linearGradient>
+   <radialGradient id="flC" cx="20%" cy="22%" r="45%"><stop offset="0" stop-color="#d9c6ff" stop-opacity=".55"/><stop offset="1" stop-color="#d9c6ff" stop-opacity="0"/></radialGradient>
+   <linearGradient id="mC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c0"/><stop offset="1" stop-color="#ff6a1a"/></linearGradient></defs>
+   <rect width="1280" height="720" fill="url(#bgC)"/>
+   <rect width="1280" height="720" fill="url(#skC)" filter="url(#smC)"/>
+   <rect width="1280" height="720" fill="url(#flC)"/>
+   <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${bolt(250,0,9,26)}" stroke="#b9a0ff" stroke-width="7" filter="url(#gl)"/><path d="${bolt(250,0,9,26)}" stroke="#fff" stroke-width="2"/>
+    <path d="${bolt(1040,0,7,22)}" stroke="#b9a0ff" stroke-width="5" filter="url(#gl)" opacity=".7"/><path d="${bolt(1040,0,7,22)}" stroke="#f4eeff" stroke-width="1.4" opacity=".8"/></g>
+   <g filter="url(#gl2)" fill="#ff7a1a" opacity=".9">${cs.back}</g><g filter="url(#gl)" fill="#ffb347">${cs.back}</g>
+   <use href="#bd${id}" filter="url(#halo${id})"/>
+   <g fill="#08050a" filter="url(#rim${id})">${body}</g>
+   <g fill="url(#skin${id})">${[P(tail),P(legL),P(legR),hips,P(torso),chest,delL,delR,P(armL)+claws(482,416,96,4,54,17),P(armR)+claws(814,416,84,4,54,17),P(neck),poly(H),poly(jaw),horns].map(x=>`<g filter="url(#vol${id})">${x}</g>`).join('')}</g>
+   <g fill="none" stroke-linecap="round">${[0,1,2,3,4].map(k=>{const y=392+k*44,w=118-k*6;return `<path d="M${650-w} ${y}Q650 ${y+22} ${650+w} ${y}" stroke="#0a0606" stroke-width="5" opacity=".75"/><path d="M${650-w+6} ${y+5}Q650 ${y+26} ${650+w-6} ${y+5}" stroke="#ff9a5a" stroke-width="1.4" opacity=".28"/>`}).join('')}
+    <path d="M560 336Q600 372 646 350M740 336Q700 372 654 350" stroke="#0a0606" stroke-width="5" opacity=".7"/><path d="M650 280V380" stroke="#0a0606" stroke-width="3" opacity=".5"/></g>
+   <g mask="url(#bm${id})" fill="none" stroke-linecap="round"><path d="${crk}" stroke="#ff6a1a" stroke-width="5" filter="url(#gl)" opacity=".55"/><path d="${crk}" stroke="#ffb347" stroke-width="1.6" opacity=".85"/></g>
+   <g mask="url(#mk${id})">${cs.front}</g>
+   <g fill="url(#mC)" filter="url(#gl)">${mouthC}</g><g fill="url(#mC)">${mouthC}</g><g fill="#08050a">${teeth}</g>${eL.glow}${eR.glow}${eL.core}${eR.core}
+   <ellipse cx="648" cy="224" rx="60" ry="18" fill="#ff7a1a" opacity=".22" filter="url(#gl2)"/>
+   <rect width="1280" height="720" fill="url(#skC)" filter="url(#smC2)" opacity=".35"/>
+   <g fill="#040205">${ct.s}</g><g fill="#ffc27a" opacity=".7">${ct.w}</g>
+   <rect y="590" width="1280" height="130" fill="#3a1208" filter="url(#fogC)" opacity=".85"/>
+   <g filter="url(#em)">${embers(120,[0,0,1280,720],['#ffe08a','#ff9a3a','#ffb347'],2.4,1)}</g></svg>`}
+
 /* ================== MECAKAIJU ================== */
 function meca(){SEED=71;const id='M';
   /* desde la calle, casi de frente, con la postura del Coloso pero hecho de placas de metal con orillas rectas:
@@ -39,18 +104,18 @@ function meca(){SEED=71;const id='M';
   const uarm=M([[432,318],[500,318],[490,382],[426,386]]),elb=M([[412,374],[498,372],[506,402],[404,406]]);
   const gaun=M([[392,396],[506,396],[498,466],[478,484],[416,484],[396,462]]);
   const pipe=(a,b,w)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),nx=-dy/l*w/2,ny=dx/l*w/2;return[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]]};
-  const pipes=[...M(pipe([504,256],[424,170],42)),...M(pipe([544,244],[510,146],32))];
-  const caps=[[424,170,42],[510,146,32]].flatMap(([x,y,w])=>[[x,y,w],[1300-x,y,w]]);
+  const pipes=[...M(pipe([516,256],[456,160],46))];
+  const caps=[[456,160,46]].flatMap(([x,y,w])=>[[x,y,w],[1300-x,y,w]]);
   const H=[[580,150],[596,112],[626,96],[650,92],[674,96],[704,112],[720,150],[712,184],[690,204],[650,212],[610,204],[588,184]];
   const brow=[[586,136],[650,150],[714,136],[710,152],[650,166],[590,152]];
   const jaw=[[594,190],[650,206],[706,190],[700,228],[676,252],[650,262],[624,252],[600,228]];
-  const fin1=M([[602,122],[538,92],[484,82],[528,108],[590,140]]),fin2=M([[614,104],[578,62],[566,40],[596,62],[630,98]]),crest=[[640,96],[650,60],[660,96]];
+  const fin1=M([[604,122],[560,104],[526,100],[556,120],[594,138]]);
   const chk=M([[590,178],[546,194],[592,198]]),chk2=M([[598,214],[566,236],[606,230]]);
   /* cola: tubo de base con placas de sierra arriba */
   const tail=tube([[760,520],[920,560],[1060,640],[1180,700],[1300,712]],[140,128,108,78,40]);
   let tplates=[];{const S=tail.S,W=[140,128,108,78,40];for(let i=4;i<S.length-4;i+=5){const T=tail.T[i],w=lerpA(W,i/(S.length-1))/2,nx=T[1],ny=-T[0],b=[S[i][0]+nx*w*.8,S[i][1]+ny*w*.8],h=w*.55;
     tplates.push([add(b,T,-14),add(add(b,T,-6),[nx,ny],h),add(add(b,T,12),[nx,ny],h*.8),add(b,T,16)])}}
-  const ALL=[...thigh,...knee,...shin,...foot,hips,waist,...pipes,chest,neck,...pa1,...pa2,...uarm,...elb,...gaun,H,jaw,brow,...fin1,...fin2,crest,...chk,...chk2,...tplates];
+  const ALL=[...thigh,...knee,...shin,...foot,hips,waist,...pipes,chest,neck,...pa1,...pa2,...uarm,...elb,...gaun,H,jaw,brow];
   const body=`<g id="bd${id}">${P(tail)}${ALL.map(L=>poly(L)).join('')}${claws(448,480,96,4,62,16)}${claws(852,480,84,4,62,16)}</g>`;
   let hi='';ALL.forEach(L=>hi+=edges(L,-.62,-.78,.3));
   let tseg='';{const S=tail.S,W=[140,128,108,78,40];for(let i=6;i<S.length-3;i+=5){const T=tail.T[i],w=lerpA(W,i/(S.length-1))/2;tseg+=`M${pt([S[i][0]+T[1]*w,S[i][1]-T[0]*w])}L${pt([S[i][0]-T[1]*w,S[i][1]+T[0]*w])}`}}
@@ -65,7 +130,7 @@ function meca(){SEED=71;const id='M';
   const ct=city(-20,1300,724,60,170,.12,31);
   const beam=(x,y,a,l,w,o)=>{const r=a*Math.PI/180,dx=Math.sin(r),dy=-Math.cos(r),px=-dy,py=dx;return `<path d="M${x} ${y}L${f1(x+dx*l+px*w)} ${f1(y+dy*l+py*w)}L${f1(x+dx*l-px*w)} ${f1(y+dy*l-py*w)}Z" fill="url(#bmM)" opacity="${o}"/>`};
   const rain=(()=>{let d='';for(let i=0;i<220;i++){const x=rr(-40,1300),y=rr(-20,720),l=rr(14,30);d+=`M${f1(x)} ${f1(y)}l${f1(-l*.22)} ${f1(l)}`}return d})();
-  return `<svg width="1280" height="720" viewBox="0 0 1280 720"><defs>${GLOW}${FX(id,{dx:3,dy:3,rim:'#a9b4dc',rim2:'#ff4a4a',r2o:.3,rb:1.1,hc:[1,.25,.25],hd:3,hb:20,ho:.5})}
+  return `<svg width="1280" height="720" viewBox="0 0 1280 720"><defs>${GLOW}${VOL(id,{dx:5,dy:6,b:6,c:'#c8d2ff',o:.5,c2:'#ff4a3a',o2:.16,b2:14,tf:.7,ts:.3,az:225,el:60,seed:5})}<linearGradient id="mt${id}" gradientUnits="userSpaceOnUse" x1="380" y1="60" x2="820" y2="700"><stop offset="0" stop-color="#3e4456"/><stop offset=".5" stop-color="#22252f"/><stop offset="1" stop-color="#2c1c22"/></linearGradient>${FX(id,{dx:3,dy:3,rim:'#a9b4dc',rim2:'#ff4a4a',r2o:.3,rb:1.1,hc:[1,.25,.25],hd:3,hb:20,ho:.5})}
    ${SMOKE('smM','0.004 0.006',5,41,2.5,-1.0)}${SMOKE('smM2','0.008 0.012',4,42,2.3,-1.1)}${SMOKE('fogM','0.006 0.025',3,43,2.5,-1)}
    <linearGradient id="bgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070a14"/><stop offset=".55" stop-color="#140a16"/><stop offset=".88" stop-color="#4a0a10"/><stop offset="1" stop-color="#b0141a"/></linearGradient>
    <linearGradient id="skM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28304a"/><stop offset=".5" stop-color="#151826"/><stop offset="1" stop-color="#6a1418"/></linearGradient>
@@ -78,6 +143,7 @@ function meca(){SEED=71;const id='M';
    <g fill="#ff4a1a" filter="url(#gl2)" opacity=".8">${capG}</g>
    <use href="#bd${id}" filter="url(#halo${id})"/>
    <g fill="url(#shM)" filter="url(#rim${id})">${body}</g>
+   <g fill="url(#mt${id})"><g filter="url(#vol${id})">${P(tail)}</g>${ALL.map(L=>`<g filter="url(#vol${id})">${poly(L)}</g>`).join('')}<g filter="url(#vol${id})">${claws(448,480,96,4,62,16)}</g><g filter="url(#vol${id})">${claws(852,480,84,4,62,16)}</g></g>
    <path d="${seam}${tseg}" stroke="#20202e" stroke-width="1.6" fill="none"/>
    <path d="${hi}" stroke="#b4bfe8" stroke-width="1.3" opacity=".42" fill="none"/>
    <g fill="#ff6a2a" filter="url(#gl)">${capG}</g><g fill="#ffd0a0">${caps.map(([x,y,w])=>`<ellipse cx="${x}" cy="${y}" rx="${w*.3}" ry="${w*.1}"/>`).join('')}</g>
@@ -97,50 +163,64 @@ function meca(){SEED=71;const id='M';
 
 /* ================== TITÁN SIMIO ================== */
 function simio(){SEED=83;const id='S';
-  /* desde la calle, casi de frente: simio gigante de pie, cabeza baja entre hombros enormes, brazos largos que llegan a
-     las rodillas y piernas cortas. Sostiene su hacha: un cristal del lomo de Lava amarrado a un mango de hueso.
-     Brillan los ojos y el cristal del hacha. Luz de luna verdosa (para que no se parezca a Lava ni al Meca). */
-  const legL=tube([[584,520],[530,600],[506,690],[476,760]],[176,166,156,190]),legR=tube([[716,520],[770,600],[794,690],[824,760]],[176,166,156,190]);
-  const torso=tube([[650,520],[650,400],[650,300]],[262,322,330]);
-  const trap=[[606,190],[694,190],[770,226],[846,262],[824,330],[650,352],[476,330],[454,262],[530,226]];
-  const delL=ell(476,290,78,66,-20),delR=ell(824,290,78,66,20),chest=ell(650,330,178,100,0),belly=ell(650,452,142,92,0);
-  const armL=tube([[470,300],[424,380],[404,460],[408,520]],[128,112,120,112]),armR=tube([[830,300],[876,380],[896,460],[892,520]],[128,112,120,112]);
-  const fistL=ell(410,532,56,40,0),fistR=ell(890,532,56,40,0);
-  const head=ell(650,196,58,60,0),crest=[[606,170],[632,130],[650,116],[668,130],[694,170]],muz=ell(650,236,50,30,0),jowl=ell(650,224,66,34,0);
-  const brow=[[584,186],[650,168],[716,186],[712,204],[650,194],[588,204]];
-  /* hacha: mango de hueso grueso y hoja ancha de cristal de Lava (angosta junto al mango, el filo curvo afuera) */
-  const haft=tube([[446,620],[412,520],[384,380],[360,196]],[26,30,28,24]);
-  const knob=ell(358,186,20,20,0);
-  const bladeO=[[364,218],[322,206],[290,176],[262,138],[248,170],[228,196],[238,222],[222,252],[236,282],[226,318],[252,334],[290,304],[324,276],[364,264]];
-  const bladeF=[[350,230],[316,218],[286,192],[262,152],[256,182],[246,206],[262,226],[300,240],[350,248]];
-  const spur=[[372,222],[426,196],[374,256]];
-  const body=`<g id="bd${id}">${P(legL)}${P(legR)}${P(torso)}${poly(trap)}${delL}${delR}${chest}${belly}${P(armL)}${P(armR)}${fistL}${fistR}${poly(crest)}${head}${jowl}${muz}${poly(brow)}</g>`;
-  const eL=eye(624,206,24,4,14,['#ffd36a','#fff6d0','#fff']),eR=eye(676,206,24,4,-14,['#ffd36a','#fff6d0','#fff']);
-  /* fondo: luna detrás de las nubes, ruinas y niebla verdosa */
+  /* desde la calle, casi de frente: gorila gigante de pie, pecho ancho, hombros como montañas, antebrazos enormes y
+     cara clara de simio (cresta en la cabeza, ceja pesada, hocico con nariz ancha). Se le ve el cuerpo: pelo con
+     textura y luz de luna en las orillas. En la mano derecha (a nuestra derecha) lleva su hacha apoyada en el piso:
+     un cristal ámbar del lomo de Lava, con mango de hueso y amarres. Brillan los ojos y el hacha. */
+  const legL=tube([[588,500],[548,590],[530,680],[506,760]],[150,142,136,170]),legR=tube([[712,500],[752,590],[770,680],[794,760]],[150,142,136,170]);
+  const belly=P(tube([[650,330],[650,430],[650,510]],[300,276,262])),hips=ell(650,506,150,64,0);
+  const trap=[[598,150],[702,150],[790,206],[850,246],[820,300],[650,318],[480,300],[450,246],[510,206]];
+  const delL=ell(470,272,74,68,-24),delR=ell(830,272,74,68,24);
+  const pecL=`<path d="M528 292Q590 262 648 290L646 346Q600 372 546 344Q522 322 528 292Z"/>`,pecR=`<path d="M772 292Q710 262 652 290L654 346Q700 372 754 344Q778 322 772 292Z"/>`;
+  const uaL=tube([[468,290],[440,350],[428,400]],[124,108,100]),faL=tube([[428,392],[416,450],[418,506]],[112,120,104]);
+  const uaR=tube([[832,290],[860,350],[872,400]],[124,108,100]),faR=tube([[872,392],[884,450],[882,506]],[112,120,104]);
+  const fistL=ell(420,528,56,44,0),fistR=ell(880,528,56,44,0);
+  const head=[[592,170],[600,126],[626,100],[650,88],[674,100],[700,126],[708,170],[700,208],[650,222],[600,208]];
+  const brow=[[586,146],[618,134],[650,142],[682,134],[714,146],[708,166],[682,158],[650,164],[618,158],[592,166]];
+  const muz=ell(650,206,54,38,0),jaw=ell(650,222,60,30,0);
+  /* hacha apoyada en el piso, a su lado */
+  const haft=tube([[862,600],[900,500],[956,340],[1004,212]],[26,30,28,22]);
+  const knob=ell(1008,200,20,20,0);
+  const bladeO=[[994,232],[1036,216],[1070,186],[1096,150],[1108,182],[1128,204],[1118,232],[1134,262],[1120,294],[1130,328],[1102,340],[1066,312],[1032,286],[984,280]];
+  const bladeF=[[1000,244],[1034,232],[1066,204],[1092,166],[1100,194],[1112,214],[1094,236],[1062,256],[1000,262]];
+  const spur=[[980,240],[944,214],[974,268]];
+  const parts=[P(legL),P(legR),belly,poly(trap),delL,delR,pecL,pecR,P(uaL),P(faL),P(uaR),P(faR),fistL,fistR,poly(head),jaw,muz,poly(brow)];
+  const body=`<g id="bd${id}">${hips}${parts.join('')}</g>`;
+  const eL=eye(624,170,22,3.6,20,['#ffd36a','#fff6d0','#fff']),eR=eye(676,170,22,3.6,-20,['#ffd36a','#fff6d0','#fff']);
   const ct=city(-20,1300,724,50,150,.06,47);
-  return `<svg width="1280" height="720" viewBox="0 0 1280 720"><defs>${GLOW}${FX(id,{dx:-3,dy:3,rim:'#a8d8cc',rim2:'#ffb347',r2o:.22,er:1.2,hc:[.5,.9,.8],hd:3,hb:22,ho:.45})}
-   <filter id="fur${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="turbulence" baseFrequency="0.07 0.05" numOctaves="2" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>
+  /* detalles de la cara y los nudillos */
+  const face=`<path d="M630 200q8 -10 20 -2q12 -8 20 2" stroke="#050606" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="638" cy="204" rx="6" ry="4" fill="#050606"/><ellipse cx="662" cy="204" rx="6" ry="4" fill="#050606"/>
+    <path d="M612 230q38 -14 76 0" stroke="#050606" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M628 225l5 11l4 -12M672 225l-5 11l-4 -12" fill="#e8e2d0" stroke="#050606" stroke-width="1"/>
+    <path d="M592 150q30 18 56 14M708 150q-30 18 -56 14" stroke="#050606" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>`;
+  const knk=[420,880].map(x=>[0,1,2].map(k=>`M${x-22+k*22} ${506}v16`).join('')).join('');
+  return `<svg width="1280" height="720" viewBox="0 0 1280 720"><defs>${GLOW}${FX(id,{dx:-3,dy:3,rim:'#b8e6da',rim2:'#ffb347',r2o:.2,er:1.2,hc:[.5,.9,.8],hd:3,hb:22,ho:.4})}
+   ${VOL(id,{dx:-6,dy:6,b:9,c:'#bfeee0',o:.3,c2:'#ffb347',o2:.1,b2:20,tf:'0.16 0.025',ts:3.6,az:135,el:44,seed:11})}
+   ${VOL(id+'f',{dx:-5,dy:5,b:7,c:'#cfeee6',o:.45,c2:'#ffb347',o2:.1,b2:14,tf:.09,ts:2,az:135,el:50,seed:12})}
+   <linearGradient id="fur${id}c" gradientUnits="userSpaceOnUse" x1="0" y1="80" x2="0" y2="720"><stop offset="0" stop-color="#262e30"/><stop offset=".5" stop-color="#15191a"/><stop offset="1" stop-color="#1c2422"/></linearGradient>
+   <filter id="fur${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="turbulence" baseFrequency="0.09 0.05" numOctaves="2" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
    ${SMOKE('smS','0.004 0.006',5,51,2.5,-1.0)}${SMOKE('smS2','0.008 0.012',4,52,2.3,-1.1)}${SMOKE('fogS','0.006 0.025',3,53,2.5,-1)}
    <linearGradient id="bgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06121a"/><stop offset=".6" stop-color="#0c1c22"/><stop offset=".9" stop-color="#1c3a36"/><stop offset="1" stop-color="#3a5a48"/></linearGradient>
    <linearGradient id="skS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5a64"/><stop offset=".5" stop-color="#16282e"/><stop offset="1" stop-color="#2a4a40"/></linearGradient>
-   <radialGradient id="moS" cx="80%" cy="20%" r="40%"><stop offset="0" stop-color="#e8fff6" stop-opacity=".7"/><stop offset=".12" stop-color="#bfeee0" stop-opacity=".35"/><stop offset="1" stop-color="#bfeee0" stop-opacity="0"/></radialGradient>
+   <radialGradient id="moS" cx="18%" cy="20%" r="40%"><stop offset="0" stop-color="#e8fff6" stop-opacity=".7"/><stop offset=".12" stop-color="#bfeee0" stop-opacity=".35"/><stop offset="1" stop-color="#bfeee0" stop-opacity="0"/></radialGradient>
    <linearGradient id="axS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a1a"/></linearGradient></defs>
    <rect width="1280" height="720" fill="url(#bgS)"/>
    <rect width="1280" height="720" fill="url(#moS)"/>
-   <circle cx="1024" cy="144" r="58" fill="#eafff8" opacity=".85"/><circle cx="1024" cy="144" r="58" fill="#eafff8" filter="url(#gl2)" opacity=".6"/>
+   <circle cx="236" cy="144" r="58" fill="#eafff8" opacity=".85"/><circle cx="236" cy="144" r="58" fill="#eafff8" filter="url(#gl2)" opacity=".6"/>
    <rect width="1280" height="720" fill="url(#skS)" filter="url(#smS)"/>
    <g filter="url(#gl2)" fill="#ff8a1a" opacity=".9">${poly(bladeO)}</g>
-   <use href="#bd${id}" filter="url(#halo${id})"/>
-   <g filter="url(#rim${id})"><g fill="#070a0a" filter="url(#fur${id})">${body}</g></g>
    <g fill="#0c0a08" filter="url(#rimD${id})">${P(haft)}${knob}${poly(spur)}</g>
-   <g stroke="#1a140e" stroke-width="5" fill="none" stroke-linecap="round"><path d="M352 206l22 14M350 222l24 14M348 254l24 14M346 270l24 12"/></g>
+   <use href="#bd${id}" filter="url(#halo${id})"/>
+   <g filter="url(#rim${id})"><g fill="#0d1112" filter="url(#fur${id})">${body}</g></g>
+   <g fill="url(#fur${id}c)">${parts.slice(0,14).map(x=>`<g filter="url(#vol${id})">${x}</g>`).join('')}</g>
+   <g fill="#22282a">${parts.slice(14).map(x=>`<g filter="url(#vol${id}f)">${x}</g>`).join('')}</g>
+   ${face}<path d="${knk}" stroke="#050606" stroke-width="3" fill="none"/>
+   <g stroke="#1a140e" stroke-width="5" fill="none" stroke-linecap="round"><path d="M986 236l-18 18M990 254l-20 16M978 270l-18 12"/></g>
    <g filter="url(#gl)" fill="#ffb347">${poly(bladeO)}</g>${poly(bladeO,'fill="url(#axS)"')}${poly(bladeF,'fill="#fff6c8" opacity=".75"')}
-   <path d="M350 242L238 222M330 258L236 282M326 266L252 334M322 216L262 138" stroke="#c45a10" stroke-width="2" opacity=".6"/>
-   <g fill="#ffe08a" filter="url(#em)">${[[262,138],[228,196],[222,252],[226,318]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g>
-   <ellipse cx="420" cy="300" rx="120" ry="160" fill="#ff9a2a" opacity=".14" filter="url(#gl2)"/>
-   <g filter="url(#rim${id})"><g fill="#070a0a" filter="url(#fur${id})">${ell(414,522,40,30,-10)}<path d="M378 508q36 -16 72 2v26q-36 12 -72 0z"/></g></g>
+   <path d="M1000 262L1118 232M1010 270L1120 294M1016 278L1102 340M1006 248L1096 150" stroke="#c45a10" stroke-width="2" opacity=".55"/>
+   <g fill="#ffe08a" filter="url(#em)">${[[1096,150],[1128,204],[1134,262],[1130,328]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g>
+   <ellipse cx="960" cy="300" rx="150" ry="170" fill="#ff9a2a" opacity=".13" filter="url(#gl2)"/>
    ${eL.glow}${eR.glow}${eL.core}${eR.core}
-   <rect width="1280" height="720" fill="url(#skS)" filter="url(#smS2)" opacity=".3"/>
+   <rect width="1280" height="720" fill="url(#skS)" filter="url(#smS2)" opacity=".25"/>
    <g fill="#030606">${ct.s}</g><g fill="#c8f0d0" opacity=".45">${ct.w}</g>
    <rect y="590" width="1280" height="130" fill="#20403a" filter="url(#fogS)" opacity=".85"/>
    <g filter="url(#em)">${embers(60,[0,100,1280,720],['#e8fff0','#bfeee0','#ffd38a'],1.8,0)}</g></svg>`}
@@ -179,7 +259,7 @@ function ptero(){SEED=97;const id='T';
   const bolt=(x,y,n,s2)=>{let d=`M${x} ${y}`;for(let i=0;i<n;i++){x+=rr(-s2,s2);y+=rr(s2*.8,s2*1.6);d+=`L${f1(x)} ${f1(y)}`}return d};
   const ct=city(-20,1300,724,90,230,.1,59);
   const wind=(()=>{let d='';for(let i=0;i<90;i++){const x=rr(-40,1300),y=rr(0,620),l=rr(30,90);d+=`M${f1(x)} ${f1(y)}l${f1(l)} ${f1(l*.08)}`}return d})();
-  return `<svg width="1280" height="720" viewBox="0 0 1280 720"><defs>${GLOW}${FX(id,{dx:2,dy:4,rim:'#d8ccff',rim2:'#7ad8ff',r2o:.3,rb:1.2,hc:[.6,.5,1],hd:2,hb:18,ho:.5})}
+  return `<svg width="1280" height="720" viewBox="0 0 1280 720"><defs>${GLOW}${VOL(id,{dx:3,dy:6,b:6,c:'#d8ccff',o:.45,c2:'#7ad8ff',o2:.18,b2:12,tf:.08,ts:2.2,az:270,el:50,seed:9})}<linearGradient id="pk${id}" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="520"><stop offset="0" stop-color="#3a2c4e"/><stop offset=".6" stop-color="#21182e"/><stop offset="1" stop-color="#140e1e"/></linearGradient>${FX(id,{dx:2,dy:4,rim:'#d8ccff',rim2:'#7ad8ff',r2o:.3,rb:1.2,hc:[.6,.5,1],hd:2,hb:18,ho:.5})}
    ${SMOKE('smT','0.003 0.006',5,61,2.6,-1.0)}${SMOKE('smT2','0.007 0.012',4,62,2.3,-1.1)}${SMOKE('fogT','0.006 0.025',3,63,2.5,-1)}
    <linearGradient id="bgT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a4a"/><stop offset=".45" stop-color="#4a2a6a"/><stop offset=".8" stop-color="#1e1030"/><stop offset="1" stop-color="#0a0612"/></linearGradient>
    <linearGradient id="skT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8a0ff"/><stop offset=".5" stop-color="#6a4a9a"/><stop offset="1" stop-color="#1a0e2a"/></linearGradient>
@@ -193,6 +273,7 @@ function ptero(){SEED=97;const id='T';
    <path d="${vv}" stroke="#7ad8ff" stroke-width="5" fill="none" filter="url(#gl)" opacity=".35"/><path d="${vv}" stroke="#9ae4ff" stroke-width="1.3" fill="none" opacity=".45"/>
    <path d="${memLd}${memRd}" fill="none" stroke="#d8ccff" stroke-width="1.6" opacity=".55"/>
    <g id="bd${id}" fill="#07050c" filter="url(#rim${id})">${all}</g>
+   <g fill="url(#pk${id})">${[P(armL),P(fingL),P(armR),P(fingR),P(legL),P(legR),P(tube([[630,232],[634,280],[640,350],[644,412]],[132,150,104,46])),P(neck),poly(H)].map(x=>`<g filter="url(#vol${id})">${x}</g>`).join('')}</g>
    <g stroke="#7ad8ff" fill="none" stroke-linecap="round"><path d="${crestEdge}" stroke-width="6" filter="url(#gl)" opacity=".8"/><path d="${crestEdge}" stroke-width="1.8" stroke="#e8fbff"/></g>
    <g fill="#7ad8ff" filter="url(#gl)">${wc(366,234,-110)}${wc(914,234,-70)}</g><g fill="#e8fbff">${wc(366,234,-110)}${wc(914,234,-70)}</g>
    ${eyeT.glow}${eyeT.core}
@@ -202,11 +283,11 @@ function ptero(){SEED=97;const id='T';
    <rect y="610" width="1280" height="110" fill="#1a0e2a" filter="url(#fogT)" opacity=".8"/>
    <g filter="url(#em)">${embers(40,[0,0,1280,600],['#e8fbff','#b8a0ff'],1.6,0)}</g></svg>`}
 
-const D={ptero:[ptero,'3.°','Pterokaiju','Vuela sobre la calle con las alas abiertas de lado a lado. Cabeza de pico largo y cresta hacia atrás; la luz de la tormenta pasa por sus alas y se le ven las venas.','450 30 300 300'],simio:[simio,'2.°','Titán simio','Simio gigante de pie, con la cabeza baja entre hombros enormes y brazos que le llegan a las rodillas. Su hacha es un cristal del lomo de Lava amarrado a un mango de hueso.','510 110 280 280'],meca:[meca,'1.°','Mecakaiju','El cuerpo de montaña del Coloso, pero de metal: casco de reptil con ojos de ranura roja, reactor en el pecho, chimeneas de propulsor en la espalda (aterriza con ellas) y cola de segmentos con luces rojas.','520 0 260 260']};
+const D={lava:[lava,'Nov','Kaiju «Lava»','El «Coloso bajo la tormenta»: desde la calle, casi de frente. Cuerpo de roca con grietas de magma, corona de cuernos y abanico de cristales ámbar.','520 0 260 260'],ptero:[ptero,'3.°','Pterokaiju','Vuela sobre la calle con las alas abiertas de lado a lado. Cabeza de pico largo y cresta hacia atrás; la luz de la tormenta pasa por sus alas y se le ven las venas.','450 30 300 300'],simio:[simio,'2.°','Titán simio','Gorila gigante de pie, hombros como montañas y antebrazos enormes. A su lado, su hacha apoyada en el piso: un cristal ámbar del lomo de Lava con mango de hueso.','510 70 280 280'],meca:[meca,'1.°','Mecakaiju','El cuerpo de montaña del Coloso, pero de metal: casco con ojos de ranura roja, reactor en el pecho, propulsores en la espalda (aterriza con ellos) y cola de segmentos con luces rojas.','520 0 260 260']};
 const q=new URLSearchParams(location.search),k=(q.get('k')||'meca').toLowerCase(),C=D[k]||D.meca;
 const svg=C[0]();
 document.getElementById('st').innerHTML=svg+`<div class="lbl"><b>${C[1]}</b>${C[2]}<small>${C[3]}</small></div>
  <div class="ico"><i>${svg.replace('width="1280" height="720" viewBox="0 0 1280 720"',`width="120" height="120" viewBox="${C[4]}" preserveAspectRatio="xMidYMid slice"`).replace(/id="/g,'id="i').replace(/url\(#/g,'url(#i').replace(/href="#/g,'href="#i')}</i>Así se vería de icono</div>
- <div class="tag">Muestra · kaijus de diciembre (sin animar)</div>`;
+ <div class="tag">Muestra · kaijus (sin animar)</div>`;
 window.DONE=1;
 </script></body></html>

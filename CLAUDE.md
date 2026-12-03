@@ -458,7 +458,12 @@ Orden:
   rectas, casco de reptil con visera, ojos de ranura y reactor rojos, tubos de escape en la espalda y cola de segmentos.
   Titán simio: de pie, cabeza baja entre hombros enormes, pelo con orilla deshilachada (filtro), luz de luna verdosa y
   hacha = cristal ámbar de Lava con mango de hueso. Pterokaiju: volando, visto desde abajo, alas que dejan pasar la luz
-  de la tormenta (venas azules), cresta y garras de las alas en azul eléctrico. Esperando que diga qué cambia.
+  de la tormenta (venas azules), cresta y garras de las alas en azul eléctrico.
+  Lo que dijo (dic 2026): «se ven muy ocultos», el simio feo, el ptero pasable, el meca con muchos picos. 📨 Versión 2
+  mandada (`kaijus2.html?k=lava|meca|simio|ptero`; Lava ya vive ahí también): cada pieza lleva volumen con `VOL()` de
+  `lib_sil.js` (orilla que mira a la luz, textura en relieve con feTurbulence + feDiffuseLighting) sobre la silueta de
+  siempre; Lava con grietas de magma y placas en el vientre; meca sin aletas, sin cuchillas en la cara, sin sierra en la
+  cola y con un solo tubo por lado; simio rehecho (gorila de pie, cara con colmillos, hacha apoyada en el piso).
   Antes: 📨 3 direcciones de Lava mandadas (dic 2026) (`fuente/rediseno/lava3.html?d=a|b|c`, solo
   imagen): A «Sombra en el humo» (de pie, contraluz), B «Grietas de magma» (encorvado, grietas de lava, luz desde el
   piso) y C «Coloso bajo la tormenta» (desde la calle, casi de frente, tormenta de ceniza con rayos). Cada una trae
@@ -558,6 +563,10 @@ Reglas del tema:
   📨 Aura nueva mandada (`auraAtm()` en `atemporal.html`, `?h=aura`): reloj con aro, marcas y dos manecillas (el centro
   queda detrás del animalito); ciclo de 10 s horario → se frena de golpe (todo gris + onda) → al revés → se frena → sigue
   (el color regresa con una onda rápida). Falta que diga si le gustan el título, las letras, la burbuja y el túnel.
+  Después dijo que el reloj y la burbuja se veían **muy futuristas**. 📨 Versión clásica mandada: aura = reloj de
+  bolsillo antiguo (esfera de esmalte oscuro, números romanos con IIII, bisel de oro moleteado, corona arriba, manecillas
+  de oro; al detenerse el oro se pone gris); burbuja con filo de oro doble y un relojito en la esquina cuya manecilla hace
+  tic cada segundo y se rebobina una vuelta al mandar. Decisión chica: el título pasó a dorado para que haga juego.
 - **Parte técnica adelantada** (sin publicar hasta que apruebe; estaba en una copia aparte del repo): reloj de las
   entradas que se puede frenar y pausar (`CK`, `tset`/`wait`/`reg`/`speed` dentro de `ENT` en `tienda.js`; todas sus
   animaciones y esperas van con él, también el medio segundo de la fila en `j_ent.js`), la entrada como tier 4 (no hace
