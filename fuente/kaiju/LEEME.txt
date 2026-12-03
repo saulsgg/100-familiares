@@ -1,8 +1,10 @@
 Kaiju «Lava» a vector (regla del dueño, dic 2026: calcar la imagen de Gemini y limpiarla en el estilo de los animalitos).
 Se corre aquí mismo, en este orden (Python con numpy, pillow, scipy, scikit-image, vtracer y playwright):
   python3 masks.py      silueta, cristales y garras de ref/lava_gemini.jpg (fondo verde)
-  python3 crk.py        grietas de lava -> esqueleto
-  python3 lava.py       partes del cuerpo (marcadas a mano), sombras y calcado con vtracer (tr.py)
+  python3 forma.py      partes del cuerpo con las curvas de curvas.py (dibujadas a mano encima de la referencia):
+                        sombras, tono hondo y anatomía (pectorales, abdomen, cintura, bíceps, muslo, dedos);
+                        escribe res.json y draw.npz. (lava.py, crk.py, skel.py y sk.npy eran la versión 1, calcada
+                        directo; ya no se usan para el cuerpo.)
   python3 build_svg.py  arma lava.svg (y lava_glow.svg): púas, garras, grietas, cara (face.svg) y brillos (hl.svg)
   python3 icon.py       el icono 200x200 (icon_art.svg, icon_deco.svg) para AV1.lava en avatars.js
   python3 put_icon.py   lo pone en AV1.lava de avatars.js (después correr fuente/juego/build.py)
@@ -14,3 +16,9 @@ hondo en panza, bajo los brazos y en la cola: 'dp' de lava.py) + contorno; brill
 hornhl.svg); ojos naranjas con degradado, halo y puntito de luz y boca con lava (face.svg); grietas más gruesas con
 brillo naranja; cristales con centro claro, brillo ámbar y orilla naranja ('e1'/'e2' de lava.py). El cuerpo completo
 usa desenfoques (se pasa a imagen); el icono no lleva filtros (la orilla suave es un trazo transparente).
+
+Forma (dic 2026, lo pidió el dueño): todo el cuerpo sale de curvas.py (P = partes, HORNS, FOLD = pliegues, CRK =
+grietas que siguen los músculos, TCR = cristales de la cola de distintos tamaños, CLAW = garras curvas color hueso,
+SP = púas). Para mover una forma: cambiar sus puntos ahí y volver a correr forma.py, build_svg.py, icon.py,
+put_icon.py y export.py. La caja del dibujo es [32,14,821,974]: si cambia, hay que revisar KAI en j_kai.js (boca, cola,
+pies).

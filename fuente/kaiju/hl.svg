@@ -1,8 +1,16 @@
-<g data-h="head" fill="#fff" opacity=".32" filter="url(#fg-khb)"><ellipse cx="606" cy="144" rx="22" ry="7" transform="rotate(-18 606 144)"/><ellipse cx="655" cy="160" rx="9" ry="3.5" transform="rotate(-8 655 160)"/></g>
-<g data-h="body" fill="#fff" opacity=".3" filter="url(#fg-khb)">
-<ellipse cx="470" cy="345" rx="32" ry="10" transform="rotate(-35 470 345)"/>
-<ellipse cx="385" cy="425" rx="18" ry="6" transform="rotate(-25 385 425)"/>
-<ellipse cx="372" cy="640" rx="24" ry="8" transform="rotate(-72 372 640)"/>
-<ellipse cx="642" cy="662" rx="18" ry="7" transform="rotate(-60 642 662)"/>
-<ellipse cx="98" cy="598" rx="18" ry="5" transform="rotate(-6 98 598)"/>
+<g data-h="head" fill="#fff" opacity=".32" filter="url(#fg-khb)"><ellipse cx="604" cy="138" rx="22" ry="7" transform="rotate(-14 604 138)"/><ellipse cx="690" cy="182" rx="8" ry="3.5" transform="rotate(30 690 182)"/><ellipse cx="660" cy="270" rx="12" ry="3.5" transform="rotate(10 660 270)"/></g>
+<g data-h="body" fill="#fff" opacity=".24" filter="url(#fg-khb)">
+<ellipse cx="512" cy="392" rx="34" ry="11" transform="rotate(-18 512 392)"/>
+<ellipse cx="630" cy="396" rx="18" ry="7" transform="rotate(-28 630 396)"/>
+<ellipse cx="392" cy="392" rx="28" ry="8" transform="rotate(-8 392 392)"/>
+<ellipse cx="410" cy="458" rx="20" ry="5" transform="rotate(-4 410 458)"/>
+<ellipse cx="682" cy="425" rx="5" ry="13"/>
+<ellipse cx="732" cy="502" rx="18" ry="5" transform="rotate(24 732 502)"/>
+<ellipse cx="372" cy="598" rx="38" ry="12" transform="rotate(-14 372 598)"/>
+<ellipse cx="288" cy="818" rx="6" ry="24" transform="rotate(10 288 818)"/>
+<ellipse cx="672" cy="640" rx="26" ry="9" transform="rotate(26 672 640)"/>
+<ellipse cx="614" cy="830" rx="5" ry="18"/>
+<ellipse cx="94" cy="592" rx="17" ry="4" transform="rotate(-6 94 592)"/>
+<ellipse cx="150" cy="636" rx="5" ry="14" transform="rotate(-32 150 636)"/>
 </g>
+<g data-h="abs" fill="#fff" opacity=".14" filter="url(#fg-khb)"><ellipse cx="545" cy="480" rx="15" ry="5"/><ellipse cx="606" cy="474" rx="10" ry="4"/><ellipse cx="548" cy="531" rx="13" ry="4.5"/><ellipse cx="600" cy="527" rx="9" ry="4"/></g>

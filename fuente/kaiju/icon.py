@@ -2,11 +2,9 @@
 import json,numpy as np,sys,math,re
 sys.path.insert(0,'.')
 from scipy import ndimage as nd
-from skimage.morphology import skeletonize
 import tr
 from tr import trace
 tr.DEC[0]=0
-from skel import lines
 R=json.load(open('res.json'));x0,y0=R['box'][:2]
 D=np.load('draw.npz')
 s=.52;CX,CY=598,200;OX,OY=100-CX*s,100-CY*s
@@ -16,7 +14,7 @@ fi=lambda v:'%d'%round(v)
 P=lambda p:fi(p[0]*s+OX)+','+fi(p[1]*s+OY)
 def tr_(m,simp=2.0):return trace(m&disk,s,OX,OY,simp=simp,speck=12)[0]
 # mismos colores que el cuerpo completo (build_svg.py); sin filtros: la orilla suave de las sombras es un trazo transparente
-C={'body':('#44366f','#35295c','#251b45','#160e2e'),'cr':('#ff8a1f','#ffbf4d','#fff2c4','#9a3f0c'),'hn':('#2c2244','#1e1733','#100a20')}
+C={'body':('#463872','#33285d','#221943','#160e2e'),'cr':('#ff8a1f','#ffbf4d','#fff2c4','#9a3f0c'),'hn':('#2c2244','#1e1733','#100a20')}
 W=5
 def soft(d,c,w=3.5):return f'<path d="{d}" fill="{c}" stroke="{c}" stroke-width="{w}" stroke-opacity=".4" stroke-linejoin="round"/>'
 def blob(id,d,sh,col,anim='',lw=None,op=None,dp=None,sf=True):
@@ -38,51 +36,47 @@ cid=[0]
 def conep(base,tip,w,bend,col,lw):
     d,sh=cone(base,tip,w,bend);cid[0]+=1;op=d[:d.index('Z')]
     return blob(f'kk{cid[0]}',d,sh,col,lw=lw,op=op,sf=False)
-H=lambda p:(p[0]/2,p[1]/2)
-SP=[((791,582),(736,467),40,.04),((1083,375),(995,347),34,.05),((1103,463),(1059,507),24,-.05),
-    ((1237,505),(1219,571),28,.05),((1286,512),(1283,565),22,0),((1323,522),(1335,588),28,-.05),((1358,505),(1390,565),24,-.06),
-    ((1376,455),(1422,461),24,-.08),((1335,692),(1399,608),36,-.18)]
+from curvas import P as CP,HORNS,FOLD,CRK,SP,crs,bez
+def bz(L,closed=True):return bez([(x*s+OX,y*s+OY) for x,y in L],closed)
 def spk(L):
-    ds=[cone(H(b),H(t),w*.85,bd) for b,t,w,bd in L];cid[0]+=1
+    ds=[cone(b,t,w*.85,bd) for b,t,w,bd in L];cid[0]+=1
     d=''.join(x[0] for x in ds);sh=''.join(x[1] for x in ds);op=''.join(x[0][:x[0].index('Z')] for x in ds)
     return blob(f'kk{cid[0]}',d,sh,C['hn'],lw=W*.7,op=op,sf=False)
-# grietas del torso que caen en el círculo
-sk=np.load('sk.npy');sk=skeletonize(nd.binary_dilation(sk,np.ones((5,5),bool)))
-V=np.load('vis.npz');to=V['torso']
-cr_=[]
-for Pl in lines(sk,minlen=22,spur=10,eps=1.8):
-    if sum(1 for x,y in Pl if disk[int(y),int(x)] and to[int(y),int(x)])<len(Pl)*.6:continue
-    cr_.append('M'+'L'.join(P(p) for p in Pl))
-crk=''.join(cr_)
+def inbox(L):return any(disk[int(y),int(x)] for x,y in crs(L,False))
+def folds(k):
+    d=''.join(bz(L,False) for L in FOLD.get(k,[]) if inbox(L))
+    return f'<path d="{d}" fill="none" stroke="{C["body"][3]}" stroke-width="2.4" stroke-linecap="round"/>' if d else ''
+# grietas del torso que caen en el círculo: siguen los músculos (clavículas, cuello del pecho)
+crk=''.join(bz(L,False) for L in CRK['torso'] if inbox(L))
 o=[]
 # cristales (laten)
 o.append(f'<path id="fg-kc" d="{tr_(D["crd"])}" fill="{C["cr"][0]}"/><clipPath id="fg-kcc"><use href="#fg-kc"/></clipPath><g clip-path="url(#fg-kcc)">'
   +soft(tr_(D['ce1']),C['cr'][1],5)+f'<path d="{tr_(D["ce2"])}" fill="{C["cr"][2]}" stroke="{C["cr"][2]}" stroke-width="5" stroke-opacity=".4" stroke-linejoin="round"><animate attributeName="opacity" values="1;.55;1" dur="2.4s" repeatCount="indefinite"/></path></g>'
   f'<use href="#fg-kc" fill="none" stroke="{C["cr"][3]}" stroke-width="{W}" stroke-linejoin="round"/>')
 # torso con grietas y púas de la espalda y el hombro
-dT=tr_(D['d_torso'])
-o.append(blob('kt',dT,tr_(D['s_torso']),C['body'],dp=tr_(D['p_torso']))+(f'<g clip-path="url(#fg-ktc)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="{crk}" stroke="#ff6a10" stroke-width="11" stroke-opacity=".18"/><path d="{crk}" stroke="#ff6a10" stroke-width="7" stroke-opacity=".28"/><path d="{crk}" stroke="#ff7a1a" stroke-width="4.2"/><path d="{crk}" stroke="#ffd34a" stroke-width="1.6"/></g>' if crk else ''))
-o.append(spk([SP[0],SP[8],SP[7]]))
-# cabeza (ruge): púas de la quijada, cuernos, cabeza, cara
-hg=spk(SP[1:7])
-hd=np.any([D[f'hd{i}'] for i in range(4)],axis=0);hs=np.any([D[f'hs{i}'] for i in range(4)],axis=0)
-hg+=blob('kh',tr_(hd,1.4),tr_(hs,1.4),C['hn'],lw=W*.9)
-dH=tr_(D['d_head'],1.4)
-hg+=blob('kd',dH,tr_(D['s_head'],1.8),C['body'])
+o.append(blob('kt',bz(CP['torso']),tr_(D['s_torso']),C['body'],dp=tr_(D['p_torso']))
+  +f'<g clip-path="url(#fg-ktc)">'+folds('torso')+(f'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="{crk}" stroke="#ff6a10" stroke-width="11" stroke-opacity=".18"/><path d="{crk}" stroke="#ff6a10" stroke-width="7" stroke-opacity=".28"/><path d="{crk}" stroke="#ff7a1a" stroke-width="4.2"/><path d="{crk}" stroke="#ffd34a" stroke-width="1.6"/></g>' if crk else '')+'</g>')
+o.append(spk(SP['back'][:1]+SP['right'][:2]))
+# cabeza (ruge): púas de la quijada, cuernos curvos con volumen, mandíbula, cabeza, cara
+hg=spk(SP['frill']+SP['chin'])
+hs=np.any([D[f'hs{i}'] for i in range(4)],axis=0);hl_=np.any([D[f'hl{i}'] for i in range(4)],axis=0)
+hg+=blob('kh',''.join(bz(h) for h in HORNS),tr_(hs,1.2),C['hn'],lw=W*.9).replace('</g>',soft(tr_(hl_,1.2),'#4a3c6e',2.5)+'</g>',1)
+hg+=blob('kj',bz(CP['jaw']),tr_(D['s_jaw'],1.4),C['body'],dp=tr_(D['p_jaw'],1.4)).replace('</g>',folds('jaw')+'</g>',1)
+hg+=blob('kd',bz(CP['head']),tr_(D['s_head'],1.4),C['body']).replace('</g>',folds('head')+'</g>',1)
 face=re.sub(r'(\d+\.\d)\d*',r'\1',open('face.svg').read())
 hl=re.search(r'<g data-h="head".*?</g>',open('hl.svg').read(),re.S).group(0).replace(' filter="url(#fg-khb)"','').replace(' data-h="head"','')
 hl+='<g fill="#fff" opacity=".22">'+open('hornhl.svg').read().strip()+'</g>'
 hg+=f'<g transform="translate({f1(OX)} {f1(OY)}) scale({s})">{face}{hl}</g>'
 # brillo de ojos y boca (pulsa; al rugir se prende)
 def gp(x,y):return P((x,y))
-ex1,ey1=[float(v) for v in gp(614,174).split(',')];ex2,ey2=[float(v) for v in gp(667,187).split(',')];mx,my=[float(v) for v in gp(632,234).split(',')]
+ex1,ey1=[float(v) for v in gp(614,175).split(',')];ex2,ey2=[float(v) for v in gp(667,188).split(',')];mx,my=[float(v) for v in gp(638,234).split(',')]
 KT='keyTimes="0;.25;.5;.7;.74;.9;1" dur="6s" repeatCount="indefinite"'
 hg+=(f'<g style="mix-blend-mode:screen"><circle cx="{f1(ex1)}" cy="{f1(ey1)}" r="8" fill="url(#fg-kaie)" opacity=".6"><animate attributeName="opacity" values=".45;.85;.45;.45;1;1;.45" {KT}/></circle>'
      f'<circle cx="{f1(ex2)}" cy="{f1(ey2)}" r="6.5" fill="url(#fg-kaie)" opacity=".6"><animate attributeName="opacity" values=".45;.85;.45;.45;1;1;.45" {KT}/></circle>'
      f'<ellipse cx="{f1(mx)}" cy="{f1(my)}" rx="26" ry="8" transform="rotate(14 {f1(mx)} {f1(my)})" fill="url(#fg-kaim)" opacity=".35"><animate attributeName="opacity" values=".3;.5;.3;.3;1;.9;.3" {KT}/></ellipse></g>')
 px,py=[float(v) for v in gp(600,282).split(',')]
 o.append(f'<g><animateTransform attributeName="transform" type="rotate" values="0 {f1(px)} {f1(py)};0 {f1(px)} {f1(py)};-7 {f1(px)} {f1(py)};-6 {f1(px)} {f1(py)};0 {f1(px)} {f1(py)}" keyTimes="0;.7;.74;.9;1" dur="6s" repeatCount="indefinite"/>{hg}</g>')
-nx,ny=[float(v) for v in gp(650,195).split(',')];ax,ay=[float(v) for v in gp(694,222).split(',')]
+nx,ny=[float(v) for v in gp(658,197).split(',')];ax,ay=[float(v) for v in gp(692,226).split(',')]
 roar=(f'<g fill="none" stroke="#ffcf8a" stroke-width="3" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;0;.9;0;0" keyTimes="0;.72;.76;.88;1" dur="6s" repeatCount="indefinite"/>'
       f'<path d="M{f1(ax+8)} {f1(ay-12)} q9 12 0 24"/><path d="M{f1(ax+18)} {f1(ay-20)} q15 20 0 40"/><path d="M{f1(ax+28)} {f1(ay-28)} q21 28 0 56"/></g>')
 steam=''.join(f'<circle cx="{f1(nx)}" cy="{f1(ny)}" r="3" fill="url(#fg-kais)" opacity="0"><animate attributeName="cy" values="{f1(ny)};{f1(ny-40)}" dur="2.4s" begin="{b}s" repeatCount="indefinite"/><animate attributeName="cx" values="{f1(nx)};{f1(nx+20)}" dur="2.4s" begin="{b}s" repeatCount="indefinite"/><animate attributeName="r" values="3;13" dur="2.4s" begin="{b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0" dur="2.4s" begin="{b}s" repeatCount="indefinite"/></circle>' for b in (0,.8,1.6))

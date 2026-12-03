@@ -500,7 +500,12 @@ Orden:
   ✅ Le gustó el vector («ya combina con los animalitos»); pidió **acabado sin piezas nuevas** (morado más oscuro como la
   imagen de Gemini, sombras suaves y tono hondo en panza/bajo los brazos/cola, ojos naranjas con puntito de luz, lava en
   la boca, grietas más gruesas con brillo y cristales con centro claro y orilla naranja). 📨 Hecho y mandada la
-  comparación (dic 2026), esperando visto bueno. Pasos en `fuente/kaiju/LEEME.txt` (`put_icon.py` lo pone en `avatars.js`).
+  comparación (dic 2026). ✅ Le gustaron los colores; pidió **afinar la forma** según la referencia (pecho ancho y
+  cintura, pectorales y abdomen, bíceps/antebrazo, muslo que se angosta, dedos, garras curvas color hueso, grietas que
+  siguen los músculos, cola que se afila con cristales de distintos tamaños, mandíbula, cuernos con volumen y ceño).
+  📨 Hecho y mandada la comparación de antes y después (dic 2026), esperando visto bueno: ahora todo el cuerpo sale de
+  curvas dibujadas a mano encima de la referencia (`curvas.py` → `forma.py`). Pasos en `fuente/kaiju/LEEME.txt`
+  (`put_icon.py` lo pone en `avatars.js`).
   mandada (`kaijus2.html?k=lava|meca|simio|ptero`; Lava ya vive ahí también): cada pieza lleva volumen con `VOL()` de
   `lib_sil.js` (orilla que mira a la luz, textura en relieve con feTurbulence + feDiffuseLighting) sobre la silueta de
   siempre; Lava con grietas de magma y placas en el vientre; meca sin aletas, sin cuchillas en la cara, sin sierra en la
