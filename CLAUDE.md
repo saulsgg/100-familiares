@@ -433,7 +433,7 @@ Orden:
     el botón y la mejor respuesta.
 
 ### Entrega 3: premios de temporada, tema kaiju (muestra primero)
-- ✅ **Parte técnica** (sin publicar todavía; prueba `ttpm`): un set por mes en `TPSETS` (`tienda.js`; `tpSetOf(m)`,
+- ✅ **Parte técnica** (publicada en la v77; prueba `ttpm`): un set por mes en `TPSETS` (`tienda.js`; `tpSetOf(m)`,
   `tpSetGive(p,pl,m)`, `tpWhere`/`tpTxt` para decir de qué mes y lugar sale cada pieza). Si al set de un mes se le
   agregan piezas, a quien ya lo ganó se le dan solas (`tpFix`: al abrir el celular, al juntar el perfil de la nube y en
   `meLoad`). Momentos en la tele: `fuente/juego/j_tpm.js` (`TPFX[fx]={steal,win}`; solo a quien trae puesta una pieza
