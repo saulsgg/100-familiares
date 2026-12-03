@@ -6,7 +6,7 @@ const COIN={game:20,win:25,tie:10,day:15,streak:10,hit:3,one:3,steal:6,bz:2,flMa
 const PRICE=[80,180,350,700,1200,2200];
 const SHOP=[
   /* animalitos que solo hay en la tiendita */
-  {id:'pinguino',k:'av',r:2,n:'Pingüino'},{id:'zorro',k:'av',r:2,n:'Zorro'},{id:'panda',k:'av',r:3,n:'Panda'},{id:'dragon',k:'av',r:4,n:'Dragón'},{id:'fenix',k:'av',r:5,n:'Fénix'},
+  {id:'pinguino',k:'av',r:2,n:'Pingüino'},{id:'zorro',k:'av',r:2,n:'Zorro'},{id:'panda',k:'av',r:3,n:'Panda'},{id:'dragon',k:'av',r:4,n:'Dragón'},{id:'fenix',k:'av',r:5,n:'Fénix'},{id:'lava',k:'av',r:5,n:'Kaiju Lava',ns:1,tp:1},
   /* pieles: le cambian los colores a tu animalito (sirven con cualquiera) */
   {id:'sk_choco',k:'sk',r:0,n:'Piel chocolate'},{id:'sk_menta',k:'sk',r:0,n:'Piel menta'},{id:'sk_sombra',k:'sk',r:1,n:'Piel sombra'},
   {id:'sk_nieve',k:'sk',r:2,n:'Piel de nieve'},{id:'sk_neon',k:'sk',r:2,n:'Piel neón'},{id:'sk_oro',k:'sk',r:3,n:'Piel de oro'},
@@ -72,7 +72,7 @@ const COLS=[
    en TPSETS con esa fecha o la anterior más cercana (antes del primero, el primero). 1, 2 y 3 = lo que se lleva cada lugar.
    «w» = las piezas que cuentan como «traer puesto el set del 1er lugar» (para sus momentos en la tele, j_tpm.js) y «fx» el
    nombre de esos momentos (TPFX). Si a un mes se le agregan piezas después, a quien ya lo ganó se le dan solas (tpFix). */
-const TPSETS={'2026-11':{n:'Kaiju volcán',fx:'lava',w:['au:au_kaiju'],1:['au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju'],2:['wr:kaiju'],3:['bu:bu_kaiju']}};
+const TPSETS={'2026-11':{n:'Kaiju volcán',fx:'lava',w:['au:au_kaiju','av:lava'],1:['av:lava','au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju'],2:['wr:kaiju'],3:['bu:bu_kaiju']}};
 const TPM=Object.keys(TPSETS).sort();
 function tpSetOf(m){m=typeof m==='string'?m:'';let k=TPM[0];TPM.forEach(x=>{if(x<=m)k=x});return TPSETS[k]}
 const TPSET=TPSETS[TPM[TPM.length-1]];
@@ -192,7 +192,7 @@ const CEIC={ce_creador:'👑',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆
    (lo que tiembla), reveal() (cuando la tarjeta debe volver a verse), prev (muestra chiquita dentro de la caja, p. ej. la
    tienda), lite}. Devuelve una promesa. ENT.stop() quita todo lo que esté sonando (al arrancar la partida). */
 const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#ffb627','#7a5cff','#35e08a','#fff5f8'],MS=[1000,1500,2000,3600];
-  let RUN=[],ANI=[];
+  let RUN=[],ANI=[];const XFX={};
   const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const tier=id=>{if(id==='ce_creador')return 3;const x=typeof SHOPM!=='undefined'&&SHOPM['ce:'+id];return !x?-1:x.tp||x.r>=6?3:x.r===5?2:x.r===4?1:0};
@@ -294,7 +294,9 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
       else CARD[k](el,c,ms);if(t===1&&!o.prev)snd('qok',.45)}
     else if(t===2){snd('rec',.6);if(lite){flash(el,'#ffffff',ms);const RF=lay(X,'ent-room'),g=mk(RF,'',`width:${innerWidth}px;height:${innerHeight}px;background:rgba(255,255,255,.18)`);an(g,[{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:ms})}
       else(ROOM[k]||((X,el,ms)=>CARD[k](el,card(X,el,true),ms)))(X,el,ms)}
-    else{snd('rec',.8);full(X,FULL[k]?k:'kaiju',el,ms,o,lite);setTimeout(()=>{try{o.reveal&&o.reveal()}catch(e){}flash(el,FULL[k]?FULL[k].glow:'#ff8a1a',500)},ms*.86)}
+    else{/* las que tienen su propia entrada (ENT.X[k](capa,tarjeta,ms,o,lite), p. ej. el kaiju «Lava» en j_kai.js) */
+      let own=false;if(XFX[k])try{XFX[k](lay(X,'ent-full'),el,ms,o,lite);own=true}catch(e){}
+      if(!own){snd('rec',.8);full(X,FULL[k]?k:'kaiju',el,ms,o,lite)}setTimeout(()=>{try{o.reveal&&o.reveal()}catch(e){}flash(el,FULL[k]?FULL[k].glow:'#ff8a1a',500)},ms*.86)}
     await wait(ms+60);X.L.forEach(d=>d.remove());RUN=RUN.filter(d=>X.L.indexOf(d)<0)}
   function stop(){RUN.forEach(d=>d.remove());RUN=[];ANI.forEach(a=>{try{a.cancel()}catch(e){}});ANI=[]}
-  return{fx,tier,stop,MS,ICO}})();
+  return{fx,tier,stop,MS,ICO,X:XFX}})();

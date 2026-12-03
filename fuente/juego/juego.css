@@ -513,3 +513,19 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 /* teles viejas y modo ligero: sin brillos que pesan */
 #shw.sh-lt .sh-hl,#shw.sh-lt .sh-champ{box-shadow:none}
 #shw.sh-lt .sh-vs b,#shw.sh-lt .sh-ban{text-shadow:0 6px 0 rgba(0,0,0,.4)}
+/* ===== kaiju «Lava» (j_kai.js): entrada, robo grande y ganar sin robos ===== */
+.kai-l{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:95}
+.kai-p{position:absolute;left:0;top:0;display:block;pointer-events:none}
+.kai-k{position:absolute;left:0;top:0;will-change:transform,opacity}
+.kai-m,.kai-f{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 100%}
+.kai-f.kai-flip{transform:scaleX(-1)}
+.kai-f img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;user-select:none;-webkit-user-drag:none}
+.kai-bl,.kai-bl2,.kai-g,.kai-g2,.kai-r{mix-blend-mode:screen}
+.kai-bl{opacity:.5}.kai-g{opacity:.35;animation:kaiPulse 1.7s ease-in-out infinite}.kai-g2,.kai-bl2,.kai-r{opacity:0}
+@keyframes kaiPulse{0%,100%{opacity:.3}50%{opacity:.7}}
+.kai-bm b{position:absolute;left:0;top:0;width:100%;height:100%}
+.kai-bm0{background:linear-gradient(180deg,rgba(255,90,10,0),rgba(255,90,10,.4) 30%,rgba(255,140,40,.55) 50%,rgba(255,90,10,.4) 70%,rgba(255,90,10,0));-webkit-clip-path:polygon(0 25%,100% -30%,100% 130%,0 75%);clip-path:polygon(0 25%,100% -30%,100% 130%,0 75%)}
+.kai-bm1{background:linear-gradient(180deg,rgba(255,70,10,0),rgba(255,80,10,.85) 18%,#ff9a2a 34%,#fff1c0 46%,#fff 50%,#fff1c0 54%,#ff9a2a 66%,rgba(255,80,10,.85) 82%,rgba(255,70,10,0));-webkit-clip-path:polygon(0 38%,100% 8%,100% 92%,0 62%);clip-path:polygon(0 38%,100% 8%,100% 92%,0 62%)}
+.kai-bm2{background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 24px,rgba(255,236,170,.6) 24px 32px,rgba(255,255,255,0) 32px 66px);mix-blend-mode:screen;-webkit-clip-path:polygon(0 44%,100% 22%,100% 78%,0 56%);clip-path:polygon(0 44%,100% 22%,100% 78%,0 56%);animation:kaiFlow .22s linear infinite}
+@keyframes kaiFlow{to{background-position:66px 0}}
+.lite .kai-g,.lite .kai-bm2{animation:none}

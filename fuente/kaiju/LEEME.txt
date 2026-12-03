@@ -1,0 +1,9 @@
+Kaiju «Lava» a vector (regla del dueño, dic 2026: calcar la imagen de Gemini y limpiarla en el estilo de los animalitos).
+Se corre aquí mismo, en este orden (Python con numpy, pillow, scipy, scikit-image, vtracer y playwright):
+  python3 masks.py      silueta, cristales y garras de ref/lava_gemini.jpg (fondo verde)
+  python3 crk.py        grietas de lava -> esqueleto
+  python3 lava.py       partes del cuerpo (marcadas a mano), sombras y calcado con vtracer (tr.py)
+  python3 build_svg.py  arma lava.svg (y lava_glow.svg): púas, garras, grietas, cara (face.svg) y brillos (hl.svg)
+  python3 icon.py       el icono 200x200 (icon_art.svg, icon_deco.svg) para AV1.lava en avatars.js
+  python3 export.py     pasa el vector a img/kaiju/*.webp (cuerpo, brillo, resplandor, luz de borde y cabeza)
+  python3 cmp.py c.png  captura de comparación junto a 3 animalitos, en grande y en chiquito (regla 4)

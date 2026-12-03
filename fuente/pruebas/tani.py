@@ -2,7 +2,7 @@ import os,sys
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(os.path.join(HERE,'..','..'))+'/';sys.path.insert(0,HERE)
 CHROME={'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else {}
 from pinprueba import PIN,CRE
-# Animalitos rediseñados (paso 5, estilo 1): los 25 se dibujan recortados al círculo, cada copia con sus propios id,
+# Animalitos rediseñados (paso 5, estilo 1): los 26 (con el kaiju Lava de temporada) se dibujan recortados al círculo, cada copia con sus propios id,
 # con piel, accesorio y fondo de la tienda; los que se mueven (kaiju, Chispita) se quedan quietos en el modo ligero.
 import asyncio
 from playwright.async_api import async_playwright
@@ -30,16 +30,16 @@ async def main():
         await A.goto('http://127.0.0.1:8790/index.html'); await A.wait_for_timeout(2000)
         import json
         L=await A.evaluate("JSON.stringify(AVS3.map(a=>({id:a.id,bg:a.bg})))"); C=CHK%L
-        r=json.loads(await A.evaluate(C)); ok(r['n']==25 and not r['bad'],f"celular: los 25 animalitos con su recorte, piel, accesorio y fondo, sin id repetidos: {r['bad'][:4]}")
+        r=json.loads(await A.evaluate(C)); ok(r['n']==26 and not r['bad'],f"celular: los 26 animalitos con su recorte, piel, accesorio y fondo, sin id repetidos: {r['bad'][:4]}")
         ok(r['anim']>0,'los que se mueven traen su animación')
         await A.evaluate("document.documentElement.classList.add('lite')")
         r2=json.loads(await A.evaluate(C)); ok(r2['anim']==0 and not r2['bad'],'en modo ligero se quedan quietos')
         await A.evaluate("document.documentElement.classList.remove('lite')")
         ok(await A.evaluate("!!AVM.potra&&/>1<\\/text>/.test(AVM.potra.art)"),'la Potranca sigue corriendo con el número 1 (pista del acertijo)')
-        ok(await A.evaluate("AVS3.filter(a=>!a.secret&&!a.lg&&!a.shop).length===17&&AVSHOP.length===5"),'17 normales, 3 secretos o de logro y 5 de la tienda')
+        ok(await A.evaluate("AVS3.filter(a=>!a.secret&&!a.lg&&!a.shop).length===17&&AVSHOP.filter(a=>!a.tp).length===5&&AVSHOP.some(a=>a.id==='lava'&&a.tp)"),'17 normales, 3 secretos o de logro, 5 de la tienda y el kaiju Lava de temporada')
         g=await (await b.new_context(viewport={'width':1280,'height':720})).new_page(); g.on('pageerror',lambda e:errs.append('tele '+str(e)))
         await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000)
-        r=json.loads(await g.evaluate(C)); ok(r['n']==25 and not r['bad'],f"tele: los 25 bien dibujados: {r['bad'][:4]}")
+        r=json.loads(await g.evaluate(C)); ok(r['n']==26 and not r['bad'],f"tele: los 26 bien dibujados: {r['bad'][:4]}")
         ok(await g.evaluate("document.querySelectorAll('.j-tav svg clipPath, #lobby svg clipPath').length>0||document.querySelectorAll('svg clipPath[id^=fg-avc]').length>0"),'en la sala de la tele ya salen los dibujos nuevos')
         await g.evaluate("(()=>{const d=document.createElement('div');d.id='hz';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1a0b24;display:flex;flex-wrap:wrap;gap:6px;padding:10px';d.innerHTML=%s.map(a=>`<div style=\"width:118px;height:118px\">${avSVG(a.id)}</div>`).join('');document.body.appendChild(d)})()"%L)
         await g.wait_for_timeout(300); await g.screenshot(path='ani_todos.png'); await g.evaluate("document.querySelector('#hz').remove()")

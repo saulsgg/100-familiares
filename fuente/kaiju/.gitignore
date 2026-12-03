@@ -1,0 +1,7 @@
+*.npz
+*.npy
+_t.svg
+x_*.png
+*.png
+*.html
+__pycache__/

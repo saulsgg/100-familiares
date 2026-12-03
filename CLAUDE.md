@@ -35,6 +35,15 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 - **Arte provisional (regla del dueño):** por ahora no se pule lo visual. En todo lo nuevo, lo importante es que
   **funcione bien**; si algo necesita un dibujo, haz uno sencillo y provisional y anótalo abajo en «Pendiente para el
   rediseño». Todo lo visual se rediseña al final, en el punto 4. No le mandes muestras ni ajustes de arte hasta entonces.
+- **Ilustraciones nuevas (regla del dueño, dic 2026)**: los dibujos complejos hechos «de memoria» (como los kaijus)
+  salían como bloques amontonados y no combinaban con los animalitos. Para **cualquier ilustración nueva**:
+  1. Trabajar **sobre una imagen de referencia que pasa el dueño** (generada en Gemini). No inventar la forma de memoria.
+  2. Sacar la base con una herramienta de **calcado a vector** (`vtracer`, `pip install vtracer`) y luego **limpiarla y
+     simplificarla a mano**.
+  3. **Estilo de los animalitos**: pocas formas grandes, **contorno del mismo grosor**, **máximo 3 tonos por color**,
+     nada de piezas sobrepuestas ni bloques de relleno.
+  4. **Antes de mandarle algo**, compararlo en una captura **junto a 3 animalitos, en grande y en chiquito**, y corregir
+     lo que no combine.
 - El juego tiene que seguir funcionando en teles viejas (LG con Chrome 79): nada de sintaxis/APIs nuevas sin respaldo
   (`fuente/juego/errbox.js` trae los parches) y el modo ligero (`lite.css`) apaga animaciones pesadas.
 
@@ -58,7 +67,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   `juego.css`…). Orden de `j_*.js` en `build.py`; ojo con usar un `const` de un archivo posterior al cargar (TDZ).
 - Compartidos por celular y pantalla: `avatars.js`, `logros.js`, `auras.js`, `tienda.js`, `flash_ui.js`, `cfmq.js`, `nube.js`.
 - **Animalitos** (v73, `avatars.js`): los 25 (17 normales, Potranca y kaiju secretos, Chispita del logro «Travieso» y 5 de la
-  tienda) están en `AV1` en el estilo 1 «Caricatura suave» (la Potranca, desde la v75, es la chica caballo
+  tienda) más el kaiju «Lava» de temporada (`lava`, `tp:1`, vector calcado de Gemini; ver Entrega 3) están en `AV1`
+  en el estilo 1 «Caricatura suave» (la Potranca, desde la v75, es la chica caballo
   aprobada: gris, melena ondulada; el secreto kaiju se cambió por el cacomixtle), dibujados en 200×200: `{bg, deco, art}` (`deco` = adornos
   del fondo, no salen si traes un fondo de la tienda). `avBox()` arma la placa (color o fondo, adornos, el animalito a
   0.6 recortado al círculo, borde blanco y accesorio) y `avComp()` (`tienda.js`) le pone piel/accesorio/fondo y un número
@@ -476,6 +486,17 @@ Orden:
   el verde y su reflejo en las orillas), sacar el icono de la cabeza y ponerla en el juego con los efectos animados encima
   (ojos, grietas y cristales que laten, vapor, brasas, rayos; quieta en modo ligero). Lo visual nuevo va como muestra antes
   de publicar. Primero: Lava («Coloso bajo la tormenta»).
+  📨 **Lava a vector (dic 2026), muestra mandada, esperando visto bueno (no publicar antes)**: con la regla de
+  «Ilustraciones nuevas»: calcado de `fuente/kaiju/ref/lava_gemini.jpg` con vtracer y limpiado (partes del cuerpo
+  marcadas a mano, una sola sombra por parte abajo a la derecha, cuernos detrás de la cabeza, púas y garras como conos
+  limpios, grietas como líneas de lava de grosor parejo, cara rugiendo hecha a mano, brillos blancos como `sh`). Todo en
+  `fuente/kaiju/` (pasos en `LEEME.txt`; `cmp.py` arma la comparación con 3 animalitos). En la tele
+  (`fuente/juego/j_kai.js`): las capas `img/kaiju/lava*.webp` salen del vector (`export.py`); entrada `ENT.X.kaiju`
+  (registro `XFX` en `tienda.js` para entradas propias de pantalla completa), robo grande y ganar sin robos
+  (`TPFX.lava`). El icono es `AV1.lava` (vector 200×200, contorno 5, fondo de volcán; respira, echa vapor y ruge) y va en
+  el set del 1.er lugar (`av:lava` en `TPSETS['2026-11']`, `tp:1` en `AVSHOP`; `tani` cuenta 26). El aura (`.aus-kaiju`)
+  y la burbuja usan `lava_head.webp`. Al publicar, el parche de «Atemporal» (`atemporal_tecnico.patch`) hay que
+  acomodarlo a `XFX` en `tienda.js`.
   mandada (`kaijus2.html?k=lava|meca|simio|ptero`; Lava ya vive ahí también): cada pieza lleva volumen con `VOL()` de
   `lib_sil.js` (orilla que mira a la luz, textura en relieve con feTurbulence + feDiffuseLighting) sobre la silueta de
   siempre; Lava con grietas de magma y placas en el vientre; meca sin aletas, sin cuchillas en la cara, sin sierra en la
@@ -495,6 +516,9 @@ Orden:
   fuegos artificiales.
 Reglas del tema:
 - Monstruos **originales**, inspirados en los clásicos, sin copiar diseños ni nombres.
+- **Cómo se dibujan (manda sobre lo de abajo, dic 2026)**: con la regla de «Ilustraciones nuevas» (arriba, en «Reglas
+  del dueño»): calcado a vector de la imagen de Gemini, limpio, con el contorno y los 3 tonos de los animalitos. De la
+  dirección de abajo se queda lo imponente (proporciones, pose, cuernos, cristales y grietas de magma de la referencia).
 - Kaijus **imponentes, no tiernos**. **Ya NO van en el estilo 1** (lo quitó el dueño, dic 2026). Dirección nueva para
   todos los kaijus:
   - **Estilo silueta**: cuerpo casi negro recortado contra luz o humo; solo brillan ojos, picos y aliento.
