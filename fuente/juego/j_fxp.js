@@ -141,6 +141,7 @@ FXP.lava=(()=>{
     /* la caja recortada a la fila: nada se sale. Sigue a la fila en cada cuadro (su texto puede cambiar y hacerla más
        alta): si cambia de tamaño, el borde se vuelve a armar a su medida y sigue en el mismo momento de la animación */
     const box=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${rad}px;overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black)`);
+    reg(kA(box,[{opacity:0},{opacity:1,offset:.03},{opacity:1,offset:.96},{opacity:0}],{duration:ms,easing:'linear'}));   /* (también es la que «Atemporal» pausa y revisa tatm) */
     let w=r.width,h=r.height,T=0,L=1,pt=null,AN=[];const t0e=kNow();
     function build(){AN.forEach(a=>{try{a.cancel()}catch(e){}});AN=[];box.innerHTML='';const reg=a=>{if(a){AN.push(a);try{if(window.ENT&&ENT.reg)ENT.reg(a)}catch(e){}}return a};
       T=Math.max(bw+3,Math.min(9,h*.13));const sv=document.createElementNS(NS,'svg');sv.setAttribute('width',w);sv.setAttribute('height',h);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
