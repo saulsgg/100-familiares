@@ -10,7 +10,7 @@
      vuelan a su marcador. No tapa toda la pantalla.
    - Ganar sin que les roben (TPFX.lava.win): sale, pisotón con rugido y se va.
    En modo ligero (teles viejas): sin caminar, sin partículas ni temblor (aparece, un destello y se va). */
-var KAI={lava:{src:'img/kaiju/lava',w:927,h:1100,mouth:[.7649,.2238],tail:[.0171,.6088],feet:[[.2956,.9846],[.844,.963]],bl:[271,315,80]}};
+var KAI={lava:{src:'img/kaiju/lava',w:902,h:1100,mouth:[0.7825,0.2520],tail:[0.0122,0.4540],feet:[[0.3119,0.9763],[0.8158,0.9454]],bl:[265,315,80]}};
 function kaiPre(k){const K=KAI[k];if(!K.ld)K.ld=Promise.all(['','_glow','_bloom','_rim'].map(s=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r(i);i.src=K.src+s+'.webp'})));return K.ld}
 setTimeout(()=>{try{kaiPre('lava')}catch(e){}},2500);
 const kR=(a,b)=>a+Math.random()*(b-a);

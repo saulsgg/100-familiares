@@ -17,7 +17,7 @@ async def main():
         b=await p.chromium.launch();pg=await b.new_page()
         await shot(pg,'lava.svg',W,H,'x_body.png')
         await shot(pg,'lava_glow.svg',W,H,'x_glow.png')
-        await shot(pg,'lava_head.svg',256,256,'x_head.png','452 6 300 300')
+        await shot(pg,'lava_head.svg',256,256,'x_head.png',' '.join(map(str,R['head'])) if 'head' in R else '452 6 300 300')
         await b.close()
 asyncio.run(main())
 body=Image.open('x_body.png').convert('RGBA');body.save(OUT+'/lava.webp',quality=90,method=6)

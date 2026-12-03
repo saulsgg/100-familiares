@@ -506,6 +506,14 @@ Orden:
   📨 Hecho y mandada la comparación de antes y después (dic 2026), esperando visto bueno: ahora todo el cuerpo sale de
   curvas dibujadas a mano encima de la referencia (`curvas.py` → `forma.py`). Pasos en `fuente/kaiju/LEEME.txt`
   (`put_icon.py` lo pone en `avatars.js`).
+  🔁 **Modelo nuevo (dic 2026)**: el dueño mandó un dibujo de caricatura (`fuente/kaiju/ref/lava_dibujo.webp`) y se
+  calcó: `dib_clases.py` (recorta el fondo y dice de qué es cada pixel → `clases.npz`) → `dib_svg.py` (calcado tal cual:
+  `lava.svg`, `lava_glow.svg`, `lava_head.svg`, `res.json`) → `export.py` (capas de la tele; `KAI` en `j_kai.js` ya trae sus
+  puntos). Pidió que se vea **menos realista, más del estilo del juego**: 📨 prueba mandada (dic 2026), esperando su visto
+  bueno: `dib_estilo.py` (`lava_estilo.svg`; con `icono iout=<carpeta>` también el icono): contorno grueso y parejo, una
+  sombra grande, grietas gruesas redondeadas con centro amarillo, cristales en 3 tonos, la cara con sus líneas, ojos de
+  ranura que brillan. Si la aprueba: hacer el icono con `icono iout=.`, `put_icon.py`, sacar las capas de la tele del
+  estilo nuevo (`export.py` con `lava_estilo.svg`) y correr `tani`, `tent`, `ttpm`, `tcos`, `taura`.
   mandada (`kaijus2.html?k=lava|meca|simio|ptero`; Lava ya vive ahí también): cada pieza lleva volumen con `VOL()` de
   `lib_sil.js` (orilla que mira a la luz, textura en relieve con feTurbulence + feDiffuseLighting) sobre la silueta de
   siempre; Lava con grietas de magma y placas en el vientre; meca sin aletas, sin cuchillas en la cara, sin sierra en la
