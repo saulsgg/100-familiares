@@ -1,24 +1,49 @@
-Kaiju «Lava» a vector (regla del dueño, dic 2026: calcar la imagen de Gemini y limpiarla en el estilo de los animalitos).
-Se corre aquí mismo, en este orden (Python con numpy, pillow, scipy, scikit-image, vtracer y playwright):
-  python3 masks.py      silueta, cristales y garras de ref/lava_gemini.jpg (fondo verde)
-  python3 forma.py      partes del cuerpo con las curvas de curvas.py (dibujadas a mano encima de la referencia):
-                        sombras, tono hondo y anatomía (pectorales, abdomen, cintura, bíceps, muslo, dedos);
-                        escribe res.json y draw.npz. (lava.py, crk.py, skel.py y sk.npy eran la versión 1, calcada
-                        directo; ya no se usan para el cuerpo.)
-  python3 build_svg.py  arma lava.svg (y lava_glow.svg): púas, garras, grietas, cara (face.svg) y brillos (hl.svg)
-  python3 icon.py       el icono 200x200 (icon_art.svg, icon_deco.svg) para AV1.lava en avatars.js
-  python3 put_icon.py   lo pone en AV1.lava de avatars.js (después correr fuente/juego/build.py)
-  python3 export.py     pasa el vector a img/kaiju/*.webp (cuerpo, brillo, resplandor, luz de borde y cabeza)
-  python3 cmp.py c.png  captura de comparación junto a 3 animalitos, en grande y en chiquito (regla 4)
+KAIJUS: EL MÉTODO (aprobado por el dueño en dic 2026 con el kaiju «Lava»: «quedó increíble»)
+==========================================================================================
 
-Acabado (dic 2026, lo pidió el dueño): cuerpo morado oscuro con 3 tonos (base, sombra suave abajo a la derecha y tono
-hondo en panza, bajo los brazos y en la cola: 'dp' de lava.py) + contorno; brillos blancos difuminados (hl.svg y
-hornhl.svg); ojos naranjas con degradado, halo y puntito de luz y boca con lava (face.svg); grietas más gruesas con
-brillo naranja; cristales con centro claro, brillo ámbar y orilla naranja ('e1'/'e2' de lava.py). El cuerpo completo
-usa desenfoques (se pasa a imagen); el icono no lleva filtros (la orilla suave es un trazo transparente).
+Regla del dueño: ningún personaje complejo se dibuja «de memoria» con código. Siempre se parte de una imagen de
+referencia que hace el dueño en Gemini, se calca a vector y se lleva al estilo del juego (como los animalitos).
 
-Forma (dic 2026, lo pidió el dueño): todo el cuerpo sale de curvas.py (P = partes, HORNS, FOLD = pliegues, CRK =
-grietas que siguen los músculos, TCR = cristales de la cola de distintos tamaños, CLAW = garras curvas color hueso,
-SP = púas). Para mover una forma: cambiar sus puntos ahí y volver a correr forma.py, build_svg.py, icon.py,
-put_icon.py y export.py. La caja del dibujo es [32,14,821,974]: si cambia, hay que revisar KAI en j_kai.js (boca, cola,
-pies).
+0. La imagen (la hace el dueño en Gemini; se le puede escribir el texto para pedirla, solo cuando él lo pida):
+   - diseño propio, sin nombrar personajes con dueño; cuerpo completo sin cortar, de pie;
+   - estilo de caricatura con CONTORNO NEGRO y COLORES PLANOS (pocas sombras), como un dibujo de cómic limpio;
+   - fondo liso (gris o verde) sin humo, chispas ni brillos alrededor;
+   - se guarda en ref/<nombre>.webp (o .jpg).
+
+1. kcfg.py: se agrega el kaiju (copiar el bloque de 'lava' y cambiarlo):
+   - ref = la imagen; REF = colores de muestra del dibujo y a qué papel va cada uno (contorno, piel de oscura a clara,
+     grietas delgadas, lo que brilla, hueso). Para sacarlos: un k-means de los colores del dibujo (por ejemplo con
+     numpy, 16 colores) y ver cada uno en la imagen. RW = los de REF que son grietas/rayitas delgadas (se tiran).
+   - C = colores del dibujo final; FACE = polígono de la cara (ahí se conservan las líneas del dibujo);
+     EYES/PUPIL/GLOW_EYES/ICON_GLOW = ojos; MOUTH/NOSE/ROAR = boca, nariz (vapor) y de donde salen las ondas del rugido;
+     ICON = centro y lado del cuadro del icono; BG/DECO = fondo y adornos del icono;
+     HEAD/HEADBOX = recorte de la cabeza (aura y burbuja); KAI = boca, punta de la cola y pies para la tele.
+   Todas las coordenadas son pixeles de la imagen de referencia.
+
+2. python3 dib_clases.py kj=<nombre>
+   Recorta el fondo (sin el brillo borroso de lo que brilla) y dice de qué es cada pixel. Revisar <nombre>_clases.png
+   (verde = fondo): si algo salió de otra clase, mover colores entre los papeles de REF y volver a correr.
+
+3. python3 dib_estilo.py kj=<nombre>
+   El ESTILO DEL JUEGO (lo que aprobó el dueño): silueta suave con contorno grueso y parejo; una sombra grande (y un tono
+   hondo solo en zonas grandes); brillos blancos suaves; de las líneas de adentro solo las largas, del mismo grosor; la
+   cara con sus líneas; sin grietas delgadas: las que brillan, gruesas y redondas con centro claro; cristales en 3 tonos
+   con orilla; garras y dientes color hueso con una sombra; ojos de ranura que brillan con su puntito de luz.
+   Escribe <nombre>.svg, <nombre>_glow.svg, <nombre>_head.svg, <nombre>_res.json y el icono 200x200
+   (<nombre>_icon_art.svg y _icon_deco.svg: respira, le laten los ojos, echa vapor y cada 6 s ruge con un rayo).
+   Para probar sin tocar nada: out=/otra/ruta.svg iout=/otra/carpeta y los ajustes sg sa va ha ml ft lw ilw isimp ilw2
+   iilw ifd (ver el principio del archivo). Ver un svg: python3 rend.py <svg> <png> <ancho> <alto>.
+
+4. python3 cmp.py kj=<nombre> out=/ruta/cmp.png  (después de put_icon.py)
+   Captura con la referencia, el dibujo, el icono junto a 3 animalitos (grande, marcador y chat) y el cuerpo junto a
+   ellos como en la tele. Regla del dueño: revisarla y corregir lo que no combine ANTES de mandarle nada.
+
+5. Al juego (solo con el visto bueno del dueño):
+   python3 put_icon.py kj=<nombre>   el icono a AV1.<nombre> de avatars.js
+   python3 export.py kj=<nombre>     las imágenes de la tele img/kaiju/<nombre>*.webp; al final escribe la línea de
+                                     KAI para fuente/juego/j_kai.js (copiarla ahí)
+   python3 ../juego/build.py         y las pruebas (tani, tent, ttpm, tcos, taura)
+
+Herramientas: tr.py (calca una máscara con vtracer), skel.py (esqueleto de una máscara a líneas), rend.py (svg a png).
+Se necesita Python con numpy, pillow, scipy, scikit-image, vtracer y playwright.
+Los .npz y .png de aquí no se guardan en git (se vuelven a sacar con los pasos 2 y 3).

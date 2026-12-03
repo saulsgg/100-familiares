@@ -18,10 +18,13 @@ CFG={
        'bedge':'#4a3a2e','out':'#160e2e','eye0':'#fff6b8','eye1':'#ffb21f','eye2':'#ff5e00','eyel':'#5a1a08'},
     # la cara conserva sus líneas dibujadas (ceño, hocico, boca); afuera todo se simplifica
     FACE=[(598,172),(640,160),(700,166),(760,186),(800,214),(800,330),(700,342),(630,338),(588,300),(584,230)],
-    # ojos de ranura: (esquina de arriba, esquina de abajo, punto de control de la curva de abajo); pupila; resplandor
+    # ojos de ranura: (esquina de arriba, esquina de abajo, punto de control de la curva de abajo)
     EYES=[((644,212),(669,225),(656,233)),((734,217),(719,229),(731,234))],
-    PUPIL=[(655,221,1.3,3.2),(727,225,1.1,2.8)],
-    GLOW_EYES=[(656,222,22,13,20),(727,226,17,11,-15)],  # x, y, rx, ry, giro
+    # pupila (x, y, rx, ry) y su brillito (dx, dy, r), en pixeles de la imagen
+    PUPIL=[(655,221,1.3,3.2,-3.5,-1.5,1.4),(727,225,1.1,2.8,2.5,-1.2,1.1)],
+    # resplandor de los ojos (x, y, rx, ry, giro): en el cuerpo completo y en el icono (ahí en pixeles del icono)
+    GLOW_EYES=[(656,222,22,13,20),(727,226,17,11,-15)],
+    ICON_GLOW=[(656,222,10,6.5,20),(727,226,8,5.5,-15)],
     MOUTH=(680,288),NOSE=(706,262),ROAR=(738,292),
     # icono 200x200: centro y lado del cuadro en la imagen; fondo y adornos (como los animalitos)
     ICON=(676,222,400),

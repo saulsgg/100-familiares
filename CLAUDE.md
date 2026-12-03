@@ -44,6 +44,16 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      nada de piezas sobrepuestas ni bloques de relleno.
   4. **Antes de mandarle algo**, compararlo en una captura **junto a 3 animalitos, en grande y en chiquito**, y corregir
      lo que no combine.
+  5. **Nunca dibujar personajes complejos desde cero con código** (kaijus, personajes, criaturas con mucho detalle): sin
+     imagen de referencia del dueño, no se empiezan. Lo sencillo (adornos, iconitos, efectos) sí se puede hacer a mano.
+  - **El método que funcionó (aprobado con el kaiju «Lava», dic 2026: «quedó increíble, no se te olvide»)** está paso a
+    paso en `fuente/kaiju/LEEME.txt`: el dueño hace en Gemini un dibujo de caricatura con contorno negro y colores
+    planos sobre fondo liso → se anota el kaiju en `fuente/kaiju/kcfg.py` (colores de muestra y a qué papel van, cara,
+    ojos, cuadro del icono, recorte de la cabeza y puntos para la tele) → `dib_clases.py` (recorta y dice de qué es cada
+    pixel) → `dib_estilo.py` (lo lleva al estilo del juego: contorno grueso y parejo, una sombra grande, sin rayitas,
+    líneas que brillan gruesas con centro claro, cristales en 3 tonos, la cara con sus líneas, ojos de ranura que
+    brillan; y el icono animado) → `cmp.py` (captura junto a 3 animalitos) → con su visto bueno `put_icon.py` y
+    `export.py` (y la línea de `KAI` que imprime, en `j_kai.js`).
 - El juego tiene que seguir funcionando en teles viejas (LG con Chrome 79): nada de sintaxis/APIs nuevas sin respaldo
   (`fuente/juego/errbox.js` trae los parches) y el modo ligero (`lite.css`) apaga animaciones pesadas.
 
@@ -293,15 +303,16 @@ Estado al anotar este plan: v71 (las 18 auras) y v72 (cúpulas de la tele al est
 animalitos del paso 5 ya estaban hechos y probados: se publican sin el kaiju «Lava» ni la celebración «Podio» (que
 cambian con este plan; el kaiju se queda con su dibujo de antes hasta la entrega 3).
 
-Orden:
-1. **Entrega 1: arreglos y sistemas.**
-2. ✅ **Entrega 2: presentación de equipos y final de partida** (v76, publicada: 77 pruebas ok).
-3. **Entrega 4: su set «Atemporal»** (muestra primero). **Cambio de orden del dueño (dic 2026): va antes que los kaijus.**
-4. **Entrega 3: premios de temporada kaiju** (muestra primero). **El mes 2 tiene que estar listo antes de que termine
-   diciembre.**
-5. Lo que quedaba: cúpulas del botón en la tele (✅ v72) y redibujar los animalitos (✅ paso 5; sin el kaiju «Lava» ni la
-   celebración «Podio»).
+Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
+1. ✅ **Entrega 1: arreglos y sistemas.** ✅ **Entrega 2** (v76). ✅ Entradas sin letrero ni cuadro grande (v78).
+2. **Kaiju «Lava»** con el estilo aprobado: en el juego y publicarlo solo (sin esperar al Dragón ni a la Polilla), y
+   mandarle el video de sus momentos en la tele.
+3. **Los demás kaijus y premios de temporada, EN PAUSA** hasta que el dueño diga: no hacer prompts ni modelos de ningún
+   otro kaiju (Dragón, Polilla, Meca, Simio, Ptero, Leviatán…). Cuando se retome: el método de «Ilustraciones nuevas».
+4. **Entrada de quien juega desde la pantalla**: que también tenga su entrada, con las mismas reglas.
+5. **Su set «Atemporal»** (lo acordado; video antes de publicar).
 6. **Revisión final**: todas las pruebas, teles viejas y modo ligero.
+- El **cambio de link** sigue en pausa hasta que el dueño diga.
 
 ### ✅ El animalito secreto kaiju se cambió por el **cacomixtle** (escogido; va en la entrega 1)
 - El kaiju «Lava» será **único y exclusivo del 1.er lugar**, así que el animalito secreto `kaiju` (el easter egg de tocar
@@ -453,95 +464,27 @@ Orden:
   `w` del set del 1er lugar; robo grande con `__onBigSteal` y ganar sin que les roben con `G.st.rob`; una vez por
   partida cada uno; el final espera al de ganar, máx. 4 s). Decisiones chicas: «traer puesto el set» = traer su aura (o
   su animalito, cuando lo tenga); al 2.° y 3.° de noviembre se les suma lo nuevo sin quitarles lo de antes.
-- ❌ **Primera muestra (meses 1 y 2) rechazada** (dic 2026): los kaijus y el aliento se veían kawaii y gorditos. Ahora
-  van con la **dirección nueva** (ver «Reglas del tema»). Antes de seguir: **3 direcciones rápidas del kaiju Lava, solo
-  imagen**, para que escoja; **no gastar en animaciones hasta que apruebe el estilo**. Lo técnico de esa muestra (cómo
-  se arman las entradas, los momentos del tablero, las letras y las burbujas) se puede reusar con los dibujos nuevos.
-  ✅ **Escogió la C «Coloso bajo la tormenta», en su PRIMERA versión** (dic 2026): desde la calle, casi de frente, cuerpo
-  enorme como montaña, cabeza alta con corona de 4 cuernos y abanico de cristales detrás («parece una versión poderosa
-  de Godzilla»; las encorvadas A y B parecían salamandras). Las versiones con cuerpo en V y contornos en la cabeza NO le
-  gustaron. Afinada sin cambiar ángulo ni forma: boca rugiendo con colmillos (no sonrisa), púas oscuras en quijada y
-  hombros, garras largas. Esa es la base del estilo para todos los kaijus. La boca abierta se veía rara: va **cerrada** (dientes
-  apretados con una línea de lava entre ellos y las comisuras hacia abajo; esperando su visto bueno).
-  📨 **Kaijus de diciembre en ese estilo (solo dibujo, dic 2026)**: `fuente/rediseno/kaijus2.html?k=meca|simio|ptero`
-  (herramientas en `lib_sil.js`, las mismas de `lava3.html`). Mecakaiju: postura del Coloso pero de placas con orillas
-  rectas, casco de reptil con visera, ojos de ranura y reactor rojos, tubos de escape en la espalda y cola de segmentos.
-  Titán simio: de pie, cabeza baja entre hombros enormes, pelo con orilla deshilachada (filtro), luz de luna verdosa y
-  hacha = cristal ámbar de Lava con mango de hueso. Pterokaiju: volando, visto desde abajo, alas que dejan pasar la luz
-  de la tormenta (venas azules), cresta y garras de las alas en azul eléctrico.
-  Lo que dijo (dic 2026): «se ven muy ocultos», el simio feo, el ptero pasable, el meca con muchos picos. 📨 Versión 2
-  Después (dic 2026): la versión 2 «parece de plastilina» (por el volumen suave de `VOL()`); pidió más presupuesto,
-  que se vean **agresivos y filosos**. 📨 Versión 3 mandada: `fuente/rediseno/kaijus3.html?k=lava|meca|simio|ptero` con
-  herramientas nuevas en `lib_fil.js`: sombreado de **corte duro** tipo cómic (`TOON()`: bandas del lado de la luz,
-  filo brillante y rebote cálido de abajo, despeinadas con ruido), orillas con picos/pelo (`jag()`), mechones
-  (`strands()`), tinta que se adelgaza (`taper()`), tubos con puntas redondas (`tubeL()`) y placas de Voronoi
-  (`voro()`/`cellLines()`) para piel de roca. Simio: pelo erizado, gruñido con colmillos, cicatrices que brillan,
-  helicópteros (`heli()`) y reflectores. Lava: placas de roca solo del lado de la luz, grietas de magma, cabeza blindada
-  con cejas en V y los dientes apretados con las comisuras hacia abajo. Meca: metal con reflejo de cromo de corte duro
-  (`plate()`), visera en V, hocico con dientes de acero, pistones y costillas de placas. Ptero: alas con picos y
-  desgarrones, pico con dientes, ceja y cresta azul.
-  🔁 **Cambio de plan (dic 2026): el arte de los kaijus serán imágenes generadas en Gemini** que hace el dueño y nos pasa
-  (se le escribe el prompt de cada uno: diseño propio, sin nombrar personajes con dueño, **fondo verde liso `#00FF00`**
-  para recortarlo, cuerpo completo sin cortar, sin humo/chispas/brillo en el fondo). Con cada imagen: recortarla (quitar
-  el verde y su reflejo en las orillas), sacar el icono de la cabeza y ponerla en el juego con los efectos animados encima
-  (ojos, grietas y cristales que laten, vapor, brasas, rayos; quieta en modo ligero). Lo visual nuevo va como muestra antes
-  de publicar. Primero: Lava («Coloso bajo la tormenta»).
-  📨 **Lava a vector (dic 2026), muestra mandada, esperando visto bueno (no publicar antes)**: con la regla de
-  «Ilustraciones nuevas»: calcado de `fuente/kaiju/ref/lava_gemini.jpg` con vtracer y limpiado (partes del cuerpo
-  marcadas a mano, una sola sombra por parte abajo a la derecha, cuernos detrás de la cabeza, púas y garras como conos
-  limpios, grietas como líneas de lava de grosor parejo, cara rugiendo hecha a mano, brillos blancos como `sh`). Todo en
-  `fuente/kaiju/` (pasos en `LEEME.txt`; `cmp.py` arma la comparación con 3 animalitos). En la tele
-  (`fuente/juego/j_kai.js`): las capas `img/kaiju/lava*.webp` salen del vector (`export.py`); entrada `ENT.X.kaiju`
-  (registro `XFX` en `tienda.js` para entradas propias de pantalla completa), robo grande y ganar sin robos
-  (`TPFX.lava`). El icono es `AV1.lava` (vector 200×200, contorno 5, fondo de volcán; respira, echa vapor y ruge) y va en
-  el set del 1.er lugar (`av:lava` en `TPSETS['2026-11']`, `tp:1` en `AVSHOP`; `tani` cuenta 26). El aura (`.aus-kaiju`)
-  y la burbuja usan `lava_head.webp`. Al publicar, el parche de «Atemporal» (`atemporal_tecnico.patch`) hay que
-  acomodarlo a `XFX` en `tienda.js`.
-  ✅ Le gustó el vector («ya combina con los animalitos»); pidió **acabado sin piezas nuevas** (morado más oscuro como la
-  imagen de Gemini, sombras suaves y tono hondo en panza/bajo los brazos/cola, ojos naranjas con puntito de luz, lava en
-  la boca, grietas más gruesas con brillo y cristales con centro claro y orilla naranja). 📨 Hecho y mandada la
-  comparación (dic 2026). ✅ Le gustaron los colores; pidió **afinar la forma** según la referencia (pecho ancho y
-  cintura, pectorales y abdomen, bíceps/antebrazo, muslo que se angosta, dedos, garras curvas color hueso, grietas que
-  siguen los músculos, cola que se afila con cristales de distintos tamaños, mandíbula, cuernos con volumen y ceño).
-  📨 Hecho y mandada la comparación de antes y después (dic 2026), esperando visto bueno: ahora todo el cuerpo sale de
-  curvas dibujadas a mano encima de la referencia (`curvas.py` → `forma.py`). Pasos en `fuente/kaiju/LEEME.txt`
-  (`put_icon.py` lo pone en `avatars.js`).
-  🔁 **Modelo nuevo (dic 2026)**: el dueño mandó un dibujo de caricatura (`fuente/kaiju/ref/lava_dibujo.webp`) y se
-  calcó: `dib_clases.py` (recorta el fondo y dice de qué es cada pixel → `clases.npz`) → `dib_svg.py` (calcado tal cual:
-  `lava.svg`, `lava_glow.svg`, `lava_head.svg`, `res.json`) → `export.py` (capas de la tele; `KAI` en `j_kai.js` ya trae sus
-  puntos). Pidió que se vea **menos realista, más del estilo del juego**: 📨 prueba mandada (dic 2026), esperando su visto
-  bueno: `dib_estilo.py` (`lava_estilo.svg`; con `icono iout=<carpeta>` también el icono): contorno grueso y parejo, una
-  sombra grande, grietas gruesas redondeadas con centro amarillo, cristales en 3 tonos, la cara con sus líneas, ojos de
-  ranura que brillan. Si la aprueba: hacer el icono con `icono iout=.`, `put_icon.py`, sacar las capas de la tele del
-  estilo nuevo (`export.py` con `lava_estilo.svg`) y correr `tani`, `tent`, `ttpm`, `tcos`, `taura`.
-  mandada (`kaijus2.html?k=lava|meca|simio|ptero`; Lava ya vive ahí también): cada pieza lleva volumen con `VOL()` de
-  `lib_sil.js` (orilla que mira a la luz, textura en relieve con feTurbulence + feDiffuseLighting) sobre la silueta de
-  siempre; Lava con grietas de magma y placas en el vientre; meca sin aletas, sin cuchillas en la cara, sin sierra en la
-  cola y con un solo tubo por lado; simio rehecho (gorila de pie, cara con colmillos, hacha apoyada en el piso).
-  Antes: 📨 3 direcciones de Lava mandadas (dic 2026) (`fuente/rediseno/lava3.html?d=a|b|c`, solo
-  imagen): A «Sombra en el humo» (de pie, contraluz), B «Grietas de magma» (encorvado, grietas de lava, luz desde el
-  piso) y C «Coloso bajo la tormenta» (desde la calle, casi de frente, tormenta de ceniza con rayos). Cada una trae
-  cómo se vería de icono. Siluetas armadas con «tubos» de grosor variable y cristales que salen de la orilla.
-  Primera muestra (como referencia): `fuente/rediseno/kaijus.html`
-  (`?h=video` arma el video; `?h=hoja`, `?h=iconos`, `?h=piezas`, `?h=sala`, `?h=tablero`). Dibujos en `lib_kai.js`
-  (`KJ.lava/meca/dragon/polilla/simio/ptero`, 240×254, con `{roar}`, `{pound}`, `{flap}`…), piezas en `kai_set.js`
-  (`KS`: iconos animados `lavaIcon`/`mecaIcon`, auras `AUK` con la cabeza que se asoma y ruge, burbujas `bu-kj<k>`,
-  letras `w-kj<k>` con `WRK`) y efectos de la tele en `kai_fx.js` (`KF.ENT[k]` entradas de Lava, Dragón, Meca y Simio;
-  `lavaSteal`/`lavaWin`/`mecaSteal`/`mecaWin` para `TPFX`; sonidos en `SND`; versión sencilla con `html.lite`). Todo en
-  sintaxis de Chrome 79. Decisiones chicas: el hacha del Titán simio es un cristal de la espalda de Lava con mango propio;
-  el chillido del Pterokaiju suena con sus letras; el Mecakaiju al ganar sin que les roben dispara su rayo al cielo con
-  fuegos artificiales.
+- **Historia corta de los dibujos de los kaijus** (todo eso quedó en git y en `fuente/rediseno/`): la primera muestra
+  (estilo 1, kawaii) se rechazó; luego direcciones a mano con código (silueta, «Coloso bajo la tormenta», versiones
+  filosas de Lava/Meca/Simio/Ptero en `kaijus2.html`/`kaijus3.html`) que se veían amontonadas o «de plastilina»; luego
+  el calcado de la imagen de Gemini con partes dibujadas a mano, que mejoró pero la cara no quedaba. **Lo que funcionó**:
+  el dueño hizo en Gemini un dibujo de caricatura (`fuente/kaiju/ref/lava_dibujo.webp`) y se llevó al estilo del juego
+  con `dib_clases.py` → `dib_estilo.py` (ver `fuente/kaiju/LEEME.txt`). ✅ Aprobado tal cual (dic 2026).
+- **Lava en el juego** (rama de trabajo, para publicar): el icono `AV1.lava` (200×200 del estilo aprobado: respira, le
+  laten los ojos, echa vapor y ruge con un rayo) va en el set del 1.er lugar (`av:lava` en `TPSETS['2026-11']`, `tp:1` en
+  `AVSHOP`; `tani` cuenta 26). En la tele (`fuente/juego/j_kai.js`): las capas `img/kaiju/lava*.webp` (cuerpo, lo que
+  brilla, brillo borroso, luz de borde y cabeza; salen de `export.py`), `KAI.lava` con sus puntos, la entrada `ENT.X.kaiju`
+  (registro `XFX` en `tienda.js` para entradas propias de pantalla completa), el robo grande y ganar sin robos
+  (`TPFX.lava`). El aura (`.aus-kaiju`) y la burbuja usan `lava_head.webp`. Al poner «Atemporal», el parche
+  (`fuente/rediseno/atemporal_tecnico.patch`) hay que acomodarlo a `XFX` en `tienda.js`.
+- Las muestras de antes de los otros kaijus (`fuente/rediseno/kaijus*.html`, `lib_kai.js`, `kai_set.js`, `kai_fx.js`)
+  quedan solo como idea de los movimientos (entradas, robo, letras, burbujas); los dibujos se rehacen con el método.
 Reglas del tema:
 - Monstruos **originales**, inspirados en los clásicos, sin copiar diseños ni nombres.
-- **Cómo se dibujan (manda sobre lo de abajo, dic 2026)**: con la regla de «Ilustraciones nuevas» (arriba, en «Reglas
-  del dueño»): calcado a vector de la imagen de Gemini, limpio, con el contorno y los 3 tonos de los animalitos. De la
-  dirección de abajo se queda lo imponente (proporciones, pose, cuernos, cristales y grietas de magma de la referencia).
-- Kaijus **imponentes, no tiernos**. **Ya NO van en el estilo 1** (lo quitó el dueño, dic 2026). Dirección nueva para
-  todos los kaijus:
-  - **Estilo silueta**: cuerpo casi negro recortado contra luz o humo; solo brillan ojos, picos y aliento.
-  - **Proporciones de monstruo, no de muñeco**: altos, cola larga, cabeza baja, brazos cortos y poderosos; nada de
-    cachetes ni ojos grandes y redondos.
-  - **Vistos desde abajo** para que se vean gigantes, con luz de borde, partículas, humo y brasas.
+- **Cómo se dibujan (lo que manda, dic 2026)**: con el método de «Ilustraciones nuevas» (arriba, en «Reglas del dueño»
+  y `fuente/kaiju/LEEME.txt`): dibujo de caricatura del dueño hecho en Gemini → `dib_clases.py` → `dib_estilo.py`.
+  Kaijus **imponentes, no tiernos** (proporciones de monstruo: altos, cola larga, brazos poderosos; nada de cachetes ni
+  ojos grandes y redondos), pero en el estilo del juego. Lo de «estilo silueta» y «vistos desde abajo» de antes ya no va.
 - **Aliento de lava**: primero carga (los picos se encienden uno por uno desde la cola hasta la cabeza); luego un rayo
   con centro blanco y orilla naranja que brilla, con ondas de calor, chispas y una onda expansiva al pegar.
 - Para que no se confunda con Godzilla (personaje con dueño): nada de picos azules ni placas como hojas; Lava lleva

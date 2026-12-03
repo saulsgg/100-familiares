@@ -7,7 +7,7 @@ import numpy as np,sys
 from PIL import Image
 from scipy import ndimage as nd
 from kcfg import CFG,kj
-KJ=kj();G=CFG[KJ];SRC=G['ref'];K=2
+KJ=kj();KC=CFG[KJ];SRC=KC['ref'];K=2
 im=Image.open(SRC).convert('RGB');W0,H0=im.size
 a0=np.asarray(im).astype(np.float32)
 # ---- fondo: un degradado suave (se ajusta con las orillas de la imagen)
@@ -35,7 +35,7 @@ fg=np.asarray(Image.fromarray(fg.astype(np.uint8)*255).resize((W0*K,H0*K),Image.
 R,G,B=a[...,0],a[...,1],a[...,2];V=a.max(-1);mn=a.min(-1);S=(V-mn)/np.maximum(V,1)
 lum=.3*R+.59*G+.11*B
 # colores de muestra del dibujo (de un k-means) y a qué clase van
-REF=G['REF']
+REF=KC['REF']
 names=list(REF);cols=[];cls=[]
 for i,k in enumerate(names):
     for c in REF[k]:cols.append(c);cls.append(i)
@@ -43,7 +43,7 @@ cols=np.array(cols,np.float32);cls=np.array(cls)
 P=a[fg];D=((P[:,None,:]-cols[None])**2).sum(-1);L=cls[D.argmin(1)]
 C=np.full(fg.shape,-1);C[fg]=L
 # las grietas rojas delgadas (con su orilla roja oscura): se guardan aparte y se dibujan como líneas limpias
-RW=G['RW']
+RW=KC['RW']
 ri=np.array([i for i,c in enumerate(cols.astype(int).tolist()) if tuple(c) in RW])
 rawred=np.zeros(fg.shape,bool);rawred[fg]=np.isin(D.argmin(1),ri)
 N={k:i for i,k in enumerate(names)}
@@ -51,7 +51,7 @@ N={k:i for i,k in enumerate(names)}
 warm=np.isin(C,[N['org'],N['yel']])
 def disk(r):
     y,x=np.ogrid[-r:r+1,-r:r+1];return x*x+y*y<=r*r
-core=nd.binary_opening(warm,disk(G.get('cry_r',15)))
+core=nd.binary_opening(warm,disk(KC.get('cry_r',15)))
 cry=nd.binary_dilation(core,disk(3),iterations=0,mask=np.isin(C,[N['org'],N['yel'],N['red']]))
 cry=nd.binary_propagation(core,mask=np.isin(C,[N['org'],N['yel'],N['red']]))
 cry=nd.binary_fill_holes(cry|(nd.binary_dilation(cry,disk(3))&np.isin(C,[N['red'],N['out'],N['bsh']])))&fg
