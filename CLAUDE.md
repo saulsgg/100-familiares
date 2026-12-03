@@ -433,6 +433,13 @@ Orden:
     el botón y la mejor respuesta.
 
 ### Entrega 3: premios de temporada, tema kaiju (muestra primero)
+- ✅ **Parte técnica** (sin publicar todavía; prueba `ttpm`): un set por mes en `TPSETS` (`tienda.js`; `tpSetOf(m)`,
+  `tpSetGive(p,pl,m)`, `tpWhere`/`tpTxt` para decir de qué mes y lugar sale cada pieza). Si al set de un mes se le
+  agregan piezas, a quien ya lo ganó se le dan solas (`tpFix`: al abrir el celular, al juntar el perfil de la nube y en
+  `meLoad`). Momentos en la tele: `fuente/juego/j_tpm.js` (`TPFX[fx]={steal,win}`; solo a quien trae puesta una pieza
+  `w` del set del 1er lugar; robo grande con `__onBigSteal` y ganar sin que les roben con `G.st.rob`; una vez por
+  partida cada uno; el final espera al de ganar, máx. 4 s). Decisiones chicas: «traer puesto el set» = traer su aura (o
+  su animalito, cuando lo tenga); al 2.° y 3.° de noviembre se les suma lo nuevo sin quitarles lo de antes.
 Reglas del tema:
 - Monstruos **originales**, inspirados en los clásicos, sin copiar diseños ni nombres.
 - Kaijus **agresivos, no tiernos**, conservando el estilo 1.

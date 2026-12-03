@@ -3088,7 +3088,7 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
   if(g==='h'){const h=HORSES.find(x=>x.id===v);if(h&&h.lg)return lg(h.lg).replace('🏅 Logro','🏅 Caballo del logro');if(h&&h.r>=0)return tier(h.r)}
   const x=shopIt(COSK[g]||g,v);if(!x)return'';
   if(x.lg&&LGM[x.lg])return lg(x.lg).replace('🏅 Logro','🏅 '+((typeof SHOPK!=='undefined'&&SHOPK[x.k])||'Premio')+' del logro');
-  if(x.tp)return`👑 Premio de temporada (set «${TPSET.n}»): el 1° del mes se lleva el set completo; el 2° las letras y el 3° la burbuja`;
+  if(x.tp)return tpTxt(x.k+':'+x.id);
   if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
   let c=null;try{c=COLS.find(o=>o.it.includes(x.k+':'+x.id))}catch(e){}
   return `🛒 De la tiendita (${x.p} 🪙)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
@@ -3462,9 +3462,23 @@ const COLS=[
   {id:'dino',ic:'🦖',n:'Dinosaurio',c:200,it:['ac:ac_dino','fo:fo_selva','ti:ti_dino','sk:sk_veneno']},
   {id:'magia',ic:'🪄',n:'Magia',c:300,it:['ac:ac_mago','wr:holo','ti:ti_mago','fo:fo_aurora']},
   {id:'retro',ic:'👾',n:'Videojuegos retro',c:200,it:['wr:retro','bu:bu_retro','ti:ti_jefe','ac:ac_audifonos']}];
-/* premio de cada temporada: el set del kaiju. El 1° se lleva todo; el 2° y el 3°, una pieza distinta cada uno */
-const TPSET={n:'Kaiju volcán',1:['au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju'],2:['wr:kaiju'],3:['bu:bu_kaiju']};
-function tpSetGive(p,pl){p.own=p.own&&typeof p.own==='object'?p.own:{};(TPSET[pl]||[]).forEach(k=>{p.own[k]=1})}
+/* premios de temporada: un set por mes (tema kaiju: noviembre 2026 a enero 2027). Cada mes le toca el set que esté
+   en TPSETS con esa fecha o la anterior más cercana (antes del primero, el primero). 1, 2 y 3 = lo que se lleva cada lugar.
+   «w» = las piezas que cuentan como «traer puesto el set del 1er lugar» (para sus momentos en la tele, j_tpm.js) y «fx» el
+   nombre de esos momentos (TPFX). Si a un mes se le agregan piezas después, a quien ya lo ganó se le dan solas (tpFix). */
+const TPSETS={'2026-11':{n:'Kaiju volcán',fx:'lava',w:['au:au_kaiju'],1:['au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju'],2:['wr:kaiju'],3:['bu:bu_kaiju']}};
+const TPM=Object.keys(TPSETS).sort();
+function tpSetOf(m){m=typeof m==='string'?m:'';let k=TPM[0];TPM.forEach(x=>{if(x<=m)k=x});return TPSETS[k]}
+const TPSET=TPSETS[TPM[TPM.length-1]];
+function tpSetGive(p,pl,m){p.own=p.own&&typeof p.own==='object'?p.own:{};(tpSetOf(m)[pl]||[]).forEach(k=>{p.own[k]=1})}
+/* a quien ya ganó un mes, lo que le falte de su set (si se agregó después); dice cuántas piezas le dio */
+function tpFix(p){let n=0;if(!p||!p.tp||typeof p.tp!=='object')return 0;p.own=p.own&&typeof p.own==='object'?p.own:{};
+  Object.keys(p.tp).forEach(m=>{if(!/^\d{4}-\d{2}$/.test(m))return;(tpSetOf(m)[p.tp[m]]||[]).forEach(k=>{if(!p.own[k]){p.own[k]=1;n++}})});return n}
+/* de qué set y qué lugares da una pieza ('au:au_kaiju' → {n, m, pl:[1]}) */
+function tpWhere(key){for(const m of TPM){const S=TPSETS[m],pl=[1,2,3].filter(i=>(S[i]||[]).includes(key));if(pl.length)return{n:S.n,m,pl}}return null}
+const TPMES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function tpTxt(key){const w=tpWhere(key);if(!w)return`👑 Premio de temporada (set «${TPSET.n}»)`;const mes=TPMES[+w.m.slice(5)-1]+' '+w.m.slice(0,4);
+  return`👑 Premio de la temporada de ${mes} (set «${w.n}»): `+(w.pl.length===1&&w.pl[0]===1?'solo para el 1er lugar':w.pl.map(i=>i+'°').join(' y ')+' lugar')}
 const SHOPM={};SHOP.forEach(x=>{x.p=PRICE[x.r];SHOPM[x.k+':'+x.id]=x;if(!SHOPM[x.id])SHOPM[x.id]=x});
 const shopGet=(k,id)=>SHOPM[k+':'+id]||null;
 const SHOPK={av:'Animalito',sk:'Piel',ac:'Accesorio',fo:'Fondo',au:'Aura',ti:'Título',wr:'Letras',hz:'Caballo',bu:'Burbuja',ce:'Entrada'};
@@ -5312,6 +5326,38 @@ async function finHl(st,d,i,run){st.innerHTML='';const o=d.hl[i],lt=shLite(),n=d
   shAn(c,lt?[{opacity:1},{opacity:0}]:[{transform:'none',opacity:1},{transform:'translateX(-600px) rotate(-4deg)',opacity:0}],{duration:420,easing:'ease-in'});await w(430)}
 window.__j.show={presRun:cb=>presRun(cb||(()=>{})),fin:d=>finPlay({meds:[],mo:[]},d,()=>{}),get on(){const o=$('#shw');return !!o&&!o.hidden},stage:()=>{const o=$('#shw');return o?o.firstChild:null}};
 
+/* ===================== MOMENTOS DE TEMPORADA EN LA TELE (entrega 3, parte técnica) =====================
+   Los premios del 1er lugar de cada mes (TPSETS en tienda.js) tienen momentos en la tele, pero solo para quien trae
+   puesto ese set (sus piezas «w») y como mucho una vez por partida cada uno (2 en total):
+   - «steal»: un robo grande (R.bigSteal, j_stats.js) del equipo de quien lo trae (primero el que contestó el robo).
+   - «win»: su equipo gana la partida sin que les roben (ningún robo con puntos en su contra). Sale antes del final y el
+     final lo espera (máx. TPWMAX ms).
+   Los dibujos van en TPFX[fx] (fx = el del set: 'lava', …): TPFX.lava={steal(o),win(o)} con o={p,t,lite,…}; cada uno
+   puede regresar una promesa. Mientras un set no tenga los suyos, no pasa nada. */
+var TPFX={};const TPWMAX=4000;
+const TPK={au:'a',wr:'w',bu:'bu',ce:'ce',hz:'h',fo:'fo',sk:'sk',ac:'ac',ti:'t'};
+const tpLite=()=>document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function tpWears(p,S){if(!p||!S||!Array.isArray(S.w))return false;const e=p.eq||{};
+  return S.w.some(k=>{const i=k.indexOf(':'),g=k.slice(0,i),v=k.slice(i+1);if(g==='av')return typeof p.av==='string'&&p.av.split('~')[0]===v;return !!TPK[g]&&e[TPK[g]]===v})}
+/* quién del equipo t trae puesto el set del 1er lugar de algún mes (primero el de uid) → {p,S} */
+function tpWho(t,uid){const L=[...NH.P.values()].filter(p=>p&&p.team===t);if(uid){const i=L.findIndex(p=>p.uid===uid);if(i>0)L.unshift(L.splice(i,1)[0])}
+  for(const p of L)for(let j=TPM.length-1;j>=0;j--){const S=TPSETS[TPM[j]];if(S.fx&&tpWears(p,S))return{p,S}}return null}
+/* ¿toca el momento k para el equipo t? → {F,o} (y ya lo cuenta para esta partida) */
+function tpTake(k,t,uid,x){if(!G.st||!(t===0||t===1))return null;const u=G.st.tpm||(G.st.tpm={});if(u[k])return null;const w=tpWho(t,uid);if(!w)return null;
+  const F=TPFX[w.S.fx];if(!F||typeof F[k]!=='function')return null;u[k]=w.S.fx;saveG();return{F,o:Object.assign({p:w.p,t,lite:tpLite(),fx:w.S.fx},x||{})}}
+function tpRun(k,t,uid,x){const r=tpTake(k,t,uid,x);if(!r)return null;let pr=null;try{pr=r.F[k](r.o)}catch(e){}
+  return Promise.race([Promise.resolve(pr).catch(()=>{}),new Promise(z=>setTimeout(z,TPWMAX))])}
+/* robos con puntos en contra de cada equipo en esta partida */
+{const a4=award;award=function(t){try{if(R&&R.phase==='steal'&&t!==R.ctl&&!R.robC&&(R.bank||0)>0&&G.st){R.robC=1;const r=Array.isArray(G.st.rob)?G.st.rob:(G.st.rob=[0,0]);r[R.ctl]=(r[R.ctl]||0)+1;saveG()}}catch(e){}return a4.apply(this,arguments)}}
+window.__onBigSteal=b=>{if(b)tpRun('steal',b.t,b.uid,{pts:b.pts})};
+/* ganar sin que les roben: el equipo que ganó (o -1) */
+function tpClean(){if(!G.st)return-1;const[a,b]=G.sc,w=a===b?-1:a>b?0:1;return w>=0&&!((G.st.rob||[])[w]>0)?w:-1}
+/* (si mientras sale el final se vuelve a pedir, se queda con el último; si ya empezó otra partida, ya no lo enseña) */
+let TPW=null;
+{const fs1=finShow;finShow=function(f){if(TPW){TPW.f=f;return}try{const w=tpClean();const pr=w>=0&&!(G.st.tpm&&G.st.tpm.win)?tpRun('win',w,null,{sc:G.sc.slice()}):null;
+    if(pr){const st=G.st;TPW={f};pr.then(()=>{const g=TPW&&TPW.f;TPW=null;if(g&&G.st===st)fs1(g)});return}}catch(e){}return fs1(f)}}
+window.__j.tpm={sets:TPSETS,who:tpWho,clean:tpClean,take:tpTake,run:tpRun,get fx(){return TPFX},set fx(v){TPFX=v}};
+
 /* ===================== COMODINES: 💡 pista · 🤫 silencio · 💬 junta de equipo (cada equipo, 1 vez por partida) ===================== */
 const CMDS=[{k:'p',i:'💡',n:'Pista'},{k:'s',i:'🤫',n:'Silencio'},{k:'c',i:'💬',n:'Junta'}],CHAT_S=30,SIL_WAIT=350;
 if(!Array.isArray(G.cmd)||G.cmd.length!==2)G.cmd=[{},{}];
@@ -5865,7 +5911,7 @@ window.__j.enc={encAll,encClust,encOk,encTick,ENCS,ENCQ};
    eres tú con tu perfil: tu animalito y lo que traes puesto, y lo que juegues suma a tus logros y fichas. */
 const meProf=()=>{const p=LSx.get('bt-prof',null);return p&&typeof p==='object'?p:null};
 function meLoad(){const p=meProf()||{};p.c=p.c&&typeof p.c==='object'?p.c:{};p.ach=p.ach&&typeof p.ach==='object'?p.ach:{};p.eq=eqClean(p.eq);
-  p.coin=Number.isFinite(p.coin)&&p.coin>0?Math.floor(p.coin):0;p.own=p.own&&typeof p.own==='object'?p.own:{};p.tp=p.tp&&typeof p.tp==='object'?p.tp:{};p.achr=p.achr&&typeof p.achr==='object'?p.achr:{};p.achc=p.achc&&typeof p.achc==='object'?p.achc:{};return p}
+  p.coin=Number.isFinite(p.coin)&&p.coin>0?Math.floor(p.coin):0;p.own=p.own&&typeof p.own==='object'?p.own:{};p.tp=p.tp&&typeof p.tp==='object'?p.tp:{};tpFix(p);p.achr=p.achr&&typeof p.achr==='object'?p.achr:{};p.achc=p.achc&&typeof p.achc==='object'?p.achc:{};return p}
 const meSave=p=>{LSx.set('bt-prof',p);try{psSaved(p,LSx.get('bt-myav',null))}catch(e){}};
 /* el animalito del perfil con su piel, accesorio y fondo */
 function meAv(p){const b=avFix(LSx.get('bt-myav',null));if(!(typeof b==='string'&&AVM[b]))return null;return avJoin(b,p.eq.sk,p.eq.ac,p.eq.fo)}
@@ -5903,7 +5949,7 @@ function meRes(m){if(MERS.has(m.r)||!meProf())return;const p=meLoad();
       const S=LSx.get('bt-seen',[]);me.seen=Array.isArray(S)?S:[];const u=LSx.get('bt-uid',null);me.puid=typeof u==='string'?u:null}}catch(e){}return r}}
 /* nombre de tu perfil ya escrito */
 /* temporada: también cuentas tú (con el id de tu celular) y se te paga el premio aquí */
-{try{const u=LSx.get('bt-uid',null);if(typeof u==='string'&&meProf()){const p=meLoad();let got=0;TEMP.past.slice(0,3).forEach(s=>{const i=s.top.findIndex(x=>x.u===u);if(i>=0&&!p.tp[s.m]){p.tp[s.m]=i+1;tpSetGive(p,i+1);meCoin(p,COIN.tp[i]);got=1;
+{try{const u=LSx.get('bt-uid',null);if(typeof u==='string'&&meProf()){const p=meLoad();let got=0;TEMP.past.slice(0,3).forEach(s=>{const i=s.top.findIndex(x=>x.u===u);if(i>=0&&!p.tp[s.m]){p.tp[s.m]=i+1;tpSetGive(p,i+1,s.m);meCoin(p,COIN.tp[i]);got=1;
       later(1500,()=>toast(`${['🥇','🥈','🥉'][i]} Quedaste ${i+1}° en la temporada de ${mesN(s.m)}${i===0?': título «Campeón de temporada»':''} · +${COIN.tp[i]} 🪙`))}});if(got){meCheck(p);meDone(p)}}}catch(e){}}
 meSync();
 window.__j.meLoad=meLoad;window.__j.lgR=id=>lgR(id);window.__j.radj=()=>RADJ;

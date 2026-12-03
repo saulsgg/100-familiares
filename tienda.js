@@ -68,9 +68,23 @@ const COLS=[
   {id:'dino',ic:'🦖',n:'Dinosaurio',c:200,it:['ac:ac_dino','fo:fo_selva','ti:ti_dino','sk:sk_veneno']},
   {id:'magia',ic:'🪄',n:'Magia',c:300,it:['ac:ac_mago','wr:holo','ti:ti_mago','fo:fo_aurora']},
   {id:'retro',ic:'👾',n:'Videojuegos retro',c:200,it:['wr:retro','bu:bu_retro','ti:ti_jefe','ac:ac_audifonos']}];
-/* premio de cada temporada: el set del kaiju. El 1° se lleva todo; el 2° y el 3°, una pieza distinta cada uno */
-const TPSET={n:'Kaiju volcán',1:['au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju'],2:['wr:kaiju'],3:['bu:bu_kaiju']};
-function tpSetGive(p,pl){p.own=p.own&&typeof p.own==='object'?p.own:{};(TPSET[pl]||[]).forEach(k=>{p.own[k]=1})}
+/* premios de temporada: un set por mes (tema kaiju: noviembre 2026 a enero 2027). Cada mes le toca el set que esté
+   en TPSETS con esa fecha o la anterior más cercana (antes del primero, el primero). 1, 2 y 3 = lo que se lleva cada lugar.
+   «w» = las piezas que cuentan como «traer puesto el set del 1er lugar» (para sus momentos en la tele, j_tpm.js) y «fx» el
+   nombre de esos momentos (TPFX). Si a un mes se le agregan piezas después, a quien ya lo ganó se le dan solas (tpFix). */
+const TPSETS={'2026-11':{n:'Kaiju volcán',fx:'lava',w:['au:au_kaiju'],1:['au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju'],2:['wr:kaiju'],3:['bu:bu_kaiju']}};
+const TPM=Object.keys(TPSETS).sort();
+function tpSetOf(m){m=typeof m==='string'?m:'';let k=TPM[0];TPM.forEach(x=>{if(x<=m)k=x});return TPSETS[k]}
+const TPSET=TPSETS[TPM[TPM.length-1]];
+function tpSetGive(p,pl,m){p.own=p.own&&typeof p.own==='object'?p.own:{};(tpSetOf(m)[pl]||[]).forEach(k=>{p.own[k]=1})}
+/* a quien ya ganó un mes, lo que le falte de su set (si se agregó después); dice cuántas piezas le dio */
+function tpFix(p){let n=0;if(!p||!p.tp||typeof p.tp!=='object')return 0;p.own=p.own&&typeof p.own==='object'?p.own:{};
+  Object.keys(p.tp).forEach(m=>{if(!/^\d{4}-\d{2}$/.test(m))return;(tpSetOf(m)[p.tp[m]]||[]).forEach(k=>{if(!p.own[k]){p.own[k]=1;n++}})});return n}
+/* de qué set y qué lugares da una pieza ('au:au_kaiju' → {n, m, pl:[1]}) */
+function tpWhere(key){for(const m of TPM){const S=TPSETS[m],pl=[1,2,3].filter(i=>(S[i]||[]).includes(key));if(pl.length)return{n:S.n,m,pl}}return null}
+const TPMES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function tpTxt(key){const w=tpWhere(key);if(!w)return`👑 Premio de temporada (set «${TPSET.n}»)`;const mes=TPMES[+w.m.slice(5)-1]+' '+w.m.slice(0,4);
+  return`👑 Premio de la temporada de ${mes} (set «${w.n}»): `+(w.pl.length===1&&w.pl[0]===1?'solo para el 1er lugar':w.pl.map(i=>i+'°').join(' y ')+' lugar')}
 const SHOPM={};SHOP.forEach(x=>{x.p=PRICE[x.r];SHOPM[x.k+':'+x.id]=x;if(!SHOPM[x.id])SHOPM[x.id]=x});
 const shopGet=(k,id)=>SHOPM[k+':'+id]||null;
 const SHOPK={av:'Animalito',sk:'Piel',ac:'Accesorio',fo:'Fondo',au:'Aura',ti:'Título',wr:'Letras',hz:'Caballo',bu:'Burbuja',ce:'Entrada'};

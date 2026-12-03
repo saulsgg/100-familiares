@@ -66,7 +66,7 @@ async def main():
         await cerrar(); await A.evaluate("document.querySelector('#prof').hidden=true"); await A.click('#v-home [data-prof]'); await A.wait_for_timeout(300)
         await A.click('[data-ptab=v]'); await A.evaluate("document.querySelector('#vslots [data-vcat=a]').click()"); await A.click('#profeq [data-g=a][data-v=au_kaiju]'); await A.wait_for_timeout(300)
         org=await A.evaluate('[...document.querySelectorAll("#profeq .prof-org")].map(e=>e.textContent).join(" | ")')
-        ok('Premio de temporada' in org,'el aura del kaiju dice que es premio de temporada')
+        ok('Premio de la temporada de noviembre 2026' in org and '1er lugar' in org,'el aura del kaiju dice que es premio de la temporada de noviembre, del 1er lugar')
         await A.screenshot(path='cos_vestidor.png')
         # en la tienda no se venden
         print('errores',errs); await b.close()

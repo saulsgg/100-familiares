@@ -846,7 +846,7 @@ $('#finphsave').addEventListener('click',async()=>{const u=$('#finphimg').src;if
   try{if(navigator.canShare){const b=await (await fetch(u)).blob(),file=new File([b],'100-familiares-ganadores.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'100 Familiares Dijeron'});return}}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=u;a.download='100-familiares-ganadores.jpg';document.body.appendChild(a);a.click();a.remove()});
 /* ===================== MI PERFIL: contadores, logros y premios (todo se guarda en este celular; no hay cuentas) ===================== */
-const PF=(p=>{p=p&&typeof p==='object'?p:{};p.c=p.c&&typeof p.c==='object'?p.c:{};p.ach=p.ach&&typeof p.ach==='object'?p.ach:{};p.eq=eqClean(p.eq);p.coin=Number.isFinite(p.coin)&&p.coin>0?Math.floor(p.coin):0;p.own=p.own&&typeof p.own==='object'?p.own:{};p.tp=p.tp&&typeof p.tp==='object'?p.tp:{};p.cre=p.cre?1:0;p.col=p.col&&typeof p.col==='object'?p.col:{};p.comp=p.comp&&typeof p.comp==='object'?p.comp:{};p.achr=p.achr&&typeof p.achr==='object'?p.achr:{};p.achc=p.achc&&typeof p.achc==='object'?p.achc:{};p.nm=typeof p.nm==='string'&&!nmCheck(p.nm)[0]?p.nm:'';return p})(LS.get('bt-prof',null));
+const PF=(p=>{p=p&&typeof p==='object'?p:{};p.c=p.c&&typeof p.c==='object'?p.c:{};p.ach=p.ach&&typeof p.ach==='object'?p.ach:{};p.eq=eqClean(p.eq);p.coin=Number.isFinite(p.coin)&&p.coin>0?Math.floor(p.coin):0;p.own=p.own&&typeof p.own==='object'?p.own:{};p.tp=p.tp&&typeof p.tp==='object'?p.tp:{};p.cre=p.cre?1:0;p.col=p.col&&typeof p.col==='object'?p.col:{};p.comp=p.comp&&typeof p.comp==='object'?p.comp:{};p.achr=p.achr&&typeof p.achr==='object'?p.achr:{};p.achc=p.achc&&typeof p.achc==='object'?p.achc:{};p.nm=typeof p.nm==='string'&&!nmCheck(p.nm)[0]?p.nm:'';try{if(tpFix(p))LS.set('bt-prof',p)}catch(e){}return p})(LS.get('bt-prof',null));
 /* tu nombre es uno solo y se queda (cambiarlo cuesta fichas) */
 const NMPRICE=300;P.name=PF.nm;
 function nmSet(n,free){PF.nm=n;P.name=n;LS.set('bt-name',n);pfSave();later(2500,nubeAuto);if(MODE==='play')meSend();nmDraw();if(!$('#prof').hidden)profDraw()}
@@ -931,7 +931,7 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
   const lk=(g,lab,why,prev)=>{(LK[g]=LK[g]||[]).push({w:String(why||''),h:`<button type="button" class="prof-chip lk vc-lr" data-lk="${esc(why||'')}">${prev||''}<span><b>🔒 ${lab}</b><small>${esc(why||'Todavía no lo tienes')}</small></span></button>`});return''};
   const nmx=x=>esc(x.n.replace(/^(Piel|Fondo|Burbuja|Celebración:?|Entrada:?|Aura) (de )?/i,'').replace(/^./,c=>c.toUpperCase()));
   const lockShop=(k,g,T)=>SHOP.filter(x=>x.k===k&&!own(k,x.id)&&(!x.ns||x.tp||x.lg)).sort((a,b)=>a.r-b.r).map(x=>lk(g,(k==='au'?`<i class="prof-dot${auraCls(x.id)}"></i>`:'')+nmx(x),cosOrigin(g,x.id,PF),T?pv(k,x.id):'')).join('');
-  const tpNote=k=>{const L=SHOP.filter(x=>x.k===k&&x.tp&&!own(k,x.id));return L.length?`<p class="prof-org lkn">🔒 ${L.map(x=>esc(x.n)).join(' · ')}: 👑 premio de la temporada del mes (set «${esc(TPSET.n)}»). El 1° lugar se lleva el set completo; el 2°, las letras; el 3°, la burbuja.</p>`:''};
+  const tpNote=k=>{const L=SHOP.filter(x=>x.k===k&&x.tp&&!own(k,x.id));return L.map(x=>`<p class="prof-org lkn">🔒 ${esc(x.n)}: ${esc(tpTxt(x.k+':'+x.id))}.</p>`).join('')};
   const lkG=L=>[['🏅','🏅 De logros'],['🛒','🛒 De la tienda (cambia cada día)'],['👑','👑 De temporada y especiales'],['','🎁 Otros']].map(([e,h])=>{const I=L.filter(x=>e?x.w.startsWith(e):!/^(🏅|🛒|👑)/.test(x.w));return I.length?`<h5>${h}</h5>`+I.map(x=>x.h).join(''):''}).join('');
   const box=(cat,lab,T,inner,after)=>{const L=LK[cat]||[],n=(OWN[cat]||[]).length,o=VLK&&VCAT===cat;
     return `<div data-cat="${cat}"${VCAT===cat?'':' hidden'}><div class="vc-hd"><button type="button" class="vc-bk" data-vback aria-label="Volver a lo que traes puesto">‹</button><h4>${lab}</h4><span>Tienes ${n} de ${n+L.length}</span></div><small>Lo que tienes</small><div class="prof-chips${T?' tiles':''}">${inner}</div>${after||''}`+
@@ -1088,9 +1088,9 @@ function coinPop(){const n=COINQ;COINQ=0;if(!n||!document.body)return;const vis=
   if(RM()){later(1400,()=>d.remove());return}d.animate([{opacity:0,transform:'translate(-50%,0) scale(.7)'},{opacity:1,transform:'translate(-50%,6px) scale(1.05)',offset:.2},{opacity:1,transform:'translate(-50%,10px)',offset:.75},{opacity:0,transform:'translate(-50%,-14px)'}],{duration:1500,easing:'ease-out'}).onfinish=()=>d.remove()}
 function coinFin(){const e=$('#finphco');if(!e)return;const g=PF.ge&&PF.ge.code===P.code?PF.ge.n:0;e.hidden=!g;e.innerHTML=g?`🪙 <b>+${g}</b> fichas en esta partida · tienes <b>${PF.coin||0}</b> <button type="button" class="lnk" data-shop="1">🛒 ir a la tiendita</button>`:''}
 /* premio de temporada (lo manda la pantalla grande; se cobra una sola vez por mes) */
-function tpPrize(v){if(!v||typeof v.m!=='string'||!/^\d{4}-\d{2}$/.test(v.m)||!(v.pl>=1&&v.pl<=3)||PF.tp[v.m])return;PF.tp[v.m]=v.pl;tpSetGive(PF,v.pl);coinAdd(COIN.tp[v.pl-1]);pfSave();const mn=String(v.mn||v.m).slice(0,20);
-  if(v.pl===1){UNQ.push({id:'tp',r:5,ic:'👑',n:'Campeón de temporada',d:`Quedaste en 1er lugar de la temporada de ${mn} (${+v.pts||0} puntos)`,x:`Título «Campeón de temporada» · set completo «${TPSET.n}» (aura, letras, burbuja y entrada) · +${COIN.tp[0]} 🪙`});unlNext()}
-  else toast(`${v.pl===2?'🥈':'🥉'} Quedaste ${v.pl}° en la temporada de ${mn}: ${v.pl===2?'letras':'burbuja'} de kaiju y +${COIN.tp[v.pl-1]} fichas`);pfCheck();if(!$('#prof').hidden)profDraw()}
+function tpPrize(v){if(!v||typeof v.m!=='string'||!/^\d{4}-\d{2}$/.test(v.m)||!(v.pl>=1&&v.pl<=3)||PF.tp[v.m])return;PF.tp[v.m]=v.pl;tpSetGive(PF,v.pl,v.m);const TS=tpSetOf(v.m);coinAdd(COIN.tp[v.pl-1]);pfSave();const mn=String(v.mn||v.m).slice(0,20);
+  if(v.pl===1){UNQ.push({id:'tp',r:5,ic:'👑',n:'Campeón de temporada',d:`Quedaste en 1er lugar de la temporada de ${mn} (${+v.pts||0} puntos)`,x:`Título «Campeón de temporada» · set completo «${TS.n}» · +${COIN.tp[0]} 🪙`});unlNext()}
+  else toast(`${v.pl===2?'🥈':'🥉'} Quedaste ${v.pl}° en la temporada de ${mn}: tu premio del set «${TS.n}» y +${COIN.tp[v.pl-1]} fichas`);pfCheck();if(!$('#prof').hidden)profDraw()}
 /* compensación por reiniciar las tablas (cada una se cobra una sola vez) */
 function compGet(v){if(!v||typeof v.id!=='string'||!(v.c>0)||PF.comp[v.id])return;PF.comp[v.id]=1;const c=Math.min(2000,Math.floor(v.c));coinAdd(c);PF.own['ti:ti_veterano']=1;pfSave();
   UNQ.push({id:'comp',r:4,ic:'🎖️',lab:'Compensación',n:'Reiniciamos las tablas',d:String(v.d||'Por lo que ya llevabas jugado antes del reinicio'),x:`+${c} 🪙 · Título «Veterano»`});unlNext();if(!$('#prof').hidden)profDraw()}
@@ -1206,7 +1206,7 @@ $('#nmform').addEventListener('submit',async e=>{e.preventDefault();const v=nmCh
   if(pay){PF.coin-=pay;coinDraw()}nmSet(v[1]);$('#nmform').hidden=true;$('#nmchg').hidden=false;sf('rec',.7);toast(`¡Listo! Ahora te llamas «${v[1]}»`)});
 
 /* ===================== el mismo perfil en varios aparatos (nube.js) ===================== */
-const PSHOOK={get:()=>PF,av:()=>P.av,put:(p,av)=>{LS.set('bt-prof',PF);av=avFix(av);if(av&&AVM[av]&&av!==P.av){P.av=av;LS.set('bt-myav',av)}},
+const PSHOOK={get:()=>PF,av:()=>P.av,put:(p,av)=>{try{tpFix(PF)}catch(e){}LS.set('bt-prof',PF);av=avFix(av);if(av&&AVM[av]&&av!==P.av){P.av=av;LS.set('bt-myav',av)}},
   changed:()=>{P.name=PF.nm;try{const a=LS.get('bt-acct',null);if(a&&a.k)ACC.k=a.k;P.uid=LS.get('bt-uid',P.uid)}catch(e){}coinDraw();nmDraw();try{drawMe()}catch(e){}if(!$('#prof').hidden)profDraw();if(MODE==='play')meSend()}};
 psStart(PSHOOK);
 function psBox(html){const b=$('#psbox');b.hidden=false;b.innerHTML=html}
