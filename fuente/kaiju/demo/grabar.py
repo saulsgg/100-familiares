@@ -38,7 +38,7 @@ async def main():
         await g.add_init_script(HOOK)
         await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000); await g.evaluate('__j.CFG.flash=0'); link=await g.text_content('#qrlink')
         await g.dispatch_event('body','pointerdown')
-        await g.click('.j-tabs [data-tab="aj"]'); await g.click('.j-cfg[data-k="wheel"] [data-v="0"]'); await g.click('.j-cfg[data-k="secs"] [data-v="60"]'); await g.click('.j-cfg[data-k="rounds"] [data-v="3"]'); await g.click('.j-tabs [data-tab="eq"]')
+        await g.click('.j-tabs [data-tab="aj"]'); await g.click('.j-cfg[data-k="wheel"] [data-v="0"]'); await g.click('.j-cfg[data-k="secs"] [data-v="30"]'); await g.click('.j-cfg[data-k="rounds"] [data-v="3"]'); await g.click('.j-tabs [data-tab="eq"]')
         await g.evaluate(LOG)
         cal=await g.evaluate("""()=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:9999;background:#ff00ff';document.body.appendChild(d);const t=__realNow();setTimeout(()=>d.remove(),400);return t}""")
         await g.wait_for_timeout(600)
@@ -46,8 +46,8 @@ async def main():
         async def slow(k):
             await cdp.send('Animation.setPlaybackRate',{'playbackRate':k})
             r=await g.evaluate(f'__setK({k})'); MK.append([r[0],r[1],k])
-        async def cap(t):
-            return await g.evaluate("""t=>{let d=document.getElementById('kcap');if(!d){d=document.createElement('div');d.id='kcap';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:999;background:rgba(0,0,0,.75);color:#fff;font:700 34px Rubik,sans-serif;padding:10px 26px;border-radius:14px;pointer-events:none;white-space:nowrap';document.body.appendChild(d)}d.textContent=t;d.style.display=t?'block':'none';return [__realNow(),Date.now()]}""",t)
+        async def cap(t,zoom=False):   # zoom: el letrero dentro del acercamiento de la entrada (armar.py recorta 960×540 desde 780,190)
+            return await g.evaluate("""([t,z])=>{let d=document.getElementById('kcap');if(!d){d=document.createElement('div');d.id='kcap';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:999;background:rgba(0,0,0,.75);color:#fff;font:700 34px Rubik,sans-serif;padding:10px 26px;border-radius:14px;pointer-events:none;white-space:nowrap';document.body.appendChild(d)}d.textContent=t;d.style.display=t?'block':'none';d.style.left=z?'1260px':'50%';d.style.top=z?'200px':'14px';d.style.fontSize=z?'22px':'34px';return [__realNow(),Date.now()]}""",[t,zoom])
         P={}
         for n,t in [('Ana',0),('Caro',0),('Beto',None)]:
             c=await b.new_context(viewport={'width':390,'height':844},has_touch=True); pg=await c.new_page(); pg.on('pageerror',lambda e,n=n:errs.append(n+' '+str(e)))
@@ -59,13 +59,13 @@ async def main():
         M={}
         W=lambda ms: g.wait_for_timeout(int(ms/K))
         # ---- 1. la entrada con marco (en cámara lenta) y la ligera
-        M['a0']=await cap('Entrada de Lava (1.er lugar)'); await g.wait_for_timeout(1300)
+        M['a0']=await cap('Entrada de Lava (1.er lugar)',True); await g.wait_for_timeout(1300)
         await slow(K)
         await P['Beto'].click('#pteams [data-t="1"]')
         await until(g,'!!document.querySelector(".ent-full")',8000/K)
         await until(g,'!document.querySelector(".ent-l")',14000/K); await W(700)
         await slow(1)
-        await cap('Modo ligero (teles viejas): entrada'); await g.wait_for_timeout(900)
+        await cap('Modo ligero (teles viejas): entrada',True); await g.wait_for_timeout(900)
         await g.evaluate('(()=>{const li=[...document.querySelectorAll("#lteams li")].find(l=>l.textContent.includes("Beto"));ENT.fx("ce_kaiju",li,{lite:true,p:{n:"Beto"}})})()')
         await g.wait_for_timeout(2500)
         M['a1']=await cap('')
@@ -101,11 +101,12 @@ async def main():
         M['b1']=await cap('')
         # ---- 4. el final: Beto queda MVP y sale su aliento de lava (cámara lenta)
         await g.evaluate("localStorage.setItem('j-e2','1')"); await g.wait_for_timeout(2500)
-        await g.click('#ctl [data-a=end]')
-        await until(g,'__j.show.on',15000); M['c0']=await cap('Poder «MVP» de Lava: Aliento de lava'); await g.wait_for_timeout(300)
-        await slow(K); await until(g,'!!document.querySelector(".pw-lava")',12000/K); await W(5400); await slow(1)
-        await cap('Modo ligero: MVP'); await g.wait_for_timeout(600)
-        await g.evaluate("(()=>{const e=document.querySelector('#shw .fx-mvl');const c=e&&(e.closest('.sh-pl')||e.parentNode);if(e)e.classList.remove('fx-mvl');__j.fxp.lava.mv({el:c||e,t:1,lite:true})})()"); await g.wait_for_timeout(2500)
+        # (la cámara lenta empieza antes: si se pone a media animación, Chrome congela las que ya iban)
+        await slow(K); await g.click('#ctl [data-a=end]')
+        await until(g,'__j.show.on',15000/K); M['c0']=await cap('Poder «MVP» de Lava: Aliento de lava')
+        await until(g,'!!document.querySelector(".pw-lava")',12000/K); await W(5400); await slow(1)
+        await cap('Modo ligero: MVP'); await g.wait_for_timeout(150)   # (el final ya pasó a los momentos: sale sobre la foto de Beto)
+        await g.evaluate("(()=>{const e=document.querySelector('#shw .fx-mvl')||document.querySelector('#shw .sh-av');if(!e)return;e.classList.remove('fx-mvl');__j.fxp.lava.mv({el:e.closest('.sh-pl')||e.parentNode,t:1,lite:true})})()"); await g.wait_for_timeout(2500)
         M['c1']=await cap('')
         ksl=await g.evaluate('__ksl')
         json.dump({'T0':T0,'cal':cal,'M':M,'MK':MK,'K':K,'snd':ksl},open(OUT+'/tl.json','w'))

@@ -21,18 +21,21 @@ def kat(real):
     for m in MK:
         if m[0]<=real:k=m[2]
     return k
-segs=[];ranges=[('a0','a1'),('b0','b1'),('c0','c1')];vr=[]
-for a,b in ranges:
+# la entrada va con acercamiento a la columna de los Dorados (la sala completa se ve chiquita en 1920×1080)
+segs=[];ranges=[('a0','a1','crop=960:540:780:190,scale=1920:1080:flags=lanczos'),('b0','b1',''),('c0','c1','')];vr=[]
+for a,b,z in ranges:
     r0,r1=tl['M'][a][0],tl['M'][b][0];vr.append((tl['M'][a][1],tl['M'][b][1]))
     pts=sorted([r0,r1]+[m[0] for m in MK if r0<m[0]<r1])
-    for x,y in zip(pts,pts[1:]):segs.append((vt(x),vt(y),kat(x)))
-fl=[];
-for i,(a,b,k) in enumerate(segs):
-    fl.append(f'[0:v]trim=start={a:.3f}:end={b:.3f},setpts={k}*(PTS-STARTPTS),fps=30[s{i}]')
-fl.append(''.join(f'[s{i}]' for i in range(len(segs)))+f'concat=n={len(segs)}:v=1:a=0[v]')
-dur=sum((b-a)*k for a,b,k in segs)
-print('tramos',[(round(a,2),round(b,2),k) for a,b,k in segs],'dura',round(dur,2))
-subprocess.run(['ffmpeg','-v','error','-y','-i',web,'-filter_complex',';'.join(fl),'-map','[v]','-c:v','libx264','-preset','medium','-crf','21','-pix_fmt','yuv420p',V+'/video.mp4'],check=True)
+    for x,y in zip(pts,pts[1:]):segs.append((vt(x),vt(y),kat(x),z))
+dur=sum((b-a)*k for a,b,k,z in segs)
+print('tramos',[(round(a,2),round(b,2),k) for a,b,k,z in segs],'dura',round(dur,2))
+# cada tramo por separado y luego se pegan (todos juntos en un solo ffmpeg se acaba la memoria con grabaciones largas)
+L=[]
+for i,(a,b,k,z) in enumerate(segs):
+    f=f'{V}/seg{i:02d}.mp4';L.append(f)
+    subprocess.run(['ffmpeg','-v','error','-y','-i',web,'-vf',f'trim=start={a:.3f}:end={b:.3f},setpts={k}*(PTS-STARTPTS),'+(z+',' if z else '')+'fps=30','-an','-c:v','libx264','-preset','medium','-crf','21','-pix_fmt','yuv420p',f],check=True)
+open(V+'/segs.txt','w').write(''.join(f"file '{f}'\n" for f in L))
+subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',V+'/segs.txt','-c','copy',V+'/video.mp4'],check=True)
 # 3) los sonidos en el tiempo final
 EV=[];off=0
 for (v0,v1) in vr:

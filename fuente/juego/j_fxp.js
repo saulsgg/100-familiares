@@ -61,7 +61,7 @@ FXP.lava=(()=>{
       return{el,w,h,f,M,ov,dp:f.querySelector('feDisplacementMap'),ca:f.querySelector('[result=a]'),cb:f.querySelector('[result=b]'),co:f.querySelector('feComposite:not([result])'),P:[...ov.querySelectorAll('path')],dt:kR(0,140)}});
     const undo=fxUndo(()=>T.forEach(z=>{z.el.style.filter='';z.el.style.zIndex='';z.ov.remove();z.f.remove()}));
     /* los puntos: esperan a que la ficha ya esté ardiendo y vuelan con estela de fuego */
-    let chip=null,lp=null,landed=0;fxHoldFly(1350,el=>{chip=el;if(el)el.classList.add('fx-fire');kSnd('whoosh',0,.8)});
+    let chip=null,lp=null,landed=0;fxHoldFly(1350,el=>{chip=el;if(el)el.classList.add('fx-fire');kSnd('whoosh',0,.8)});fxHoldCinta(3600);
     E.d((x,tt,dt)=>{const a=tt-t0;if(a>END){undo();return false}
       const heat=sm(kC(a/650,0,1))*(1-sm(kC((a-2500)/1100,0,1))),chr=.8*sm(kC((a-2300)/500,0,1))*(1-sm(kC((a-3200)/1000,0,1))),
         melt=ezio(kC((a-450)/1500,0,1))*(1-ezio(kC((a-2350)/1150,0,1))),crk=kC((a-100)/600,0,1),cool=kC((a-2400)/1200,0,1),gone=kC((a-3500)/600,0,1),
@@ -94,10 +94,10 @@ FXP.lava=(()=>{
     const W=innerWidth,H=innerHeight,tgt=()=>{const r=fxRect(av);return[r.left+r.width/2,r.top+r.height/2,r.width]},T0=tgt(),fromL=T0[0]>W*.5,shk=[$('#shw')].filter(Boolean);
     /* de dónde entra: muy afuera de la orilla (arriba del lado contrario) y el punto donde cruza la orilla (ahí se carga) */
     const M0=[fromL?-W*.2:W*1.2,H*.06],ex=fromL?W*.012:W*.988,uu=(ex-M0[0])/(T0[0]-M0[0]),M=[ex,M0[1]+(T0[1]-M0[1])*uu];
-    const F=fxLay('pw-lava'),END=lite?2300:4700;setTimeout(()=>{fxDone(F);res()},END);
+    const F=fxLay('pw-lava fx-top'),END=lite?2300:4700;setTimeout(()=>{fxDone(F);res()},END);
     const glow=()=>{av.classList.add('fx-mvl');kA(pl,[{filter:'brightness(3) sepia(.8) saturate(3)',transform:'translate(0,0)'},{filter:'brightness(1.6) sepia(.4)',transform:'translate(-10px,6px)',offset:.15},{transform:'translate(8px,-5px)',offset:.3},{transform:'translate(-4px,3px)',offset:.45},{filter:'none',transform:'none'}],{duration:900,fill:'none'})};
     if(lite){kSnd('ignite',0,.8);setTimeout(()=>{if(!F.isConnected)return;kBeamLite(F,M0[0],M0[1],T0[0],T0[1],1300,H)},250);setTimeout(()=>{if(F.isConnected)glow()},520);return}
-    const E=kFx(F),t0=kNow(),vg=kP(F,`width:${W}px;height:${H}px;background:radial-gradient(ellipse at ${fromL?0:100}% 20%,rgba(30,6,4,.2),rgba(8,2,10,.72) 70%)`);F.insertBefore(vg,F.firstChild);
+    const E=kFx(F),t0=kNow(),vg=kP(F,`width:${W}px;height:${H}px;background:radial-gradient(circle at ${T0[0]|0}px ${T0[1]|0}px,rgba(8,2,10,0) ${T0[2]*.75|0}px,rgba(8,2,10,.45) ${T0[2]*1.6|0}px,rgba(8,2,10,.66) ${W*.55|0}px)`);F.insertBefore(vg,F.firstChild);
     kA(vg,[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.62},{opacity:0}],{duration:END});
     /* carga: brillo en la orilla que crece y partículas que se juntan ahí */
     kSnd('hum',0,1.25);

@@ -406,7 +406,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     otros dos antes del final, que los espera (máx. `PWMAX`). Se guarda en `G.st.pw` y `G.st.dfx` (remontada).
   - **Motor de efectos** (`fuente/juego/j_fx.js`, antes en `j_kai.js`): canvas de partículas `kFx`, temblor `kQuake`,
     sonidos sintetizados `KSND` (+ `FXSND` para los archivos del dueño), aliento `kBeam`, explosión `kBoom`, brasas
-    `kEmbers`, capas `fxLay`/`fxStop` (se quitan al saltar el final o empezar otra ronda), filtros SVG `fxFilt`,
+    `kEmbers`, capas `fxLay`/`fxStop` (encima del juego; con la clase `fx-top` encima del final `#shw`, como el MVP) (se quitan al saltar el final o empezar otra ronda), filtros SVG `fxFilt`,
     `fxHoldFly` (detiene los puntos que vuelan para que salgan cuando la ficha ya arde) y `fxLite()` (modo ligero o tele
     vieja `tvlow`). `__j.efx` para las pruebas (`__j.fx` es de la ruleta).
   - **Paquetes por set** (`fuente/juego/j_fxp.js`, un solo lugar): `FXP.<fx> = {st, mv, cl, pf, rm, ce, entMs, ent}`.
