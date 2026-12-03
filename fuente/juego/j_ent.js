@@ -1,6 +1,7 @@
 /* ===================== ENTRADAS EN LA SALA DE ESPERA (v75) =====================
    Cuando alguien llega a la sala (ya con equipo) y trae entrada (eq.ce), sale su entrada (los efectos: ENT en tienda.js).
-   - Común a épica y legendarias: todas a la vez. Míticas y de pantalla completa: en fila, por orden de llegada, una por una
+   - Común a épica y legendarias: todas a la vez. «Atemporal» (tier 4, el set del dueño): no hace fila; congela en gris a
+     las que se estén reproduciendo (se pausan y luego siguen en el mismo cuadro: reloj CK de ENT en tienda.js). Míticas y de pantalla completa: en fila, por orden de llegada, una por una
      con medio segundo entre cada una. Las que esperan brillan con «entrando…» (sin decir qué entrada traen) y, si hay más de
      2 esperando, van en versión corta (1.5 s). Al arrancar la partida se saltan las que falten (entSkip).
    - Solo en «la primera partida de la noche» (j-entr = {c: código de la sala, at, u: quiénes jugaron la última partida}):
@@ -26,13 +27,15 @@ function entScan(){if(!ENTQ||$('#lobby').hidden||$('#tab-eq').hidden||!NH.code||
   if(ch){d.at=Date.now();LSx.set('j-entd',d)}
   if(wait&&!ENTQ.meT)ENTQ.meT=setTimeout(()=>{ENTQ.meT=0;entScan()},700)}
 function entArrive(p,ce,t){const it={uid:p.uid,ce,t,short:false,gen:ENTQ.gen};
-  if(t<=1){entPlay(it);return}
+  /* las de tarjeta y «Atemporal» (el set del dueño: no hace fila, congela a las demás) salen luego luego */
+  if(t<=1||t===4){entPlay(it);return}
   ENTQ.q.push(it);ENTQ.st[p.uid]='wait';if(ENTQ.q.length>2)ENTQ.q.forEach(x=>x.short=true);drawLobby();entPump()}
 async function entPump(){if(ENTQ.busy)return;const it=ENTQ.q.shift();if(!it)return;ENTQ.busy=true;const g=ENTQ.gen;
   try{await entPlay(it)}catch(e){}
-  await new Promise(r=>setTimeout(r,500));if(g!==ENTQ.gen)return;ENTQ.busy=false;entPump()}
+  await (ENT.wait?ENT.wait(500):new Promise(r=>setTimeout(r,500)));if(g!==ENTQ.gen)return;   /* con el reloj de las entradas: si alguien congela el tiempo, también se espera */
+  ENTQ.busy=false;entPump()}
 async function entPlay(it){const p=NH.P.get(it.uid);if(!p||it.gen!==ENTQ.gen){delete ENTQ.st[it.uid];return}
-  ENTQ.st[it.uid]=it.t===3?'hide':'play';drawLobby();
+  ENTQ.st[it.uid]=it.t>=3?'hide':'play';drawLobby();
   const li=$(`#lteams li[data-uid="${CSS&&CSS.escape?CSS.escape(it.uid):it.uid}"]`),show=()=>{if(ENTQ.st[it.uid]==='hide'){ENTQ.st[it.uid]='play';drawLobby()}};
   if(li&&!$('#lobby').hidden){const ti=pTit(p);
     await ENT.fx(it.ce,li,{ms:it.short?1500:0,short:it.short,room:$('#lobby .j-lin'),snd:(n,v)=>sfr(n,v),reveal:show,

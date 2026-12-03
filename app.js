@@ -467,7 +467,7 @@ function chatPop(){if(!AC||MUTED)return;try{const t=AC.currentTime,o=AC.createOs
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(OUT);o.start(t);o.stop(t+.18)}catch(e){}}
 function chatAdd(m){if(m.id&&m.id!==CH.id)return;const box=$('#chatm'),d=document.createElement('div'),me=m.uid===P.uid;
   if(m.sys){d.className='sys';d.textContent=m.text}
-  else{d.className='bub'+(me?' me':'')+(typeof m.bu==='string'&&/^bu_[a-z]+$/.test(m.bu)?' bu-'+m.bu.slice(3):'');d.innerHTML=(me?'':`<i class="${auraCls(m.au==null?-1:m.au)}">${avSVG(AVM[m.av]?m.av:'ajolote')}</i>`)+`<p>${me?'':`<b>${esc(m.from)}</b>`}${esc(m.text)}</p>`;if(m.uid)delete CH.ty[m.uid];
+  else{d.className='bub'+(me?' me':'')+(typeof m.bu==='string'&&/^bu_[a-z]+$/.test(m.bu)?' bu-'+m.bu.slice(3)+(m.bu==='bu_creador'&&!RM()?' tic':''):'');d.innerHTML=(me?'':`<i class="${auraCls(m.au==null?-1:m.au)}">${avSVG(AVM[m.av]?m.av:'ajolote')}</i>`)+`<p>${me?'':`<b>${esc(m.from)}</b>`}${esc(m.text)}</p>`;if(m.uid)delete CH.ty[m.uid];
     CH.last=(me?'Tú':m.from)+': '+m.text;if($('#chat').classList.contains('min'))$('#chatsub').textContent=CH.last}
   box.appendChild(d);box.scrollTop=box.scrollHeight;if(!RM()&&!m.sys)d.animate([{opacity:0,transform:'translateY(10px) scale(.92)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.3,1.4,.5,1)'});
   if(!m.sys&&!me){vib(15);chatPop()}}
@@ -924,11 +924,11 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
   const OWN={},CUR={},LK={},txt=h=>String(h).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
   const chip=(g,v,lab,on,col)=>{if(v!==''&&v!==-1&&v!=='-1')(OWN[g]=OWN[g]||[]).push(String(v));if(on)CUR[g]=lab;return `<button type="button" class="prof-chip${on?' on':''}" data-g="${g}" data-v="${esc(String(v))}" aria-pressed="${on}"${col?` style="--rc:${col}"`:''}>${lab}</button>`};
   const mine=k=>SHOP.filter(x=>x.k===k&&own(k,x.id)).sort((a,b)=>b.r-a.r),sc=x=>RAR[x.r].c,camp=Object.values(PF.tp).includes(1);
-  const tit=chip('t','','Ninguno',!PF.eq.t)+(PF.cre?chip('t','tp_creador','👑 El Creador',PF.eq.t==='tp_creador','#ffd23f'):'')+(camp?chip('t','tp_campeon','👑 Campeón de temporada',PF.eq.t==='tp_campeon','#ffd23f'):'')+mine('ti').map(x=>chip('t',x.id,'🛒 '+esc(x.n),PF.eq.t===x.id,sc(x))).join('')+got.sort((a,b)=>lgKept(PF,b)-lgKept(PF,a)).map(k=>chip('t',k,esc(LGM[k].n),PF.eq.t===k,RAR[lgKept(PF,k)].c)).join('');
+  const tit=chip('t','','Ninguno',!PF.eq.t)+(PF.cre?chip('t','tp_creador','🕰️ Atemporal',PF.eq.t==='tp_creador','#ffd23f'):'')+(camp?chip('t','tp_campeon','👑 Campeón de temporada',PF.eq.t==='tp_campeon','#ffd23f'):'')+mine('ti').map(x=>chip('t',x.id,'🛒 '+esc(x.n),PF.eq.t===x.id,sc(x))).join('')+got.sort((a,b)=>lgKept(PF,b)-lgKept(PF,a)).map(k=>chip('t',k,esc(LGM[k].n),PF.eq.t===k,RAR[lgKept(PF,k)].c)).join('');
   const lgc=(g,pre)=>got.filter(k=>lgKept(PF,k)>=4&&LGAU[k]).sort((a,b)=>lgKept(PF,b)-lgKept(PF,a)).map(k=>chip(g,pre+k,`${LGAU[k].e} ${esc(LGM[k].n)}`,PF.eq[g]===pre+k,RAR[lgKept(PF,k)].c)).join('');
-  const aur=chip('a',-1,'Ninguna',PF.eq.a===-1)+got.filter(k=>lgKept(PF,k)>=4&&LGAU[k]).sort((a,b)=>lgKept(PF,b)-lgKept(PF,a)).map(k=>chip('a','lg_'+k,`<i class="prof-dot${auraCls('lg_'+k)}"></i>${LGAU[k].e} ${esc(LGM[k].n)}`,PF.eq.a==='lg_'+k,RAR[lgKept(PF,k)].c)).join('')+(PF.cre?chip('a','cr','<i class="prof-dot aura aus-creador"></i>Creador',PF.eq.a==='cr','#ffd23f'):'')+mine('au').map(x=>chip('a',x.id,`<i class="prof-dot${auraCls(x.id)}"></i>${esc(x.n.replace(/^Aura (de )?/,'').replace(/^./,c=>c.toUpperCase()))}`,PF.eq.a===x.id,sc(x))).join('')+RAR.map((R0,i)=>pfHasR(i)?chip('a',i,`<i class="prof-dot${auraCls(i)}"></i>${R0.n}`,PF.eq.a===i,R0.c):'').join('');
-  const hor=(PF.cre?chip('h','creador','👑 Del creador',PF.eq.h==='creador','#ffd23f'):'')+HORSES.map(h=>(h.lg?PF.ach[h.lg]:h.r<0||pfHasR(h.r))?chip('h',h.id,h.n,PF.eq.h===h.id,h.r>=0?RAR[h.r].c:''):'').join('')+mine('hz').map(x=>chip('h',x.id,esc(x.n),PF.eq.h===x.id,sc(x))).join('');
-  const wri=(PF.cre?chip('w','creador','👑 Del creador',PF.eq.w==='creador','#ffd23f'):'')+WRITES.map(w=>w.r<0||pfHasR(w.r)?chip('w',w.id,w.n,PF.eq.w===w.id,w.r>=0?RAR[w.r].c:''):'').join('')+lgc('w','lg')+mine('wr').map(x=>chip('w',x.id,esc(x.n),PF.eq.w===x.id,sc(x))).join('');
+  const aur=chip('a',-1,'Ninguna',PF.eq.a===-1)+got.filter(k=>lgKept(PF,k)>=4&&LGAU[k]).sort((a,b)=>lgKept(PF,b)-lgKept(PF,a)).map(k=>chip('a','lg_'+k,`<i class="prof-dot${auraCls('lg_'+k)}"></i>${LGAU[k].e} ${esc(LGM[k].n)}`,PF.eq.a==='lg_'+k,RAR[lgKept(PF,k)].c)).join('')+(PF.cre?chip('a','cr',`<i class="prof-dot${auraCls('cr')}"></i>🕰️ Atemporal`,PF.eq.a==='cr','#ffd23f'):'')+mine('au').map(x=>chip('a',x.id,`<i class="prof-dot${auraCls(x.id)}"></i>${esc(x.n.replace(/^Aura (de )?/,'').replace(/^./,c=>c.toUpperCase()))}`,PF.eq.a===x.id,sc(x))).join('')+RAR.map((R0,i)=>pfHasR(i)?chip('a',i,`<i class="prof-dot${auraCls(i)}"></i>${R0.n}`,PF.eq.a===i,R0.c):'').join('');
+  const hor=(PF.cre?chip('h','creador','🕰️ Atemporal',PF.eq.h==='creador','#ffd23f'):'')+HORSES.map(h=>(h.lg?PF.ach[h.lg]:h.r<0||pfHasR(h.r))?chip('h',h.id,h.n,PF.eq.h===h.id,h.r>=0?RAR[h.r].c:''):'').join('')+mine('hz').map(x=>chip('h',x.id,esc(x.n),PF.eq.h===x.id,sc(x))).join('');
+  const wri=(PF.cre?chip('w','creador','🕰️ Atemporal',PF.eq.w==='creador','#ffd23f'):'')+WRITES.map(w=>w.r<0||pfHasR(w.r)?chip('w',w.id,w.n,PF.eq.w===w.id,w.r>=0?RAR[w.r].c:''):'').join('')+lgc('w','lg')+mine('wr').map(x=>chip('w',x.id,esc(x.n),PF.eq.w===x.id,sc(x))).join('');
   const org=g=>{const t=cosOrigin(g,PF.eq[g],PF);return t?`<p class="prof-org">${esc(t)}</p>`:''};
   const pv=(k,id)=>{try{const s=k==='sk'?avJoin(P.av,id):k==='ac'?avJoin(P.av,'',id):k==='fo'?avJoin(P.av,'','',id):'';return s?`<i class="pv">${avSVG(s)}</i>`:''}catch(e){return''}};
   /* lo que te falta sale con candado y dice de dónde sale (tocarlo lo explica) */
@@ -954,10 +954,10 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
   $('#profeq').innerHTML=box('av','Animalito',1,ani,orgAv)+
     box('t','Título',0,tit+titLk,org('t')+'<em>🏅 Cada logro que sacas te da su título</em>')+
     box('a','Aura',0,aur+aurLk,org('a')+tpNote('au')+'<em>🏅 Los logros legendarios o mejores traen su propia aura</em>')+
-    grp('sk','sk','Piel de tu animalito','Normal')+grp('ac','ac','Accesorio','Ninguno')+grp('fo','fo','Fondo','Normal',['fo_creador','👑 Del creador'])+
+    grp('sk','sk','Piel de tu animalito','Normal')+grp('ac','ac','Accesorio','Ninguno')+grp('fo','fo','Fondo','Normal',['fo_creador','🕰️ Túnel del tiempo'])+
     box('h','Caballo de carrera',0,hor+horLk,org('h'))+
     box('w','Letras de tus respuestas',0,wri+wriLk,(PF.eq.w?`<div class="prof-wrp">${wrPrev(PF.eq.w)}</div>`:'')+org('w')+tpNote('wr'))+
-    grp('bu','bu','Burbuja del chat','Normal',['bu_creador','👑 Del creador'],lgc('bu','bu_lg'))+grp('ce','ce','Entrada en la sala de espera','Ninguna',['ce_creador','👑 Del creador']);
+    grp('bu','bu','Burbuja del chat','Normal',['bu_creador','🕰️ Atemporal'],lgc('bu','bu_lg'))+grp('ce','ce','Entrada en la sala de espera','Ninguna',['ce_creador','🕰️ Atemporal']);
   VOWN=OWN;vSlots(OWN,CUR);mdDraw();lgDraw();profExtra()}
 /* ===================== VESTIDOR (v75): «Lo que traes puesto» en casillas; al tocar una se abre solo esa categoría =====================
    El número rosa de cada casilla cuenta lo que tienes y todavía no has visto ahí (se guarda en este aparato: bt-vseen). */
@@ -1008,7 +1008,7 @@ function lgDraw(){const box=$('#proflg');if(!box)return;const got=Object.keys(PF
   if(near.length<4)LOGROS.filter(l=>!PF.ach[l.id]&&lgR(l.id)<6&&!near.includes(l)).sort((a,b)=>lgR(a.id)-lgR(b.id)).slice(0,4-near.length).forEach(l=>near.push(l));
   const grp=(i,f,open)=>{const L=LOGROS.filter(l=>lgR(l.id)===i&&f(l));if(!L.length)return'';const n=LOGROS.filter(l=>lgR(l.id)===i&&PF.ach[l.id]).length,t=LOGROS.filter(l=>lgR(l.id)===i).length;
     return `<details class="prof-rg" style="--rc:${RAR[i].c}"${open?' open':''}><summary><h4>${RAR[i].n} <span class="prof-rgn">${n} de ${t}</span></h4></summary>${L.map(row).join('')}</details>`};
-  const cre=PF.cre?'<div class="prof-rg prof-cre" style="--rc:#ffd23f"><h4>Creador</h4><div class="prof-lg ok"><span class="prof-li">👑</span><div><b class="tit-cre">El Creador</b><small>Hiciste este juego (con ayuda de Claude). Solo existe uno.</small></div></div></div>':'';
+  const cre=PF.cre?'<div class="prof-rg prof-cre" style="--rc:#ffd23f"><h4>Creador</h4><div class="prof-lg ok"><span class="prof-li">🕰️</span><div><b class="tit-atm">Atemporal</b><small>Hiciste este juego (con ayuda de Claude). Su set es único.</small></div></div></div>':'';
   box.innerHTML=LGF==='near'?`<p class="vsl-lab">Cerca de lograrlos <b>Toca uno para ver qué da</b></p><div class="lgc-near">${near.map(row).join('')||'<p class="prof-org">¡Ya tienes todos!</p>'}</div><p class="vsl-lab">Por rareza</p>`+cre+RAR.map((R0,i)=>grp(i,()=>true,false)).join('')
     :LGF==='no'?RAR.map((R0,i)=>grp(i,l=>!PF.ach[l.id],true)).join('')||'<p class="prof-org">¡Ya tienes todos! 🎉</p>'
     :LGF==='ok'?cre+(RAR.map((R0,i)=>grp(i,l=>!!PF.ach[l.id],true)).join('')||'<p class="prof-org">Todavía no tienes logros: ¡a jugar!</p>')
@@ -1196,7 +1196,7 @@ coinDraw();
     if(r.e==='bloqueado'){LS.set('cre-until',Date.now()+(r.s||60)*1000);toast('Muchos intentos. Espera un rato.');d.remove();return}
     if(!r.ok){const f=(LS.get('cre-fails',0)||0)+1;LS.set('cre-fails',f);if(f>=3){LS.set('cre-fails',0);LS.set('cre-until',Date.now()+60000);toast('Código incorrecto. Espera un minuto.')}else toast('Ese no es.');d.remove();return}LS.set('cre-fails',0);
     d.remove();if(admKeyFmt(r.t))LS.set('cre-t',r.t);PF.cre=1;Object.assign(PF.eq,{t:'tp_creador',a:'cr',w:'creador',h:'creador',fo:'fo_creador',bu:'bu_creador',ce:'ce_creador'});PF.eq=eqClean(PF.eq);pfSave();profDraw();try{drawMe()}catch(e){}if(MODE==='play')meSend();
-    UNQ.push({id:'cre',r:6,ic:'👑',lab:'¡Solo para el creador!',n:'El Creador',d:'Hiciste este juego (con ayuda de Claude)',x:'Título, aura, letras, caballo, fondo, burbuja y entrada del creador'});unlNext();later(400,()=>celebFx('ce_creador',$('#profav')))};
+    UNQ.push({id:'cre',r:6,ic:'🕰️',lab:'¡Solo para el creador!',n:'Set «Atemporal»',d:'Hiciste este juego (con ayuda de Claude)',x:'Título, aura de reloj de bolsillo, letras, caballo, túnel del tiempo, burbuja y entrada'});unlNext();later(400,()=>celebFx('ce_creador',$('#profav')))};
   $('#creok').addEventListener('click',go);$('#crepin').addEventListener('keydown',e=>{if(e.key==='Enter')go()})})}
 window.__shop={PF,coinAdd,shopDraw,bkMake,bkRead,COIN};
 /* ===================== cambiar tu nombre desde el perfil ===================== */

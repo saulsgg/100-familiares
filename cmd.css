@@ -202,25 +202,45 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .celeb-p b.pod{position:relative;width:clamp(44px,7vw,84px);border-radius:10px 10px 2px 2px;background:linear-gradient(rgba(255,255,255,.35),rgba(0,0,0,.25)),var(--pc,#ffd23f);box-shadow:inset 0 3px 0 rgba(255,255,255,.6),0 6px 18px rgba(0,0,0,.35)}
 .celeb-p b.pod i{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-style:normal;font-size:clamp(30px,4.5vw,56px);line-height:1.1}
 .celeb-p.big{font-size:clamp(36px,5vw,64px)}.celeb-p.huge{font-size:clamp(90px,14vw,200px)}.celeb-p.star{font-size:clamp(16px,2vw,26px)}
-/* ===================== EL CREADOR ===================== */
-.aus-creador{position:relative;isolation:isolate;box-shadow:0 0 0 3px #fff6c8,0 0 20px #ffd23f,0 0 38px rgba(255,92,225,.55);animation:creGlow 2.4s ease-in-out infinite}
-.aus-creador::before{content:'';position:absolute;inset:-6px;z-index:-1;border-radius:50%;background:conic-gradient(#ffd23f,#ff5c9a,#8b5cf6,#3fe0cc,#ffd23f);animation:creSpin 3s linear infinite}
-.aus-creador::after{content:'👑';position:absolute;left:50%;top:-12px;transform:translateX(-50%) rotate(-8deg);font-size:15px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));pointer-events:none}
-@keyframes creSpin{to{transform:rotate(360deg)}}
-@keyframes creGlow{50%{box-shadow:0 0 0 3px #fff,0 0 28px #ffd23f,0 0 50px rgba(63,224,204,.55)}}
-.tit-cre{display:inline-block;background:linear-gradient(90deg,#ffd23f,#fff6c8,#ff5c9a,#8b5cf6,#3fe0cc,#ffd23f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:titCre 3.5s linear infinite;filter:drop-shadow(0 0 6px rgba(255,210,63,.45))}
-@keyframes titCre{to{background-position:300% 0}}
-.j-say.w-creador #saytx .l2-c,.wrp.w-creador .l2-c{color:#ffe27a;text-shadow:0 0 6px #fff6c8,0 0 16px #ffd23f,0 3px 0 #8a5a00;animation:wrCre 2.2s ease-in-out infinite}
-.j-say.w-creador #saytx .l2-c:nth-child(3n+2),.wrp.w-creador .l2-c:nth-child(3n+2){animation-delay:-.7s}
-.j-say.w-creador #saytx .l2-c:nth-child(3n),.wrp.w-creador .l2-c:nth-child(3n){animation-delay:-1.4s}
-@keyframes wrCre{0%,100%{color:#ffe27a;transform:translateY(0)}33%{color:#ff9bd1;transform:translateY(-3px)}66%{color:#8ff3e4}}
-.chat-m .bub.bu-creador p,.shop-bu.bu-creador p{background:linear-gradient(135deg,#1a1033,#2a1060);color:#fff6c8;box-shadow:inset 0 0 0 2px #ffd23f,0 0 14px rgba(255,210,63,.5)}
-.chat-m .bub.bu-creador p::before,.shop-bu.bu-creador p::before{content:'👑 '}
-.chat-m .bub.bu-creador p b{color:#ffd23f}
-.cre-tx{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:400 clamp(34px,8vw,110px) var(--disp,sans-serif);color:#ffe27a;text-shadow:0 4px 0 #8a5a00,0 0 30px #ffd23f,0 0 60px #ff5ce1;white-space:nowrap;animation:creTx 2.5s cubic-bezier(.2,.8,.3,1) forwards}
-@keyframes creTx{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
-.hz-creador{filter:drop-shadow(0 0 5px #ffd23f) drop-shadow(0 0 10px rgba(255,92,225,.5))}
-.lite .aus-creador,.lite .aus-creador::before,.lite .tit-cre,.lite .wrp .l2-c{animation:none}
+/* ===================== «ATEMPORAL» (el set del creador del juego, v80) =====================
+   El aura es la de auras.js (reloj de bolsillo; va en .aus-creador). Título dorado que brilla y deja un eco; burbuja
+   antigua con filo de oro doble y un relojito cuya manecilla hace tic cada segundo (al mandar, se rebobina una vuelta);
+   letras de luz (wrAtmIn en logros.js las hace aparecer rebobinando); caballo azul de medianoche con dos ecos. */
+.tit-atm{display:inline-block;background:linear-gradient(100deg,#d9a441 0%,#ffe6a0 35%,#fff8e0 50%,#ffe6a0 65%,#d9a441 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;
+  animation:titAtmG 4.5s ease-in-out infinite,titAtmE 7s ease-in-out infinite;filter:drop-shadow(0 0 0 rgba(233,196,106,0)) drop-shadow(0 0 3px rgba(233,196,106,.5))}
+@keyframes titAtmG{0%,20%{background-position:100% 0}60%,100%{background-position:0 0}}
+@keyframes titAtmE{0%,80%,100%{filter:drop-shadow(0 0 0 rgba(233,196,106,0)) drop-shadow(0 0 3px rgba(233,196,106,.5))}84%{filter:drop-shadow(.5em 0 0 rgba(233,196,106,.4)) drop-shadow(0 0 3px rgba(233,196,106,.5))}91%{filter:drop-shadow(0 0 0 rgba(233,196,106,0)) drop-shadow(0 0 8px rgba(255,236,180,1))}}
+.chat-m .bub.bu-creador p,.shop-bu.bu-creador p{position:relative;background:linear-gradient(160deg,#2c1f35,#1a1222)!important;color:#f6ecd4!important;padding-right:34px!important;
+  box-shadow:inset 0 0 0 1.5px #d9b45a,inset 0 0 0 3.5px #1d1426,inset 0 0 0 4.5px rgba(217,180,90,.45),0 2px 10px rgba(0,0,0,.4)!important}
+.chat-m .bub.bu-creador p b,.shop-bu.bu-creador p b{color:#e9c46a!important}
+.chat-m .bub.bu-creador p::before,.shop-bu.bu-creador p::before{content:'';position:absolute;right:8px;top:6px;width:18px;height:20px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -2.5 20 22.5'><rect x='8.5' y='-2.5' width='3' height='2.2' rx='.6' fill='%23e9c46a'/><circle cx='10' cy='10' r='8.6' fill='%23140e1c' stroke='%23e9c46a' stroke-width='1.6'/><path d='M10 3.2v1.8M16.8 10H15M10 16.8V15M3.2 10H5' stroke='%23e9c46a' stroke-width='1.2'/><circle cx='10' cy='10' r='1.3' fill='%23e9c46a'/></svg>") center/100% 100% no-repeat}
+.chat-m .bub.bu-creador p::after,.shop-bu.bu-creador p::after{content:'';position:absolute;right:16.25px;top:10.6px;width:1.5px;height:6.5px;background:#f2d27a;border-radius:1px;transform-origin:50% 100%;animation:buAtm 60s steps(60) infinite}
+@keyframes buAtm{to{transform:rotate(360deg)}}
+.chat-m .bub.bu-creador.tic p::after{animation:buAtmT .62s cubic-bezier(.55,0,.35,1),buAtm 60s steps(60) .62s infinite}
+@keyframes buAtmT{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+.chat-m .bub.bu-creador.tic p{animation:buTic .45s .62s}
+@keyframes buTic{0%{transform:scale(1);filter:brightness(1)}14%{transform:scale(1.05);filter:brightness(1.4)}30%{transform:scale(.99)}45%,100%{transform:scale(1);filter:brightness(1)}}
+.j-say.w-creador #saytx .l2-c,.wrp.w-creador .l2-c{color:#effdff;text-shadow:0 0 5px rgba(143,246,255,.9),0 0 14px rgba(67,214,239,.55);animation:wrAtm 4.5s ease-in-out infinite}
+.j-say.w-creador #saytx .l2-c:nth-child(4n+2),.wrp.w-creador .l2-c:nth-child(4n+2){animation-delay:.12s}.j-say.w-creador #saytx .l2-c:nth-child(4n+3),.wrp.w-creador .l2-c:nth-child(4n+3){animation-delay:.24s}.j-say.w-creador #saytx .l2-c:nth-child(4n),.wrp.w-creador .l2-c:nth-child(4n){animation-delay:.36s}
+@keyframes wrAtm{0%,84%,100%{color:#effdff}90%{color:#fff;text-shadow:0 0 8px #fff,0 0 20px rgba(143,246,255,.95)}}
+.hr-h.hz-creador .hr-mane,.hr-h.hz-creador .hr-tail{filter:drop-shadow(0 0 3px rgba(143,246,255,.9))}
+.hr-h.hz-creador{filter:drop-shadow(0 0 4px rgba(143,246,255,.55))}
+.hr-echo{position:absolute;left:0;bottom:0;width:var(--hw);height:100%;pointer-events:none;color:#bff8ff;opacity:0;transition:opacity .3s}
+.hr-echo.e1{--o:.6}.hr-echo.e2{--o:.34}.hr-echo svg{filter:drop-shadow(0 0 5px #8ff6ff)}
+.hr.run .hr-lane:not(.fin) .hr-echo{opacity:var(--o)}
+.hr.run .hr-lane:not(.fin) .hr-echo.e1{animation:hrEc1 2s cubic-bezier(.3,0,.2,1) infinite}
+.hr.run .hr-lane:not(.fin) .hr-echo.e2{animation:hrEc2 2s cubic-bezier(.3,0,.2,1) infinite}
+@keyframes hrEc1{0%{transform:translateX(0)}80%{transform:translateX(-34%)}88%{transform:translateX(-36%)}96%,100%{transform:translateX(0)}}
+@keyframes hrEc2{0%{transform:translateX(0)}80%{transform:translateX(-70%)}88%{transform:translateX(-74%)}96%,100%{transform:translateX(0)}}
+.hr.run .hr-lane:not(.fin) .hr-h.hz-creador{animation:hrBob .36s linear infinite,hrAtmF 2s linear infinite}
+@keyframes hrAtmF{0%,94%{filter:drop-shadow(0 0 4px rgba(143,246,255,.55))}97%{filter:drop-shadow(0 0 10px #e9fdff) brightness(1.35)}100%{filter:drop-shadow(0 0 4px rgba(143,246,255,.55))}}
+.hr.run .hr-lane:not(.fin) .hr-echo.e1 .hr-f.f1{animation-delay:-.27s}.hr.run .hr-lane:not(.fin) .hr-echo.e1 .hr-f.f2{animation-delay:-.18s}
+.hr.run .hr-lane:not(.fin) .hr-echo.e1 .hr-f.f3{animation-delay:-.09s}.hr.run .hr-lane:not(.fin) .hr-echo.e1 .hr-f.f4{animation-delay:0s}
+.hr.run .hr-lane:not(.fin) .hr-echo.e2 .hr-f.f1{animation-delay:-.18s}.hr.run .hr-lane:not(.fin) .hr-echo.e2 .hr-f.f2{animation-delay:-.09s}
+.hr.run .hr-lane:not(.fin) .hr-echo.e2 .hr-f.f3{animation-delay:0s}.hr.run .hr-lane:not(.fin) .hr-echo.e2 .hr-f.f4{animation-delay:-.27s}
+.hr.run .hr-lane:not(.fin) .hr-echo .hr-h{animation:none}
+.lite .hr-echo{display:none}
+.lite .tit-atm,.lite .chat-m .bub.bu-creador p::after,.lite .chat-m .bub.bu-creador.tic p,.lite .wrp .l2-c{animation:none}
 
 /* ===== más letras, burbujas y auras de la tiendita (v45) ===== */
 .j-say.w-chicle #saytx .l2-c,.wrp.w-chicle .l2-c{color:#ff9be0;text-shadow:0 2px 0 #c2189b,0 0 10px #ffb3ec;animation:wrChi 1.4s ease-in-out infinite}@keyframes wrChi{50%{color:#ffd0f2;text-shadow:0 3px 0 #c2189b,0 0 16px #ff8ad8}}.j-say.w-chicle #saytx .l2-c:nth-child(3n+2),.wrp.w-chicle .l2-c:nth-child(3n+2){animation-delay:-0.47s}.j-say.w-chicle #saytx .l2-c:nth-child(3n),.wrp.w-chicle .l2-c:nth-child(3n){animation-delay:-0.93s}
@@ -273,6 +293,13 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .lite .aus-kaiju,.lite .aus-kaiju::before,.lite .aus-kaiju::after,.lite .j-say.w-kaiju #saytx .l2-c,.lite .wrp.w-kaiju .l2-c{animation:none}
 /* ===== entradas (v75; efectos: ENT en tienda.js) ===== */
 .ent-l{position:fixed;pointer-events:none;z-index:96}
+/* «Atemporal» congela todo (ENT en tienda.js): las animaciones de CSS se pausan y las auras se quedan quietas; lo suyo
+   (.ent-a) sigue andando. En chiquito el aura va sin emoji (como en auras.js). */
+.ent-frz *,.ent-frz *::before,.ent-frz *::after{animation-play-state:paused!important}
+.ent-frz .ent-a,.ent-frz .ent-a *,.ent-frz .ent-a *::before,.ent-frz .ent-a *::after{animation-play-state:running!important}
+.ent-frz .aura.auv::before{background-image:var(--auBs)!important}.ent-frz .aura.auv::after{background-image:var(--auE),var(--auFs)!important}
+.ent-frz .j-pav.auv::after,.ent-frz .hi-av.auv::after,.ent-frz .j-sayav.auv::after,.ent-frz .tk>i.auv::after,.ent-frz .me-av.auv::after{background-image:var(--auFs)!important}
+.ent-frz .ent-a .aura.auv::before{background-image:var(--auB)!important}.ent-frz .ent-a .aura.auv::after{background-image:var(--auF)!important}
 .ent-c{overflow:hidden}.ent-c.out{overflow:visible}
 .ent-room,.ent-full{left:0;top:0;width:100%;height:100%;overflow:hidden}.ent-full{z-index:97}
 .ent-p{position:absolute;left:0;top:0;display:block;font-style:normal;line-height:1;will-change:transform,opacity}

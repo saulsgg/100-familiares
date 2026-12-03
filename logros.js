@@ -126,7 +126,7 @@ const rarCensus=p=>({a:Object.keys(p&&p.ach||{}).filter(k=>LGM[k]),g:+(p&&p.c&&p
 const HORSES=[{id:'',n:'Normal',r:-1},{id:'fuego',n:'Caballo de fuego',r:4},{id:'uni',n:'Unicornio arcoíris',r:5},{id:'fant',n:'Caballo fantasma',r:6},{id:'helios',n:'Daitaku Helios',r:-1,lg:'helios'},{id:'pinto',n:'Pinto',r:-1,lg:'jinete'},{id:'corona',n:'Corona de oro',r:-1,lg:'bicampeon'}];
 const WRITES=[{id:'',n:'Normales',r:-1},{id:'oro',n:'Letras de oro',r:5},{id:'rayo',n:'Letras de rayo',r:6}];
 /* títulos que no salen de logros: el de campeón de temporada (lo da la pantalla) y los de la tienda */
-const TPTIT={tp_campeon:{n:'Campeón de temporada',r:5,c:' tit-camp'},tp_creador:{n:'El Creador',r:6,c:' tit-cre'}};
+const TPTIT={tp_campeon:{n:'Campeón de temporada',r:5,c:' tit-camp'},tp_creador:{n:'Atemporal',r:6,c:' tit-atm'}};
 /* cosas del creador del juego: solo se activan en su perfil con su código */
 const CRE={a:'cr',w:'creador',h:'creador',fo:'fo_creador',bu:'bu_creador',ce:'ce_creador'};
 const shopIt=(k,id)=>{try{return shopGet(k,id)}catch(e){return null}};
@@ -136,7 +136,7 @@ const lgAu=a=>typeof a==='string'&&a.slice(0,3)==='lg_'&&LGM[a.slice(3)]&&LGM[a.
 const lgW=w=>typeof w==='string'&&/^lg[a-z]+$/.test(w)&&lgAu('lg_'+w.slice(2)),lgB=b=>typeof b==='string'&&/^bu_lg[a-z]+$/.test(b)&&lgAu('lg_'+b.slice(5));
 /* «auv»: las auras que ya tienen su dibujo nuevo (auras.js las arma y deja la lista en window.AUV) */
 const auvC=k=>{try{return window.AUV&&window.AUV[k]?' auv':''}catch(e){return''}};
-const auraCls=a=>typeof a==='string'?(a===CRE.a?' aura aus-creador':lgAu(a)?' aura aul-'+a.slice(3)+auvC(a.slice(3)):shopIt('au',a)?' aura aus-'+a.slice(3):''):a>=0&&a<RAR.length?' aura aura-'+RAR[a].k+auvC(RAR[a].k):'';
+const auraCls=a=>typeof a==='string'?(a===CRE.a?' aura aus-creador'+auvC('creador'):lgAu(a)?' aura aul-'+a.slice(3)+auvC(a.slice(3)):shopIt('au',a)?' aura aus-'+a.slice(3):''):a>=0&&a<RAR.length?' aura aura-'+RAR[a].k+auvC(RAR[a].k):'';
 /* lo que un jugador trae puesto, ya revisado (para que nadie mande cosas raras) */
 function eqClean(e){e=e&&typeof e==='object'?e:{};const S=(k,v)=>typeof v==='string'&&shopIt(k,v)?v:'';
   return{t:LGM[e.t]||TPTIT[e.t]||S('ti',e.t)?e.t:'',a:Number.isInteger(e.a)&&e.a>=0&&e.a<RAR.length?e.a:S('au',e.a)||(e.a===CRE.a||lgAu(e.a)?e.a:-1),h:HORSES.some(x=>x.id===e.h)?e.h:S('hz',e.h)||(e.h===CRE.h?CRE.h:''),w:WRITES.some(x=>x.id===e.w)?e.w:S('wr',e.w)||(e.w===CRE.w||lgW(e.w)?e.w:''),
@@ -227,7 +227,7 @@ function nmCheck(s){s=String(s||'').replace(/\s+/g,' ').trim();if(s.length<2)ret
 /* colores de cada aura: la carrera de caballos los usa para la estela */
 const AUCOL={au_menta:['#3fe0cc','#c8fbeb'],au_neon:['#ff2bd6','#00e5ff'],au_hielo:['#bfe9ff','#7fd4ff'],au_corazon:['#ff5c9a','#ffc2d9'],au_galaxia:['#6a3cff','#c9a8ff'],au_oro:['#ffd23f','#ffb020'],
   au_fantasma:['#dce6ff','#9fb2ff'],au_prisma:['#ff5ce1','#3fe0cc'],au_sol:['#ffb020','#ff8a00'],au_selva:['#22c55e','#5fe06a'],au_fuego:['#ff5a00','#ffb020'],au_tormenta:['#6a3cff','#ffffff'],au_oceano:['#1e9bff','#3fd0ff'],au_sombra:['#5b3c88','#2a1f3d'],au_kaiju:['#ff6b1a','#a855f7']};
-function auraCol(a){try{if(typeof a==='string'){if(a===CRE.a)return['#ffd23f','#ff5ce1'];if(a.slice(0,3)==='lg_'&&LGAU[a.slice(3)])return LGAU[a.slice(3)].c;return AUCOL[a]||null}
+function auraCol(a){try{if(typeof a==='string'){if(a===CRE.a)return['#e9c46a','#fff0b8'];if(a.slice(0,3)==='lg_'&&LGAU[a.slice(3)])return LGAU[a.slice(3)].c;return AUCOL[a]||null}
   if(a>=0&&a<RAR.length)return[RAR[a].c,'#ffffff']}catch(e){}return null}
 
 /* ===================== DE DÓNDE SALE CADA COSMÉTICO =====================
@@ -238,7 +238,7 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
   const lg=id=>{const l=LGM[id];return l?`🏅 Logro «${l.n}» (${RN(lgR(id))}): ${l.d}`:''};
   const tier=r=>{const mine=p&&p.ach?Object.keys(p.ach).filter(k=>LGM[k]&&lgKept(p,k)===r).map(k=>'«'+LGM[k].n+'»'):[];
     return `🏅 Premio por tener un logro ${RN(r).toLowerCase()}`+(mine.length?` (tú: ${mine.slice(0,3).join(', ')}${mine.length>3?'…':''})`:` (cualquiera de los ${['comunes','poco comunes','raros','épicos','legendarios','míticos','secretos'][r]})`)};
-  if(v==='cr'||v==='creador'||v==='tp_creador'||/^(fo|bu|ce)_creador$/.test(v))return'👑 Solo para el creador del juego';
+  if(v==='cr'||v==='creador'||v==='tp_creador'||/^(fo|bu|ce)_creador$/.test(v))return'🕰️ Set «Atemporal»: solo para el creador del juego';
   if(v==='tp_campeon')return'👑 Premio de temporada: quedar en 1er lugar del mes';
   if(g==='t'&&LGM[v])return lg(v);
   if(g==='a'){if(typeof v==='number')return tier(v);if(/^lg_/.test(v)&&LGM[v.slice(3)])return lg(v.slice(3)).replace('🏅 Logro','🏅 Aura propia del logro')}
@@ -272,7 +272,7 @@ const WRIN={
   glitch:{k:[{opacity:0,transform:'translate(9px,0) skewX(35deg)'},{opacity:1,transform:'translate(-7px,2px) skewX(0deg)',offset:.22},{transform:'translate(5px,-2px) skewX(-25deg)',offset:.45},{opacity:.25,transform:'translate(-3px,0) skewX(0deg)',offset:.6},{opacity:1,transform:'translate(2px,1px) skewX(0deg)',offset:.8},{opacity:1,transform:'translate(0,0) skewX(0deg)'}],d:420,s:45,o:'rnd',e:'linear'},
   holo:{k:[{opacity:0,transform:'scaleY(0)',filter:'hue-rotate(0deg) brightness(2.2)'},{opacity:.65,transform:'scaleY(1.25)',filter:'hue-rotate(180deg) brightness(1.6)',offset:.5},{opacity:.4,transform:'scaleY(1.1)',offset:.65},{opacity:1,transform:'scaleY(1)',filter:'hue-rotate(360deg) brightness(1)'}],d:640,s:40,or:'50% 100%',e:'ease-out'},
   kaiju:{k:[{opacity:0,transform:'translateY(-180%) scale(1.4,1.4)'},{opacity:1,transform:'translateY(6%) scale(1.25,.7)',offset:.55},{transform:'translateY(-4%) scale(.92,1.1)',offset:.75},{opacity:1,transform:'translateY(0) scale(1,1)'}],d:440,s:75,e:'ease-in',sh:1},
-  creador:{k:[{opacity:0,transform:'translateY(-160%) rotate(-360deg) scale(.4)'},{opacity:1,transform:'translateY(12%) rotate(0deg) scale(1.18)',offset:.7},{opacity:1,transform:'translateY(0) rotate(0deg) scale(1)'}],d:720,s:70},
+  creador:{f:(b,snd)=>wrAtmIn(b,snd)},   /* «Atemporal»: aparecen rebobinando (wrAtmIn, abajo) */
   /* letras propias de los logros legendarios, míticos y secretos */
   lgrayo:{k:[{opacity:0,transform:'scale(1.8)',filter:'brightness(4)'},{opacity:1,transform:'scale(1)',filter:'brightness(2.5)',offset:.15},{opacity:.2,offset:.3},{opacity:1,filter:'brightness(1.5)',offset:.45},{transform:'translateX(2px)',offset:.6},{transform:'translateX(-2px)',offset:.75},{opacity:1,transform:'translateX(0)',filter:'brightness(1)'}],d:420,s:28,e:'linear'},
   lgguante:{k:[{opacity:0,transform:'translateX(140%)'},{opacity:.6,transform:'translateX(-8%)',offset:.75},{opacity:1,transform:'translateX(0)'}],d:520,s:50,o:'rev',e:'ease-out'},
@@ -301,7 +301,22 @@ const WRIN={
   lgluz:{k:[{opacity:0,transform:'scale(.15)',filter:'blur(8px) brightness(5)'},{opacity:1,transform:'scale(1.05)',filter:'blur(0px) brightness(2)',offset:.5},{opacity:1,transform:'scale(1)',filter:'blur(0px) brightness(1)'}],d:260,s:18,e:'ease-out'}};
 const wrLite=()=>{try{return document.documentElement.classList.contains('lite')}catch(e){return false}};
 /* anima las letras que ya están en box con la entrada de su estilo; regresa cuándo termina (ms) o 0 si no hay entrada */
-function wrIn(box,w,snd){const a=WRIN[w];if(!a||!box||wrLite())return 0;let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
+/* LETRAS «Atemporal»: aparecen rebobinando, al revés (la última primero): cada letra regresa volando de espaldas, con sus
+   ecos, se voltea al llegar y se clava (ahí suena el tic de cada letra); al final pasa una luz por toda la palabra. */
+function wrAtmIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
+  const R=(a,b)=>a+Math.random()*(b-a),fx=v=>+(+v).toFixed(2),RD=Math.PI/180,st=Math.min(70,n>1?1500/(n-1):70),d=950;let end=0;
+  cs.forEach((el,i)=>{const dl=Math.round((n-1-i)*st),a=R(0,Math.PI*2),dist=R(2.4,3.8),ox=Math.cos(a)*dist,oy=Math.sin(a)*dist*.75,cv=R(.35,.6)*(Math.random()<.5?-1:1),r0=R(140,260)*(Math.random()<.5?-1:1);
+    const P=[[ox,oy,r0,-1,1.25],[ox*.5-oy*cv,oy*.5+ox*cv,r0*.45,-1,1.12],[ox*.1,oy*.1,r0*.08,-1,1.06],[0,0,0,1,1.18],[0,0,0,1,1]];
+    /* los ecos van hacia donde venía la letra (en sus propias medidas, porque va volteada y girada) */
+    const echo=(x,y,r,s,o)=>{if(o<=0)return '0 0 5px rgba(143,246,255,.9),0 0 14px rgba(67,214,239,.55)';const t=-r*RD,lx=(x*Math.cos(t)-y*Math.sin(t))*s,ly=x*Math.sin(t)+y*Math.cos(t),k=.32;
+      return `${fx(lx*k)}em ${fx(ly*k)}em 0 rgba(143,246,255,${o}),${fx(lx*k*2)}em ${fx(ly*k*2)}em 0 rgba(143,246,255,${fx(o/2)}),0 0 5px rgba(143,246,255,.9)`};
+    const O=[0,.85,1,1,1],E=[.5,.45,.25,0,0],B=[1.9,1.6,1.4,2.3,1],OF=[0,.38,.68,.82,1];
+    const kf=P.map(([x,y,r,s,sc],j)=>({opacity:O[j],transform:`translate(${fx(x)}em,${fx(y)}em) rotate(${fx(r)}deg) scaleX(${s}) scale(${sc})`,textShadow:echo(x,y,r,s,E[j]),filter:`brightness(${B[j]})`,offset:OF[j],
+      easing:j<2?'cubic-bezier(.55,0,.85,.45)':j===2?'cubic-bezier(.4,0,.6,1)':'ease-out'}));
+    try{el.animate(kf,{duration:d,delay:dl,fill:'backwards'})}catch(e){}if(snd)setTimeout(snd,dl+d*.82);end=Math.max(end,dl+d)});
+  cs.forEach((el,i)=>{try{el.animate([{filter:'brightness(1)'},{filter:'brightness(2.4)',textShadow:'0 0 8px #fff,0 0 22px rgba(143,246,255,1)',offset:.35},{filter:'brightness(1)'}],{duration:340,delay:end+60+i*45})}catch(e){}});
+  return end+60+n*45+340}
+function wrIn(box,w,snd){const a=WRIN[w];if(!a||!box||wrLite())return 0;if(a.f){let r=0;try{r=a.f(box,snd)||0}catch(e){}box.setAttribute('data-win',w);return r}let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
   const st=Math.min(a.s,n>1?1500/(n-1):a.s);let ord=cs.map((_,i)=>i);
   if(a.o==='rnd')for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t}else if(a.o==='rev')ord=ord.reverse();else if(a.o==='pair')ord=ord.map(i=>i>>1);
   let end=0;cs.forEach((el,i)=>{const dl=Math.round(ord[i]*st);if(a.or)el.style.transformOrigin=a.or;try{el.animate(typeof a.k==='function'?a.k(i):a.k,{duration:a.d,delay:dl,easing:a.e||'cubic-bezier(.3,1.3,.5,1)',fill:'backwards'})}catch(e){}
