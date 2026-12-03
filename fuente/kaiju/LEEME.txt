@@ -44,6 +44,26 @@ referencia que hace el dueño en Gemini, se calca a vector y se lleva al estilo 
                                      KAI para fuente/juego/j_kai.js (copiarla ahí)
    python3 ../juego/build.py         y las pruebas (tani, tent, ttpm, tcos, taura)
 
+6. LA PARTE QUE ASOMA (regla del dueño, dic 2026): en la tele NUNCA el kaiju completo caminando (se ve artificial).
+   Cada momento va con sus efectos característicos y solo una parte asomando (cabeza, garra, cola, alas o sombra), como
+   en las películas de monstruos. El kaiju completo solo va en su icono, con animación suave.
+   - ref/<nombre>_partes.webp: de qué parte es cada pixel de las imágenes de la tele (gris = 30 × número de la parte en
+     PARTS de kcfg.py). Se hace una vez, pintando las partes sobre el dibujo.
+   - En kcfg.py, PEEK: qué parte asoma y en cuál se apoya, la bisagra (quijada), los dientes, la boca por dentro, los
+     ojos, de dónde se encienden los cristales y cómo se desvanece el cuello (coordenadas del svg).
+   - python3 asoma.py kj=<nombre>   recorta las piezas (img/kaiju/<nombre>_h_*.webp), imprime la línea hd: de KAI y
+     escribe <nombre>_icon_jaw.json (con eso put_icon.py le pone al icono la boca que se abre al rugir).
+   - En fuente/juego/j_kai.js, kHead() dibuja esa parte en un canvas con su esqueleto chiquito (cuello, cabeza que sube
+     y baja, quijada que abre y deja ver la boca por dentro, cristales que se encienden, silueta con los ojos prendidos).
+     Para otra parte (garra, cola, alas) se copia kHead y se cambian sus piezas y bisagras.
+   Método para cada kaiju nuevo (lo pidió el dueño): él genera la imagen en Gemini adjuntando la de Lava como
+   referencia de estilo → pasos 1 a 4 (calcar y llevar al estilo) → paso 6 solo con la parte que va a asomar → sus
+   efectos (los de Lava están en j_kai.js: pisotones, aliento, brasas, grieta, ondas…). Nunca el modelo completo caminando.
+   Cálculo de lo que cuesta (con lo que ya está hecho para Lava): un kaiju con cabeza que asoma ≈ 3 a 4 horas y unos
+   600 mil a 900 mil tokens (calcar y estilo ≈ 1.5 h; piezas ≈ 1 h; sus efectos y probar ≈ 1 a 1.5 h). Si asoma otra
+   parte (garra, cola, alas) súmale ≈ 1 hora por armar su esqueleto nuevo. Un 2.° o 3.er lugar (solo letras, burbuja y
+   entrada sencilla) ≈ 1.5 a 2 horas y unos 300 mil tokens.
+
 Herramientas: tr.py (calca una máscara con vtracer), skel.py (esqueleto de una máscara a líneas), rend.py (svg a png).
 Se necesita Python con numpy, pillow, scipy, scikit-image, vtracer y playwright.
 Los .npz y .png de aquí no se guardan en git (se vuelven a sacar con los pasos 2 y 3).

@@ -311,8 +311,17 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
    la pantalla; al irse el humo aparece el jugador · robo grande (lo más trabajado del set) = asoma solo la cabeza de lado
    (recortada del calcado, con la boca abierta), se encienden los cristales y lanza el aliento sobre el tablero; las
    fichas se queman y los puntos vuelan · ganar sin robos = pisotón, temblor, rugido y lluvia de brasas · el icono es el
-   único lugar con el kaiju completo, con animación suave. El esqueleto por piezas (`kRig()` en `j_kai.js`) se usa solo
-   para la cabeza que asoma y el icono. Los videos de Gemini (Veo) ya no hacen falta. Demo antes de publicar.
+   único lugar con el kaiju completo, con animación suave. El esqueleto se usa solo para la cabeza que asoma y el icono.
+   Los videos de Gemini (Veo) ya no hacen falta. Demo antes de publicar.
+   📨 **Hecho en la rama de trabajo, SIN publicar (esperando su visto bueno con el video)**: `kHead()` en `j_kai.js`
+   (canvas con cuello, cabeza y quijada: `img/kaiju/lava_h_*.webp`, de `fuente/kaiju/asoma.py`; el tiempo sale de
+   `kNow()`, que usa `ENT.now` si existe, para que «Atemporal» lo congele), `kaiEnt`/`kaiSteal`/`kaiWin` nuevos y el
+   icono que abre la boca al rugir (`put_icon.py` con `lava_icon_jaw.json`). Modo ligero: la cabeza quieta, sin temblor
+   ni partículas. Decisiones chicas: en la entrada la cabeza sale en la esquina contraria a la tarjeta y la boca queda
+   justo abajo de la orilla (el aliento sale «de fuera»); los cristales se ven encendidos aunque esté en silueta; en el
+   robo la boca queda en la orilla del tablero de su lado y el cuello se va por la esquina; ganar sin robos ya no
+   enseña al kaiju (solo pisotón con grieta de lava, rugido y brasas); el icono conserva su encuadre (pecho para arriba)
+   y solo se le agregó la quijada (8°). Lo de antes (cuerpo completo caminando) está en git (v79) por si lo pide.
 3. **Los demás kaijus y premios de temporada, EN PAUSA** hasta que el dueño diga: no hacer prompts ni modelos de ningún
    otro kaiju (Dragón, Polilla, Meca, Simio, Ptero, Leviatán…). Cuando se retome: el método de «Ilustraciones nuevas».
 4. ✅ **Entrada de quien juega desde la pantalla** (v79): mismas reglas; espera a que la tele ya se vea y se oiga
@@ -490,6 +499,11 @@ Reglas del tema:
 - **Regla para todos los kaijus (dic 2026, la pidió el dueño)**: en la tele **nunca el modelo completo caminando** (se ve
   artificial). Cada kaiju sale con **sus efectos característicos y solo una parte asomando** (cabeza, garra, cola, alas o
   sombra), como en las películas de monstruos. El kaiju completo solo va en su icono, con animación suave.
+- **Método para cada kaiju nuevo (lo pidió el dueño, dic 2026)**: él genera la imagen en Gemini adjuntando la de Lava
+  como referencia de estilo → se calca y se lleva al estilo (pasos 1 a 4 de `fuente/kaiju/LEEME.txt`) → se arma el
+  esqueleto **solo de la parte que va a asomar** (cabeza con quijada, garra, cola o alas; paso 6: `asoma.py` y `kHead()`)
+  → sus efectos. Nunca el modelo completo caminando. Costo calculado (está en el LEEME): uno con cabeza que asoma ≈ 3 a
+  4 h y 600 a 900 mil tokens; con otra parte (garra, cola, alas) ≈ 1 h más; un 2.° o 3.er lugar sencillo ≈ 1.5 a 2 h.
 - Monstruos **originales**, inspirados en los clásicos, sin copiar diseños ni nombres.
 - **Cómo se dibujan (lo que manda, dic 2026)**: con el método de «Ilustraciones nuevas» (arriba, en «Reglas del dueño»
   y `fuente/kaiju/LEEME.txt`): dibujo de caricatura del dueño hecho en Gemini → `dib_clases.py` → `dib_estilo.py`.

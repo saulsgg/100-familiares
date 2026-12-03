@@ -38,6 +38,24 @@ CFG={
     HEADBOX=(472,-8,395),
     # puntos para la tele (KAI en fuente/juego/j_kai.js): boca (de donde sale el aliento), punta de la cola y pies
     KAI=dict(mouth=(722,290),tail=(28,512),feet=[(298,1087),(753,1053)]),
+    # ---- la parte que asoma (asoma.py; regla del dueño: en la tele nunca el kaiju completo, solo una parte asomando)
+    # ref/<nombre>_partes.webp = de qué parte es cada pixel de las imágenes de la tele (gris = 30 × número de PARTS).
+    # OJO: estas coordenadas son del svg (= pixeles de las imágenes de la tele), no de la referencia.
+    PARTS=['cabeza','torso','brazo1','brazo2','pierna1','pierna2','cola'],
+    PEEK=dict(k=1.5,
+      head='cabeza',neck='torso',            # la parte que se mueve y en qué se apoya (el cuello, que se desvanece)
+      piv=(623.7,305.3),hin=(604,262),       # donde gira la cabeza sobre el cuello y la bisagra de la quijada
+      # quijada: polígono debajo de la línea de la boca; cada diente va completo con la fila (arriba o abajo de MID)
+      jaw=[(596,262),(612,268),(630,280),(650,292),(675,292),(700,291),(718,287),(732,280),(780,280),(780,360),(585,360),(580,300)],
+      mid=[(560,250),(600,262),(630,276),(655,284),(680,284),(705,281),(730,274),(800,262)],
+      teeth=(590,235,740,315),               # cuadro donde están los dientes
+      # orilla de arriba y de abajo de la boca (para pintarla por dentro al abrir), ojos y de donde se encienden los cristales
+      U=[(600,258),(630,266),(660,270),(690,268),(712,266),(726,266)],Lw=[(604,266),(630,282),(660,292),(690,292),(712,290),(728,284)],
+      eyes=[(639,209),(710,213)],glow0=(250,560),
+      fill=90,                               # cuánto se rellena el cuello debajo de la cabeza
+      fade=((-.42,.91),40,170),              # el cuello se desvanece: dirección, desde dónde y en cuánto
+      cut=(676,318,50,40),                   # a la derecha (donde iba el brazo de enfrente) también se desvanece
+      icon_jaw=8),                           # en el icono, cuántos grados abre la boca al rugir
 ),
 }
 import sys
