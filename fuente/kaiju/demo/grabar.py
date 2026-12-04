@@ -105,7 +105,7 @@ async def main():
             await P['Beto'].keyboard.press('Enter'); await g.wait_for_timeout(5000)
         # ---- 3. el robo grande de verdad (cámara lenta)
         if not RAPIDA:
-          M['b0']=await cap('Robo grande de Lava: letras de lava, fichas que se derriten y letrero de roca' if RM=='3' else 'Robo grande de Lava: los Dorados iban perdiendo 40 a 120 y con el robo quedan arriba'); await g.wait_for_timeout(1000)
+          M['b0']=await cap('Robo grande de Lava: letras de lava, fichas que se derriten y letrero de lava' if RM=='3' else 'Robo grande de Lava: los Dorados iban perdiendo 40 a 120 y con el robo quedan arriba'); await g.wait_for_timeout(1000)
           await slow(K); await P['Beto'].keyboard.press('Enter')
           await until(g,'!!__j.R.bigSteal',8000/K); await W(5200)
           await slow(1)

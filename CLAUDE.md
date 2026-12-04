@@ -419,30 +419,28 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     Lava: robo grande = la ficha misma se derrite (filtro SVG con mapa de desplazamiento que la escurre como cera, la
     pone al rojo y luego quemada, con sus grietas que brillan dentro de la ficha), llamas, humo y gotas; los puntos
     vuelan con estela de fuego y estallan en el marcador; luz naranja y temblor; el letrero del robo sale con fuego
-    (`fxHoldCinta(ms,'fx-fire fx-lava')`; dic 2026, pidió detalles de Lava: `.rib.fx-lava` = roca con vetas de magma que
-    laten y racimos de cristales de ámbar en las puntas que se ven; lo arma `fuente/kaiju/rib_lava.py`, que escribe el
-    bloque «RIB-LAVA» al final de `juego.css`). MVP (dic 2026, lo corrigió el dueño: **sale del icono**, no entra):
+    (`fxHoldCinta(ms,'fx-fire fx-lava')`; `.rib.fx-lava` = opción A «Lava viva», escogida por el dueño sin cristales:
+    la cinta es lava que corre con la textura `img/kaiju/lava_tex.webp`, orillas de lava y letras al rojo blanco con
+    contorno; lo arma `fuente/kaiju/rib_lava.py`, que escribe el bloque «RIB-LAVA» al final de `juego.css`). MVP (dic 2026, lo corrigió el dueño: **sale del icono**, no entra):
     se carga en la tarjeta del MVP, rugido, y el aliento en capas sale de su icono hacia arriba y fuera de la pantalla;
     la tarjeta se queda brillando (`.fx-mvl`); va en una capa `fx-top` encima del final; en ligero solo el brillo, sin
-    rayo. Ganar sin robos = destello, temblor corto y lluvia de brasas. Entrada (`ENT.X.kaiju`, 3.6 s; dic 2026, 3.ª idea
-    del dueño: «que el borde normal de la fila se transforme», 📨 demo rápida mandada): **el borde normal de la fila**
-    del jugador se calienta (rojo oscuro → naranja), se pone al rojo y se vuelve roca: piedras que salen al rojo y se
-    enfrían a roca, grietas de magma en zigzag y 4 cristalitos de ámbar en las esquinas, brasas cortitas y un temblor
-    leve de la sala; al final se enfría y vuelve a ser el borde normal. **Va dentro de la fila y debajo de su contenido**
-    (capa `.fx-lvb` con `data-fxk` como primer hijo del `li`, que lleva `data-fxlv` e `isolation:isolate`), con su mismo
-    tamaño, forma y esquinas (`border-radius:inherit`); si la fila cambia de tamaño se rearma en el mismo momento.
+    rayo. Ganar sin robos = destello, temblor corto y lluvia de brasas. Entrada (`ENT.X.kaiju`, 3.6 s; dic 2026, idea
+    del dueño: «que el borde normal de la fila se transforme»; opción A «Lava viva», escogida sin cristales): **el borde
+    normal de la fila** del jugador se calienta de rojo oscuro, da un destello y se vuelve lava que corre (aro `.fx-lvr`
+    con la textura de lava recortada al borde con una máscara, más un resplandor hacia adentro `.fx-lvg`), brasas
+    cortitas que saltan de la orilla y un temblor leve de la sala; al final se enfría y vuelve a ser el borde normal.
+    **Va dentro de la fila y debajo de su contenido** (capa `.fx-lvb` con `data-fxk` como primer hijo del `li`, que lleva
+    `data-fxlv` e `isolation:isolate`), con su mismo tamaño, forma y esquinas (`border-radius:inherit`, así sigue a la
+    fila aunque cambie de tamaño).
     `domMorph` (`j_sala.js`) no toca los hijos con `data-fxk` ni los atributos `data-fx…` al redibujar. En ligero, solo
     un brillo naranja por dentro del borde. Las entradas propias (`XFX`) ya no llevan el destello de afuera al terminar.
     Lava ya no tiene sonidos: solo los archivos del dueño (`FXSND`). La insignia del aura de Lava es un cristal
     (`img/kaiju/lava_cristal.svg`), ya no la cara. Todo con su versión ligera. Para otro set solo se agrega su objeto
     `FXP.hielo={…}`.
-  - 📨 **El letrero del robo y el borde de la entrada le parecieron feos (dic 2026)**: demo rápida mandada con 2 opciones de
-    cada uno sobre una textura de lava nueva (`img/kaiju/lava_tex.webp`, la arma `fuente/kaiju/lava_tex.py`: placas de
-    costra oscura con vetas de magma, se repite sin costuras). Letrero A «Lava viva» (la lava corre por toda la cinta) o
-    B «Obsidiana» (piedra negra con orillas de lava y letras de oro fundido), los dos con cristalitos de ámbar a los
-    lados del texto; borde A «Lava viva» (el borde de la fila es lava que corre) o B «Costura de magma» (costra oscura
-    con una veta brillante y un punto de luz que le da la vuelta). Esperando cuál escoge; luego se pone en el juego en
-    lugar de lo de ahora (`rib_lava.py` y las piedras de `ent()` en `j_fxp.js`).
+  - ✅ **El letrero del robo y el borde de la entrada** (dic 2026, los primeros le parecieron feos): de 2 opciones de cada
+    uno escogió la A «Lava viva» para los dos, **sin cristales** («solo quítale los cristales»). La textura
+    (`img/kaiju/lava_tex.webp`, placas de costra oscura con vetas de magma que se repiten sin costuras) la arma
+    `fuente/kaiju/lava_tex.py`.
   - **Letras del kaiju** (dic 2026, pidió el dueño): ahora son de lava (`.w-kaiju` en `cmd.css`: lava viva con costra
     oscura que late, `wrLava`; entrada `WRIN.kaiju`: brotan al rojo blanco, rebotan, se enfrían y pisotón). **Son solo del
     1.er lugar**: el 2.° de noviembre ya no las recibe y a quien se las dieron se le quitan (`TPREV`/`tpRev` en

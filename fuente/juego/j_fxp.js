@@ -127,12 +127,12 @@ FXP.lava=(()=>{
       return true})})}
 
   /* ===== ENTRADA (ce_kaiju) — dic 2026, 4.ª idea del dueño: el BORDE NORMAL de la fila (el que tienen todos) se
-     transforma en el marco de roca: se calienta, se pone al rojo y se vuelve roca con grietas de magma y cristalitos en
-     las esquinas; luego se enfría y vuelve a ser el borde de siempre. Para que sea parte de la fila y no algo pegado
+     transforma en lava: se calienta, da un destello y corre como lava viva (opción A, sin cristales); luego se enfría y
+     vuelve a ser el borde de siempre. Para que sea parte de la fila y no algo pegado
      encima, la capa va DENTRO de la fila y DEBAJO de su contenido (.fx-lvb, z-index -1 con isolation en la fila; domMorph
      no la toca porque lleva data-fxk), con su mismo tamaño, forma y esquinas, y la sigue sola si la fila cambia.
      F = la capa de ENT (las brasas y su reloj: se congela con «Atemporal»). ===== */
-  function ent(F,el,ms,o,lite){F.classList.add('kai-ent');const Tm=kTm(F),z=ms/3600,NS='http://www.w3.org/2000/svg',t0e=kNow();
+  function ent(F,el,ms,o,lite){F.classList.add('kai-ent');const Tm=kTm(F),z=ms/3600,t0e=kNow();
     let rad=12,bw=0;try{const cs=getComputedStyle(el);rad=parseFloat(cs.borderTopLeftRadius)||12;bw=parseFloat(cs.borderTopWidth)||0}catch(e){}
     const reg=a=>{try{if(a&&window.ENT&&ENT.reg)ENT.reg(a)}catch(e){}return a},shk=[o.room].filter(Boolean);
     try{o.reveal&&o.reveal()}catch(e){}
@@ -146,63 +146,37 @@ FXP.lava=(()=>{
     /* el resplandor de adentro: la fila se calienta (debajo del contenido) */
     reg(kA(lb,[{boxShadow:'inset 0 0 0 0 rgba(255,60,10,0)'},{boxShadow:'inset 0 0 0 2px rgba(150,30,8,.9),inset 0 0 10px rgba(255,60,10,.35)',offset:.08},{boxShadow:'inset 0 0 0 3px rgba(255,110,30,1),inset 0 0 22px rgba(255,90,20,.6)',offset:.2},
       {boxShadow:'inset 0 0 0 2px rgba(120,30,10,.8),inset 0 0 16px rgba(255,90,20,.35)',offset:.36},{boxShadow:'inset 0 0 0 2px rgba(120,30,10,.8),inset 0 0 16px rgba(255,90,20,.35)',offset:.8},{boxShadow:'inset 0 0 0 0 rgba(255,60,10,0)'}],{duration:ms,fill:'forwards',easing:'linear'}));
-    if(lite){reg(kA(lb,[{boxShadow:'inset 0 0 0 0 rgba(0,0,0,0)'},{boxShadow:'inset 0 0 0 4px #3a2219,inset 0 0 12px 4px rgba(255,120,30,.75)',offset:.25},{boxShadow:'inset 0 0 0 4px #3a2219,inset 0 0 12px 4px rgba(255,120,30,.75)',offset:.75},{boxShadow:'inset 0 0 0 0 rgba(0,0,0,0)'}],{duration:ms,fill:'forwards'}));return}
-    let w=0,h=0,T=8,L=1,pt=null,AN=[];
-    function build(){AN.forEach(a=>{try{a.cancel()}catch(e){}});AN=[];[].slice.call(lb.querySelectorAll('svg')).forEach(x=>x.remove());w=lb.clientWidth;h=lb.clientHeight;if(!w||!h)return;
-      const ra=a=>{if(a){AN.push(a);reg(a)}return a},q=Math.min(rad+bw,h/2);T=Math.max(6,Math.min(12,h*.19));
-      const sv=document.createElementNS(NS,'svg');sv.setAttribute('width',w);sv.setAttribute('height',h);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);lb.appendChild(sv);
-      const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);(par||sv).appendChild(e);return e};
-      const fid='fxlb'+Math.random().toString(36).slice(2,7),fl=mk('filter',{id:fid,x:'-30%',y:'-60%',width:'160%',height:'220%'},mk('defs',{}));mk('feGaussianBlur',{stdDeviation:T*.4},fl);
-      /* el contorno de la fila, empezando abajo al centro (normal positiva = hacia afuera) */
-      const cp=`M${w/2} ${h} L${q} ${h} A${q} ${q} 0 0 1 0 ${h-q} L0 ${q} A${q} ${q} 0 0 1 ${q} 0 L${w-q} 0 A${q} ${q} 0 0 1 ${w} ${q} L${w} ${h-q} A${q} ${q} 0 0 1 ${w-q} ${h} Z`;
-      const cpath=mk('path',{d:cp,fill:'none',stroke:'none'});L=cpath.getTotalLength();
-      pt=(s,off)=>{s=((s%1)+1)%1;const a=cpath.getPointAtLength(s*L),b=cpath.getPointAtLength(((s+.002)%1)*L),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,nx=dy/d,ny=-dx/d;return[a.x+nx*(off||0),a.y+ny*(off||0),nx,ny]};
-      const P2=v=>v[0].toFixed(1)+','+v[1].toFixed(1),dd=s=>Math.min(s,1-s)*2,M=x=>Math.max(0,Math.min(.999,x/ms));
-      /* 1) el borde se calienta: una franja en la orilla que pasa de rojo oscuro a naranja (luego es el magma de las rendijas) */
-      const bed=mk('path',{d:cp,fill:'none',stroke:'#7a1a08','stroke-width':0});
-      const px=v=>v.toFixed(1)+'px';
-      ra(kA(bed,[{stroke:'#5a1206',strokeWidth:'0px',opacity:0},{stroke:'#a52a0c',strokeWidth:px(T*.9),opacity:1,offset:M(260*z)},{stroke:'#ff7a1a',strokeWidth:px(T*2.2),opacity:1,offset:M(700*z)},
-        {stroke:'#e2540f',strokeWidth:px(T*2.1),opacity:1,offset:M(1300*z)},{stroke:'#c2410c',strokeWidth:px(T*2.1),opacity:.95,offset:.78},{stroke:'#6a1606',strokeWidth:px(T*1.4),opacity:0}],{duration:ms,fill:'forwards',easing:'linear'}));
-      /* 2) se vuelve roca: piedras facetadas (la orilla de afuera es la de la fila) que se enfrían de naranja a roca, de abajo
-         al centro hacia arriba por los dos lados; entre ellas queda una rendija con magma */
-      const N=Math.max(14,Math.round(L/(T*2.6)));
-      for(let k=0;k<N;k++){const s0=(k+.07)/N,s1=(k+.93)/N,sm=(s0+s1)/2,A=pt(s0,1),B=pt(s1,1),C=pt(s1-.08/N,-T*kR(.72,.9)),D=pt(sm+kR(-.15,.15)/N,-T*kR(.95,1.18)),E2=pt(s0+.08/N,-T*kR(.72,.9));
-        const d0=(560+dd(sm)*480)*z,g=mk('g',{opacity:0}),c=['#3e2a22','#4a3027','#36231c','#523629'][k%4];
-        const pf=mk('polygon',{points:[A,B,C,D,E2].map(P2).join(' '),fill:c,stroke:'#170906','stroke-width':1.1,'stroke-linejoin':'round'},g);
-        mk('polyline',{points:[pt(s0+.12/N,-1.2),pt(s1-.12/N,-1.2)].map(P2).join(' '),fill:'none',stroke:'#7a5444','stroke-width':1.3,'stroke-linecap':'round',opacity:.8},g);   /* filo de luz */
-        mk('polyline',{points:[E2,D,C].map(P2).join(' '),fill:'none',stroke:'#1f0c08','stroke-width':1.6,'stroke-linejoin':'round',opacity:.7},g);   /* sombra de adentro */
-        ra(kA(g,[{opacity:0},{opacity:0,offset:M(d0)},{opacity:1,offset:M(d0+150*z)},{opacity:1,offset:M(2850*z+dd(sm)*200*z)},{opacity:0,offset:M(3350*z+dd(sm)*200*z)},{opacity:0}],{duration:ms,fill:'forwards',easing:'linear'}));
-        ra(kA(pf,[{fill:'#ffb040'},{fill:'#ffb040',offset:M(d0)},{fill:'#d9480f',offset:M(d0+170*z)},{fill:'#7a2410',offset:M(d0+380*z)},{fill:c,offset:M(d0+700*z)},{fill:c}],{duration:ms,fill:'forwards',easing:'linear'}))}
-      /* 3) grietas de magma por en medio de las piedras, que se encienden de abajo hacia arriba (con brillo solo hacia adentro) */
-      const zig=(a,b)=>{let d='';const n=Math.round(N*1.7*Math.abs(b-a));for(let i=0;i<=n;i++){const v=pt(a+(b-a)*i/n,-T*.5+(i%2?1:-1)*T*.2*kR(.5,1));d+=(i?'L':'M')+v[0].toFixed(1)+' '+v[1].toFixed(1)}return d};
-      const draw=(e,c0,c1)=>{ra(kA(e,[{strokeDashoffset:1},{strokeDashoffset:1,offset:M(1150*z)},{strokeDashoffset:0,offset:M(1950*z)},{strokeDashoffset:0}],{duration:ms,fill:'forwards',easing:'ease-in-out'}));
-        ra(kA(e,[{stroke:c0,opacity:1},{stroke:c0,opacity:1,offset:M(2650*z)},{stroke:c1,opacity:.6,offset:M(3100*z)},{stroke:c1,opacity:0,offset:M(3400*z)},{stroke:c1,opacity:0}],{duration:ms,fill:'forwards',easing:'linear'}))};
-      [[0,.5],[1,.5]].forEach(([a,b])=>{const d=zig(a,b),da={fill:'none','stroke-linecap':'round','stroke-linejoin':'round',pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1};
-        draw(mk('path',Object.assign({d,stroke:'#ff6a10','stroke-width':T*.95,filter:`url(#${fid})`,opacity:.9},da)),'#ff6a10','#5a1206');
-        draw(mk('path',Object.assign({d,stroke:'#ff8a1a','stroke-width':T*.36},da)),'#ff8a1a','#6a1808');
-        draw(mk('path',Object.assign({d,stroke:'#fff1b0','stroke-width':T*.13},da)),'#fff1b0','#7a2010')});
-      /* 4) cristalitos de ámbar en las 4 esquinas (metidos en la roca, apuntando hacia adentro) que se prenden uno por uno */
-      const o2=q*(1-Math.SQRT1_2)+T*.15;
-      [[0,1],[0,0],[1,0],[1,1]].forEach(([sx,sy],k)=>{const cx=sx?w-o2:o2,cy=sy?h-o2:o2,an=Math.atan2(sy?-1:1,sx?-1:1)*180/Math.PI+90,H2=Math.min(T*1.55,h*.3),W2=H2*.4;
-        const cg=mk('g',{transform:`translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${an.toFixed(1)})`}),gl=mk('circle',{cx:0,cy:-H2*.35,r:H2*.9,fill:'#ffb040',filter:`url(#${fid})`,opacity:0},cg),inr=mk('g',{},cg);
-        mk('polygon',{points:`0,${-H2} ${W2},${-H2*.5} ${W2*.8},${H2*.3} ${-W2*.8},${H2*.3} ${-W2},${-H2*.5}`,fill:'#ff8a1a',stroke:'#4a1204','stroke-width':1.1,'stroke-linejoin':'round'},inr);
-        mk('polygon',{points:`0,${-H2} ${-W2},${-H2*.5} ${-W2*.8},${H2*.3} 0,${H2*.3}`,fill:'#ffd23f'},inr);
-        mk('polygon',{points:`0,${-H2} ${-W2*.4},${-H2*.45} ${-W2*.3},${H2*.05} ${-W2},${-H2*.5}`,fill:'#fffbd0'},inr);
-        const t0=(1350+k*170)*z;
-        ra(kA(inr,[{transform:'scale(0)',opacity:0},{transform:'scale(0)',opacity:0,offset:M(t0)},{transform:'scale(1.2)',opacity:1,offset:M(t0+170*z)},{transform:'scale(1)',opacity:1,offset:M(t0+330*z)},
-          {transform:'scale(1)',opacity:1,offset:M(2800*z)},{transform:'scale(.4)',opacity:0,offset:M(3250*z)},{transform:'scale(0)',opacity:0}],{duration:ms,fill:'forwards'}));
-        const g1=t0+100*z,g2=t0+260*z,g3=t0+600*z,g4=Math.max(g3+60*z,2750*z),g5=Math.max(g4+60*z,3200*z);
-        ra(kA(gl,[{opacity:0},{opacity:0,offset:M(g1)},{opacity:.85,offset:M(g2)},{opacity:.4,offset:M(g3)},{opacity:.6,offset:M(g4)},{opacity:0,offset:M(g5)},{opacity:0}],{duration:ms,fill:'forwards',easing:'linear'}))});
-      const el1=kNow()-t0e;AN.forEach(a=>{try{a.currentTime=el1}catch(e){}})}
-    build();
-    /* brasas cortitas que salen de las grietas (se quedan en la fila o apenas en la orilla); si la fila cambia de tamaño,
-       el marco se vuelve a armar a su medida en el mismo momento */
+    if(lite){reg(kA(lb,[{boxShadow:'inset 0 0 0 0 rgba(0,0,0,0)'},{boxShadow:'inset 0 0 0 4px #d9480f,inset 0 0 12px 4px rgba(255,120,30,.75)',offset:.25},{boxShadow:'inset 0 0 0 4px #d9480f,inset 0 0 12px 4px rgba(255,120,30,.75)',offset:.75},{boxShadow:'inset 0 0 0 0 rgba(0,0,0,0)'}],{duration:ms,fill:'forwards'}));return}
+    /* opción A «Lava viva» (la escogió el dueño, sin cristales): el borde de la fila se vuelve lava que corre. Un aro con la
+       textura de lava (recortado al borde con una máscara, así sigue la forma y las esquinas de la fila aunque cambie de
+       tamaño), que se calienta de rojo oscuro, da un destello, corre como lava viva, se enfría y se va */
+    const M=x=>Math.max(0,Math.min(.999,x/ms)),hh=lb.clientHeight||60,T=Math.max(5,Math.min(8,hh*.14)),px=v=>v.toFixed(1)+'px';
+    const ring=document.createElement('i');ring.className='fx-lvr';lb.appendChild(ring);
+    const glow=document.createElement('i');glow.className='fx-lvg';lb.appendChild(glow);
+    const AN=[reg(kA(ring,[{opacity:0,padding:'1px',filter:'brightness(.35) saturate(.6)'},{opacity:0,padding:'1px',filter:'brightness(.35) saturate(.6)',offset:M(220*z)},
+        {opacity:1,padding:px(T*.6),filter:'brightness(.55) saturate(.8)',offset:M(520*z)},{opacity:1,padding:px(T*1.45),filter:'brightness(2.3) saturate(1.1)',offset:M(820*z)},
+        {opacity:1,padding:px(T),filter:'brightness(1.35) saturate(1)',offset:M(1250*z)},{opacity:1,padding:px(T),filter:'brightness(1.5) saturate(1)',offset:M(1900*z)},
+        {opacity:1,padding:px(T),filter:'brightness(1.3) saturate(1)',offset:M(2550*z)},{opacity:1,padding:px(T*.8),filter:'brightness(.6) saturate(.55)',offset:M(3050*z)},
+        {opacity:0,padding:'1px',filter:'brightness(.4) saturate(.4)'}],{duration:ms,fill:'forwards',easing:'linear'})),
+      /* la lava corre por el borde */
+      reg(kA(ring,[{backgroundPosition:'0px 0px'},{backgroundPosition:px(-256*ms/6000)+' 0px'}],{duration:ms,fill:'forwards',easing:'linear'})),
+      /* el resplandor de la lava hacia adentro de la fila */
+      reg(kA(glow,[{opacity:0},{opacity:0,offset:M(520*z)},{opacity:1,offset:M(820*z)},{opacity:.75,offset:M(1250*z)},{opacity:.85,offset:M(2550*z)},{opacity:0,offset:M(3150*z)},{opacity:0}],{duration:ms,fill:'forwards',easing:'linear'}))];
+    glow.style.boxShadow=`inset 0 0 0 ${px(T)} rgba(20,6,3,0),inset 0 0 ${px(T*2.2)} ${px(T*.4)} rgba(255,110,20,.6)`;
+    const ccl=()=>AN.forEach(a=>{try{a&&a.cancel()}catch(e){}});
+    Tm(ms-30,ccl);
+    /* un punto de la orilla de la fila (s de 0 a 1 alrededor; off = hacia adentro), con sus esquinas redondas */
+    const edge=(R,s,off)=>{const w=R.width,h=R.height,q=Math.min(rad+bw,h/2,w/2),sw=w-2*q,sh=h-2*q,ar=Math.PI*q/2,Lt=2*sw+2*sh+4*ar;let d=s*Lt;
+      const seg=[[sw,t=>[q+t,0,0,1]],[ar,t=>{const a=-Math.PI/2+t/q;return[w-q+q*Math.cos(a),q+q*Math.sin(a),-Math.cos(a),-Math.sin(a)]}],[sh,t=>[w,q+t,-1,0]],
+        [ar,t=>{const a=t/q;return[w-q+q*Math.cos(a),h-q+q*Math.sin(a),-Math.cos(a),-Math.sin(a)]}],[sw,t=>[w-q-t,h,0,-1]],[ar,t=>{const a=Math.PI/2+t/q;return[q+q*Math.cos(a),h-q+q*Math.sin(a),-Math.cos(a),-Math.sin(a)]}],
+        [sh,t=>[0,h-q-t,1,0]],[ar,t=>{const a=Math.PI+t/q;return[q+q*Math.cos(a),q+q*Math.sin(a),-Math.cos(a),-Math.sin(a)]}]];
+      for(let i=0;i<seg.length;i++){const l=seg[i][0];if(d<=l||i===seg.length-1){const v=seg[i][1](Math.min(d,l));return[R.left+v[0]+v[2]*off,R.top+v[1]+v[3]*off,v[1]<h/2]}d-=l}};
+    /* brasas cortitas que saltan de la lava (se quedan en la fila o apenas en la orilla) */
     const E=kFx(F);
     E.d((x,t,dt)=>{const a=(t-t0e)/z;if(a>ms/z||done)return false;
-      if(lb.clientWidth&&(Math.abs(lb.clientWidth-w)>1.5||Math.abs(lb.clientHeight-h)>1.5))build();
-      if(dt>0&&pt&&a>1300&&a<2800){const R=fxRect(lb);
-        for(let n=Math.floor(dt*(8+L*.01)+Math.random());n>0;n--){const v=pt(Math.random(),-T*kR(.35,.65)),top=v[1]<T*2;
-          E.p({x:R.left+v[0],y:R.top+v[1],vx:kR(-8,8),vy:top?-kR(3,10):-kR(12,30),g:-5,life:top?kR(220,420):kR(420,750),s:kR(1.1,2.2),a:1,fl:1,ph:kR(0,6),spr:'glow',tr:.04,col:'#ffa040'})}}
+      if(dt>0&&a>800&&a<2700){const R=fxRect(lb);if(!R.width)return true;const n0=dt*(8+(R.width+R.height)*.02);
+        for(let n=Math.floor(n0+Math.random());n>0;n--){const v=edge(R,Math.random(),T*kR(.3,.7)),top=v[2];
+          E.p({x:v[0],y:v[1],vx:kR(-8,8),vy:top?-kR(3,10):-kR(12,30),g:-5,life:top?kR(220,420):kR(420,750),s:kR(1.1,2.2),a:1,fl:1,ph:kR(0,6),spr:'glow',tr:.04,col:'#ffa040'})}}
       return true});
     kQuake(shk,1.5,380*z);Tm(620*z,()=>kQuake(shk,2,320))}
 
