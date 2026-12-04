@@ -72,7 +72,9 @@ async def main():
         gaps=[segs[i+1][0]-segs[i][1] for i in range(len(segs)-1)]
         ok(len(segs)==4,'salieron las 4 de la fila: %d'%len(segs))
         ok(all(380<=gp<=900 for gp in gaps),'medio segundo entre cada una: %s ms'%gaps)
-        ok(all(e-s<=2200 for s,e in segs),'cortas (≤2 s cada una): %s'%[e-s for s,e in segs])
+        # la primera arranca antes de que la fila crezca: sale completa (la mítica «Arcoíris» dura 2.2 s desde la v83);
+        # las que esperaban (más de 2 en fila) van en versión corta
+        ok(bool(segs) and segs[0][1]-segs[0][0]<=2600 and all(e-s<=2200 for s,e in segs[1:]),'la primera completa y las que esperaban, cortas (≤2 s cada una): %s'%[e-s for s,e in segs])
         d=await g.evaluate('(JSON.parse(localStorage.getItem("j-entd"))||{u:[]}).u.length'); ok(d==6,'se anota a quién ya se le hizo (no se repite si se desconecta): %d'%d)
         # ---- la de pantalla completa en grande (kaiju, plantilla)
         await g.evaluate('ENTQ.st={}'); await g.evaluate('(()=>{const li=[...document.querySelectorAll("#lteams li")].find(l=>l.textContent.includes("Eli"));ENT.fx("ce_kaiju",li,{p:{n:"Eli",t:"",av:"ajolote"}})})()')
