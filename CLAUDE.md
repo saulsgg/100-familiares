@@ -670,6 +670,15 @@ Reglas del tema:
 - 2.° **Dragón del trueno**, dorado de tres cabezas: letras como relámpago triple, burbuja, y entrada con las tres
   cabezas rugiendo.
 - 3.° **Polilla de luz**: letras como polvo brillante de alas, y burbuja. Sencilla.
+- 📨 **Demo rápida del 2.° y 3.° mandada (dic 2026), esperando su visto bueno** (después de la v80; la hace
+  `demo.py` en la carpeta de borradores, no está en el repo). Solo efectos, sin dibujar a los monstruos (regla de
+  «Efectos especiales»). Dragón del trueno: letras «Relámpago triple» (oro al rojo blanco con contorno; caen en 3 tandas,
+  cada una con su rayo, y cada tercio de las letras chispea por su lado), burbuja de tormenta con filo de oro y un
+  rayito que chispea, y entrada = el borde de la fila se oscurece como tormenta, le pegan 3 rayos desde arriba (sus 3
+  cabezas) con destello y sacudida, y queda con chispazos dorados que corren alrededor. Polilla de luz: letras «Polvo de
+  alas» (luz de luna crema, lila y aqua que brilla en ola; se forman de un polvito que cae) y burbuja lila con polvito
+  que flota. Cálculo que se le dio para terminarlo: unas 4 h y ~1 millón de tokens. Decisión chica: el 3.er lugar se
+  queda también con la burbuja de Lava que ya tenía (solo se pidió quitar las letras al 2.°).
 
 **Mes 2 (diciembre). Tiene que estar listo antes de que termine diciembre.**
 - 1.° **Mecakaiju**, el más trabajado:
