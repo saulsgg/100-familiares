@@ -98,7 +98,10 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   la clase `auv` (si `window.AUV` las trae); en chiquito (chat, sala, `#me`) van sin emoji y en los puntitos del
   vestidor solo la capa de atrás con el centro oscuro. Las demás auras (otras rarezas, legendarias, tienda) siguen con
   su CSS de siempre. Para agregar una: dibujo en `AU` de `auras.js` (mismo formato que las muestras) y su lista
-  (`MIT`/`SEC`/`LEG`). Prueba: `taura`.
+  (`MIT`/`SEC`/`LEG`). Las auras de la tienda o de temporada que se dibujan así llevan `shop:1` (clase `.aus-<id>`,
+  llave `'s:<id>'` en `AUV`; `auraCls` en `logros.js`): hoy solo `AU.kaiju` «Anillo de magma» (v80: anillo de lava
+  que corre, rayos morados y cristales de ámbar; la textura va adentro como `LVT`, la pone `fuente/kaiju/aura_tex.py`,
+  porque una imagen SVG no puede cargar archivos de fuera). Prueba: `taura` (20 auras).
 - Preguntas: `fuente/juego/preguntas_base.json` + `alias_old.txt` + `nuevas*.txt` (formato
   `Pregunta || Respuesta:puntos:otras,formas | …`, puntos de mayor a menor, suma ≤ 100, mínimo 5 respuestas)
   + `nucleo.txt` + `arreglos.txt` − `quitar.txt` → `merge.py` → `preguntas.json`.
@@ -349,7 +352,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
    que se detenga de verdad TODO: `waOn`/`waRate`/`waOff` en `tienda.js` frenan con el reloj y pausan todas las
    animaciones de CSS, de JS y las transiciones de la pantalla con `document.getAnimations()` —Chrome 84+— y las que
    empiezan durante la pausa; al regresar siguen en el mismo cuadro; las partículas van con el reloj `CK` vía `kNow`). Pruebas: `tatm`, `tcre`,
-   `taura` (19 auras). Decisiones chicas: las letras se quedan turquesa como en la muestra aprobada; el caballo del
+   `taura` (19 auras; 20 con Lava desde la v80). Decisiones chicas: las letras se quedan turquesa como en la muestra aprobada; el caballo del
    creador no lleva estela de aura (lleva sus ecos); ya no hay celebración `ce_creador` al ganar (son entradas); en el
    celular todo dice «🕰️ Atemporal» en vez de «👑 Del creador». Lo único que faltaba aprobar de la muestra era la
    entrada (reloj de bolsillo que dibuja la tarjeta): va así en el video.
@@ -421,7 +424,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     vuelan con estela de fuego y estallan en el marcador; luz naranja y temblor; el letrero del robo sale con fuego
     (`fxHoldCinta(ms,'fx-fire fx-lava')`; `.rib.fx-lava` = opción A «Lava viva», escogida por el dueño sin cristales:
     la cinta es lava que corre con la textura `img/kaiju/lava_tex.webp`, orillas de lava y letras al rojo blanco con
-    contorno; lo arma `fuente/kaiju/rib_lava.py`, que escribe el bloque «RIB-LAVA» al final de `juego.css`). MVP (dic 2026, lo corrigió el dueño: **sale del icono**, no entra):
+    contorno; la lava corre en `::before` con `transform` para que se mueva suave; lo arma `fuente/kaiju/rib_lava.py`, que escribe el bloque «RIB-LAVA» al final de `juego.css`). MVP (dic 2026, lo corrigió el dueño: **sale del icono**, no entra):
     se carga en la tarjeta del MVP, rugido, y el aliento en capas sale de su icono hacia arriba y fuera de la pantalla;
     la tarjeta se queda brillando (`.fx-mvl`); va en una capa `fx-top` encima del final; en ligero solo el brillo, sin
     rayo. Ganar sin robos = destello, temblor corto y lluvia de brasas. Entrada (`ENT.X.kaiju`, 3.6 s; dic 2026, idea
@@ -434,8 +437,9 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     fila aunque cambie de tamaño).
     `domMorph` (`j_sala.js`) no toca los hijos con `data-fxk` ni los atributos `data-fx…` al redibujar. En ligero, solo
     un brillo naranja por dentro del borde. Las entradas propias (`XFX`) ya no llevan el destello de afuera al terminar.
-    Lava ya no tiene sonidos: solo los archivos del dueño (`FXSND`). La insignia del aura de Lava es un cristal
-    (`img/kaiju/lava_cristal.svg`), ya no la cara. Todo con su versión ligera. Para otro set solo se agrega su objeto
+    Lava ya no tiene sonidos: solo los archivos del dueño (`FXSND`). El aura de Lava es `AU.kaiju` en `auras.js`
+    (v80, aprobada: «se ve maravilloso»; anillo de magma con rayos morados y 3 cristales de ámbar de su espalda en la
+    insignia; antes era un aro con franjas que «parecía el de tres tristes tigres»). Todo con su versión ligera. Para otro set solo se agrega su objeto
     `FXP.hielo={…}`.
   - ✅ **El letrero del robo y el borde de la entrada** (dic 2026, los primeros le parecieron feos): de 2 opciones de cada
     uno escogió la A «Lava viva» para los dos, **sin cristales** («solo quítale los cristales»). La textura
@@ -617,7 +621,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
   `AVSHOP`; `tani` cuenta 26). (Ya no: desde el cambio de rumbo la tele solo usa efectos, ver «Efectos especiales».) En la tele (`fuente/juego/j_kai.js`): las capas `img/kaiju/lava*.webp` (cuerpo, lo que
   brilla, brillo borroso, luz de borde y cabeza; salen de `export.py`), `KAI.lava` con sus puntos, la entrada `ENT.X.kaiju`
   (registro `XFX` en `tienda.js` para entradas propias de pantalla completa), el robo grande y ganar sin robos
-  (`TPFX.lava`). El aura (`.aus-kaiju`) y la burbuja usan `lava_head.webp`. Al poner «Atemporal», el parche
+  (`TPFX.lava`). La burbuja usa `lava_head.webp` (el aura ya es `AU.kaiju` en `auras.js`). Al poner «Atemporal», el parche
   (`fuente/rediseno/atemporal_tecnico.patch`) hay que acomodarlo a `XFX` en `tienda.js`.
 - Las muestras de antes de los otros kaijus (`fuente/rediseno/kaijus*.html`, `lib_kai.js`, `kai_set.js`, `kai_fx.js`)
   quedan solo como idea de los movimientos (entradas, robo, letras, burbujas); los dibujos se rehacen con el método.

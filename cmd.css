@@ -273,15 +273,9 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 @keyframes wrRayo{0%,80%,88%{filter:none}84%,92%{filter:brightness(2.2)}}
 .lite .j-say.w-rayo #saytx .l2-c,.lite .wrp.w-rayo .l2-c{animation:none}
 /* ===================== SET DE TEMPORADA «KAIJU VOLCÁN» (diseño propio: magma naranja y relámpagos morados) ===================== */
+/* el aura «Lava» se dibuja en auras.js (AU.kaiju, anillo de magma); esto es solo por si no cargara */
 .aus-kaiju{position:relative;isolation:isolate;box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75);animation:ausKai 1.8s steps(1) infinite}
 @keyframes ausKai{0%,70%{box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75)}72%{box-shadow:0 0 0 4px #e9d5ff,0 0 26px #a855f7,0 0 46px #a855f7}76%{box-shadow:0 0 0 3px #ff6b1a,0 0 16px #ff6b1a,0 0 30px rgba(168,85,247,.75)}79%{box-shadow:0 0 0 4px #fff,0 0 30px #c084fc,0 0 50px #7c3aed}}
-.aus-kaiju::before{content:'';position:absolute;top:-7px;right:-7px;bottom:-7px;left:-7px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(#ff6b1a 0 8deg,#2a1033 8deg 20deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);animation:kaiSpin 7s linear infinite}
-@keyframes kaiSpin{to{transform:rotate(-1turn)}}
-/* insignia del aura del kaiju «Lava»: un cristal de ámbar (img/kaiju/lava_cristal.svg; dic 2026, antes era su cabeza y repetía la cara del icono) se asoma arriba a la derecha y cada 6 s salta */
-.aus-kaiju::after{content:'';position:absolute;right:-20%;top:-24%;width:50%;height:50%;z-index:-1;pointer-events:none;background:url(img/kaiju/lava_cristal.svg) center/contain no-repeat;transform-origin:50% 90%;filter:drop-shadow(0 0 5px rgba(255,160,40,.9));animation:ausKaiH 6s ease-in-out infinite}
-@keyframes ausKaiH{0%,66%,100%{transform:translateY(0)}33%{transform:translateY(-4%)}70%{transform:rotate(-12deg) scale(1.14)}86%{transform:rotate(-9deg) scale(1.1)}}
-.prof-av.aus-kaiju::after,.vs-av.aus-kaiju::after{right:-24%;top:-22%;width:54%;height:54%}
-.prof-dot.aus-kaiju::after{display:none}
 .j-say.w-kaiju #saytx .l2-c,.wrp.w-kaiju .l2-c{color:#fff1b0;text-shadow:0 0 2px #fff8d8,-1px -1px 0 #3a1408,1px -1px 0 #3a1408,-1px 1px 0 #3a1408,1px 1px 0 #3a1408,0 2px 0 #241008,0 0 7px #ff8a1a,0 0 15px #e2540f,0 0 26px rgba(194,65,12,.75);animation:wrLava 2.6s ease-in-out infinite}
 .j-say.w-kaiju #saytx .l2-c:nth-child(3n+2),.wrp.w-kaiju .l2-c:nth-child(3n+2){animation-delay:-.9s}.j-say.w-kaiju #saytx .l2-c:nth-child(3n),.wrp.w-kaiju .l2-c:nth-child(3n){animation-delay:-1.7s}
 /* letras del kaiju «Lava» (dic 2026): lava viva con costra de roca oscura alrededor que late como magma (antes moradas) */
@@ -292,7 +286,7 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .chat-m .bub.bu-kaiju p b{color:#ffb38a}
 .kai-tx{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font:400 clamp(34px,8vw,104px) var(--disp,sans-serif);color:#ffe2c4;text-shadow:0 4px 0 #8a2b00,0 0 26px #ff6b1a,0 0 54px #a855f7;white-space:nowrap;animation:kaiTx 2.3s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes kaiTx{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(-3deg)}26%{transform:translate(-50%,-50%) scale(1) rotate(2deg)}32%{transform:translate(-50%,-50%) rotate(-1deg)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
-.lite .aus-kaiju,.lite .aus-kaiju::before,.lite .aus-kaiju::after,.lite .j-say.w-kaiju #saytx .l2-c,.lite .wrp.w-kaiju .l2-c{animation:none}
+.lite .aus-kaiju,.lite .j-say.w-kaiju #saytx .l2-c,.lite .wrp.w-kaiju .l2-c{animation:none}
 /* ===== entradas (v75; efectos: ENT en tienda.js) ===== */
 .ent-l{position:fixed;pointer-events:none;z-index:96}
 /* «Atemporal» congela todo (ENT en tienda.js): las animaciones de CSS se pausan y las auras se quedan quietas; lo suyo

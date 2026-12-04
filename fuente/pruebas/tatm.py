@@ -45,7 +45,7 @@ async def main():
         # (dic 2026) cosas que se mueven en la pantalla y no son de las entradas: una animación de JS y una de CSS
         await g.evaluate("""()=>{const d=document.createElement('div');d.id='tmov';d.style.cssText='position:fixed;left:5px;bottom:5px;width:20px;height:20px;background:#f0f;z-index:5';document.body.appendChild(d);
           window.__tw=d.animate([{transform:'translateX(0)'},{transform:'translateX(300px)'}],{duration:4000,iterations:Infinity});
-          const c=document.createElement('div');c.id='tcss';c.style.cssText='position:fixed;left:5px;bottom:40px;width:20px;height:20px;background:#0ff;z-index:5;animation:fxRibC 1s linear infinite';document.body.appendChild(c)}""")
+          const c=document.createElement('div');c.id='tcss';c.style.cssText='position:fixed;left:5px;bottom:40px;width:20px;height:20px;background:#0ff;z-index:5;animation:slide 4s linear infinite';document.body.appendChild(c)}""")
         await P['Max'].click('#pteams [data-t="0"]'); await until(g,'document.body.classList.contains("ent-frz")',5000)
         ok(await g.evaluate('ENTQ.q.length')==1 and not await g.evaluate('[...document.querySelectorAll("#lteams li.ent-wait")].some(l=>l.textContent.includes("Max"))'),'Max no se forma: entra luego luego')
         await until(g,'ENT.rate()===0',3000); f1=await g.evaluate(BIG); m1=await g.evaluate('[__tw.playState,Math.round(__tw.currentTime),document.getElementById("tcss").getAnimations().map(a=>a.playState+":"+Math.round(a.currentTime)).join()]')
