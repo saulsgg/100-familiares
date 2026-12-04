@@ -436,6 +436,13 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     Lava ya no tiene sonidos: solo los archivos del dueño (`FXSND`). La insignia del aura de Lava es un cristal
     (`img/kaiju/lava_cristal.svg`), ya no la cara. Todo con su versión ligera. Para otro set solo se agrega su objeto
     `FXP.hielo={…}`.
+  - 📨 **El letrero del robo y el borde de la entrada le parecieron feos (dic 2026)**: demo rápida mandada con 2 opciones de
+    cada uno sobre una textura de lava nueva (`img/kaiju/lava_tex.webp`, la arma `fuente/kaiju/lava_tex.py`: placas de
+    costra oscura con vetas de magma, se repite sin costuras). Letrero A «Lava viva» (la lava corre por toda la cinta) o
+    B «Obsidiana» (piedra negra con orillas de lava y letras de oro fundido), los dos con cristalitos de ámbar a los
+    lados del texto; borde A «Lava viva» (el borde de la fila es lava que corre) o B «Costura de magma» (costra oscura
+    con una veta brillante y un punto de luz que le da la vuelta). Esperando cuál escoge; luego se pone en el juego en
+    lugar de lo de ahora (`rib_lava.py` y las piedras de `ent()` en `j_fxp.js`).
   - **Letras del kaiju** (dic 2026, pidió el dueño): ahora son de lava (`.w-kaiju` en `cmd.css`: lava viva con costra
     oscura que late, `wrLava`; entrada `WRIN.kaiju`: brotan al rojo blanco, rebotan, se enfrían y pisotón). **Son solo del
     1.er lugar**: el 2.° de noviembre ya no las recibe y a quien se las dieron se le quitan (`TPREV`/`tpRev` en
