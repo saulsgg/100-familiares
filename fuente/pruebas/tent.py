@@ -36,6 +36,7 @@ async def main():
             if team is not None: await pg.click(f'#pteams [data-t="{team}"]')
             P[n]=pg; return pg
         # ---- común (confeti): dentro de su tarjeta, sin fila
+        await until(g,'__ent.entTvReady()',6000)   # (dic 2026) ninguna sale hasta que la tele lleva 2.5 s abierta y se ve
         await join('Ana','ce_confeti',0); await g.wait_for_timeout(500)
         r=await g.evaluate('__rec.slice(-30)'); ok(any(x['c']>0 for x in r) and not any(x['wait'] for x in r),'común: sale de una vez dentro de su tarjeta, sin fila')
         await g.wait_for_timeout(1200); ok(await g.evaluate('document.querySelectorAll(".ent-l").length')==0,'y se quita sola (~1 s)')

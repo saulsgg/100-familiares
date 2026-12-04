@@ -358,7 +358,9 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
    celular todo dice «🕰️ Atemporal» en vez de «👑 Del creador». Lo único que faltaba aprobar de la muestra era la
    entrada (reloj de bolsillo que dibuja la tarjeta): va así en el video.
 6. **Revisión final**: todas las pruebas, teles viejas y modo ligero.
-- El **cambio de link** sigue en pausa hasta que el dueño diga.
+- El **cambio de link** sigue en pausa hasta que el dueño diga (lo repitió en dic 2026).
+- **Orden que pidió (dic 2026)**: 1) el arreglo de la entrada (v81) · 2) revisión final en teles viejas y modo ligero ·
+  3) demo rápida de la entrada «Arcoíris». Además ya aprobó agregar los momentos «Rompe ruletas» y «Por una nariz».
 
 ### Efectos especiales: poderes y entradas con marco (CAMBIO DE RUMBO, dic 2026 — ESTO MANDA)
 - **Regla general**: **nada de modelos animados en pantalla** (ni el kaiju completo, ni la cabeza, ni la sombra). El modelo
@@ -372,9 +374,9 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
   - **Lava**: borde de roca con grietas de magma que se encienden, cristales de ámbar brillando y brasas saliendo, con
     temblor ligero y sonido.
   - Las míticas y secretas que ya existen se pasan a este estilo, cada una con su tema, **pero primero se le manda la
-    lista con la idea de cada una**. Solo existe una mítica («Arcoíris»; secretas no hay). 📨 Idea mandada (dic 2026),
-    esperando su visto bueno: marco de cristal que se llena de luz como prisma, ola de colores por el borde, destellos y
-    estrellitas en las esquinas, arco de luz que queda arriba, acorde de campanitas.
+    lista con la idea de cada una**. Solo existe una mítica («Arcoíris»; secretas no hay). ✅ Le gustó la idea (dic 2026)
+    y pidió **demo rápida**: marco de cristal que se llena de luz como prisma, ola de colores por el borde, destellos y
+    estrellitas en las esquinas, arco de luz que queda arriba (el acorde de campanitas, cuando pase los sonidos).
 - **Categoría nueva del vestidor «Poder»**, con su casilla por momento; cada jugador escoge un efecto por casilla y
   puede combinar efectos de distintos sets. Momentos:
   - **Robo grande**: cuando ese jugador hace un robo grande.
@@ -383,8 +385,8 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
   - **Tablero perfecto**: su equipo destapa todas las respuestas sin ningún ✕.
   - **Remontada**: su equipo gana después de ir perdiendo por mucho.
   - Para que no canse: **máximo 1 o 2 poderes por partida**; si se juntan, **sale el más raro**. Cada poder dice en el
-    vestidor qué hace y de dónde sale. Otro momento igual de raro: **proponérselo antes de agregarlo** (📨 propuestos:
-    «Rompe ruletas» y «Por una nariz»; esperan su respuesta).
+    vestidor qué hace y de dónde sale. Otro momento igual de raro: **proponérselo antes de agregarlo** (✅ dic 2026: dijo
+    que sí a **«Rompe ruletas»** y **«Por una nariz»** como momentos nuevos de «Poder»).
 - **Poderes del set de Lava** (premio del 1.er lugar de temporada; se le dan al 1.° de noviembre):
   - **Robo grande**: las fichas robadas se incendian y se derriten de verdad: la ficha misma al rojo vivo, grietas
     brillantes, se deforma y gotea como cera, llamas y humo, y luego regresa a la normalidad. Los puntos vuelan al
@@ -396,7 +398,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
   - **Ganar sin que les roben**: lluvia de brasas, destello y temblor corto.
 - **Paquete de efectos por set**: todo en un solo lugar del código; cada set futuro solo define sus efectos (Lava: fuego
   y lava; otros: hielo, rayo, etc.).
-- Teles viejas y modo ligero: versión simple. Sonidos: los que pase el dueño (mientras, los provisionales).
+- Teles viejas y modo ligero: versión simple. Sonidos: **los pasa el dueño después** (dic 2026); mientras, sin sonido.
 - **No publicar**: primero un video del robo grande, el MVP y la entrada de Lava. Cálculo que se le dio: 7 a 8 h y 2 a
   2.5 millones de tokens.
 - ✅ **Publicado en la v80** (dic 2026, sin sonidos; aprobado con el video). Cómo quedó:
@@ -509,6 +511,14 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
   ✅ v78 (pidió el dueño, aplica a **todas** las entradas): ya no sale «¡LLEGÓ EL CAMPEÓN!» ni la foto en un cuadro
   grande; pasa la animación y al terminar aparece una luz en su lugar de la sala y ahí aparece el jugador (`full()` en
   `tienda.js`). `tent` y `tcre` revisan que no haya letrero.
+  ✅ v81 (arreglo urgente, dic 2026: al 1.° de noviembre no le salía su entrada de Lava; la del dueño sí): la tele anotaba
+  «ya se le hizo» en `j-entd` **en cuanto llegaba**, aunque nadie la viera. Si la tele se recargaba (p. ej. al
+  actualizarse sola a la v80) o se abría con su celular ya conectado, la entrada se cortaba y ya no volvía a salir; y si
+  ya en la sala se cambiaba de entrada, la nueva tampoco salía. Ahora `j-entd.u` guarda `uid|entrada` y se anota solo
+  cuando la entrada **terminó de verse** (`entMark` al final de `entPlay`; si no se pudo ver, se reintenta a los 3 s), una
+  entrada nueva sí sale (una vez), y ninguna sale antes de que la tele esté lista (`entTvReady()`: 2.5 s abierta,
+  visible y sin el aviso del sonido, o ya con 15 s abierta; la de quien juega desde la pantalla sigue con `entMeReady`).
+  Prueba: `tent2`.
 - **Saltar animaciones largas** (presentación y final): solo el anfitrión, o si **todos** los jugadores votan que sí
   (no por mayoría).
   ✅ v74: `fuente/juego/j_long.js` (`longStart(k,alSaltar)`/`longEnd()`; avisa `{t:'long',on,v,n}` a los celulares).
@@ -686,7 +696,9 @@ Reglas del tema:
   que flota. Cálculo que se le dio para terminarlo: unas 4 h y ~1 millón de tokens. Decisión chica: el 3.er lugar se
   queda también con la burbuja de Lava que ya tenía (solo se pidió quitar las letras al 2.°).
 
-**Mes 2 (diciembre). Tiene que estar listo antes de que termine diciembre.**
+**Mes 2 (diciembre). EN PAUSA hasta que el dueño diga** (dic 2026: no tiene que estar antes de fin de mes; **se le reparte
+después a los ganadores de diciembre, igual que con noviembre**: `TPSETS` con la fecha del mes y `tpFix` les da lo que
+falte a quien ya ganó).
 - 1.° **Mecakaiju**, el más trabajado:
   - Icono animado, aura, letras y burbuja.
   - Entrada: aterriza con propulsores, escanea con un láser rojo e imprime la tarjeta de arriba a abajo.

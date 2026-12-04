@@ -19,7 +19,7 @@ def ok(c,msg):
 def prof(ce): return json.dumps({'wel':1,'coin':0,'c':{},'ach':{},'own':({'ce:'+ce:1} if ce else {}),'eq':({'ce':ce} if ce else {})})
 REC='''window.__rec=[];window.__t0=performance.now();setInterval(()=>{try{const q=s=>document.querySelectorAll(s).length;
   __rec.push({t:Math.round(performance.now()),l:q('.ent-l'),full:q('.ent-full'),me:window.ENTQ?(ENTQ.st.me||''):'',
-  done:((JSON.parse(localStorage.getItem('j-entd')||'null')||{u:[]}).u||[]).indexOf('me')>=0})}catch(e){}},60)'''
+  done:((JSON.parse(localStorage.getItem('j-entd')||'null')||{u:[]}).u||[]).some(x=>x==='me'||String(x).indexOf('me|')===0)})}catch(e){}},60)'''
 async def tele(b,ce,me=True,errs=None):
     g=await (await b.new_context(viewport={'width':1280,'height':720})).new_page()
     g.on('pageerror',lambda e:errs.append('tele '+str(e)))
