@@ -338,7 +338,8 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
    su visto bueno.** Cómo grabar la demo: `fuente/kaiju/demo/` (ver el paso 7 del LEEME).
    🔁 **CAMBIO DE RUMBO (dic 2026, lo pidió el dueño; manda sobre lo de arriba y sobre las reglas de los kaijus):**
    ver «Efectos especiales: poderes y entradas con marco» más abajo. Ya no hay cabeza ni sombra en la tele.
-3. **Los demás kaijus y premios de temporada, EN PAUSA** hasta que el dueño diga: no hacer prompts ni modelos de ningún
+3. **Los demás kaijus y premios de temporada, EN PAUSA** hasta que el dueño diga (también el Dragón del trueno y la
+   Polilla de luz de noviembre: después, con puro efecto y sin criaturas dibujadas con código): no hacer prompts ni modelos de ningún
    otro kaiju (Dragón, Polilla, Meca, Simio, Ptero, Leviatán…). Cuando se retome: el método de «Ilustraciones nuevas».
 4. ✅ **Entrada de quien juega desde la pantalla** (v79): mismas reglas; espera a que la tele ya se vea y se oiga
    (`entMeReady()` en `j_ent.js`). Prueba: `tentme`.
@@ -674,8 +675,9 @@ Reglas del tema:
 - 2.° **Dragón del trueno**, dorado de tres cabezas: letras como relámpago triple, burbuja, y entrada con las tres
   cabezas rugiendo.
 - 3.° **Polilla de luz**: letras como polvo brillante de alas, y burbuja. Sencilla.
-- 📨 **Demo rápida del 2.° y 3.° mandada (dic 2026), esperando su visto bueno** (después de la v80; la hace
-  `demo.py` en la carpeta de borradores, no está en el repo). Solo efectos, sin dibujar a los monstruos (regla de
+- ⏸️ **Dragón del trueno y Polilla de luz, EN PAUSA (dic 2026, lo dijo el dueño)**: se hacen después, con **puro
+  efecto** y **sin criaturas dibujadas con código**. No empezarlos hasta que él diga. Lo que se le mandó como demo
+  rápida (después de la v80; la hizo `demo.py` en la carpeta de borradores, no está en el repo) queda como idea: Solo efectos, sin dibujar a los monstruos (regla de
   «Efectos especiales»). Dragón del trueno: letras «Relámpago triple» (oro al rojo blanco con contorno; caen en 3 tandas,
   cada una con su rayo, y cada tercio de las letras chispea por su lado), burbuja de tormenta con filo de oro y un
   rayito que chispea, y entrada = el borde de la fila se oscurece como tormenta, le pegan 3 rayos desde arriba (sus 3
