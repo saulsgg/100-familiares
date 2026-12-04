@@ -343,7 +343,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
 4. ✅ **Entrada de quien juega desde la pantalla** (v79): mismas reglas; espera a que la tele ya se vea y se oiga
    (`entMeReady()` en `j_ent.js`). Prueba: `tentme`.
 5. **Su set «Atemporal»** (lo acordado; video antes de publicar).
-   📨 **Hecho en la rama de trabajo, SIN publicar (esperando su visto bueno con el video)**: el set completo ya está en el
+   ✅ **Publicado en la v80** (lo aprobó con el video): el set completo ya está en el
    juego con los ids de siempre (nadie pierde nada): aura `AU.creador` (reloj de bolsillo, `auras.js`; sin emoji enfrente),
    título `tp_creador` «Atemporal» (`.tit-atm`, dorado), letras `wrAtmIn()` (`WRIN.creador` con `f`, `logros.js`),
    burbuja `bu_creador` (relojito con tic; `.tic` al mandar, `chatAdd` en `app.js`), fondo `fo_creador` = túnel del
@@ -398,7 +398,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
 - Teles viejas y modo ligero: versión simple. Sonidos: los que pase el dueño (mientras, los provisionales).
 - **No publicar**: primero un video del robo grande, el MVP y la entrada de Lava. Cálculo que se le dio: 7 a 8 h y 2 a
   2.5 millones de tokens.
-- 📨 **Hecho en la rama de trabajo, SIN publicar (esperando su visto bueno con el video)**. Cómo quedó:
+- ✅ **Publicado en la v80** (dic 2026, sin sonidos; aprobado con el video). Cómo quedó:
   - **Datos** (`tienda.js`, compartido): `PWM` = los 5 momentos (`st` robo grande, `mv` MVP, `cl` ganar sin que les roben,
     `pf` tablero perfecto, `rm` remontada = ganar tras ir 100 puntos o más abajo al empezar alguna ronda) y `PWR` = los
     poderes (`{id,m,fx,r,e,n,d}`: momento, paquete, rareza, emoji, nombre y qué hace). Se tienen con `own['pw:<id>']`
