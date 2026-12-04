@@ -415,11 +415,12 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
     if(t===4&&!o.prev)return atm(el,o,lite);
-    let ms=o.ms||(t>=3&&!o.prev&&XFX[k]&&XFX[k].ms)||MS[Math.min(t,3)];if(o.prev)ms=Math.min(ms,1600);if(lite)ms=Math.min(ms,[800,1000,1200,2200][Math.min(t,3)]);
+    let ms=o.ms||(t>=2&&!o.prev&&XFX[k]&&XFX[k].ms)||MS[Math.min(t,3)];if(o.prev)ms=Math.min(ms,1600);if(lite)ms=Math.min(ms,[800,1000,1200,2200][Math.min(t,3)]);
     const X={L:[]},snd=(n,v)=>{try{o.snd&&o.snd(n,v)}catch(e){}};
     if(o.prev||t<=1){const c=card(X,el,t===1);if(t===4)c.fx.className+=' ent-a';
       if(lite){flash(el,'#ffb627',ms);const e=mk(c.fx,ICO[k]||'✨',`font-size:${Math.min(40,c.h*.7)}px`);an(e,[{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(.5)`,opacity:0},{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(1)`,opacity:1,offset:.3},{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(1)`,opacity:0}],{duration:ms})}
       else CARD[k](el,c,ms);if(t===1&&!o.prev)snd('qok',.45)}
+    else if(t===2&&XFX[k]){snd('rec',.6);/* míticas con su propio marco (p. ej. «Arcoíris» en j_fxp.js) */let own=false;try{XFX[k](lay(X,'ent-room'),el,ms,o,lite);own=true}catch(e){}if(!own)flash(el,'#ffffff',ms)}
     else if(t===2){snd('rec',.6);if(lite){flash(el,'#ffffff',ms);const RF=lay(X,'ent-room'),g=mk(RF,'',`width:${innerWidth}px;height:${innerHeight}px;background:rgba(255,255,255,.18)`);an(g,[{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:ms})}
       else(ROOM[k]||((X,el,ms)=>CARD[k](el,card(X,el,true),ms)))(X,el,ms)}
     else{/* las que tienen su propia entrada (ENT.X[k](capa,tarjeta,ms,o,lite), p. ej. el marco de Lava en j_fxp.js) */

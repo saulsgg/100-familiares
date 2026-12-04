@@ -370,8 +370,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
 6. **Revisión final**: todas las pruebas, teles viejas y modo ligero.
 - El **cambio de link** sigue en pausa hasta que el dueño diga (lo repitió en dic 2026).
 - **Orden que pidió (dic 2026)**: 1) ✅ el arreglo de la entrada (v81) · 2) ✅ revisión final en teles viejas y modo ligero
-  (v82) · 3) 📨 demo rápida de la entrada «Arcoíris» (mandada, esperando su visto bueno; está en la rama de trabajo, ver
-  «Efectos especiales»). ✅ Los momentos «Rompe ruletas» y «Por una nariz» van en la v82.
+  (v82) · 3) ✅ entrada «Arcoíris» con marco (v83; ver «Efectos especiales»). ✅ Los momentos «Rompe ruletas» y «Por una nariz» van en la v82.
 
 ### Efectos especiales: poderes y entradas con marco (CAMBIO DE RUMBO, dic 2026 — ESTO MANDA)
 - **Regla general**: **nada de modelos animados en pantalla** (ni el kaiju completo, ni la cabeza, ni la sombra). El modelo
@@ -388,12 +387,12 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     lista con la idea de cada una**. Solo existe una mítica («Arcoíris»; secretas no hay). ✅ Le gustó la idea (dic 2026)
     y pidió **demo rápida**: marco de cristal que se llena de luz como prisma, ola de colores por el borde, destellos y
     estrellitas en las esquinas, arco de luz que queda arriba (el acorde de campanitas, cuando pase los sonidos).
-    📨 **Demo mandada (dic 2026), SIN publicar, esperando su visto bueno**: está como parche en
-    `fuente/rediseno/arcoiris_demo.patch` (se aplica con `git apply` cuando la apruebe): `FXP.arcoiris` en `j_fxp.js`
+    ✅ **Publicada en la v83** (dic 2026; de la demo dijo «se ve excelente»): `FXP.arcoiris` en `j_fxp.js`
     (`ce_arcoiris`, 2.2 s; aro de prisma con colores que giran, filo de cristal, franja de luz, brillo de colores hacia
     adentro, la sala se pinta de colores un instante, estrellitas en las esquinas, destellos y el arco de 6 colores por
     dentro de la fila, detrás del nombre; en ligero solo el aro) y en `tienda.js` las míticas (tier 2) con efecto propio
-    en `XFX` lo usan en vez del destello de siempre. Video: `fuente/rediseno/arcoiris_grabar.py`.
+    en `XFX` lo usan en vez del destello de siempre (en teles viejas sale el aro, por el modo ligero). Prueba: `tarc`.
+    Video: `fuente/rediseno/arcoiris_grabar.py`.
 - **Categoría nueva del vestidor «Poder»**, con su casilla por momento; cada jugador escoge un efecto por casilla y
   puede combinar efectos de distintos sets. Momentos:
   - **Robo grande**: cuando ese jugador hace un robo grande.

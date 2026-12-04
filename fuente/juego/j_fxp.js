@@ -182,6 +182,62 @@ FXP.lava=(()=>{
 
   return{ce:'ce_kaiju',entMs:3600,st,mv,cl,ent}})();
 
+
+/* ===================== ENTRADA «ARCOÍRIS» (mítica; demo dic 2026) =====================
+   El borde normal de la fila se vuelve de cristal, se llena de luz como prisma, una ola de colores corre por el borde,
+   salen destellos y estrellitas en las esquinas, la sala se pinta de colores un instante y arriba queda un arco de luz.
+   Va dentro de la fila y debajo de su contenido (como la de Lava), con su misma forma. En ligero: solo el borde de colores. */
+FXP.arcoiris=(()=>{const RB=['#ff3b5c','#ff9a2e','#ffe14d','#3ee07a','#2fb6ff','#9a5cff'];
+  function ent(F,el,ms,o,lite){F.classList.add('kai-ent');const Tm=kTm(F),t0=kNow();
+    let bw=0;try{bw=parseFloat(getComputedStyle(el).borderTopWidth)||0}catch(e){}
+    const reg=a=>{try{if(a&&window.ENT&&ENT.reg)ENT.reg(a)}catch(e){}return a},M=x=>Math.max(0,Math.min(.999,x));
+    try{o.reveal&&o.reveal()}catch(e){}
+    const lb=document.createElement('i');lb.className='fx-lvb fx-arb';lb.setAttribute('data-fxk','');lb.setAttribute('aria-hidden','true');if(bw)lb.style.cssText=`left:${-bw}px;top:${-bw}px;right:${-bw}px;bottom:${-bw}px`;
+    el.setAttribute('data-fxlv','');el.insertBefore(lb,el.firstChild);
+    let done=false;const clean=()=>{if(done)return;done=true;lb.remove();el.removeAttribute('data-fxlv')};
+    const chk=setInterval(()=>{if(!F.isConnected||!el.isConnected){clean();clearInterval(chk)}},250);Tm(ms-20,()=>{clean();clearInterval(chk)});
+    reg(kA(kP(F,'width:1px;height:1px;opacity:0'),[{opacity:0},{opacity:0}],{duration:ms,easing:'linear'}));
+    const hh=lb.clientHeight||60,T=Math.max(4,Math.min(7,hh*.11)),px=v=>v.toFixed(1)+'px';
+    /* el aro de colores (recortado al borde) con un degradado de colores que gira por dentro */
+    const ring=document.createElement('i');ring.className='fx-arr';ring.style.padding=px(T);lb.appendChild(ring);
+    const sp=document.createElement('i');sp.className='fx-ars';ring.appendChild(sp);
+    if(lite){reg(kA(ring,[{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}],{duration:ms,easing:'linear'}));return}
+    /* 1) cristal: un filo blanco y transparente que aparece primero */
+    const gl=document.createElement('i');gl.className='fx-arg';gl.style.padding=px(T);lb.appendChild(gl);
+    reg(kA(gl,[{opacity:0},{opacity:1,offset:M(.1)},{opacity:.85,offset:M(.3)},{opacity:.35,offset:M(.5)},{opacity:.35,offset:M(.85)},{opacity:0}],{duration:ms,easing:'linear'}));
+    /* 2) se llena de luz: una franja brillante cruza la fila en diagonal */
+    const sw=document.createElement('i');sw.className='fx-arw';lb.appendChild(sw);
+    reg(kA(sw,[{transform:'translateX(-120%) skewX(-20deg)',opacity:0},{transform:'translateX(-120%) skewX(-20deg)',opacity:1,offset:M(.06)},{transform:'translateX(260%) skewX(-20deg)',opacity:1,offset:M(.36)},{transform:'translateX(260%) skewX(-20deg)',opacity:0}],{duration:ms,easing:'linear'}));
+    /* 3) la ola de colores: el aro se enciende detrás del cristal y los colores corren alrededor */
+    reg(kA(ring,[{opacity:0,filter:'brightness(1.8) saturate(.4)'},{opacity:0,filter:'brightness(1.8) saturate(.4)',offset:M(.18)},{opacity:1,filter:'brightness(1.6) saturate(1)',offset:M(.32)},
+      {opacity:1,filter:'brightness(1.15) saturate(1.1)',offset:M(.6)},{opacity:.9,filter:'brightness(1.1) saturate(1)',offset:M(.82)},{opacity:0,filter:'brightness(1) saturate(1)'}],{duration:ms,easing:'linear'}));
+    reg(kA(sp,[{transform:'rotate(0deg)'},{transform:'rotate(540deg)'}],{duration:ms,easing:'cubic-bezier(.3,.1,.4,1)'}));
+    /* un brillo de colores hacia adentro de la fila */
+    const gw=document.createElement('i');gw.className='fx-arh';lb.appendChild(gw);
+    reg(kA(gw,[{opacity:0},{opacity:0,offset:M(.22)},{opacity:1,offset:M(.36)},{opacity:.55,offset:M(.7)},{opacity:0}],{duration:ms,easing:'linear'}));
+    /* 4) la sala se pinta de colores un instante (mítica: toma toda la sala) */
+    const room=kP(F,'width:100%;height:100%;background:linear-gradient(115deg,rgba(255,59,92,.0),rgba(255,59,92,.16) 15%,rgba(255,154,46,.16) 30%,rgba(255,225,77,.15) 45%,rgba(62,224,122,.15) 60%,rgba(47,182,255,.16) 75%,rgba(154,92,255,.16) 90%,rgba(154,92,255,0));mix-blend-mode:screen');
+    reg(kA(room,[{opacity:0,transform:'translateX(-30%)'},{opacity:0,transform:'translateX(-30%)',offset:M(.24)},{opacity:1,transform:'translateX(0%)',offset:M(.38)},{opacity:0,transform:'translateX(30%)',offset:M(.62)},{opacity:0,transform:'translateX(30%)'}],{duration:ms,easing:'linear'}));
+    const R=fxRect(el);
+    /* 5) estrellitas en las cuatro esquinas, una tras otra */
+    const star=(x,y,d,s,c)=>{const e=kP(F,`left:${x-s/2}px;top:${y-s/2}px;width:${s}px;height:${s}px`,`<svg viewBox="-10 -10 20 20" width="${s}" height="${s}"><path d="M0-10Q1.2-1.2 10 0Q1.2 1.2 0 10Q-1.2 1.2-10 0Q-1.2-1.2 0-10Z" fill="#fff" stroke="${c}" stroke-width="1.2"/><circle r="2.2" fill="${c}"/></svg>`,'fx-arst');
+      reg(kA(e,[{transform:'scale(0) rotate(-60deg)',opacity:0},{transform:'scale(0) rotate(-60deg)',opacity:0,offset:M(d)},{transform:'scale(1.25) rotate(0deg)',opacity:1,offset:M(d+.08)},{transform:'scale(.9) rotate(20deg)',opacity:1,offset:M(d+.2)},{transform:'scale(0) rotate(60deg)',opacity:0,offset:M(d+.32)},{transform:'scale(0)',opacity:0}],{duration:ms,easing:'linear'}))};
+    const S=Math.max(18,Math.min(30,R.height*.5));
+    [[R.left+3,R.top+3,.26,RB[0]],[R.right-3,R.top+3,.34,RB[2]],[R.right-3,R.bottom-3,.42,RB[4]],[R.left+3,R.bottom-3,.5,RB[5]]].forEach(q=>{star(q[0],q[1],q[2],S,q[3]);star(q[0]+(q[0]<R.left+R.width/2?14:-14),q[1]+(q[1]<R.top+R.height/2?-10:10),q[2]+.06,S*.55,q[3])});
+    /* destellos de colores que salen del borde */
+    const E=kFx(F),per=(R.width+R.height)*2;
+    E.d((x,t,dt)=>{const a=(t-t0)/ms;if(a>1||done)return false;
+      if(dt>0&&a>.24&&a<.75){const n0=dt*(10+per*.02);for(let n=Math.floor(n0+Math.random());n>0;n--){let s=Math.random()*per,px2,py2,vx=0,vy=0;
+          if(s<R.width){px2=R.left+s;py2=R.top;vy=-1}else if(s<R.width+R.height){px2=R.right;py2=R.top+s-R.width;vx=1}else if(s<2*R.width+R.height){px2=R.right-(s-R.width-R.height);py2=R.bottom;vy=1}else{px2=R.left;py2=R.bottom-(s-2*R.width-R.height);vx=-1}
+          E.p({x:px2,y:py2,vx:vx*kR(10,40)+kR(-8,8),vy:vy*kR(10,40)+kR(-8,8),g:0,dr:1.5,life:kR(300,650),s:kR(1,2),a:1,fl:1,ph:kR(0,6),spr:'spark',op:'lighter',col:RB[Math.floor(Math.random()*6)]})}}
+      return true});
+    /* 6) el arco de luz: se dibuja de orilla a orilla por dentro de la fila, detrás del nombre (no tapa nada) */
+    const aw=lb.clientWidth||R.width,ah=lb.clientHeight||R.height,pd=T+2,top=Math.max(3,ah*.1);
+    const arcs=RB.map((c,i)=>{const rx=aw/2-pd-i*3.6,ry=ah-top-i*3.6;return ry>4?`<path d="M${(aw/2-rx).toFixed(1)} ${(ah+1).toFixed(1)}A${rx.toFixed(1)} ${ry.toFixed(1)} 0 0 1 ${(aw/2+rx).toFixed(1)} ${(ah+1).toFixed(1)}" fill="none" stroke="${c}" stroke-width="3.6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>`:''}).join('');
+    const arc=document.createElement('i');arc.className='fx-arc';arc.innerHTML=`<svg width="${aw}" height="${ah}" viewBox="0 0 ${aw} ${ah}">${arcs}</svg>`;lb.appendChild(arc);
+    [...arc.querySelectorAll('path')].forEach((p,i)=>reg(kA(p,[{strokeDashoffset:100},{strokeDashoffset:100,offset:M(.3+i*.025)},{strokeDashoffset:0,offset:M(.56+i*.025)},{strokeDashoffset:0}],{duration:ms,easing:'linear'})));
+    reg(kA(arc,[{opacity:.8},{opacity:.8,offset:M(.78)},{opacity:0}],{duration:ms,easing:'linear'}))}
+  return{ce:'ce_arcoiris',entMs:2200,ent}})();
 /* las entradas con marco de cada paquete (ENT.X en tienda.js) */
 Object.keys(FXP).forEach(k=>{const P=FXP[k];if(!P||!P.ent||!P.ce||!window.ENT||!ENT.X)return;const f=(F,el,ms,o,lite)=>P.ent(F,el,ms,o||{},lite);f.ms=P.entMs||3600;ENT.X[P.ce.replace(/^ce_/,'')]=f});
 window.__j.fxp=FXP;

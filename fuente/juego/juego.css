@@ -562,3 +562,16 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .rib.fx-lava small{color:#ffd9a0;text-shadow:0 2px 0 #1a0603,0 0 10px rgba(255,120,30,.9)}
 .lite .rib.fx-lava::before{animation:none}
 /* /RIB-LAVA */
+
+/* ===== entrada «Arcoíris» (demo dic 2026): borde de cristal con ola de colores (FXP.arcoiris en j_fxp.js) ===== */
+.fx-arb .fx-arr,.fx-arb .fx-arg,.fx-arb .fx-arh{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;pointer-events:none;box-sizing:border-box}
+.fx-arb .fx-arr,.fx-arb .fx-arg{-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;overflow:hidden}
+.fx-arb .fx-arr{opacity:0}
+.fx-arb .fx-ars{position:absolute;left:50%;top:50%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;background:conic-gradient(#ff3b5c,#ff9a2e,#ffe14d,#3ee07a,#2fb6ff,#9a5cff,#ff3b5c)}
+.fx-arb .fx-arg{opacity:0;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.3) 35%,rgba(220,240,255,.85) 55%,rgba(255,255,255,.25) 75%,rgba(255,255,255,.9))}
+.fx-arb .fx-arw{position:absolute;top:-20%;bottom:-20%;left:0;width:28%;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55) 40%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.55) 60%,rgba(255,255,255,0))}
+.fx-arb .fx-arh{opacity:0;box-shadow:inset 0 0 18px 2px rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.5);background:linear-gradient(90deg,rgba(255,59,92,.12),rgba(255,225,77,.1),rgba(62,224,122,.1),rgba(47,182,255,.12),rgba(154,92,255,.12))}
+.fx-arst{filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
+
+.fx-arb .fx-arc{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.fx-arb .fx-arc svg{position:absolute;left:0;top:0;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}

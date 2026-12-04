@@ -1457,6 +1457,19 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .lite .rib.fx-lava::before{animation:none}
 /* /RIB-LAVA */
 
+/* ===== entrada «Arcoíris» (demo dic 2026): borde de cristal con ola de colores (FXP.arcoiris en j_fxp.js) ===== */
+.fx-arb .fx-arr,.fx-arb .fx-arg,.fx-arb .fx-arh{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;pointer-events:none;box-sizing:border-box}
+.fx-arb .fx-arr,.fx-arb .fx-arg{-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;overflow:hidden}
+.fx-arb .fx-arr{opacity:0}
+.fx-arb .fx-ars{position:absolute;left:50%;top:50%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;background:conic-gradient(#ff3b5c,#ff9a2e,#ffe14d,#3ee07a,#2fb6ff,#9a5cff,#ff3b5c)}
+.fx-arb .fx-arg{opacity:0;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.3) 35%,rgba(220,240,255,.85) 55%,rgba(255,255,255,.25) 75%,rgba(255,255,255,.9))}
+.fx-arb .fx-arw{position:absolute;top:-20%;bottom:-20%;left:0;width:28%;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55) 40%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.55) 60%,rgba(255,255,255,0))}
+.fx-arb .fx-arh{opacity:0;box-shadow:inset 0 0 18px 2px rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.5);background:linear-gradient(90deg,rgba(255,59,92,.12),rgba(255,225,77,.1),rgba(62,224,122,.1),rgba(47,182,255,.12),rgba(154,92,255,.12))}
+.fx-arst{filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
+
+.fx-arb .fx-arc{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.fx-arb .fx-arc svg{position:absolute;left:0;top:0;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
+
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
   background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 26%,transparent 80%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#24813f 0 34px,#2b9049 34px 68px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
@@ -2080,7 +2093,7 @@ body.ver{overflow-x:hidden}
 
 <script>
 {
-const APPV='botones-v82';
+const APPV='botones-v83';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={mute:false,music:'baja',gm:'j1',anime:true,order:'orden'};const view=()=>'tablero';let introOn=false;let flowTok=0;
@@ -3973,11 +3986,12 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
     if(t===4&&!o.prev)return atm(el,o,lite);
-    let ms=o.ms||(t>=3&&!o.prev&&XFX[k]&&XFX[k].ms)||MS[Math.min(t,3)];if(o.prev)ms=Math.min(ms,1600);if(lite)ms=Math.min(ms,[800,1000,1200,2200][Math.min(t,3)]);
+    let ms=o.ms||(t>=2&&!o.prev&&XFX[k]&&XFX[k].ms)||MS[Math.min(t,3)];if(o.prev)ms=Math.min(ms,1600);if(lite)ms=Math.min(ms,[800,1000,1200,2200][Math.min(t,3)]);
     const X={L:[]},snd=(n,v)=>{try{o.snd&&o.snd(n,v)}catch(e){}};
     if(o.prev||t<=1){const c=card(X,el,t===1);if(t===4)c.fx.className+=' ent-a';
       if(lite){flash(el,'#ffb627',ms);const e=mk(c.fx,ICO[k]||'✨',`font-size:${Math.min(40,c.h*.7)}px`);an(e,[{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(.5)`,opacity:0},{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(1)`,opacity:1,offset:.3},{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(1)`,opacity:0}],{duration:ms})}
       else CARD[k](el,c,ms);if(t===1&&!o.prev)snd('qok',.45)}
+    else if(t===2&&XFX[k]){snd('rec',.6);/* míticas con su propio marco (p. ej. «Arcoíris» en j_fxp.js) */let own=false;try{XFX[k](lay(X,'ent-room'),el,ms,o,lite);own=true}catch(e){}if(!own)flash(el,'#ffffff',ms)}
     else if(t===2){snd('rec',.6);if(lite){flash(el,'#ffffff',ms);const RF=lay(X,'ent-room'),g=mk(RF,'',`width:${innerWidth}px;height:${innerHeight}px;background:rgba(255,255,255,.18)`);an(g,[{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:ms})}
       else(ROOM[k]||((X,el,ms)=>CARD[k](el,card(X,el,true),ms)))(X,el,ms)}
     else{/* las que tienen su propia entrada (ENT.X[k](capa,tarjeta,ms,o,lite), p. ej. el marco de Lava en j_fxp.js) */

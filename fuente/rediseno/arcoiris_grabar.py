@@ -1,4 +1,4 @@
-# Graba la demo de la entrada «Arcoíris» (con arcoiris_demo.patch aplicado y fuente/pruebas/servidores.sh corriendo).
+# Graba la demo de la entrada «Arcoíris» (con fuente/pruebas/servidores.sh corriendo).
 # Hugo: normal · Caro: cámara lenta (ENT.speed) · Leo: modo ligero. El video sale en $OUT/arcoiris_vid.
 import asyncio,sys,os,json,glob,shutil
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','pruebas'))
