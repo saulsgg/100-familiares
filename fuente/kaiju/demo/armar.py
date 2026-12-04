@@ -21,7 +21,7 @@ def kat(real):
         if m[0]<=real:k=m[2]
     return k
 # la entrada va con acercamiento a la columna de los Dorados (la sala completa se ve chiquita en 1920×1080)
-segs=[];ranges=[('a0','a1','crop=960:540:780:190,scale=1920:1080:flags=lanczos'),('b0','b1',''),('c0','c1','')];vr=[]
+segs=[];ZM='crop=960:540:780:190,scale=1920:1080:flags=lanczos';ranges=[('a0','a1',ZM),('f0','f1',ZM),('b0','b1',''),('c0','c1','')];vr=[]
 for a,b,z in ranges:
     if a not in tl['M']:continue
     r0,r1=tl['M'][a][0],tl['M'][b][0];vr.append((tl['M'][a][1],tl['M'][b][1]))

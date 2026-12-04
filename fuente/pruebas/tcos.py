@@ -57,7 +57,10 @@ async def main():
         ok('Caballo del logro «Daitaku Helios»' in org,'el caballo dice de qué logro sale')
         # ---- premio de temporada: set del kaiju
         await A.evaluate("__pf.onPe({e:'temp',n:901,v:{m:'2026-10',pl:2,mn:'octubre',pts:400}})"); await A.wait_for_timeout(300)
-        ok(await A.evaluate("!!__pf.PF.own['wr:kaiju']&&!__pf.PF.own['au:au_kaiju']&&!__pf.PF.own['bu:bu_kaiju']"),'2° lugar: solo las letras de kaiju')
+        ok(await A.evaluate("!__pf.PF.own['wr:kaiju']&&!__pf.PF.own['au:au_kaiju']&&!__pf.PF.own['bu:bu_kaiju']"),'2° lugar: ya no da las letras del kaiju (son solo del 1.er lugar)')
+        # (dic 2026) a quien se las dieron por quedar 2.° en noviembre se le quitan (y si las traía puestas, también); al 1.° no
+        ok(await A.evaluate("(()=>{const p={tp:{'2026-11':2},own:{'wr:kaiju':1,'bu:bu_coral':1},eq:{w:'kaiju',bu:'bu_coral'}},n=tpFix(p);return n===1&&!p.own['wr:kaiju']&&p.own['bu:bu_coral']===1&&p.eq.w===''&&p.eq.bu==='bu_coral'})()"),'al 2.° de noviembre se le quitan las letras del kaiju')
+        ok(await A.evaluate("(()=>{const p={tp:{'2026-11':1},own:{'wr:kaiju':1},eq:{w:'kaiju'}};tpFix(p);return p.own['wr:kaiju']===1&&p.eq.w==='kaiju'})()"),'al 1.° de noviembre no se le quitan')
         # (desde la v69, quedar en el podio también da el logro «Podio»: sale su tarjeta y se cierra)
         await until(A,'!!__pf.PF.ach.podio',5000); await A.wait_for_timeout(600); t=await A.text_content('#unlt'); ok('Podio' in t,'2° lugar: logro «Podio» con su celebración: '+t[:80]); await cerrar()
         await A.evaluate("__pf.onPe({e:'temp',n:902,v:{m:'2026-11',pl:1,mn:'noviembre',pts:900}})"); await A.wait_for_timeout(1500)

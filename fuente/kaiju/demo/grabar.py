@@ -9,15 +9,17 @@ from tapp import until as _u,hit
 OUT=os.environ.get('DEMO','/tmp/kaiju_demo')+'/v2'   # fuera del repo
 os.makedirs(OUT,exist_ok=True)
 K=float(os.environ.get('K','0.2'))   # cámara lenta durante los efectos
-RM=os.environ.get('RAPIDA','')   # demo rápida: '1' = entrada y MVP; '2' = entrada y robo grande (con la regla nueva)
+RM=os.environ.get('RAPIDA','')   # demo rápida: '1' = entrada y MVP; '2' = entrada y robo grande (con la regla nueva);
+#   '3' = entrada, «Atemporal» a media entrada de Lava (todo se detiene) y robo grande con su letrero y las letras
 RAPIDA=RM=='1'
 async def until(pg,e,ms=15000):
     r=await _u(pg,e,ms)
     if not r: print('NO LLEGÓ',e)
 PROF={'Ana':{'wel':1,'coin':0,'c':{},'ach':{},'own':{},'eq':{}},
       'Caro':{'wel':1,'coin':0,'c':{},'ach':{},'own':{},'eq':{}},
+      'Max':{'wel':1,'coin':0,'c':{},'ach':{},'own':{},'eq':{'ce':'ce_creador'},'cre':1},
       'Beto':{'wel':1,'coin':0,'c':{},'ach':{},'own':{},'tp':{'2026-11':1},'eq':{'a':'au_kaiju','ce':'ce_kaiju','bu':'bu_kaiju','w':'kaiju'}}}   # el set (y sus poderes) se los da tpFix
-AVS={'Ana':'ajolote','Caro':'jaguar','Beto':'lava'}
+AVS={'Ana':'ajolote','Caro':'jaguar','Beto':'lava','Max':'zorro'}
 HOOK="""(()=>{const O=window.AudioContext;if(O){const W=function(a){const c=a?new O(a):new O();window.__ac=c;return c};W.prototype=O.prototype;window.AudioContext=W;window.webkitAudioContext=W}
  const pn=performance.now.bind(performance),dn=Date.now,st=window.setTimeout.bind(window),si=window.setInterval.bind(window),raf=window.requestAnimationFrame.bind(window);
  const T={K:1,r0:pn(),v0:pn(),dr0:dn(),dv0:dn()};window.__realNow=dn;
@@ -53,7 +55,7 @@ async def main():
         async def cap(t,zoom=False):   # zoom: el letrero dentro del acercamiento de la entrada (armar.py recorta 960×540 desde 780,190)
             return await g.evaluate("""([t,z])=>{let d=document.getElementById('kcap');if(!d){d=document.createElement('div');d.id='kcap';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:999;background:rgba(0,0,0,.75);color:#fff;font:700 34px Rubik,sans-serif;padding:10px 26px;border-radius:14px;pointer-events:none;white-space:nowrap';document.body.appendChild(d)}d.textContent=t;d.style.display=t?'block':'none';d.style.left=z?'1260px':'50%';d.style.top=z?'200px':'14px';d.style.fontSize=z?'22px':'34px';return [__realNow(),Date.now()]}""",[t,zoom])
         P={}
-        for n,t in [('Ana',0),('Caro',0),('Beto',None)]:
+        for n,t in [('Ana',0),('Caro',0),('Beto',None)]+([('Max',None)] if RM=='3' else []):
             c=await b.new_context(viewport={'width':390,'height':844},has_touch=True); pg=await c.new_page(); pg.on('pageerror',lambda e,n=n:errs.append(n+' '+str(e)))
             await pg.add_init_script(f"if(!sessionStorage.getItem('x')){{sessionStorage.setItem('x',1);localStorage.setItem('bt-prof',{json.dumps(json.dumps(PROF[n]))});localStorage.setItem('bt-myav',{json.dumps(json.dumps(AVS[n]))});localStorage.setItem('news-seen',JSON.stringify('botones-v99'))}}")
             await pg.goto('http://'+link); await pg.fill('#pname',n); await pg.click('#joinf .big'); await until(pg,'!document.querySelector("#pick").hidden',15000)
@@ -73,6 +75,14 @@ async def main():
         await g.evaluate('(()=>{const li=[...document.querySelectorAll("#lteams li")].find(l=>l.textContent.includes("Beto"));ENT.fx("ce_kaiju",li,{lite:true,p:{n:"Beto"}})})()')
         await g.wait_for_timeout(2500)
         M['a1']=await cap('')
+        if RM=='3':   # ---- «Atemporal» llega a media entrada de Lava: todo se detiene y luego sigue donde se quedó
+            M['f0']=await cap('«Atemporal» llega a media entrada de Lava',True); await g.wait_for_timeout(1300)
+            await slow(K)
+            await g.evaluate('(()=>{const li=[...document.querySelectorAll("#lteams li")].find(l=>l.textContent.includes("Beto"));ENT.fx("ce_kaiju",li,{room:document.querySelector("#lobby .j-lin"),p:{n:"Beto"}})})()')
+            await W(1500); await P['Max'].click('#pteams [data-t="1"]')
+            await until(g,'document.body.classList.contains("ent-frz")',6000/K)
+            await until(g,'!document.querySelector(".ent-a")&&!document.querySelector(".ent-l")',16000/K); await W(600)
+            await slow(1); M['f1']=await cap('')
         # ---- 2. a jugar (esto no sale en el video): Ana y Caro destapan dos, fallan tres y Beto se roba los puntos
         await g.evaluate("document.querySelector('#lobok').click()"); await g.evaluate('__j.G.ri=2')
         for q in P.values(): await until(q,'__bt.P.phase==="go"',25000)
@@ -95,13 +105,13 @@ async def main():
             await P['Beto'].keyboard.press('Enter'); await g.wait_for_timeout(5000)
         # ---- 3. el robo grande de verdad (cámara lenta)
         if not RAPIDA:
-          M['b0']=await cap('Robo grande de Lava: los Dorados iban perdiendo 40 a 120 y con el robo quedan arriba'); await g.wait_for_timeout(1000)
+          M['b0']=await cap('Robo grande de Lava: letras de lava, fichas que se derriten y letrero de roca' if RM=='3' else 'Robo grande de Lava: los Dorados iban perdiendo 40 a 120 y con el robo quedan arriba'); await g.wait_for_timeout(1000)
           await slow(K); await P['Beto'].keyboard.press('Enter')
           await until(g,'!!__j.R.bigSteal',8000/K); await W(5200)
           await slow(1)
           await cap('Modo ligero: robo grande'); await g.wait_for_timeout(700)
           await g.evaluate("void __j.fxp.lava.st({t:1,lite:true})"); await g.wait_for_timeout(2000)
-          if RM=='2':
+          if RM in('2','3'):
             M['b1']=await cap('')
             json.dump({'T0':T0,'cal':cal,'M':M,'MK':MK,'K':K,'snd':[]},open(OUT+'/tl.json','w')); print('errores',errs)
             await ctx.close(); await b.close(); return

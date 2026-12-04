@@ -50,7 +50,7 @@ FXP.lava=(()=>{
   function st(o){return new Promise(res=>{const t=o.t===1?1:0,bd=$('#board'),sc=$('#ts'+t),tm=$('#tm'+t);
     const tiles=R&&bd?R.rev.slice(0,R.n).map((v,i)=>v?tile(i):null).filter(e=>e&&e.offsetWidth>0):[];
     if(o.lite||!bd){const F=fxLay('pw-lava'),v=kP(F,'width:100%;height:100%;background:radial-gradient(circle at 50% 55%,rgba(255,150,60,.35),rgba(255,70,10,.2) 55%,rgba(120,20,0,.05))');
-      kA(v,[{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1700});kSnd('ignite',0,.7);fxHoldCinta(0,'fx-fire');
+      kA(v,[{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1700});kSnd('ignite',0,.7);fxHoldCinta(0,'fx-fire fx-lava');
       tiles.forEach(e=>kA(e,[{filter:'none'},{filter:'sepia(1) saturate(5) hue-rotate(-25deg) brightness(1.3)',offset:.25},{filter:'sepia(1) saturate(5) hue-rotate(-25deg) brightness(1.3)',offset:.6},{filter:'none'}],{duration:1700,fill:'none'}));
       setTimeout(()=>{fxDone(F);res()},1800);return}
     const F=fxLay('pw-lava'),E=kFx(F),END=4500,t0=kNow(),br=fxRect(bd),bc=[br.left+br.width/2,br.top+br.height/2],sid=(Date.now()%1e6).toString(36);
@@ -61,7 +61,7 @@ FXP.lava=(()=>{
       return{el,w,h,f,M,ov,dp:f.querySelector('feDisplacementMap'),ca:f.querySelector('[result=a]'),cb:f.querySelector('[result=b]'),co:f.querySelector('feComposite:not([result])'),P:[...ov.querySelectorAll('path')],dt:kR(0,140)}});
     const undo=fxUndo(()=>T.forEach(z=>{z.el.style.filter='';z.el.style.zIndex='';z.ov.remove();z.f.remove()}));
     /* los puntos: esperan a que la ficha ya esté ardiendo y vuelan con estela de fuego */
-    let chip=null,lp=null,landed=0;fxHoldFly(1350,el=>{chip=el;if(el)el.classList.add('fx-fire');kSnd('whoosh',0,.8)});fxHoldCinta(3600,'fx-fire');
+    let chip=null,lp=null,landed=0;fxHoldFly(1350,el=>{chip=el;if(el)el.classList.add('fx-fire');kSnd('whoosh',0,.8)});fxHoldCinta(3600,'fx-fire fx-lava');
     E.d((x,tt,dt)=>{const a=tt-t0;if(a>END){undo();return false}
       const heat=sm(kC(a/650,0,1))*(1-sm(kC((a-2500)/1100,0,1))),chr=.8*sm(kC((a-2300)/500,0,1))*(1-sm(kC((a-3200)/1000,0,1))),
         melt=ezio(kC((a-450)/1500,0,1))*(1-ezio(kC((a-2350)/1150,0,1))),crk=kC((a-100)/600,0,1),cool=kC((a-2400)/1200,0,1),gone=kC((a-3500)/600,0,1),
@@ -126,69 +126,85 @@ FXP.lava=(()=>{
       for(;k<want;k++){const big=k%5===0;E.p({x:kR(-.05,1.05)*W,y:kR(-40,-5),vx:kR(-50,50),vy:kR(220,420),g:kR(80,160),dr:.2,life:kR(1700,2500),s:big?kR(7,12):kR(3,5.5),a:1,fl:1,ph:kR(0,6),spr:'glow',tr:big?.06:.04,col:'#ff9a30',lit:big?.8:0})}
       return true})})}
 
-  /* ===== ENTRADA (ce_kaiju) — dic 2026, 3.ª idea del dueño (DEMO RÁPIDA): el BORDE REAL de la fila cambia de estilo, con
-     su mismo tamaño y forma y SIN salirse: todo va dentro de una caja recortada exactamente a la fila (mismo lugar, mismas
-     esquinas redondas). El borde se pone de roca oscura (de abajo al centro hacia los lados), le corren grietas de magma
-     que se encienden y brillan solo hacia adentro, le salen 4 cristalitos metidos en las esquinas y suelta brasas cortitas
-     desde la orilla. Al final se enfría y queda el borde de siempre. F = la capa de ENT (se congela con «Atemporal»). ===== */
-  function ent(F,el,ms,o,lite){F.classList.add('kai-ent');const Tm=kTm(F),r=fxRect(el),z=ms/3600,NS='http://www.w3.org/2000/svg';
-    let rad=12,bw=2,bc='';try{const cs=getComputedStyle(el);rad=parseFloat(cs.borderTopLeftRadius)||12;bw=parseFloat(cs.borderTopWidth)||0;bc=cs.borderTopColor}catch(e){}rad=Math.min(rad,r.height/2);
-    const reg=a=>{try{if(a&&window.ENT&&ENT.reg)ENT.reg(a)}catch(e){}return a},shk=[o.room].filter(Boolean);   /* tiembla la sala; la caja sigue a la fila sola */
+  /* ===== ENTRADA (ce_kaiju) — dic 2026, 4.ª idea del dueño: el BORDE NORMAL de la fila (el que tienen todos) se
+     transforma en el marco de roca: se calienta, se pone al rojo y se vuelve roca con grietas de magma y cristalitos en
+     las esquinas; luego se enfría y vuelve a ser el borde de siempre. Para que sea parte de la fila y no algo pegado
+     encima, la capa va DENTRO de la fila y DEBAJO de su contenido (.fx-lvb, z-index -1 con isolation en la fila; domMorph
+     no la toca porque lleva data-fxk), con su mismo tamaño, forma y esquinas, y la sigue sola si la fila cambia.
+     F = la capa de ENT (las brasas y su reloj: se congela con «Atemporal»). ===== */
+  function ent(F,el,ms,o,lite){F.classList.add('kai-ent');const Tm=kTm(F),z=ms/3600,NS='http://www.w3.org/2000/svg',t0e=kNow();
+    let rad=12,bw=0;try{const cs=getComputedStyle(el);rad=parseFloat(cs.borderTopLeftRadius)||12;bw=parseFloat(cs.borderTopWidth)||0}catch(e){}
+    const reg=a=>{try{if(a&&window.ENT&&ENT.reg)ENT.reg(a)}catch(e){}return a},shk=[o.room].filter(Boolean);
     try{o.reveal&&o.reveal()}catch(e){}
-    /* el borde mismo de la fila (si tiene) se oscurece a roca mientras dura */
-    if(bw>0&&bc)reg(kA(el,[{borderColor:bc},{borderColor:'#2a1510',offset:.12},{borderColor:'#2a1510',offset:.8},{borderColor:bc}],{duration:ms,fill:'none'}));
-    if(lite){reg(kA(el,[{boxShadow:'inset 0 0 0 0 rgba(0,0,0,0)'},{boxShadow:'inset 0 0 0 4px #3a2219,inset 0 0 12px 4px rgba(255,120,30,.75)',offset:.25},{boxShadow:'inset 0 0 0 4px #3a2219,inset 0 0 12px 4px rgba(255,120,30,.75)',offset:.75},{boxShadow:'inset 0 0 0 0 rgba(0,0,0,0)'}],{duration:ms,fill:'none'}));return}
-    /* la caja recortada a la fila: nada se sale. Sigue a la fila en cada cuadro (su texto puede cambiar y hacerla más
-       alta): si cambia de tamaño, el borde se vuelve a armar a su medida y sigue en el mismo momento de la animación */
-    const box=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${rad}px;overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black)`);
-    reg(kA(box,[{opacity:0},{opacity:1,offset:.03},{opacity:1,offset:.96},{opacity:0}],{duration:ms,easing:'linear'}));   /* (también es la que «Atemporal» pausa y revisa tatm) */
-    let w=r.width,h=r.height,T=0,L=1,pt=null,AN=[];const t0e=kNow();
-    function build(){AN.forEach(a=>{try{a.cancel()}catch(e){}});AN=[];box.innerHTML='';const reg=a=>{if(a){AN.push(a);try{if(window.ENT&&ENT.reg)ENT.reg(a)}catch(e){}}return a};
-      T=Math.max(bw+3,Math.min(9,h*.13));const sv=document.createElementNS(NS,'svg');sv.setAttribute('width',w);sv.setAttribute('height',h);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
-      sv.style.cssText='position:absolute;left:0;top:0;overflow:hidden';box.appendChild(sv);
+    /* la capa dentro de la fila */
+    const lb=document.createElement('i');lb.className='fx-lvb';lb.setAttribute('data-fxk','');lb.setAttribute('aria-hidden','true');if(bw)lb.style.cssText=`left:${-bw}px;top:${-bw}px;right:${-bw}px;bottom:${-bw}px`;
+    el.setAttribute('data-fxlv','');el.insertBefore(lb,el.firstChild);
+    let done=false;const clean=()=>{if(done)return;done=true;lb.remove();el.removeAttribute('data-fxlv')};
+    const chk=setInterval(()=>{if(!F.isConnected||!el.isConnected){clean();clearInterval(chk)}},250);Tm(ms-20,()=>{clean();clearInterval(chk)});
+    /* el reloj de la entrada (lo que pausa «Atemporal» y revisa tatm) */
+    reg(kA(kP(F,'width:1px;height:1px;opacity:0'),[{opacity:0},{opacity:0}],{duration:ms,easing:'linear'}));
+    /* el resplandor de adentro: la fila se calienta (debajo del contenido) */
+    reg(kA(lb,[{boxShadow:'inset 0 0 0 0 rgba(255,60,10,0)'},{boxShadow:'inset 0 0 0 2px rgba(150,30,8,.9),inset 0 0 10px rgba(255,60,10,.35)',offset:.08},{boxShadow:'inset 0 0 0 3px rgba(255,110,30,1),inset 0 0 22px rgba(255,90,20,.6)',offset:.2},
+      {boxShadow:'inset 0 0 0 2px rgba(120,30,10,.8),inset 0 0 16px rgba(255,90,20,.35)',offset:.36},{boxShadow:'inset 0 0 0 2px rgba(120,30,10,.8),inset 0 0 16px rgba(255,90,20,.35)',offset:.8},{boxShadow:'inset 0 0 0 0 rgba(255,60,10,0)'}],{duration:ms,fill:'forwards',easing:'linear'}));
+    if(lite){reg(kA(lb,[{boxShadow:'inset 0 0 0 0 rgba(0,0,0,0)'},{boxShadow:'inset 0 0 0 4px #3a2219,inset 0 0 12px 4px rgba(255,120,30,.75)',offset:.25},{boxShadow:'inset 0 0 0 4px #3a2219,inset 0 0 12px 4px rgba(255,120,30,.75)',offset:.75},{boxShadow:'inset 0 0 0 0 rgba(0,0,0,0)'}],{duration:ms,fill:'forwards'}));return}
+    let w=0,h=0,T=8,L=1,pt=null,AN=[];
+    function build(){AN.forEach(a=>{try{a.cancel()}catch(e){}});AN=[];[].slice.call(lb.querySelectorAll('svg')).forEach(x=>x.remove());w=lb.clientWidth;h=lb.clientHeight;if(!w||!h)return;
+      const ra=a=>{if(a){AN.push(a);reg(a)}return a},q=Math.min(rad+bw,h/2);T=Math.max(6,Math.min(12,h*.19));
+      const sv=document.createElementNS(NS,'svg');sv.setAttribute('width',w);sv.setAttribute('height',h);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);lb.appendChild(sv);
       const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);(par||sv).appendChild(e);return e};
-      const fid='fxlb'+Math.random().toString(36).slice(2,7),df=mk('defs',{}),fl=mk('filter',{id:fid,x:'-20%',y:'-50%',width:'140%',height:'200%'},df);mk('feGaussianBlur',{stdDeviation:T*.45},fl);
-      /* el contorno de la fila, empezando abajo al centro; normal positiva = hacia afuera */
-      const q=rad,cp=`M${w/2} ${h} L${q} ${h} A${q} ${q} 0 0 1 0 ${h-q} L0 ${q} A${q} ${q} 0 0 1 ${q} 0 L${w-q} 0 A${q} ${q} 0 0 1 ${w} ${q} L${w} ${h-q} A${q} ${q} 0 0 1 ${w-q} ${h} Z`;
+      const fid='fxlb'+Math.random().toString(36).slice(2,7),fl=mk('filter',{id:fid,x:'-30%',y:'-60%',width:'160%',height:'220%'},mk('defs',{}));mk('feGaussianBlur',{stdDeviation:T*.4},fl);
+      /* el contorno de la fila, empezando abajo al centro (normal positiva = hacia afuera) */
+      const cp=`M${w/2} ${h} L${q} ${h} A${q} ${q} 0 0 1 0 ${h-q} L0 ${q} A${q} ${q} 0 0 1 ${q} 0 L${w-q} 0 A${q} ${q} 0 0 1 ${w} ${q} L${w} ${h-q} A${q} ${q} 0 0 1 ${w-q} ${h} Z`;
       const cpath=mk('path',{d:cp,fill:'none',stroke:'none'});L=cpath.getTotalLength();
       pt=(s,off)=>{s=((s%1)+1)%1;const a=cpath.getPointAtLength(s*L),b=cpath.getPointAtLength(((s+.002)%1)*L),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,nx=dy/d,ny=-dx/d;return[a.x+nx*(off||0),a.y+ny*(off||0),nx,ny]};
-      const P2=v=>v[0].toFixed(1)+','+v[1].toFixed(1),dd=s=>Math.min(s,1-s)*2;   /* dd: 0 abajo al centro, 1 arriba al centro */
-      const fade=(e,d0,on)=>reg(kA(e,[{opacity:0},{opacity:0,offset:d0/ms},{opacity:on||1,offset:Math.min(.99,(d0+200*z)/ms)},{opacity:on||1,offset:.78},{opacity:0}],{duration:ms,fill:'forwards'}));
-      /* magma que se ve entre las piedras (cama) */
-      const bed=mk('path',{d:cp,fill:'none',stroke:'#c2410c','stroke-width':T*2});fade(bed,350*z,.85);
-      /* las piedras: pedazos facetados que cubren la orilla hacia adentro (la orilla de afuera es la de la fila) */
-      const N=Math.max(16,Math.round(L/(T*2.3)));
-      for(let k=0;k<N;k++){const s0=k/N,s1=(k+.9)/N,sm=(s0+s1)/2,A=pt(s0,1),B=pt(s1,1),C=pt(s1,-T*kR(.8,1)),D=pt(sm,-T*kR(.95,1.2)),E2=pt(s0,-T*kR(.8,1));
-        const d0=(40+dd(sm)*560)*z,g=mk('g',{});
-        mk('polygon',{points:[A,B,C,D,E2].map(P2).join(' '),fill:k%3?'#3a241c':'#4a2f25',stroke:'#140806','stroke-width':1,'stroke-linejoin':'round'},g);
-        mk('polyline',{points:[pt(s0+.15/N,-1.5),pt(s1-.15/N,-1.5)].map(P2).join(' '),fill:'none',stroke:'#6e4b3c','stroke-width':1.2,'stroke-linecap':'round'},g);
-        fade(g,d0)}
-      /* las grietas de magma: zigzag por la mitad del borde, de abajo al centro hacia arriba por los dos lados */
-      const zig=(a,b)=>{let d='';const n=Math.round(N*1.6*Math.abs(b-a));for(let i=0;i<=n;i++){const v=pt(a+(b-a)*i/n,-T*.5+(i%2?1:-1)*T*.18*kR(.5,1));d+=(i?'L':'M')+v[0].toFixed(1)+' '+v[1].toFixed(1)}return d};
-      const draw=(e,c0,c1)=>{reg(kA(e,[{strokeDashoffset:1},{strokeDashoffset:1,offset:.13},{strokeDashoffset:0,offset:.45},{strokeDashoffset:0}],{duration:ms,fill:'forwards',easing:'ease-in-out'}));
-        reg(kA(e,[{stroke:c0,opacity:1},{stroke:c0,opacity:1,offset:.7},{stroke:c1,opacity:.7,offset:.86},{stroke:c1,opacity:0}],{duration:ms,fill:'forwards'}))};
+      const P2=v=>v[0].toFixed(1)+','+v[1].toFixed(1),dd=s=>Math.min(s,1-s)*2,M=x=>Math.max(0,Math.min(.999,x/ms));
+      /* 1) el borde se calienta: una franja en la orilla que pasa de rojo oscuro a naranja (luego es el magma de las rendijas) */
+      const bed=mk('path',{d:cp,fill:'none',stroke:'#7a1a08','stroke-width':0});
+      const px=v=>v.toFixed(1)+'px';
+      ra(kA(bed,[{stroke:'#5a1206',strokeWidth:'0px',opacity:0},{stroke:'#a52a0c',strokeWidth:px(T*.9),opacity:1,offset:M(260*z)},{stroke:'#ff7a1a',strokeWidth:px(T*2.2),opacity:1,offset:M(700*z)},
+        {stroke:'#e2540f',strokeWidth:px(T*2.1),opacity:1,offset:M(1300*z)},{stroke:'#c2410c',strokeWidth:px(T*2.1),opacity:.95,offset:.78},{stroke:'#6a1606',strokeWidth:px(T*1.4),opacity:0}],{duration:ms,fill:'forwards',easing:'linear'}));
+      /* 2) se vuelve roca: piedras facetadas (la orilla de afuera es la de la fila) que se enfrían de naranja a roca, de abajo
+         al centro hacia arriba por los dos lados; entre ellas queda una rendija con magma */
+      const N=Math.max(14,Math.round(L/(T*2.6)));
+      for(let k=0;k<N;k++){const s0=(k+.07)/N,s1=(k+.93)/N,sm=(s0+s1)/2,A=pt(s0,1),B=pt(s1,1),C=pt(s1-.08/N,-T*kR(.72,.9)),D=pt(sm+kR(-.15,.15)/N,-T*kR(.95,1.18)),E2=pt(s0+.08/N,-T*kR(.72,.9));
+        const d0=(560+dd(sm)*480)*z,g=mk('g',{opacity:0}),c=['#3e2a22','#4a3027','#36231c','#523629'][k%4];
+        const pf=mk('polygon',{points:[A,B,C,D,E2].map(P2).join(' '),fill:c,stroke:'#170906','stroke-width':1.1,'stroke-linejoin':'round'},g);
+        mk('polyline',{points:[pt(s0+.12/N,-1.2),pt(s1-.12/N,-1.2)].map(P2).join(' '),fill:'none',stroke:'#7a5444','stroke-width':1.3,'stroke-linecap':'round',opacity:.8},g);   /* filo de luz */
+        mk('polyline',{points:[E2,D,C].map(P2).join(' '),fill:'none',stroke:'#1f0c08','stroke-width':1.6,'stroke-linejoin':'round',opacity:.7},g);   /* sombra de adentro */
+        ra(kA(g,[{opacity:0},{opacity:0,offset:M(d0)},{opacity:1,offset:M(d0+150*z)},{opacity:1,offset:M(2850*z+dd(sm)*200*z)},{opacity:0,offset:M(3350*z+dd(sm)*200*z)},{opacity:0}],{duration:ms,fill:'forwards',easing:'linear'}));
+        ra(kA(pf,[{fill:'#ffb040'},{fill:'#ffb040',offset:M(d0)},{fill:'#d9480f',offset:M(d0+170*z)},{fill:'#7a2410',offset:M(d0+380*z)},{fill:c,offset:M(d0+700*z)},{fill:c}],{duration:ms,fill:'forwards',easing:'linear'}))}
+      /* 3) grietas de magma por en medio de las piedras, que se encienden de abajo hacia arriba (con brillo solo hacia adentro) */
+      const zig=(a,b)=>{let d='';const n=Math.round(N*1.7*Math.abs(b-a));for(let i=0;i<=n;i++){const v=pt(a+(b-a)*i/n,-T*.5+(i%2?1:-1)*T*.2*kR(.5,1));d+=(i?'L':'M')+v[0].toFixed(1)+' '+v[1].toFixed(1)}return d};
+      const draw=(e,c0,c1)=>{ra(kA(e,[{strokeDashoffset:1},{strokeDashoffset:1,offset:M(1150*z)},{strokeDashoffset:0,offset:M(1950*z)},{strokeDashoffset:0}],{duration:ms,fill:'forwards',easing:'ease-in-out'}));
+        ra(kA(e,[{stroke:c0,opacity:1},{stroke:c0,opacity:1,offset:M(2650*z)},{stroke:c1,opacity:.6,offset:M(3100*z)},{stroke:c1,opacity:0,offset:M(3400*z)},{stroke:c1,opacity:0}],{duration:ms,fill:'forwards',easing:'linear'}))};
       [[0,.5],[1,.5]].forEach(([a,b])=>{const d=zig(a,b),da={fill:'none','stroke-linecap':'round','stroke-linejoin':'round',pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1};
-        draw(mk('path',Object.assign({d,stroke:'#ff6a10','stroke-width':T*1.1,filter:`url(#${fid})`,opacity:.9},da)),'#ff6a10','#5a1206');   /* brillo, solo adentro (la caja lo recorta) */
-        draw(mk('path',Object.assign({d,stroke:'#ff7a1a','stroke-width':T*.42},da)),'#ff7a1a','#6a1808');
-        draw(mk('path',Object.assign({d,stroke:'#fff1b0','stroke-width':T*.16},da)),'#fff1b0','#7a2010')});
-      /* 4 cristalitos de ámbar metidos en las esquinas (salen del borde hacia adentro, chiquitos) */
-      [[0,0],[1,0],[1,1],[0,1]].forEach(([sx,sy],k)=>{const cx=sx?w-q*.42:q*.42,cy=sy?h-q*.42:q*.42,an=Math.atan2(sy?-1:1,sx?-1:1)*180/Math.PI+90,H2=Math.min(T*1.7,q*.9),W2=H2*.38;
-        const cg=mk('g',{transform:`translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${an.toFixed(1)})`}),inr=mk('g',{},cg);
-        mk('polygon',{points:`0,${-H2} ${W2},${-H2*.5} ${W2*.8},${H2*.25} ${-W2*.8},${H2*.25} ${-W2},${-H2*.5}`,fill:'#ff8a1a',stroke:'#4a1204','stroke-width':1,'stroke-linejoin':'round'},inr);
-        mk('polygon',{points:`0,${-H2} ${-W2},${-H2*.5} ${-W2*.8},${H2*.25} 0,${H2*.25}`,fill:'#ffd23f'},inr);
+        draw(mk('path',Object.assign({d,stroke:'#ff6a10','stroke-width':T*.95,filter:`url(#${fid})`,opacity:.9},da)),'#ff6a10','#5a1206');
+        draw(mk('path',Object.assign({d,stroke:'#ff8a1a','stroke-width':T*.36},da)),'#ff8a1a','#6a1808');
+        draw(mk('path',Object.assign({d,stroke:'#fff1b0','stroke-width':T*.13},da)),'#fff1b0','#7a2010')});
+      /* 4) cristalitos de ámbar en las 4 esquinas (metidos en la roca, apuntando hacia adentro) que se prenden uno por uno */
+      const o2=q*(1-Math.SQRT1_2)+T*.15;
+      [[0,1],[0,0],[1,0],[1,1]].forEach(([sx,sy],k)=>{const cx=sx?w-o2:o2,cy=sy?h-o2:o2,an=Math.atan2(sy?-1:1,sx?-1:1)*180/Math.PI+90,H2=Math.min(T*1.55,h*.3),W2=H2*.4;
+        const cg=mk('g',{transform:`translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${an.toFixed(1)})`}),gl=mk('circle',{cx:0,cy:-H2*.35,r:H2*.9,fill:'#ffb040',filter:`url(#${fid})`,opacity:0},cg),inr=mk('g',{},cg);
+        mk('polygon',{points:`0,${-H2} ${W2},${-H2*.5} ${W2*.8},${H2*.3} ${-W2*.8},${H2*.3} ${-W2},${-H2*.5}`,fill:'#ff8a1a',stroke:'#4a1204','stroke-width':1.1,'stroke-linejoin':'round'},inr);
+        mk('polygon',{points:`0,${-H2} ${-W2},${-H2*.5} ${-W2*.8},${H2*.3} 0,${H2*.3}`,fill:'#ffd23f'},inr);
         mk('polygon',{points:`0,${-H2} ${-W2*.4},${-H2*.45} ${-W2*.3},${H2*.05} ${-W2},${-H2*.5}`,fill:'#fffbd0'},inr);
-        const t0=(1000+k*160)*z;reg(kA(inr,[{transform:'scale(0)',opacity:0},{transform:'scale(0)',opacity:0,offset:t0/ms},{transform:'scale(1.15)',opacity:1,offset:Math.min(.98,(t0+180*z)/ms)},{transform:'scale(1)',opacity:1,offset:Math.min(.985,(t0+340*z)/ms)},{transform:'scale(1)',opacity:1,offset:.78},{transform:'scale(.5)',opacity:0}],{duration:ms,fill:'forwards'}))});
+        const t0=(1350+k*170)*z;
+        ra(kA(inr,[{transform:'scale(0)',opacity:0},{transform:'scale(0)',opacity:0,offset:M(t0)},{transform:'scale(1.2)',opacity:1,offset:M(t0+170*z)},{transform:'scale(1)',opacity:1,offset:M(t0+330*z)},
+          {transform:'scale(1)',opacity:1,offset:M(2800*z)},{transform:'scale(.4)',opacity:0,offset:M(3250*z)},{transform:'scale(0)',opacity:0}],{duration:ms,fill:'forwards'}));
+        const g1=t0+100*z,g2=t0+260*z,g3=t0+600*z,g4=Math.max(g3+60*z,2750*z),g5=Math.max(g4+60*z,3200*z);
+        ra(kA(gl,[{opacity:0},{opacity:0,offset:M(g1)},{opacity:.85,offset:M(g2)},{opacity:.4,offset:M(g3)},{opacity:.6,offset:M(g4)},{opacity:0,offset:M(g5)},{opacity:0}],{duration:ms,fill:'forwards',easing:'linear'}))});
       const el1=kNow()-t0e;AN.forEach(a=>{try{a.currentTime=el1}catch(e){}})}
     build();
-    /* brasas: salen de la grieta y suben poquito (cortitas: se quedan en la fila o apenas en la orilla) */
+    /* brasas cortitas que salen de las grietas (se quedan en la fila o apenas en la orilla); si la fila cambia de tamaño,
+       el marco se vuelve a armar a su medida en el mismo momento */
     const E=kFx(F);
-    E.d((x,t,dt)=>{const a=(t-t0e)/z;if(a>ms/z)return false;
-      const R=fxRect(el);if(R.width>0){box.style.left=R.left+'px';box.style.top=R.top+'px';if(Math.abs(R.width-w)>1.5||Math.abs(R.height-h)>1.5){w=R.width;h=R.height;box.style.width=w+'px';box.style.height=h+'px';build()}}
-      if(dt>0&&a>900&&a<2800){
-      for(let n=Math.floor(dt*(10+L*.012)+Math.random());n>0;n--){const v=pt(Math.random(),-T*kR(.3,.7)),top=v[1]<T*2.2;
-        E.p({x:R.left+v[0],y:R.top+v[1],vx:kR(-8,8),vy:top?-kR(4,12):-kR(14,36),g:-6,life:top?kR(250,450):kR(450,800),s:kR(1.2,2.4),a:1,fl:1,ph:kR(0,6),spr:'glow',tr:.04,col:'#ffa040'})}}
+    E.d((x,t,dt)=>{const a=(t-t0e)/z;if(a>ms/z||done)return false;
+      if(lb.clientWidth&&(Math.abs(lb.clientWidth-w)>1.5||Math.abs(lb.clientHeight-h)>1.5))build();
+      if(dt>0&&pt&&a>1300&&a<2800){const R=fxRect(lb);
+        for(let n=Math.floor(dt*(8+L*.01)+Math.random());n>0;n--){const v=pt(Math.random(),-T*kR(.35,.65)),top=v[1]<T*2;
+          E.p({x:R.left+v[0],y:R.top+v[1],vx:kR(-8,8),vy:top?-kR(3,10):-kR(12,30),g:-5,life:top?kR(220,420):kR(420,750),s:kR(1.1,2.2),a:1,fl:1,ph:kR(0,6),spr:'glow',tr:.04,col:'#ffa040'})}}
       return true});
-    kQuake(shk,2,420*z);Tm(650*z,()=>kQuake(shk,2.5,380))}
+    kQuake(shk,1.5,380*z);Tm(620*z,()=>kQuake(shk,2,320))}
 
   return{ce:'ce_kaiju',entMs:3600,st,mv,cl,ent}})();
 

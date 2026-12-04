@@ -163,9 +163,9 @@ let FXHOLD=null;
   setTimeout(()=>{const n0=document.querySelectorAll('body > .fly').length;fc.apply(window,a);const L=document.querySelectorAll('body > .fly');try{h.on&&h.on(L.length>n0?L[L.length-1]:null)}catch(e){}},h.ms)}}
 function fxHoldFly(ms,on){FXHOLD={ms,on}}
 /* lo mismo con el letrero de los puntos («¡+80 para…!»): sale cuando ya terminó el efecto, para que no lo tape */
-/* fxHoldCinta(ms,cls): el siguiente letrero («¡+80 para…!», cinta en new.js) espera ms y sale con la clase cls (p. ej. fx-fire) */
+/* fxHoldCinta(ms,cls): el siguiente letrero («¡+80 para…!», cinta en new.js) espera ms y sale con las clases cls (p. ej. 'fx-fire fx-lava') */
 let FXHC=null;{const c0=cinta;cinta=function(){const h=FXHC,a=arguments;if(!h)return c0.apply(this,a);FXHC=null;
-  setTimeout(()=>{c0.apply(window,a);if(h.cls){const r=$('#rib');if(r)r.classList.add(h.cls)}},h.ms)}}
+  setTimeout(()=>{c0.apply(window,a);if(h.cls){const r=$('#rib');if(r)h.cls.split(' ').forEach(c=>{if(c)r.classList.add(c)})}},h.ms)}}
 function fxHoldCinta(ms,cls){FXHC={ms:ms||0,cls:cls||''}}
 /* estela que sigue a un elemento mientras se mueve (f(E,x,y,vx,vy,dt) suelta las partículas) */
 function fxTrail(E,el,f){let lx=null,ly=null;E.d((x,t,dt)=>{if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
@@ -174,4 +174,4 @@ function fxTrail(E,el,f){let lx=null,ly=null;E.d((x,t,dt)=>{if(!el||!el.isConnec
 const fxRect=el=>{try{return el.getBoundingClientRect()}catch(e){return{left:0,top:0,width:0,height:0,right:0,bottom:0}}};
 /* ¿modo ligero? */
 const fxLite=()=>{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
-window.__j.efx={snd:kSnd,fx:kFx,beam:kBeam,quake:kQuake,lay:fxLay,stop:fxStop,files:FXSND,fly:(t,pts)=>flyChip($('#bv'),$('#ts'+t),'+'+pts,t?'gold':'teal',800,()=>{})};
+window.__j.efx={cinta:function(){return cinta.apply(window,arguments)},holdC:fxHoldCinta,snd:kSnd,fx:kFx,beam:kBeam,quake:kQuake,lay:fxLay,stop:fxStop,files:FXSND,fly:(t,pts)=>flyChip($('#bv'),$('#ts'+t),'+'+pts,t?'gold':'teal',800,()=>{})};

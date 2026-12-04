@@ -19,14 +19,18 @@ function drawLobby(){$('#lobcode').textContent=NH.code||'····';drawSala();
 /* v75: la sala se actualiza sin rehacer las tarjetas que no cambian (así no parpadea con cada ping ni se cortan las entradas).
    Las tarjetas de jugador se reconocen por data-uid aunque cambien de lugar. */
 function domMorph(el,html){const t=document.createElement('template');t.innerHTML=html;mKids(el,t.content)}
-function mKids(a,b){const nw=[].slice.call(b.childNodes),key=n=>n.nodeType===1?n.getAttribute('data-uid'):null,K={};
+/* (dic 2026) lo que ponen los efectos dentro de una fila (hijos con data-fxk y atributos data-fx…, p. ej. la entrada de
+   Lava en j_fxp.js) no se toca al redibujar */
+function mKeep(n){return n.nodeType===1&&n.hasAttribute('data-fxk')}
+function mKids(a,b){const nw=[].slice.call(b.childNodes),key=n=>n.nodeType===1?n.getAttribute('data-uid'):null,K={},hk=[].some.call(a.childNodes,mKeep),
+    kids=()=>hk?[].filter.call(a.childNodes,n=>!mKeep(n)):a.childNodes;
   [].forEach.call(a.childNodes,n=>{const k=key(n);if(k)K[k]=n});
-  nw.forEach((n,i)=>{let c=a.childNodes[i]||null;const k=key(n);
+  nw.forEach((n,i)=>{let c=kids()[i]||null;const k=key(n);
     if(k&&K[k]&&K[k]!==c){a.insertBefore(K[k],c);c=K[k]}
     if(c&&c.nodeType===n.nodeType&&c.nodeName===n.nodeName&&key(c)===k){if(n.nodeType===1)mEl(c,n);else if(c.nodeValue!==n.nodeValue)c.nodeValue=n.nodeValue}
     else a.insertBefore(n,c)});
-  while(a.childNodes.length>nw.length)a.lastChild.remove()}
-function mEl(a,b){[].slice.call(a.attributes).forEach(x=>{if(!b.hasAttribute(x.name))a.removeAttribute(x.name)});
+  let r=kids();while(r.length>nw.length){r[r.length-1].remove();r=kids()}}
+function mEl(a,b){[].slice.call(a.attributes).forEach(x=>{if(!b.hasAttribute(x.name)&&x.name.indexOf('data-fx')!==0)a.removeAttribute(x.name)});
   [].forEach.call(b.attributes,x=>{if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value)});
   if(a.tagName==='INPUT'&&a!==document.activeElement&&a.value!==(b.getAttribute('value')||''))a.value=b.getAttribute('value')||'';
   mKids(a,b)}

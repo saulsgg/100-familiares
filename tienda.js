@@ -93,14 +93,20 @@ function pwGot(p,key){if(typeof key!=='string'||key.slice(0,3)!=='pw:')return;co
    «fx» = su paquete de efectos (FXP en j_fxp.js); sus poderes («pw:…») van en la lista del lugar que los gana.
    Si a un mes se le agregan piezas después, a quien ya lo ganó se le dan solas (tpFix; los poderes se ponen solos si su
    casilla está vacía). */
-const TPSETS={'2026-11':{n:'Kaiju volcán',fx:'lava',1:['av:lava','au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju','pw:lava_st','pw:lava_mv','pw:lava_cl'],2:['wr:kaiju'],3:['bu:bu_kaiju']}};
+const TPSETS={'2026-11':{n:'Kaiju volcán',fx:'lava',1:['av:lava','au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju','pw:lava_st','pw:lava_mv','pw:lava_cl'],2:[],3:['bu:bu_kaiju']}};
 const TPM=Object.keys(TPSETS).sort();
 function tpSetOf(m){m=typeof m==='string'?m:'';let k=TPM[0];TPM.forEach(x=>{if(x<=m)k=x});return TPSETS[k]}
 const TPSET=TPSETS[TPM[TPM.length-1]];
 function tpSetGive(p,pl,m){p.own=p.own&&typeof p.own==='object'?p.own:{};(tpSetOf(m)[pl]||[]).forEach(k=>{p.own[k]=1;pwGot(p,k)})}
 /* a quien ya ganó un mes, lo que le falte de su set (si se agregó después); dice cuántas piezas le dio */
 function tpFix(p){let n=0;if(!p||!p.tp||typeof p.tp!=='object')return 0;p.own=p.own&&typeof p.own==='object'?p.own:{};
-  Object.keys(p.tp).forEach(m=>{if(!/^\d{4}-\d{2}$/.test(m))return;(tpSetOf(m)[p.tp[m]]||[]).forEach(k=>{if(!p.own[k]){p.own[k]=1;pwGot(p,k);n++}})});return n}
+  Object.keys(p.tp).forEach(m=>{if(!/^\d{4}-\d{2}$/.test(m))return;(tpSetOf(m)[p.tp[m]]||[]).forEach(k=>{if(!p.own[k]){p.own[k]=1;pwGot(p,k);n++}})});return n+tpRev(p)}
+/* piezas que se quitaron de un lugar (dic 2026, lo pidió el dueño: las letras del kaiju son solo del 1.er lugar y se le
+   habían dado también al 2.°): se le quitan a quien las tenía solo por ese lugar, y si las traía puestas, se le quitan */
+const TPREV={'2026-11':{2:['wr:kaiju']}},TPEQ={wr:'w',bu:'bu',fo:'fo',sk:'sk',ac:'ac',ce:'ce',ti:'t',hz:'h',au:'a'};
+function tpRev(p){let n=0;const g={};Object.keys(p.tp).forEach(m=>{(tpSetOf(m)[p.tp[m]]||[]).forEach(k=>{g[k]=1})});
+  Object.keys(p.tp).forEach(m=>{((TPREV[m]||{})[p.tp[m]]||[]).forEach(k=>{if(g[k]||!p.own[k])return;delete p.own[k];n++;
+    const[c,id]=k.split(':'),e=TPEQ[c];if(e&&p.eq&&typeof p.eq==='object'&&p.eq[e]===id)p.eq[e]=c==='au'?-1:''})});return n}
 /* de qué set y qué lugares da una pieza ('au:au_kaiju' → {n, m, pl:[1]}) */
 function tpWhere(key){for(const m of TPM){const S=TPSETS[m],pl=[1,2,3].filter(i=>(S[i]||[]).includes(key));if(pl.length)return{n:S.n,m,pl}}return null}
 const TPMES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -331,6 +337,17 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
   const rwait=ms=>new Promise(r=>setTimeout(r,ms));
   const svgs=on=>{const L=document.querySelectorAll('svg');for(let i=0;i<L.length;i++){const v=L[i];if(v.closest&&v.closest('.ent-a'))continue;try{on?v.pauseAnimations():v.unpauseAnimations()}catch(e){}}};
   const frz=on=>{try{document.body.classList.toggle('ent-frz',!!on);svgs(on)}catch(e){}};
+  /* (dic 2026, lo pidió el dueño) que se detenga de verdad TODO lo que se mueve: además de lo que va con el reloj CK, las
+     animaciones de CSS, las de JS y las transiciones de toda la pantalla (document.getAnimations, Chrome 84+) se frenan
+     junto con el reloj hasta quedar en pausa y al regresar siguen en el mismo cuadro. Lo que empiece a moverse mientras está
+     congelado también se pausa (se revisa cada 150 ms). En teles viejas queda lo de antes (frz: CSS y SVG). */
+  const WA={L:[],k:1,iv:0};
+  const waOk=a=>{try{const t=a.effect&&a.effect.target;if(t&&t.closest&&t.closest('.ent-a'))return false;return CK.A.indexOf(a)<0&&a.playState==='running'}catch(e){return false}};
+  const waGrab=()=>{if(!document.getAnimations)return;let L=[];try{L=document.getAnimations()}catch(e){}L.forEach(a=>{if(waOk(a)&&!WA.L.some(x=>x.a===a))WA.L.push({a,r:a.playbackRate||1})})};
+  const waRate=k=>{WA.k=k;WA.L=WA.L.filter(x=>x.a.playState!=='finished'&&x.a.playState!=='idle');
+    WA.L.forEach(x=>{const a=x.a;try{if(k<=0){if(a.playState!=='paused')a.pause()}else if(a.playState==='paused'){a.playbackRate=x.r*k;a.play()}else if(!a.pending)a.playbackRate=x.r*k}catch(e){}})};
+  const waOn=()=>{waGrab();clearInterval(WA.iv);WA.iv=setInterval(()=>{waGrab();waRate(WA.k)},150)};
+  const waOff=()=>{clearInterval(WA.iv);WA.iv=0;WA.L.forEach(x=>{const a=x.a;try{if(a.playState==='paused'){a.playbackRate=x.r;a.play()}else a.playbackRate=x.r}catch(e){}});WA.L=[];WA.k=1};
   /* copia de la tarjeta con su estilo ya calculado (así se ve igual aunque quede fuera de la sala) */
   function cardCopy(el){const c=el.cloneNode(true);c.innerHTML=c.innerHTML.replace(/(fg-[a-z]+-\w+)/g,'$1a');c.removeAttribute('id');
     const A=[el].concat([].slice.call(el.querySelectorAll('*'))),B=[c].concat([].slice.call(c.querySelectorAll('*')));
@@ -348,14 +365,14 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
       `<g class="hh"><path d="M${cx-3.4} ${cy}L${cx-2} ${cy-R0+30}A9 9 0 1 1 ${cx+2} ${cy-R0+30}L${cx+3.4} ${cy}Z" fill="#e9c46a" stroke="#7a5418" stroke-width="1"/></g>`+
       `<g class="hm"><path d="M${cx-2.4} ${cy}L${cx-1.2} ${cy-R0-14}L${cx} ${cy-R0-26}L${cx+1.2} ${cy-R0-14}L${cx+2.4} ${cy}Z" fill="#f2d27a" stroke="#7a5418" stroke-width="1"/></g>`+
       `<circle cx="${cx}" cy="${cy}" r="6" fill="#e9c46a" stroke="#7a5418"/>`}
-  function atmOff(X){if(AT!==X)return;X.L.forEach(d=>{try{d.remove()}catch(e){}});frz(false);AT=null}
+  function atmOff(X){if(AT!==X)return;X.L.forEach(d=>{try{d.remove()}catch(e){}});frz(false);waOff();AT=null}
   async function atm(el,o,lite){if(AT){try{o.reveal&&o.reveal()}catch(e){}return}const X={L:[]};AT=X;
     const W=innerWidth,H=innerHeight,r=el.getBoundingClientRect(),a=avOf(el),q=a?a.getBoundingClientRect():r,ax=q.left+q.width/2,ay=q.top+q.height/2,cx=ax-r.left,cy=ay-r.top;
     const L=(z,css,html)=>{const d=document.createElement('div');d.className='ent-a';d.setAttribute('aria-hidden','true');d.style.cssText=`position:fixed;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;z-index:${z};`+(css||'');if(html)d.innerHTML=html;document.body.appendChild(d);X.L.push(d);return d};
     const snd=(n,v)=>{try{o.snd&&o.snd(n,v)}catch(e){}};
     /* 1) se frena todo y se pone gris */
-    const gray=L(98,'background:#808080;mix-blend-mode:saturation;opacity:0'),dim=L(99,'background:rgba(24,16,8,.28);opacity:0');frz(true);
-    await ramp(X,lite?0:420,k=>{const e=1-Math.pow(1-k,3);gray.style.opacity=e;dim.style.opacity=e;speed(1-e)});speed(0);if(AT!==X)return;
+    const gray=L(98,'background:#808080;mix-blend-mode:saturation;opacity:0'),dim=L(99,'background:rgba(24,16,8,.28);opacity:0');waOn();
+    await ramp(X,lite?0:420,k=>{const e=1-Math.pow(1-k,3);gray.style.opacity=e;dim.style.opacity=e;speed(1-e);waRate(1-e)});speed(0);waRate(0);frz(true);if(AT!==X)return;
     /* 2) tic y aparece él */
     snd('tic',.6);const cl=cardCopy(el);cl.style.position='fixed';cl.style.left=r.left+'px';cl.style.top=r.top+'px';cl.style.width=r.width+'px';cl.style.height=r.height+'px';cl.style.margin='0';cl.style.zIndex=101;cl.style.visibility='visible';cl.style.pointerEvents='none';
     cl.setAttribute('aria-hidden','true');document.body.appendChild(cl);X.L.push(cl);
@@ -376,11 +393,11 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
       await rwait(420)}
     if(AT!==X)return;
     /* 3) el color y el tiempo regresan desde donde está él */
-    frz(false);const D=Math.hypot(Math.max(ax,W-ax),Math.max(ay,H-ay))+200;
+    frz(false);clearInterval(WA.iv);const D=Math.hypot(Math.max(ax,W-ax),Math.max(ay,H-ay))+200;
     const rg=lite?null:L(100,'',`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0"><circle cx="${ax}" cy="${ay}" r="0" fill="none" stroke="#ffe6a0" stroke-width="2.4" opacity=".6"/></svg>`).querySelector('circle');
     await ramp(X,lite?0:720,k=>{const e=k*k*(3-2*k),rr=e*D,m=`radial-gradient(circle at ${ax}px ${ay}px,rgba(0,0,0,0) ${rr}px,#000 ${rr+150}px)`;gray.style.webkitMaskImage=gray.style.maskImage=m;dim.style.webkitMaskImage=dim.style.maskImage=m;
-      if(rg){rg.setAttribute('r',rr+60);rg.style.opacity=.55*(1-k)}speed(Math.min(1,k*k*1.2))});
-    speed(1);if(AT!==X)return;
+      if(rg){rg.setAttribute('r',rr+60);rg.style.opacity=.55*(1-k)}const v=Math.min(1,k*k*1.2);speed(v);waRate(v)});
+    speed(1);waOff();if(AT!==X)return;
     /* su tarjeta regresa a su lugar (si otra entrada de pantalla completa sigue, queda debajo hasta que termine) */
     try{o.reveal&&o.reveal()}catch(e){}X.L.forEach(d=>{if(d!==cl)d.remove()});X.L=[cl];
     try{cl.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'})}catch(e){}await rwait(350);atmOff(X)}

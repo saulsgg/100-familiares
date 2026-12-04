@@ -345,7 +345,10 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
    título `tp_creador` «Atemporal» (`.tit-atm`, dorado), letras `wrAtmIn()` (`WRIN.creador` con `f`, `logros.js`),
    burbuja `bu_creador` (relojito con tic; `.tic` al mandar, `chatAdd` en `app.js`), fondo `fo_creador` = túnel del
    tiempo (`FOND` en `tienda.js`), caballo `HSKIN.creador` con 2 ecos (`.hr-echo`, `raceHTML` en `avatars.js`) y la
-   entrada `ENT.atm` (tier 4, no hace fila; reloj `CK` de `ENT`; congela y pausa a las demás). Pruebas: `tatm`, `tcre`,
+   entrada `ENT.atm` (tier 4, no hace fila; reloj `CK` de `ENT`; congela y pausa a las demás; dic 2026, pidió el dueño
+   que se detenga de verdad TODO: `waOn`/`waRate`/`waOff` en `tienda.js` frenan con el reloj y pausan todas las
+   animaciones de CSS, de JS y las transiciones de la pantalla con `document.getAnimations()` —Chrome 84+— y las que
+   empiezan durante la pausa; al regresar siguen en el mismo cuadro; las partículas van con el reloj `CK` vía `kNow`). Pruebas: `tatm`, `tcre`,
    `taura` (19 auras). Decisiones chicas: las letras se quedan turquesa como en la muestra aprobada; el caballo del
    creador no lleva estela de aura (lleva sus ecos); ya no hay celebración `ce_creador` al ganar (son entradas); en el
    celular todo dice «🕰️ Atemporal» en vez de «👑 Del creador». Lo único que faltaba aprobar de la muestra era la
@@ -416,20 +419,31 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     Lava: robo grande = la ficha misma se derrite (filtro SVG con mapa de desplazamiento que la escurre como cera, la
     pone al rojo y luego quemada, con sus grietas que brillan dentro de la ficha), llamas, humo y gotas; los puntos
     vuelan con estela de fuego y estallan en el marcador; luz naranja y temblor; el letrero del robo sale con fuego
-    (`fxHoldCinta(ms,'fx-fire')`, `.rib.fx-fire`). MVP (dic 2026, lo corrigió el dueño: **sale del icono**, no entra):
+    (`fxHoldCinta(ms,'fx-fire fx-lava')`; dic 2026, pidió detalles de Lava: `.rib.fx-lava` = roca con vetas de magma que
+    laten y racimos de cristales de ámbar en las puntas que se ven; lo arma `fuente/kaiju/rib_lava.py`, que escribe el
+    bloque «RIB-LAVA» al final de `juego.css`). MVP (dic 2026, lo corrigió el dueño: **sale del icono**, no entra):
     se carga en la tarjeta del MVP, rugido, y el aliento en capas sale de su icono hacia arriba y fuera de la pantalla;
     la tarjeta se queda brillando (`.fx-mvl`); va en una capa `fx-top` encima del final; en ligero solo el brillo, sin
-    rayo. Ganar sin robos = destello, temblor corto y lluvia de brasas. Entrada (`ENT.X.kaiju`, 3.6 s; dic 2026, 2.ª idea
-    del dueño, 📨 2.ª demo rápida mandada): ya no es un marco encimado: **el borde mismo de la fila** del jugador en la
-    sala se vuelve de roca **con su mismo tamaño y forma, sin salirse** (todo va en una caja recortada a la fila que la
-    sigue en cada cuadro; si la fila cambia de tamaño se vuelve a armar en el mismo momento), le corren grietas de magma
-    en zigzag desde abajo que brillan solo hacia adentro, le salen 4 cristalitos metidos en las esquinas, suelta brasas
-    cortitas y tiembla poquito la sala; al final se enfría y vuelve a ser el borde normal (en ligero, solo un brillo
-    naranja por dentro del borde). Las entradas propias (`XFX`) ya no llevan el destello de afuera al terminar. Lava ya no tiene sonidos: solo los archivos del dueño
-    (`FXSND`). La insignia del aura de Lava es un cristal (`img/kaiju/lava_cristal.svg`), ya no la cara. Todo con su versión ligera. Para otro set solo se agrega su objeto `FXP.hielo={…}`.
+    rayo. Ganar sin robos = destello, temblor corto y lluvia de brasas. Entrada (`ENT.X.kaiju`, 3.6 s; dic 2026, 3.ª idea
+    del dueño: «que el borde normal de la fila se transforme», 📨 demo rápida mandada): **el borde normal de la fila**
+    del jugador se calienta (rojo oscuro → naranja), se pone al rojo y se vuelve roca: piedras que salen al rojo y se
+    enfrían a roca, grietas de magma en zigzag y 4 cristalitos de ámbar en las esquinas, brasas cortitas y un temblor
+    leve de la sala; al final se enfría y vuelve a ser el borde normal. **Va dentro de la fila y debajo de su contenido**
+    (capa `.fx-lvb` con `data-fxk` como primer hijo del `li`, que lleva `data-fxlv` e `isolation:isolate`), con su mismo
+    tamaño, forma y esquinas (`border-radius:inherit`); si la fila cambia de tamaño se rearma en el mismo momento.
+    `domMorph` (`j_sala.js`) no toca los hijos con `data-fxk` ni los atributos `data-fx…` al redibujar. En ligero, solo
+    un brillo naranja por dentro del borde. Las entradas propias (`XFX`) ya no llevan el destello de afuera al terminar.
+    Lava ya no tiene sonidos: solo los archivos del dueño (`FXSND`). La insignia del aura de Lava es un cristal
+    (`img/kaiju/lava_cristal.svg`), ya no la cara. Todo con su versión ligera. Para otro set solo se agrega su objeto
+    `FXP.hielo={…}`.
+  - **Letras del kaiju** (dic 2026, pidió el dueño): ahora son de lava (`.w-kaiju` en `cmd.css`: lava viva con costra
+    oscura que late, `wrLava`; entrada `WRIN.kaiju`: brotan al rojo blanco, rebotan, se enfrían y pisotón). **Son solo del
+    1.er lugar**: el 2.° de noviembre ya no las recibe y a quien se las dieron se le quitan (`TPREV`/`tpRev` en
+    `tienda.js`, dentro de `tpFix`; si las traía puestas también se le quitan). Prueba: `tcos`.
   - Se quitaron `j_kai.js`, `j_tpm.js` (sus momentos pasaron a poderes), las imágenes de la cabeza y el cuerpo del kaiju
     (solo queda `lava_head.webp` para el aura y la burbuja) y la prueba `ttpm`. Prueba nueva: `tpow`.
-  - Video demo: `fuente/kaiju/demo/grabar.py` y `armar.py` (ver el paso 7 del LEEME).
+  - Video demo: `fuente/kaiju/demo/grabar.py` y `armar.py` (ver el paso 7 del LEEME; `RAPIDA=3` graba la entrada, la de
+    «Atemporal» a media entrada de Lava y el robo grande con su letrero y letras).
 
 ### ✅ El animalito secreto kaiju se cambió por el **cacomixtle** (escogido; va en la entrega 1)
 - El kaiju «Lava» será **único y exclusivo del 1.er lugar**, así que el animalito secreto `kaiju` (el easter egg de tocar

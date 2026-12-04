@@ -282,9 +282,11 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 @keyframes ausKaiH{0%,66%,100%{transform:translateY(0)}33%{transform:translateY(-4%)}70%{transform:rotate(-12deg) scale(1.14)}86%{transform:rotate(-9deg) scale(1.1)}}
 .prof-av.aus-kaiju::after,.vs-av.aus-kaiju::after{right:-24%;top:-22%;width:54%;height:54%}
 .prof-dot.aus-kaiju::after{display:none}
-.j-say.w-kaiju #saytx .l2-c,.wrp.w-kaiju .l2-c{color:#f5e9ff;text-shadow:0 0 4px #fff,0 0 10px #a855f7,0 0 20px #7c3aed,0 2px 0 #ff6b1a;animation:wrKai 2.2s steps(1) infinite}
-.j-say.w-kaiju #saytx .l2-c:nth-child(3n+2),.wrp.w-kaiju .l2-c:nth-child(3n+2){animation-delay:-.7s}.j-say.w-kaiju #saytx .l2-c:nth-child(3n),.wrp.w-kaiju .l2-c:nth-child(3n){animation-delay:-1.4s}
-@keyframes wrKai{0%,82%,90%{filter:none}86%,94%{filter:brightness(2) drop-shadow(0 0 6px #c084fc)}}
+.j-say.w-kaiju #saytx .l2-c,.wrp.w-kaiju .l2-c{color:#fff1b0;text-shadow:0 0 2px #fff8d8,-1px -1px 0 #3a1408,1px -1px 0 #3a1408,-1px 1px 0 #3a1408,1px 1px 0 #3a1408,0 2px 0 #241008,0 0 7px #ff8a1a,0 0 15px #e2540f,0 0 26px rgba(194,65,12,.75);animation:wrLava 2.6s ease-in-out infinite}
+.j-say.w-kaiju #saytx .l2-c:nth-child(3n+2),.wrp.w-kaiju .l2-c:nth-child(3n+2){animation-delay:-.9s}.j-say.w-kaiju #saytx .l2-c:nth-child(3n),.wrp.w-kaiju .l2-c:nth-child(3n){animation-delay:-1.7s}
+/* letras del kaiju «Lava» (dic 2026): lava viva con costra de roca oscura alrededor que late como magma (antes moradas) */
+@keyframes wrLava{0%,100%{color:#fff1b0;filter:brightness(1)}40%{color:#ffb347;filter:brightness(.88)}62%{color:#ffe27a;filter:brightness(1.22)}}
+.wrp.w-kaiju b{filter:drop-shadow(0 0 5px rgba(255,120,30,.55))}
 .chat-m .bub.bu-kaiju p,.shop-bu.bu-kaiju p{background:linear-gradient(160deg,transparent 46%,rgba(255,107,26,.55) 48%,transparent 52%),linear-gradient(20deg,transparent 60%,rgba(255,107,26,.45) 62%,transparent 65%),#23122e;color:#ffe7d1;box-shadow:inset 0 0 0 2px #ff6b1a,0 0 12px rgba(168,85,247,.7)}
 .chat-m .bub.bu-kaiju p::before,.shop-bu.bu-kaiju p::before{content:'';display:inline-block;width:1.6em;height:1.6em;margin:-.4em .3em -.4em 0;vertical-align:middle;border-radius:50%;background:#1a0b24 url(img/kaiju/lava_head.webp) center/cover;box-shadow:0 0 0 1.5px #ff6b1a,0 0 6px rgba(255,107,26,.7)}
 .chat-m .bub.bu-kaiju p b{color:#ffb38a}
