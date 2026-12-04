@@ -881,6 +881,16 @@ body.ovl .bgstage .mh{visibility:hidden}
 .l3-avg button:active .l3-avw{transform:scale(.92)}
 .l3-arc span svg{display:block;width:58px;width:clamp(36px,8vw,58px);height:auto}
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+/* teles viejas (Chrome 79 no entiende rotate/scale/translate sueltos): lo mismo con transform */
+@supports not (rotate:0deg){
+.l3-cg{transform:scale(var(--g,1));transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes l3twig{from{transform:scale(var(--g,1)) rotate(-4deg)}to{transform:scale(var(--g,1)) rotate(4deg)}}
+.l3-chand{transition:transform .28s cubic-bezier(.3,1.9,.45,1)}
+@keyframes l3sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes l3arc{0%{transform:rotate(-70deg);opacity:0}15%{opacity:1}70%{transform:rotate(35deg);opacity:1}85%,100%{transform:rotate(45deg);opacity:0}}
+@keyframes l3spin{to{transform:rotate(360deg)}}
+.l3-fs{left:0;right:0;top:0;bottom:0;width:-webkit-max-content;width:max-content;height:-webkit-max-content;height:max-content;margin:auto}
+}
 
 /* ================== 100 Familiares · juego en la pantalla grande ================== */
 [hidden]{display:none!important}
@@ -951,7 +961,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 #board .back .l2-flw{column-gap:16px;column-gap:clamp(10px,1.4vw,16px)}
 /* lo que contestan desde el celular, sobre el recuadro de la pregunta */
 .l3-qp.saying>.l3-qhead,.l3-qp.saying>.l3-qb{visibility:hidden}
-.j-say{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;gap:clamp(6px,1.2vw,12px);padding:10px 16px;border-radius:20px;background:radial-gradient(90% 120% at 50% 0%,color-mix(in srgb,var(--tc) 22%,#1f0c2e),#1a0b24 70%);--tc:#3fe0cc;transition:box-shadow .3s}
+.j-say{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;gap:clamp(6px,1.2vw,12px);padding:10px 16px;border-radius:20px;background:radial-gradient(90% 120% at 50% 0%,#2c1440,#1a0b24 70%);background:radial-gradient(90% 120% at 50% 0%,color-mix(in srgb,var(--tc) 22%,#1f0c2e),#1a0b24 70%);--tc:#3fe0cc;transition:box-shadow .3s}
 .j-sayq{max-width:88%;margin:0;color:var(--mute);font:700 16px/1.25 Rubik,sans-serif;font:700 clamp(12px,1.5vw,16px)/1.25 Rubik,sans-serif;text-align:center;opacity:.85}
 .j-sayw{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px;font:400 32px/1 var(--disp);font:400 clamp(20px,2.8vw,32px)/1 var(--disp)}
 .j-sayav{width:60px;width:clamp(42px,5vw,60px);aspect-ratio:1;flex:none}
@@ -971,7 +981,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .j-dots i:nth-child(2){animation-delay:.15s}.j-dots i:nth-child(3){animation-delay:.3s}
 @keyframes jdot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-.3em);opacity:1}}
 .j-say .j-saytx{position:relative;min-height:1.45em;font-size:38px;font-size:clamp(20px,4vw,38px)}
-.j-say .j-saytx .l2-c.bl{background:linear-gradient(180deg,#44195c 50%,#3a1550 50%);box-shadow:0 2px 0 rgba(0,0,0,.5),inset 0 0 0 1px color-mix(in srgb,var(--tc) 45%,transparent)}
+.j-say .j-saytx .l2-c.bl{background:linear-gradient(180deg,#44195c 50%,#3a1550 50%);box-shadow:0 2px 0 rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.25);box-shadow:0 2px 0 rgba(0,0,0,.5),inset 0 0 0 1px color-mix(in srgb,var(--tc) 45%,transparent)}
 .j-say.hit{box-shadow:inset 0 0 0 4px #35e08a,inset 0 0 60px rgba(53,224,138,.35)}
 .j-say.hit #sayst{color:#35e08a}
 .j-say.hit .j-saytx .l2-c{background:linear-gradient(180deg,#127a52 50%,#0c6643 50%)}
@@ -1070,7 +1080,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .j-finav{display:flex;justify-content:center;gap:10px}
 .j-finav .l3-svg{width:140px;width:clamp(90px,18vw,140px);height:auto;filter:drop-shadow(0 8px 0 rgba(0,0,0,.3))}
 .j-fin.tie .j-finav .l3-svg{width:100px;width:clamp(70px,13vw,100px)}
-.j-fin h2{margin:0;font:400 64px/1 var(--disp);font:400 clamp(34px,7vw,64px)/1 var(--disp);color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.35),0 0 30px color-mix(in srgb,var(--tc) 70%,transparent)}
+.j-fin h2{margin:0;font:400 64px/1 var(--disp);font:400 clamp(34px,7vw,64px)/1 var(--disp);color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.35),0 0 30px rgba(255,255,255,.35);text-shadow:0 5px 0 rgba(0,0,0,.35),0 0 30px color-mix(in srgb,var(--tc) 70%,transparent)}
 .j-finsc{margin:0;color:var(--mute);font-weight:800;font-size:20px;font-size:clamp(15px,2.4vw,20px)}
 .j-finpz{padding:10px 18px;border-radius:18px;background:linear-gradient(180deg,#ff5aa5,#d4116b);color:#fff;font:800 22px Rubik,sans-serif;font:800 clamp(16px,2.6vw,22px) Rubik,sans-serif;box-shadow:0 0 0 3px #fff,0 10px 24px rgba(0,0,0,.4)}
 .j-finpz b{font:400 30px var(--disp);font:400 clamp(22px,3.6vw,30px) var(--disp)}
@@ -1100,7 +1110,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .j-chx::before{content:"💭 ";display:inline-block;animation:jbob 1s ease-in-out infinite}
 .j-chm{max-height:200px;overflow:auto;display:grid;gap:4px}
 .j-chm p{margin:0;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.07);font-size:15px}
-.j-chm p.me{background:color-mix(in srgb,var(--tc) 30%,transparent)}
+.j-chm p.me{background:rgba(255,255,255,.12);background:color-mix(in srgb,var(--tc) 30%,transparent)}
 .j-chf{display:flex;gap:6px}.j-chf input{flex:1;min-width:0;min-height:42px;padding:6px 12px;border:0;border-radius:12px;background:#fff8ec;color:var(--cink);font:700 15px Rubik,sans-serif}
 @media (max-width:600px){.l2-cmd{width:40px}}
 
@@ -2070,7 +2080,7 @@ body.ver{overflow-x:hidden}
 
 <script>
 {
-const APPV='botones-v81';
+const APPV='botones-v82';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={mute:false,music:'baja',gm:'j1',anime:true,order:'orden'};const view=()=>'tablero';let introOn=false;let flowTok=0;
@@ -3626,7 +3636,9 @@ const PWM=[{k:'st',e:'💰',n:'Robo grande',d:'Sale cuando tú haces un robo gra
   {k:'mv',e:'🏅',n:'MVP',d:'Sale cuando quedas MVP al final de la partida'},
   {k:'cl',e:'🛡️',n:'Ganar sin que les roben',d:'Sale cuando tu equipo gana la partida sin que les roben'},
   {k:'pf',e:'✨',n:'Tablero perfecto',d:'Sale cuando tu equipo destapa todas las respuestas sin ningún ✕'},
-  {k:'rm',e:'🚀',n:'Remontada',d:'Sale cuando tu equipo gana después de ir perdiendo por 100 puntos o más'}];
+  {k:'rm',e:'🚀',n:'Remontada',d:'Sale cuando tu equipo gana después de ir perdiendo por 100 puntos o más'},
+  {k:'br',e:'💥',n:'Rompe ruletas',d:'Sale cuando tú rompes la ruleta al aventarla'},
+  {k:'pn',e:'🏇',n:'Por una nariz',d:'Sale cuando ganas el botón en una foto final (por menos de 0.025 s)'}];
 const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'Las fichas robadas se ponen al rojo vivo, se derriten y gotean; los puntos vuelan con fuego a tu marcador y la pantalla tiembla'},
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'}];
@@ -4043,7 +4055,10 @@ function flapText(box,text,digits){box.innerHTML=cellsHTML(text);flwFit(box,text
 const CK={tot:15,left:15,id:0,run:false,done:false,big:false,x:false};
 const TG={5:1.25,4:1.45,3:1.65,2:1.85,1:2.05};
 function ckBuild(){$('#cbulbs').innerHTML=Array.from({length:CK.tot},(_,k)=>`<i style="--k:${k}"></i>`).join('')}
-function hand(g,instant){const h=$('#chand');if(instant){h.style.transition='none';h.style.rotate=(g*360/CK.tot)+'deg';void h.offsetWidth;h.style.transition=''}else h.style.rotate=(g*360/CK.tot)+'deg'}
+/* teles viejas (Chrome 79): no entienden «rotate» suelto, va con transform */
+const ROTOK=!!(window.CSS&&CSS.supports&&CSS.supports('rotate','0deg'));
+function rotTo(el,d){if(ROTOK)el.style.rotate=d;else el.style.transform='rotate('+d+')'}
+function hand(g,instant){const h=$('#chand');if(instant){h.style.transition='none';rotTo(h,(g*360/CK.tot)+'deg');void h.offsetWidth;h.style.transition=''}else rotTo(h,(g*360/CK.tot)+'deg')}
 function ckDraw(st,tick){const c=$('#clk'),hot=CK.run&&CK.left>0&&CK.left<=5;
   ['idle','run','out','ok'].forEach(k=>c.classList.toggle(k,k===st));c.classList.toggle('hot',hot);c.dataset.l=hot?CK.left:'';
   c.style.setProperty('--g',hot?TG[CK.left]:CK.big?2.05:1);

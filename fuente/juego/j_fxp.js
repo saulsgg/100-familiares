@@ -1,7 +1,7 @@
 /* ===================== PAQUETES DE EFECTOS POR SET (dic 2026) =====================
    Cada set de temporada define aquí, EN UN SOLO LUGAR, sus efectos: FXP[fx] (fx = el de su set en TPSETS, tienda.js) con
    - sus poderes, uno por momento (ver PWM en tienda.js y j_pow.js): st robo grande, mv MVP, cl ganar sin que les roben,
-     pf tablero perfecto, rm remontada. Cada uno recibe o = {p, t, lite, id, …} y regresa una promesa (cuando termina).
+     pf tablero perfecto, rm remontada, br rompe ruletas, pn por una nariz. Cada uno recibe o = {p, t, lite, id, …} y regresa una promesa (cuando termina).
    - su entrada con marco temático (ent) para la entrada «ce_…» que diga ce (ENT.X en tienda.js; dura entMs).
    Todos usan el motor de j_fx.js. Un set nuevo (hielo, rayo…) solo agrega su objeto: FXP.hielo={ce:'ce_x',ent(…){…},st(o){…}}.
    Reglas del dueño: nada de modelos en pantalla (el kaiju solo en su icono); todo le pasa de verdad al tablero y a las

@@ -219,7 +219,10 @@ function setTurn(t){const el=$('#turn');if(t<0){el.hidden=true;$('#rx').hidden=t
 const CK={tot:15,left:15,id:0,run:false,done:false,big:false,x:false};
 const TG={5:1.25,4:1.45,3:1.65,2:1.85,1:2.05};
 function ckBuild(){$('#cbulbs').innerHTML=Array.from({length:CK.tot},(_,k)=>`<i style="--k:${k}"></i>`).join('')}
-function hand(g,instant){const h=$('#chand');if(instant){h.style.transition='none';h.style.rotate=(g*360/CK.tot)+'deg';void h.offsetWidth;h.style.transition=''}else h.style.rotate=(g*360/CK.tot)+'deg'}
+/* teles viejas (Chrome 79): no entienden «rotate» suelto, va con transform */
+const ROTOK=!!(window.CSS&&CSS.supports&&CSS.supports('rotate','0deg'));
+function rotTo(el,d){if(ROTOK)el.style.rotate=d;else el.style.transform='rotate('+d+')'}
+function hand(g,instant){const h=$('#chand');if(instant){h.style.transition='none';rotTo(h,(g*360/CK.tot)+'deg');void h.offsetWidth;h.style.transition=''}else rotTo(h,(g*360/CK.tot)+'deg')}
 function ckDraw(st,tick){const c=$('#clk'),hot=CK.run&&CK.left>0&&CK.left<=5;
   ['idle','run','out','ok'].forEach(k=>c.classList.toggle(k,k===st));c.classList.toggle('hot',hot);c.dataset.l=hot?CK.left:'';
   c.style.setProperty('--g',hot?TG[CK.left]:CK.big?2.05:1);

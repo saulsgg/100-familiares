@@ -8,6 +8,10 @@
    - cl ganar sin que les roben: ningún robo con puntos en su contra en toda la partida.
    - rm remontada: ganan después de ir PWDEF puntos o más abajo al empezar alguna ronda.
    - mv MVP: el MVP del final (finData); sale dentro del final (finPod, j_show.js), así que solo con el final nuevo.
+   - br rompe ruletas: quien la aventó y la rompió (R.brkBy, j_wheel.js); sale cuando la ruleta ya se detuvo.
+   - pn por una nariz: quien gana el botón en una foto final (lgPhoto: el 2.° llega a menos de 25 ms); sale al terminar
+     la carrera de caballos de la tarjeta.
+   st, pf, br y pn son «durante el juego»: sale solo el primero que pase en la partida.
    cl y rm salen antes del final y el final los espera (máx. PWMAX ms). Cada efecto recibe o = {p, t, lite, id, …} y puede
    regresar una promesa. Mientras un set no tenga el efecto de un momento, ese poder no sale. */
 var FXP={};const PWMAX=6500,PWDEF=100,PWEND={mv:3,rm:2,cl:1};
@@ -27,6 +31,13 @@ window.__onBigSteal=b=>{try{const S=pwSt();if(!b||!S||S.mid)return;const p=b.uid
 /* tablero perfecto: destaparon todo sin ningún ✕ */
 {const a5=award;award=function(t){try{if(R&&!R.pwPf&&R.phase==='play'&&t===R.ctl&&!(R.x>0)&&R.rev.slice(0,R.n).every(Boolean)){R.pwPf=1;const S=pwSt(),w=S&&!S.mid?pwTeam(t,'pf'):null;
     if(w){S.mid=1;pwGo(w,'pf',{t})}}}catch(e){}return a5.apply(this,arguments)}}
+/* rompe ruletas: quien la rompió, cuando ya se detuvo (wStopped lo llama la ruleta al parar; j_wheel.js) */
+{const w0=wStopped;wStopped=function(m){try{const u=R&&R.brkBy,S=pwSt();if(u&&S&&!S.mid){const p=NH.P.get(u),x=pwOf(p,'br');if(x){S.mid=1;later(500,()=>pwGo({p,x},'br',{t:p.team,m}))}}}catch(e){}
+  return w0.apply(this,arguments)}}
+/* por una nariz: ganó el botón en una foto final; sale cuando su caballo ya llegó y se ve la foto (j_core.js, netCard) */
+{const n0=netCard;netCard=function(res,again){const was=BZ.card,r=n0.apply(this,arguments);try{if(!again&&!was&&res&&res.kind!=='foul'&&res.list&&res.list[0]&&lgPhoto(res.list,res.list[0].uid)){
+    const S=pwSt(),p=NH.P.get(res.list[0].uid),x=pwOf(p,'pn');if(S&&!S.mid&&x){S.mid=1;const st=G.st;later(Math.max(400,(BZ.cardEnd||0)-performance.now()-1800),()=>{if(G.st===st)pwGo({p,x},'pn',{t:p.team,ms:res.list[1].rt-res.list[0].rt})})}}}catch(e){}
+  return r}}
 /* para la remontada: por cuánto iba perdiendo cada equipo (lo más) al empezar cada ronda */
 {const s5=startRound;startRound=function(){const r=s5.apply(this,arguments);try{if(G.st&&!G.sd){const d=Array.isArray(G.st.dfx)?G.st.dfx:(G.st.dfx=[0,0]),[a,b]=G.sc;d[0]=Math.max(d[0]||0,b-a);d[1]=Math.max(d[1]||0,a-b);saveG()}}catch(e){}return r}}
 /* ---- al final ---- */
@@ -47,4 +58,4 @@ let PWW=null;
 /* al cortar el final (saltar) o empezar otra ronda, se quitan los efectos que sigan */
 {const c0=shClose;shClose=function(){try{fxStop()}catch(e){}return c0.apply(this,arguments)}}
 {const s6=startRound;startRound=function(){try{fxStop()}catch(e){}return s6.apply(this,arguments)}}
-window.__j.pow={of:pwOf,team:pwTeam,clean:pwCleanWin,pick:pwEndPick,go:pwGo,st:pwSt,pwr:PWRM,sets:TPSETS,get fx(){return FXP},set fx(v){FXP=v}};
+window.__j.pow={ws:m=>wStopped(m),nc:r=>netCard(r),of:pwOf,team:pwTeam,clean:pwCleanWin,pick:pwEndPick,go:pwGo,st:pwSt,pwr:PWRM,sets:TPSETS,get fx(){return FXP},set fx(v){FXP=v}};

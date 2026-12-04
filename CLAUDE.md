@@ -60,6 +60,16 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   la idea. Con su luz verde, se termina y se pule. **Nunca tardar horas en una demo antes de que él la vea.**
 - El juego tiene que seguir funcionando en teles viejas (LG con Chrome 79): nada de sintaxis/APIs nuevas sin respaldo
   (`fuente/juego/errbox.js` trae los parches) y el modo ligero (`lite.css`) apaga animaciones pesadas.
+  - **Revisión dic 2026 (v82)**: se probó con un «modo Chrome 79» (en la carpeta de borradores: quita del Chromium de
+    las pruebas lo que esa versión no tiene). Se encontró y arregló: las **cúpulas del botón aplastadas** (`aspect-ratio`
+    es de Chrome 88), la **pregunta sin espacios** y todo pegado (`gap` en flex es de Chrome 84), la **pantalla del botón
+    en negro desde la segunda vez** (sin `getAnimations` no se cancelaba la cortinilla con `fill:'forwards'`), la
+    **manecilla del reloj quieta** y «¡SE ADELANTÓ!» chueco (`rotate`/`scale`/`translate` sueltos son de Chrome 104).
+    Los arreglos: en `errbox.js` (solo actúan en navegadores sin esas cosas) se imitan `aspect-ratio` (alto = ancho ÷
+    proporción, leyendo las reglas del `<style>`), el `gap` de flex (márgenes) y `getAnimations` (anota lo hecho con
+    `animate()`); en `lab3.css` un bloque `@supports not (rotate:0deg)` con lo mismo en `transform`, y `rotTo()` en
+    `lab3.js`. **Para lo nuevo**: si usas `rotate:`/`scale:`/`translate:` sueltos, pon su respaldo en un
+    `@supports not (rotate:0deg)`; `color-mix()` siempre con un color normal antes; `inset` y `dvh` los arregla `build.py`.
 
 ## Cómo está armado
 - `index.html` + `app.js` (+ `app.css`): app del **celular** (unirse, botón, perfil, tienda, logros, chat). El código va
@@ -359,8 +369,9 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
    entrada (reloj de bolsillo que dibuja la tarjeta): va así en el video.
 6. **Revisión final**: todas las pruebas, teles viejas y modo ligero.
 - El **cambio de link** sigue en pausa hasta que el dueño diga (lo repitió en dic 2026).
-- **Orden que pidió (dic 2026)**: 1) el arreglo de la entrada (v81) · 2) revisión final en teles viejas y modo ligero ·
-  3) demo rápida de la entrada «Arcoíris». Además ya aprobó agregar los momentos «Rompe ruletas» y «Por una nariz».
+- **Orden que pidió (dic 2026)**: 1) ✅ el arreglo de la entrada (v81) · 2) ✅ revisión final en teles viejas y modo ligero
+  (v82) · 3) 📨 demo rápida de la entrada «Arcoíris» (mandada, esperando su visto bueno; está en la rama de trabajo, ver
+  «Efectos especiales»). ✅ Los momentos «Rompe ruletas» y «Por una nariz» van en la v82.
 
 ### Efectos especiales: poderes y entradas con marco (CAMBIO DE RUMBO, dic 2026 — ESTO MANDA)
 - **Regla general**: **nada de modelos animados en pantalla** (ni el kaiju completo, ni la cabeza, ni la sombra). El modelo
@@ -377,6 +388,12 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     lista con la idea de cada una**. Solo existe una mítica («Arcoíris»; secretas no hay). ✅ Le gustó la idea (dic 2026)
     y pidió **demo rápida**: marco de cristal que se llena de luz como prisma, ola de colores por el borde, destellos y
     estrellitas en las esquinas, arco de luz que queda arriba (el acorde de campanitas, cuando pase los sonidos).
+    📨 **Demo mandada (dic 2026), SIN publicar, esperando su visto bueno**: está como parche en
+    `fuente/rediseno/arcoiris_demo.patch` (se aplica con `git apply` cuando la apruebe): `FXP.arcoiris` en `j_fxp.js`
+    (`ce_arcoiris`, 2.2 s; aro de prisma con colores que giran, filo de cristal, franja de luz, brillo de colores hacia
+    adentro, la sala se pinta de colores un instante, estrellitas en las esquinas, destellos y el arco de 6 colores por
+    dentro de la fila, detrás del nombre; en ligero solo el aro) y en `tienda.js` las míticas (tier 2) con efecto propio
+    en `XFX` lo usan en vez del destello de siempre. Video: `fuente/rediseno/arcoiris_grabar.py`.
 - **Categoría nueva del vestidor «Poder»**, con su casilla por momento; cada jugador escoge un efecto por casilla y
   puede combinar efectos de distintos sets. Momentos:
   - **Robo grande**: cuando ese jugador hace un robo grande.
@@ -402,8 +419,9 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
 - **No publicar**: primero un video del robo grande, el MVP y la entrada de Lava. Cálculo que se le dio: 7 a 8 h y 2 a
   2.5 millones de tokens.
 - ✅ **Publicado en la v80** (dic 2026, sin sonidos; aprobado con el video). Cómo quedó:
-  - **Datos** (`tienda.js`, compartido): `PWM` = los 5 momentos (`st` robo grande, `mv` MVP, `cl` ganar sin que les roben,
-    `pf` tablero perfecto, `rm` remontada = ganar tras ir 100 puntos o más abajo al empezar alguna ronda) y `PWR` = los
+  - **Datos** (`tienda.js`, compartido): `PWM` = los 7 momentos (`st` robo grande, `mv` MVP, `cl` ganar sin que les roben,
+    `pf` tablero perfecto, `rm` remontada = ganar tras ir 100 puntos o más abajo al empezar alguna ronda, y desde la v82
+    `br` rompe ruletas = quien rompe la ruleta al aventarla y `pn` por una nariz = quien gana el botón en foto final) y `PWR` = los
     poderes (`{id,m,fx,r,e,n,d}`: momento, paquete, rareza, emoji, nombre y qué hace). Se tienen con `own['pw:<id>']`
     (salen en `TPSETS`, p. ej. `pw:lava_st` en el 1.er lugar de `2026-11`; `tpFix` se los dio solo al 1.° de noviembre) y
     se traen puestos en `eq.pw = {momento: id}` (`pwClean` en `eqClean`). `pwGot()` pone solo el poder nuevo si esa
@@ -412,8 +430,9 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     (`#vslots [data-vcat=pw]`) y adentro una sección por momento (qué es, «Ninguno», los que tienes y los bloqueados con
     candado que dicen de dónde salen; lo que traes dice qué hace). Los momentos sin poderes todavía dicen que saldrán
     con los próximos sets.
-  - **Tele, cuándo sale cada uno** (`fuente/juego/j_pow.js`): máximo 2 por partida, 1 durante el juego (robo grande o
-    tablero perfecto, el primero) y 1 al final (el más raro de MVP, remontada y ganar sin robos; si empatan,
+  - **Tele, cuándo sale cada uno** (`fuente/juego/j_pow.js`): máximo 2 por partida, 1 durante el juego (robo grande,
+    tablero perfecto, rompe ruletas o por una nariz: el primero; `br` se engancha en `wStopped` con `R.brkBy` y `pn` en
+    `netCard` con `lgPhoto`, al terminar la carrera) y 1 al final (el más raro de MVP, remontada y ganar sin robos; si empatan,
     MVP > remontada > ganar sin robos). El MVP sale dentro del final nuevo (`SHW.pwMv` en `finPod`, `j_show.js`); los
     otros dos antes del final, que los espera (máx. `PWMAX`). Se guarda en `G.st.pw` y `G.st.dfx` (remontada).
   - **Motor de efectos** (`fuente/juego/j_fx.js`, antes en `j_kai.js`): canvas de partículas `kFx`, temblor `kQuake`,

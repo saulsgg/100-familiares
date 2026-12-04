@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <script>/* navegadores viejitos de teles: lo mínimo que les falta para que el juego arranque */
-if(!Element.prototype.getAnimations)Element.prototype.getAnimations=function(){return[]};
+if(!Element.prototype.getAnimations){Element.prototype.getAnimations=function(){return[]};Element.prototype.getAnimations.__fake=1}
 if(!window.ResizeObserver)window.ResizeObserver=function(cb){var els=[];this.observe=function(el){els.push(el);setTimeout(function(){cb([])},300)};this.unobserve=function(){};this.disconnect=function(){els=[]};window.addEventListener('resize',function(){if(els.length)cb([])})};
 /* animaciones: los navegadores viejitos piden el principio y el final completos, y no tienen «finished» */
 (function(){var ap=Element.prototype.animate;if(!ap)return;var needFix=false;try{var t=document.createElement('div').animate([{opacity:.5}],{duration:1});t.cancel()}catch(e){needFix=true}
@@ -25,9 +25,46 @@ if(!window.ResizeObserver)window.ResizeObserver=function(cb){var els=[];this.obs
   if(window.Animation&&!('finished' in Animation.prototype))Object.defineProperty(Animation.prototype,'finished',{configurable:true,get:function(){var a=this;if(!a.__fin)a.__fin=new Promise(function(res){if(a.playState==='finished'){res(a);return}
       var f0=a.onfinish,c0=a.oncancel;a.onfinish=function(ev){if(f0)try{f0.call(a,ev)}catch(e){}res(a)};a.oncancel=function(ev){if(c0)try{c0.call(a,ev)}catch(e){}res(a)}});return a.__fin}});
 })();
+/* teles viejas (antes de Chrome 84): no hay getAnimations; se anotan las animaciones hechas con animate() para poder
+   cancelarlas. Sin esto la cortinilla del botón se quedaba fuera de la pantalla y desde la segunda vez salía todo negro */
+(function(){var g=Element.prototype.getAnimations,an=Element.prototype.animate;if(!an||(g&&!g.__fake))return;var L=[];
+  function live(x){var s=x.a&&x.a.playState;return s!=='idle'&&(s!=='finished'||x.f)}
+  function prune(){L=L.filter(function(x){return x.e.isConnected!==false&&live(x)})}
+  Element.prototype.animate=function(k,o){var a=an.call(this,k,o);try{var f=o&&typeof o==='object'?o.fill:'';L.push({e:this,a:a,f:f==='forwards'||f==='both'});if(L.length>200)prune()}catch(e){}return a};
+  Element.prototype.getAnimations=function(o){prune();var me=this,sub=o&&o.subtree;return L.filter(function(x){return x.e===me||(sub&&me!==x.e&&me.contains(x.e))}).map(function(x){return x.a})}})();
 /* teles: siempre en modo ligero (sus procesadores son lentos para tanto efecto) */
 (function(){var ua=navigator.userAgent,m=ua.match(/Chrome\/(\d+)/),tv=/Web0S|webOS|Tizen|SmartTV|SMART-TV|NetCast|HbbTV|BRAVIA|AFT[A-Z]|CrKey|GoogleTV|Android TV/i.test(ua),old=m&&+m[1]<88;
   if(tv||old){document.documentElement.className+=' tvlow';try{if((localStorage.getItem('lite')||'auto')==='auto')localStorage.setItem('lite-auto','1')}catch(e){}}})();
+/* teles viejas: «aspect-ratio» (Chrome 88) y «gap» en flex (Chrome 84) no existen y sin ellos las cúpulas del botón
+   quedan aplastadas y la pregunta sale sin espacios. Aquí se imitan: alto = ancho ÷ proporción, y márgenes en vez de gap */
+(function(){var m=navigator.userAgent.match(/Chrome\/(\d+)/),cv=m?+m[1]:999,noAR=!(window.CSS&&CSS.supports&&CSS.supports('aspect-ratio','1')),noFG=cv<84;
+  if(!noAR&&!noFG)return;var AR=[],FG=[],FGS='',T=0,last=0;
+  function css(){var t='';[].forEach.call(document.querySelectorAll('style'),function(s){t+=s.textContent+'\n'});return t}
+  function rules(t,re,cb){var rx=/([^{}]+)\{([^{}]*)\}/g,r;while((r=rx.exec(t))){var sel=r[1].trim(),v=r[2].match(re);if(!v||sel.charAt(0)==='@'||/^(from|to|[\d.]+%)/.test(sel))continue;
+    sel.split(',').forEach(function(s){s=s.trim();if(!s||/::|:before|:after/.test(s))return;try{document.querySelector(s);cb(s,v[1])}catch(e){}})}}
+  function arFix(){var todo=[];AR.forEach(function(a){var els=document.querySelectorAll(a.s);for(var i=0;i<els.length;i++){var w=els[i].offsetWidth;if(w)todo.push([els[i],(Math.round(w/a.r*100)/100)+'px'])}});
+    todo.forEach(function(x){if(x[0].style.height!==x[1])x[0].style.height=x[1]})}
+  function undo(c){[].forEach.call(c.children,function(k){if(k.__fg){k.style.marginLeft=k.__fg.l;k.style.marginTop=k.__fg.t;k.style.marginRight=k.__fg.r;k.style.marginBottom=k.__fg.b;k.__fg=null}})}
+  function same(c,key){if(c.__fgk!==key||!c.children.length)return false;for(var i=0;i<c.children.length;i++)if(c.children[i].__fgc!==c)return false;return true}
+  function fgFix(){if(!FGS)return;var cs=document.querySelectorAll(FGS),work=[];
+    for(var i=0;i<cs.length;i++){var c=cs[i];if(!c.getClientRects().length)continue;var s=getComputedStyle(c),fl=/flex/.test(s.display),cg=parseFloat(s.columnGap)||0,rg=parseFloat(s.rowGap)||0,
+      key=fl&&(cg||rg)?[cg,rg,s.flexDirection,s.flexWrap,c.children.length,s.flexWrap!=='nowrap'?c.clientWidth:0].join('|'):'';if(same(c,key))continue;work.push([c,key,cg,rg,s.flexDirection,s.flexWrap])}
+    if(!work.length)return false;
+    work.forEach(function(w){undo(w[0]);w[0].__fgk=w[1];[].forEach.call(w[0].children,function(k){k.__fgc=w[0]})});
+    work.forEach(function(w){var c=w[0];if(!w[1])return;var col=/column/.test(w[4]),rev=/reverse/.test(w[4]),side=col?(rev?'Bottom':'Top'):(rev?'Right':'Left'),g=col?w[3]:w[2];
+      w.ks=[].filter.call(c.children,function(k){var s=getComputedStyle(k);return s.display!=='none'&&s.position!=='absolute'&&s.position!=='fixed'});
+      w.m=w.ks.map(function(k){return parseFloat(getComputedStyle(k)['margin'+side])||0});w.side=side;w.g=g});
+    work.forEach(function(w){if(!w.ks)return;w.ks.forEach(function(k,j){k.__fg={l:k.style.marginLeft,t:k.style.marginTop,r:k.style.marginRight,b:k.style.marginBottom};if(j&&w.g)k.style['margin'+w.side]=(w.m[j]+w.g)+'px'})});
+    work.forEach(function(w){var c=w[0];if(!w.ks||/column/.test(w[4])||!w[3]||w[5]==='nowrap'||w.ks.length<2)return;var top=w.ks[0].offsetTop,mt=w.ks.map(function(k){return k.offsetTop>top+1?parseFloat(getComputedStyle(k).marginTop)+w[3]:null});
+      w.ks.forEach(function(k,j){if(mt[j]!=null)k.style.marginTop=mt[j]+'px'})});return true}
+  function run(){T=0;last=Date.now();try{if(noAR)arFix();if(noFG&&fgFix())if(noAR)arFix()}catch(e){}}
+  function soon(){if(T)return;var d=Math.max(0,120-(Date.now()-last));T=setTimeout(function(){(window.requestAnimationFrame||setTimeout)(run)},d)}
+  function init(){var t=css();if(noAR)rules(t,/(?:^|[;\s])aspect-ratio\s*:\s*([\d.]+(?:\s*\/\s*[\d.]+)?)/,function(s,v){var p=v.split('/'),r=p.length>1?parseFloat(p[0])/parseFloat(p[1]):parseFloat(p[0]);if(r>0)AR.push({s:s,r:r})});
+    if(noFG){var seen={};rules(t,/(?:^|[;\s])((?:row-|column-)?gap)\s*:/,function(s){if(!seen[s]){seen[s]=1;FG.push(s)}});FGS=FG.join(',')}
+    run();new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var x=ms[i];if(x.type==='attributes'){soon();return}for(var j=0;j<x.addedNodes.length;j++)if(x.addedNodes[j].nodeType===1){soon();return}}})
+      .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
+    window.addEventListener('resize',function(){FG.length&&[].forEach.call(document.querySelectorAll(FGS),function(c){c.__fgk=null});soon()});setInterval(soon,4000);window.__oldfix={run:run,AR:AR,FG:FG}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 /* si algo truena (sobre todo en navegadores viejitos de teles), se muestra aquí para poder arreglarlo */
 (function(){var shown={},n=0;window.__navVer=function(){return ver()};function ver(){var m=navigator.userAgent.match(/(Chrome|Chromium|Firefox|Version)\/(\d+)/);var w=/Web0S|webOS/i.test(navigator.userAgent)?'LG webOS':/Tizen/i.test(navigator.userAgent)?'Samsung Tizen':'';return(w?w+' · ':'')+(m?m[1]+' '+m[2]:navigator.userAgent.slice(0,60))}
 function show(msg,where){msg=String(msg||'').slice(0,160);if(/ResizeObserver loop|Script error\.?$/.test(msg)||shown[msg]||n>=3)return;shown[msg]=1;n++;
@@ -913,6 +950,16 @@ body.ovl .bgstage .mh{visibility:hidden}
 .l3-avg button:active .l3-avw{transform:scale(.92)}
 .l3-arc span svg{display:block;width:58px;width:clamp(36px,8vw,58px);height:auto}
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+/* teles viejas (Chrome 79 no entiende rotate/scale/translate sueltos): lo mismo con transform */
+@supports not (rotate:0deg){
+.l3-cg{transform:scale(var(--g,1));transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes l3twig{from{transform:scale(var(--g,1)) rotate(-4deg)}to{transform:scale(var(--g,1)) rotate(4deg)}}
+.l3-chand{transition:transform .28s cubic-bezier(.3,1.9,.45,1)}
+@keyframes l3sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes l3arc{0%{transform:rotate(-70deg);opacity:0}15%{opacity:1}70%{transform:rotate(35deg);opacity:1}85%,100%{transform:rotate(45deg);opacity:0}}
+@keyframes l3spin{to{transform:rotate(360deg)}}
+.l3-fs{left:0;right:0;top:0;bottom:0;width:-webkit-max-content;width:max-content;height:-webkit-max-content;height:max-content;margin:auto}
+}
 
 /* ================== 100 Familiares · juego en la pantalla grande ================== */
 [hidden]{display:none!important}
@@ -983,7 +1030,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 #board .back .l2-flw{column-gap:16px;column-gap:clamp(10px,1.4vw,16px)}
 /* lo que contestan desde el celular, sobre el recuadro de la pregunta */
 .l3-qp.saying>.l3-qhead,.l3-qp.saying>.l3-qb{visibility:hidden}
-.j-say{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;gap:clamp(6px,1.2vw,12px);padding:10px 16px;border-radius:20px;background:radial-gradient(90% 120% at 50% 0%,color-mix(in srgb,var(--tc) 22%,#1f0c2e),#1a0b24 70%);--tc:#3fe0cc;transition:box-shadow .3s}
+.j-say{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;gap:clamp(6px,1.2vw,12px);padding:10px 16px;border-radius:20px;background:radial-gradient(90% 120% at 50% 0%,#2c1440,#1a0b24 70%);background:radial-gradient(90% 120% at 50% 0%,color-mix(in srgb,var(--tc) 22%,#1f0c2e),#1a0b24 70%);--tc:#3fe0cc;transition:box-shadow .3s}
 .j-sayq{max-width:88%;margin:0;color:var(--mute);font:700 16px/1.25 Rubik,sans-serif;font:700 clamp(12px,1.5vw,16px)/1.25 Rubik,sans-serif;text-align:center;opacity:.85}
 .j-sayw{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px;font:400 32px/1 var(--disp);font:400 clamp(20px,2.8vw,32px)/1 var(--disp)}
 .j-sayav{width:60px;width:clamp(42px,5vw,60px);aspect-ratio:1;flex:none}
@@ -1003,7 +1050,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .j-dots i:nth-child(2){animation-delay:.15s}.j-dots i:nth-child(3){animation-delay:.3s}
 @keyframes jdot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-.3em);opacity:1}}
 .j-say .j-saytx{position:relative;min-height:1.45em;font-size:38px;font-size:clamp(20px,4vw,38px)}
-.j-say .j-saytx .l2-c.bl{background:linear-gradient(180deg,#44195c 50%,#3a1550 50%);box-shadow:0 2px 0 rgba(0,0,0,.5),inset 0 0 0 1px color-mix(in srgb,var(--tc) 45%,transparent)}
+.j-say .j-saytx .l2-c.bl{background:linear-gradient(180deg,#44195c 50%,#3a1550 50%);box-shadow:0 2px 0 rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.25);box-shadow:0 2px 0 rgba(0,0,0,.5),inset 0 0 0 1px color-mix(in srgb,var(--tc) 45%,transparent)}
 .j-say.hit{box-shadow:inset 0 0 0 4px #35e08a,inset 0 0 60px rgba(53,224,138,.35)}
 .j-say.hit #sayst{color:#35e08a}
 .j-say.hit .j-saytx .l2-c{background:linear-gradient(180deg,#127a52 50%,#0c6643 50%)}
@@ -1102,7 +1149,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .j-finav{display:flex;justify-content:center;gap:10px}
 .j-finav .l3-svg{width:140px;width:clamp(90px,18vw,140px);height:auto;filter:drop-shadow(0 8px 0 rgba(0,0,0,.3))}
 .j-fin.tie .j-finav .l3-svg{width:100px;width:clamp(70px,13vw,100px)}
-.j-fin h2{margin:0;font:400 64px/1 var(--disp);font:400 clamp(34px,7vw,64px)/1 var(--disp);color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.35),0 0 30px color-mix(in srgb,var(--tc) 70%,transparent)}
+.j-fin h2{margin:0;font:400 64px/1 var(--disp);font:400 clamp(34px,7vw,64px)/1 var(--disp);color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.35),0 0 30px rgba(255,255,255,.35);text-shadow:0 5px 0 rgba(0,0,0,.35),0 0 30px color-mix(in srgb,var(--tc) 70%,transparent)}
 .j-finsc{margin:0;color:var(--mute);font-weight:800;font-size:20px;font-size:clamp(15px,2.4vw,20px)}
 .j-finpz{padding:10px 18px;border-radius:18px;background:linear-gradient(180deg,#ff5aa5,#d4116b);color:#fff;font:800 22px Rubik,sans-serif;font:800 clamp(16px,2.6vw,22px) Rubik,sans-serif;box-shadow:0 0 0 3px #fff,0 10px 24px rgba(0,0,0,.4)}
 .j-finpz b{font:400 30px var(--disp);font:400 clamp(22px,3.6vw,30px) var(--disp)}
@@ -1132,7 +1179,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .j-chx::before{content:"💭 ";display:inline-block;animation:jbob 1s ease-in-out infinite}
 .j-chm{max-height:200px;overflow:auto;display:grid;gap:4px}
 .j-chm p{margin:0;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.07);font-size:15px}
-.j-chm p.me{background:color-mix(in srgb,var(--tc) 30%,transparent)}
+.j-chm p.me{background:rgba(255,255,255,.12);background:color-mix(in srgb,var(--tc) 30%,transparent)}
 .j-chf{display:flex;gap:6px}.j-chf input{flex:1;min-width:0;min-height:42px;padding:6px 12px;border:0;border-radius:12px;background:#fff8ec;color:var(--cink);font:700 15px Rubik,sans-serif}
 @media (max-width:600px){.l2-cmd{width:40px}}
 
@@ -2116,7 +2163,7 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 <script src="vendor/qrcode.js"></script>
 <script>
 {
-const APPV='botones-v81';
+const APPV='botones-v82';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={mute:false,music:'baja',gm:'j1',anime:true,order:'orden'};const view=()=>'tablero';let introOn=false;let flowTok=0;
@@ -3672,7 +3719,9 @@ const PWM=[{k:'st',e:'💰',n:'Robo grande',d:'Sale cuando tú haces un robo gra
   {k:'mv',e:'🏅',n:'MVP',d:'Sale cuando quedas MVP al final de la partida'},
   {k:'cl',e:'🛡️',n:'Ganar sin que les roben',d:'Sale cuando tu equipo gana la partida sin que les roben'},
   {k:'pf',e:'✨',n:'Tablero perfecto',d:'Sale cuando tu equipo destapa todas las respuestas sin ningún ✕'},
-  {k:'rm',e:'🚀',n:'Remontada',d:'Sale cuando tu equipo gana después de ir perdiendo por 100 puntos o más'}];
+  {k:'rm',e:'🚀',n:'Remontada',d:'Sale cuando tu equipo gana después de ir perdiendo por 100 puntos o más'},
+  {k:'br',e:'💥',n:'Rompe ruletas',d:'Sale cuando tú rompes la ruleta al aventarla'},
+  {k:'pn',e:'🏇',n:'Por una nariz',d:'Sale cuando ganas el botón en una foto final (por menos de 0.025 s)'}];
 const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'Las fichas robadas se ponen al rojo vivo, se derriten y gotean; los puntos vuelan con fuego a tu marcador y la pantalla tiembla'},
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'}];
@@ -4553,7 +4602,10 @@ function bzClose(){clearBZ();const w=$('#bz');if(w.hidden)return;const fin=()=>{
 const CK={tot:15,left:15,id:0,run:false,done:false,big:false,x:false};
 const TG={5:1.25,4:1.45,3:1.65,2:1.85,1:2.05};
 function ckBuild(){$('#cbulbs').innerHTML=Array.from({length:CK.tot},(_,k)=>`<i style="--k:${k}"></i>`).join('')}
-function hand(g,instant){const h=$('#chand');if(instant){h.style.transition='none';h.style.rotate=(g*360/CK.tot)+'deg';void h.offsetWidth;h.style.transition=''}else h.style.rotate=(g*360/CK.tot)+'deg'}
+/* teles viejas (Chrome 79): no entienden «rotate» suelto, va con transform */
+const ROTOK=!!(window.CSS&&CSS.supports&&CSS.supports('rotate','0deg'));
+function rotTo(el,d){if(ROTOK)el.style.rotate=d;else el.style.transform='rotate('+d+')'}
+function hand(g,instant){const h=$('#chand');if(instant){h.style.transition='none';rotTo(h,(g*360/CK.tot)+'deg');void h.offsetWidth;h.style.transition=''}else rotTo(h,(g*360/CK.tot)+'deg')}
 function ckDraw(st,tick){const c=$('#clk'),hot=CK.run&&CK.left>0&&CK.left<=5;
   ['idle','run','out','ok'].forEach(k=>c.classList.toggle(k,k===st));c.classList.toggle('hot',hot);c.dataset.l=hot?CK.left:'';
   c.style.setProperty('--g',hot?TG[CK.left]:CK.big?2.05:1);
@@ -5704,6 +5756,10 @@ window.__j.show={presRun:cb=>presRun(cb||(()=>{})),fin:d=>finPlay({meds:[],mo:[]
    - cl ganar sin que les roben: ningún robo con puntos en su contra en toda la partida.
    - rm remontada: ganan después de ir PWDEF puntos o más abajo al empezar alguna ronda.
    - mv MVP: el MVP del final (finData); sale dentro del final (finPod, j_show.js), así que solo con el final nuevo.
+   - br rompe ruletas: quien la aventó y la rompió (R.brkBy, j_wheel.js); sale cuando la ruleta ya se detuvo.
+   - pn por una nariz: quien gana el botón en una foto final (lgPhoto: el 2.° llega a menos de 25 ms); sale al terminar
+     la carrera de caballos de la tarjeta.
+   st, pf, br y pn son «durante el juego»: sale solo el primero que pase en la partida.
    cl y rm salen antes del final y el final los espera (máx. PWMAX ms). Cada efecto recibe o = {p, t, lite, id, …} y puede
    regresar una promesa. Mientras un set no tenga el efecto de un momento, ese poder no sale. */
 var FXP={};const PWMAX=6500,PWDEF=100,PWEND={mv:3,rm:2,cl:1};
@@ -5723,6 +5779,13 @@ window.__onBigSteal=b=>{try{const S=pwSt();if(!b||!S||S.mid)return;const p=b.uid
 /* tablero perfecto: destaparon todo sin ningún ✕ */
 {const a5=award;award=function(t){try{if(R&&!R.pwPf&&R.phase==='play'&&t===R.ctl&&!(R.x>0)&&R.rev.slice(0,R.n).every(Boolean)){R.pwPf=1;const S=pwSt(),w=S&&!S.mid?pwTeam(t,'pf'):null;
     if(w){S.mid=1;pwGo(w,'pf',{t})}}}catch(e){}return a5.apply(this,arguments)}}
+/* rompe ruletas: quien la rompió, cuando ya se detuvo (wStopped lo llama la ruleta al parar; j_wheel.js) */
+{const w0=wStopped;wStopped=function(m){try{const u=R&&R.brkBy,S=pwSt();if(u&&S&&!S.mid){const p=NH.P.get(u),x=pwOf(p,'br');if(x){S.mid=1;later(500,()=>pwGo({p,x},'br',{t:p.team,m}))}}}catch(e){}
+  return w0.apply(this,arguments)}}
+/* por una nariz: ganó el botón en una foto final; sale cuando su caballo ya llegó y se ve la foto (j_core.js, netCard) */
+{const n0=netCard;netCard=function(res,again){const was=BZ.card,r=n0.apply(this,arguments);try{if(!again&&!was&&res&&res.kind!=='foul'&&res.list&&res.list[0]&&lgPhoto(res.list,res.list[0].uid)){
+    const S=pwSt(),p=NH.P.get(res.list[0].uid),x=pwOf(p,'pn');if(S&&!S.mid&&x){S.mid=1;const st=G.st;later(Math.max(400,(BZ.cardEnd||0)-performance.now()-1800),()=>{if(G.st===st)pwGo({p,x},'pn',{t:p.team,ms:res.list[1].rt-res.list[0].rt})})}}}catch(e){}
+  return r}}
 /* para la remontada: por cuánto iba perdiendo cada equipo (lo más) al empezar cada ronda */
 {const s5=startRound;startRound=function(){const r=s5.apply(this,arguments);try{if(G.st&&!G.sd){const d=Array.isArray(G.st.dfx)?G.st.dfx:(G.st.dfx=[0,0]),[a,b]=G.sc;d[0]=Math.max(d[0]||0,b-a);d[1]=Math.max(d[1]||0,a-b);saveG()}}catch(e){}return r}}
 /* ---- al final ---- */
@@ -5743,7 +5806,7 @@ let PWW=null;
 /* al cortar el final (saltar) o empezar otra ronda, se quitan los efectos que sigan */
 {const c0=shClose;shClose=function(){try{fxStop()}catch(e){}return c0.apply(this,arguments)}}
 {const s6=startRound;startRound=function(){try{fxStop()}catch(e){}return s6.apply(this,arguments)}}
-window.__j.pow={of:pwOf,team:pwTeam,clean:pwCleanWin,pick:pwEndPick,go:pwGo,st:pwSt,pwr:PWRM,sets:TPSETS,get fx(){return FXP},set fx(v){FXP=v}};
+window.__j.pow={ws:m=>wStopped(m),nc:r=>netCard(r),of:pwOf,team:pwTeam,clean:pwCleanWin,pick:pwEndPick,go:pwGo,st:pwSt,pwr:PWRM,sets:TPSETS,get fx(){return FXP},set fx(v){FXP=v}};
 
 /* ===================== MOTOR DE EFECTOS DE LA TELE (dic 2026) =====================
    Regla del dueño (dic 2026): NADA de modelos animados en pantalla (ni el kaiju, ni su cabeza, ni su sombra; el modelo
@@ -5926,7 +5989,7 @@ window.__j.efx={cinta:function(){return cinta.apply(window,arguments)},holdC:fxH
 /* ===================== PAQUETES DE EFECTOS POR SET (dic 2026) =====================
    Cada set de temporada define aquí, EN UN SOLO LUGAR, sus efectos: FXP[fx] (fx = el de su set en TPSETS, tienda.js) con
    - sus poderes, uno por momento (ver PWM en tienda.js y j_pow.js): st robo grande, mv MVP, cl ganar sin que les roben,
-     pf tablero perfecto, rm remontada. Cada uno recibe o = {p, t, lite, id, …} y regresa una promesa (cuando termina).
+     pf tablero perfecto, rm remontada, br rompe ruletas, pn por una nariz. Cada uno recibe o = {p, t, lite, id, …} y regresa una promesa (cuando termina).
    - su entrada con marco temático (ent) para la entrada «ce_…» que diga ce (ENT.X en tienda.js; dura entMs).
    Todos usan el motor de j_fx.js. Un set nuevo (hielo, rayo…) solo agrega su objeto: FXP.hielo={ce:'ce_x',ent(…){…},st(o){…}}.
    Reglas del dueño: nada de modelos en pantalla (el kaiju solo en su icono); todo le pasa de verdad al tablero y a las

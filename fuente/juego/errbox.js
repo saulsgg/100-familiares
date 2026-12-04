@@ -1,5 +1,5 @@
 /* navegadores viejitos de teles: lo mínimo que les falta para que el juego arranque */
-if(!Element.prototype.getAnimations)Element.prototype.getAnimations=function(){return[]};
+if(!Element.prototype.getAnimations){Element.prototype.getAnimations=function(){return[]};Element.prototype.getAnimations.__fake=1}
 if(!window.ResizeObserver)window.ResizeObserver=function(cb){var els=[];this.observe=function(el){els.push(el);setTimeout(function(){cb([])},300)};this.unobserve=function(){};this.disconnect=function(){els=[]};window.addEventListener('resize',function(){if(els.length)cb([])})};
 /* animaciones: los navegadores viejitos piden el principio y el final completos, y no tienen «finished» */
 (function(){var ap=Element.prototype.animate;if(!ap)return;var needFix=false;try{var t=document.createElement('div').animate([{opacity:.5}],{duration:1});t.cancel()}catch(e){needFix=true}
@@ -15,9 +15,46 @@ if(!window.ResizeObserver)window.ResizeObserver=function(cb){var els=[];this.obs
   if(window.Animation&&!('finished' in Animation.prototype))Object.defineProperty(Animation.prototype,'finished',{configurable:true,get:function(){var a=this;if(!a.__fin)a.__fin=new Promise(function(res){if(a.playState==='finished'){res(a);return}
       var f0=a.onfinish,c0=a.oncancel;a.onfinish=function(ev){if(f0)try{f0.call(a,ev)}catch(e){}res(a)};a.oncancel=function(ev){if(c0)try{c0.call(a,ev)}catch(e){}res(a)}});return a.__fin}});
 })();
+/* teles viejas (antes de Chrome 84): no hay getAnimations; se anotan las animaciones hechas con animate() para poder
+   cancelarlas. Sin esto la cortinilla del botón se quedaba fuera de la pantalla y desde la segunda vez salía todo negro */
+(function(){var g=Element.prototype.getAnimations,an=Element.prototype.animate;if(!an||(g&&!g.__fake))return;var L=[];
+  function live(x){var s=x.a&&x.a.playState;return s!=='idle'&&(s!=='finished'||x.f)}
+  function prune(){L=L.filter(function(x){return x.e.isConnected!==false&&live(x)})}
+  Element.prototype.animate=function(k,o){var a=an.call(this,k,o);try{var f=o&&typeof o==='object'?o.fill:'';L.push({e:this,a:a,f:f==='forwards'||f==='both'});if(L.length>200)prune()}catch(e){}return a};
+  Element.prototype.getAnimations=function(o){prune();var me=this,sub=o&&o.subtree;return L.filter(function(x){return x.e===me||(sub&&me!==x.e&&me.contains(x.e))}).map(function(x){return x.a})}})();
 /* teles: siempre en modo ligero (sus procesadores son lentos para tanto efecto) */
 (function(){var ua=navigator.userAgent,m=ua.match(/Chrome\/(\d+)/),tv=/Web0S|webOS|Tizen|SmartTV|SMART-TV|NetCast|HbbTV|BRAVIA|AFT[A-Z]|CrKey|GoogleTV|Android TV/i.test(ua),old=m&&+m[1]<88;
   if(tv||old){document.documentElement.className+=' tvlow';try{if((localStorage.getItem('lite')||'auto')==='auto')localStorage.setItem('lite-auto','1')}catch(e){}}})();
+/* teles viejas: «aspect-ratio» (Chrome 88) y «gap» en flex (Chrome 84) no existen y sin ellos las cúpulas del botón
+   quedan aplastadas y la pregunta sale sin espacios. Aquí se imitan: alto = ancho ÷ proporción, y márgenes en vez de gap */
+(function(){var m=navigator.userAgent.match(/Chrome\/(\d+)/),cv=m?+m[1]:999,noAR=!(window.CSS&&CSS.supports&&CSS.supports('aspect-ratio','1')),noFG=cv<84;
+  if(!noAR&&!noFG)return;var AR=[],FG=[],FGS='',T=0,last=0;
+  function css(){var t='';[].forEach.call(document.querySelectorAll('style'),function(s){t+=s.textContent+'\n'});return t}
+  function rules(t,re,cb){var rx=/([^{}]+)\{([^{}]*)\}/g,r;while((r=rx.exec(t))){var sel=r[1].trim(),v=r[2].match(re);if(!v||sel.charAt(0)==='@'||/^(from|to|[\d.]+%)/.test(sel))continue;
+    sel.split(',').forEach(function(s){s=s.trim();if(!s||/::|:before|:after/.test(s))return;try{document.querySelector(s);cb(s,v[1])}catch(e){}})}}
+  function arFix(){var todo=[];AR.forEach(function(a){var els=document.querySelectorAll(a.s);for(var i=0;i<els.length;i++){var w=els[i].offsetWidth;if(w)todo.push([els[i],(Math.round(w/a.r*100)/100)+'px'])}});
+    todo.forEach(function(x){if(x[0].style.height!==x[1])x[0].style.height=x[1]})}
+  function undo(c){[].forEach.call(c.children,function(k){if(k.__fg){k.style.marginLeft=k.__fg.l;k.style.marginTop=k.__fg.t;k.style.marginRight=k.__fg.r;k.style.marginBottom=k.__fg.b;k.__fg=null}})}
+  function same(c,key){if(c.__fgk!==key||!c.children.length)return false;for(var i=0;i<c.children.length;i++)if(c.children[i].__fgc!==c)return false;return true}
+  function fgFix(){if(!FGS)return;var cs=document.querySelectorAll(FGS),work=[];
+    for(var i=0;i<cs.length;i++){var c=cs[i];if(!c.getClientRects().length)continue;var s=getComputedStyle(c),fl=/flex/.test(s.display),cg=parseFloat(s.columnGap)||0,rg=parseFloat(s.rowGap)||0,
+      key=fl&&(cg||rg)?[cg,rg,s.flexDirection,s.flexWrap,c.children.length,s.flexWrap!=='nowrap'?c.clientWidth:0].join('|'):'';if(same(c,key))continue;work.push([c,key,cg,rg,s.flexDirection,s.flexWrap])}
+    if(!work.length)return false;
+    work.forEach(function(w){undo(w[0]);w[0].__fgk=w[1];[].forEach.call(w[0].children,function(k){k.__fgc=w[0]})});
+    work.forEach(function(w){var c=w[0];if(!w[1])return;var col=/column/.test(w[4]),rev=/reverse/.test(w[4]),side=col?(rev?'Bottom':'Top'):(rev?'Right':'Left'),g=col?w[3]:w[2];
+      w.ks=[].filter.call(c.children,function(k){var s=getComputedStyle(k);return s.display!=='none'&&s.position!=='absolute'&&s.position!=='fixed'});
+      w.m=w.ks.map(function(k){return parseFloat(getComputedStyle(k)['margin'+side])||0});w.side=side;w.g=g});
+    work.forEach(function(w){if(!w.ks)return;w.ks.forEach(function(k,j){k.__fg={l:k.style.marginLeft,t:k.style.marginTop,r:k.style.marginRight,b:k.style.marginBottom};if(j&&w.g)k.style['margin'+w.side]=(w.m[j]+w.g)+'px'})});
+    work.forEach(function(w){var c=w[0];if(!w.ks||/column/.test(w[4])||!w[3]||w[5]==='nowrap'||w.ks.length<2)return;var top=w.ks[0].offsetTop,mt=w.ks.map(function(k){return k.offsetTop>top+1?parseFloat(getComputedStyle(k).marginTop)+w[3]:null});
+      w.ks.forEach(function(k,j){if(mt[j]!=null)k.style.marginTop=mt[j]+'px'})});return true}
+  function run(){T=0;last=Date.now();try{if(noAR)arFix();if(noFG&&fgFix())if(noAR)arFix()}catch(e){}}
+  function soon(){if(T)return;var d=Math.max(0,120-(Date.now()-last));T=setTimeout(function(){(window.requestAnimationFrame||setTimeout)(run)},d)}
+  function init(){var t=css();if(noAR)rules(t,/(?:^|[;\s])aspect-ratio\s*:\s*([\d.]+(?:\s*\/\s*[\d.]+)?)/,function(s,v){var p=v.split('/'),r=p.length>1?parseFloat(p[0])/parseFloat(p[1]):parseFloat(p[0]);if(r>0)AR.push({s:s,r:r})});
+    if(noFG){var seen={};rules(t,/(?:^|[;\s])((?:row-|column-)?gap)\s*:/,function(s){if(!seen[s]){seen[s]=1;FG.push(s)}});FGS=FG.join(',')}
+    run();new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var x=ms[i];if(x.type==='attributes'){soon();return}for(var j=0;j<x.addedNodes.length;j++)if(x.addedNodes[j].nodeType===1){soon();return}}})
+      .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
+    window.addEventListener('resize',function(){FG.length&&[].forEach.call(document.querySelectorAll(FGS),function(c){c.__fgk=null});soon()});setInterval(soon,4000);window.__oldfix={run:run,AR:AR,FG:FG}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 /* si algo truena (sobre todo en navegadores viejitos de teles), se muestra aquí para poder arreglarlo */
 (function(){var shown={},n=0;window.__navVer=function(){return ver()};function ver(){var m=navigator.userAgent.match(/(Chrome|Chromium|Firefox|Version)\/(\d+)/);var w=/Web0S|webOS/i.test(navigator.userAgent)?'LG webOS':/Tizen/i.test(navigator.userAgent)?'Samsung Tizen':'';return(w?w+' · ':'')+(m?m[1]+' '+m[2]:navigator.userAgent.slice(0,60))}
 function show(msg,where){msg=String(msg||'').slice(0,160);if(/ResizeObserver loop|Script error\.?$/.test(msg)||shown[msg]||n>=3)return;shown[msg]=1;n++;

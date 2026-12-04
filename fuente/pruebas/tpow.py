@@ -22,8 +22,8 @@ OPEN='!document.querySelector("#ask").hidden&&!document.querySelector("#aski").d
 PROF={'Ana':{'wel':1,'coin':0,'c':{},'ach':{},'own':{},'eq':{}},
       'Beto':{'wel':1,'coin':0,'c':{},'ach':{},'own':{'au:au_kaiju':1},'tp':{'2026-11':1},'eq':{'a':'au_kaiju'}}}
 # efectos de mentira: anotan quién, qué y cuándo; los del final tardan 1.5 s
-FX="""window.__pwc=[];(()=>{const rec=m=>o=>{__pwc.push([m,o.p.name,o.t,o.pts||0,performance.now(),!!(o.el&&o.el.closest&&o.el.closest('#shw'))]);return m==='st'||m==='pf'?null:new Promise(r=>setTimeout(r,1500))};
-  const P={};['st','mv','cl','pf','rm'].forEach(m=>P[m]=rec(m));__j.pow.fx={lava:P,tst:P};
+FX="""window.__pwc=[];(()=>{const rec=m=>o=>{__pwc.push([m,o.p.name,o.t,o.pts||0,performance.now(),!!(o.el&&o.el.closest&&o.el.closest('#shw'))]);return m==='st'||m==='pf'||m==='br'||m==='pn'?null:new Promise(r=>setTimeout(r,1500))};
+  const P={};['st','mv','cl','pf','rm','br','pn'].forEach(m=>P[m]=rec(m));__j.pow.fx={lava:P,tst:P};
   const W=__j.pow.pwr;W.t_pf={id:'t_pf',m:'pf',fx:'tst',r:2};W.t_rm={id:'t_rm',m:'rm',fx:'tst',r:3}})()"""
 LIST="(()=>{const R=__j.R,L=['Perro','Gato','Pájaro','Tortuga','Pez','Hámster','Iguana','Ratón'];for(let i=0;i<R.n;i++)R.q.a[i]=[L[i%L.length],[95,8,6,5,3,2,1,1][i],[]]})()"
 async def main():
@@ -64,8 +64,8 @@ async def main():
         ok('Poder' in sl and 'Robo grande' in sl and 'MVP' in sl,'la casilla «Poder» dice lo que trae puesto: '+' '.join(sl.split()))
         r=json.loads(await B.evaluate("""JSON.stringify([document.querySelectorAll('#profeq [data-cat=pw] .pw-m').length,[...document.querySelectorAll('#profeq [data-cat=pw] .pw-op.on')].map(b=>b.dataset.pw+':'+b.dataset.pv),
           document.querySelectorAll('#profeq [data-cat=pw] .pw-none').length,[...document.querySelectorAll('#profeq [data-cat=pw] .pw-d')].map(e=>e.textContent),document.querySelector('#profeq [data-cat=pw] .prof-org').textContent])"""))
-        ok(r[0]==5 and r[1]==['st:lava_st','mv:lava_mv','cl:lava_cl','pf:','rm:'],'una casilla por momento, con lo que trae puesto: %s'%r[1])
-        ok(r[2]==2,'tablero perfecto y remontada dicen que todavía no hay poderes')
+        ok(r[0]==7 and r[1]==['st:lava_st','mv:lava_mv','cl:lava_cl','pf:','rm:','br:','pn:'],'una casilla por momento, con lo que trae puesto: %s'%r[1])
+        ok(r[2]==4,'tablero perfecto, remontada, rompe ruletas y por una nariz dicen que todavía no hay poderes')
         ok(all(len(x)>10 for x in r[3]) and 'derriten' in r[4] and 'noviembre' in r[4],'cada momento dice cuándo sale y cada poder qué hace y de dónde sale: '+r[4][:90])
         await B.click('#profeq [data-cat=pw] [data-pw=cl][data-pv=""]'); await B.wait_for_timeout(300)
         ok(await B.evaluate("JSON.stringify(__pf.PF.eq.pw)")=='{"st":"lava_st","mv":"lava_mv"}','se puede quitar uno («Ninguno»)')
@@ -150,6 +150,21 @@ async def main():
         h=await g.evaluate('document.querySelector("#fin").hidden')
         await until(g,'!document.querySelector("#fin").hidden',8000); t1=await g.evaluate('performance.now()')
         ok(h and t1-c[1][4]>=1400,'el final espera a que termine (%d ms)'%(t1-c[1][4]))
+        # ---- rompe ruletas y por una nariz (dic 2026): los dos son «durante el juego», sale el primero
+        r=await g.evaluate("""(async()=>{const W=__j.pow.pwr,S=__j.pow.st(),R=__j.R,A=[...__j.NH.P.values()].find(p=>p.name==='Ana'),B=[...__j.NH.P.values()].find(p=>p.name==='Beto'),o=[];
+          W.t_br={id:'t_br',m:'br',fx:'tst',r:3};W.t_pn={id:'t_pn',m:'pn',fx:'tst',r:3};A.eq=Object.assign({},A.eq,{pw:{br:'t_br',pn:'t_pn'}});B.eq=Object.assign({},B.eq,{pw:{pn:'t_pn'}});
+          const n0=__pwc.length,w=ms=>new Promise(r=>setTimeout(r,ms));S.mid=0;
+          R.brkBy=B.uid;__j.pow.ws(2);await w(800);o.push(__pwc.length-n0);              // Beto la rompió pero no trae ese poder
+          S.mid=0;R.brkBy=A.uid;__j.pow.ws(4);await w(800);o.push(__pwc.slice(n0).map(x=>x[0]+':'+x[1]).join());
+          R.brkBy=A.uid;__j.pow.ws(4);await w(800);o.push(__pwc.length-n0);              // ya salió uno durante el juego
+          return o})()""")
+        ok(r==[0,'br:Ana',1],'rompe ruletas: sale el de quien la rompió y solo si trae ese poder; después ya no sale otro: %s'%r)
+        r=await g.evaluate("""(async()=>{const S=__j.pow.st(),P=[...__j.NH.P.values()],A=P.find(p=>p.name==='Ana'),B=P.find(p=>p.name==='Beto'),n0=__pwc.length,w=ms=>new Promise(r=>setTimeout(r,ms)),o=[];
+          const res=d=>({kind:'ok',win:B.team,list:[{uid:B.uid,name:'Beto',team:B.team,rt:200},{uid:A.uid,name:'Ana',team:A.team,rt:200+d}]});
+          S.mid=0;__j.BZ.card=false;__j.pow.nc(res(80));__j.BZ.st='off';await w(4500);o.push(__pwc.length-n0);   // por 80 ms: no es foto final
+          S.mid=0;__j.BZ.card=false;__j.pow.nc(res(12));__j.BZ.st='off';await w(4500);o.push(__pwc.slice(n0).map(x=>x[0]+':'+x[1]).join());
+          return o})()""")
+        ok(r==[0,'pn:Beto'],'por una nariz: solo cuando gana por menos de 25 ms, y sale al terminar la carrera: %s'%r)
         # ---- el paquete de Lava de verdad (que no truene): sus 3 poderes y su entrada, normales y ligeros
         r=await g.evaluate("""(async()=>{const F=__j.fxp.lava,e=[];const go=async(f,o)=>{try{await Promise.race([Promise.resolve(f(o)),new Promise(r=>setTimeout(r,6000))])}catch(x){e.push(String(x))}};
           const el=document.querySelector('#tm1');for(const lite of [false,true]){await go(F.cl,{t:1,lite});await go(F.mv,{el,t:1,lite});}
