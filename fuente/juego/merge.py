@@ -59,6 +59,30 @@ gam={norm(l.split('||')[0]) for l in open(H+'nuevas9_gamer.txt',encoding='utf-8'
 for q in d['r']:
     if q['q'] in gam: q['c']='gamer'
     else: q.pop('c',None)
+# cambios (dic 2026): «Pregunta || R:p:formas | …» cambia todas sus respuestas; «Pregunta ## i ## forma1,forma2» agrega formas a la respuesta i
+if os.path.exists(H+'cambios.txt'):
+    byq={x['q']:x for x in d['r']}
+    for line in open(H+'cambios.txt',encoding='utf-8'):
+        line=line.strip()
+        if not line or line.startswith('#'): continue
+        if '||' in line:
+            qt,rest=line.split('||');qt=norm(qt);q=byq.get(qt)
+            if not q: probs.append('cambio sin pregunta: '+qt);continue
+            ans=[]
+            for seg in rest.split('|'):
+                p=seg.split(':');t,pts,al=norm(p[0]),int(p[1]),[norm(x) for x in (p[2] if len(p)>2 else '').split(',') if norm(x)]
+                ans.append([t,pts]+([al] if al else []))
+            pts=[a[1] for a in ans]
+            if pts!=sorted(pts,reverse=True) or sum(pts)>100 or len(ans)<5: probs.append('cambio mal: '+qt);continue
+            q['a']=ans
+        elif '##' in line:
+            qt,ai,adds=[x.strip() for x in line.split('##')];q=byq.get(norm(qt))
+            if not q or int(ai)>=len(q['a']): probs.append('formas sin pregunta: '+qt);continue
+            a=q['a'][int(ai)]
+            if len(a)<3: a.append([])
+            for x in adds.split(','):
+                x=norm(x)
+                if x and x not in a[2] and x.lower()!=a[0].lower(): a[2].append(x)
 fuera={norm(l) for l in open(H+'quitar.txt',encoding='utf-8') if l.strip() and not l.startswith('#')}
 n0=len(d['r']);d['r']=[q for q in d['r'] if q['q'] not in fuera]
 if n0-len(d['r'])!=len(fuera): probs.append(f'se quitaron {n0-len(d["r"])} de {len(fuera)}')

@@ -117,6 +117,22 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   + `nucleo.txt` + `arreglos.txt` − `quitar.txt` → `merge.py` → `preguntas.json`.
   `nuevas9_gamer.txt` y `gamer.txt` = categoría anime/videojuegos (se apaga en Ajustes).
   Validar un archivo: `python3 fuente/juego/valq.py fuente/juego/nuevasN.txt`.
+  Desde dic 2026: `cambios.txt` (al final del armado) cambia todas las respuestas de una pregunta con
+  `Pregunta || R:p:formas | …` o le agrega formas a una respuesta con `Pregunta ## i ## forma1,forma2` (i empieza en 0), y
+  `relampago.txt` (mismo formato que `nuevas*.txt`) son las preguntas cortas de la **Ronda Relámpago** (van en `f` de
+  `preguntas.json`). Prueba del comparador: `node fuente/juego/test_match.js` (errores de dedo, respuestas de otras
+  preguntas que no deben contar y los casos de la Ronda Relámpago).
+- **Ronda Relámpago** (`fuente/juego/j_flash.js`, dibujo en `flash_ui.js`, celular en `app.js` `flp…`, desde la pantalla
+  `meFl…` en `j_me.js`). Dic 2026: el comparador es más flexible que en la ronda normal (`mLoose` en `j_match.js`:
+  muletillas, palabras cortadas, más errores de dedo, números con letra y solo una parte de la respuesta; si se parece a
+  varias gana la más parecida). Preguntas (`flPickQs`): primero las de `DB.f`, luego las normales; no repite las que ya
+  salieron con el grupo (`grExcl`), las que vio alguien de los que están ni las que usó esa pantalla (`j-flu`), y se anotan
+  como vistas (`grSeen` y aviso `q` a los celulares). **«Paso»**: botón `#flpskip` del celular, o escribir «paso»/«yo
+  paso»/«pass», o Enter en blanco (`flpIsPaso`/`flIsPaso`; «pasos» sí es respuesta): la pregunta se va al final
+  (`FLP.ord`) y, si alcanza el tiempo, vuelve a salir con «La pasaste: ¡otra vez!»; el celular avisa `{t:'flp',i}` y la
+  tele lo anota (`FL.pz`, `FL.got`), enseña «⏭ ¡PASO!» junto al nombre y el puntito con aro naranja, y al destapar dice
+  «(pasó y no le alcanzó)». Si la tele vuelve a mandar la tanda (reconexión), manda `got` y el celular sigue donde iba.
+  Prueba: `tflp`.
 - Red: el juego manda mensajes por «temas» tipo MQTT. Primero el **servidor propio** (`cfmq.js`, `CFURL`) y si falla
   los servidores públicos (Paho). Además conexión directa WebRTC entre pantalla y celulares cuando se puede.
 - **Grupos** (Familia / Amigos): temporada, tabla de siempre, salón de la fama, historial, preguntas vistas y encuestas
@@ -172,7 +188,7 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      Desde la v75 el celular tiene la animación al abrir (1.4 s): si una prueba depende de que los celulares se unan
      rápido, que la tele «toque» primero (`await g.dispatch_event('body','pointerdown')`) para quitar el aviso del sonido.
      Falla si imprime `NO PASÓ`, `MAL`, `Traceback` o `errores [...]` con algo dentro.
-   - Todas (~60 min): `fuente/pruebas/correr_todas.sh`.
+   - Todas (~60 min): `fuente/pruebas/correr_todas.sh` (desde dic 2026 también cuenta como falla una línea que empieza con `MAL `).
    - Las de servidor propio (`tacc`, `tcf`, `tcf2`, `trar`, `tgrp`, `tresc`, `tpin`), con datos limpios:
      `cd servidor && rm -rf .wrangler/state && npx wrangler dev --port 8787 --var ARRANQUE_KH:<la huella que imprime tpin>`;
      las pruebas ponen `localStorage cf-local=1`. Sin `cf-local` las pruebas no mandan el conteo de logros al servidor de verdad.
