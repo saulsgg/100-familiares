@@ -1607,6 +1607,17 @@ body.oro #qp{box-shadow:0 0 0 3px #ffd23f,0 0 28px rgba(255,196,46,.45)}
 .pub-chip{background:#1fd1c1;color:#1a0b24}
 .j-netlog .j-bzf{font-size:12px;margin:6px 0;opacity:.9}
 
+/* ===== LETRA GRANDE (plan grande, dic 2026; opción de Ajustes, solo en la tele) ===== */
+body.bigtxt .l3-qb{font-size:46px;font-size:clamp(23px,5vw,46px)}
+body.bigtxt .l3-qhead{font-size:19px;font-size:clamp(13px,2.6vw,19px)}
+body.bigtxt .j-say .j-saytx{font-size:48px;font-size:clamp(24px,4.9vw,48px)}
+body.bigtxt .j-sayq{font-size:1.2em}
+body.bigtxt #board .back .l2-flw .l2-c{font-size:calc(31px * var(--k,1));font-size:calc(clamp(15px,2.7vw,31px) * var(--k,1))}
+body.bigtxt #board .ap{font-size:1.25em}
+body.bigtxt .l2-tn{font-size:28px;font-size:clamp(18px,3.2vw,28px)}
+body.bigtxt .l2-ts{font-size:62px;font-size:clamp(34px,6.6vw,62px)}
+body.bigtxt .j-bank b,body.bigtxt .l2-bank b{font-size:1.2em}
+
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
   background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 26%,transparent 80%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#24813f 0 34px,#2b9049 34px 68px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
@@ -2184,6 +2195,7 @@ button.ctk:active .ctk-d{transform:scale(.88)}
         <div class="l3-rule j-cfg" data-k="cara"><span>🥊 Cara a cara como en la tele (pasa uno de cada equipo al botón)</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
         <div class="l3-rule j-cfg" data-k="ans"><span>¿Quién escribe la respuesta?</span><button type="button" data-v="turnos">Por turnos</button><button type="button" data-v="equipo">Cualquiera del equipo</button></div>
         <div class="l3-rule" id="rule"><span>Si alguien toca antes del ¡YA!</span><button type="button" data-r="foul" aria-pressed="true">Pierde el turno</button><button type="button" data-r="soft" aria-pressed="false">Solo espera tantito</button></div>
+        <div class="l3-rule j-cfg" data-k="big"><span>🔠 Letra grande (en esta pantalla, para verse de lejos)</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
         <div class="l3-rule j-lite"><span>🐢 Modo ligero (en esta pantalla, si se ve lenta)</span><button type="button" data-lite="auto">Auto</button><button type="button" data-lite="on">Sí</button><button type="button" data-lite="off">No</button></div>
       </div>
     </section>
@@ -7659,6 +7671,19 @@ function bzFairTxt(){const f=bzFair();if(f.n<5)return `Botón parejo: todavía f
   const r=f.exp?f.won/f.exp:1;return `Botón parejo (${f.n} botones con la pantalla y celulares a la vez): la pantalla ganó ${f.won}; si todos fueran igual de rápidos serían unos ${Math.round(f.exp)}. Tiempo típico: pantalla ${f.ml} ms · celulares ${f.mp} ms.`+
     (f.n<30?'':r>1.5?' ⚠️ La pantalla gana de más: conviene subir BZ_TACTIL.':r<.67?' ⚠️ La pantalla gana de menos: conviene bajar BZ_TACTIL.':' ✅ Se ve parejo.')}
 window.__j.bzst={BZST,bzFair,bzFairTxt};
+
+/* ===================== LETRA GRANDE (plan grande, dic 2026; solo en esta pantalla) =====================
+   Opción en Ajustes («🔠 Letra grande»): la pregunta, lo que escriben, las respuestas del tablero y los nombres y puntos
+   de los equipos salen más grandes (para verse de lejos). Las respuestas largas se siguen achicando para caber (flwFit). */
+if(CFG.big==null)CFG.big=0;
+function bigApply(){document.body.classList.toggle('bigtxt',!!CFG.big)}
+bigApply();try{drawCfg()}catch(e){}
+/* con letra grande, una respuesta muy larga se puede achicar un poco más que de costumbre para que quepa */
+{const f0=flwFit;flwFit=function(box,text){const r=f0.apply(this,arguments);try{if(document.body.classList.contains('bigtxt')&&box&&box.parentElement){const H=box.parentElement.clientHeight;let k=parseFloat(box.style.getPropertyValue('--k'))||1;
+  while(k>.32&&(box.scrollWidth>box.clientWidth+1||(H&&box.offsetHeight>H-6))){k-=.04;box.style.setProperty('--k',k.toFixed(2))}}}catch(e){}return r}}
+function bigRefit(){try{if(R)R.rev.forEach((v,i)=>{if(!v)return;const f=$(`#board .tile[data-i="${i}"] .l2-flw`);if(f)flwFit(f,R.q.a[i][0])})}catch(e){}}
+$('#tab-aj').addEventListener('click',e=>{const b=e.target.closest('.j-cfg[data-k="big"] button');if(b)later(0,()=>{bigApply();bigRefit()})});
+window.__j.big={bigApply,set(v){CFG.big=v?1:0;saveCfg();drawCfg();bigApply();bigRefit()},rv:i=>reveal(i)};
 
 }
 </script>

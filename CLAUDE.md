@@ -521,6 +521,9 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
   pantalla contra las que le «tocaban» si todos fueran igual de rápidos y el tiempo típico de cada lado. Con 30 o más dice
   si conviene subir o bajar `BZ_TACTIL` (gana de más si es 1.5 veces lo esperado). **Pendiente**: pedirle al dueño que
   después de unas partidas le tome foto a ese resumen para ajustar. Prueba: `tbzst`.
+- **Letra grande** (`fuente/juego/j_big.js`, solo en la tele): opción en Ajustes (`CFG.big`, clase `body.bigtxt`, estilos al
+  final de `juego.css`): pregunta, lo que escriben, tablero, nombres y puntos ~25 % más grandes; con letra grande una
+  respuesta muy larga se puede achicar hasta `--k` 0.32 para caber. Prueba: `tbig`.
 - **Logros de dupla** («desde mítico, con esa misma dupla sus cosas interactúan»): **no se hicieron** (necesitan dibujos
   de cómo interactúan las auras; queda para cuando el dueño diga cómo los quiere).
 
