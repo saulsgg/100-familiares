@@ -44,7 +44,7 @@ const SY={
 /* sonidos grabados */
 const FILES=['cinta_4','tick_claves','rB1','rB2','rB3','rB4','gA','robo_A','intro_A','musica','redoble','j1','j2','j3','r1','r2','r3','land','xt','awd','went'];
 const BUF={};let loading=null;
-function loadSounds(){if(loading)return loading;if(!ac())return Promise.resolve();
+function loadSounds(){try{window.fxSndLoad&&fxSndLoad()}catch(e){}if(loading)return loading;if(!ac())return Promise.resolve();
   loading=Promise.all(FILES.map(f=>fetch('sounds/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{BUF[f]=b;if(TRK[f])MUS.sync()}).catch(()=>{})));return loading}
 const LONG={};
 function sf(name,vol,key){if(S.mute||!ac())return null;const b=BUF[name];if(!b)return null;try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=vol==null?.85:vol;s.connect(g);g.connect(SFX);s.start();if(key){stopSf(key,.05);LONG[key]={s,g}}return s}catch(e){return null}}

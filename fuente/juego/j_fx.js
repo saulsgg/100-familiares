@@ -22,15 +22,22 @@ function kQuake(sh,amp,dur,bl,lit,fl){sh=sh.filter(Boolean);fl=(fl||[]).filter(B
   sh.forEach(e=>{if(!e.animate)return;try{const a=e.animate(fl.indexOf(e)>=0&&hf?KF:K,{duration:dur,easing:'linear'});if(rg&&window.ENT&&ENT.reg)ENT.reg(a)}catch(x){}})}
 
 
-/* ===== sonidos: SOLO los archivos que mande el dueño (dic 2026: los hechos con código se quitaron porque sonaban mal).
-   Mientras no haya archivo para un nombre, ese momento va callado. Para poner uno: FXSND.<nombre>='snd/<archivo>.mp3'.
-   Nombres que piden los efectos: ignite, crackle, sizzle, whoosh, hum, roar, blast, explo, rock, ting, stomp. ===== */
+/* ===== sonidos: SOLO archivos de verdad (dic 2026: los hechos con código se quitaron porque sonaban mal).
+   Cada paquete pone los suyos con su nombre propio, p. ej. FXSND['lava:rugido']='sounds/lava_rugido.mp3' (en j_fxp.js),
+   así dos sets en la misma partida no se pisan. Un nombre sin archivo va callado.
+   Se bajan y preparan con fxSndLoad() junto con los demás sonidos de la tele (loadSounds en new.js), para que suenen
+   desde la primera vez (antes se bajaban al pedirlos y la primera vez iba callado). ===== */
 const KBUF={};
-/* archivos de sonido que mande el dueño (nombre → url); si hay uno, se usa en vez del sintetizado */
 var FXSND={};
+function kLoad(n){const u=FXSND[n];if(!u||KBUF[n]||!AC)return;KBUF[n]=1;
+  fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(x=>new Promise((ok,no)=>AC.decodeAudioData(x,ok,no))).then(x=>{KBUF[n]=x}).catch(()=>{delete KBUF[n]})}
+function fxSndLoad(){try{if(!AC)return;for(const n in FXSND)kLoad(n)}catch(e){}}
+window.fxSndLoad=fxSndLoad;
 function kSnd(n,d,a){try{const u=FXSND[n];if(!u||S.mute||!ac())return;const t=AC.currentTime+.02+(d||0)/1000,b=KBUF[n];
-  if(b&&b.duration){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=.5*(a>0?Math.min(1.5,a):1);s.connect(g);out(g,.2);s.start(t);return}
-  if(!b){KBUF[n]=1;fetch(u).then(r=>r.arrayBuffer()).then(x=>new Promise((ok,no)=>AC.decodeAudioData(x,ok,no))).then(x=>{KBUF[n]=x}).catch(()=>{})}}catch(e){}}
+  if(b&&b.duration){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=.5*(a>0?Math.min(1.5,a):1);s.connect(g);out(g,.2);s.start(t);KSN.push(n);if(KSN.length>40)KSN.shift();return}
+  kLoad(n)}catch(e){}}
+/* los últimos que sonaron (para las pruebas) */
+const KSN=[];
 
 /* ===== reloj y curvas ===== */
 const kNow=()=>{try{if(window.ENT&&ENT.now)return ENT.now()}catch(e){}return performance.now()};
@@ -95,7 +102,7 @@ function kEmbers(E,n,dl,ms){const t0=kNow();let k=0;E.d((x,t)=>{const a=t-t0-dl;
   for(;k<want;k++){const big=k%6===0;E.p({x:kR(-.05,1.05)*E.W,y:kR(-30,-5),vx:kR(-40,40),vy:kR(60,150),g:kR(15,50),life:kR(1700,2800),s:big?kR(4,6.5):kR(2,3.8),a:1,fl:1,ph:kR(0,6),spr:'glow',tr:big?.05:0,col:'#ff9a30'})}
   return true})}
 /* la explosión donde pega: destello, onda, salpicadura de lava, chispas y humo */
-function kBoom(E,px,py,sz){kSnd('explo');E.flash(px,py,1.1,950);const t0=kNow(),gi=kSpr('glow');
+function kBoom(E,px,py,sz,sn){kSnd(sn||'explo');E.flash(px,py,1.1,950);const t0=kNow(),gi=kSpr('glow');
   E.d((x,t)=>{const u=(t-t0)/650;if(u>=1)return false;x.globalCompositeOperation='lighter';x.globalAlpha=1-u;let r=sz*(1.2+2.2*Math.sqrt(u));x.drawImage(gi,px-r,py-r,r*2,r*2);
     x.globalAlpha=(1-u)*.9;x.strokeStyle='#ffd08a';x.lineWidth=Math.max(1,sz*.22*(1-u));r=sz*(.3+3.4*(1-(1-u)*(1-u)));x.beginPath();x.ellipse(px,py,r,r*.62,0,0,7);x.stroke();return true});
   for(let i=0;i<70;i++){const a=kR(-Math.PI*.98,-Math.PI*.02),sp=kR(250,950)*(i%4?1:.5);E.p({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,g:1500,dr:.3,life:kR(700,1300),s:kR(5,13),tr:.018,col:'#ff9a2a'})}
@@ -174,4 +181,4 @@ function fxTrail(E,el,f){let lx=null,ly=null;E.d((x,t,dt)=>{if(!el||!el.isConnec
 const fxRect=el=>{try{return el.getBoundingClientRect()}catch(e){return{left:0,top:0,width:0,height:0,right:0,bottom:0}}};
 /* ¿modo ligero? */
 const fxLite=()=>{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
-window.__j.efx={cinta:function(){return cinta.apply(window,arguments)},holdC:fxHoldCinta,snd:kSnd,fx:kFx,beam:kBeam,quake:kQuake,lay:fxLay,stop:fxStop,files:FXSND,fly:(t,pts)=>flyChip($('#bv'),$('#ts'+t),'+'+pts,t?'gold':'teal',800,()=>{})};
+window.__j.efx={cinta:function(){return cinta.apply(window,arguments)},holdC:fxHoldCinta,snd:kSnd,sndLoad:fxSndLoad,sndBuf:KBUF,sndLog:KSN,fx:kFx,beam:kBeam,quake:kQuake,lay:fxLay,stop:fxStop,files:FXSND,fly:(t,pts)=>flyChip($('#bv'),$('#ts'+t),'+'+pts,t?'gold':'teal',800,()=>{})};

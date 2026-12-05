@@ -414,7 +414,16 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
   - **Ganar sin que les roben**: lluvia de brasas, destello y temblor corto.
 - **Paquete de efectos por set**: todo en un solo lugar del código; cada set futuro solo define sus efectos (Lava: fuego
   y lava; otros: hielo, rayo, etc.).
-- Teles viejas y modo ligero: versión simple. Sonidos: **los pasa el dueño después** (dic 2026); mientras, sin sonido.
+- Teles viejas y modo ligero: versión simple. Sonidos: ✅ **v84** (dic 2026): el dueño pidió buscarlos y escogió de 2
+  opciones cada uno (paquetes CC0 de OpenGameArt, Kenney y lentikula, bajados de copias en GitHub porque esos sitios están
+  bloqueados en el entorno; autores en `sounds/LEEME_sonidos.txt`): `sounds/lava_{carga,rugido,aliento,pisoton,explosion}.mp3`,
+  en `FXSND['lava:…']` (`j_fxp.js`; cada set con su prefijo para no pisarse). MVP: carga → rugido → aliento con la
+  explosión donde sale (`kBoom(…,'lava:explosion')`); robo grande: explosión al prenderse, llamarada mientras arden y
+  pisotón al llegar los puntos; ganar sin robos: pisotón (y explosión bajita); entrada: pisotón cuando el borde se vuelve
+  lava. Se bajan con `fxSndLoad()` dentro de `loadSounds()` (`fuente/game/src/new.js`) para que suenen desde la primera
+  vez. `tpow` revisa que existan, se preparen y suenen en orden (`__j.efx.sndLog`). Para escoger sonidos nuevos: buscar en
+  GitHub copias de paquetes CC0 (p. ej. `zuujis-cc0/opengameart-sound-effect-N`, que anota autor y origen) y mandarle
+  2 opciones por sonido.
 - **No publicar**: primero un video del robo grande, el MVP y la entrada de Lava. Cálculo que se le dio: 7 a 8 h y 2 a
   2.5 millones de tokens.
 - ✅ **Publicado en la v80** (dic 2026, sin sonidos; aprobado con el video). Cómo quedó:
@@ -435,7 +444,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     MVP > remontada > ganar sin robos). El MVP sale dentro del final nuevo (`SHW.pwMv` en `finPod`, `j_show.js`); los
     otros dos antes del final, que los espera (máx. `PWMAX`). Se guarda en `G.st.pw` y `G.st.dfx` (remontada).
   - **Motor de efectos** (`fuente/juego/j_fx.js`, antes en `j_kai.js`): canvas de partículas `kFx`, temblor `kQuake`,
-    sonidos `kSnd` (dic 2026: **sin sonidos hechos con código**, el dueño los quitó; solo suenan los archivos que él mande, en `FXSND`; sin archivo va callado), aliento `kBeam`, explosión `kBoom`, brasas
+    sonidos `kSnd` (dic 2026: **sin sonidos hechos con código**, el dueño los quitó; solo suenan archivos de verdad en `FXSND`, ver arriba; sin archivo va callado), aliento `kBeam`, explosión `kBoom`, brasas
     `kEmbers`, capas `fxLay`/`fxStop` (encima del juego; con la clase `fx-top` encima del final `#shw`, como el MVP) (se quitan al saltar el final o empezar otra ronda), filtros SVG `fxFilt`,
     `fxHoldFly` (detiene los puntos que vuelan para que salgan cuando la ficha ya arde) y `fxLite()` (modo ligero o tele
     vieja `tvlow`). `__j.efx` para las pruebas (`__j.fx` es de la ruleta).
@@ -458,7 +467,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     fila aunque cambie de tamaño).
     `domMorph` (`j_sala.js`) no toca los hijos con `data-fxk` ni los atributos `data-fx…` al redibujar. En ligero, solo
     un brillo naranja por dentro del borde. Las entradas propias (`XFX`) ya no llevan el destello de afuera al terminar.
-    Lava ya no tiene sonidos: solo los archivos del dueño (`FXSND`). El aura de Lava es `AU.kaiju` en `auras.js`
+    Sus sonidos (v84) van en `FXSND['lava:…']` (ver «Sonidos» arriba). El aura de Lava es `AU.kaiju` en `auras.js`
     (v80, aprobada: «se ve maravilloso»; anillo de magma con rayos morados y 3 cristales de ámbar de su espalda en la
     insignia; antes era un aro con franjas que «parecía el de tres tristes tigres»). Todo con su versión ligera. Para otro set solo se agrega su objeto
     `FXP.hielo={…}`.

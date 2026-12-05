@@ -1,0 +1,25 @@
+Sonidos de efectos especiales (poderes y entradas con marco)
+=============================================================
+Todos son CC0 (dominio público: se pueden usar, cambiar y repartir sin pedir permiso ni dar crédito).
+Aun así se anota de dónde salió cada uno. Ninguno viene de películas.
+Solo se recortaron, se les suavizó el principio y el final y se dejaron al mismo volumen
+(la carga, además, va subiendo de volumen en 1.6 s).
+
+Set «Kaiju volcán» (Lava), escogidos por el dueño en dic 2026 de 2 opciones cada uno:
+
+- lava_carga.mp3      «rumble fx», de cinameng (OpenGameArt: opengameart.org/content/rumble-fx). CC0.
+- lava_rugido.mp3     «Monster SFX», de marcelofg55 (OpenGameArt: opengameart.org/content/monster-sfx). CC0.
+- lava_aliento.mp3    «Fire Staff Sound Effects» (Fire Staff 5), de LEGIT Audio
+                      (OpenGameArt: opengameart.org/content/fire-staff-sound-effects). CC0.
+- lava_pisoton.mp3    «Sci-Fi Sounds» (low_frequency_explosion_001), de Kenney (kenney.nl). CC0.
+- lava_explosion.mp3  «Fire Spell Impact 1», de lentikula («Basic Spell Impacts», lentikula.itch.io),
+                      que viene en «150 Combat Sound Effects» (OpenGameArt). CC0.
+
+Los de OpenGameArt se bajaron de la copia en GitHub de zuujis-cc0 (solo guarda lo que es CC0 y anota autor y origen);
+los de Kenney, de una copia de su paquete con su licencia CC0; el paquete de 150 trae su lista de licencias (todo CC0).
+
+En el juego: FXSND['lava:…'] en fuente/juego/j_fxp.js.
+  MVP: carga → rugido → aliento con la explosión donde sale.
+  Robo grande: explosión al prenderse las fichas, llamarada mientras arden y pisotón al llegar los puntos al marcador.
+  Ganar sin que les roben: pisotón con el temblor (y una explosión bajita).
+  Entrada de Lava: pisotón cuando el borde se vuelve lava.

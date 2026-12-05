@@ -165,6 +165,17 @@ async def main():
           S.mid=0;__j.BZ.card=false;__j.pow.nc(res(12));__j.BZ.st='off';await w(4500);o.push(__pwc.slice(n0).map(x=>x[0]+':'+x[1]).join());
           return o})()""")
         ok(r==[0,'pn:Beto'],'por una nariz: solo cuando gana por menos de 25 ms, y sale al terminar la carrera: %s'%r)
+        # ---- sus sonidos (dic 2026, los escogió el dueño): se bajan antes de que hagan falta y suenan desde la primera vez
+        LS='Object.keys(__j.efx.files).filter(n=>n.startsWith("lava:")).sort()'
+        ok(await g.evaluate(LS)==['lava:aliento','lava:carga','lava:explosion','lava:pisoton','lava:rugido'],'Lava trae sus 5 sonidos: carga, rugido, aliento, pisotón y explosión')
+        st=await g.evaluate('(async()=>{const r=[];for(const n of %s){const x=await fetch(__j.efx.files[n]);r.push(x.status)}return r})()'%LS)
+        ok(st==[200]*5,'y los archivos existen: %s'%st)
+        await g.dispatch_event('body','pointerdown')
+        await until(g,LS+'.every(n=>__j.efx.sndBuf[n]&&__j.efx.sndBuf[n].duration>0)',10000); ok(True,'se preparan junto con los demás sonidos de la tele (antes de su momento)')
+        r=await g.evaluate("""(async()=>{const F=__j.fxp.lava,L=__j.efx.sndLog,el=document.querySelector('#tm1'),w=(p,ms)=>Promise.race([Promise.resolve(p),new Promise(r=>setTimeout(r,ms))]);
+          L.length=0;await w(F.mv({el,t:1}),6000);const mv=L.slice();L.length=0;await w(F.cl({t:1}),4000);return [mv,L.slice()]})()""")
+        ok(r[0]==['lava:carga','lava:rugido','lava:aliento','lava:explosion'],'MVP: carga → rugido → aliento con la explosión donde sale: %s'%r[0])
+        ok(r[1][:1]==['lava:pisoton'] and 'lava:explosion' in r[1],'ganar sin robos: pisotón con el temblor: %s'%r[1])
         # ---- el paquete de Lava de verdad (que no truene): sus 3 poderes y su entrada, normales y ligeros
         r=await g.evaluate("""(async()=>{const F=__j.fxp.lava,e=[];const go=async(f,o)=>{try{await Promise.race([Promise.resolve(f(o)),new Promise(r=>setTimeout(r,6000))])}catch(x){e.push(String(x))}};
           const el=document.querySelector('#tm1');for(const lite of [false,true]){await go(F.cl,{t:1,lite});await go(F.mv,{el,t:1,lite});}
