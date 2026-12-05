@@ -18,30 +18,89 @@ const nameOf=(g,v)=>{try{if(v===''||v==null||v===-1||v==='-1')return 'Ninguno';i
   if(g==='h'){const h=HORSES.find(x=>x.id===v);if(h)return h.n}if(g==='w'){const w=WRITES.find(x=>x.id===v);if(w)return w.n}
   const k={a:'au',sk:'sk',ac:'ac',fo:'fo',h:'hz',w:'wr',bu:'bu',ce:'ce',t:'ti'}[g];const it=k&&shopIt(k,v);return it?it.n:String(v)}catch(e){return String(v)}};
 /* cómo se ve una cosa puesta, en su contexto */
-function scene(g,e){const av=avOf(e),ac=auraCls(e.a),nm=esc(PF.nm||B.P.name||'Tú'),tt=e.t?`<small class="${titCls(e.t).trim()}">«${esc(lgTitle(e.t))}»</small>`:'<small class="vt-nt">Sin título</small>';
+function scene(g,e){const av=avOf(e),ac=auraCls(e.a)+msCls(e),nm=esc(PF.nm||B.P.name||'Tú'),tt=e.t?`<small class="${titCls(e.t).trim()}">«${esc(lgTitle(e.t))}»</small>`:'<small class="vt-nt">Sin título</small>';
   const pl=`<div class="vt-pl"><i class="vt-av${ac}">${avSVG(av)}</i><span><b>${nm}</b>${tt}</span></div>`;
   switch(g){
     case 'h':{const a=typeof e.a==='number'&&e.a>=0?RAR[e.a].c:e.a?'#ff2d8a':'';return `<div class="vt-lane${a?' tr':''}" style="--tc:${a||'#fff'}"><i class="vt-hz">${horseSVG(0,e.h||'',1)}</i><span class="vt-fin" aria-hidden="true"></span></div>`}
     case 'w':return `<div class="vt-tile"><span class="vt-tn">1</span>${B.wrPrev(e.w||'')}<em>38</em></div>`;
     case 'bu':return `<div class="vt-chat"><i class="vt-av sm${ac}">${avSVG(av)}</i><span>${e.bu?`<span class="shop-bu bu-${esc(String(e.bu).replace(/^bu_/,''))}"><p>${MSG}</p></span>`:`<span class="shop-bu"><p>${MSG}</p></span>`}</span></div>`;
-    case 'ce':return `<div class="vt-row" data-ce="${esc(e.ce||'')}">${pl}</div>`;
+    case 'ce':return `<div class="vt-row me" data-ce="${esc(e.ce||'')}">${pl}</div>`;
     case 't':return `<div class="vt-name">${pl}</div>`;
     default:return `<div class="vt-big"><i class="vt-av lg${ac}">${avSVG(av)}</i><b>${nm}</b>${tt}</div>`}}
-function playIn(box,g,v){if(lite())return;try{if(g==='w'){const w=box.querySelector('.wrp');if(w&&v)wrIn(w,v)}if(g==='ce'&&v){const r=box.querySelector('.vt-row');if(r)ENT.fx(v,r,{prev:1})}}catch(e){}}
+function playIn(box,g,v){if(lite())return;try{if(g==='w'){const w=box.querySelector('.wrp');if(w&&v)wrIn(w,v)}if(g==='ce'&&v){const r=box.querySelector('.vt-row.me')||box.querySelector('.vt-row');if(r)ENT.fx(v,r,{prev:1})}}catch(e){}}
 /* ===== probador ===== */
-function sheet(id,html){let s=$('#'+id);if(!s){s=document.createElement('div');s.id=id;s.className='vt-sh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');document.body.appendChild(s);
-    s.addEventListener('click',ev=>{if(ev.target===s||ev.target.closest('[data-vtx]'))s.remove()})}
+let LOOP=0;
+function sheet(id,html){clearInterval(LOOP);let s=$('#'+id);if(!s){s=document.createElement('div');s.id=id;s.className='vt-sh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');document.body.appendChild(s);
+    s.addEventListener('click',ev=>{if(ev.target===s||ev.target.closest('[data-vtx]')){clearInterval(LOOP);s.remove()}})}
   s.innerHTML=`<div class="vt-in"><button type="button" class="vt-x" data-vtx aria-label="Cerrar">✕</button>${html}</div>`;if(!lite())$('.vt-in',s).animate([{transform:'translateY(60px)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'});return s}
-function vtry(g,v,why){const now=cur(),nw=with1(g,v),pw=g==='pw';
-  if(pw){const x=(typeof PWRM!=='undefined'&&PWRM[v])||{};const m=(PWM.find(y=>y.k===x.m)||{});
-    sheet('vtry',`<h3>${esc(x.e||'⚡')} ${esc(x.n||'Poder')}</h3><p class="vt-s">${esc(m.e||'')} Momento: ${esc(m.n||'')}</p><div class="vt-pw"><span>${esc(x.e||'⚡')}</span><p>${esc(x.d||'')}</p></div>${why?`<div class="vt-how"><b>🔒 Cómo conseguirlo</b><p>${esc(why)}</p></div>`:''}`);return}
-  const s=sheet('vtry',`<h3>👀 Probador</h3><p class="vt-s">${esc(CATN[g]||'')}: <b>${esc(nameOf(g,v))}</b></p>
-    <div class="vt-cmp"><div class="vt-col"><small>Lo que traes</small><div class="vt-sc" data-k="now">${scene(g,now)}</div><em>${esc(nameOf(g,g==='av'?now.av:now[g]))}</em></div>
-    <div class="vt-col new"><small>Así se vería</small><div class="vt-sc" data-k="new">${scene(g,nw)}</div><em>${esc(nameOf(g,v))}</em></div></div>
-    ${g==='ce'||g==='w'?'<button type="button" class="ghost sm vt-again">▶ Verla otra vez</button>':''}
-    ${why?`<div class="vt-how"><b>🔒 Cómo conseguirlo</b><p>${esc(why)}</p></div>`:'<button type="button" class="big vt-wear">✨ Ponérmelo</button>'}`);
-  const go=()=>playIn($('[data-k=new]',s),g,v);setTimeout(go,350);const ag=$('.vt-again',s);if(ag)ag.onclick=go;
-  const w=$('.vt-wear',s);if(w)w.onclick=()=>{wear(nw);s.remove()}}
+const isOn=(g,v)=>{const c=cur();if(g==='a')return String(c.a)===String(v);if(g==='av')return c.av===v;return String(c[g]||'')===String(v)};
+/* caballo (v88): la carrera de verdad, galopando en su carril con la estela de tu aura; se repite sola */
+function lanes(box,nw,now){const nm=PF.nm||B.P.name||'Tú',same=nw.h===now.h&&String(nw.a)===String(now.a),av=avOf(now);
+  const L=[{uid:'n',name:same?nm:'Así se ve',av,team:0,au:nw.a,hz:nw.h||'',rt:2000}].concat(same?[]:[{uid:'o',name:'Lo que traes',av,team:1,au:now.a,hz:now.h||'',rt:2160}]);
+  const run=()=>{if(!box.isConnected){clearInterval(LOOP);return}box.innerHTML=raceHTML(L,[av,av],['#ff2d8a','#1fd1c1'],'n');try{raceRun(box,L,!lite())}catch(e){}};run();if(!lite())LOOP=setInterval(run,2300)}
+/* entrada (v88): en una mini fila de la sala de espera, con dos jugadores más */
+function sala(e){const o=(n,a)=>`<div class="vt-row"><div class="vt-pl"><i class="vt-av">${avSVG(a)}</i><span><b>${n}</b><small class="vt-nt">Listo</small></span></div></div>`;
+  return `<div class="vt-sala"><p>📺 Sala de espera</p>${o('Ana','ajolote')}${scene('ce',e)}${o('Beto','venado')}</div>`}
+/* maestría (v88): los 3 niveles de un aura, aunque no los tengas; en el 3 se escoge el color de su energía */
+const msOk=a=>{try{return !!(window.__evo&&window.__evo.auKey(a))}catch(e){return false}};
+function msRow(a,col){return `<div class="vt-msr" data-msa="${esc(String(a))}">${[1,2,3].map(l=>{const e=Object.assign(cur(),{a,ms:{l,c:l===3?col|0:0}});
+  return `<div class="vt-msl"><i class="vt-av lg${auraCls(a)+msCls(e)}">${avSVG(avOf(e))}</i><b>Nivel ${l}</b><small>${['Así empieza','Capa de luz','Luz fuerte y color'][l-1]}</small></div>`}).join('')}</div>
+  <div class="vt-msc"><span>Color del nivel 3:</span>${MSCOL.map((c,i)=>`<button type="button" class="md-op ms-c${(col|0)===i?' on':''}" data-vmsc="${i}" style="--rc:${c.c}"><i style="background:${c.c}"></i>${esc(c.n)}</button>`).join('')}</div>`}
+function msPrev(a){a=a==null?PF.eq.a:a;let L=0;try{const k=window.__evo.auKey(a);L=window.__evo.lvOf(window.__evo.ms[k]||0)}catch(e){}
+  const s=sheet('vtry',`<h3>👁 Maestría de tu aura</h3><p class="vt-s">${esc(nameOf('a',a))}: así se ve en cada nivel${L?` (tú vas en el ${L})`:''}.</p><div class="vt-ms">${msRow(a,0)}</div>`);s.dataset.msa=String(a)}
+/* poderes (v88): una mini tele con su efecto (versión sencilla de lo que sale en la pantalla grande) */
+function pdTv(x){const av=avOf(cur()),nm=esc(PF.nm||B.P.name||'Tú');
+  return `<div class="pd pd-${esc(x.fx||'x')}" data-m="${esc(x.m)}"><div class="pd-sc"><span class="pd-t t0">Equipo 1 <b>120</b></span><span class="pd-t t1"><b>150</b> Equipo 2</span></div>
+    <div class="pd-bd">${[['Tamales',32],['Pozole',25],['Atole',18],['Buñuelos',11]].map(([t,n],i)=>`<i class="pd-f" data-i="${i}"><u>${i+1}</u>${t}<b>${n}</b></i>`).join('')}</div>
+    <div class="pd-card"><i class="vt-av sm${auraCls(PF.eq.a)}">${avSVG(av)}</i><b>${nm}</b>${x.m==='mv'?'<em>MVP</em>':''}</div><i class="pd-tint"></i></div>`}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function pdBit(tv,cls,css,kf,o){const e=document.createElement('i');e.className='pd-b '+cls;e.style.cssText=css;tv.appendChild(e);const an=e.animate(kf,o);an.onfinish=()=>e.remove();return e}
+function pdShake(tv,ms,f){tv.animate([0,1,2,3,4,5,6,7].map(i=>({transform:i===7?'none':`translate(${rnd(-f,f)}px,${rnd(-f,f)}px)`})),{duration:ms})}
+function pdTint(tv,c,a,ms){tv.querySelector('.pd-tint').animate([{background:c,opacity:0},{background:c,opacity:a,offset:.25},{background:c,opacity:0}],{duration:ms})}
+function pdEmbers(tv,n,ms){const W=tv.clientWidth;for(let i=0;i<n;i++)pdBit(tv,'pd-em',`left:${rnd(0,W)}px;top:-8px`,[{transform:'translate(0,0)',opacity:1},{transform:`translate(${rnd(-30,30)}px,${tv.clientHeight+10}px)`,opacity:.2}],{duration:rnd(ms*.6,ms),delay:rnd(0,ms*.5),easing:'ease-in'})}
+function pdPlay(tv){if(!tv||!tv.isConnected)return;const m=tv.dataset.m,fx=tv.className.replace(/.*pd-(\S+).*/,'$1'),W=tv.clientWidth,H=tv.clientHeight,R=tv.getBoundingClientRect();
+  tv.querySelectorAll('.pd-b').forEach(e=>e.remove());tv.querySelectorAll('.pd-hot,.pd-burnt,.pd-mvl').forEach(e=>e.classList.remove('pd-hot','pd-burnt','pd-mvl'));const s0=tv.querySelector('.t0 b');if(s0)s0.textContent='120';
+  if(lite()){if(m==='st')tv.querySelectorAll('.pd-f[data-i="0"],.pd-f[data-i="1"]').forEach(f=>f.classList.add('pd-hot'));if(m==='mv')tv.querySelector('.pd-card').classList.add('pd-mvl');pdTint(tv,'#ff7a1a',.3,900);return}
+  const at=(el,dx,dy)=>{const r=el.getBoundingClientRect();return[r.left-R.left+r.width*(dx==null?.5:dx),r.top-R.top+r.height*(dy==null?.5:dy)]};
+  if(fx!=='lava'){pdTint(tv,'#fff',.6,600);pdShake(tv,300,3);return}
+  if(m==='st'){const F=[...tv.querySelectorAll('.pd-f[data-i="0"],.pd-f[data-i="1"]')];
+    F.forEach(f=>{f.classList.add('pd-hot');const[x,y]=at(f,0,1);for(let i=0;i<5;i++)pdBit(tv,'pd-drop',`left:${x+rnd(6,f.offsetWidth-6)}px;top:${y-3}px`,[{transform:'translateY(0) scaleY(.6)',opacity:1},{transform:`translateY(${rnd(14,34)}px) scaleY(1.4)`,opacity:0}],{duration:rnd(700,1100),delay:rnd(300,1500),easing:'ease-in'});
+      for(let i=0;i<4;i++)pdBit(tv,'pd-smk',`left:${x+rnd(0,f.offsetWidth)}px;top:${y-f.offsetHeight}px`,[{transform:'translateY(0) scale(.5)',opacity:.7},{transform:`translateY(-${rnd(20,40)}px) scale(1.6)`,opacity:0}],{duration:1400,delay:rnd(200,1200)})});
+    pdTint(tv,'#ff5a1a',.35,1400);pdShake(tv,500,4);
+    setTimeout(()=>{if(!tv.isConnected)return;const sc=tv.querySelector('.t0 b'),[x0,y0]=at(F[0]),[x1,y1]=at(sc);const p=pdBit(tv,'pd-pts',`left:${x0}px;top:${y0}px`,[{transform:'translate(-50%,-50%) scale(1)'},{transform:`translate(calc(-50% + ${x1-x0}px),calc(-50% + ${y1-y0}px)) scale(.8)`}],{duration:700,easing:'cubic-bezier(.5,0,.6,1)'});p.textContent='+57';
+      for(let i=0;i<10;i++)setTimeout(()=>{if(!p.isConnected)return;const r=p.getBoundingClientRect();pdBit(tv,'pd-em',`left:${r.left-R.left+r.width/2}px;top:${r.top-R.top+r.height/2}px`,[{transform:'scale(1)',opacity:1},{transform:`translate(${rnd(-10,10)}px,${rnd(4,16)}px) scale(.2)`,opacity:0}],{duration:500})},i*60);
+      setTimeout(()=>{if(sc){sc.textContent='177';sc.animate([{transform:'scale(1.6)',color:'#ffd23f'},{transform:'none'}],{duration:500})}pdShake(tv,250,3)},700)},1700);
+    setTimeout(()=>F.forEach(f=>{f.classList.remove('pd-hot');f.classList.add('pd-burnt')}),2600);setTimeout(()=>F.forEach(f=>f.classList.remove('pd-burnt')),3800);return}
+  if(m==='mv'){const c=tv.querySelector('.pd-card'),a=c.querySelector('.vt-av'),[x,y]=at(a);c.classList.add('pd-chg');
+    for(let i=0;i<16;i++){const an=rnd(0,6.3),r=rnd(40,80);pdBit(tv,'pd-em',`left:${x}px;top:${y}px`,[{transform:`translate(${Math.cos(an)*r}px,${Math.sin(an)*r}px) scale(.4)`,opacity:0},{transform:'translate(0,0) scale(1)',opacity:1}],{duration:700,delay:rnd(0,300),easing:'ease-in'})}
+    setTimeout(()=>{if(!tv.isConnected)return;c.classList.remove('pd-chg');const bw=Math.max(16,H*.18);
+      const bm=pdBit(tv,'pd-beam',`left:${x-bw/2}px;width:${bw}px;top:-20px;height:${y+20}px`,[{transform:'scaleX(.2)',opacity:0},{transform:'scaleX(1.1)',opacity:1,offset:.12},{transform:'scaleX(.9) skewX(3deg)',offset:.35},{transform:'scaleX(1.1) skewX(-3deg)',offset:.6},{transform:'scaleX(1)',opacity:1,offset:.85},{transform:'scaleX(.3)',opacity:0}],{duration:1500});
+      pdBit(tv,'pd-boom',`left:${x}px;top:${y}px`,[{transform:'translate(-50%,-50%) scale(.2)',opacity:1},{transform:'translate(-50%,-50%) scale(3)',opacity:0}],{duration:700});
+      pdTint(tv,'#ff7a1a',.45,1500);pdShake(tv,600,5);c.classList.add('pd-mvl');setTimeout(()=>pdEmbers(tv,24,1600),500)},1000);return}
+  if(m==='cl'){pdTint(tv,'#fff',.8,450);pdShake(tv,350,4);pdEmbers(tv,34,1800);return}}
+function pwPrev(id,why){const x=(typeof PWRM!=='undefined'&&PWRM[id])||{},m=(PWM.find(y=>y.k===x.m)||{}),on=!!(PF.eq.pw&&PF.eq.pw[x.m]===id),mine=!why&&B.own('pw',id);
+  const s=sheet('vtry',`<h3>${esc(x.e||'⚡')} ${esc(x.n||'Poder')}</h3><p class="vt-s">${esc(m.e||'')} Momento: ${esc(m.n||'')}</p>${pdTv(x)}<button type="button" class="ghost sm vt-again">▶ Verlo otra vez</button><div class="vt-pw"><span>${esc(x.e||'⚡')}</span><p>${esc(x.d||'')}</p></div>
+    ${why?`<div class="vt-how"><b>🔒 Cómo conseguirlo</b><p>${esc(why)}</p></div>`:on?'<p class="vt-on">✅ Ya lo traes puesto</p>':mine?'<button type="button" class="big vt-wear">✨ Ponérmelo</button>':''}`);
+  const tv=$('.pd',s),go=()=>pdPlay(tv);setTimeout(go,400);$('.vt-again',s).onclick=go;
+  const w=$('.vt-wear',s);if(w)w.onclick=()=>{PF.eq.pw=Object.assign({},PF.eq.pw||{});PF.eq.pw[x.m]=id;PF.eq=eqClean(PF.eq);B.pfSave();try{B.profDraw()}catch(er){}try{B.meSend()}catch(er){}s.remove();B.toast('⚡ Listo: '+x.n)}}
+function vtry(g,v,why){if(g==='pw')return pwPrev(v,why);const now=cur(),nw=with1(g,v),on=!why&&isOn(g,v);
+  if(g==='a'){nw.ms={l:1,c:0}}
+  const big=g==='h'||g==='ce';
+  const s=sheet('vtry',`<h3>👁 Vista previa</h3><p class="vt-s">${esc(CATN[g]||'')}: <b>${esc(nameOf(g,v))}</b></p>`+
+    (g==='h'?`<div class="vt-race"></div>`:g==='ce'?sala(nw):
+    `<div class="vt-cmp"><div class="vt-col"><small>Lo que traes</small><div class="vt-sc" data-k="now">${scene(g,now)}</div><em>${esc(nameOf(g,g==='av'?now.av:now[g]))}</em></div>
+    <div class="vt-col new"><small>Así se ve</small><div class="vt-sc" data-k="new">${scene(g,nw)}</div><em>${esc(nameOf(g,v))}</em></div></div>`)+
+    (g==='a'&&msOk(v)?`<div class="vt-ms"><b>✨ Maestría</b><div class="vt-msb">${[1,2,3].map(l=>`<button type="button" class="md-op${l===1?' on':''}" data-vtl="${l}">Nivel ${l}</button>`).join('')}</div><small>Así se ve en cada nivel, aunque todavía no lo tengas.</small></div>`:'')+
+    (g==='ce'||g==='w'||g==='h'?`<button type="button" class="ghost sm vt-again">▶ ${g==='h'?'Otra carrera':'Verla otra vez'}</button>`:'')+
+    (why?`<div class="vt-how"><b>🔒 Cómo conseguirlo</b><p>${esc(why)}</p></div>`:on?'<p class="vt-on">✅ Ya lo traes puesto</p>':'<button type="button" class="big vt-wear">✨ Ponérmelo</button>'));
+  let go;if(g==='h'){const r=$('.vt-race',s);go=()=>{clearInterval(LOOP);lanes(r,nw,now)};go()}else{go=()=>playIn(g==='ce'?$('.vt-sala',s):$('[data-k=new]',s),g,v);setTimeout(go,350)}
+  const ag=$('.vt-again',s);if(ag)ag.onclick=go;
+  $$('[data-vtl]',s).forEach(b=>b.onclick=()=>{$$('[data-vtl]',s).forEach(x=>x.classList.toggle('on',x===b));nw.ms={l:+b.dataset.vtl,c:0};const i=$('[data-k=new] .vt-av',s);if(i)i.className='vt-av lg'+auraCls(nw.a)+msCls(nw)});
+  const w=$('.vt-wear',s);if(w)w.onclick=()=>{const e=Object.assign({},nw);delete e.ms;wear(e);s.remove()}}
+/* el 👁 de cada cosa, el «Ver los 3 niveles» de la maestría y el color del nivel 3 */
+document.addEventListener('click',ev=>{const b=ev.target.closest('.pc-eye');if(b){ev.preventDefault();ev.stopPropagation();vtry(b.dataset.eye,b.dataset.ev,b.dataset.elk||'');return}
+  if(ev.target.closest('[data-msprev]')){msPrev();return}
+  const c=ev.target.closest('#vtry [data-vmsc]');if(c){const s=$('#vtry'),a=s&&s.dataset.msa;if(a==null)return;const v=/^-?\d+$/.test(a)?+a:a;$('.vt-ms',s).innerHTML=msRow(v,+c.dataset.vmsc)}},true);
 window.__vtry=vtry;
 function wear(e){if(e.av&&e.av!==B.P.av)B.myAvSet(e.av);const q=Object.assign({},e);delete q.av;PF.eq=eqClean(Object.assign({},PF.eq,q));B.pfSave();try{B.profDraw()}catch(er){}try{B.drawMe()}catch(er){}try{B.meSend()}catch(er){}}
 /* ===== así me ven los demás ===== */
@@ -87,5 +146,5 @@ function histShow(){const L=PF.hist||[],bf=PF.bf,d=ts=>new Date(ts).toLocaleDate
       return `<li><b>${r}</b><span>${esc(h.n[0])} ${h.sc[0]} – ${h.sc[1]} ${esc(h.n[1])}</span><small>${d(h.ts)}${h.mvp?' · ⭐ '+esc(h.mvp):''}${h.ev?' · '+esc(h.ev):''}</small></li>`}).join('')}</ul>`:'<p class="vt-s">Todavía no hay partidas en este celular. ¡Juega una!</p>'))}
 document.addEventListener('click',ev=>{if(ev.target.closest('#phist'))histShow()});
 {const pr=$('#prof');if(pr)new MutationObserver(()=>{if(!pr.hidden)phist()}).observe(pr,{attributes:true,attributeFilter:['hidden']})}
-window.__vest={vtry,seen,surprise,setSave,setUse,tools,histShow};
+window.__vest={vtry,msPrev,pwPrev,pdPlay,seen,surprise,setSave,setUse,tools,histShow};
 })();

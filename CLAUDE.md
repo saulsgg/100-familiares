@@ -347,6 +347,10 @@ balancear el botón con datos reales (ya se juntan: ver «¿El botón es parejo?
 prendida de entrada; la voz se queda apagada porque no le gustó).
 ✅ **v87 (dic 2026, lo pidió el dueño)**: el podio de la temporada sale de la clasificatoria y quien juega desde la pantalla
 lleva rango (ver «Clasificatoria» abajo). **Por ahora sin voz ni sonidos de público** (lo decidió el dueño).
+✅ **v88 (dic 2026, lo pidió el dueño)**: el vestidor ya no brinca al cambiar de aura y cada cosa trae vista previa 👁
+(ver «Vestidor 2» abajo). 📨 **Esperando al dueño**: la demo de la entrada nueva de las letras «Atemporal» (empiezan
+congeladas en gris y se descongelan al rebobinar; `fuente/rediseno/atm_letras/`: `wrAtmIn2` en `atm_letras.js` y el video
+`atm_letras.mp4`). Con su visto bueno: reemplazar `wrAtmIn` en `logros.js` por esa versión (y revisar `tcre`/`tatm`).
 📨 **Esperando al dueño**: el **logo nuevo de la app** (le pareció feo el de ahora; muestra con 3 opciones A «La burbuja»,
 B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html`, captura en `fuente/rediseno/logo/opciones.png`;
 al escoger, cambiar `icons/icon-192.png`, `icon-512.png` e `icon-maskable.png` —la maskable con el dibujo dentro del 80 %
@@ -481,6 +485,17 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   carrera y entrada), «🎲 Sorpréndeme» (al azar entre lo que tienes, con «↩️ Deshacer») y 3 conjuntos con nombre (`PF.sets`
   = `[{n,e,t}]`; se juntan entre aparatos con `o.x`, gana el más nuevo). Puntito rosa en cada cosa nueva (`VNEW` en
   `vOpen`). En modo ligero o «menos movimiento» todo quieto. Prueba: `tvest2`.
+  ✅ **v88**: (1) **sin brincos**: el perfil y el vestidor ya no se rehacen enteros; `morph(el,html)` en `app.js` (antes de
+  `profDraw`) solo cambia lo que cambió (`#profav`, `#profeq`, `#vsav`), deja en paz lo que llevan `data-ext` («Mi tarjeta»
+  y «Poder» se dibujan aparte) y `#msbox`; la caja de maestría (`evo.js`) va debajo de la lista y se pone en el mismo
+  momento (`__evo.sync(0)` al final de `profDraw`); el animalito grande del vestidor tiene el mismo margen con cualquier
+  aura (`.vstage .vs-av` en `auras.js`). (2) **vista previa 👁 en todo** (también en lo que ya tienes, sin cambiar lo
+  puesto): cada casilla va en `.pcw` con su botón `.pc-eye` (`data-eye`/`data-ev`; las de candado en `.pcw.lkw`) y los
+  poderes también; abre el probador de `vest2.js`: caballos en una carrerita de 2 carriles («Así se ve» con la estela de tu
+  aura contra «Lo que traes», `raceHTML`/`raceRun`, se repite), entradas en una mini sala (`sala()`, con Ana y Beto),
+  poderes con su mini demo (`pdPlay`: tablero con fichas que se derriten, el aliento del MVP o las brasas; en ligero
+  quieto) y auras con botones de nivel de maestría 1, 2 y 3 aunque no los tengas (`[data-vtl]`; en la caja de maestría
+  «👁 Ver los 3 niveles», `[data-msprev]`). Prueba: `tprev`.
 - **Pruebas**: `pinprueba.py` ahora apaga la tarjetita del cumpleaños (`bt-bdno=1`) y los eventos (`ev-test=off`) en todas;
   `tdia` y `tev` los prenden.
 - **Voz del conductor** (demo): voz libre Kokoro (Apache 2.0; `fuente/voz/generar.py`, `frases.json`, `LEEME.txt`) en

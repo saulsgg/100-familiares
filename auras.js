@@ -343,7 +343,7 @@ css='.auv{--auE:none}'+css+'.aura.auv{position:relative;isolation:isolate;box-sh
     return C.map(x=>x+'::before,'+x+'::after').join(',')+'{clip-path:circle(40% at 50% 50%)}'+
       C.map(x=>x+'::after').join(',')+'{background-image:var(--auF)!important}'+C.map(x=>'.lite '+x+'::after').join(',')+'{background-image:var(--auFs)!important}'})()+
   /* en grande (tu perfil y el vestidor): espacio alrededor para que el aura completa quepa sin tapar tu nombre */
-  '.pme .prof-av.auv{margin:30px 0 34px}.vstage .vs-av.auv{margin:26px 30px 30px 22px}';
+  '.pme .prof-av.auv{margin:30px 0 34px}.vstage .vs-av{margin:26px 30px 30px 22px}';
 const st=document.createElement('style');st.id='auv-css';st.textContent=css;document.head.appendChild(st);
 window.AUV=V;
 }catch(e){try{console.warn('auras',e)}catch(er){}}})();

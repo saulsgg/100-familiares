@@ -29,7 +29,7 @@ async def main():
         await q.click('#vslots [data-vcat=h]');await q.wait_for_timeout(300);await q.click('#profeq [data-cat=h] [data-vmore]');await q.wait_for_timeout(300)
         eq0=await q.evaluate('JSON.stringify(__bt.PF.eq)')
         await q.click('#profeq [data-cat=h] .prof-chip.lk[data-pv]');await q.wait_for_timeout(600)
-        d=await q.evaluate('({open:!!document.querySelector("#vtry"),cols:document.querySelectorAll("#vtry .vt-col .vt-hz").length,how:(document.querySelector("#vtry .vt-how")||{}).textContent||"",eq:JSON.stringify(__bt.PF.eq)})')
+        d=await q.evaluate('({open:!!document.querySelector("#vtry"),cols:document.querySelectorAll("#vtry .vt-race .hr-lane").length,how:(document.querySelector("#vtry .vt-how")||{}).textContent||"",eq:JSON.stringify(__bt.PF.eq)})')
         ok(d['open'] and d['cols']==2,'el probador enseña el caballo que traes y el nuevo, cada uno en su carril')
         ok('Cómo conseguirlo' in d['how'] and d['eq']==eq0,'dice cómo conseguirlo y no te pone nada')
         await q.click('#vtry [data-vtx]');await q.click('#profeq [data-cat=h] [data-vback]');await q.wait_for_timeout(300)

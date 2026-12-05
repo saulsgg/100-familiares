@@ -2225,7 +2225,7 @@ body.ver{overflow-x:hidden}
 
 <script>
 {
-const APPV='botones-v87';
+const APPV='botones-v88';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={mute:false,music:'baja',gm:'j1',anime:true,order:'orden'};const view=()=>'tablero';let introOn=false;let flowTok=0;
@@ -3755,7 +3755,7 @@ css='.auv{--auE:none}'+css+'.aura.auv{position:relative;isolation:isolate;box-sh
     return C.map(x=>x+'::before,'+x+'::after').join(',')+'{clip-path:circle(40% at 50% 50%)}'+
       C.map(x=>x+'::after').join(',')+'{background-image:var(--auF)!important}'+C.map(x=>'.lite '+x+'::after').join(',')+'{background-image:var(--auFs)!important}'})()+
   /* en grande (tu perfil y el vestidor): espacio alrededor para que el aura completa quepa sin tapar tu nombre */
-  '.pme .prof-av.auv{margin:30px 0 34px}.vstage .vs-av.auv{margin:26px 30px 30px 22px}';
+  '.pme .prof-av.auv{margin:30px 0 34px}.vstage .vs-av{margin:26px 30px 30px 22px}';
 const st=document.createElement('style');st.id='auv-css';st.textContent=css;document.head.appendChild(st);
 window.AUV=V;
 }catch(e){try{console.warn('auras',e)}catch(er){}}})();
