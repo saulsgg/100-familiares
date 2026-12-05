@@ -52,19 +52,22 @@ later(1200,meRar);later(5000,meRarSync);
 function mePanel(id){let d=$('#'+id);if(!d){d=document.createElement('div');d.id=id;d.className='j-mepanel';d.hidden=true;document.body.appendChild(d)}
   /* que no tape los botones de abajo (✕ Error, etc.) */
   try{const c=$('#ctl'),r=c&&c.offsetParent?c.getBoundingClientRect():null;d.style.bottom=(r&&r.top>innerHeight*.5?Math.round(innerHeight-r.top+10):12)+'px'}catch(e){}return d}
-let MEFL={id:0,i:0,qs:null,end:0,b:0};
+let MEFL={id:0,i:0,qs:null,end:0,b:0,ord:[],pz:{}};
 function meFl(m){const d=mePanel('mefl'),me=NH.P.get('me');if(!me)return;
   if(m.st==='off'||m.st==='rev'){d.hidden=true;return}
   if(m.st==='pick'){d.hidden=false;d.innerHTML=`<b>⚡ Ronda Relámpago</b><p>${m.me?'¡Vas a jugar por tu equipo! Espera tu turno…':'Dos de cada equipo contestan 5 preguntas en secreto. ¿Juegas tú?'}</p>${m.who&&m.who.length?`<small>Juegan: ${esc(m.who.filter(Boolean).join(', '))}</small>`:''}${m.me?'':'<button type="button" class="big gold" id="meflme">⚡ Yo juego</button>'}`;
     const b=$('#meflme');if(b)b.addEventListener('click',()=>{ac();flMe(me)});return}
   if(m.st==='wait'){d.hidden=false;d.innerHTML=`<b>⚡ Ronda Relámpago</b><p>${esc(m.txt||'')}</p>${m.sub?`<small>${esc(m.sub)}</small>`:''}`;return}
-  if(m.st==='ask'){MEFL={id:m.id,i:0,qs:m.qs||[],end:m.end,b:m.b};meFlQ();return}}
+  if(m.st==='ask'){const qs=m.qs||[];MEFL={id:m.id,i:0,qs,end:m.end,b:m.b,ord:qs.map((q,k)=>k),pz:{}};meFlQ();return}}
 function meFlQ(){const d=mePanel('mefl'),me=NH.P.get('me');if(!me||!MEFL.qs)return;
-  if(MEFL.i>=MEFL.qs.length){flAns(me,{t:'fld'});d.innerHTML='<b>⚡ ¡Listo!</b><p>Ya contestaste las 5. Espera a ver qué dijeron…</p>';return}
+  if(!MEFL.ord.length){flAns(me,{t:'fld'});d.innerHTML='<b>⚡ ¡Listo!</b><p>Ya contestaste las 5. Espera a ver qué dijeron…</p>';return}
+  MEFL.i=MEFL.ord[0];const again=MEFL.pz[MEFL.i]?'<em class="j-mepz">⏭ La pasaste: ¡otra vez!</em>':'';
   const left=()=>Math.max(0,Math.ceil((MEFL.end-performance.now())/1000));d.hidden=false;
-  d.innerHTML=`<b>⚡ Pregunta ${MEFL.i+1} de ${MEFL.qs.length} <span id="meflt">${left()} s</span></b><p class="j-meq">${esc(MEFL.qs[MEFL.i])}</p><form id="meflf" autocomplete="off"><input id="mefli" maxlength="60" placeholder="Escribe rápido…" autocapitalize="off" spellcheck="false"><button class="big gold">→</button></form><small>Enter para pasar a la siguiente (también puedes dejarla en blanco)</small>`;
+  d.innerHTML=`<b>⚡ Pregunta ${MEFL.i+1} de ${MEFL.qs.length} <span id="meflt">${left()} s</span></b>${again}<p class="j-meq">${esc(MEFL.qs[MEFL.i])}</p><form id="meflf" autocomplete="off"><input id="mefli" maxlength="60" placeholder="Escribe rápido… (o «paso»)" autocapitalize="off" spellcheck="false"><button class="big gold">→</button><button type="button" class="big j-mepaso" id="meflp">⏭ Paso</button></form><small>«Paso» (o Enter en blanco) la manda al final: si te alcanza el tiempo, te vuelve a salir</small>`;
   const i=$('#mefli');i.focus();clearInterval(MEFL.t);MEFL.t=setInterval(()=>{const t=$('#meflt');if(!t||!t.isConnected||!FL){clearInterval(MEFL.t);return}t.textContent=left()+' s';if(left()<=0){clearInterval(MEFL.t)}},250);
-  $('#meflf').addEventListener('submit',e=>{e.preventDefault();flAns(me,{t:'fla',i:MEFL.i,txt:i.value});MEFL.i++;meFlQ()})}
+  const pass=()=>{const k=MEFL.i;flAns(me,{t:'flp',i:k});MEFL.pz[k]=(MEFL.pz[k]||0)+1;MEFL.ord=MEFL.ord.filter(x=>x!==k).concat([k]);meFlQ()};
+  $('#meflp').addEventListener('click',pass);
+  $('#meflf').addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v||flIsPaso(v)){pass();return}flAns(me,{t:'fla',i:MEFL.i,txt:v});const k=MEFL.i;MEFL.ord=MEFL.ord.filter(x=>x!==k);meFlQ()})}
 {const l1=NH.on.local;NH.on.local=m=>{if(m&&m.t==='fl'){try{meFl(m)}catch(e){}return}l1(m)}}
 /* junta para robar: los mensajes y para escribir */
 let MEHUDN=-1;

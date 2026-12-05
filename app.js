@@ -1069,10 +1069,13 @@ async function shareImg(u,name){try{if(navigator.canShare){const b=await (await 
 $('#finphshare').addEventListener('click',async()=>{if(!FPH)return;const b=$('#finphshare');b.disabled=true;try{await shareImg(await resCard(FPH),'100-familiares-resultados.png')}catch(e){toast('No se pudo armar la tarjeta.')}b.disabled=false});
 window.__res=()=>FPH?resCard(FPH):null;
 /* ===================== RONDA RELÁMPAGO en tu celular (en secreto) ===================== */
-const FLP={id:null,st:'',end:0,tot:0,qs:[],i:0,T:0,sent:false};
+const FLP={id:null,st:'',end:0,tot:0,qs:[],i:0,T:0,sent:false,ord:[],pz:{}};
+/* «Paso» (dic 2026): decir «paso» (botón o escribiéndolo) manda la pregunta al final; si alcanza el tiempo, vuelve a salir */
+const FLPASO=/^(yo\s*)?pa+s+o+[!.¡\s]*$|^pass[!.\s]*$/i;
+const flpIsPaso=t=>FLPASO.test(String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim());
 function flpShow(on){const s=$('#flp');if(on&&s.hidden){s.hidden=false;if(!RM())s.animate([{opacity:0},{opacity:1}],{duration:250})}else if(!on)s.hidden=true}
 function flpTick(){const left=FLP.end?Math.max(0,(FLP.end-performance.now())/1000):null;ringSet($('#flpr'),left,FLP.tot);if(FLP.st==='ask'&&left!=null&&left<=0&&!FLP.sent)flpFinish()}
-function flpMsg(m){if(m.st==='off'){if(m.id===FLP.id||!FLP.id){FLP.st='';FLP.id=null;clearInterval(FLP.T);flpShow(false)}return}
+function flpMsg(m){const pv={st:FLP.st,id:FLP.id,b:FLP.b};if(m.st==='off'){if(m.id===FLP.id||!FLP.id){FLP.st='';FLP.id=null;clearInterval(FLP.T);flpShow(false)}return}
   if(m.id!==FLP.id){FLP.id=m.id;FLP.sent=false}FLP.st=m.st;FLP.end=m.end&&isFinite(P.hoff)?m.end-P.hoff:m.sec?performance.now()+m.sec*1000:0;FLP.tot=m.sec||FLP.tot||15;
   clearInterval(FLP.T);FLP.T=setInterval(flpTick,200);flpTick();const b=$('#flpb');$('#flpq').hidden=true;$('#flpf').hidden=true;$('#flpme').hidden=true;
   if(m.st==='pick'){$('#flpt').textContent='⚡ ¡Ronda Relámpago!';$('#flps').textContent=`Dos de tu equipo contestan 5 preguntas rápidas en secreto. Los puntos valen doble.`;
@@ -1081,11 +1084,21 @@ function flpMsg(m){if(m.st==='off'){if(m.id===FLP.id||!FLP.id){FLP.st='';FLP.id=
     if(!m.who){vib([40,30,40]);sf('cmd',.8)}flpShow(true);return}
   if(m.st==='rev'){FLP.st='rev';FLP.end=0;flpShow(false);if(!GV||!GV.on)toast('⚡ ¡Miren la pantalla: se destapan las respuestas!');return}
   if(m.st==='wait'){$('#flpt').textContent='⚡ Ronda Relámpago';$('#flps').textContent=m.txt||'';b.textContent=m.sub||'';flpShow(true);return}
-  if(m.st==='ask'){FLP.qs=Array.isArray(m.qs)?m.qs.slice(0,5):[];FLP.i=0;FLP.sent=false;$('#flpt').textContent=m.b?'⚡ ¡Tu turno! (segunda tanda)':'⚡ ¡Tu turno!';
+  if(m.st==='ask'){const g=Array.isArray(m.got)?m.got:[],b2=m.b|0;
+    /* si la tele lo vuelve a mandar (se reconectó) en la misma tanda, se sigue donde iba, sin las que ya contestó */
+    if(pv.st==='ask'&&pv.id===m.id&&pv.b===b2&&!FLP.sent&&FLP.qs.length)FLP.ord=FLP.ord.filter(k=>!g[k]);
+    else{FLP.qs=Array.isArray(m.qs)?m.qs.slice(0,5):[];FLP.ord=FLP.qs.map((q,k)=>k).filter(k=>!g[k]);FLP.pz={}}FLP.b=b2;FLP.i=0;FLP.sent=false;$('#flpt').textContent=m.b?'⚡ ¡Tu turno! (segunda tanda)':'⚡ ¡Tu turno!';
     $('#flps').textContent=m.b?'Si repites lo que dijo tu compañero, vale 0.':'Contesta rápido: lo primero que se te ocurra.';b.textContent='';vib([60,40,60]);sf('cmd',.9);flpShow(true);flpAsk();return}}
-function flpAsk(){if(FLP.i>=FLP.qs.length){flpFinish();return}$('#flpq').hidden=false;$('#flpf').hidden=false;$('#flpn').textContent=`${FLP.i+1} de ${FLP.qs.length}`;$('#flpqt').textContent=FLP.qs[FLP.i];
+function flpAsk(){if(!FLP.ord.length){flpFinish();return}FLP.i=FLP.ord[0];$('#flpq').hidden=false;$('#flpf').hidden=false;
+  const left=FLP.ord.length,pz=FLP.pz[FLP.i]||0;$('#flpn').textContent=`Pregunta ${FLP.i+1} de ${FLP.qs.length}`+(left<FLP.qs.length?` · te faltan ${left}`:'');$('#flpqt').textContent=FLP.qs[FLP.i];
+  const ag=$('#flpag');ag.hidden=!pz;$('#flpq').classList.toggle('again',!!pz);
   const i=$('#flpi');i.value='';try{i.focus({preventScroll:true})}catch(e){}if(!RM())$('#flpq').animate([{opacity:0,transform:'translateX(30px)'},{opacity:1,transform:'none'}],{duration:220})}
-function flpNext(pass){const t=pass?'':$('#flpi').value.trim();psend({t:'fla',i:FLP.i,txt:t},1);tick();FLP.i++;flpAsk()}
+/* contestar: se manda y sale de la fila. «Paso» (o «paso» escrito, o vacío): avisa a la tele y la pregunta se va al final */
+function flpNext(pass){const t=pass?'':$('#flpi').value.trim(),k=FLP.i;if(pass||!t||flpIsPaso(t)){flpPass();return}
+  psend({t:'fla',i:k,txt:t},1);tick();FLP.ord=FLP.ord.filter(x=>x!==k);flpAsk()}
+function flpPass(){const k=FLP.i;psend({t:'flp',i:k},1);tick();FLP.pz[k]=(FLP.pz[k]||0)+1;FLP.ord=FLP.ord.filter(x=>x!==k).concat([k]);
+  if(!RM())$('#flpq').animate([{transform:'none',opacity:1},{transform:'translateX(-40px)',opacity:0}],{duration:160});
+  const pb=$('#flpskip');pb.classList.remove('pop');void pb.offsetWidth;pb.classList.add('pop');flpAsk()}
 function flpFinish(){if(FLP.sent)return;FLP.sent=true;psend({t:'fld'},1);try{$('#flpi').blur()}catch(e){}$('#flpq').hidden=true;$('#flpf').hidden=true;$('#flpt').textContent='¡Listo!';$('#flps').textContent='Ya contestaste. La pantalla va a destapar sus respuestas…';$('#flpb').textContent='';vib(40)}
 $('#flpf').addEventListener('submit',e=>{e.preventDefault();flpNext(false)});
 $('#flpskip').addEventListener('click',()=>flpNext(true));

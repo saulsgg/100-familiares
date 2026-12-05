@@ -1469,6 +1469,9 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 
 .fx-arb .fx-arc{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;overflow:hidden;pointer-events:none}
 .fx-arb .fx-arc svg{position:absolute;left:0;top:0;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
+/* Ronda Relámpago desde la pantalla: botón «Paso» (dic 2026) */
+#meflf .j-mepaso{background:rgba(255,196,46,.12);border:2px solid #ffc42e;color:#ffd23f}
+.j-mepz{display:inline-block;margin:4px 0;padding:2px 10px;border-radius:99px;background:#ffc42e;color:#2a1238;font-weight:800;font-style:normal;font-size:13px}
 
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
@@ -1918,6 +1921,13 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .ent-c{overflow:hidden}.ent-c.out{overflow:visible}
 .ent-room,.ent-full{left:0;top:0;width:100%;height:100%;overflow:hidden}.ent-full{z-index:97}
 .ent-p{position:absolute;left:0;top:0;display:block;font-style:normal;line-height:1;will-change:transform,opacity}
+/* Ronda Relámpago: «Paso» (dic 2026) — puntito ámbar = la pasó; «¡PASO!» junto al nombre cuando lo dice */
+.fl-p u.ps{background:transparent;box-shadow:inset 0 0 0 3px #ff9f1c,0 0 8px rgba(255,159,28,.7)}
+.fl-p>span{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.fl-paso{display:inline-block;padding:2px 10px;border-radius:99px;background:#ff9f1c;color:#2a1238;font:400 20px 'Lilita One',Rubik,sans-serif;font:400 clamp(13px,1.6vw,20px) 'Lilita One',Rubik,sans-serif;letter-spacing:.03em;animation:flPaso .45s cubic-bezier(.3,1.6,.5,1)}
+.fl-pn{color:#ffc46b;font-weight:800;font-size:.8em}
+@keyframes flPaso{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+.lite .fl-paso{animation:none}
 
 /* ===== modo ligero: sin luces ni adornos pesados (lo importante se sigue viendo) ===== */
 .lite .marq canvas.l,.lite .rim canvas.l{animation:none!important;opacity:0!important}
@@ -4015,13 +4025,16 @@ function flDraw(v){const b=flBox();if(!v||v.ph==='done'){if(!b.hidden){b.hidden=
   const s=document.getElementById('rlps');if(s.textContent!==sub)s.textContent=sub;
   ringSet(document.getElementById('rlpr'),v.left==null?null:v.left,v.tot||15);
   const tm=document.getElementById('rlptm'),bd=document.getElementById('rlpbd'),play=v.ph!=='rev';tm.hidden=!play;bd.hidden=play;
-  if(play){const k=JSON.stringify([v.ph,v.ps,v.prog,v.bat]);if(tm.dataset.k!==k){tm.dataset.k=k;
+  if(play){const k=JSON.stringify([v.ph,v.ps,v.prog,v.bat,v.qst,v.pp,v.pn]);if(tm.dataset.k!==k){tm.dataset.k=k;
     tm.innerHTML=[0,1].map(t=>`<div class="fl-team" style="--tc:${TCOL[t]}"><b>${avEsc(tn[t])}</b>`+[0,1].map(j=>{const p=(v.ps[t]||[])[j],on=v.ph==='b'+(j+1),n=((v.prog||[])[t]||[])[j]||0;
-      return `<div class="fl-p${on?' on':''}${p?'':' empty'}"><i class="${p&&(()=>{try{return typeof auraCls==='function'}catch(e){return false}})()?auraCls(p.a==null?-1:p.a):''}">${p?avSVG(p.av):'?'}</i><span>${p?avEsc(p.n):'(libre)'}</span><em>${v.ph==='pick'?'':Array.from({length:5},(_,x)=>`<u class="${x<n?'on':''}"></u>`).join('')}</em></div>`}).join('')+'</div>').join('')}}
+      const qs=((v.qst||[])[t]||[])[j],pp=on&&((v.pp||[])[t]||[])[j],pn=((v.pn||[])[t]||[])[j]||0;
+      /* puntitos: dorado = contestada, ámbar con ⏭ = la pasó (le puede volver a salir); «¡PASO!» junto al nombre cuando lo dice */
+      const dots=v.ph==='pick'?'':Array.from({length:5},(_,x)=>{const s=qs?qs[x]:(x<n?1:0);return `<u class="${s===1?'on':s===2?'ps':''}"></u>`}).join('');
+      return `<div class="fl-p${on?' on':''}${p?'':' empty'}"><i class="${p&&(()=>{try{return typeof auraCls==='function'}catch(e){return false}})()?auraCls(p.a==null?-1:p.a):''}">${p?avSVG(p.av):'?'}</i><span>${p?avEsc(p.n):'(libre)'}${pp?'<b class="fl-paso">⏭ ¡PASO!</b>':''}${pn&&!pp?`<small class="fl-pn">⏭ ${pn}</small>`:''}</span><em>${dots}</em></div>`}).join('')+'</div>').join('')}}
   else{if(FLD.ph!=='rev'||bd.dataset.id!==String(v.id)){bd.dataset.id=String(v.id);FLD.n=0;
       bd.innerHTML=`<div class="fl-row fl-hd"><span></span>${[0,1].map(t=>`<b style="--tc:${TCOL[t]}">${avEsc(tn[t])}</b>`).join('')}</div>`+(v.qs||[]).map((q,k)=>`<div class="fl-row"><span class="fl-q">${k+1}. ${avEsc(q)}</span>${[0,1].map(t=>`<div class="fl-cs" style="--tc:${TCOL[t]}">${[0,1].map(j=>`<div class="fl-c" data-c="${j}-${k}-${t}"><small></small><b></b><em></em></div>`).join('')}</div>`).join('')}</div>`).join('')}
     const cs=v.cells||[];for(let i=FLD.n;i<cs.length;i++){const c=cs[i],el=bd.querySelector(`[data-c="${c.b}-${c.k}-${c.t}"]`);if(!el)continue;
-      el.classList.add('on',c.pts>0?'hit':'miss');el.querySelector('small').textContent=c.txt?'«'+c.txt+'»':'(no contestó)';el.querySelector('b').textContent=c.dup?'Repetida':c.ans||'✕';el.querySelector('em').textContent=c.pts>0?c.pts:'0';
+      el.classList.add('on',c.pts>0?'hit':'miss');el.querySelector('small').textContent=c.txt?'«'+c.txt+'»':c.pz?'⏭ (pasó y no le alcanzó)':'(no contestó)';el.querySelector('b').textContent=c.dup?'Repetida':c.ans||'✕';el.querySelector('em').textContent=c.pts>0?c.pts:'0';
       if(!first&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){el.animate([{transform:'rotateX(90deg)',opacity:.3},{transform:'rotateX(-12deg)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.3,1.4,.5,1)'});
         try{if(c.pts>0)sfr(c.pts>=25?'top1':'ok1',.7);else sfr('peg',.7)}catch(e){}el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
     FLD.n=cs.length}

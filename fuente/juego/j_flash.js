@@ -8,13 +8,16 @@ const FL_PICK=15,FL_SEC=[25,30];
 let FL=null;
 const flPhones=t=>teamPhones(t).filter(p=>!p.local||CEL);
 function flOk(){return CFG.flash!==0&&!G.flashDone&&[0,1].every(t=>flPhones(t).length>0)}
+/* «Paso» (dic 2026): el celular avisa {t:'flp',i} y manda esa pregunta al final; escrito «paso» también cuenta */
+const FLPASO=/^(yo\s*)?pa+s+o+[!.¡\s]*$|^pass[!.\s]*$/i,flIsPaso=t=>FLPASO.test(String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim());
+const fl2=()=>[[[],[]],[[],[]]];
 function flMatch(q,text){let best=0,bi=-1;q.a.forEach((a,i)=>{const s=mBest(text,a);if(s>best+1e-9){best=s;bi=i}});return bi}
 function flPickQs(){const bl=new Set(LSx.get('j-black',[])),sn=new Set();NH.P.forEach(p=>{if(p.seen)p.seen.forEach(x=>sn.add(x))});
   let pool=DB.r.map((q,i)=>i).filter(i=>DB.r[i].a.length>=5&&!G.used.includes(i)&&!bl.has(DB.r[i].q));const fr=pool.filter(i=>!sn.has(qid(DB.r[i].q)));if(fr.length>=5)pool=fr;
   const out=[];while(out.length<5&&pool.length){const k=Math.floor(Math.random()*pool.length);out.push(pool.splice(k,1)[0])}out.forEach(i=>G.used.push(i));saveG();return out.map(i=>DB.r[i])}
 function flSend(p,m){if(p)nhTo(p,Object.assign({t:'fl',id:FL.id},m),1)}
 function flNames(t){return FL.pl[t].map(u=>{const p=NH.P.get(u);return p?p.name:''})}
-function flStart(){FL={id:Date.now(),ph:'pick',qs:flPickQs(),pl:[[],[]],ans:[[[],[]],[[],[]]],done:[[0,0],[0,0]],mi:[[[],[]],[[],[]]],cells:[],sum:[0,0],end:performance.now()+FL_PICK*1000,tot:FL_PICK};
+function flStart(){FL={id:Date.now(),ph:'pick',qs:flPickQs(),pl:[[],[]],ans:[[[],[]],[[],[]]],done:[[0,0],[0,0]],got:fl2(),pz:fl2(),pzt:[[0,0],[0,0]],pzn:[[0,0],[0,0]],mi:[[[],[]],[[],[]]],cells:[],sum:[0,0],end:performance.now()+FL_PICK*1000,tot:FL_PICK};
   if(FL.qs.length<5){FL=null;G.flashDone=1;saveG();showEnd();return}
   closeAsk();hideSay();ctl('fl');cinta('¡RONDA RELÁMPAGO!','2 por equipo · 5 preguntas en secreto · ¡puntos dobles!','c-gold');sfr('grow',.7);
   nhInfo('⚡ ¡Ronda Relámpago!','Toca “Yo juego” si quieres jugar por tu equipo');note('Ronda Relámpago: dos de cada equipo contestan en secreto en su celular. Los puntos valen doble.');
@@ -34,14 +37,19 @@ function flBatch(b){FL.ph='b'+(b+1);FL.bat=b;FL.tot=FL_SEC[b];FL.end=performance
   sfr('grow',.6,b?1.15:1);if(b===1)cinta('¡SEGUNDA TANDA!','Si repiten la respuesta de su compañero, vale 0','c-pink');
   clearTimeout(FL.T);FL.T=T(FL_SEC[b]*1000+1600,()=>flBatchEnd(b))}
 function flAns(pl,m){if(!FL||(FL.ph!=='b1'&&FL.ph!=='b2'))return;const t=pl.team,b=FL.bat;if(!(t===0||t===1)||FL.pl[t][b]!==pl.uid)return;
-  if(m.t==='fla'){const i=m.i|0;if(i<0||i>4)return;FL.ans[t][b][i]=String(m.txt||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,60);FL.done[t][b]=Math.max(FL.done[t][b],i+1)}
+  if(m.t==='fla'){const i=m.i|0;if(i<0||i>4)return;const tx=String(m.txt||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,60);
+    if(flIsPaso(tx)&&!FL.got[t][b][i]){flPass(t,b,i);return}
+    FL.ans[t][b][i]=flIsPaso(tx)?'':tx;FL.got[t][b][i]=1;FL.done[t][b]=Math.max(FL.done[t][b],FL.got[t][b].filter(Boolean).length)}
+  else if(m.t==='flp'){const i=m.i|0;if(i<0||i>4||FL.got[t][b][i])return;flPass(t,b,i)}
   else if(m.t==='fld'){FL.done[t][b]=5;if([0,1].every(k=>FL.done[k][b]>=5)){clearTimeout(FL.T);FL.T=T(900,()=>flBatchEnd(b))}}}
+/* dijo «paso»: se anota (la tele lo enseña junto a su nombre) */
+function flPass(t,b,i){FL.pz[t][b][i]=(FL.pz[t][b][i]||0)+1;FL.pzn[t][b]++;FL.pzt[t][b]=performance.now();try{sfr('tac',.5)}catch(e){}}
 function flBatchEnd(b){if(!FL||FL.ph!=='b'+(b+1))return;[0,1].forEach(t=>{const u=FL.pl[t][b];flPhones(t).forEach(p=>flSend(p,{st:'wait',txt:b===0?'Ahora la segunda tanda…':'¡A ver qué dijeron! Miren la pantalla',sub:''}));FL.done[t][b]=5;void u});
   FL.end=0;if(b===0){T(2200,()=>flBatch(1));return}flScore();T(1500,flReveal)}
 function flScore(){[0,1].forEach(t=>[0,1].forEach(b=>FL.qs.forEach((q,k)=>{const txt=FL.ans[t][b][k]||'',i=txt?flMatch(q,txt):-1;FL.mi[t][b][k]=i})))}
 function flReveal(){FL.ph='rev';FL.end=0;[0,1].forEach(t=>flPhones(t).forEach(p=>flSend(p,{st:'rev'})));nhInfo('⚡ Ronda Relámpago','¡Miren la pantalla!');const order=[];[0,1].forEach(b=>FL.qs.forEach((q,k)=>[0,1].forEach(t=>order.push({b,k,t}))));let n=0;
   const step=()=>{if(!FL||FL.ph!=='rev')return;if(n>=order.length){T(1300,flDouble);return}const c=order[n++],q=FL.qs[c.k],i=FL.mi[c.t][c.b][c.k],dup=c.b===1&&i>=0&&FL.mi[c.t][0][c.k]===i,pts=i>=0&&!dup?q.a[i][1]:0;
-    FL.cells.push({b:c.b,k:c.k,t:c.t,txt:FL.ans[c.t][c.b][c.k]||'',ans:i>=0?q.a[i][0]:'',pts,dup});FL.sum[c.t]+=pts;T(c.k===4&&c.t===1?1700:1150,step)};step()}
+    FL.cells.push({b:c.b,k:c.k,t:c.t,txt:FL.ans[c.t][c.b][c.k]||'',ans:i>=0?q.a[i][0]:'',pts,dup,pz:!FL.ans[c.t][c.b][c.k]&&(FL.pz[c.t][c.b][c.k]||0)>0?1:0});FL.sum[c.t]+=pts;T(c.k===4&&c.t===1?1700:1150,step)};step()}
 function flDouble(){if(!FL)return;FL.dbl=true;cinta('¡PUNTOS DOBLES!',`${NAMES[0]} +${FL.sum[0]*2} · ${NAMES[1]} +${FL.sum[1]*2}`,'c-gold');sfr('pts',.9);
   [0,1].forEach(t=>{const pts=FL.sum[t]*2;if(pts>0)later(900+t*500,()=>{G.sc[t]+=pts;saveG();scoreShow();bump($('#tm'+t),1.08);sfr('pts',.8)})});
   /* logros: 150 tú solo, 200 tu equipo (antes de doblar) */
@@ -55,6 +63,8 @@ function flEnd(skip){if(!FL)return;clearTimeout(FL.T);const id=FL.id;[0,1].forEa
 function flView(){if(!FL)return null;const now=performance.now();
   return{ph:FL.ph,id:FL.id,left:FL.end?Math.max(0,Math.ceil((FL.end-now)/1000)):null,tot:FL.tot,tn:NAMES.slice(),
     ps:[0,1].map(t=>FL.pl[t].map(u=>{const p=NH.P.get(u);return p?{n:p.name,av:pAv(p),a:pAu(p)}:{n:'',av:AV[t],a:-1}})),prog:FL.done,bat:FL.bat||0,
+    /* por pregunta: 1 contestada, 2 la pasó y sigue pendiente; pp = acaba de decir «paso»; pn = cuántas veces */
+    qst:[0,1].map(t=>[0,1].map(b=>[0,1,2,3,4].map(k=>FL.got[t][b][k]?1:FL.pz[t][b][k]?2:0))),pp:[0,1].map(t=>[0,1].map(b=>FL.pzt[t][b]&&now-FL.pzt[t][b]<1800?1:0)),pn:FL.pzn,
     qs:FL.ph==='rev'?FL.qs.map(q=>q.q):[],cells:FL.cells,sum:FL.sum,dbl:!!FL.dbl}}
 setInterval(()=>{flDraw(flView());const x=document.getElementById('rlpx');if(x&&!x.firstChild){x.innerHTML='<button type="button">⏭ Saltar la Ronda Relámpago</button>';x.firstChild.addEventListener('click',()=>{if(FL)flEnd(true)})}},250);
 NH.on.fl=(pl,m)=>{if(m.t==='flme')flMe(pl);else flAns(pl,m)};
@@ -68,6 +78,6 @@ function flAbort(){if(!FL)return;clearTimeout(FL.T);const id=FL.id;[0,1].forEach
 /* si un celular se reconecta a media Relámpago, que vuelva a ver lo que le toca */
 {const h0=NH.on.hello;NH.on.hello=p=>{h0&&h0(p);if(!FL||p.local||!(p.team===0||p.team===1))return;later(500,()=>{if(!FL)return;const t=p.team,max=Math.min(2,flPhones(t).length);
   if(FL.ph==='pick')flSend(p,{st:'pick',end:FL.end,sec:FL_PICK,max,who:flNames(t),me:FL.pl[t].includes(p.uid)});
-  else if(FL.ph==='b1'||FL.ph==='b2'){const b=FL.bat;if(FL.pl[t][b]===p.uid&&FL.done[t][b]<5)flSend(p,{st:'ask',b,qs:FL.qs.map(q=>q.q),end:FL.end,sec:Math.max(1,Math.round((FL.end-performance.now())/1000)),again:FL.pl[t][0]===FL.pl[t][1]&&b===1});
+  else if(FL.ph==='b1'||FL.ph==='b2'){const b=FL.bat;if(FL.pl[t][b]===p.uid&&FL.done[t][b]<5)flSend(p,{st:'ask',b,qs:FL.qs.map(q=>q.q),got:[0,1,2,3,4].map(k=>FL.got[t][b][k]?1:0),end:FL.end,sec:Math.max(1,Math.round((FL.end-performance.now())/1000)),again:FL.pl[t][0]===FL.pl[t][1]&&b===1});
     else flSend(p,{st:'wait',txt:`${flNames(t)[b]} está contestando por ${losN(t)}…`,sub:'¡No le soplen! 🤫'})}
   else if(FL.ph==='rev')flSend(p,{st:'rev'})})}}

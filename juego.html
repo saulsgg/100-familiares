@@ -1538,6 +1538,9 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 
 .fx-arb .fx-arc{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;overflow:hidden;pointer-events:none}
 .fx-arb .fx-arc svg{position:absolute;left:0;top:0;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
+/* Ronda Relámpago desde la pantalla: botón «Paso» (dic 2026) */
+#meflf .j-mepaso{background:rgba(255,196,46,.12);border:2px solid #ffc42e;color:#ffd23f}
+.j-mepz{display:inline-block;margin:4px 0;padding:2px 10px;border-radius:99px;background:#ffc42e;color:#2a1238;font-weight:800;font-style:normal;font-size:13px}
 
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
@@ -1987,6 +1990,13 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .ent-c{overflow:hidden}.ent-c.out{overflow:visible}
 .ent-room,.ent-full{left:0;top:0;width:100%;height:100%;overflow:hidden}.ent-full{z-index:97}
 .ent-p{position:absolute;left:0;top:0;display:block;font-style:normal;line-height:1;will-change:transform,opacity}
+/* Ronda Relámpago: «Paso» (dic 2026) — puntito ámbar = la pasó; «¡PASO!» junto al nombre cuando lo dice */
+.fl-p u.ps{background:transparent;box-shadow:inset 0 0 0 3px #ff9f1c,0 0 8px rgba(255,159,28,.7)}
+.fl-p>span{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.fl-paso{display:inline-block;padding:2px 10px;border-radius:99px;background:#ff9f1c;color:#2a1238;font:400 20px 'Lilita One',Rubik,sans-serif;font:400 clamp(13px,1.6vw,20px) 'Lilita One',Rubik,sans-serif;letter-spacing:.03em;animation:flPaso .45s cubic-bezier(.3,1.6,.5,1)}
+.fl-pn{color:#ffc46b;font-weight:800;font-size:.8em}
+@keyframes flPaso{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+.lite .fl-paso{animation:none}
 
 /* ===== modo ligero: sin luces ni adornos pesados (lo importante se sigue viendo) ===== */
 .lite .marq canvas.l,.lite .rim canvas.l{animation:none!important;opacity:0!important}
@@ -4098,13 +4108,16 @@ function flDraw(v){const b=flBox();if(!v||v.ph==='done'){if(!b.hidden){b.hidden=
   const s=document.getElementById('rlps');if(s.textContent!==sub)s.textContent=sub;
   ringSet(document.getElementById('rlpr'),v.left==null?null:v.left,v.tot||15);
   const tm=document.getElementById('rlptm'),bd=document.getElementById('rlpbd'),play=v.ph!=='rev';tm.hidden=!play;bd.hidden=play;
-  if(play){const k=JSON.stringify([v.ph,v.ps,v.prog,v.bat]);if(tm.dataset.k!==k){tm.dataset.k=k;
+  if(play){const k=JSON.stringify([v.ph,v.ps,v.prog,v.bat,v.qst,v.pp,v.pn]);if(tm.dataset.k!==k){tm.dataset.k=k;
     tm.innerHTML=[0,1].map(t=>`<div class="fl-team" style="--tc:${TCOL[t]}"><b>${avEsc(tn[t])}</b>`+[0,1].map(j=>{const p=(v.ps[t]||[])[j],on=v.ph==='b'+(j+1),n=((v.prog||[])[t]||[])[j]||0;
-      return `<div class="fl-p${on?' on':''}${p?'':' empty'}"><i class="${p&&(()=>{try{return typeof auraCls==='function'}catch(e){return false}})()?auraCls(p.a==null?-1:p.a):''}">${p?avSVG(p.av):'?'}</i><span>${p?avEsc(p.n):'(libre)'}</span><em>${v.ph==='pick'?'':Array.from({length:5},(_,x)=>`<u class="${x<n?'on':''}"></u>`).join('')}</em></div>`}).join('')+'</div>').join('')}}
+      const qs=((v.qst||[])[t]||[])[j],pp=on&&((v.pp||[])[t]||[])[j],pn=((v.pn||[])[t]||[])[j]||0;
+      /* puntitos: dorado = contestada, ámbar con ⏭ = la pasó (le puede volver a salir); «¡PASO!» junto al nombre cuando lo dice */
+      const dots=v.ph==='pick'?'':Array.from({length:5},(_,x)=>{const s=qs?qs[x]:(x<n?1:0);return `<u class="${s===1?'on':s===2?'ps':''}"></u>`}).join('');
+      return `<div class="fl-p${on?' on':''}${p?'':' empty'}"><i class="${p&&(()=>{try{return typeof auraCls==='function'}catch(e){return false}})()?auraCls(p.a==null?-1:p.a):''}">${p?avSVG(p.av):'?'}</i><span>${p?avEsc(p.n):'(libre)'}${pp?'<b class="fl-paso">⏭ ¡PASO!</b>':''}${pn&&!pp?`<small class="fl-pn">⏭ ${pn}</small>`:''}</span><em>${dots}</em></div>`}).join('')+'</div>').join('')}}
   else{if(FLD.ph!=='rev'||bd.dataset.id!==String(v.id)){bd.dataset.id=String(v.id);FLD.n=0;
       bd.innerHTML=`<div class="fl-row fl-hd"><span></span>${[0,1].map(t=>`<b style="--tc:${TCOL[t]}">${avEsc(tn[t])}</b>`).join('')}</div>`+(v.qs||[]).map((q,k)=>`<div class="fl-row"><span class="fl-q">${k+1}. ${avEsc(q)}</span>${[0,1].map(t=>`<div class="fl-cs" style="--tc:${TCOL[t]}">${[0,1].map(j=>`<div class="fl-c" data-c="${j}-${k}-${t}"><small></small><b></b><em></em></div>`).join('')}</div>`).join('')}</div>`).join('')}
     const cs=v.cells||[];for(let i=FLD.n;i<cs.length;i++){const c=cs[i],el=bd.querySelector(`[data-c="${c.b}-${c.k}-${c.t}"]`);if(!el)continue;
-      el.classList.add('on',c.pts>0?'hit':'miss');el.querySelector('small').textContent=c.txt?'«'+c.txt+'»':'(no contestó)';el.querySelector('b').textContent=c.dup?'Repetida':c.ans||'✕';el.querySelector('em').textContent=c.pts>0?c.pts:'0';
+      el.classList.add('on',c.pts>0?'hit':'miss');el.querySelector('small').textContent=c.txt?'«'+c.txt+'»':c.pz?'⏭ (pasó y no le alcanzó)':'(no contestó)';el.querySelector('b').textContent=c.dup?'Repetida':c.ans||'✕';el.querySelector('em').textContent=c.pts>0?c.pts:'0';
       if(!first&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){el.animate([{transform:'rotateX(90deg)',opacity:.3},{transform:'rotateX(-12deg)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.3,1.4,.5,1)'});
         try{if(c.pts>0)sfr(c.pts>=25?'top1':'ok1',.7);else sfr('peg',.7)}catch(e){}el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
     FLD.n=cs.length}
@@ -4341,7 +4354,7 @@ function nhMsg(topic,m){const uid=String(m.u||'').slice(0,40);if(!uid)return;
   if(m.t==='wphoto'){if(topic==='dc'&&NH.on.wphoto){const r=NH.on.wphoto(pl,m);nhTo(pl,r==='ok'?{t:'wphok'}:{t:'wphno',r},1)}return}
   if(m.t==='wph'){if(NH.on.wph)NH.on.wph(pl,m);return}
   if(m.t==='phk'||m.t==='arbv'||m.t==='encr'||m.t==='skipv'){if(NH.on[m.t])NH.on[m.t](pl,m);return}
-  if(m.t==='flme'||m.t==='fla'||m.t==='fld'){if(NH.on.fl)NH.on.fl(pl,m);return}
+  if(m.t==='flme'||m.t==='fla'||m.t==='flp'||m.t==='fld'){if(NH.on.fl)NH.on.fl(pl,m);return}
   if(m.t==='react'){if(NH.on.react)NH.on.react(pl,m);return}
   if(m.t==='cmd'||m.t==='say'||m.t==='chatok'||m.t==='chtyp'||m.t==='claim'){NH.on.cmdmsg(pl,m);return}
   if(m.t==='adm'||m.t==='adm-hi'){if(NH.on.adm)NH.on.adm(pl,m);return}
@@ -6566,13 +6579,16 @@ const FL_PICK=15,FL_SEC=[25,30];
 let FL=null;
 const flPhones=t=>teamPhones(t).filter(p=>!p.local||CEL);
 function flOk(){return CFG.flash!==0&&!G.flashDone&&[0,1].every(t=>flPhones(t).length>0)}
+/* «Paso» (dic 2026): el celular avisa {t:'flp',i} y manda esa pregunta al final; escrito «paso» también cuenta */
+const FLPASO=/^(yo\s*)?pa+s+o+[!.¡\s]*$|^pass[!.\s]*$/i,flIsPaso=t=>FLPASO.test(String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim());
+const fl2=()=>[[[],[]],[[],[]]];
 function flMatch(q,text){let best=0,bi=-1;q.a.forEach((a,i)=>{const s=mBest(text,a);if(s>best+1e-9){best=s;bi=i}});return bi}
 function flPickQs(){const bl=new Set(LSx.get('j-black',[])),sn=new Set();NH.P.forEach(p=>{if(p.seen)p.seen.forEach(x=>sn.add(x))});
   let pool=DB.r.map((q,i)=>i).filter(i=>DB.r[i].a.length>=5&&!G.used.includes(i)&&!bl.has(DB.r[i].q));const fr=pool.filter(i=>!sn.has(qid(DB.r[i].q)));if(fr.length>=5)pool=fr;
   const out=[];while(out.length<5&&pool.length){const k=Math.floor(Math.random()*pool.length);out.push(pool.splice(k,1)[0])}out.forEach(i=>G.used.push(i));saveG();return out.map(i=>DB.r[i])}
 function flSend(p,m){if(p)nhTo(p,Object.assign({t:'fl',id:FL.id},m),1)}
 function flNames(t){return FL.pl[t].map(u=>{const p=NH.P.get(u);return p?p.name:''})}
-function flStart(){FL={id:Date.now(),ph:'pick',qs:flPickQs(),pl:[[],[]],ans:[[[],[]],[[],[]]],done:[[0,0],[0,0]],mi:[[[],[]],[[],[]]],cells:[],sum:[0,0],end:performance.now()+FL_PICK*1000,tot:FL_PICK};
+function flStart(){FL={id:Date.now(),ph:'pick',qs:flPickQs(),pl:[[],[]],ans:[[[],[]],[[],[]]],done:[[0,0],[0,0]],got:fl2(),pz:fl2(),pzt:[[0,0],[0,0]],pzn:[[0,0],[0,0]],mi:[[[],[]],[[],[]]],cells:[],sum:[0,0],end:performance.now()+FL_PICK*1000,tot:FL_PICK};
   if(FL.qs.length<5){FL=null;G.flashDone=1;saveG();showEnd();return}
   closeAsk();hideSay();ctl('fl');cinta('¡RONDA RELÁMPAGO!','2 por equipo · 5 preguntas en secreto · ¡puntos dobles!','c-gold');sfr('grow',.7);
   nhInfo('⚡ ¡Ronda Relámpago!','Toca “Yo juego” si quieres jugar por tu equipo');note('Ronda Relámpago: dos de cada equipo contestan en secreto en su celular. Los puntos valen doble.');
@@ -6592,14 +6608,19 @@ function flBatch(b){FL.ph='b'+(b+1);FL.bat=b;FL.tot=FL_SEC[b];FL.end=performance
   sfr('grow',.6,b?1.15:1);if(b===1)cinta('¡SEGUNDA TANDA!','Si repiten la respuesta de su compañero, vale 0','c-pink');
   clearTimeout(FL.T);FL.T=T(FL_SEC[b]*1000+1600,()=>flBatchEnd(b))}
 function flAns(pl,m){if(!FL||(FL.ph!=='b1'&&FL.ph!=='b2'))return;const t=pl.team,b=FL.bat;if(!(t===0||t===1)||FL.pl[t][b]!==pl.uid)return;
-  if(m.t==='fla'){const i=m.i|0;if(i<0||i>4)return;FL.ans[t][b][i]=String(m.txt||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,60);FL.done[t][b]=Math.max(FL.done[t][b],i+1)}
+  if(m.t==='fla'){const i=m.i|0;if(i<0||i>4)return;const tx=String(m.txt||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,60);
+    if(flIsPaso(tx)&&!FL.got[t][b][i]){flPass(t,b,i);return}
+    FL.ans[t][b][i]=flIsPaso(tx)?'':tx;FL.got[t][b][i]=1;FL.done[t][b]=Math.max(FL.done[t][b],FL.got[t][b].filter(Boolean).length)}
+  else if(m.t==='flp'){const i=m.i|0;if(i<0||i>4||FL.got[t][b][i])return;flPass(t,b,i)}
   else if(m.t==='fld'){FL.done[t][b]=5;if([0,1].every(k=>FL.done[k][b]>=5)){clearTimeout(FL.T);FL.T=T(900,()=>flBatchEnd(b))}}}
+/* dijo «paso»: se anota (la tele lo enseña junto a su nombre) */
+function flPass(t,b,i){FL.pz[t][b][i]=(FL.pz[t][b][i]||0)+1;FL.pzn[t][b]++;FL.pzt[t][b]=performance.now();try{sfr('tac',.5)}catch(e){}}
 function flBatchEnd(b){if(!FL||FL.ph!=='b'+(b+1))return;[0,1].forEach(t=>{const u=FL.pl[t][b];flPhones(t).forEach(p=>flSend(p,{st:'wait',txt:b===0?'Ahora la segunda tanda…':'¡A ver qué dijeron! Miren la pantalla',sub:''}));FL.done[t][b]=5;void u});
   FL.end=0;if(b===0){T(2200,()=>flBatch(1));return}flScore();T(1500,flReveal)}
 function flScore(){[0,1].forEach(t=>[0,1].forEach(b=>FL.qs.forEach((q,k)=>{const txt=FL.ans[t][b][k]||'',i=txt?flMatch(q,txt):-1;FL.mi[t][b][k]=i})))}
 function flReveal(){FL.ph='rev';FL.end=0;[0,1].forEach(t=>flPhones(t).forEach(p=>flSend(p,{st:'rev'})));nhInfo('⚡ Ronda Relámpago','¡Miren la pantalla!');const order=[];[0,1].forEach(b=>FL.qs.forEach((q,k)=>[0,1].forEach(t=>order.push({b,k,t}))));let n=0;
   const step=()=>{if(!FL||FL.ph!=='rev')return;if(n>=order.length){T(1300,flDouble);return}const c=order[n++],q=FL.qs[c.k],i=FL.mi[c.t][c.b][c.k],dup=c.b===1&&i>=0&&FL.mi[c.t][0][c.k]===i,pts=i>=0&&!dup?q.a[i][1]:0;
-    FL.cells.push({b:c.b,k:c.k,t:c.t,txt:FL.ans[c.t][c.b][c.k]||'',ans:i>=0?q.a[i][0]:'',pts,dup});FL.sum[c.t]+=pts;T(c.k===4&&c.t===1?1700:1150,step)};step()}
+    FL.cells.push({b:c.b,k:c.k,t:c.t,txt:FL.ans[c.t][c.b][c.k]||'',ans:i>=0?q.a[i][0]:'',pts,dup,pz:!FL.ans[c.t][c.b][c.k]&&(FL.pz[c.t][c.b][c.k]||0)>0?1:0});FL.sum[c.t]+=pts;T(c.k===4&&c.t===1?1700:1150,step)};step()}
 function flDouble(){if(!FL)return;FL.dbl=true;cinta('¡PUNTOS DOBLES!',`${NAMES[0]} +${FL.sum[0]*2} · ${NAMES[1]} +${FL.sum[1]*2}`,'c-gold');sfr('pts',.9);
   [0,1].forEach(t=>{const pts=FL.sum[t]*2;if(pts>0)later(900+t*500,()=>{G.sc[t]+=pts;saveG();scoreShow();bump($('#tm'+t),1.08);sfr('pts',.8)})});
   /* logros: 150 tú solo, 200 tu equipo (antes de doblar) */
@@ -6613,6 +6634,8 @@ function flEnd(skip){if(!FL)return;clearTimeout(FL.T);const id=FL.id;[0,1].forEa
 function flView(){if(!FL)return null;const now=performance.now();
   return{ph:FL.ph,id:FL.id,left:FL.end?Math.max(0,Math.ceil((FL.end-now)/1000)):null,tot:FL.tot,tn:NAMES.slice(),
     ps:[0,1].map(t=>FL.pl[t].map(u=>{const p=NH.P.get(u);return p?{n:p.name,av:pAv(p),a:pAu(p)}:{n:'',av:AV[t],a:-1}})),prog:FL.done,bat:FL.bat||0,
+    /* por pregunta: 1 contestada, 2 la pasó y sigue pendiente; pp = acaba de decir «paso»; pn = cuántas veces */
+    qst:[0,1].map(t=>[0,1].map(b=>[0,1,2,3,4].map(k=>FL.got[t][b][k]?1:FL.pz[t][b][k]?2:0))),pp:[0,1].map(t=>[0,1].map(b=>FL.pzt[t][b]&&now-FL.pzt[t][b]<1800?1:0)),pn:FL.pzn,
     qs:FL.ph==='rev'?FL.qs.map(q=>q.q):[],cells:FL.cells,sum:FL.sum,dbl:!!FL.dbl}}
 setInterval(()=>{flDraw(flView());const x=document.getElementById('rlpx');if(x&&!x.firstChild){x.innerHTML='<button type="button">⏭ Saltar la Ronda Relámpago</button>';x.firstChild.addEventListener('click',()=>{if(FL)flEnd(true)})}},250);
 NH.on.fl=(pl,m)=>{if(m.t==='flme')flMe(pl);else flAns(pl,m)};
@@ -6626,7 +6649,7 @@ function flAbort(){if(!FL)return;clearTimeout(FL.T);const id=FL.id;[0,1].forEach
 /* si un celular se reconecta a media Relámpago, que vuelva a ver lo que le toca */
 {const h0=NH.on.hello;NH.on.hello=p=>{h0&&h0(p);if(!FL||p.local||!(p.team===0||p.team===1))return;later(500,()=>{if(!FL)return;const t=p.team,max=Math.min(2,flPhones(t).length);
   if(FL.ph==='pick')flSend(p,{st:'pick',end:FL.end,sec:FL_PICK,max,who:flNames(t),me:FL.pl[t].includes(p.uid)});
-  else if(FL.ph==='b1'||FL.ph==='b2'){const b=FL.bat;if(FL.pl[t][b]===p.uid&&FL.done[t][b]<5)flSend(p,{st:'ask',b,qs:FL.qs.map(q=>q.q),end:FL.end,sec:Math.max(1,Math.round((FL.end-performance.now())/1000)),again:FL.pl[t][0]===FL.pl[t][1]&&b===1});
+  else if(FL.ph==='b1'||FL.ph==='b2'){const b=FL.bat;if(FL.pl[t][b]===p.uid&&FL.done[t][b]<5)flSend(p,{st:'ask',b,qs:FL.qs.map(q=>q.q),got:[0,1,2,3,4].map(k=>FL.got[t][b][k]?1:0),end:FL.end,sec:Math.max(1,Math.round((FL.end-performance.now())/1000)),again:FL.pl[t][0]===FL.pl[t][1]&&b===1});
     else flSend(p,{st:'wait',txt:`${flNames(t)[b]} está contestando por ${losN(t)}…`,sub:'¡No le soplen! 🤫'})}
   else if(FL.ph==='rev')flSend(p,{st:'rev'})})}}
 
@@ -6858,19 +6881,22 @@ later(1200,meRar);later(5000,meRarSync);
 function mePanel(id){let d=$('#'+id);if(!d){d=document.createElement('div');d.id=id;d.className='j-mepanel';d.hidden=true;document.body.appendChild(d)}
   /* que no tape los botones de abajo (✕ Error, etc.) */
   try{const c=$('#ctl'),r=c&&c.offsetParent?c.getBoundingClientRect():null;d.style.bottom=(r&&r.top>innerHeight*.5?Math.round(innerHeight-r.top+10):12)+'px'}catch(e){}return d}
-let MEFL={id:0,i:0,qs:null,end:0,b:0};
+let MEFL={id:0,i:0,qs:null,end:0,b:0,ord:[],pz:{}};
 function meFl(m){const d=mePanel('mefl'),me=NH.P.get('me');if(!me)return;
   if(m.st==='off'||m.st==='rev'){d.hidden=true;return}
   if(m.st==='pick'){d.hidden=false;d.innerHTML=`<b>⚡ Ronda Relámpago</b><p>${m.me?'¡Vas a jugar por tu equipo! Espera tu turno…':'Dos de cada equipo contestan 5 preguntas en secreto. ¿Juegas tú?'}</p>${m.who&&m.who.length?`<small>Juegan: ${esc(m.who.filter(Boolean).join(', '))}</small>`:''}${m.me?'':'<button type="button" class="big gold" id="meflme">⚡ Yo juego</button>'}`;
     const b=$('#meflme');if(b)b.addEventListener('click',()=>{ac();flMe(me)});return}
   if(m.st==='wait'){d.hidden=false;d.innerHTML=`<b>⚡ Ronda Relámpago</b><p>${esc(m.txt||'')}</p>${m.sub?`<small>${esc(m.sub)}</small>`:''}`;return}
-  if(m.st==='ask'){MEFL={id:m.id,i:0,qs:m.qs||[],end:m.end,b:m.b};meFlQ();return}}
+  if(m.st==='ask'){const qs=m.qs||[];MEFL={id:m.id,i:0,qs,end:m.end,b:m.b,ord:qs.map((q,k)=>k),pz:{}};meFlQ();return}}
 function meFlQ(){const d=mePanel('mefl'),me=NH.P.get('me');if(!me||!MEFL.qs)return;
-  if(MEFL.i>=MEFL.qs.length){flAns(me,{t:'fld'});d.innerHTML='<b>⚡ ¡Listo!</b><p>Ya contestaste las 5. Espera a ver qué dijeron…</p>';return}
+  if(!MEFL.ord.length){flAns(me,{t:'fld'});d.innerHTML='<b>⚡ ¡Listo!</b><p>Ya contestaste las 5. Espera a ver qué dijeron…</p>';return}
+  MEFL.i=MEFL.ord[0];const again=MEFL.pz[MEFL.i]?'<em class="j-mepz">⏭ La pasaste: ¡otra vez!</em>':'';
   const left=()=>Math.max(0,Math.ceil((MEFL.end-performance.now())/1000));d.hidden=false;
-  d.innerHTML=`<b>⚡ Pregunta ${MEFL.i+1} de ${MEFL.qs.length} <span id="meflt">${left()} s</span></b><p class="j-meq">${esc(MEFL.qs[MEFL.i])}</p><form id="meflf" autocomplete="off"><input id="mefli" maxlength="60" placeholder="Escribe rápido…" autocapitalize="off" spellcheck="false"><button class="big gold">→</button></form><small>Enter para pasar a la siguiente (también puedes dejarla en blanco)</small>`;
+  d.innerHTML=`<b>⚡ Pregunta ${MEFL.i+1} de ${MEFL.qs.length} <span id="meflt">${left()} s</span></b>${again}<p class="j-meq">${esc(MEFL.qs[MEFL.i])}</p><form id="meflf" autocomplete="off"><input id="mefli" maxlength="60" placeholder="Escribe rápido… (o «paso»)" autocapitalize="off" spellcheck="false"><button class="big gold">→</button><button type="button" class="big j-mepaso" id="meflp">⏭ Paso</button></form><small>«Paso» (o Enter en blanco) la manda al final: si te alcanza el tiempo, te vuelve a salir</small>`;
   const i=$('#mefli');i.focus();clearInterval(MEFL.t);MEFL.t=setInterval(()=>{const t=$('#meflt');if(!t||!t.isConnected||!FL){clearInterval(MEFL.t);return}t.textContent=left()+' s';if(left()<=0){clearInterval(MEFL.t)}},250);
-  $('#meflf').addEventListener('submit',e=>{e.preventDefault();flAns(me,{t:'fla',i:MEFL.i,txt:i.value});MEFL.i++;meFlQ()})}
+  const pass=()=>{const k=MEFL.i;flAns(me,{t:'flp',i:k});MEFL.pz[k]=(MEFL.pz[k]||0)+1;MEFL.ord=MEFL.ord.filter(x=>x!==k).concat([k]);meFlQ()};
+  $('#meflp').addEventListener('click',pass);
+  $('#meflf').addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v||flIsPaso(v)){pass();return}flAns(me,{t:'fla',i:MEFL.i,txt:v});const k=MEFL.i;MEFL.ord=MEFL.ord.filter(x=>x!==k);meFlQ()})}
 {const l1=NH.on.local;NH.on.local=m=>{if(m&&m.t==='fl'){try{meFl(m)}catch(e){}return}l1(m)}}
 /* junta para robar: los mensajes y para escribir */
 let MEHUDN=-1;

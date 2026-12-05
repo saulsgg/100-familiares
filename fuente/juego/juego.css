@@ -575,3 +575,6 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 
 .fx-arb .fx-arc{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;overflow:hidden;pointer-events:none}
 .fx-arb .fx-arc svg{position:absolute;left:0;top:0;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
+/* Ronda Relámpago desde la pantalla: botón «Paso» (dic 2026) */
+#meflf .j-mepaso{background:rgba(255,196,46,.12);border:2px solid #ffc42e;color:#ffd23f}
+.j-mepz{display:inline-block;margin:4px 0;padding:2px 10px;border-radius:99px;background:#ffc42e;color:#2a1238;font-weight:800;font-style:normal;font-size:13px}
