@@ -49,7 +49,9 @@ function mDL(a,b){const m=a.length,n=b.length;if(!m||!n)return Math.max(m,n);con
 const mTol=n=>n<=3?0:n<=4?.6:n<=6?1:n<=9?1.6:2.2;
 /* 2 = es la misma palabra (o sinónimo, o suena igual, o mismo verbo); 1 = parece error de dedo; 0 = no */
 const MNUM={0:'cero',1:'uno',2:'dos',3:'tres',4:'cuatro',5:'cinco',6:'seis',7:'siete',8:'ocho',9:'nueve',10:'diez',11:'once',12:'doce',15:'quince',20:'veinte',24:'veinticuatro',30:'treinta',50:'cincuenta',100:'cien',1000:'mil'};
-function mTok(g0,a0){g0=MNUM[g0]||g0;a0=MNUM[a0]||a0;if(g0===a0)return 2;const g=mClit(g0),a=mClit(a0);if(g===a)return 2;const sg=mStem(g),sa=mStem(a);if(sg===sa)return sg.length>=4?2:1;
+/* palabras que se parecen (misma raíz o sinónimo por raíz) pero NO son lo mismo: «mosca» ≠ «mosco/mosquito/zancudo» */
+const MNOT=[['mosca','moscas'],['mosco','moscos','mosquito','mosquitos','zancudo','zancudos']],MNOTI=new Map();MNOT.forEach((g,k)=>g.forEach(w=>MNOTI.set(w,k)));
+function mTok(g0,a0){g0=MNUM[g0]||g0;a0=MNUM[a0]||a0;if(g0===a0)return 2;{const x=MNOTI.get(g0),y=MNOTI.get(a0);if(x!=null&&y!=null&&x!==y)return 0}const g=mClit(g0),a=mClit(a0);if(g===a)return 2;const sg=mStem(g),sa=mStem(a);if(sg===sa)return sg.length>=4?2:1;
   const pg=mPh(g),pa=mPh(a);if(pg===pa)return 2;const spg=mStem(pg),spa=mStem(pa);if(spg===spa&&spg.length>=4)return 2;
   const x=mSyn(g);if(x!=null&&x===mSyn(a))return 2;
   if(pg[0]!==pa[0]&&g[0]!==a[0])return 0;
@@ -69,7 +71,9 @@ function mCover(gT,phrase,opt){const req=mReq(phrase),all=mSig(phrase).concat(op
   return sum/(2*req.length)+.5*used/gT.length+(gT.length===all.length?.02:0)}
 /* contra la respuesta y sus otras formas de decirla */
 const mGlue=s=>mPh(mNorm(s).replace(/ /g,''));
-function mBest(text,a){const g=mGlue(text);if(g.length>=3&&[a[0]].concat(a[2]||[]).some(x=>mGlue(x)===g||mGlue(x.replace(/\(.*?\)/g,' '))===g))return 2.5;
+/* emojis (o algo sin letras): se compara tal cual */
+const mRaw=s=>String(s).replace(/[\uFE0E\uFE0F\s]/g,'');
+function mBest(text,a){if(!mNorm(text)){const r=mRaw(text);return r&&[a[0]].concat(a[2]||[]).some(x=>mRaw(x)===r)?2.5:0}const g=mGlue(text);if(g.length>=3&&[a[0]].concat(a[2]||[]).some(x=>mGlue(x)===g||mGlue(x.replace(/\(.*?\)/g,' '))===g))return 2.5;
   const gT=mSig(text);if(!gT.length)return 0;
   const main=a[0].replace(/\(.*?\)/g,' '),opt=mSig((a[0].match(/\((.*?)\)/g)||[]).join(' '));
   let best=mCover(gT,main,opt);for(const x of a[2]||[]){const s=mCover(gT,x)*.999;if(s>best)best=s}return best}
@@ -93,8 +97,9 @@ function mLTok(g,a){const v=mTok(g,a);if(v)return v;
   if(g.length>=4&&a.length>=5&&a.startsWith(g)&&g.length>=a.length*.6)return 1;
   const pg=mPh(mClit(g)),pa=mPh(mClit(a)),n=Math.max(pg.length,pa.length);if(n<6||pg[0]!==pa[0])return 0;
   return mDL(pg,pa)<=mTol(n)+.5?1:0}
-function mLoose(q,text){const t=mNorm(text).split(' ').filter(w=>w&&!MFILL.has(w)&&!/^(ja|je|ji|jo|xd)+$/.test(w)).join(' ');if(!t)return -1;
-  let best=0,bi=-1;q.a.forEach((a,i)=>{const s=mBest(t,a);if(s>best+1e-9){best=s;bi=i}});if(bi>=0)return bi;
+function mLoose(q,text){const t0=mNorm(text),t=t0.split(' ').filter(w=>w&&!MFILL.has(w)&&!/^(ja|je|ji|jo|xd)+$/.test(w)).join(' ');
+  /* primero tal cual («bueno», «seguro» o «yo-yo» también pueden ser la respuesta) y luego sin muletillas */
+  let best=0,bi=-1;(t&&t!==t0?[text,t]:[text]).forEach(x=>q.a.forEach((a,i)=>{const s=mBest(x,a);if(s>best+1e-9){best=s;bi=i}}));if(bi>=0||!t)return bi;
   const gT=mSig(t).filter(g=>g.length>2||/\d/.test(g));if(!gT.length)return -1;
   q.a.forEach((a,i)=>{const forms=[a[0].replace(/[()]/g,' ')].concat(a[2]||[]);
     for(const f of forms){const W=mSig(f),req=mReq(f);if(!W.length)continue;let sum=0,ok=true,st=0;const cov=new Set();
