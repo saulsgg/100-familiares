@@ -1,0 +1,86 @@
+Voz del conductor (demo)
+========================
+
+Qué es
+------
+Frases dichas por un «conductor de concurso» para que el juego hable: «¡Bienvenidos a Cien Familiares Dijeron!»,
+«¡Robo!», «¡Tres taches!», etc. (31 frases: 25 del conductor + 1 pregunta de ejemplo + 5 respuestas).
+Todo se hizo DE ANTEMANO en la computadora (no se genera en vivo) y no dice nombres de jugadores ni de equipos.
+
+- Audios:  sounds/voz/<id>.mp3   (mono, 48 kbps, 24 kHz; todas al mismo volumen, -16 LUFS)
+- Lista:   fuente/voz/frases.json   { id: { t: texto en pantalla, ms: cuánto dura el audio } }
+- Cada mp3 empieza a sonar a los ~8 ms (menos de 20 ms) y termina con ~80 ms de silencio, para que el texto en
+  pantalla pueda salir exactamente al mismo tiempo que la voz.
+- Todos juntos pesan ~265 KB.
+
+La voz escogida
+---------------
+Kokoro-82M, voz «em_alex» (hombre), con pronunciación de Latinoamérica («cien» con s, no con z).
+Se escogió porque es la más animada de las que se probaron (sube y baja el tono mucho más que las otras, como un
+conductor) y porque su licencia es la más limpia (Apache 2.0, sin ninguna restricción).
+Es una voz sintética: no imita a ningún conductor real ni a ninguna persona famosa.
+
+De dónde sale
+- Modelo original: Kokoro-82M de hexgrad (github.com/hexgrad/kokoro).
+- Archivos que se usan (versión ONNX, del mismo modelo): kokoro-v1.0.onnx y voices-v1.0.bin, del release
+  «model-files-v1.0» de github.com/thewh1teagle/kokoro-onnx (el programa kokoro-onnx es MIT).
+
+Licencia (cita textual de la ficha del modelo, github.com/hexgrad/kokoro):
+  «Kokoro is an open-weight TTS model with 82 million parameters. [...] With Apache-licensed weights, Kokoro can be
+   deployed anywhere from production environments to personal projects.»
+  Y el README de kokoro-onnx dice: «kokoro model: Apache 2.0».
+  O sea: los audios que salen se pueden usar, cambiar y repartir sin pedir permiso (también si algún día el juego
+  fuera comercial). Para convertir el texto en sonidos se usa espeak-ng (licencia GPL) solo mientras se generan los
+  audios; no va dentro del juego y no cambia la licencia de los mp3.
+
+Otras voces que se probaron (muestras en fuente/rediseno/noche/voz/opciones/, las mismas 3 frases)
+  1_kokoro-em_alex.mp3            la escogida (hombre). Apache 2.0.
+  2_kokoro-ef_dora.mp3            Kokoro, mujer. Apache 2.0. Clara, un poco menos animada.
+  3_piper-es_MX-claude-high.mp3   Piper (sherpa-onnx), mujer de México. Muy limpia y con buen acento.
+                                  Su ficha dice: «Dataset [...] License: apache-2.0»; «Training: See URL above»
+                                  (no dice de qué voz se afinó; muchas voces Piper vienen de la inglesa «lessac»,
+                                  cuyos datos tienen licencia de investigación).
+  4_piper-es_MX-ald-medium.mp3    Piper, hombre de México. Su ficha dice: «License: http://unlicense.org» (los datos),
+                                  pero «Finetuned from Spanish davefx voice», que a su vez se afinó de «lessac».
+                                  Es la más plana (casi no cambia de tono).
+  Descartadas sin muestra: las de España (davefx, sharvard, carlfm: dicen «cien» con z) y es_AR-daniela (Argentina,
+  CC BY-SA).
+  Para usar otra: python3 fuente/voz/generar.py --voz claude   (o dora, ald), o cambiar VOZ en generar.py.
+
+Cómo se hizo que sonara a conductor
+-----------------------------------
+- Un poco más rápida (x1.12) y +0.8 semitonos (se toca un poquito más rápido y se compensa la rapidez).
+- Todo con signos de exclamación; «la pregunta de oro» más lenta y en 3 pedazos con pausas de suspenso; la
+  pregunta de ejemplo en 2 pedazos.
+- Truco para la «r» del principio (Kokoro sola dice «drobo», «drronda»): «¡Robo!» y las «¡Ronda…!» se dicen con
+  una «a» delante (y «robo» dos veces) y luego se corta lo que sobra.
+- Sonido: ecualizador (menos «caja» en 280 Hz, más presencia en 3.2 kHz, un poco de aire), compresor suave (3:1),
+  reverberación de cuarto chico muy baja (0.28 s, -19 dB), volumen parejo a -16 LUFS y picos a -1.5 dB como máximo.
+
+Cómo volver a generar
+---------------------
+Una vez:  pip install kokoro-onnx==0.6.1 pyloudnorm scipy     (y "sherpa-onnx<2" solo para las voces Piper;
+          la 2.x ya no trae espeak). Hace falta ffmpeg.
+Luego, desde la raíz del repo:
+  python3 fuente/voz/generar.py                 todas (los modelos se bajan solos, ~350 MB, a
+                                                ~/.cache/cien-familiares-voz, fuera del repo; o a VOZ_MODELOS)
+  python3 fuente/voz/generar.py robo oro        solo esas
+  python3 fuente/voz/generar.py --opciones      las muestras de las 4 voces
+Sale siempre igual (mismos mp3 byte por byte). Para agregar una frase: una línea más en FRASES de generar.py.
+
+Demo
+----
+fuente/rediseno/noche/voz/demo.html (abrirla sirviendo la raíz del repo y tocar ▶; precarga todos los audios y los
+programa con el reloj de audio). El video voz_demo.mp4 (55 s, 1280×720) y la captura voz_demo.png los hace
+fuente/rediseno/noche/voz/grabar.py: dibuja cada cuadro en su tiempo exacto con Playwright y arma el sonido con
+ffmpeg con los mismos tiempos (revisado: el letrero cambia en el mismo cuadro en que empieza cada frase, menos de
+33 ms de diferencia en las 31).
+
+¿Y si se leyeran todas las preguntas?
+-------------------------------------
+En fuente/juego/preguntas.json hay 810 preguntas (692 normales en «r» + 118 de la Ronda Relámpago en «f»; no
+1500) y 5086 respuestas. Midiendo con esta voz una muestra al azar (30 preguntas y 40 respuestas):
+- una pregunta dura ~2.2 s  →  todas: ~29 min  →  ~10 MB  (a 48 kbps)
+- una respuesta dura ~0.9 s →  todas: ~84 min  →  ~30 MB
+- preguntas + respuestas: ~40 MB  (el «Encuestamos a cien personas» iría aparte, una sola vez).
+Para que el juego no pese tanto se podrían bajar solo cuando se usan (por ejemplo, la pregunta que sigue).

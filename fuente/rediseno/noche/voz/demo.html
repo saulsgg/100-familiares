@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Demo · voz del conductor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Lilita One';src:url(../../../../fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:'Rubik';src:url(../../../../fonts/rubik-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Rubik';src:url(../../../../fonts/rubik-800.woff2) format('woff2');font-weight:800}
+:root{--bg:#1a0b24;--rosa:#ff2d8a;--tq:#1fd1c1;--am:#ffb627;--le:#fff5f8;--card:#2a1238;--card2:#35184a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;overflow:hidden}
+#esc{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;
+ background:radial-gradient(600px 380px at 12% 8%,#ff2d8a38,transparent 70%),radial-gradient(640px 420px at 92% 96%,#1fd1c130,transparent 70%),var(--bg);
+ font-family:Rubik,sans-serif;color:var(--le)}
+body.negro #esc{visibility:hidden}
+#top{position:absolute;left:40px;right:40px;top:22px;display:flex;justify-content:space-between;align-items:center}
+#logo{font-family:'Lilita One';font-size:30px;letter-spacing:.5px}
+#logo b{color:var(--am);font-weight:400;margin-right:8px}
+#tag{font-size:16px;font-weight:500;color:#fff5f8aa}
+#cap{position:absolute;left:60px;right:60px;top:76px;height:156px;display:flex;align-items:center;justify-content:center;text-align:center}
+#capt{font-family:'Lilita One';line-height:1.05;text-shadow:0 0 22px #ff2d8a99,0 4px 0 #8a0d47;will-change:transform}
+#capt.oro{color:var(--am);text-shadow:0 0 26px #ffb627aa,0 4px 0 #8a5600}
+#capt.resp{color:var(--tq);text-shadow:0 0 22px #1fd1c199,0 4px 0 #0b6b63}
+#bar{position:absolute;left:390px;width:500px;top:240px;height:6px;border-radius:3px;background:#ffffff18;overflow:hidden}
+#barf{height:100%;width:0;background:linear-gradient(90deg,var(--rosa),var(--am))}
+#lab{position:absolute;left:0;right:0;top:252px;text-align:center;font-size:15px;color:#fff5f899;font-weight:500}
+#lab i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#555;margin-right:6px;vertical-align:1px}
+#lab.on i{background:var(--rosa);box-shadow:0 0 8px var(--rosa)}
+#tab{position:absolute;left:250px;width:780px;top:288px;padding:14px 18px 16px;border-radius:22px;background:var(--card);
+ border:3px solid var(--rosa);box-shadow:0 0 30px #ff2d8a44;opacity:0}
+#preg{font-weight:800;font-size:20px;text-align:center;margin:2px 10px 8px;line-height:1.25}
+.fila{height:50px;margin-top:6px;border-radius:12px;background:var(--card2);display:flex;align-items:center;padding:0 18px;
+ border:2px solid #ffffff14;position:relative;overflow:hidden}
+.fila .n{width:36px;height:36px;border-radius:50%;background:#1fd1c122;color:var(--tq);font-family:'Lilita One';font-size:22px;
+ display:flex;align-items:center;justify-content:center}
+.fila .r{flex:1;margin-left:16px;font-family:'Lilita One';font-size:28px;color:var(--rosa);opacity:0}
+.fila .p{font-family:'Lilita One';font-size:28px;color:var(--am);opacity:0}
+.fila.on{border-color:var(--rosa);background:#45195f}
+.fila.on .r,.fila.on .p{opacity:1}
+.fila .fl{position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff8,transparent);opacity:0}
+#xs{position:absolute;left:0;right:0;top:330px;text-align:center;font-family:'Lilita One';font-size:220px;color:#ff3355;
+ text-shadow:0 0 30px #ff335599,0 8px 0 #7a0016;letter-spacing:30px;opacity:0;pointer-events:none}
+#tc{position:absolute;right:26px;bottom:16px;font-size:14px;color:#fff5f866;font-variant-numeric:tabular-nums}
+#pie{position:absolute;left:26px;bottom:16px;font-size:14px;color:#fff5f866}
+#play{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000a;color:#fff;
+ font:800 28px Rubik,sans-serif;cursor:pointer;z-index:5}
+#play span{padding:18px 34px;border-radius:40px;background:var(--rosa)}
+</style>
+</head>
+<body class="negro">
+<div id="esc">
+ <div id="top"><div id="logo"><b>100</b>Familiares Dijeron</div><div id="tag">Demo · voz del conductor</div></div>
+ <div id="cap"><div id="capt"></div></div>
+ <div id="bar"><div id="barf"></div></div>
+ <div id="lab"><i></i><span id="labt">listo</span></div>
+ <div id="tab"><div id="preg"></div><div id="filas"></div></div>
+ <div id="xs"></div>
+ <div id="pie">Voz generada de antemano · Kokoro em_alex (Apache 2.0)</div>
+ <div id="tc">00:00.00</div>
+</div>
+<script>
+// Línea de tiempo fija: [id del audio, pausa después (ms), acción]. Los tiempos de inicio salen de frases.json
+// (duración real de cada mp3) y son LOS MISMOS con los que grabar.py arma la pista de audio.
+const PASOS=[
+ ['bienvenida',450],['primera',300],['boton',450],
+ ['q_posada',650,'q'],['gente',220],['r_tamales',300,'rv2'],['tablero',450],
+ ['r_pinata',220,'rv0'],['uno',450],['r_ponche',450,'rv1'],
+ ['notablero',150],['tache',400,'x1'],['r_villancicos',220,'rv3'],['buena',450],
+ ['trestaches',350,'x3'],['robar',320],['robo',320],['r_aguinaldo',300,'rv4'],['sellevan',400],['destapen',450],
+ ['siguiente',500,'fuera'],['oro',550],['doble',280],['triple',280],['relampago',280],['tiempo',280],['empate',280],
+ ['remontada',280],['ganaron',280],['encuestamos',280],['otravez',0]
+];
+const RESP=[['Piñata',34],['Ponche',22],['Tamales',18],['Villancicos',12],['Aguinaldo',8]];
+const INICIO=700, COLA=1300; // ms antes del primer audio y después del último
+const $=id=>document.getElementById(id);
+let F=null, LINEA=[], FIN=0;
+function armar(fr){
+ F=fr; let t=INICIO; LINEA=[];
+ for(const [id,pausa,acc] of PASOS){ LINEA.push({id,t,ms:fr[id].ms,acc:acc||'',txt:fr[id].t}); t+=fr[id].ms+pausa; }
+ FIN=t+COLA; window.LINEA=LINEA; window.FIN=FIN;
+ $('filas').innerHTML=RESP.map((r,i)=>`<div class="fila" id="f${i}"><div class="n">${i+1}</div><div class="r">${r[0]}</div><div class="p">${r[1]}</div><div class="fl"></div></div>`).join('');
+ $('preg').textContent=fr.q_posada.t;
+}
+function ease(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)}
+let ult=-1;
+// Dibuja el estado exacto en el instante t (ms): sirve igual para tocar, grabar o tomar la captura.
+function pintar(t){
+ let k=-1; for(let i=0;i<LINEA.length;i++) if(t>=LINEA[i].t) k=i;
+ const c=k>=0?LINEA[k]:null;
+ const capt=$('capt');
+ if(k!==ult){ ult=k;
+  capt.textContent=c?c.txt:''; capt.className=c?(c.id==='oro'?'oro':c.id.startsWith('r_')?'resp':''):'';
+  const n=c?c.txt.length:0; capt.style.fontSize=(n>60?40:n>34?60:n>18?74:92)+'px';
+ }
+ if(c){ const d=t-c.t; capt.style.transform=`scale(${(0.9+0.1*ease(d/110)).toFixed(4)})`;
+  const sonando=d<c.ms; $('barf').style.width=(Math.min(1,d/c.ms)*100).toFixed(2)+'%';
+  $('lab').className=sonando?'on':''; $('labt').textContent=`${c.id}.mp3 · ${(c.ms/1000).toFixed(2)} s`;
+ }
+ // tablero
+ const q=LINEA.find(x=>x.acc==='q'), fu=LINEA.find(x=>x.acc==='fuera');
+ let op=0; if(q&&t>=q.t) op=ease((t-q.t)/160); if(fu&&t>=fu.t) op=1-ease((t-fu.t)/300);
+ $('tab').style.opacity=op.toFixed(3); $('tab').style.transform=`translateY(${((1-op)*24).toFixed(1)}px)`;
+ for(let i=0;i<RESP.length;i++){ const e=LINEA.find(x=>x.acc==='rv'+i), f=$('f'+i);
+  const on=e&&t>=e.t; f.classList.toggle('on',!!on);
+  f.querySelector('.fl').style.opacity=on?Math.max(0,1-(t-e.t)/350).toFixed(3):0; }
+ // taches
+ let xs='',xo=0; for(const e of LINEA) if(e.acc[0]==='x'&&t>=e.t&&t<e.t+950){ xs='✕'.repeat(+e.acc.slice(1)); const d=t-e.t; xo=d<800?1:1-(d-800)/150; }
+ $('xs').textContent=xs; $('xs').style.opacity=xo.toFixed(3); $('xs').style.transform=`scale(${(1.25-0.25*ease((t-(LINEA.find(e=>e.acc[0]==='x'&&t>=e.t&&t<e.t+950)||{t}).t)/120)).toFixed(3)})`;
+ const s=Math.max(0,t)/1000; $('tc').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+(s%60).toFixed(2).padStart(5,'0');
+}
+function escala(){const k=Math.min(innerWidth/1280,innerHeight/720);const e=$('esc');e.style.transform=`scale(${k})`;
+ e.style.left=((innerWidth-1280*k)/2)+'px';e.style.top=((innerHeight-720*k)/2)+'px'}
+addEventListener('resize',escala); escala();
+let t0=0;
+function correr(){ const t=performance.now()-t0; pintar(t); if(t<FIN) requestAnimationFrame(correr); else window.acabo=true; }
+const P=new URLSearchParams(location.search);
+(async()=>{
+ const fr=await (await fetch('../../../voz/frases.json',{cache:'no-store'})).json(); armar(fr);
+ await document.fonts.load('92px "Lilita One"'); await document.fonts.load('800 20px Rubik'); await document.fonts.ready;
+ if(P.has('t')){ document.body.classList.remove('negro'); pintar(+P.get('t')); window.listo=true; return; }
+ if(P.has('rec')){ // grabación: pantalla negra hasta que grabar.py llame go(); el primer cuadro con escena = t 0
+  pintar(0); window.go=()=>{ document.body.classList.remove('negro'); t0=performance.now(); correr(); }; window.listo=true; return; }
+ // tocar en vivo: precarga todo y programa cada audio con el reloj de audio
+ const ac=new (window.AudioContext||window.webkitAudioContext)();
+ const buf={}; await Promise.all([...new Set(PASOS.map(p=>p[0]))].map(async id=>{
+  const r=await fetch(`../../../../sounds/voz/${id}.mp3`); buf[id]=await ac.decodeAudioData(await r.arrayBuffer()); }));
+ pintar(0); document.body.classList.remove('negro');
+ const pl=document.createElement('div'); pl.id='play'; pl.innerHTML='<span>▶ Tocar para empezar</span>'; document.body.appendChild(pl);
+ pl.onclick=async()=>{ pl.remove(); await ac.resume(); const ini=ac.currentTime+0.3;
+  for(const e of LINEA){ const s=ac.createBufferSource(); s.buffer=buf[e.id]; s.connect(ac.destination); s.start(ini+e.t/1000); }
+  const lat=(ac.outputLatency||ac.baseLatency||0)*1000; t0=performance.now()+300+lat; correr(); };
+})();
+</script>
+</body>
+</html>
