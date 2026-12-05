@@ -38,9 +38,10 @@ async def main():
         # misiones: subir un contador y que se cobre sola
         L=await q.evaluate('__dia.missions().filter(m=>m.g==="md")')
         ok(len(L)==3,'hay 3 misiones del día')
-        m=L[0];c1=await q.evaluate('__bt.PF.coin')
-        await q.evaluate(f'(()=>{{const m=__dia.missions().filter(m=>m.g==="md")[0];__bt.PF.c[m.k]=(__bt.PF.c[m.k]||0)+m.n;__dia.check()}})()');await q.wait_for_timeout(600)
-        d=await q.evaluate('__dia.missions().filter(m=>m.g==="md")[0]')
+        # (la primera que no esté hecha: si salió «Contesta la pregunta del día», ya se cobró al contestarla arriba)
+        mi=next((i for i,x in enumerate(L) if not x.get('done')),0);m=L[mi];c1=await q.evaluate('__bt.PF.coin')
+        await q.evaluate(f'(()=>{{const m=__dia.missions().filter(m=>m.g==="md")[{mi}];__bt.PF.c[m.k]=(__bt.PF.c[m.k]||0)+m.n;__dia.check()}})()');await q.wait_for_timeout(600)
+        d=await q.evaluate(f'__dia.missions().filter(m=>m.g==="md")[{mi}]')
         c2=await q.evaluate('__bt.PF.coin')
         ok(d['done'] and c2>c1,f'la misión «{m["t"]}» se cobra sola (+{c2-c1} 🪙)')
         # pase: con 120 ⭐ más sube un nivel
