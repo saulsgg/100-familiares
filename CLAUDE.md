@@ -467,6 +467,31 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
   `vOpen`). En modo ligero o «menos movimiento» todo quieto. Prueba: `tvest2`.
 - **Pruebas**: `pinprueba.py` ahora apaga la tarjetita del cumpleaños (`bt-bdno=1`) y los eventos (`ev-test=off`) en todas;
   `tdia` y `tev` los prenden.
+- **Voz del conductor** (demo): voz libre Kokoro (Apache 2.0; `fuente/voz/generar.py`, `frases.json`, `LEEME.txt`) en
+  `sounds/voz/*.mp3`; en la tele `fuente/juego/j_voz.js` con `?voz=1` (o `localStorage j-voz=1`; `?voz=0` la apaga). Se
+  precargan y el letrero (`#vzcap`) sale cuando empieza el sonido; baja la música mientras habla (`MUS.duck`). Nunca lee
+  nombres. Dice: bienvenida, primera/siguiente ronda, al botón, está en el tablero / la número uno, tache / tres taches,
+  robo, se llevan los puntos, Ronda Relámpago, ganaron / empate. Las 4 voces de muestra: `fuente/rediseno/noche/voz/opciones/`.
+  Ojo: «¡Robo!» a veces suena a «robot»; leer todas las preguntas costaría ~40 MB de audio (no se hizo).
+- **Reacciones** (demo): más grandes, con la burbuja de quien la manda (`bu` en el aviso `react`, `reactFx` en
+  `avatars.js`); si 3 distintos mandan la misma en 2.5 s sale «¡COMBO ×n!» al centro (`RXCB` en `j_cmd.js`,
+  `reactCombo`); anti-spam: medio segundo entre toques en el celular. Prueba: `trx2`.
+- **En grupo** (`fuente/juego/j_grp2.js`, demo): cada partida del historial guarda los uid de cada equipo (`pu`); química
+  («🤝 Juntos: G ganadas, P perdidas» desde 2 partidas juntos), rivales («⚔️ ¡Rivales!» con 3+ duelos y diferencia ≤ 2),
+  tu mejor compañero (aviso `chem` → `PF.bf`), «🔀 Revancha con equipos nuevos» (`#finmix`) y «Resumen de la semana»
+  (`#wkbtn` en la sala). En el celular: «📜 Mis partidas» (`PF.hist`, 20 últimas, y torneos) en el perfil. Prueba: `tgrp2`.
+- **Apuestas** (`grupo.js` en el celular, `betOk/betSend` en la tele; demo): antes de la 1.ª ronda, hasta el 20 % de tus
+  fichas (mín. 10); equipo ganador paga ×2, MVP ×3; con empate se devuelve; si en 6 h no hay final, se devuelve. **Quien
+  juega solo puede apostar por su equipo y por alguien de su equipo** (para que nadie gane dejándose perder). Prueba: `tbet`.
+- **Torneo** (`fuente/juego/j_tor.js`, demo): el anfitrión lo empieza (panel 🎛 del celular o botones de la sala) de 3, 4
+  o 5 partidas; puntos por jugador: ganar 3, empate 1, MVP +2, SVP +1 (desempate: ganadas, luego atinadas). Tabla en la
+  sala, chip en el marcador y ceremonia con podio; 1.º título «Campeón del torneo» (`tp_torneo`) y 500 🪙, 2.º 250,
+  3.º 120, los demás 40; cada celular lo guarda (`PF.tor`). Se guarda en `j-tor`. Prueba: `ttor`.
+- **Escudo por dupla** (en `j_grp2.js`, demo): equipo de 2 → nombre y escudo generados siempre iguales para esa pareja
+  (`DUN`/`DUA`/`DUE`); si lo cambian a mano se guarda en el grupo (`own.duo[uidA|uidB]`). Solo se pone si el equipo
+  trae su nombre de siempre o el de otra dupla.
+- **Logros de dupla** («desde mítico, con esa misma dupla sus cosas interactúan»): **no se hicieron** (necesitan dibujos
+  de cómo interactúan las auras; queda para cuando el dueño diga cómo los quiere).
 
 ### Lo que falló
 (se va agregando)
