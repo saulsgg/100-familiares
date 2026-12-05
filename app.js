@@ -330,7 +330,9 @@ function playMsg(topic,m){
   if(m.t==='ask'){showAsk(m);return}if(m.t==='asked'||m.t==='judged'||m.t==='close'||m.t==='lock'){askMsg(m);return}
   if(m.t==='arm'){hideAsk();arm(m)}else if(m.t==='res')onRes(m);else if(m.t==='cancel'){clearPT();P.phase='idle';hideRes();showPad();padState('idle','Esperen la siguiente ronda','')}}
 function drawPick(){const st=P.st;$('#pteams').innerHTML=st?[0,1].map(t=>`<button type="button" data-t="${t}" style="--tc:${TCOL[t]}" aria-pressed="${P.team===t}"><i>${avSVG(st.av[t])}</i><b>${NAMES[t]}</b><small>${st.counts[t]} ${st.counts[t]===1?'jugador':'jugadores'}</small></button>`).join(''):'<p>Conectando…</p>'}
-function showPick(){P.picking=true;$('#v-play').classList.remove('spec');rxShow();drawPick();$('#pick').hidden=false;$('#pad').hidden=true;gvShow()}
+function showPick(){P.picking=true;$('#v-play').classList.remove('spec');rxShow();drawPick();$('#pick').hidden=false;$('#pad').hidden=true;gvShow();tutFirst()}
+/* tutorial con imágenes: sale solo la primera vez que alguien nuevo (sin partidas) llega a escoger equipo */
+function tutFirst(){try{if(localStorage.getItem('bt-tuto'))return;localStorage.setItem('bt-tuto','1');if(((PF.c||{}).games|0)>0)return;setTimeout(()=>{if(!$('#pick').hidden&&$('#tut').hidden)tutOpen()},700)}catch(e){}}
 function showPad(){P.picking=false;rxShow();$('#pick').hidden=true;$('#pad').hidden=false;drawMe();gvShow();if(P.phase==='idle'){if(P.info)padState('idle',P.info.text,P.info.sub);else padState('idle','Esperen la siguiente ronda','Cuando la pantalla grande empiece, aquí sale el semáforo')}}
 function padState(cls,msg,sub){$('#pad').className='pad '+cls;$('#v-play').dataset.pad=cls;$('#pmsg').textContent=msg;if(sub!=null)$('#psub').textContent=sub}
 function plamp(k,c){const l=$$('#plamps i')[k];l.className=c;if(!RM())l.animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:220})}
@@ -776,13 +778,16 @@ $('#rxk').addEventListener('click',()=>{const o=$('#rxp').hidden;$('#rxp').hidde
 $('#rxp').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const now=performance.now();if(now-RXT<500)return;RXT=now;const i=+b.dataset.e;
   psend({t:'react',e:i});reactFx({e:i,av:myAvF(),tm:P.team});vib(12);rxAuto();if(!RM())b.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:260})});
 /* ===================== CÓMO SE JUEGA (20 s, opcional) ===================== */
-const TUT=[['🚦','Gana el botón','Cuando la luz se ponga verde, ¡toca tu botón! El más rápido gana el turno para su equipo. Si tocas antes, lo pierden.'],
-  ['✍️','Adivina qué dijeron','Escribe en tu celular lo que crees que dijeron las 100 personas. Si está en el tablero, se destapa y suma puntos.'],
+const TUT=[['📲','Únete','Escanea el QR de la pantalla grande (o escribe el código que te pasen) y ponte tu nombre.','1'],
+  ['🎨','Escoge tu equipo','Toca tu equipo. Si solo quieres ver, toca «👀 Solo quiero ver» y podrás votar y mandar reacciones.','2'],
+  ['🚦','Gana el botón','Cuando la luz se ponga verde, ¡toca tu botón! El más rápido gana el turno para su equipo. Si tocas antes, lo pierden.','3'],
+  ['✍️','Adivina qué dijeron','Escribe en tu celular lo que crees que dijeron las 100 personas. Si está en el tablero, se destapa y suma puntos.','4'],
   ['❌','Tres errores = robo','Con 3 ✕, el otro equipo se pone de acuerdo en secreto y tiene una sola oportunidad para robarse los puntos.'],
   ['🎟️','Comodines','Una vez por partida: 💡 Pista (una letra), 🤫 Silencio (calla al que escribe del otro equipo) y 💬 Junta (pausa para platicar).'],
   ['🎡','La ruleta','Multiplica los puntos de la ronda. ¡Aviéntala con fuerza! Pero no tanta… o la rompes.']];
 const TU={i:0,T:0,t0:0,D:4000};
-function tutGo(i){TU.i=Math.max(0,Math.min(TUT.length-1,i));const[ic,t,p]=TUT[TU.i];$('#tutic').textContent=ic;$('#tutt').textContent=t;$('#tutp').textContent=p;$('#tutn').textContent=`${TU.i+1} de ${TUT.length}`;
+function tutGo(i){TU.i=Math.max(0,Math.min(TUT.length-1,i));const[ic,t,p,im]=TUT[TU.i];$('#tutic').textContent=ic;
+  {const g=$('#tutimg');if(g){g.hidden=!im;if(im)g.src=`img/tuto/${im}.webp`;$('#tutic').classList.toggle('sm',!!im)}}$('#tutt').textContent=t;$('#tutp').textContent=p;$('#tutn').textContent=`${TU.i+1} de ${TUT.length}`;
   $('#tutprev').disabled=TU.i===0;$('#tutnext').textContent=TU.i===TUT.length-1?'✓':'▶';TU.t0=performance.now();
   if(!RM())$('.tut-card').animate([{opacity:.4,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'});tick()}
 function tutOpen(){$('#tut').hidden=false;tutGo(0);clearInterval(TU.T);TU.T=setInterval(()=>{const f=(performance.now()-TU.t0)/TU.D;$('#tutbar').style.transform=`scaleX(${((TU.i+Math.min(1,f))/TUT.length).toFixed(3)})`;

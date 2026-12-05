@@ -524,6 +524,11 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
 - **Letra grande** (`fuente/juego/j_big.js`, solo en la tele): opción en Ajustes (`CFG.big`, clase `body.bigtxt`, estilos al
   final de `juego.css`): pregunta, lo que escriben, tablero, nombres y puntos ~25 % más grandes; con letra grande una
   respuesta muy larga se puede achicar hasta `--k` 0.32 para caber. Prueba: `tbig`.
+- **Tutorial con imágenes** (`app.js`, `TUT`/`tutGo`/`tutFirst`; demo): el «¿Cómo se juega?» de siempre ahora tiene 7 pasos
+  (Únete, Escoge tu equipo, botón, contestar, ✕, comodines, ruleta; 4 s cada uno, por eso dice «30 s») y los 4 primeros
+  llevan una captura del propio juego (`img/tuto/1..4.webp`, `#tutimg`; las demás su emoji). Sale **solo** la primera vez
+  que alguien **nuevo** (sin partidas) llega a escoger equipo (`bt-tuto`); a quien ya jugó no. `pinprueba.py` pone
+  `bt-tuto=1` en todas las pruebas; `ttuto` lo quita. Las capturas son provisionales (se rehacen si cambia el diseño).
 - **Logros de dupla** («desde mítico, con esa misma dupla sus cosas interactúan»): **no se hicieron** (necesitan dibujos
   de cómo interactúan las auras; queda para cuando el dueño diga cómo los quiere).
 

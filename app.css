@@ -1142,3 +1142,7 @@ html.lite .vt-lane,html.lite .vt-hz,html.lite .vt-hz .hr-f{animation:none!import
 .pubh-c p{font-weight:800}
 .pubh-c input{padding:10px;border-radius:10px;border:0;font:16px inherit}
 .pubh-c button{padding:10px;border-radius:12px;border:0;background:#ff2d8a;color:#fff;font:800 15px inherit}
+
+/* tutorial con imágenes (plan grande, dic 2026): capturas del propio juego */
+.tut-img{display:block;width:auto;max-width:100%;height:auto;max-height:30vh;border-radius:16px;box-shadow:0 0 0 2px rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.45)}
+.tut-img[hidden]{display:none}.tut-ic.sm{font-size:30px;margin-top:-4px}
