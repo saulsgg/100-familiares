@@ -339,6 +339,10 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
   hasta que esté la Polilla, y entonces se le cambia.
 
 **Orden de trabajo** (✅ hecho · 🧪 en la rama, demo esperando aprobación · ⏳ a medias · ❌ falló):
+**Estado al terminar la noche (6 dic 2026)**: 🧪 todo lo de los puntos 1 a 8 y 10 está hecho como demo en la rama de trabajo
+(nada en `main`, todo es visual o cambia el juego y espera su visto bueno; capturas en `fuente/rediseno/noche/`). Falta:
+punto 9 (conductor animado: espera su imagen de referencia), logros de dupla y de la clasificatoria (proponer cuáles),
+balancear el botón con datos reales (ya se juntan: ver «¿El botón es parejo?») y oír «Las Mañanitas».
 1. **Demos primero (rápidas)**:
    - Voz del conductor: voz original y gratis (TTS libre), estilo conductor de concursos, animada y natural, sin imitar a
      nadie real. Frases generadas de antemano (archivos), exactamente a la par del texto en pantalla (se precargan y el
@@ -559,6 +563,10 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
   enciende un paso (rx1-rx3, hasta 3); se ve en tu celular (`#me` con 🔥🔥🔥) y en la tele en la tarjeta de quien contesta
   (`#sayav`, `#sayrx`); se reinicia cada partida (`G.st.p[uid].rx`). Prueba: `tevo`. **Provisional**: la «transformación»
   del nivel 3 hoy es solo luz y color; la de verdad (cada aura con su capa propia) va con el rediseño y su visto bueno.
+- **Conductor animado** (punto 9): **no se empezó**. Es un personaje y la regla de «Ilustraciones nuevas» pide primero
+  una imagen de referencia del dueño (hecha en Gemini, estilo de los animalitos). Cuando la mande: calcarla con el método
+  de `fuente/kaiju/LEEME.txt`, hacer 4 o 5 caras (contento, sorprendido, suspenso, triste, festejando) y que la voz
+  (`j_voz.js`) le cambie la cara con cada frase.
 - **Logros de dupla** («desde mítico, con esa misma dupla sus cosas interactúan»): **no se hicieron** (necesitan dibujos
   de cómo interactúan las auras; queda para cuando el dueño diga cómo los quiere).
 
