@@ -35,7 +35,7 @@ async def main():
         d=await A.evaluate('(()=>{const g=document.querySelector("#tutimg");return{h:g.hidden,src:g.getAttribute("src"),n:document.querySelector("#tutn").textContent}})()')
         ok(not d['h'] and d['src'].endswith('img/tuto/1.webp') and d['n']=='1 de 7',f'el primer paso trae su imagen ({d})')
         await until(A,'document.querySelector("#tutimg").complete&&document.querySelector("#tutimg").naturalWidth>0',4000);ok(True,'la imagen sí carga')
-        if FOTOS:await A.screenshot(path=os.path.join(OUT,'tuto_cel.png'))
+        if FOTOS:await A.wait_for_timeout(500);await A.screenshot(path=os.path.join(OUT,'tuto_cel.png'))
         im=[]
         for i in range(7):
             im.append(await A.evaluate('document.querySelector("#tutimg").hidden?"":document.querySelector("#tutimg").getAttribute("src").split("/").pop()'))
