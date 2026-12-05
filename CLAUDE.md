@@ -515,6 +515,12 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
   les sopla una respuesta) y 🙋 Comodín del público (todos escriben y les sale lo más repetido, juntando las que dicen lo
   mismo sin artículos ni plural: `pubKey`). El reloj se pausa hasta 12 s y la ayuda le llega a quien contesta como pista
   (`hint`). Prueba: `tpub`.
+- **¿El botón es parejo?** (`fuente/juego/j_bzst.js`): aquí no hay partidas reales para revisarlo, así que cada pantalla
+  guarda sus últimos 300 botones con 2 toques o más (`j-bzst`: quién tocó desde la pantalla y quién desde un celular, con
+  su tiempo) y el registro de red de la sala (tocar el estado de conexión) enseña el resumen: cuántas veces ganó la
+  pantalla contra las que le «tocaban» si todos fueran igual de rápidos y el tiempo típico de cada lado. Con 30 o más dice
+  si conviene subir o bajar `BZ_TACTIL` (gana de más si es 1.5 veces lo esperado). **Pendiente**: pedirle al dueño que
+  después de unas partidas le tome foto a ese resumen para ajustar. Prueba: `tbzst`.
 - **Logros de dupla** («desde mítico, con esa misma dupla sus cosas interactúan»): **no se hicieron** (necesitan dibujos
   de cómo interactúan las auras; queda para cuando el dueño diga cómo los quiere).
 

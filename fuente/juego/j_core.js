@@ -213,6 +213,6 @@ function sdMiss(){if(R.phase==='steal'){if(R.sdA!=null)T(1300,()=>award(R.ctl,'�
 
 /* tocar el estado de la sala cuando dice «Reconectando»: reconecta ya, probando otro servidor */
 $('#lobstat').addEventListener('click',()=>{let d=$('#netlog');if(d){d.remove();return}if(!NH.net)return;d=document.createElement('div');d.id='netlog';d.className='j-netlog';
-  const draw=()=>{d.innerHTML=`<b>Conexión de esta pantalla</b> <small>${esc(APPV)} · ${esc(window.__navVer?__navVer():'')}</small><pre>${esc(NH.net.log.join('\n')||'—')}</pre><div><button type="button" class="l2-b" data-nl="re">🔄 Reconectar con otro servidor</button><button type="button" class="l2-b" data-nl="x">Cerrar</button></div>`};draw();
+  const draw=()=>{d.innerHTML=`<b>Conexión de esta pantalla</b> <small>${esc(APPV)} · ${esc(window.__navVer?__navVer():'')}</small><p class="j-bzf">${esc(bzFairTxt())}</p><pre>${esc(NH.net.log.join('\n')||'—')}</pre><div><button type="button" class="l2-b" data-nl="re">🔄 Reconectar con otro servidor</button><button type="button" class="l2-b" data-nl="x">Cerrar</button></div>`};draw();
   d.addEventListener('click',e=>{const b=e.target.closest('[data-nl]');if(!b)return;if(b.dataset.nl==='re'){NH.net.switchTo(NH.net.bi+1);toast('Reconectando con otro servidor…');later(400,draw)}else d.remove()});
   document.body.appendChild(d);const t=setInterval(()=>{if(!d.isConnected)clearInterval(t);else draw()},2000)});
