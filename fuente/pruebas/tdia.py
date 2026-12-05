@@ -20,7 +20,7 @@ async def main():
         b=await p.chromium.launch(**CHROME,args=['--no-sandbox'])
         errs=[]
         c=await b.new_context(viewport={'width':390,'height':844},has_touch=True)
-        await c.add_init_script("localStorage.setItem('ev-test','navidad');localStorage.setItem('news-seen',JSON.stringify('botones-v99'));sessionStorage.setItem('spl','1')")
+        await c.add_init_script("localStorage.setItem('ev-test','navidad');localStorage.removeItem('bt-bdno');localStorage.setItem('news-seen',JSON.stringify('botones-v99'));sessionStorage.setItem('spl','1')")
         q=await c.new_page();q.on('pageerror',lambda e:errs.append(str(e)))
         await q.goto('http://127.0.0.1:8790/index.html');await until(q,'window.__dia&&window.__bt',10000);await q.wait_for_timeout(1500)
         d=await q.evaluate('({dia:!document.querySelector("#hidia").hidden,ev:!document.querySelector("#hiev").hidden,evt:document.querySelector("#hievt").textContent,deco:document.documentElement.dataset.ev})')

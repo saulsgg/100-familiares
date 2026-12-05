@@ -48,6 +48,9 @@ async def prep(ctx):
     # la presentación de equipos y el final animado (v76) tardan unos 30 s: se apagan en las pruebas que no son de eso
     # (las de eso ponen localStorage j-e2 = 1)
     await ctx.add_init_script("try{if(localStorage.getItem('j-e2')===null)localStorage.setItem('j-e2','0')}catch(e){}")
+    # (plan grande, dic 2026) la tarjetita del cumpleaños y los eventos de temporada (decoración, piñata, regalos) también
+    # se apagan; tdia y tev los prenden (quitan bt-bdno / ponen ev-test=navidad)
+    await ctx.add_init_script("try{if(localStorage.getItem('bt-bdno')===null)localStorage.setItem('bt-bdno','1');if(localStorage.getItem('ev-test')===null)localStorage.setItem('ev-test','off')}catch(e){}")
     return ctx
 
 

@@ -919,13 +919,13 @@ function unlHide(){const box=$('#unl');if(box.hidden)return;clearTimeout(box._t)
 $('#unl').addEventListener('click',unlHide);
 /* ===== hoja "Mi perfil" ===== */
 function profOpen(tab){profDraw();ptabSet(tab==='v'||tab==='l'?tab:'p');$('#prof').hidden=false;if(!RM())$('.prof-in').animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1)'})}
-let VCAT='',VLK=false,VOWN={},LGF='near';
+let VCAT='',VLK=false,VOWN={},VNEW={},LGF='near';
 function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=!PF.cre;if(PF.cre)creRes()}}const c=PF.c,got=Object.keys(PF.ach).filter(k=>LGM[k]),rm=pfRmax();
   $('#profav').innerHTML=avSVG(myAvF());$('#profav').className='prof-av'+auraCls(PF.eq.a);$('#proft').textContent=PF.nm||'Tú';$('#nmchg').textContent=PF.nm?`✏️ Cambiar mi nombre · ${NMPRICE} 🪙`:'✏️ Ponerme nombre (gratis)';$('#proftt').textContent=PF.eq.t?'«'+lgTitle(PF.eq.t)+'»':'Sin título';$('#proftt').className=PF.eq.t?titCls(PF.eq.t).trim():'';
   const st=[['🎮','Partidas',c.games||0],['🏆','Ganadas',c.wins||0],['🔔','Botones ganados',c.bz||0],['🎯','Atinadas',c.hits||0],['⭐','La #1',c.ones||0],['🕵️','Robos',c.steals||0],['⚡','Mejor tiempo',PF.best!=null?(PF.best/1000).toFixed(2)+' s':'—'],['🔥','Racha',(c.streak||0)+' (máx. '+(c.streakMax||0)+')']];
   $('#profst').innerHTML=st.map(([i,n,v])=>`<div><span>${i}</span><b>${esc(String(v))}</b><small>${n}</small></div>`).join('');
   const OWN={},CUR={},LK={},txt=h=>String(h).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-  const chip=(g,v,lab,on,col)=>{if(v!==''&&v!==-1&&v!=='-1')(OWN[g]=OWN[g]||[]).push(String(v));if(on)CUR[g]=lab;return `<button type="button" class="prof-chip${on?' on':''}" data-g="${g}" data-v="${esc(String(v))}" aria-pressed="${on}"${col?` style="--rc:${col}"`:''}>${lab}</button>`};
+  const chip=(g,v,lab,on,col)=>{if(v!==''&&v!==-1&&v!=='-1')(OWN[g]=OWN[g]||[]).push(String(v));if(on)CUR[g]=lab;return `<button type="button" class="prof-chip${on?' on':''}${VNEW[g]&&VNEW[g].includes(String(v))?' nw':''}" data-g="${g}" data-v="${esc(String(v))}" aria-pressed="${on}"${col?` style="--rc:${col}"`:''}>${lab}</button>`};
   const mine=k=>SHOP.filter(x=>x.k===k&&own(k,x.id)).sort((a,b)=>b.r-a.r),sc=x=>RAR[x.r].c,camp=Object.values(PF.tp).includes(1);
   const tit=chip('t','','Ninguno',!PF.eq.t)+(PF.cre?chip('t','tp_creador','🕰️ Atemporal',PF.eq.t==='tp_creador','#ffd23f'):'')+(camp?chip('t','tp_campeon','👑 Campeón de temporada',PF.eq.t==='tp_campeon','#ffd23f'):'')+mine('ti').map(x=>chip('t',x.id,'🛒 '+esc(x.n),PF.eq.t===x.id,sc(x))).join('')+got.sort((a,b)=>lgKept(PF,b)-lgKept(PF,a)).map(k=>chip('t',k,esc(LGM[k].n),PF.eq.t===k,RAR[lgKept(PF,k)].c)).join('');
   const lgc=(g,pre)=>got.filter(k=>lgKept(PF,k)>=4&&LGAU[k]).sort((a,b)=>lgKept(PF,b)-lgKept(PF,a)).map(k=>chip(g,pre+k,`${LGAU[k].e} ${esc(LGM[k].n)}`,PF.eq[g]===pre+k,RAR[lgKept(PF,k)].c)).join('');
@@ -935,9 +935,9 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
   const org=g=>{const t=cosOrigin(g,PF.eq[g],PF);return t?`<p class="prof-org">${esc(t)}</p>`:''};
   const pv=(k,id)=>{try{const s=k==='sk'?avJoin(P.av,id):k==='ac'?avJoin(P.av,'',id):k==='fo'?avJoin(P.av,'','',id):'';return s?`<i class="pv">${avSVG(s)}</i>`:''}catch(e){return''}};
   /* lo que te falta sale con candado y dice de dónde sale (tocarlo lo explica) */
-  const lk=(g,lab,why,prev)=>{(LK[g]=LK[g]||[]).push({w:String(why||''),h:`<button type="button" class="prof-chip lk vc-lr" data-lk="${esc(why||'')}">${prev||''}<span><b>🔒 ${lab}</b><small>${esc(why||'Todavía no lo tienes')}</small></span></button>`});return''};
+  const lk=(g,lab,why,prev,id)=>{(LK[g]=LK[g]||[]).push({w:String(why||''),h:`<button type="button" class="prof-chip lk vc-lr" data-lk="${esc(why||'')}"${id!=null?` data-pg="${g}" data-pv="${esc(String(id))}"`:''}>${prev||''}<span><b>🔒 ${lab}</b><small>${esc(why||'Todavía no lo tienes')}</small></span></button>`});return''};
   const nmx=x=>esc(x.n.replace(/^(Piel|Fondo|Burbuja|Celebración:?|Entrada:?|Aura) (de )?/i,'').replace(/^./,c=>c.toUpperCase()));
-  const lockShop=(k,g,T)=>SHOP.filter(x=>x.k===k&&!own(k,x.id)&&(!x.ns||x.tp||x.lg)).sort((a,b)=>a.r-b.r).map(x=>lk(g,(k==='au'?`<i class="prof-dot${auraCls(x.id)}"></i>`:'')+nmx(x),cosOrigin(g,x.id,PF),T?pv(k,x.id):'')).join('');
+  const lockShop=(k,g,T)=>SHOP.filter(x=>x.k===k&&!own(k,x.id)&&(!x.ns||x.tp||x.lg)).sort((a,b)=>a.r-b.r).map(x=>lk(g,(k==='au'?`<i class="prof-dot${auraCls(x.id)}"></i>`:'')+nmx(x),cosOrigin(g,x.id,PF),T?pv(k,x.id):'',x.id)).join('');
   const tpNote=k=>{const L=SHOP.filter(x=>x.k===k&&x.tp&&!own(k,x.id));return L.map(x=>`<p class="prof-org lkn">🔒 ${esc(x.n)}: ${esc(tpTxt(x.k+':'+x.id))}.</p>`).join('')};
   const lkG=L=>[['🏅','🏅 De logros'],['🛒','🛒 De la tienda (cambia cada día)'],['👑','👑 De temporada y especiales'],['','🎁 Otros']].map(([e,h])=>{const I=L.filter(x=>e?x.w.startsWith(e):!/^(🏅|🛒|👑)/.test(x.w));return I.length?`<h5>${h}</h5>`+I.map(x=>x.h).join(''):''}).join('');
   const box=(cat,lab,T,inner,after)=>{const L=LK[cat]||[],n=(OWN[cat]||[]).length,o=VLK&&VCAT===cat;
@@ -948,12 +948,12 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
   /* animalitos: los que puedes usar y, con candado, los de la tienda y los de logros (los secretos siguen escondidos) */
   const avOk=a=>a.lg?!!PF.ach[a.lg]:a.shop?own('av',a.id):true,avs=AVS3.filter(a=>!a.secret||avSecretOn()||P.av===a.id||(a.lg&&PF.ach[a.lg]));
   const avWhy=a=>a.lg&&LGM[a.lg]?`🏅 Animalito del logro «${LGM[a.lg].n}» (${RAR[lgR(a.lg)].n}): ${LGM[a.lg].d}`:cosOrigin('av',a.id,PF);
-  const ani=avs.filter(avOk).map(a=>chip('av',a.id,`<i class="pv">${avSVG(a.id)}</i>${esc(a.n)}`,P.av===a.id)).join('')+avs.filter(a=>!avOk(a)).map(a=>lk('av',esc(a.n),avWhy(a),`<i class="pv">${avSVG(a.id)}</i>`)).join('');
+  const ani=avs.filter(avOk).map(a=>chip('av',a.id,`<i class="pv">${avSVG(a.id)}</i>${esc(a.n)}`,P.av===a.id)).join('')+avs.filter(a=>!avOk(a)).map(a=>lk('av',esc(a.n),avWhy(a),`<i class="pv">${avSVG(a.id)}</i>`,a.id)).join('');
   const orgAv=(a=>{const t=a&&(a.lg||a.shop)?avWhy(a):'';return t?`<p class="prof-org">${esc(t)}</p>`:''})(AVM[P.av]);
-  const titLk=(camp?'':lk('t','👑 Campeón de temporada',cosOrigin('t','tp_campeon',PF)))+SHOP.filter(x=>x.k==='ti'&&!own('ti',x.id)&&!x.ns).sort((a,b)=>a.r-b.r).map(x=>lk('t','🛒 '+esc(x.n),cosOrigin('t',x.id,PF))).join('');
-  const aurLk=lockShop('au','a',false)+RAR.map((R0,i)=>pfHasR(i)?'':lk('a',`<i class="prof-dot${auraCls(i)}"></i>${R0.n}`,cosOrigin('a',i,PF))).join('');
-  const horLk=HORSES.map(h=>(h.lg?PF.ach[h.lg]:h.r<0||pfHasR(h.r))?'':lk('h',esc(h.n),cosOrigin('h',h.id,PF))).join('')+lockShop('hz','h',false);
-  const wriLk=WRITES.map(w=>w.r<0||pfHasR(w.r)?'':lk('w',esc(w.n),cosOrigin('w',w.id,PF))).join('')+lockShop('wr','w',false);
+  const titLk=(camp?'':lk('t','👑 Campeón de temporada',cosOrigin('t','tp_campeon',PF),'','tp_campeon'))+SHOP.filter(x=>x.k==='ti'&&!own('ti',x.id)&&!x.ns).sort((a,b)=>a.r-b.r).map(x=>lk('t','🛒 '+esc(x.n),cosOrigin('t',x.id,PF),'',x.id)).join('');
+  const aurLk=lockShop('au','a',false)+RAR.map((R0,i)=>pfHasR(i)?'':lk('a',`<i class="prof-dot${auraCls(i)}"></i>${R0.n}`,cosOrigin('a',i,PF),'',i)).join('');
+  const horLk=HORSES.map(h=>(h.lg?PF.ach[h.lg]:h.r<0||pfHasR(h.r))?'':lk('h',esc(h.n),cosOrigin('h',h.id,PF),'',h.id)).join('')+lockShop('hz','h',false);
+  const wriLk=WRITES.map(w=>w.r<0||pfHasR(w.r)?'':lk('w',esc(w.n),cosOrigin('w',w.id,PF),'',w.id)).join('')+lockShop('wr','w',false);
   $('#profeq').innerHTML=box('av','Animalito',1,ani,orgAv)+
     box('t','Título',0,tit+titLk,org('t')+'<em>🏅 Cada logro que sacas te da su título</em>')+
     box('a','Aura',0,aur+aurLk,org('a')+tpNote('au')+'<em>🏅 Los logros legendarios o mejores traen su propia aura</em>')+
@@ -979,7 +979,7 @@ function vSlots(OWN,CUR){const sl=$('#vslots');if(!sl)return;const seen=vSeen(OW
       return `<button type="button" class="vsl wide" data-vcat="pw">${nw?`<span class="vsl-nw">+${nw}</span>`:''}<i class="vsl-ic">⚡</i><span><b>Poder</b><small>${n?esc(PWM.filter(m=>pw[m.k]).map(m=>PWRM[pw[m.k]].e+' '+m.n).join(' · ')):'Efectos en la tele para momentos raros'}</small></span></button>`})()+`</div>`+(any?'<p class="vsl-tip">💡 El número rosa dice cuántas cosas nuevas tienes en esa casilla.</p>':'');
   sl.hidden=!!VCAT}
 const txtOf=h=>String(h||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-function vOpen(g){VCAT=g;VLK=false;if(g==='pw'){const s=LS.get('bt-vseen',{})||{};s.pw=PWR.filter(x=>own('pw',x.id)).map(x=>x.id);LS.set('bt-vseen',s)}if(g&&VOWN[g]){const s=LS.get('bt-vseen',{})||{};s[g]=VOWN[g].slice();LS.set('bt-vseen',s)}profDraw();
+function vOpen(g){VCAT=g;VLK=false;if(g==='pw'){const s=LS.get('bt-vseen',{})||{};s.pw=PWR.filter(x=>own('pw',x.id)).map(x=>x.id);LS.set('bt-vseen',s)}if(g&&VOWN[g]){const s=LS.get('bt-vseen',{})||{};VNEW[g]=VOWN[g].filter(v=>!(s[g]||[]).includes(v));s[g]=VOWN[g].slice();LS.set('bt-vseen',s)}profDraw();
   const pi=$('#prof .prof-in');if(pi)pi.scrollTop=0}
 /* ===================== MI TARJETA (v75): 2 datos para la presentación de los equipos =====================
    Gratis, por logro o de tienda (se compran aquí mismo con dos toques). Un tercer dato cambia al más viejo. */
@@ -1000,7 +1000,7 @@ function pwDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-c
       return `<section class="pw-m"><h5>${m.e} ${esc(m.n)}</h5><small class="pw-d">${esc(m.d)}</small><div class="md-ops">`+
         `<button type="button" class="md-op pw-op${cur?'':' on'}" data-pw="${m.k}" data-pv="" aria-pressed="${!cur}"><span class="e">∅</span><span class="t">Ninguno</span></button>`+
         mine.map(x=>{const on=!!cur&&cur.id===x.id;return `<button type="button" class="md-op pw-op${on?' on':''}" data-pw="${m.k}" data-pv="${x.id}" aria-pressed="${on}" style="--rc:${col(x)}"><span class="e">${x.e}</span><span class="t">${esc(x.n)}<small>${esc(RAR[x.r].n)}</small></span></button>`}).join('')+
-        lk.map(x=>`<button type="button" class="md-op lock pw-lk" data-pwlk="${esc(why(x))}"><span class="e">🔒</span><span class="t">${esc(x.n)}<small>${esc(why(x))}</small></span></button>`).join('')+`</div>`+
+        lk.map(x=>`<button type="button" class="md-op lock pw-lk" data-pwlk="${esc(why(x))}" data-pwid="${x.id}"><span class="e">🔒</span><span class="t">${esc(x.n)}<small>${esc(why(x))}</small></span></button>`).join('')+`</div>`+
         (cur?`<p class="prof-org">${cur.e} ${esc(cur.n)}: ${esc(cur.d)}. ${esc(why(cur))}.</p>`:'')+(L.length?'':`<p class="pw-none">Todavía no hay poderes para este momento: saldrán con los próximos sets.</p>`)+`</section>`}).join('')}
 function pwTap(b){const m=b.dataset.pw,v=b.dataset.pv||'';if(!PWMM[m])return;if(v&&(!PWRM[v]||!own('pw',v)))return;PF.eq.pw=Object.assign({},PF.eq.pw||{});if(v)PF.eq.pw[m]=v;else delete PF.eq.pw[m];
   PF.eq=eqClean(PF.eq);pfSave();profDraw();tick();if(MODE==='play')meSend()}
@@ -1037,7 +1037,7 @@ $('#ptab-v').addEventListener('click',e=>{const s=e.target.closest('[data-vcat]'
   if(e.target.closest('[data-vmore]')){ac();VLK=!VLK;profDraw();return}
   const m=e.target.closest('[data-md]');if(m){ac();mdTap(m);return}
   const pw=e.target.closest('[data-pw]');if(pw){ac();pwTap(pw);return}
-  const pl=e.target.closest('[data-pwlk]');if(pl){toast(pl.dataset.pwlk||'Todavía no lo tienes');vib(20)}});
+  const pl=e.target.closest('[data-pwlk]');if(pl&&pl.dataset.pwid&&window.__vtry){window.__vtry('pw',pl.dataset.pwid,pl.dataset.pwlk);return}if(pl){toast(pl.dataset.pwlk||'Todavía no lo tienes');vib(20)}});
 $('#proflg').addEventListener('click',e=>{if(e.target.closest('summary'))return;const r=e.target.closest('.prof-lg[data-lg]');if(r){r.classList.toggle('op');tick()}});
 /* pasos de un acertijo: ✔ los hechos, la pista del que sigue y los demás escondidos */
 function lgPasos(l,n){return `<ol class="prof-pasos">${l.pasos.map((x,i)=>i<n?`<li class="ok">✔ ${esc(x.n)}</li>`:i===n?`<li class="go"><b>Paso ${i+1}: ${esc(x.n)}</b><small>💡 ${esc(x.p)}</small></li>`:`<li class="no">Paso ${i+1}: ???</li>`).join('')}</ol>`}
@@ -1046,7 +1046,7 @@ function helStep(n){if((PF.c.helios||0)!==n-1)return;PF.c.helios=n;if(n<3)toast(
 window.avLgOk=id=>!!PF.ach[id];
 /* lo que te da un logro (para que cada cosa diga de dónde sale) */
 function lgGives(l,r){const g=['título «'+l.n+'»'];if(l.pr)g.push(l.pr);if(r>=4&&LGAU[l.id])g.push('aura, letras y burbuja propias '+LGAU[l.id].e);g.push('aura '+RAR[r].n.toLowerCase()+' (con tu primer logro '+RAR[r].n.toLowerCase()+')');const hz=HORSES.find(h=>h.r===r),wr=WRITES.find(w=>w.r===r);if(hz)g.push(hz.n.toLowerCase());if(wr)g.push(wr.n.toLowerCase());return 'Da: '+g.join(' · ')+' · +'+COIN.ach[r]+' 🪙'}
-$('#profeq').addEventListener('click',e=>{const wp=e.target.closest('.prof-wrp');if(wp&&!RM()){wrIn(wp,PF.eq.w);return}const b=e.target.closest('.prof-chip');if(!b)return;if(b.classList.contains('lk')){toast(b.dataset.lk||'Todavía no lo tienes');vib(20);if(!RM())b.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:240});return}const g=b.dataset.g,v=b.dataset.v;if(g==='av'){myAvSet(v);tick();return}if(g==='a')PF.eq.a=/^-?\d+$/.test(v)?+v:v;else PF.eq[g]=v;PF.eq=eqClean(PF.eq);pfSave();profDraw();if(g==='w'&&PF.eq.w&&!RM())wrIn($('#profeq .prof-wrp'),PF.eq.w);tick();try{drawMe()}catch(er){}if(MODE==='play')meSend()});
+$('#profeq').addEventListener('click',e=>{const wp=e.target.closest('.prof-wrp');if(wp&&!RM()){wrIn(wp,PF.eq.w);return}const b=e.target.closest('.prof-chip');if(!b)return;if(b.classList.contains('lk')){if(b.dataset.pg&&window.__vtry){window.__vtry(b.dataset.pg,b.dataset.pv,b.dataset.lk);return}toast(b.dataset.lk||'Todavía no lo tienes');vib(20);if(!RM())b.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:240});return}const g=b.dataset.g,v=b.dataset.v;if(g==='av'){myAvSet(v);tick();return}if(g==='a')PF.eq.a=/^-?\d+$/.test(v)?+v:v;else PF.eq[g]=v;PF.eq=eqClean(PF.eq);pfSave();profDraw();if(g==='w'&&PF.eq.w&&!RM())wrIn($('#profeq .prof-wrp'),PF.eq.w);tick();try{drawMe()}catch(er){}if(MODE==='play')meSend()});
 $('#profav').addEventListener('click',()=>{ac();loadSounds();myAvSheet()});
 $('#profx').addEventListener('click',()=>{$('#prof').hidden=true});
 document.addEventListener('click',e=>{const pb=e.target.closest('[data-prof]');if(pb){ac();loadSounds();$('#shop').hidden=true;profOpen(pb.dataset.prof)}if(e.target.closest('[data-shop]')){ac();loadSounds();shopOpen()}});
@@ -1448,5 +1448,5 @@ $('#scanb').addEventListener('click',()=>{ac();scanOpen()});$('#scanx').addEvent
 if(!$('#v-home').hidden)document.body.dataset.v='home';
 navSync();codeDraw();if(HTAB==='inicio')later(0,()=>{hiDraw();bulbsFit()});
 window.__resc={nubeAuto,creRes,esIncognito,regalos,get PSY(){return PSY}};
-window.__bt={H,P,WP,UPD,updCheck,AD,meSend,hello,PF,LS,pfSave,coinAdd,coinDraw,toast,accPost,own,colCheck,profOpen,shopOpen,profDraw,UNQ,unlNext,psend,myAvF};
+window.__bt={H,P,WP,UPD,updCheck,AD,meSend,hello,PF,LS,pfSave,coinAdd,coinDraw,toast,accPost,own,colCheck,profOpen,shopOpen,profDraw,UNQ,unlNext,psend,myAvF,shopPrev,wrPrev,myAvSet,drawMe,RM,get VOWN(){return VOWN},get VCAT(){return VCAT}};
 }
