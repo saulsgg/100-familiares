@@ -323,7 +323,88 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      5. Paso 6: revisión final (todas las pruebas, teles viejas, modo ligero) y publicar.
 5. Conexión: si alguien sigue viendo mucho ping, revisar con el registro de red de la sala (tocar el estado de conexión).
 
-## PLAN NUEVO (dic 2026) — ESTE ES EL ORDEN QUE MANDA
+## PLAN GRANDE (5 dic 2026, noche) — ESTE ES EL QUE MANDA AHORA
+Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (antes del reinicio semanal del límite).
+**Reglas de esta tanda** (además de las de siempre):
+- No esperar al dueño: las decisiones chicas se toman y se anotan aquí («Decisiones de la noche», abajo).
+- Si algo falla: máximo 3 intentos; si no sale, se anota en «Lo que falló» y se sigue con lo siguiente.
+- Guardar (commit y push) en la rama de trabajo al terminar cada parte.
+- **Publicar en `main`**: solo arreglos técnicos que pasen la ronda completa de pruebas. **Todo lo visual nuevo se queda
+  en la rama** con su demo rápida (20 a 30 min máx., sin pulir) para que el dueño lo apruebe.
+- Todo con versión simple para teles viejas (Chrome 79) y modo ligero / celulares lentos.
+- Nada con derechos de autor: ni voz de un conductor real, ni música del programa real, ni personajes con dueño.
+- Al regresar el dueño: resumen corto (qué se terminó, qué se publicó, qué demos esperan su aprobación con capturas o
+  video, y qué falló). Las demos de la noche van en `fuente/rediseno/noche/` (capturas y videos).
+- Pendiente, no tocar: Dragón del trueno y Polilla de luz siguen en pausa. **minimini.exe conserva su premio viejo**
+  hasta que esté la Polilla, y entonces se le cambia.
+
+**Orden de trabajo** (✅ hecho · 🧪 en la rama, demo esperando aprobación · ⏳ a medias · ❌ falló):
+1. **Demos primero (rápidas)**:
+   - Voz del conductor: voz original y gratis (TTS libre), estilo conductor de concursos, animada y natural, sin imitar a
+     nadie real. Frases generadas de antemano (archivos), exactamente a la par del texto en pantalla (se precargan y el
+     texto sale cuando empieza el audio). No lee nombres de jugadores ni de equipos. Demo con «¡Encuestamos a 100
+     personas!», «¡Y la gente dijo…!», «¡Robo!», «¡Ronda Relámpago!», «¡Ganaron!» y una pregunta con respuestas de ejemplo.
+   - Música de fondo y cortinilla original de «¡100 Familiares Dijeron!».
+   - Decoración navideña.
+   - Imagen para presumir al final de la partida (el mejor momento, lista para WhatsApp).
+2. **Eventos de temporada** (prioridad por la fecha):
+   - En fechas especiales, al crear la partida se escoge Normal o Especial (preguntas temáticas). Durante el evento se
+     decora todo: sala, tablero, vestidor y celular.
+   - Fechas chicas: regalos por entrar cada día.
+   - Fechas grandes: misiones de evento, racha del evento y una **ficha de evento** única muy rara (cae al terminar una
+     partida, en la pregunta del día o en las misiones del evento; probabilidad calculada para que, jugando unas
+     partidas al día todo el evento, sea posible pero de panzazo). La ficha da el artículo exclusivo del evento (solo se
+     consigue así).
+   - Easter egg en cada evento grande: se avisa que existe (sin los pasos) y da monedas según su dificultad.
+   - **Navidad a Reyes**: 24 dic – 6 ene, preguntas de posadas, Navidad y Año Nuevo.
+3. **Razones para volver**: misiones diarias y semanales (monedas) · pase de temporada gratis con niveles y premios ·
+   pregunta del día en el celular (encuesta diaria; ves qué contestó tu grupo; las respuestas sirven para crear preguntas
+   como el modo encuesta; da monedas) · racha diaria de la pregunta del día (buen premio cada 7 días) · **estampas
+   rehechas**: ya no se compran; caen en misiones, racha, pregunta del día y con poca probabilidad al terminar partida;
+   repetidas → monedas; álbum en el perfil con avance; completar colección da premio · notificaciones inteligentes (solo a
+   quien entró en los últimos 2 días, máx. 1 al día, nunca de noche; tienda nueva, cumpleaños, misión al 80 %) ·
+   cumpleaños (tarjetita al abrir el vestidor; guarda solo día y mes; ese día marco especial, mañanitas libres de
+   derechos en la sala y monedas).
+4. **Vestidor**: probador en vivo (todo, aunque esté bloqueado, en su contexto: caballo en carrilito con estela, aura en
+   tu animalito, letras en una ficha, burbuja con mensaje, título bajo tu nombre, fondo, entrada en una mini fila,
+   poderes como mini demo; si está bloqueado, «Cómo conseguirlo») · «Así me ven los demás» (fila, tablero, chat y carrera)
+   · conjuntos (hasta 3 con nombre) · «Sorpréndeme», puntito de «Nuevo» y comparar puesto vs. nuevo · versión simple en
+   celulares lentos.
+5. **En grupo**: reacciones mejoradas (más grandes y animadas, combo si 3 mandan la misma, con el estilo de su burbuja o
+   aura, anti-spam) · apuestas antes de la partida (equipo ganador o MVP; máx. 20 % de tus monedas) · torneo (desde el
+   panel del dueño con código; 3 a 5 partidas, tabla en vivo, ceremonia, título y marco «Campeón del torneo» con fecha,
+   monedas e historial) · escudo por dupla (nombre y escudo la primera vez; si no, uno generado) · química de equipo
+   (presentación: «Juntos: 8 ganadas, 3 perdidas»; perfil: «Tu mejor compañero») · logros de dupla (desde mítico, con esa
+   misma dupla sus cosas interactúan) · rivalidades («¡Rivales!» en la presentación) · revancha rápida (mismos o nuevos
+   equipos) · resumen de la semana (botón en la sala) · historial de partidas.
+6. **Partidas**: pregunta de oro (máx. 1 por partida, más probable si un equipo va perdiendo por mucho; puede remontar
+   sin garantizarlo; el conductor la anuncia con suspenso) · **comodines** (opción en Ajustes; 10; a cada equipo le
+   salen 3, escoge 2, uno por partida cada uno): pasar al compañero (+5 s), cambio de pregunta (antes de destapar),
+   robo doble (solo ×1), +5 s (solo Relámpago), candado (si les roban, el rival se lleva la mitad; antes del 2.° ✕),
+   tomar el turno (aunque pierdas el botón, no en Relámpago; si pierden la ronda el rival se lleva 50 % extra), reloj
+   rápido (rival −5 s en su siguiente respuesta), espejo (devuelve el comodín), seguro (si pierden por 3 ✕ conservan
+   20 % sin multiplicador, máx. 40), doble respuesta · **modo público** (Ajustes): los que no juegan votan, apuestan y
+   ganan monedas; 2 comodines más: Señalar y Comodín del público · **botón**: revisar con datos reales si el anfitrión
+   tiene ventaja y balancear.
+7. **Clasificatoria** (con comodines): puntos de temporada (atinada, extra por la #1, ganar, MVP; robo = bono fijo; tope
+   por partida) para la tabla del mes y el podio de los kaijus · mínimo de partidas · rangos Bronce, Plata, Oro,
+   Platino, Diamante y «6-7» con divisiones · 5 de colocación, protección al subir, animación de ascenso · individual
+   dentro del equipo · tabla en la sala, logros, cosmético desde Diamante y uno animado para «6-7», rango en la tarjeta
+   de la presentación · premio de rango al final de temporada (insignia o marco) · el modo normal queda tranquilo.
+8. **Cosméticos que evolucionan**: maestría desde legendario (3 niveles con retos de su tema; nivel 2 agrega capa,
+   nivel 3 transforma con colores de energía a escoger; barra en el vestidor; mostrar un nivel más bajo) · racha en la
+   partida (medidor que enciende el aura en 3 pasos; se reinicia cada partida).
+9. **Conductor animado**: mascota original sencilla (estilo animalitos) con expresiones; conduce con la voz cuando el
+   dueño apruebe la demo.
+10. **Otros**: letra grande (opción solo para la tele) · tutorial rápido con imágenes para nuevos.
+
+### Decisiones de la noche
+(se van agregando)
+
+### Lo que falló
+(se va agregando)
+
+## PLAN NUEVO (dic 2026) — orden anterior (ya casi todo hecho)
 Orden general del dueño: **primero todo lo técnico** (errores, mecánicas, sistemas), **después los diseños**
 (animalitos, auras, sets) y **al final los retoques visuales**.
 - **Lo técnico** se publica en cuanto pasa sus pruebas (autor y formato de arriba).
