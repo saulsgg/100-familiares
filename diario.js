@@ -73,10 +73,10 @@ const EST=(()=>{const L=[];COLS.forEach(c=>c.it.forEach(k=>{const x=itemOf(k);if
 /* peso por rareza: lo raro cae menos */
 const EW=[6,4,3,2,1,.5,.3];
 function stDrop(src,force){const pool=EST;if(!pool.length)return null;let t=pool.reduce((a,x)=>a+EW[x.r],0),r=Math.random()*t,x=pool[0];for(const y of pool){r-=EW[y.r];if(r<=0){x=y;break}}
-  const it=itemOf(x.k);if(!it)return null;const dup=!!PF.own[x.k];
-  if(dup){const c=Math.max(20,Math.round(PRICE[it.r]*.25));B.coinAdd(c);cAdd('estd');toast(`🧩 Estampa repetida: ${it.n} → +${c} 🪙`);return{n:it.n+' (repetida)',dup:1}}
+  if(force)x=pool.find(y=>y.k===force)||x;const it=itemOf(x.k);if(!it)return null;const dup=!!PF.own[x.k];
+  if(dup){const c=Math.max(20,Math.round(PRICE[it.r]*.25));B.coinAdd(c);cAdd('estd');toast(`🧩 Estampa repetida: ${it.n} → +${c} 🪙`);return{n:it.n+' (repetida)',dup:1,k:x.k}}
   PF.own[x.k]=1;cAdd('estn');save();try{B.colCheck()}catch(e){}
-  B.UNQ.push({id:'est',r:Math.min(5,it.r+1),ic:'🧩',lab:'¡Estampa nueva!',n:it.n,d:`De la colección «${(COLS.find(c=>c.id===x.c)||{}).n||''}» (${src})`,x:'Ya es tuya: búscala en el vestidor'});B.unlNext();return{n:it.n}}
+  B.UNQ.push({id:'est',r:Math.min(5,it.r+1),ic:'🧩',lab:'¡Estampa nueva!',n:it.n,d:`De la colección «${(COLS.find(c=>c.id===x.c)||{}).n||''}» (${src})`,x:'Ya es tuya: búscala en el vestidor'});B.unlNext();return{n:it.n,k:x.k}}
 function toast(m){try{B.toast(m)}catch(e){}}
 
 /* ===================== EVENTOS ===================== */
@@ -236,6 +236,12 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-dia]');i
   document.addEventListener('click',ev=>{if(ev.target.closest('#prof [data-ptab=v]'))later(400,bdAsk)})}
 {const sh=$('#shop');if(sh)new MutationObserver(()=>{if(!sh.hidden)eggPlace()}).observe(sh,{attributes:true,attributeFilter:['hidden']})}
 
+/* perfil: botón del álbum (cuántas llevas) y, en el panel del creador, lo más contestado de la pregunta del día */
+function palb(){const e=$('#palbn');if(!e)return;const n=EST.filter(x=>PF.own[x.k]).length;e.textContent=`Llevas ${n} de ${EST.length} estampas · caen en misiones, la pregunta del día y al jugar`}
+{const pr=$('#prof');if(pr)new MutationObserver(()=>{if(!pr.hidden){palb();$('#dia').hidden=true}}).observe(pr,{attributes:true,attributeFilter:['hidden']})}
+{const b=$('#cretop');if(b)b.addEventListener('click',async()=>{const t=B.LS.get('cre-t',''),box=$('#cretopl');if(!t){B.toast('Primero pon tu código del creador arriba.');return}
+  box.textContent='Cargando…';const r=await admPost('diatop',{t});if(!r.ok){box.textContent=r.e==='auth'?'Tu llave de creador ya no sirve: vuelve a poner tu código.':'Sin conexión con el servidor.';return}
+  box.innerHTML=r.L.length?r.L.map(d=>`<div class="cre-td"><b>${esc(d.d)} · ${esc(d.q||'')}</b><small>${d.n} contestaron</small><ol>${d.top.map(x=>`<li>${esc(x[0])} <em>${x[1]}</em></li>`).join('')}</ol></div>`).join(''):'<p>Todavía nadie ha contestado.</p>'})}
 /* ===================== ARRANQUE ===================== */
 try{evDecoApply(['.hcard.hc-create','.hmini','#dia .prof-h','#prof .prof-h','#shop .prof-h'])}catch(e){}
 roll();later(800,()=>{evGift();bdayCheck();check();hiDia();notifPrep();eggPlace()});

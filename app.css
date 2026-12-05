@@ -1056,3 +1056,7 @@ details.prof-rg[open]{padding:0 8px 4px}details.prof-rg[open]>summary{padding:10
 .bd-in b{font:800 20px Rubik,system-ui,sans-serif}.bd-in p{font-size:14px;opacity:.85;line-height:1.4}
 .bd-sel{display:flex;gap:8px;margin:10px 0}.bd-sel select{flex:1;font-size:16px;padding:8px;border-radius:10px}
 .bd-b{display:flex;gap:10px;align-items:center;justify-content:space-between}
+
+/* panel del creador: pregunta del día */
+.cre-top{display:block;margin-top:8px}.cre-td{background:var(--card2,#35184a);border-radius:12px;padding:8px 10px;margin:6px 0}
+.cre-td b{display:block;font-size:.9rem}.cre-td small{opacity:.7}.cre-td ol{margin:4px 0 0 18px;padding:0}.cre-td em{color:#ffb627;font-style:normal;margin-left:4px}
