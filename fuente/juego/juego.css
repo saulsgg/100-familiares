@@ -597,3 +597,7 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .j-wkx{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px}
 .j-wkr{display:flex;align-items:center;background:#35184a;border-radius:14px;padding:10px 14px;margin:8px 0}.j-wkr>span{font-size:34px;margin-right:12px}
 .j-wkr small{display:block;opacity:.7;font-size:14px}.j-wkr b{font-size:20px}
+
+/* voz del conductor (demo): el letrero sale justo cuando empieza la frase */
+.vz-cap{position:fixed;left:50%;bottom:3.5%;z-index:260;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:rgba(26,11,36,.92);border:2px solid #ffb627;color:#fff5f8;font-family:'Lilita One','Rubik',sans-serif;font-size:clamp(20px,2.6vw,36px);padding:8px 22px;border-radius:999px;white-space:nowrap;transition:opacity .12s,transform .12s}
+.vz-cap.on{opacity:1;transform:translateX(-50%)}
