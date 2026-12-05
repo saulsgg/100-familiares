@@ -1098,3 +1098,5 @@ details.prof-rg[open]{padding:0 8px 4px}details.prof-rg[open]>summary{padding:10
 .vt-pw{display:flex;align-items:center;background:#1a0b24;border-radius:16px;padding:14px}.vt-pw span{font-size:44px;margin-right:12px}.vt-pw p{margin:0}
 html.lite .vt-lane,html.lite .vt-hz,html.lite .vt-hz .hr-f{animation:none!important}html.lite .vt-hz .hr-f.fs{opacity:1}
 @media (prefers-reduced-motion:reduce){.vt-lane,.vt-hz,.vt-hz .hr-f{animation:none!important}.vt-hz .hr-f.fs{opacity:1}}
+.vt-hl{list-style:none;margin:10px 0 0;padding:0}.vt-hl li{background:#1a0b24;border-radius:12px;padding:8px 12px;margin:6px 0}
+.vt-hl b{display:block;font-size:14px}.vt-hl span{display:block;font-size:13px}.vt-hl small{opacity:.65;font-size:11px}

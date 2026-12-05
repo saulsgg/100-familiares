@@ -74,5 +74,18 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('#vtools [data-
     $('#vsetf').addEventListener('submit',e=>{e.preventDefault();setSave(i);const q=$('#vsetq');if(q)q.remove()})}});
 /* la barra sale con «Lo que traes puesto» (se esconde al abrir una categoría) */
 {const sl=$('#vslots');if(sl){new MutationObserver(tools).observe(sl,{attributes:true,attributeFilter:['hidden'],childList:true})}}
-window.__vest={vtry,seen,surprise,setSave,setUse,tools};
+/* ===== mis partidas y mejor compañero (plan grande, dic 2026): la tele manda «fin» y «chem» ===== */
+const HX=window.__btXh=window.__btXh||{};
+{const f0=HX.fin;HX.fin=m=>{try{const L=Array.isArray(PF.hist)?PF.hist:(PF.hist=[]),t=B.P.team,me=(m.pod||[]).concat(m.hl||[]).find(x=>x&&x.uid===B.P.uid);
+  L.unshift({ts:Date.now(),w:m.w,sc:Array.isArray(m.sc)?m.sc.slice(0,2):[0,0],n:Array.isArray(m.names)?m.names.slice(0,2).map(x=>String(x).slice(0,20)):['',''],t,ev:m.ev?String(m.ev).slice(0,30):'',mvp:me&&me.r?String(me.r).slice(0,10):''});
+  L.length=Math.min(L.length,20);B.pfSave();phist()}catch(e){}if(f0)f0(m)}}
+HX.chem=m=>{if(m&&m.bf&&typeof m.bf==='object'){PF.bf={n:String(m.bf.n||'').slice(0,14),g:+m.bf.g||0,w:+m.bf.w||0};B.pfSave();phist()}};
+function phist(){const e=$('#phistn');if(!e)return;const L=PF.hist||[],bf=PF.bf;e.textContent=(bf&&bf.n?`🤝 Tu mejor compañero: ${bf.n} (${bf.w} ganada${bf.w===1?'':'s'} juntos)`:'Tus últimas partidas y tu mejor compañero')+(L.length?` · ${L.length} partida${L.length===1?'':'s'}`:'')}
+function histShow(){const L=PF.hist||[],bf=PF.bf,d=ts=>new Date(ts).toLocaleDateString('es-MX',{day:'numeric',month:'short'})+' '+new Date(ts).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
+  sheet('vhist',`<h3>📜 Mis partidas</h3>${bf&&bf.n?`<div class="vt-how"><b>🤝 Tu mejor compañero: ${esc(bf.n)}</b><p>Han jugado ${bf.g} partidas juntos y ganado ${bf.w}.</p></div>`:''}`+
+    (L.length?`<ul class="vt-hl">${L.map(h=>{const r=h.w<0?'🤝 Empate':h.w===h.t?'🏆 Ganamos':h.t===0||h.t===1?'😅 Perdimos':'👀 Viste';
+      return `<li><b>${r}</b><span>${esc(h.n[0])} ${h.sc[0]} – ${h.sc[1]} ${esc(h.n[1])}</span><small>${d(h.ts)}${h.mvp?' · ⭐ '+esc(h.mvp):''}${h.ev?' · '+esc(h.ev):''}</small></li>`}).join('')}</ul>`:'<p class="vt-s">Todavía no hay partidas en este celular. ¡Juega una!</p>'))}
+document.addEventListener('click',ev=>{if(ev.target.closest('#phist'))histShow()});
+{const pr=$('#prof');if(pr)new MutationObserver(()=>{if(!pr.hidden)phist()}).observe(pr,{attributes:true,attributeFilter:['hidden']})}
+window.__vest={vtry,seen,surprise,setSave,setUse,tools,histShow};
 })();

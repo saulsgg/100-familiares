@@ -64,11 +64,11 @@ const tempChamp=uid=>{const L=TEMP.past[0];if(!L||!L.top[0]||L.top[0].u!==uid)re
 {const h0=NH.on.hello;NH.on.hello=p=>{h0&&h0(p);try{if(p.local)return;TEMP.past.slice(0,3).forEach(s=>{const i=s.top.findIndex(x=>x.u===p.uid);if(i>=0)pe(p,'temp',{m:s.m,pl:i+1,mn:mesN(s.m),pts:s.top[i].pts})})}catch(e){}}}
 
 /* ===== al terminar la partida se anota en el grupo y se sube ===== */
-function grGame(w){const id=GR.cur;if(!id)return;const o=GD[id].own,mk=mesKey(),now=Date.now(),mm=o.m[mk]||(o.m[mk]={}),pl=[[],[]];
+function grGame(w){const id=GR.cur;if(!id)return;const o=GD[id].own,mk=mesKey(),now=Date.now(),mm=o.m[mk]||(o.m[mk]={}),pl=[[],[]],pu=[[],[]];
   NH.P.forEach(p=>{if(!(p.team===0||p.team===1))return;const u=p.local?p.puid:p.uid;if(!u)return;const s=G.st.p[p.uid]||{},a=mm[u]||(mm[u]=[0,0,0,0]);
-    a[0]++;if(w<0)a[2]++;else if(w===p.team)a[1]++;a[3]+=s.hits||0;grNm(id,u,p);pl[p.team].push(String(p.name||'Jugador').slice(0,14))});
+    a[0]++;if(w<0)a[2]++;else if(w===p.team)a[1]++;a[3]+=s.hits||0;grNm(id,u,p);pl[p.team].push(String(p.name||'Jugador').slice(0,14));pu[p.team].push(u)});
   let mo=null;try{const L=finMoments([]);mo=L.find(x=>x.ic==='⭐')||L[0]||null}catch(e){}
-  o.hs.unshift({id:GR.dev+'-'+now.toString(36),ts:now,n:[NAMES[0],NAMES[1]],sc:[G.sc[0],G.sc[1]],w,pl,mo:mo?{ic:mo.ic,t:mo.t,d:String(mo.d).slice(0,140)}:null,fl:!!G.flashDone});
+  o.hs.unshift({id:GR.dev+'-'+now.toString(36),ts:now,n:[NAMES[0],NAMES[1]],sc:[G.sc[0],G.sc[1]],w,pl,pu,mo:mo?{ic:mo.ic,t:mo.t,d:String(mo.d).slice(0,140)}:null,fl:!!G.flashDone});
   o.hs.length=Math.min(o.hs.length,30);grSave(id,1);grView()}
 {const f0=finStart;finStart=function(){const r=f0.apply(this,arguments);try{if(R&&!G.st.hist){G.st.hist=1;saveG();const[a,b]=G.sc;grGame(a===b?-1:a>b?0:1)}}catch(e){}return r}}
 
