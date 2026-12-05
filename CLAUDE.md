@@ -447,6 +447,27 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
 - **Imagen para presumir**: botón «🌟 Imagen para presumir» en el final del celular; 1080×1350 con TU mejor momento (MVP > robo
   > la #1 > dedo más rápido > SVP > momento divertido > «¡Ganamos!»), animalito grande, marcador y fecha.
 
+- **Avisos** (sw.js, `avisar()`): con «periodicsync» `bt-avisos` lee `/__estado` de la caché `bt-estado` (que `activate` ya no borra) y
+  guarda el día del último aviso en `/__aviso`. Prioridad: cumpleaños > misión al 80 % > tienda nueva (que también recuerda la
+  pregunta del día). Al tocarlo abre o enfoca el juego.
+- **Panel del creador**: «📅 Pregunta del día → Ver respuestas» (`/cuenta/diatop`, en `diario.js`). Probado con wrangler.
+  **Álbum**: botón en «Mi perfil» (`.palb`, abre «Hoy → Álbum» y dice cuántas llevas).
+- **Música nueva** (demo; la hizo un agente con `fuente/musica/componer.py`, FluidR3 GM con licencia MIT; ver su `LEEME.txt`):
+  en la tele va con `?mus=nueva` (o `localStorage j-mus2=1`; `?mus=vieja` la apaga) en `fuente/juego/j_mus2.js`: sala (o
+  sala navideña en Navidad) con la sala abierta, juego durante la partida, cortinilla al empezar la 1.ª ronda y «ganaron» al
+  final. Los loops ya vienen de una vuelta exacta (`TRK[n].one`). «Las Mañanitas»: arreglo propio de la melodía tradicional;
+  **hay que oírla** (el agente no pudo escucharla). Falta usar `oro.mp3` (pregunta de oro, punto 6).
+- **Vestidor 2** (`vest2.js`, demo): tocar algo con candado abre el **probador** (`window.__vtry(g,v,porqué)`, los candados
+  traen `data-pg`/`data-pv`; los poderes `data-pwid`): «Lo que traes» contra «Así se vería» en su contexto (caballo en carril
+  con estela, letras en una ficha, burbuja con mensaje, entrada en una mini fila con `ENT.fx(...,{prev:1})`, título bajo el
+  nombre, aura/piel/fondo en el animalito) y «Cómo conseguirlo». Lo que ya tienes se sigue poniendo con un toque (así lo
+  esperan las pruebas viejas). Debajo de «Lo que traes puesto» (`#vtools`): «👀 Así me ven» (sala, marcador, chat, respuesta,
+  carrera y entrada), «🎲 Sorpréndeme» (al azar entre lo que tienes, con «↩️ Deshacer») y 3 conjuntos con nombre (`PF.sets`
+  = `[{n,e,t}]`; se juntan entre aparatos con `o.x`, gana el más nuevo). Puntito rosa en cada cosa nueva (`VNEW` en
+  `vOpen`). En modo ligero o «menos movimiento» todo quieto. Prueba: `tvest2`.
+- **Pruebas**: `pinprueba.py` ahora apaga la tarjetita del cumpleaños (`bt-bdno=1`) y los eventos (`ev-test=off`) en todas;
+  `tdia` y `tev` los prenden.
+
 ### Lo que falló
 (se va agregando)
 
