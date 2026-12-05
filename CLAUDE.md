@@ -345,6 +345,14 @@ punto 9 (conductor animado: espera su imagen de referencia), logros de dupla y d
 balancear el botón con datos reales (ya se juntan: ver «¿El botón es parejo?») y oír «Las Mañanitas».
 ✅ **El dueño vio las demos (dic 2026): «todo se ve increíble por ahora»** → todo se publica en la **v86** (la música nueva
 prendida de entrada; la voz se queda apagada porque no le gustó).
+✅ **v87 (dic 2026, lo pidió el dueño)**: el podio de la temporada sale de la clasificatoria y quien juega desde la pantalla
+lleva rango (ver «Clasificatoria» abajo). **Por ahora sin voz ni sonidos de público** (lo decidió el dueño).
+📨 **Esperando al dueño**: el **logo nuevo de la app** (le pareció feo el de ahora; muestra con 3 opciones A «La burbuja»,
+B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html`, captura en `fuente/rediseno/logo/opciones.png`;
+al escoger, cambiar `icons/icon-192.png`, `icon-512.png` e `icon-maskable.png` —la maskable con el dibujo dentro del 80 %
+del centro— y quizá el logo de letras de `index.html`/`#spl`), la **imagen del conductor** (los textos para Gemini y una
+imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **logros de pareja y de clasificatoria** quiere
+(propuesta abajo, en «Logros de dupla»).
 1. **Demos primero (rápidas)**:
    - Voz del conductor: voz original y gratis (TTS libre), estilo conductor de concursos, animada y natural, sin imitar a
      nadie real. Frases generadas de antemano (archivos), exactamente a la par del texto en pantalla (se precargan y el
@@ -482,7 +490,7 @@ prendida de entrada; la voz se queda apagada porque no le gustó).
   robo, se llevan los puntos, Ronda Relámpago, ganaron / empate. Las 4 voces de muestra: `fuente/rediseno/noche/voz/opciones/`.
   Ojo: «¡Robo!» a veces suena a «robot»; leer todas las preguntas costaría ~40 MB de audio (no se hizo).
   ❌ **Lo que dijo el dueño (dic 2026)**: la voz del video «está muy feo»; de las 4 muestras: «se escuchan sin emoción y muy
-  artificiales». Sigue **apagada** (solo con `?voz=1`). Opciones que se le dieron: probar Chatterbox (licencia MIT, trae
+  artificiales». Sigue **apagada** (solo con `?voz=1`). Después dijo: **por ahora sin voz ni sonidos de público**. Opciones que se le dieron: probar Chatterbox (licencia MIT, trae
   perilla de emoción; necesita abrir huggingface.co, que está bloqueado en el entorno), sonidos de público libres
   (aplausos, «¡ooh!») en lugar de voz, o grabar las frases alguien de la familia.
 - **Reacciones** (demo): más grandes, con la burbuja de quien la manda (`bu` en el aviso `react`, `reactFx` en
@@ -544,7 +552,7 @@ prendida de entrada; la voz se queda apagada porque no le gustó).
 - **Clasificatoria** (demo; tele `fuente/juego/j_clas.js`, celular `clas.js`, rangos compartidos `RKT`/`rkOf`/`rkBadge` en
   `logros.js`, estilos `.rkb`/`.tit-dia`/`.tit-67` en `cmd.css`): opción «🏆 Clasificatoria» en Ajustes (apagada: el modo
   normal se queda igual); se fija al empezar (`G.st.clas`) y prende los comodines nuevos (`c2On`). Cuenta desde 3 rondas y
-  con un celular en cada equipo. **Puntos de rango (RP)**: ganar +20 · empate +5 · perder −12, más lo individual (atinada +2
+  con alguien con rango (celular o perfil en la pantalla, v87) en cada equipo. **Puntos de rango (RP)**: ganar +20 · empate +5 · perder −12, más lo individual (atinada +2
   hasta 10, la #1 +3 hasta 9, robo +6, MVP +6, SVP +3; al perder cuenta la mitad y se pierden entre 2 y 12); tope +40
   (`clasCalc`). **Rangos**: Bronce, Plata, Oro, Platino y Diamante con divisiones III-II-I de 50 RP y «6-7» desde 750.
   **5 de colocación** (cuentan doble al ganar y la mitad al perder; mientras dice «Colocación n/5»), **protección al
@@ -555,9 +563,16 @@ prendida de entrada; la voz se queda apagada porque no le gustó).
   MVP +5, máx. 30 por partida, en la tabla desde 3 partidas (en el salón de la fama). **Cada mes**: insignia con lo más
   alto que llegaste y fichas (40/80/120/200/300/500), y los puntos a la mitad. Títulos para siempre: «💎 Diamante» y «🔥 6-7»
   (animado) (`TPTIT`, `__rkTop`). `PF.rk` se junta entre aparatos como `mi`. Prueba: `tclas`.
-  **Decisiones que el dueño debe confirmar**: el **podio de los kaijus sigue con la tabla de siempre** (no se cambió a la
-  de la clasificatoria, para no mover premios sin su visto bueno); **no hay logros de la clasificatoria** todavía
-  (proponer cuáles); quien juega **desde la pantalla** no lleva rango (solo los celulares).
+  ✅ **v87 (lo pidió el dueño)**: **el podio de la temporada sale de la clasificatoria** desde diciembre de 2026
+  (`CLMIN`, `CLSP`, `CLDESDE='2026-12'` y `tpNew()` en `j_temp.js`): título «Campeón de temporada», fichas, set de los
+  kaijus, la corona 👑, «Mata gigantes», «Podio» y «Bicampeón» salen de los puntos de la clasificatoria (`a[4]`) con
+  mínimo `CLMIN` = 3 partidas de clasificatoria en el mes (`a[5]`). Los meses de antes (noviembre ya se repartió) se quedan
+  con la tabla vieja. En el salón de la fama, la «Temporada» del mes ya es esa tabla (la vieja sigue en «Tabla de siempre»);
+  sin clasificatoria en el mes no hay podio. **Quien juega desde la pantalla con su perfil lleva rango** (`clMe`/`clasMeGot`
+  en `j_clas.js`; se guarda en `bt-prof` de ese aparato con `rkGame`/`rkRoll`/`rkNorm`/`rkPub` de `logros.js`, que ahora
+  también usa `clas.js`; en la tabla del grupo cuenta con su `puid`). Su botón ya lleva la penalización de mouse y teclado
+  (`BZ_TACTIL`). Para que cuente la partida hace falta alguien con rango (celular o perfil en la pantalla) en cada equipo.
+  Prueba: `tclas2`. Logros de la clasificatoria: propuesta en «Logros de dupla» (abajo), esperando al dueño.
 - **Cosméticos que evolucionan** (demo; celular `evo.js`, tele `fuente/juego/j_evo.js`, compartido `MSCOL`/`msClean`/`msCls`
   en `logros.js` y estilos `.aum2`/`.aum3`/`.aumc1-4`/`.rx1-3` al final de `cmd.css`, todo con `filter: drop-shadow` para no
   pelearse con las sombras de las auras). **Maestría** de las auras legendarias o más (rareza leg/mit/sec, las de logros
@@ -571,12 +586,26 @@ prendida de entrada; la voz se queda apagada porque no le gustó).
   enciende un paso (rx1-rx3, hasta 3); se ve en tu celular (`#me` con 🔥🔥🔥) y en la tele en la tarjeta de quien contesta
   (`#sayav`, `#sayrx`); se reinicia cada partida (`G.st.p[uid].rx`). Prueba: `tevo`. **Provisional**: la «transformación»
   del nivel 3 hoy es solo luz y color; la de verdad (cada aura con su capa propia) va con el rediseño y su visto bueno.
+  ⏳ **PENDIENTE (lo confirmó el dueño, dic 2026): la transformación del nivel 3 de maestría.** Cada aura legendaria o más
+  necesita su propia transformación (su capa extra con su tema, como pide la regla de «Ilustraciones nuevas» si lleva
+  dibujos); se hace con el rediseño y con demo rápida antes.
 - **Conductor animado** (punto 9): **no se empezó**. Es un personaje y la regla de «Ilustraciones nuevas» pide primero
-  una imagen de referencia del dueño (hecha en Gemini, estilo de los animalitos). Cuando la mande: calcarla con el método
+  una imagen de referencia del dueño (hecha en Gemini, estilo de los animalitos). Ya se le dieron los textos para pedirla
+  (`fuente/conductor/prompt_gemini.txt`: un tecolote conductor con saco turquesa, moño rosa y micrófono dorado; paso 1 el
+  personaje adjuntando `referencia_estilo.png`, paso 2 la hoja con 5 caras). Cuando la mande: calcarla con el método
   de `fuente/kaiju/LEEME.txt`, hacer 4 o 5 caras (contento, sorprendido, suspenso, triste, festejando) y que la voz
   (`j_voz.js`) le cambie la cara con cada frase.
 - **Logros de dupla** («desde mítico, con esa misma dupla sus cosas interactúan»): **no se hicieron** (necesitan dibujos
   de cómo interactúan las auras; queda para cuando el dueño diga cómo los quiere).
+  📨 **Propuesta mandada (dic 2026), esperando al dueño** («pareja» = las mismas dos personas en el mismo equipo):
+  - De pareja: poc «Buena mancuerna» (ganen 3 partidas juntos) · rar «Pase de magia» (tu compañero gana el botón y tú
+    atinas la respuesta, 5 veces) · epi «Uña y mugre» (jueguen 25 partidas juntos) · mit «Dupla imbatible» (ganen 5
+    partidas seguidas juntos; extra: si los dos están en la sala, sus auras se unen con un hilo de luz y su entrada sale
+    junta) · sec «Almas gemelas» (en la Ronda Relámpago los dos contestan lo mismo en las 5 preguntas).
+  - De clasificatoria: com «Colocado» (termina tus 5 de colocación) · rar «Sangre dorada» (llega a Oro) · epi «Escalador»
+    (sube 3 divisiones en un mismo mes) · leg «Racha de liga» (gana 5 de clasificatoria seguidas) · mit «MVP de la liga»
+    (sé MVP en 15 partidas de clasificatoria) · sec «Seis siete» (termina una partida de clasificatoria con exactamente
+    67 RP). Con todos serían 67 logros.
 
 ### Lo que falló
 (se va agregando)

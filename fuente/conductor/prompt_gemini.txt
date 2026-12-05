@@ -1,0 +1,40 @@
+CONDUCTOR ANIMADO: textos para pedir la imagen de referencia en Gemini (dic 2026)
+==========================================================================================
+Con la imagen que salga se sigue el método de fuente/kaiju/LEEME.txt (calcar a vector y llevarlo al estilo de los
+animalitos). Por eso se pide contorno negro, colores planos y fondo liso: así se calca limpio. El contorno de color
+y los brillos del estilo los pone después el programa.
+
+PASO 1: el personaje (adjuntar fuente/conductor/referencia_estilo.png)
+------------------------------------------------------------------------------------------
+Usa la imagen adjunta solo como referencia de estilo y de proporciones: no copies a esos animales.
+Dibuja un personaje original para un juego familiar de concursos: un tecolote (búho mexicano) que es el conductor
+del programa.
+Estilo: caricatura tierna y sencilla para un juego de celular, con pocas formas grandes y redondeadas, contorno negro
+grueso y parejo en todo el dibujo, y colores planos (como máximo una sombra suave por color, sin degradados ni
+texturas). Nada de plumitas dibujadas una por una ni detalles finos.
+Cómo es: cuerpo completo, de frente, parado; gordito, cabeza grande y cuerpo chico, como los animalitos de la imagen.
+Plumaje café claro, panza color crema, dos orejitas de plumas, ojos grandes color ámbar con dos brillitos blancos,
+chapitas rosas y pico pequeño amarillo.
+Ropa: saco turquesa con solapas, moño rosa mexicano y un micrófono de mano dorado en una ala. La otra ala levantada,
+saludando.
+Expresión: contento y con mucha energía, con la boca abierta como diciendo «¡Bienvenidos!».
+Fondo liso de un solo color gris claro: sin sombra en el piso, sin texto, sin marco, sin chispas ni adornos alrededor.
+Que no se parezca a ningún personaje que ya exista.
+
+PASO 2: sus caras (adjuntar la imagen del paso 1 que más te guste)
+------------------------------------------------------------------------------------------
+Usa el personaje de la imagen adjunta, exactamente igual (mismos colores, ropa, proporciones y contorno negro
+grueso), y haz una hoja con 5 versiones de él, de cuerpo completo, de frente y separadas, sobre el mismo fondo gris
+claro liso, sin texto:
+1. contento, saludando con el micrófono;
+2. sorprendido, con los ojos muy abiertos y las alas arriba;
+3. en suspenso, mirando de reojo y tapándose el pico con una ala;
+4. triste, con los ojos caídos y el micrófono hacia abajo;
+5. festejando, brincando con las dos alas arriba.
+
+Notas
+-----
+- Si no te convence el tecolote, en el paso 1 se puede cambiar por otro animal que todavía no esté en el juego
+  (ya están: ajolote, jaguar, quetzal, xolo, mono, flamenco, tucán, colibrí, tortuga, guacamaya, armadillo, monarca,
+  iguana, coyote, tlacuache, venado, pterodáctilo, cacomixtle, pingüino, zorro, panda, dragón, fénix, potranca).
+- Pide 3 o 4 versiones del paso 1 y quédate con la que más te guste antes de hacer el paso 2.
