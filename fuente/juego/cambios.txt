@@ -1,0 +1,814 @@
+# dic 2026: revisión del banco (respuestas que no tenían sentido y formas nuevas de decirlas)
+Un superhéroe || Superman:26 | Spiderman:22:hombre araña,spider man | Batman:20 | Chapulín Colorado:10:chapulin | Hulk:7 | Iron Man:6:ironman,hombre de hierro,iron | Capitán América:5:capitan america,capitan | Mujer Maravilla:4:wonder woman,maravilla
+Una fruta amarilla || Plátano:40:platano | Piña:16:pina | Mango:14 | Limón:8:limon amarillo,lima | Guayaba:7 | Pera:6 | Manzana amarilla:4:manzana | Melón:3:melon
+Algo que lleva chile || Salsa:28:salsas,salsa picante,valentina | Enchiladas:16:enchiladas rojas,enchiladas verdes | Tacos:12:taquitos | Mango con chile:10:mango,fruta con chile,pepino con chile | Papitas:10:takis,sabritas | Chilaquiles:8 | Mole:6:mole poblano | Dulces enchilados:6:pulparindo,tamarindo,dulces,pelon pelo rico | Pozole:4
+Un estado de México con playa || Guerrero:20:acapulco,ixtapa,zihuatanejo | Quintana Roo:20:cancun,playa del carmen,tulum,riviera maya,cozumel | Veracruz:16:boca del rio,tecolutla | Oaxaca:10:huatulco,puerto escondido | Jalisco:9:vallarta | Baja California Sur:8:los cabos,cabo san lucas,baja,ensenada,rosarito | Sinaloa:7:mazatlan | Yucatán:5:progreso
+Algo que la gente hace cuando se va la luz || Prender velas:30:velas,veladoras | Usar la lámpara del celular:22:lampara,linterna,celular | Salir a ver si los vecinos tienen luz:12:salir,asomarse,vecinos | Quejarse:10:enojarse | Dormir:9:acostarse | Platicar en familia:7:platicar,contar historias | Abrir las ventanas:5:ventanas | Reportar a la CFE:5:cfe,reportar,llamar a la luz
+Algo que haces en el baño además de bañarte || Lavarte los dientes:26:cepillarte,dientes,cepillarse | Hacer del baño:20:ir al baño,pipi | Ver el celular:16:celular | Peinarte:12:peinarse | Cantar:10:canto | Lavarte la cara:8:cara | Rasurarte:5:rasurarse,afeitarse | Maquillarte:3:maquillarse
+Algo que vuela y no es un pájaro ni un avión || Papalote:24:cometa | Globo:18:globo aerostatico | Helicóptero:16:helicoptero | Dron:10:drones | Mariposa:10:insectos,abeja,mosca,catarina | Murciélago:9:murcielago | Superman:6:superheroes | Hojas:3:hoja
+Algo que dice la gente cuando hace mucho calor || ¡Qué calor!:42:que calor,hace calor,que caloron,que bochorno | Me estoy derritiendo:18:me derrito,asando,me cocino | Está como horno:12:horno,parece sauna,esta hirviendo | Prende el ventilador:10:ventilador,el aire,prende el clima | Ya quiero que llueva:8:que llueva,ojala llueva | Se me antoja una nieve:5:una nieve,algo frio,un raspado,un helado,una paleta
+Algo que pasa en la mesa en Navidad || Cenar mucho:30:comer,cenar,comer mucho | Brindar:16:brindis | Discutir:14:hablar de politica,politica | Preguntar por el novio:12:novio,cuando te casas | Contar historias:10:anecdotas,platicar,recordar | Dar gracias:8:rezar,bendecir la mesa,oracion | Tirar algo:5:derramar,tirar el refresco
+Algo que había en las tienditas de antes || Chicles de a peso:22:chicles,motitas | Maquinitas:18:maquinas,arcade | Tazos:16:papas con tazos | Refresco de vidrio:12:envase de vidrio,botella de vidrio | Dulces sueltos:10:dulces,dulces a granel | Teléfono público:8:caseta,ladatel | Paletas Payaso:6:paleta payaso
+Algo que tienes en el refri que nunca se acaba || Salsa:26:salsas,chile,salsa valentina | Catsup:18:ketchup,mostaza,mayonesa,mayo,aderezos | Hielo:16:hielos | Limones:12:limon | Mantequilla:10:margarina | Agua:8:jarra de agua
+Algo que tiene corona además de un rey || Reina:38:princesa,reina de belleza | Muela:18:diente,dentadura | Piña:14:pina | Virus:10:coronavirus,covid | Cerveza Corona:8:corona,cerveza | Virgen:6:virgen de guadalupe,santos | Rosca de reyes:4:rosca,pastel de reyes
+Algo que tiene escamas (que no sea un pez) || Serpiente:34:vibora,culebra | Cocodrilo:22:caimanes,lagarto | Dragón:14:dragon | Iguana:12:iguanas,lagartija | Tortuga:8:tortugas | Sirena:6:sirenas,sirenita | Dinosaurio:4:dinosaurios
+Una canción que se canta en las fiestas mexicanas || Las Mañanitas:32:mañanitas | Cielito Lindo:18:cielito lindo,canta y no llores | El Rey:16:el rey,jose alfredo | Volver Volver:12:volver | Payaso de Rodeo:10:payaso de rodeo,caballo dorado | La Bamba:6:la bamba
+Algo que venden en la playa los vendedores || Cocos:24:coco,agua de coco | Helados:20:paletas,nieve,paleta de hielo | Elotes:14:esquites | Raspados:12:raspado,granizado | Pulseras:10:collares,artesanias | Mangos con chile:8:mango,fruta picada
+Algo que pasa en un viaje familiar en carro || Alguien se marea:24:marearse,vomitar,mareo | Preguntan si ya llegamos:20:ya llegamos,ya mero,cuanto falta | Se pelean por la ventana:16:pelear,ventana,pleitos | Se pierden:12:perderse | Paran a comer:10:comer,parar a comer | Ponen música:8:cantar,musica | Paran al baño:6:baño,ir al baño
+Algo que se le cae a la gente en la calle || Celular:26:cel,telefono | Llaves:20:las llaves | Monedas:16:dinero,cambio,morralla | Cartera:12:billetera | Lentes:10:anteojos | Helado:8:nieve,paleta | Bolsa:4:mandado
+Una comida que pica mucho || Chile habanero:32:habanero,chiles,chile | Salsa:24:salsa verde,salsa roja,salsa macha,tacos con salsa | Aguachile:12:aguachiles | Enchiladas:10:enchiladas verdes | Alitas:8:alitas picantes,alitas buffalo,boneless | Mole:6:mole | Pozole:4:pozole rojo
+Algo que se encuentra en una cantina de antes || Cerveza:24:cervezas,chelas,tequila,alcohol | Botana:20:botanas | Rocola:16:rockola,musica | Borrachos:12:borracho,teporochos | Mesas de dominó:10:domino | Mariachis:8:mariachi,trio | Puertas de vaivén:4:puertas,vaiven
+Algo que pasa en la piñata || Le pegan con un palo:28:pegar,palo,pegarle | Caen dulces:20:dulces,fruta | Cantan dale dale dale:16:cantar,dale dale,la cancion | Se rompe:14:romper,romperla | Vendan los ojos:12:venda,vendarlos | Se avientan por los dulces:10:empujones,aventarse
+Algo que hacen los papás cuando los hijos llegan tarde || Regañarlos:36:regañar,gritar,regaño | Llamarles:22:marcarles,hablarles,llamarles por telefono | Esperarlos despiertos:16:esperar | Castigarlos:12:castigo | Preocuparse:10:preocupacion | Quitarles el celular:4:celular,quitar el cel
+Un youtuber o creador famoso || Luisito Comunica:26:luisito | Fernanfloo:16:fernan | Mr. Beast:14:mrbeast,mister beast | Rubius:12:el rubius | Kimberly Loaiza:10:kimberly,kim loaiza | Yuya:8:yuya | AuronPlay:6:auron
+Algo que tiene puntos (que no sea un dominó) || Dados:30:dado | Mariquita:22:catarina,catarinita | Dálmata:14:dalmatas,perro dalmata | Leopardo:12:jaguar,chita,guepardo | Ropa de bolitas:10:bolitas,vestido de puntos | Fresa:8:fresas | La letra i:4:letra i,la i
+Algo que se te puede atorar en los dientes || Carne:30:pedazo de carne,bistec | Palomitas:20:cascara de palomitas | Elote:16:granos de elote | Espinaca:12:verdura,cilantro,lechuga | Semillas:10:semillitas,ajonjoli,semillas de fresa | Mango:6:hebras de mango,hilos del mango
+Algo que se le pone a una torta || Jamón:24:jamon | Aguacate:20:guacamole | Frijoles:14:frijolitos,frijoles refritos | Mayonesa:12:mayo | Jitomate:10:tomate | Chiles en vinagre:8:jalapeños,chiles,chipotle,rajas | Queso:6:queso blanco,panela,quesillo | Cebolla:4
+Una mascota que un niño quiere y sus papás no lo dejan tener || Un perro:28:perrito,perrita | Un gato:16:gatito | Una víbora:14:serpiente,culebra | Un mono:12:changuito,chango | Un caballo:10:poni,pony,caballito | Un hámster:8:hamster,cuyo | Un tigre:6:leon,tigrito
+Algo que le pides a un taxista || Que te lleve:26:llevar,llevarme,un viaje,a una direccion | ¿Cuánto cobra?:18:cuanto cobra,cuanto me cobra,precio,tarifa,cuanto es | Que vaya más rápido:16:rapido,apurese,que se apure | Que baje la música:12:musica,volumen | Cambio:10:feria,que tenga cambio | Que prenda el aire:8:aire,clima | Que se pare:6:pararse,aqui me bajo,bajarme
+Algo que se hace con una hoja de papel || Escribir:30:notas,apuntes,una carta,hacer una lista | Un avión de papel:22:avioncito,avion,avioncito de papel | Dibujar:18:pintar,colorear | Un barquito:10:barco,barquito de papel,barco de papel | Origami:8:figuras,grulla,doblarla | Hacer una bolita:6:bolita,arrugarla,bola de papel | Abanicarte:6:abanico,echarte aire
+Algo que se celebra con pastel || Cumpleaños:44:cumple | Boda:16:casamiento | XV años:14:quince años,quinceañera,15 años,xv,quinces | Graduación:10 | Aniversario:6 | Bautizo:6 | Primera comunión:4:comunion
+Algo que no te gusta prestar || Dinero:26 | Carro:18:coche | Celular:16 | Ropa:14 | Cepillo de dientes:10:cepillo | Comida:8 | Cama:4:almohada
+Algo que te pide el doctor que dejes || Refresco:24:refrescos,coca | Comida chatarra:20:chatarra,garnachas,frituras,comida rapida | Fumar:16:cigarro,tabaco | Alcohol:14:tomar,cerveza,vino,bebidas alcoholicas | Azúcar:10:dulces,pan dulce | Sal:8 | Desvelarte:6:desvelos,dormir tarde
+Algo que siempre se pierde en una mudanza || Tornillos:24:tornillo,pijas | Cajas:20:una caja,caja | Llaves:16:llave | El control de la tele:14:control,control remoto | Cargadores:10:cargador | Papeles:8:documentos | Calcetines:6:calcetin
+Algo que hace la gente en la fila del banco || Ver el celular:30:celular | Esperar:22:esperar su turno,hacer fila,formarse | Desesperarse:18:enojarse,impacientarse,estresarse | Platicar:10 | Llenar fichas:8:fichas,formatos,papeles | Bostezar:6:aburrirse,dormirse | Quejarse:4:quejas
+Algo que te dice tu mamá cuando vas a salir || ¿A dónde vas?:22:a donde,adonde vas,a donde vas | ¿A qué hora regresas?:20:a que hora,no llegues tarde,a que hora vuelves,a que hora llegas | ¡Abrígate!:18:abrigate,ponte sueter,llevate sueter,chamarra | ¡Cuídate!:14:cuidate,con cuidado | ¿Con quién vas?:12:con quien | ¡Me avisas cuando llegues!:10:avisas,avisame,mandame mensaje | ¡Llévate la llave!:4:llave,las llaves
+Un cantante de música mexicana || Vicente Fernández:28:chente,vicente,el chente | Juan Gabriel:22:juanga,el divo de juarez | Pedro Infante:14:infante | Peso Pluma:10 | Alejandro Fernández:10:el potrillo,potrillo,alejandro | Christian Nodal:8:nodal | Jorge Negrete:6:negrete
+Lo que en realidad significa «ahorita» || Al rato:30:luego,mas tarde,despues,en un rato | Nunca:24:jamas | En un momento:18:en un minuto,ahora mismo,ya mismo | Mañana:12 | Ya mero:10:ya casi | Cuando quiera:6:cuando pueda,cuando se acuerde
+Algo que dices al contestar el teléfono || ¿Bueno?:52:bueno | ¿Hola?:18:hola | ¿Diga?:10:diga,digame | ¿Sí?:8:si | ¿Quién habla?:6:quien,quien es | ¿Qué pasó?:6:que paso,que onda,quiubo,quihubo
+Algo que no puede faltar en una carne asada || Carne:30:arrachera,bistec | Cerveza:18:cheve,cervezas | Tortillas:14 | Salsa:12 | Guacamole:10:aguacate | Cebollitas:8:cebollas,cebollitas cambray | Refrescos:6:refresco,coca
+Algo que se vende en la playa || Cocos:22:coco,agua de coco | Collares:16:artesanias,collar | Raspados:14:raspado,nieve,paletas | Pulseras:14:pulsera | Mangos con chile:12:mango,fruta | Cocteles de camarón:10:cocteles,mariscos,camarones | Lentes:8:lentes de sol
+Una película mexicana famosa || Nosotros los pobres:20:pepe el toro | Nosotros los Nobles:18:los nobles | No se aceptan devoluciones:14:no se aceptan,devoluciones | Amores perros:12 | Coco:12 | Roma:10 | Como agua para chocolate:6 | Y tu mamá también:6
+Un programa de la tele mexicana || La Rosa de Guadalupe:28:rosa de guadalupe | El Chavo del 8:22:el chavo,chavo del ocho | Hoy:14:programa hoy | Venga la Alegría:10:venga la alegria | La Casa de los Famosos:10:casa de los famosos | 100 Mexicanos Dijeron:8:100 mexicanos,cien mexicanos | Como dice el dicho:8:dicho
+Algo que se le pone a un hot dog || Catsup:22:ketchup,salsa de tomate | Mostaza:18 | Mayonesa:16:mayo | Salchicha:12 | Cebolla:10:cebollita | Jitomate:8 | Jalapeños:8:chiles,rajas | Tocino:6
+Algo que se hace con el pan duro || Pan molido:26:molerlo,molido,empanizar | Capirotada:20 | Budín:16:pudin | Dárselo a los pájaros:12:pajaros,palomas | Tirarlo:10:a la basura | Remojarlo en el café:8:sopearlo,remojarlo,mojarlo en el cafe | Tostarlo:6:tostadas de pan,tostado
+Algo que se presta y nunca te regresan || Plumas:26:pluma,lapiz,lapices | Dinero:22 | Tuppers:14:tupper,topper,toper,tuper,recipientes | Libros:12:libro | Ropa:10 | Cargador:8:cargadores | Encendedor:8:lighter
+Algo que trae un policía || Pistola:26:arma,pistolas | Uniforme:18 | Placa:16:charola | Esposas:14 | Radio:10:walkie talkie | Gorra:8:cachucha | Macana:6:tolete,garrote
+Algo que llevas a la playa ## 6 ## hielera,tortas,sandwiches
+Algo que nunca falta en una fiesta de cumpleaños de niños ## 3 ## bolsitas,sorpresas
+Algo que la gente hace en Navidad ## 0 ## intercambio,santa secreto
+Un animal que vive en el mar ## 1 ## orca,ballena asesina
+Algo que se te puede olvidar al salir de casa ## 2 ## monedero
+Algo que se te puede olvidar al salir de casa ## 4 ## almuerzo,tupper
+Algo que hace un niño en las vacaciones ## 0 ## videojuegos
+Un deporte que se juega con pelota ## 3 ## voley
+Algo que haces antes de dormir ## 3 ## persignarse
+Algo que da miedo en una película de terror ## 0 ## almas en pena,aparecidos
+Algo que da miedo en una película de terror ## 1 ## zombies,vampiros,hombre lobo
+Algo que se usa en la escuela ## 0 ## lapicero,portaminas
+Un juego que se juega en el recreo ## 0 ## roña,correteadas
+Algo que hacen las mamás que te da pena enfrente de tus amigos ## 0 ## apapacharte,chiquearte,abrazarte
+Algo que le dices al doctor en la consulta ## 5 ## resfriado,catarro
+Algo que hacen los gatos ## 2 ## aruñar
+Algo que tiene botones ## 1 ## blusa,pantalon,chamarra
+Algo que se infla ## 5 ## castillo inflable,brinca brinca
+Un trabajo donde ayudas a la gente ## 2 ## oficial
+Un trabajo donde ayudas a la gente ## 5 ## socorrista,cruz roja
+Algo que se hace en Día de Muertos ## 1 ## tumbas,camposanto
+Algo que los niños coleccionan ## 1 ## yugioh,barajitas
+Algo que haces cuando estás aburrido ## 0 ## netflix,series,peliculas
+Algo que haces cuando estás aburrido ## 1 ## redes sociales,facebook,instagram
+Algo que le pides a Santa o a los Reyes Magos ## 3 ## iphone
+Algo que hace la gente en el cine ## 0 ## nachos,dulces
+Una mascota que no es perro ni gato ## 0 ## pecera
+Una mascota que no es perro ni gato ## 3 ## cotorro
+Algo que da mucha flojera hacer ## 6 ## gimnasio,gym
+Algo que hay en un zoológico además de animales ## 2 ## empleados
+Algo que asusta a los perros ## 0 ## pirotecnia
+Un color del arcoíris ## 4 ## lila,purpura
+Algo que la gente hace en el celular ## 0 ## chatear,textear
+Algo que se hace con huevo ## 0 ## huevos rancheros,huevos divorciados
+Algo que se hace con huevo ## 2 ## huevo a la mexicana,huevo con chorizo,huevo con salchicha
+Algo que tiene un baño ## 0 ## retrete
+Algo que se hace en Halloween ## 0 ## pedir calaverita,calaverita
+Algo que hay en una fiesta mexicana ## 0 ## pozole,tamales,mole,carnitas
+Algo que hace un mesero ## 0 ## apuntar,tomar nota
+Algo que se lleva a un día de campo ## 1 ## cobija,sabana,petate
+Algo que llevas en la lonchera ## 2 ## boing
+Algo que da comezón ## 2 ## salpullido,sarpullido,urticaria
+Algo que hace la gente en un concierto ## 0 ## corear
+Algo que necesitas para hacer un pastel ## 4 ## margarina
+Algo que hace una persona cuando tiene frío ## 0 ## arroparse
+Un lugar donde hay que estar callado ## 1 ## templo,capilla
+Algo que le encanta a un pirata ## 2 ## pajaro,cotorro
+Algo que le encanta a un pirata ## 5 ## saquear,asaltar
+Un animal muy lento ## 3 ## tlaconete
+Algo que hace la gente en el gimnasio ## 0 ## ejercicio
+Algo que se hace en la cocina ## 0 ## preparar comida
+Algo que hace un bombero ## 1 ## salvar vidas
+Algo que tiene números ## 1 ## almanaque
+Algo que se hace en una pijamada ## 5 ## pelea de almohadas
+Algo que hace la gente cuando ve una araña ## 1 ## chanclazo,echarle raid
+Algo que usas para cuidarte del sol ## 0 ## filtro solar
+Algo que usas para cuidarte del sol ## 1 ## visera
+Algo que hay en una iglesia ## 1 ## padrecito
+Algo que hay en una iglesia ## 2 ## crucifijo,cristo
+Algo que tiene cuernos ## 5 ## demonio
+Algo que se maneja ## 1 ## micro,pesero,combi
+Algo que comes con cuchara ## 0 ## consome
+Algo que tiene un parque ## 3 ## zacate,cesped
+Algo que haces si te encuentras dinero en la calle ## 0 ## levantarlo,agarrarlo
+Algo que tiene una tienda de mascotas ## 2 ## alimento
+Algo que ves en el desierto ## 0 ## biznaga,saguaro
+Algo que se hace en el día del niño ## 1 ## ir al parque
+Algo que hay en un aeropuerto ## 4 ## migracion,aduana,rayos x
+Algo que haces en un día de lluvia ## 3 ## impermeable
+Algo que haces en un día de lluvia ## 5 ## atole
+Algo que da miedo en la noche ## 1 ## la llorona,aparecidos
+Algo que haces en Año Nuevo ## 3 ## deseos
+Algo que lleva una mochila de viaje ## 3 ## chanclas,sandalias
+Algo que hace la gente en el tráfico ## 2 ## insultar,renegar
+Algo que siempre se acaba en la casa ## 3 ## bidon
+Algo que la gente revisa antes de salir de su casa ## 4 ## candado
+Algo que haces en cuanto llegas a tu casa ## 6 ## dar un beso
+Algo que tienes en tu buró ## 2 ## alarma
+Algo que compras en la farmacia ## 0 ## remedios,jarabe,paracetamol
+Algo que compras en la farmacia ## 5 ## electrolit
+Algo que usas para limpiar la casa ## 1 ## mopa
+Algo que usas para limpiar la casa ## 2 ## desinfectante
+Algo que siempre está en la bolsa de una mamá ## 1 ## papel
+Algo que se descompone en la casa ## 6 ## grifo,fuga
+Algo que la gente hace los domingos ## 2 ## abuelos
+Algo que la gente hace los domingos ## 5 ## quehacer,limpiar
+Algo que haces si no puedes dormir ## 4 ## manzanilla,leche caliente
+Algo que se le pone a un café ## 1 ## coffee mate
+Algo que haces en una fila larga ## 4 ## salirse de la fila
+Algo que siempre olvidas cargar ## 1 ## airpods
+Algo que la gente tiene en la cocina y casi nunca usa ## 1 ## maquina de waffles
+Algo que la gente tiene en la cocina y casi nunca usa ## 5 ## air fryer
+Algo que se te mete en el zapato ## 3 ## lodo
+Algo que venden en los cruceros ## 0 ## dulces,chiclets
+Algo que venden en los cruceros ## 5 ## limpiavidrios
+Algo que te piden en un banco ## 0 ## ife
+Algo que se hace en una carne asada ## 2 ## cerveza
+Una fruta que no es dulce ## 0 ## lima
+Algo que tienes que romper antes de usar ## 2 ## empaque,envoltura
+Además del sol, algo que da luz ## 0 ## linterna
+Además del sol, algo que da luz ## 5 ## cerillo,encendedor
+Algo que haces para no sufrir con los mosquitos ## 2 ## laminita,citronela
+Algo que se le pone a un elote ## 1 ## piquin,valentina
+Algo que se le pone a un elote ## 2 ## cotija
+Algo que se hace en una posada ## 1 ## letanias,peregrinos
+Algo que se hace en una posada ## 3 ## colacion
+Algo que haces cuando tiembla ## 0 ## evacuar
+Algo que haces cuando tiembla ## 5 ## marco de la puerta
+Algo que pides con tus tacos al pastor ## 1 ## verdura
+Algo que hacen los primos cuando se juntan ## 1 ## relajo,desorden
+Algo que nunca falta en una boda mexicana ## 5 ## detalles
+Algo que se hace en un bautizo ## 2 ## ropon
+Algo que la familia hace en las vacaciones ## 2 ## ir al pueblo,ir al rancho
+Algo que hacen los hermanos en un viaje largo ## 0 ## molestarse,pegarse
+Algo que hacen los hermanos en un viaje largo ## 2 ## ya mero,cuanto falta
+Algo que la familia hace en Semana Santa ## 1 ## viacrucis
+Algo que la familia hace en Semana Santa ## 2 ## no comer carne,vigilia
+Algo que usabas antes del celular ## 2 ## guia roji
+Algo que usabas antes del celular ## 4 ## rollo
+Algo que se usaba para escuchar música antes ## 0 ## radiograbadora,grabadora
+Algo que se hacía con un casete ## 0 ## pluma
+Un juego de la calle de antes ## 0 ## escondidillas
+Algo que hacías cuando se acababa la tarde y te llamaban a cenar ## 0 ## ahorita voy,ahi voy
+Algo que dice un gamer cuando pierde ## 0 ## laggeo,se trabo
+Algo que hace un youtuber ## 0 ## editar
+Algo que hace un youtuber ## 1 ## suscribanse,campanita
+Una red social ## 1 ## feis,fb
+Una red social ## 2 ## ig
+Un personaje de Dragon Ball ## 4 ## krillin
+Algo que pasa cuando se cae el internet ## 1 ## apagar y prender
+Algo que pasa cuando se cae el internet ## 4 ## telmex,izzi,totalplay
+Algo que te dice tu mamá cuando juegas videojuegos ## 0 ## apaga eso,deja eso
+Algo que haces cuando te despiertas ## 3 ## cinco minutos mas
+Algo que se lava a mano ## 0 ## loza,vajilla
+Algo que la gente compra en el Oxxo ## 3 ## tiempo aire
+Algo que pagas cada mes ## 4 ## alquiler,hipoteca
+Algo que tiene una cocina ## 5 ## despensa,trastero
+Algo que se hace en una lavandería ## 3 ## ver el celular
+Algo que te hace llegar tarde ## 1 ## despertador,se me pegaron las sabanas
+Algo que te hace llegar tarde ## 5 ## metro,transporte,combi
+Algo que haces en tu hora de comida ## 0 ## almorzar,lonchar
+Algo que haces en tu hora de comida ## 2 ## convivir,echar chisme
+Algo que la gente guarda en el carro ## 0 ## lentes oscuros
+Algo que la gente guarda en el carro ## 1 ## morralla,monedas sueltas
+Algo que la gente guarda en el carro ## 5 ## pañuelos,papel
+Algo que se pierde seguido en la escuela ## 2 ## sudadera
+Algo que se pierde seguido en la escuela ## 3 ## lonche
+Algo que haces antes de un viaje ## 0 ## hacer la valija,preparar la ropa
+Algo que haces antes de un viaje ## 4 ## dejar encargada la casa,encargar al perro
+Algo que se oye en la noche ## 1 ## ladridos
+Algo que se oye en la noche ## 4 ## abanico
+Algo que se oye en la noche ## 5 ## maullidos,gatos peleando
+Algo que se hace con una cubeta ## 1 ## lavar el piso,limpiar el piso
+Algo que se hace con una cubeta ## 2 ## acarrear agua
+Algo que es difícil de abrir ## 0 ## bote,frasco de mermelada
+Algo que es difícil de abrir ## 3 ## blister,empaque de juguete
+Algo que te da sueño ## 0 ## comida,llenarse
+Algo que te da sueño ## 1 ## junta aburrida,junta
+Algo que te da sueño ## 2 ## pelicula aburrida
+Además del gallo, un animal que despierta temprano ## 1 ## pajaritos,gorriones,palomas
+Algo que es verde (que no sea el pasto) ## 0 ## plantas
+Algo que es verde (que no sea el pasto) ## 3 ## guacamole
+Algo que es verde (que no sea el pasto) ## 5 ## billete de 200,dinero
+Algo que se pela antes de comer (que no sea un plátano) ## 0 ## toronja
+Algo que se apaga con un botón ## 0 ## tv,televisor
+Algo que se apaga con un botón ## 2 ## laptop,pc
+Algo que se come en el desayuno en México ## 0 ## huevos revueltos,huevos a la mexicana,huevo con jamon
+Algo que se come en el desayuno en México ## 2 ## guajolota,torta de tamal
+Algo que se come en el desayuno en México ## 5 ## panqueques
+Un chile mexicano ## 0 ## cuaresmeño,chile jalapeño
+Un chile mexicano ## 3 ## chipocle,chile chipotle
+Algo que se le pone a un sope ## 1 ## queso cotija,queso rallado
+Algo que se le pone a un sope ## 5 ## bistec,tinga,chicharron
+Un luchador mexicano famoso ## 0 ## el enmascarado de plata
+Algo que se grita en un partido de la Selección ## 1 ## viva mexico
+Algo que se grita en un partido de la Selección ## 3 ## vendido,arbitro vendido
+Algo que hay en una plaza de pueblo ## 0 ## quiosco
+Algo que hay en una plaza de pueblo ## 1 ## parroquia,templo
+Algo que hay en una plaza de pueblo ## 4 ## nieves,neveria
+Algo que se hace en una fiesta de XV años ## 0 ## vals con el papa
+Algo que se hace en una fiesta de XV años ## 1 ## cambio de zapatos
+Algo que se hace en una fiesta de XV años ## 3 ## coreografia
+Algo que se le dice a alguien que se va de viaje ## 0 ## que te vaya bien,feliz viaje
+Algo que hacen los niños en Navidad ## 4 ## desvelarse,esperar a santa
+Algo que se regala en el Día del Padre ## 3 ## caja de herramientas,taladro
+Algo que hacías en el cíber ## 0 ## jugar en red
+Algo que hacías en el cíber ## 1 ## investigar,encarta
+Algo que hacías en el cíber ## 2 ## msn
+Una caricatura de los 90 ## 1 ## dragon ball z,goku
+Algo que llevabas a la escuela antes ## 2 ## estampitas
+Algo que hacías en las vacaciones de verano de niño ## 0 ## salir a jugar
+Algo que veías en el periódico ## 1 ## aviso oportuno
+Algo que veías en el periódico ## 3 ## historietas
+Algo que se compra en un videojuego ## 0 ## aspectos
+Algo que hace la gente en videollamada ## 3 ## mutearse,quitar el sonido
+Algo que hace la gente en videollamada ## 5 ## se congela,mala señal
+Algo que haces cuando estás enfermo ## 3 ## caldito,consome
+Algo que siempre está sucio en el carro ## 0 ## alfombra
+Algo que haces cuando se te olvida el nombre de alguien ## 0 ## compa,jefe,mi rey,amiga
+Algo que se hace en la peluquería ## 0 ## corte de pelo
+Algo que se hace en la peluquería ## 3 ## afeitarse,rasurar la barba
+Algo que la gente hace en el elevador ## 2 ## no hablar
+Algo que pones en la lista del súper ## 3 ## papel higienico
+Algo con lo que puedes escribir además de un lápiz ## 0 ## lapicero
+Algo con lo que puedes escribir además de un lápiz ## 1 ## marcatextos
+Algo con lo que puedes escribir además de un lápiz ## 3 ## colores
+Algo que es dulce (que no sea un dulce) ## 4 ## piloncillo
+Algo que es dulce (que no sea un dulce) ## 5 ## refrescos,soda
+Algo que flota (que no sea un barco) ## 4 ## patito de baño
+Algo que se pone en la cabeza (que no sea una gorra) ## 0 ## sombrero de charro,tejana
+Además del pan, algo que se hornea ## 0 ## panque
+Además del pan, algo que se hornea ## 4 ## papas al horno
+Algo que se come en una cocina económica ## 0 ## consome
+Algo que se come en una cocina económica ## 4 ## agua de sabor,agua de jamaica,agua de horchata
+Algo que se le pone a los esquites ## 1 ## tajin
+Algo que se le pone a los esquites ## 3 ## queso cotija,queso rallado
+Algo que se hace en un baby shower ## 3 ## gender reveal
+Algo que se sirve en una fiesta mexicana ## 0 ## taquiza
+Algo que se compraba en la tiendita de la escuela ## 0 ## frituras
+Algo que se compraba en la tiendita de la escuela ## 4 ## duritos
+Algo que se hace en una tintorería ## 4 ## composturas,arreglos
+Algo que se hace con un periódico viejo ## 2 ## para el perro
+Algo que haces si te quedas encerrado afuera de tu casa ## 1 ## llave de repuesto
+Algo que haces para quitarte el hipo ## 2 ## espantarte,espanto
+Algo que se tira al agua que no es una piedra ## 0 ## pedir un deseo
+Algo que se tira al agua que no es una piedra ## 1 ## caña,red
+Algo que se hace en un día de campo ## 4 ## cometa
+Algo que se compra para Día de Muertos ## 2 ## cirios
+Algo que se compra para Día de Muertos ## 3 ## calaveras de azucar
+Algo que se festeja en septiembre en México ## 1 ## noche mexicana
+Algo que hacen los niños el Día de Reyes ## 1 ## juguetes
+Algo que hacías con un teléfono de casa ## 1 ## llamadas de broma
+Algo que hacías en una tienda de videos ## 0 ## blockbuster,videocentro
+Un juguete que usaba pilas ## 0 ## carrito
+Algo que hace la gente cuando ve un meme ## 0 ## carcajada
+Algo que haces cuando te encuentras a alguien que no quieres ver ## 0 ## hacerse el loco,hacerse el disimulado
+Algo que haces cuando ganas algo ## 0 ## celebrar
+Algo que hace una enfermera ## 0 ## vacunar,vacunas
+Algo que se ve en una tienda de ropa ## 4 ## liquidacion,promociones
+Algo que hace un perro cuando llegas a casa ## 0 ## menear la cola
+Algo que se pone en una ensalada ## 4 ## vinagreta
+Algo que se pone en las uñas ## 0 ## gelish
+Algo que se puede hacer con un plátano ## 3 ## platanos machos
+Algo que hace una persona cuando se enamora ## 0 ## andar feliz
+Algo que se hace en la clase de educación física ## 2 ## calentamiento
+Algo que pasa cuando hay tormenta ## 1 ## rayos
+Algo que las mamás guardan por si acaso ## 1 ## botes de helado,botes de crema
+Algo que le pides al mesero ## 0 ## la cuenta por favor,cobrar
+Algo que haces cuando te pagan la quincena ## 0 ## pagar la renta,pagar la tarjeta
+Algo que se compra en la ferretería ## 1 ## pijas,taquetes
+Algo que nunca falta en la casa de los abuelos ## 6 ## lata de galletas
+Algo que hace un perro cuando se queda solo en la casa ## 2 ## hacer destrozos
+Un lugar donde la gente se queda dormida sin querer ## 0 ## micro,combi,pesero
+Algo que hay en la guantera del carro ## 0 ## poliza
+Algo que hace la gente al despertar un sábado ## 0 ## no levantarse
+Un trabajo que nadie quiere hacer ## 1 ## barrendero
+Algo que hace la gente cuando le toman una foto ## 0 ## decir whisky,sonrisa
+Algo que sale en los comerciales de Navidad ## 0 ## papa noel
+Algo que compras en la gasolinera ## 3 ## sabritas
+Algo que haces cuando ves una cucaracha en la casa ## 2 ## baygon
+Un apodo cariñoso para tu pareja ## 0 ## amorcito
+Un apodo cariñoso para tu pareja ## 3 ## cielito
+Algo que pegas en la puerta del refri ## 3 ## post it
+Algo que se hace en un velorio ## 1 ## chillar
+Un deporte que la gente ve en la tele ## 2 ## nfl
+Algo que haces para quitarte el estrés ## 1 ## ir al gym,ejercitarse
+Algo que se lleva para jugar en la playa ## 5 ## disco volador
+Algo que se toma con el pan dulce ## 1 ## chocolate abuelita,chocolate caliente
+Algo que necesitas para hacer tacos ## 1 ## pastor,bistec,suadero
+Algo que pasa en una clase en línea ## 0 ## se traba,falla la conexion
+Algo que te hace sentir viejo ## 0 ## que te hablen de usted
+Algo que se hace en un autolavado ## 0 ## enjabonar,jabon
+Algo que se hace en un autolavado ## 1 ## aspiradora
+Algo que se hace en un autolavado ## 2 ## pulir,abrillantar
+Algo que se hace en un autolavado ## 4 ## parabrisas,ventanas
+Algo que hace la gente en la playa además de nadar ## 0 ## bronceado
+Algo que hace la gente en la playa además de nadar ## 1 ## mariscos,cocteles
+Algo que hace la gente en la playa además de nadar ## 2 ## pasear
+Algo que hace la gente en la playa además de nadar ## 3 ## pelota,voleibol,castillos de arena,castillos
+Algo que usa la gente para despertarse ## 0 ## celular,alarma del celular
+Algo que usa la gente para despertarse ## 2 ## papa,esposo,esposa,que me despierten
+Algo que usa la gente para despertarse ## 3 ## luz,la ventana
+Algo que usa la gente para despertarse ## 4 ## radio
+Algo que usa la gente para despertarse ## 5 ## perro,gato
+Algo que hay debajo de la cama ## 0 ## pelusa,basura,tierra
+Algo que hay debajo de la cama ## 2 ## chanclas,pantuflas
+Algo que hay debajo de la cama ## 4 ## coco,fantasmas
+Algo que hay debajo de la cama ## 5 ## maletas,cosas guardadas
+Algo que haces en el cine antes de que empiece la película ## 0 ## trailers,anuncios
+Algo que haces en el cine antes de que empiece la película ## 1 ## dulces,nachos,dulceria
+Algo que haces en el cine antes de que empiece la película ## 4 ## sentarse,acomodarse,buscar lugar
+Algo que le enseñas a tu perro ## 0 ## sentado,sit
+Algo que le enseñas a tu perro ## 1 ## saludar
+Algo que le enseñas a tu perro ## 2 ## acostado,abajo,echado
+Algo que le enseñas a tu perro ## 3 ## pipi,popo
+Algo que le enseñas a tu perro ## 4 ## pelota,traer cosas,ir por la pelota
+Algo que tiene un buen hotel ## 1 ## buffet,bufet,desayuno,servicio al cuarto,room service
+Algo que tiene un buen hotel ## 2 ## gym
+Algo que tiene un buen hotel ## 3 ## barra libre,bebidas
+Algo que tiene un buen hotel ## 4 ## masajes,sauna,jacuzzi
+Algo que tiene un buen hotel ## 5 ## ascensor
+Algo que se hace en la clase de música ## 0 ## coro,cantar el himno
+Algo que se hace en la clase de música ## 2 ## tocar,guitarra,piano,tambor,teclado
+Algo que se hace en la clase de música ## 3 ## solfeo,partituras,do re mi
+Algo que no puede faltar en un altar de muertos ## 0 ## retratos
+Algo que no puede faltar en un altar de muertos ## 1 ## flor de muerto,flor de cempasuchil
+Algo que no puede faltar en un altar de muertos ## 2 ## veladoras,veladora,cirios
+Algo que no puede faltar en un altar de muertos ## 4 ## platillos,platillo favorito,bebida favorita
+Algo que no puede faltar en un altar de muertos ## 5 ## papelitos,picado,banderitas
+Algo que haces cuando estás triste ## 1 ## helado,chocolate
+Algo que haces cuando estás triste ## 4 ## desahogarte,llamar a alguien,contarle a alguien
+Algo que haces cuando estás triste ## 5 ## series,tele,netflix
+Algo que haces antes de un examen ## 1 ## persignarte,encomendarte,pedirle a dios
+Algo que haces antes de un examen ## 2 ## estresarte,estres,ansiedad,miedo
+Algo que haces antes de un examen ## 3 ## acordeones,hacer trampa,copiar
+Algo que haces antes de un examen ## 4 ## no dormir,dormir poco,desvelo
+Algo que haces antes de un examen ## 5 ## apuntes,leer los apuntes
+Algo que es redondo ## 0 ## bola,esfera
+Algo que es redondo ## 3 ## llanta,llantas
+Algo que hace la gente en la regadera además de bañarse ## 1 ## reflexionar,planear el dia
+Algo que hace la gente en la regadera además de bañarse ## 4 ## ensayar discusiones,practicar discusiones
+Algo que hace la gente en la regadera además de bañarse ## 5 ## cepillarse los dientes,dientes,cepillarse
+Algo que hace la gente cuando pierde su celular ## 2 ## preocuparse,angustiarse,panico,espantarse
+Algo que hace la gente cuando pierde su celular ## 3 ## ubicacion,localizarlo,ubicarlo,rastrear
+Algo que hace la gente cuando pierde su celular ## 4 ## uno nuevo
+Algo que se lleva en la pañalera ## 1 ## botella,leche,formula
+Algo que se lleva en la pañalera ## 2 ## wipes
+Algo que se lleva en la pañalera ## 5 ## sonaja,mordedera
+Algo que hay en la feria del pueblo ## 0 ## rueda de la fortuna,carrusel,caballitos,sillas voladoras
+Algo que hay en la feria del pueblo ## 1 ## elotes,churros,garnachas,buñuelos,gorditas
+Algo que hay en la feria del pueblo ## 2 ## algodon,algodones
+Algo que hay en la feria del pueblo ## 3 ## fuegos artificiales,castillo,pirotecnia
+Algo que hay en la feria del pueblo ## 4 ## dardos,rifle,tirar globos
+Algo que te da cuando comes mucho ## 0 ## mal del puerco,dormir,modorra
+Algo que te da cuando comes mucho ## 1 ## empacho,indigestion,llenura
+Algo que te da cuando comes mucho ## 2 ## pereza
+Algo que te da cuando comes mucho ## 4 ## reflujo
+Algo que te da cuando comes mucho ## 5 ## inflamacion,inflamado
+Algo que se cae de los árboles ## 1 ## manzanas,naranjas,aguacates,cocos,frutos
+Algo que se cae de los árboles ## 2 ## palos,varas,ramitas
+Algo que se cae de los árboles ## 3 ## huevos,aves
+Algo que haces si te quedas atorado en el elevador ## 0 ## timbre,campana
+Algo que haces si te quedas atorado en el elevador ## 1 ## auxilio,ayuda,golpear la puerta,tocar la puerta
+Algo que haces si te quedas atorado en el elevador ## 2 ## marcar,911,llamar a alguien,llamar a emergencias
+Algo que haces si te quedas atorado en el elevador ## 3 ## calmarse,tranquilizarse
+Algo que haces si te quedas atorado en el elevador ## 5 ## desesperarse,panico,asustarse
+Algo que siempre llevas al gimnasio ## 0 ## termo,cilindro,botella de agua
+Algo que siempre llevas al gimnasio ## 2 ## airpods,cascos
+Algo que siempre llevas al gimnasio ## 5 ## licuado,shake,suplementos,batido
+Algo que se dice cuando alguien estornuda ## 0 ## salucita
+Algo que se dice cuando alguien estornuda ## 2 ## bendito
+Algo que se dice cuando alguien estornuda ## 3 ## mejorate,cuidate
+Algo que hay en una oficina ## 0 ## monitores
+Algo que hay en una oficina ## 1 ## cubiculos,mesas
+Algo que hay en una oficina ## 3 ## copiadora,fotocopiadora
+Algo que hay en una oficina ## 5 ## jefa,gerente,patron
+Algo que hace la gente que llega tarde al trabajo ## 0 ## apurarse,llegar corriendo
+Algo que hace la gente que llega tarde al trabajo ## 1 ## pretexto,pretextos,inventar algo
+Algo que hace la gente que llega tarde al trabajo ## 2 ## a escondidas,esconderse,entrar despacito
+Algo que hace la gente que llega tarde al trabajo ## 4 ## perdon,pedir perdon
+Un animal que da miedo ## 0 ## cascabel
+Un animal que da miedo ## 1 ## tarantula,viuda negra
+Un animal que da miedo ## 4 ## lagarto,caiman
+Algo que haces cuando llega visita a tu casa ## 0 ## cafe,algo de tomar
+Algo que haces cuando llega visita a tu casa ## 2 ## abrazar,recibirlos,dar la bienvenida,bienvenida
+Algo que haces cuando llega visita a tu casa ## 4 ## botana,ofrecer de comer,cocinar
+Algo que hacen los novios ## 0 ## besos,besuquearse
+Algo que hacen los novios ## 1 ## citas,pasear
+Algo que hacen los novios ## 2 ## pelicula
+Algo que hacen los novios ## 3 ## manita
+Algo que hacen los novios ## 4 ## enojarse
+Algo que hacen los novios ## 5 ## chatear,textear,whatsapp
+Algo que se usa para pagar ## 2 ## spei,transferir,deposito,pago con celular
+Algo que se usa para pagar ## 3 ## morralla,cambio
+Algo que se usa para pagar ## 4 ## cupones,vales de despensa
+Algo que la gente le pone a su celular ## 0 ## carcasa,case,forro
+Algo que la gente le pone a su celular ## 1 ## vidrio templado,cristal templado
+Algo que la gente le pone a su celular ## 3 ## clave,pin,patron,huella
+Algo que la gente le pone a su celular ## 4 ## calcomanias,estampas
+Algo que la gente le pone a su celular ## 5 ## popsocket,agarradera,soporte
+Algo que da envidia ## 0 ## rico,millonario
+Algo que da envidia ## 2 ## vacaciones,viajar
+Algo que da envidia ## 4 ## esposo,esposa,que tenga novio
+Algo que da envidia ## 5 ## buen cuerpo,flaco,flaca
+Algo que se rompe seguido en la casa ## 0 ## copas,tazas,vasos de vidrio
+Algo que se rompe seguido en la casa ## 3 ## llave,grifo,tuberia,fuga
+Algo que se rompe seguido en la casa ## 4 ## muebles,mesas
+Algo que se rompe seguido en la casa ## 5 ## vidrios,cristales
+Algo que la gente lleva a la oficina para comer ## 0 ## lonchera,guisado,recalentado,tuper
+Algo que la gente lleva a la oficina para comer ## 2 ## manzana,platano,fruta picada
+Algo que la gente lleva a la oficina para comer ## 3 ## barritas
+Algo que hace la gente cuando ve un perrito en la calle ## 0 ## hacerle cariños,apapacharlo,cargarlo,sobarlo
+Algo que hace la gente cuando ve un perrito en la calle ## 1 ## saludarlo
+Algo que hace la gente cuando ve un perrito en la calle ## 2 ## alimentarlo,comida,croquetas,darle de comer
+Algo que hace la gente cuando ve un perrito en la calle ## 3 ## huir,cruzar la calle,correr
+Algo que se le pone a los chilaquiles ## 1 ## cotija,queso fresco
+Algo que se le pone a los chilaquiles ## 4 ## estrellado,huevo estrellado
+Algo que se le pone a los chilaquiles ## 5 ## refritos
+Algo que hay en todos los mercados ## 1 ## verduras,legumbres
+Algo que hay en todos los mercados ## 2 ## pollo,polleria,pescaderia
+Algo que hay en todos los mercados ## 3 ## comedores,quesadillas,garnachas,comida corrida
+Algo que hay en todos los mercados ## 4 ## floreria
+Algo que hay en todos los mercados ## 5 ## marchantes,marchantas,vendedores,puestos
+Algo que hace la gente para festejar un gol en su casa ## 0 ## gol,gritar gol
+Algo que hace la gente para festejar un gol en su casa ## 1 ## saltar
+Algo que hace la gente para festejar un gol en su casa ## 2 ## abrazar,abrazos,abrazarse
+Algo que hace la gente para festejar un gol en su casa ## 3 ## aplausos
+Algo que hace la gente para festejar un gol en su casa ## 5 ## tirar algo
+Algo que pasa en una noche de juegos de mesa ## 0 ## tramposo,hacer trampa
+Algo que pasa en una noche de juegos de mesa ## 1 ## enojarse,discutir,gritos
+Algo que pasa en una noche de juegos de mesa ## 3 ## comer,papitas,pizza
+Algo que pasa en una noche de juegos de mesa ## 5 ## apostar
+Algo que haces cuando el mesero se tarda ## 0 ## chiflarle,silbarle,gritarle,joven
+Algo que haces cuando el mesero se tarda ## 1 ## reclamar,enojarte,hablar con el gerente
+Algo que haces cuando el mesero se tarda ## 2 ## paciencia,tener paciencia
+Algo que haces cuando el mesero se tarda ## 3 ## salirte,levantarte e irte
+Algo que haces cuando el mesero se tarda ## 4 ## pan,tortillas,totopos
+Un ruido que da miedo en la noche ## 0 ## perros,ladridos,aullido,perros ladrando
+Un ruido que da miedo en la noche ## 1 ## alguien caminando,pisadas
+Un ruido que da miedo en la noche ## 2 ## rechinido,puertas
+Un ruido que da miedo en la noche ## 3 ## un grito,alguien gritando,la llorona
+Un ruido que da miedo en la noche ## 4 ## gatos peleando,maullidos,gatos
+Un ruido que da miedo en la noche ## 5 ## aire
+Algo que se lava cada semana ## 1 ## ropa de cama,fundas
+Algo que se lava cada semana ## 4 ## el baño,escusado
+Algo que ve la gente en Netflix ## 3 ## dibujos animados,monitos
+Algo que ve la gente en Netflix ## 5 ## telenovelas
+Algo que hacen los vecinos chismosos ## 0 ## vigilar,ventana,ver por la ventana,cortina
+Algo que hacen los vecinos chismosos ## 3 ## contar,divulgar
+Algo que hacen los vecinos chismosos ## 4 ## pegar la oreja
+Algo que hacen los vecinos chismosos ## 5 ## barrer,regar las plantas,barrer la banqueta
+Algo que te hace estornudar ## 1 ## chile,chile molido
+Algo que te hace estornudar ## 2 ## catarro
+Algo que te hace estornudar ## 3 ## flores,pasto
+Algo que te hace estornudar ## 5 ## mascotas,pelo de gato
+Algo que ves en un camión o micro ## 0 ## apretados
+Algo que ves en un camión o micro ## 1 ## dulces,chicles
+Algo que ves en un camión o micro ## 2 ## cumbias,radio,bocinas
+Algo que ves en un camión o micro ## 3 ## anuncios,calcomanias,stickers
+Algo que ves en un camión o micro ## 4 ## santos,santitos,rosario
+Algo que ves en un camión o micro ## 5 ## durmiendo,dormidos
+Algo que grita el chofer del camión ## 0 ## suban,subanle
+Algo que grita el chofer del camión ## 1 ## recorranse para atras,atras hay lugar,hay lugares
+Algo que grita el chofer del camión ## 2 ## bajan,bajese,bajada
+Algo que grita el chofer del camión ## 3 ## destino,metro,centro
+Algo que grita el chofer del camión ## 4 ## cambio
+Un lugar donde te piden tu INE ## 0 ## cajero
+Un lugar donde te piden tu INE ## 1 ## elecciones,votaciones
+Un lugar donde te piden tu INE ## 3 ## cantina,disco,discoteca
+Un lugar donde te piden tu INE ## 5 ## paquete,correos,correo
+Algo que se pide en la taquería además de tacos ## 3 ## jamaica,agua fresca,aguas frescas
+Algo que se pide en la taquería además de tacos ## 4 ## cambray
+Algo que se pide en la taquería además de tacos ## 5 ## caldo
+Un tipo de taco ## 0 ## adobada,trompo
+Un tipo de taco ## 2 ## maciza,surtida,buche
+Un tipo de taco ## 3 ## asada,carne asada
+Un tipo de taco ## 5 ## tripitas
+Una salsa que se le pone a los tacos ## 0 ## tomatillo
+Una salsa que se le pone a los tacos ## 1 ## chile de arbol,arbol
+Una salsa que se le pone a los tacos ## 2 ## aguacate,guaca,salsa de aguacate
+Una salsa que se le pone a los tacos ## 5 ## botanera,tapatio,salsa botanera,bufalo
+Una marca de refresco ## 3 ## esprait,esprite
+Una marca de refresco ## 5 ## esquirt
+Algo que te preguntan en el Oxxo al pagar ## 0 ## es todo,seria todo
+Algo que te preguntan en el Oxxo al pagar ## 1 ## redondeo,donativo
+Algo que te preguntan en el Oxxo al pagar ## 2 ## spin,monedero
+Algo que te preguntan en el Oxxo al pagar ## 3 ## recibo,comprobante
+Algo que te preguntan en el Oxxo al pagar ## 4 ## efectivo,como va a pagar
+Algo que te preguntan en el Oxxo al pagar ## 5 ## bolsita
+Algo que no sirve en la casa y nadie arregla ## 0 ## fuga,grifo,el lavabo
+Algo que no sirve en la casa y nadie arregla ## 1 ## chapa,cerradura,bisagra
+Algo que no sirve en la casa y nadie arregla ## 2 ## la luz,lampara,focos
+Algo que no sirve en la casa y nadie arregla ## 4 ## cajones,el ropero
+Algo que se va cuando llueve fuerte ## 0 ## corriente,energia,apagon
+Algo que se va cuando llueve fuerte ## 3 ## vendedores,puestos
+Algo que se va cuando llueve fuerte ## 5 ## sky,la tele
+Algo que tiene toda cocina mexicana ## 0 ## mortero,metate
+Algo que tiene toda cocina mexicana ## 2 ## tortillas,canasta de tortillas
+Algo que tiene toda cocina mexicana ## 3 ## olla de barro,cazuela,frijolera
+Algo que tiene toda cocina mexicana ## 5 ## salsa
+Algo que tomas cuando tienes gripa ## 0 ## tecito,te de jengibre,te con miel,manzanilla,jengibre,limon con miel
+Algo que tomas cuando tienes gripa ## 1 ## consome
+Algo que tomas cuando tienes gripa ## 2 ## antigripal,paracetamol,medicamento
+Algo que tomas cuando tienes gripa ## 3 ## naranja,vitamina c
+Algo que tomas cuando tienes gripa ## 4 ## vaporu
+Un remedio casero mexicano ## 1 ## tecito,te de hierbabuena,te de canela,hierbabuena
+Un remedio casero mexicano ## 2 ## limon
+Un remedio casero mexicano ## 3 ## sobador,masaje
+Una telenovela mexicana famosa ## 1 ## rbd
+Una telenovela mexicana famosa ## 2 ## catalina creel
+Un platillo de las fiestas patrias ## 1 ## nogada
+Un platillo de las fiestas patrias ## 3 ## enmoladas,enfrijoladas
+Un platillo de las fiestas patrias ## 5 ## garnachas
+Algo que ves la noche del Grito ## 1 ## pirotecnia,fuegos,castillo
+Algo que ves la noche del Grito ## 2 ## viva mexico,el grito,grito
+Algo que ves la noche del Grito ## 4 ## bigotes
+Algo que ves la noche del Grito ## 5 ## musica
+Un deporte que se juega en la calle ## 1 ## basquet,basketball,baloncesto
+Un deporte que se juega en la calle ## 3 ## ciclismo
+Un deporte que se juega en la calle ## 4 ## patinar,patines
+Un equipo de futbol mexicano ## 2 ## unam
+Un equipo de futbol mexicano ## 3 ## la maquina,maquina,cementeros
+Un equipo de futbol mexicano ## 4 ## uanl
+Un futbolista famoso ## 1 ## ronaldo
+Un futbolista famoso ## 3 ## hugol
+Un futbolista famoso ## 4 ## guillermo ochoa,memo
+Algo que llevas al estadio ## 2 ## entradas
+Algo que llevas al estadio ## 5 ## corneta,tambor,vuvuzela
+Algo que compras de recuerdo en un viaje ## 3 ## caballito,vasito,tarro
+Algo que compras de recuerdo en un viaje ## 5 ## adornos,figuras,figuritas
+Algo que se lleva en un viaje por carretera ## 0 ## papitas,tortas,lonche,sandwiches
+Algo que se lleva en un viaje por carretera ## 1 ## playlist,bocina,discos
+Algo que se lleva en un viaje por carretera ## 2 ## bebidas,refrescos
+Algo que se lleva en un viaje por carretera ## 3 ## cojin
+Algo que te revisan en el aeropuerto ## 0 ## mochila,equipaje de mano,bolsa
+Algo que te revisan en el aeropuerto ## 1 ## identificacion,ine,documentos,visa
+Algo que te revisan en el aeropuerto ## 4 ## laptop,electronicos,aparatos
+Algo que te revisan en el aeropuerto ## 5 ## cinto,hebilla
+Algo que haces al llegar al cuarto de hotel ## 1 ## revisar,explorar,checar el cuarto
+Algo que haces al llegar al cuarto de hotel ## 2 ## nadar
+Algo que haces al llegar al cuarto de hotel ## 3 ## clima,aire acondicionado
+Algo que haces al llegar al cuarto de hotel ## 5 ## vista
+Una palabra que dicen mucho los mexicanos ## 0 ## buey,we
+Una palabra que dicen mucho los mexicanos ## 1 ## chida,padre
+Una palabra que dicen mucho los mexicanos ## 4 ## la neta
+Algo que dices cuando algo te sorprende ## 2 ## ay dios,dios santo
+Algo que dices cuando algo te sorprende ## 3 ## apoco,a poco si
+Algo que dices cuando algo te sorprende ## 4 ## no puede ser,no te creo
+Algo que dices cuando algo te sorprende ## 5 ## guau,uau
+Algo que le pones a una quesadilla ## 0 ## quesillo
+Algo que le pones a una quesadilla ## 2 ## setas,champis
+Algo que le pones a una quesadilla ## 4 ## cuitlacoche
+Algo que pides en una fonda ## 0 ## menu,menu del dia,guisado,plato fuerte
+Algo que pides en una fonda ## 1 ## consome
+Algo que pides en una fonda ## 2 ## agua fresca,jamaica,horchata,agua de sabor
+Algo que pides en una fonda ## 5 ## gelatina,flan
+Una marca de papitas ## 2 ## rufles
+Una marca de papitas ## 3 ## chitos,chetos
+Una marca de papitas ## 4 ## barcel
+Algo que haces con tu primer sueldo ## 0 ## gastarlo,gastar
+Algo que haces con tu primer sueldo ## 2 ## guardarlo,ahorro
+Algo que haces con tu primer sueldo ## 3 ## deudas,pagar
+Algo que haces con tu primer sueldo ## 4 ## fiesta,ir de fiesta
+Algo que haces con tu primer sueldo ## 5 ## papas,mis papas,ayudar en la casa,dar para el gasto
+Algo que da miedo hacer por primera vez ## 2 ## exponer
+Algo que da miedo hacer por primera vez ## 3 ## primer trabajo
+Algo que da miedo hacer por primera vez ## 5 ## declararse,pedir ser novios,pedir matrimonio,decirle a alguien que te gusta
+Algo que te preguntan en una entrevista de trabajo ## 0 ## por que quieres el trabajo,por que te interesa
+Algo que te preguntan en una entrevista de trabajo ## 1 ## salario,pretensiones,cuanto quieres
+Algo que te preguntan en una entrevista de trabajo ## 3 ## domicilio,direccion
+Algo que te preguntan en una entrevista de trabajo ## 4 ## virtudes,debilidades,fortalezas
+Algo que te preguntan en una entrevista de trabajo ## 5 ## empezar,disponibilidad
+Algo que hacen los godínez en la oficina ## 1 ## tupper,lonche
+Algo que hacen los godínez en la oficina ## 2 ## esperar la salida,contar las horas,salida
+Algo que hacen los godínez en la oficina ## 5 ## cobrar,dia de pago
+Algo que haces el viernes en la noche ## 0 ## fiesta,antro,bar,ir de fiesta
+Algo que haces el viernes en la noche ## 1 ## netflix,series
+Algo que haces el viernes en la noche ## 2 ## descansar
+Algo que haces el viernes en la noche ## 4 ## pizza,tacos
+Algo que haces el viernes en la noche ## 5 ## xbox,play,jugar play
+Algo que se pide a domicilio ## 1 ## burgers,hamburguesa
+Algo que se pide a domicilio ## 4 ## alitas,pollo frito,kentucky
+Algo que se pide a domicilio ## 5 ## china,chino,arroz frito
+Una app que todos tienen en el celular ## 0 ## wasap,guasap,whatsap
+Una app que todos tienen en el celular ## 1 ## feis,fb
+Una app que todos tienen en el celular ## 4 ## yutub
+Algo que haces apenas abres los ojos en la mañana ## 1 ## posponer,despertador,posponer la alarma
+Algo que haces apenas abres los ojos en la mañana ## 2 ## bostezar,desperezarte
+Algo que haces apenas abres los ojos en la mañana ## 3 ## pipi
+Algo que haces apenas abres los ojos en la mañana ## 4 ## cinco minutos mas,otro ratito
+Algo que haces apenas abres los ojos en la mañana ## 5 ## persignarte,dar gracias
+Algo que se le acaba al celular en el peor momento ## 0 ## carga
+Algo que se le acaba al celular en el peor momento ## 2 ## credito,recarga
+Algo que se le acaba al celular en el peor momento ## 3 ## almacenamiento
+Algo que hay en la cajuela del carro ## 1 ## llave de cruz,herramientas,triangulos
+Algo que hay en la cajuela del carro ## 3 ## pasacorriente,cables pasa corriente
+Algo que hay en la cajuela del carro ## 5 ## agua
+Algo que se le descompone a un carro ## 0 ## ponchadura,ponchada,se poncha
+Algo que se le descompone a un carro ## 1 ## acumulador
+Algo que se le descompone a un carro ## 2 ## radiador,se calienta
+Algo que se le descompone a un carro ## 3 ## balatas
+Algo que se le descompone a un carro ## 4 ## clima
+Algo que se le descompone a un carro ## 5 ## faros,focos
+Un síntoma de la gripa ## 0 ## congestion,nariz,escurrimiento nasal
+Un síntoma de la gripa ## 4 ## estornudar
+Un síntoma de la gripa ## 5 ## cabeza,migraña
+Algo que te dice el doctor ## 0 ## que tiene,como se siente,que le pasa,donde le duele
+Algo que te dice el doctor ## 3 ## descansar,quedarse en cama
+Algo que te dice el doctor ## 4 ## inhale
+Algo que te dice el doctor ## 5 ## medicina,pastillas
+Un regalo típico de Navidad ## 0 ## pijama,sueter
+Un regalo típico de Navidad ## 1 ## muñeca,carritos
+Un regalo típico de Navidad ## 2 ## locion,colonia
+Un regalo típico de Navidad ## 3 ## tablet
+Algo que se cena en Navidad ## 0 ## guajolote
+Algo que se cena en Navidad ## 2 ## romeros
+Algo que se cena en Navidad ## 3 ## lomo
+Algo que se hace el 14 de febrero ## 0 ## ramo
+Algo que se hace el 14 de febrero ## 1 ## cita,salir,cena romantica
+Algo que se hace el 14 de febrero ## 3 ## tarjeta,cartita
+Algo que se hace el 14 de febrero ## 4 ## osito,oso de peluche
+Algo que se hace el 14 de febrero ## 5 ## estar solo,estar sola
+Algo que se le regala a una mamá el 10 de mayo ## 0 ## rosas,ramo,ramo de flores
+Algo que se le regala a una mamá el 10 de mayo ## 2 ## restaurante,llevarla a comer
+Algo que se le regala a una mamá el 10 de mayo ## 3 ## manualidad
+Algo que se le regala a una mamá el 10 de mayo ## 4 ## olla,sarten,vajilla,trastes,bateria de cocina
+Algo que se le regala a una mamá el 10 de mayo ## 5 ## locion,colonia
+Una materia de la escuela ## 1 ## lengua,lenguaje
+Una materia de la escuela ## 3 ## quimica,fisica,ciencias naturales
+Una materia de la escuela ## 5 ## gimnasia,deporte
+Algo que se te olvida llevar a la escuela ## 1 ## lunch,lonchera,almuerzo,comida
+Algo que se te olvida llevar a la escuela ## 2 ## cuaderno
+Algo que se te olvida llevar a la escuela ## 3 ## estuche,colores,lapicera
+Algo que se te olvida llevar a la escuela ## 4 ## chamarra
+Algo que se te olvida llevar a la escuela ## 5 ## gafete
+Algo que hacía tu maestra de primaria ## 1 ## gritar,castigar
+Algo que hacía tu maestra de primaria ## 5 ## reporte
+Algo que se hace en la escuela los lunes ## 0 ## himno nacional,himno,ceremonia,cantar el himno
+Algo que se hace en la escuela los lunes ## 5 ## uniforme,uniforme blanco
+Una carrera universitaria ## 2 ## sistemas
+Una carrera universitaria ## 3 ## contabilidad
+Una carrera universitaria ## 4 ## arquitecto
+Una carrera universitaria ## 5 ## psicologo
+Algo que hay en una graduación ## 1 ## titulo,certificado
+Algo que hay en una graduación ## 4 ## bailar
+Algo que haces con las tortillas duras ## 3 ## sopa azteca
+Algo que haces con las tortillas duras ## 4 ## perros,gallinas,puercos
+Algo que hay en un puesto de tacos ## 0 ## carne,pastor
+Algo que hay en un puesto de tacos ## 4 ## sillas,banquitos
+Un pan dulce ## 1 ## croissant
+Algo que ves en el Metro ## 0 ## apretados,multitud,tumulto
+Algo que ves en el Metro ## 5 ## guardias,seguridad
+Algo que pasa en el transporte en hora pico ## 1 ## lleno,va lleno
+Algo que pasa en el transporte en hora pico ## 2 ## sudor
+Algo que pasa en el transporte en hora pico ## 3 ## asaltos,asaltan,rateros,carteristas
+Algo que pasa en el transporte en hora pico ## 5 ## retrasos,se detiene
+Algo que hace la gente en la plaza del pueblo el domingo ## 0 ## dar la vuelta,dar vueltas
+Algo que hace la gente en la plaza del pueblo el domingo ## 1 ## elotes,esquites,churros,tacos
+Algo que hace la gente en la plaza del pueblo el domingo ## 2 ## iglesia
+Algo que hace la gente en la plaza del pueblo el domingo ## 5 ## bailar,danzon
+Algo que vende el señor que pasa por la calle ## 0 ## tamalero
+Algo que vende el señor que pasa por la calle ## 1 ## camotero,platanos
+Algo que vende el señor que pasa por la calle ## 2 ## esquites
+Algo que vende el señor que pasa por la calle ## 3 ## panadero
+Algo que vende el señor que pasa por la calle ## 4 ## gasero
+Algo que vende el señor que pasa por la calle ## 5 ## paletero
+Algo que se oye en la calle en la mañana ## 1 ## gallo
+Algo que se oye en la calle en la mañana ## 2 ## tamalero
+Algo que se oye en la calle en la mañana ## 4 ## claxon
+Algo que se oye en la calle en la mañana ## 5 ## campana,campanita,basurero
+Algo que haces en un puente vacacional ## 0 ## salir,vacacionar,salir de viaje
+Algo que haces en un puente vacacional ## 1 ## descansar
+Algo que haces en un puente vacacional ## 3 ## netflix
+Algo que haces en un puente vacacional ## 5 ## ir al pueblo
+Algo que haces si llueve y no traes paraguas ## 1 ## empaparte
+Algo que haces si llueve y no traes paraguas ## 2 ## refugiarte,resguardarte,meterte a una tienda
+Algo que haces si llueve y no traes paraguas ## 3 ## bolsa,periodico,chamarra,taparte la cabeza
+Algo que haces si llueve y no traes paraguas ## 4 ## didi
+Algo que haces si llueve y no traes paraguas ## 5 ## comprar,comprar paraguas,comprar sombrilla
+Algo que se lleva a la alberca ## 0 ## short,bañador,trusa
+Algo que se lleva a la alberca ## 2 ## crema,protector
+Algo que se lleva a la alberca ## 3 ## googles,visor
+Algo que se lleva a la alberca ## 4 ## salvavidas,inflable,llanta
+Algo que haces en una tormenta eléctrica ## 0 ## desenchufar,apagar los aparatos,apagar todo
+Algo que haces en una tormenta eléctrica ## 1 ## esconderte,quedarte en casa,meterte a la casa
+Algo que haces en una tormenta eléctrica ## 5 ## rayos,relampagos
+Algo que tiene un perro ## 0 ## rabo,colita
+Algo que tiene un perro ## 3 ## plato,comida
+Algo que tiene un perro ## 4 ## cadena
+Algo que tiene un perro ## 5 ## casita
+Un animal que es símbolo de México ## 1 ## axolotl
+Un animal que es símbolo de México ## 2 ## xoloitzcuintli,perro azteca
+Un animal que es símbolo de México ## 3 ## tigre,ocelote
+Un comediante mexicano ## 0 ## mario moreno
+Un comediante mexicano ## 1 ## roberto gomez bolaños,chavo del 8
+Un comediante mexicano ## 2 ## eugenio
+Un comediante mexicano ## 5 ## franco
+Un personaje de El Chavo del 8 ## 1 ## ramon
+Un personaje de El Chavo del 8 ## 4 ## florinda
+Un personaje de El Chavo del 8 ## 5 ## maestro longaniza,profesor
+Algo que hacías en el recreo ## 0 ## almorzar,desayunar,lunch
+Algo que hacías en el recreo ## 1 ## jugar,cascarita
+Algo que hacías en el recreo ## 3 ## cooperativa,comprar,tienda
+Algo que hacías en el recreo ## 5 ## atrapadas,correteadas
+Algo que gritan los niños cuando juegan ## 2 ## un dos tres
+Algo que gritan los niños cuando juegan ## 3 ## no juego,ya no
+Algo que gritan los niños cuando juegan ## 4 ## trampa,trampas
+Algo que pasa en La Rosa de Guadalupe ## 0 ## airecito,aire blanco
+Algo que pasa en La Rosa de Guadalupe ## 2 ## virgen,rezan
+Algo que pasa en La Rosa de Guadalupe ## 4 ## acoso
+Algo que pasa en La Rosa de Guadalupe ## 5 ## final feliz,moraleja
+Algo que hace la gente en el Buen Fin ## 0 ## gastar
+Algo que hace la gente en el Buen Fin ## 1 ## deudas
+Algo que hace la gente en el Buen Fin ## 3 ## formarse
+Algo que hace la gente en el Buen Fin ## 4 ## descuentos,gangas,promociones
+Algo que se compra a meses sin intereses ## 5 ## sala,colchon,comedor
+Algo que da pena que te pase en la calle ## 0 ## resbalarte,caer
+Algo que da pena que te pase en la calle ## 5 ## que te griten,te gritan
+Algo que te quita el sueño ## 1 ## problemas,ansiedad,pensamientos,deudas
+Algo que te quita el sueño ## 4 ## ronquidos,vecinos
+Algo que se hace con un mango ## 0 ## tajin,con limon y chile
+Algo que se hace con un mango ## 2 ## jugo,smoothie,batido
+Algo que se hace con un mango ## 4 ## chamoyada
+Algo que se hace con un mango ## 5 ## coctel de frutas
+Un guisado para tacos ## 1 ## chorizo
+Un tipo de mole ## 0 ## de puebla
+Un tipo de mole ## 1 ## oaxaqueño,de oaxaca
+Un tipo de mole ## 2 ## pipian
+Algo que comes en la calle en la noche ## 3 ## burgers
+Algo que comes en la calle en la noche ## 5 ## pan dulce,conchas
+Algo que compras en la panadería ## 0 ## virote,pan blanco
+Algo que compras en la panadería ## 1 ## pan dulce
+Algo que se hace el Día del Padre ## 2 ## parrillada,asado
+Algo que se hace el Día del Padre ## 3 ## partido
+Algo que se hace el Día del Padre ## 4 ## abrazarlo,abrazo
+Algo que haces cuando no encuentras las llaves ## 0 ## voltear la casa
+Algo que haces cuando no encuentras las llaves ## 2 ## desesperarte
+Algo que haces cuando no encuentras las llaves ## 3 ## copia,duplicado,otras llaves
+Algo que haces cuando tienes hambre y no hay comida ## 0 ## rappi,uber eats,didi food
+Algo que haces cuando tienes hambre y no hay comida ## 1 ## oxxo,super,tiendita
+Algo que haces cuando tienes hambre y no hay comida ## 3 ## sincronizadas
+Algo que haces cuando tienes hambre y no hay comida ## 5 ## dormir
+Algo que se calienta en el microondas ## 0 ## recalentado,tupper,guisado
+Algo que se calienta en el microondas ## 3 ## chocolate
+Algo que usas para no mojarte ## 1 ## capa,chubasquero
+Algo que usas para no mojarte ## 3 ## capucha,sombrero
+Algo que usas para no mojarte ## 4 ## nylon
+Algo que tiene una casa de ricos ## 1 ## patio,jardines
+Algo que tiene una casa de ricos ## 4 ## balcon
+Algo que tiene una casa de ricos ## 5 ## gym
+Algo que hay en la sala de una casa ## 3 ## pinturas,retratos
+Algo que hay en la sala de una casa ## 4 ## alfombra
+Algo que se hace el día de limpieza en la casa ## 3 ## quitar el polvo,limpiar los muebles
+Algo que se hace el día de limpieza en la casa ## 4 ## tender la ropa
+Algo que hace la gente cuando le dan una mala noticia ## 3 ## desmayarse
+Algo que hace la gente cuando le dan una mala noticia ## 5 ## shock,sin palabras,en shock
+Algo que haces si te llega dinero que no esperabas ## 1 ## guardarlo,invertirlo
+Algo que haces si te llega dinero que no esperabas ## 2 ## deudas
+Algo que haces si te llega dinero que no esperabas ## 5 ## contarle a todos
+Algo que comprarías si te sacas la lotería ## 0 ## mansion,terreno
+Algo que comprarías si te sacas la lotería ## 2 ## viajar,vacaciones
+Algo que comprarías si te sacas la lotería ## 3 ## un local,una tienda,negocio propio
+Algo que hace la gente para ahorrar ## 2 ## no gastar,quedarse en casa
+Algo que hace la gente para ahorrar ## 3 ## lonche,tupper,llevar lonche
+Algo que hace la gente para ahorrar ## 4 ## cuenta de ahorro,ahorrar en el banco
+Algo que hacen los novios cuando se pelean ## 0 ## ley del hielo,no se hablan
+Algo que hacen los novios cuando se pelean ## 1 ## discutir,pelear
+Algo que hacen los novios cuando se pelean ## 4 ## disculparse,contentarse,reconciliarse
+Algo que hacen los novios cuando se pelean ## 5 ## dormir en el sillon,sillon
+Algo que hace la gente cuando le gusta alguien ## 0 ## chivearse,chiveado,ponerse rojo,sonrojarse,apenarse
+Algo que hace la gente cuando le gusta alguien ## 2 ## ponerse guapo,ponerse guapa
+Algo que hace la gente cuando le gusta alguien ## 3 ## escribirle,mensajes
+Algo que hace la gente cuando le gusta alguien ## 5 ## espiar sus redes,revisar sus redes,ver sus fotos
+Una señal de que tu pareja está enojada ## 0 ## ley del hielo,no te contesta
+Una señal de que tu pareja está enojada ## 1 ## no tengo nada
+Una señal de que tu pareja está enojada ## 3 ## portazo,azotar puertas
+Algo que un mexicano lleva a la playa ## 0 ## cervezas,chelas,cooler
+Algo que un mexicano lleva a la playa ## 1 ## sandwiches,tupper
+Algo que un mexicano lleva a la playa ## 3 ## protector solar
+Un videojuego de futbol ## 1 ## winning eleven
+Un personaje de Nintendo ## 4 ## donkey
+Un anime de peleas ## 0 ## goku
+Un anime de peleas ## 4 ## jujutsu
+Un anime de peleas ## 5 ## saint seiya
+Algo que hace un gamer cuando gana ## 4 ## trolear
+Algo que se compra en una consola ## 1 ## trajes,aspectos
+Un juego de peleas ## 1 ## mortal
+Un juego de peleas ## 4 ## kof
