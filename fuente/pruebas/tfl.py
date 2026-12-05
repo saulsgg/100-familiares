@@ -10,11 +10,15 @@ async def until(pg,e,ms=15000):
     if not r: raise SystemExit('NO PASÓ: '+e)
 FLQ='!document.querySelector("#flp").hidden&&!document.querySelector("#flpq").hidden'
 async def answer5(pg,ans):
+    # None = «Paso»: la pregunta se va al final y vuelve a salir; al final se contesta con algo que no cuenta
     for a in ans:
         await until(pg,FLQ,8000)
         if a is None: await pg.click('#flpskip')
         else: await pg.fill('#flpi',a); await pg.press('#flpi','Enter')
         await pg.wait_for_timeout(150)
+    for k in range(5):
+        if not await pg.evaluate(FLQ): break
+        await pg.fill('#flpi','zzz'); await pg.press('#flpi','Enter'); await pg.wait_for_timeout(150)
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(**CHROME,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])

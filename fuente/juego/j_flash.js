@@ -11,10 +11,20 @@ function flOk(){return CFG.flash!==0&&!G.flashDone&&[0,1].every(t=>flPhones(t).l
 /* «Paso» (dic 2026): el celular avisa {t:'flp',i} y manda esa pregunta al final; escrito «paso» también cuenta */
 const FLPASO=/^(yo\s*)?pa+s+o+[!.¡\s]*$|^pass[!.\s]*$/i,flIsPaso=t=>FLPASO.test(String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim());
 const fl2=()=>[[[],[]],[[],[]]];
-function flMatch(q,text){let best=0,bi=-1;q.a.forEach((a,i)=>{const s=mBest(text,a);if(s>best+1e-9){best=s;bi=i}});return bi}
-function flPickQs(){const bl=new Set(LSx.get('j-black',[])),sn=new Set();NH.P.forEach(p=>{if(p.seen)p.seen.forEach(x=>sn.add(x))});
-  let pool=DB.r.map((q,i)=>i).filter(i=>DB.r[i].a.length>=5&&!G.used.includes(i)&&!bl.has(DB.r[i].q));const fr=pool.filter(i=>!sn.has(qid(DB.r[i].q)));if(fr.length>=5)pool=fr;
-  const out=[];while(out.length<5&&pool.length){const k=Math.floor(Math.random()*pool.length);out.push(pool.splice(k,1)[0])}out.forEach(i=>G.used.push(i));saveG();return out.map(i=>DB.r[i])}
+/* en la Ronda Relámpago se acepta más variedad que en la normal (mLoose en j_match.js) */
+function flMatch(q,text){return flIsPaso(text)?-1:mLoose(q,text)}
+/* preguntas (dic 2026): primero las cortas de la Ronda Relámpago (DB.f), luego las normales. Sin repetir: ni las que ya
+   salieron con este grupo (en cualquiera de sus pantallas, grExcl), ni las que ya vio alguien de los que están, ni las que
+   ya usó esta pantalla (j-flu). Si ya no alcanzan, se vale repetir. Al escogerlas se anotan igual que las normales. */
+function flPickQs(){const bl=new Set(LSx.get('j-black',[])),gx=grExcl(),sn=new Set(),lu=new Set(LSx.get('j-flu',[]));
+  NH.P.forEach(p=>{if(p.seen&&p.team>=0)p.seen.forEach(x=>sn.add(x))});
+  const ok=q=>q&&q.a&&q.a.length>=5&&!bl.has(q.q)&&(CFG.gamer!==0||q.c!=='gamer')&&(!q.g||q.g===GR.cur),fresh=q=>{const k=qid(q.q);return!gx.has(k)&&!lu.has(k)&&!sn.has(k)};
+  const F=(DB.f||[]).filter(ok),RI=DB.r.map((q,i)=>i).filter(i=>ok(DB.r[i]));
+  const tiers=[F.filter(fresh),RI.filter(i=>!G.used.includes(i)&&fresh(DB.r[i])).map(i=>DB.r[i]),F.filter(q=>!gx.has(qid(q.q))),RI.filter(i=>!G.used.includes(i)).map(i=>DB.r[i]),F,RI.map(i=>DB.r[i])];
+  const out=[];for(const T of tiers){const pool=T.filter(q=>!out.includes(q));while(out.length<5&&pool.length)out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);if(out.length>=5)break}
+  const L=LSx.get('j-flu',[]).filter(x=>typeof x==='string');
+  out.forEach(q=>{const k=qid(q.q),i=DB.r.indexOf(q);if(i>=0&&!G.used.includes(i))G.used.push(i);if(!L.includes(k))L.push(k);try{grSeen(k)}catch(e){}NH.P.forEach(p=>{try{pe(p,'q',null,{id:k})}catch(e){}})});
+  LSx.set('j-flu',L.slice(-300));saveG();return out}
 function flSend(p,m){if(p)nhTo(p,Object.assign({t:'fl',id:FL.id},m),1)}
 function flNames(t){return FL.pl[t].map(u=>{const p=NH.P.get(u);return p?p.name:''})}
 function flStart(){FL={id:Date.now(),ph:'pick',qs:flPickQs(),pl:[[],[]],ans:[[[],[]],[[],[]]],done:[[0,0],[0,0]],got:fl2(),pz:fl2(),pzt:[[0,0],[0,0]],pzn:[[0,0],[0,0]],mi:[[[],[]],[[],[]]],cells:[],sum:[0,0],end:performance.now()+FL_PICK*1000,tot:FL_PICK};
@@ -81,3 +91,4 @@ function flAbort(){if(!FL)return;clearTimeout(FL.T);const id=FL.id;[0,1].forEach
   else if(FL.ph==='b1'||FL.ph==='b2'){const b=FL.bat;if(FL.pl[t][b]===p.uid&&FL.done[t][b]<5)flSend(p,{st:'ask',b,qs:FL.qs.map(q=>q.q),got:[0,1,2,3,4].map(k=>FL.got[t][b][k]?1:0),end:FL.end,sec:Math.max(1,Math.round((FL.end-performance.now())/1000)),again:FL.pl[t][0]===FL.pl[t][1]&&b===1});
     else flSend(p,{st:'wait',txt:`${flNames(t)[b]} está contestando por ${losN(t)}…`,sub:'¡No le soplen! 🤫'})}
   else if(FL.ph==='rev')flSend(p,{st:'rev'})})}}
+window.__j.flPick=()=>flPickQs();window.__j.flT=()=>({DB,GR,GD,LSx,qid,mBest,mLoose});

@@ -48,7 +48,8 @@ function mDL(a,b){const m=a.length,n=b.length;if(!m||!n)return Math.max(m,n);con
     if(i>1&&j>1&&ca===b[j-2]&&a[i-2]===cb)v=Math.min(v,d[i-2][j-2]+.6);d[i][j]=v}return d[m][n]}
 const mTol=n=>n<=3?0:n<=4?.6:n<=6?1:n<=9?1.6:2.2;
 /* 2 = es la misma palabra (o sinónimo, o suena igual, o mismo verbo); 1 = parece error de dedo; 0 = no */
-function mTok(g0,a0){if(g0===a0)return 2;const g=mClit(g0),a=mClit(a0);if(g===a)return 2;const sg=mStem(g),sa=mStem(a);if(sg===sa)return sg.length>=4?2:1;
+const MNUM={0:'cero',1:'uno',2:'dos',3:'tres',4:'cuatro',5:'cinco',6:'seis',7:'siete',8:'ocho',9:'nueve',10:'diez',11:'once',12:'doce',15:'quince',20:'veinte',24:'veinticuatro',30:'treinta',50:'cincuenta',100:'cien',1000:'mil'};
+function mTok(g0,a0){g0=MNUM[g0]||g0;a0=MNUM[a0]||a0;if(g0===a0)return 2;const g=mClit(g0),a=mClit(a0);if(g===a)return 2;const sg=mStem(g),sa=mStem(a);if(sg===sa)return sg.length>=4?2:1;
   const pg=mPh(g),pa=mPh(a);if(pg===pa)return 2;const spg=mStem(pg),spa=mStem(pa);if(spg===spa&&spg.length>=4)return 2;
   const x=mSyn(g);if(x!=null&&x===mSyn(a))return 2;
   if(pg[0]!==pa[0]&&g[0]!==a[0])return 0;
@@ -83,4 +84,23 @@ function mNear(text){const gT=mSig(text);if(!gT.length||!R)return -1;
   for(let i=0;i<R.n;i++){if(R.rev[i])continue;const a=R.q.a[i],all=mSig(a[0].replace(/[()]/g,' ')).concat(...(a[2]||[]).map(x=>mSig(x)));
     if(gT.every(g=>all.some(w=>mTok(g,w)===2)))return i}
   return -1}
-window.__j.mNear=mNear;window.__j.matchAns=matchAns;
+/* Ronda Relámpago (dic 2026): ahí se escribe con prisa y no hay árbitro, así que se acepta más que en la ronda normal:
+   muletillas («pues», «creo que», «jaja»), errores de dedo más grandes, palabras cortadas («refrige») y que lo escrito
+   sea parte de la respuesta («pesas» → «Levantar pesas»). Si lo escrito se parece a varias, gana la que más se parece
+   (y si empatan, la más popular). Regresa el número de la respuesta o -1. */
+const MFILL=new Set('pues pus pos ps creo yo digo mmm mm mmmm eh ehh este ah ay tipo osea bueno ok okey obvio obviamente quizas quiza seguro seguramente tal vez segun'.split(' '));
+function mLTok(g,a){const v=mTok(g,a);if(v)return v;
+  if(g.length>=4&&a.length>=5&&a.startsWith(g)&&g.length>=a.length*.6)return 1;
+  const pg=mPh(mClit(g)),pa=mPh(mClit(a)),n=Math.max(pg.length,pa.length);if(n<6||pg[0]!==pa[0])return 0;
+  return mDL(pg,pa)<=mTol(n)+.5?1:0}
+function mLoose(q,text){const t=mNorm(text).split(' ').filter(w=>w&&!MFILL.has(w)&&!/^(ja|je|ji|jo|xd)+$/.test(w)).join(' ');if(!t)return -1;
+  let best=0,bi=-1;q.a.forEach((a,i)=>{const s=mBest(t,a);if(s>best+1e-9){best=s;bi=i}});if(bi>=0)return bi;
+  const gT=mSig(t).filter(g=>g.length>2||/\d/.test(g));if(!gT.length)return -1;
+  q.a.forEach((a,i)=>{const forms=[a[0].replace(/[()]/g,' ')].concat(a[2]||[]);
+    for(const f of forms){const W=mSig(f),req=mReq(f);if(!W.length)continue;let sum=0,ok=true,st=0;const cov=new Set();
+      for(const g of gT){let b=0,bw=null;for(const w of W){const v=mLTok(g,w);if(v>b){b=v;bw=w;if(v===2)break}}if(!b){ok=false;break}sum+=b;if(b===2)st++;if(req.includes(bw))cov.add(bw)}
+      /* que todo lo escrito tenga que ver, que traiga algo importante y, si todo es «error de dedo», que esté completa */
+      if(!ok||![...cov].some(w=>!mIsWeak(w))||(!st&&cov.size<req.length))continue;
+      const s=cov.size/req.length+.5*sum/(2*gT.length);if(s>best+1e-9){best=s;bi=i}}});
+  return bi}
+window.__j.mLoose=mLoose;window.__j.mNear=mNear;window.__j.matchAns=matchAns;

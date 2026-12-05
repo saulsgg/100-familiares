@@ -1,0 +1,80 @@
+# ===== dic 2026: preguntas cortas para la Ronda Relámpago (se contestan rápido, de la vida diaria) =====
+# Mismo formato que nuevas*.txt. Van aparte (en "f" de preguntas.json) y la Ronda Relámpago las usa primero.
+Un color de carro || Blanco:30 | Negro:25 | Rojo:18 | Gris:12:plateado,plata | Azul:10
+Algo que tiene ruedas || Carro:40:coche,auto | Bicicleta:20:bici | Patineta:12:skate,patín | Camión:10:autobús,camion | Moto:8 | Patines:5
+Algo que se come con tortilla || Frijoles:25:frijolitos | Carne:22:carne asada,bistec | Huevo:15:huevos | Queso:12:quesadilla | Aguacate:8:guacamole | Salsa:6:chile
+Un mueble de la casa || Sillón:30:sofá,sillones | Mesa:22:comedor | Cama:20 | Silla:12:sillas | Ropero:8:clóset,armario | Librero:4
+Un instrumento musical || Guitarra:45 | Piano:22:teclado | Batería:12:tambor | Violín:10 | Trompeta:6 | Flauta:5
+Algo que está frío || Hielo:40 | Helado:20:nieve,nieves | Refri:15:refrigerador | Agua:10:agua fría | Paleta:8:paletas | Invierno:5
+Una verdura verde || Lechuga:30 | Brócoli:25 | Pepino:15 | Calabacita:12:calabaza | Chile:8:chile verde | Nopal:7:nopales
+Un trabajo que usa uniforme || Policía:30:policías | Doctor:22:médico,enfermera | Bombero:18 | Soldado:12:militar | Mesero:8 | Piloto:5
+Algo que hace un bebé || Llorar:45 | Dormir:20 | Comer:12:tomar leche,tomar biberón | Reír:10:reírse | Gatear:8 | Ensuciar el pañal:5:pañal,popó
+Algo que haces cuando tienes sueño || Dormir:40:acostarte | Bostezar:30:bostezo | Tomar café:15:café | Tallarte los ojos:7:tallarse los ojos | Cabecear:5
+Un país famoso por su comida || Italia:35 | México:30 | Japón:12 | China:10 | Francia:8 | España:5
+Una parte de un pez || Aletas:30 | Escamas:30 | Cola:15 | Branquias:12:agallas | Ojos:6 | Espinas:4
+Un aparato de la casa || Tele:35:televisión | Refri:20:refrigerador | Licuadora:12 | Lavadora:12 | Microondas:10 | Plancha:6
+Una palabra para decir que algo está bien || Chido:30:chida | Padre:20:qué padre | Bien:15 | Genial:12 | Suave:8 | Perfecto:7
+Algo que comes en el cine || Palomitas:60:pochoclos | Nachos:20 | Hot dog:8:jocho | Dulces:7 | Refresco:3
+Algo que llevas en la cartera || Dinero:40:billetes,lana | Tarjetas:25:tarjeta | Credencial:15:INE,identificación | Fotos:8 | Monedas:6 | Tickets:3:recibos
+Una bebida caliente || Café:50 | Chocolate:20 | Té:12 | Atole:12 | Champurrado:4
+Una fruta roja || Fresa:40 | Manzana:25 | Sandía:12 | Cereza:10 | Frambuesa:5 | Granada:4
+Un animal del zoológico || León:30 | Elefante:22 | Jirafa:18 | Mono:10:chango | Tigre:10 | Oso:5
+Algo que se hace en una fiesta || Bailar:45 | Comer:18 | Tomar:12:beber | Platicar:10 | Cantar:8 | Jugar:4
+Una parte de un árbol || Hojas:40 | Ramas:25 | Tronco:15 | Raíz:10:raíces | Frutos:6:frutas | Flores:3
+Un estado de México || Jalisco:20 | Oaxaca:15 | Nuevo León:15:monterrey | Veracruz:12 | Puebla:10 | Yucatán:8 | Chihuahua:6
+Una comida que se come con las manos || Tacos:45 | Pizza:20 | Hamburguesa:15 | Tortas:8 | Alitas:6 | Elote:4
+Algo que tiene un celular || Pantalla:30 | Cámara:20 | Batería:15:pila | Botones:12 | Aplicaciones:10:apps,juegos | Funda:5
+Una parte de la cara || Nariz:30 | Ojos:28 | Boca:20 | Cejas:8 | Orejas:7 | Cachetes:5
+Un medio de transporte || Carro:30 | Camión:25:autobús | Metro:15 | Avión:12 | Bicicleta:8:bici | Taxi:6
+Un día festivo en México || Navidad:30 | 16 de septiembre:20:independencia,15 de septiembre,el grito | Día de Muertos:18:muertos | Año Nuevo:12 | 10 de mayo:10:día de las madres | Día de Reyes:5:reyes
+Algo que se pinta || Paredes:35:pared,casa | Uñas:20 | Cuadros:15:pinturas | Cabello:12:pelo | Labios:8
+Algo que tiene un gato || Bigotes:30 | Uñas:20:garras | Cola:15 | Pelo:12 | Orejas:10 | Ojos:6
+Algo que dice un niño cuando no quiere hacer algo || No:45 | Ahorita:20:al rato | Me da flojera:12:flojera | ¿Por qué?:10:por qué | Ash:8
+Algo que tiene un teclado || Letras:40:teclas | Números:25 | Espacio:15:barra espaciadora | Enter:10 | Luces:5
+Algo que usas para cocinar || Sartén:30 | Olla:25:cacerola | Cuchara:15 | Estufa:12 | Cuchillo:10 | Aceite:5
+Un número de la suerte || Siete:45 | Tres:15 | Trece:12 | Uno:8 | Nueve:6 | Ocho:5
+Un color de pelo || Negro:30 | Café:25:castaño | Rubio:20:güero | Rojo:12:pelirrojo | Blanco:6:canas | Morado:3
+Algo que se come en las posadas || Tamales:30 | Ponche:25 | Buñuelos:12 | Pozole:10 | Champurrado:8:atole | Colación:6:dulces
+Algo que tiene escalones || Escalera:45:escaleras | Pirámide:20 | Estadio:12:gradas | Casa:10 | Edificio:8 | Alberca:3
+Un lugar donde se puede dormir || Cama:50 | Sillón:20:sofá | Hamaca:12 | Hotel:8 | Casa de campaña:5:tienda de campaña
+Algo que te pones para dormir || Pijama:60 | Calcetines:12 | Short:10 | Playera:8:camiseta | Antifaz:5
+Un animal que pone huevos || Gallina:55 | Tortuga:12 | Pájaro:10:ave | Pato:8 | Víbora:6:serpiente | Cocodrilo:5
+Algo que es suave || Almohada:30 | Algodón:20 | Cobija:15 | Peluche:15 | Pan:6 | Piel de bebé:6:bebé
+Algo que hay en la playa || Arena:40 | Mar:25:agua,olas | Sol:12 | Palmeras:10 | Conchas:6:caracoles | Gente:4
+Algo que tiene un elefante || Trompa:60 | Orejas:15:orejotas | Colmillos:12 | Patas:8 | Cola:3
+Un deporte olímpico || Natación:30:nadar | Atletismo:20:correr | Gimnasia:18 | Clavados:12 | Box:10:boxeo | Futbol:6
+Un lugar donde hace mucho calor || Desierto:30 | Playa:25 | Mexicali:12 | Monterrey:12 | Cocina:8 | Sol:5
+Una palabra que rima con «amor» || Dolor:40 | Calor:25 | Flor:15 | Color:10 | Sabor:6
+Algo que es de vidrio || Vaso:35 | Ventana:30 | Botella:15 | Espejo:10 | Lentes:5
+Un animal de la selva || Mono:30:chango | Tigre:20 | León:15 | Jaguar:12 | Serpiente:10:víbora | Loro:6:perico,guacamaya
+Una parte del cuerpo que tienes dos veces || Ojos:30 | Manos:20 | Orejas:15 | Pies:15 | Brazos:10 | Piernas:6
+Algo que tiene cuatro patas || Perro:30 | Mesa:22 | Silla:15 | Gato:12 | Vaca:8 | Caballo:6
+Algo que haces con las manos || Escribir:25 | Comer:20 | Aplaudir:15 | Saludar:12 | Dibujar:10 | Cocinar:8
+Un sabor de pastel || Chocolate:45 | Vainilla:20 | Tres leches:15 | Fresa:10 | Zanahoria:5
+Algo que tiene un barco || Ancla:30 | Velas:25:vela | Timón:15 | Capitán:12 | Salvavidas:8 | Bandera:5
+Una figura geométrica || Círculo:30 | Cuadrado:25 | Triángulo:25 | Rectángulo:10 | Rombo:5 | Estrella:3
+Algo que tiene agujeros || Queso:30 | Coladera:15 | Calcetín:15:calcetines | Dona:12:donas | Red:8 | Botón:6:botones
+Algo que brilla || Sol:25 | Estrellas:20 | Diamantes:20:diamante | Oro:12 | Foco:10 | Diamantina:5
+Un animal que salta || Canguro:45 | Rana:30:sapo | Conejo:12 | Chapulín:6:grillo | Pulga:3
+Algo que se derrite || Hielo:45 | Helado:25:nieve | Chocolate:15 | Mantequilla:8 | Vela:5
+Algo que tiene muchas patas || Araña:35 | Ciempiés:30 | Pulpo:15 | Cangrejo:8 | Hormiga:5 | Cucaracha:3
+Algo que hace ruido en la cocina || Licuadora:35 | Microondas:20 | Olla exprés:15:olla | Sartén:10:aceite | Platos:10:trastes | Refri:5
+Algo que tiene un avión || Alas:40 | Asientos:20 | Piloto:15 | Ventanas:10:ventanillas | Motor:8:turbinas | Baño:4
+Algo que hay en un jardín || Flores:35 | Pasto:25 | Árboles:15 | Plantas:12 | Manguera:6 | Tierra:5
+Un animal del desierto || Camello:40 | Serpiente:20:víbora | Alacrán:18:escorpión | Lagartija:12 | Coyote:5
+Algo que tiene una bicicleta || Ruedas:35:llantas | Pedales:25 | Manubrio:15 | Cadena:12 | Asiento:8 | Timbre:3
+Una herramienta || Martillo:40 | Desarmador:25 | Pinzas:12 | Llave:10:llave inglesa | Serrucho:6 | Taladro:5
+Algo que tiene un libro || Hojas:40:páginas | Letras:20 | Portada:15 | Dibujos:10 | Título:8 | Autor:5
+Un animal que vive donde hace mucho frío || Pingüino:50 | Oso polar:30:oso | Foca:12 | Morsa:5 | Ballena:3
+Algo que haces en la noche || Dormir:60 | Cenar:15 | Ver la tele:10 | Salir de fiesta:8:fiesta | Ver las estrellas:4:estrellas
+Una fruta chiquita || Uva:35:uvas | Fresa:25 | Cereza:20 | Mora:8:zarzamora | Arándano:6 | Capulín:3
+Algo que le untas al pan || Mantequilla:30 | Mermelada:25 | Cajeta:12 | Crema de avellana:10:nutella | Frijoles:10 | Queso crema:8:queso
+Algo que hace un payaso || Hacer reír:45:chistes,reír | Malabares:15 | Figuras de globos:12:globos | Maquillarse:10 | Caerse:8 | Echar agua:5:flor de agua
+Algo que tiene un pastel de cumpleaños || Velas:45 | Betún:20 | Nombre:12 | Fresas:8 | Muñequitos:6 | Chispas:5
+Algo que cuenta la gente || Dinero:45 | Borregos para dormir:15:borregos,ovejas | Los días:12:días | Chistes:12 | Pasos:6 | Calorías:5
+Un animal que tiene caparazón || Tortuga:65 | Caracol:15 | Cangrejo:10 | Armadillo:6 | Langosta:3
+Tu mes favorito del año || Diciembre:35 | Enero:15 | Mayo:12 | Septiembre:10 | Febrero:10 | Julio:6
+El mejor día de la semana || Viernes:40 | Sábado:35 | Domingo:20 | Lunes:2 | Jueves:2
+Algo que sabe agrio || Limón:60 | Toronja:12 | Vinagre:10 | Leche echada:8:leche agria | Tamarindo:6
+Algo que haces con los pies || Caminar:40 | Correr:25 | Patear:15:patadas | Bailar:10 | Brincar:6:saltar
+Algo que hay en la mesa a la hora de comer || Tortillas:30 | Salsa:20 | Sal:15 | Agua:12 | Servilletas:10 | Platos:8

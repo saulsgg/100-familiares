@@ -1,7 +1,7 @@
 /* Prueba de la revisión de respuestas: node test_match.js  (no se publica) */
 const fs=require('fs');const src=fs.readFileSync(__dirname+'/j_match.js','utf8');
 const DB=JSON.parse(fs.readFileSync(__dirname+'/preguntas.json','utf8'));
-let R=null;eval(src+';Object.assign(globalThis,{matchAns,mSig});');
+globalThis.window={__j:{}};let R=null;eval(src+';Object.assign(globalThis,{matchAns,mSig,mLoose});');
 const setQ=qi=>{R={q:DB.r[qi],n:DB.r[qi].a.length,rev:[]}};
 const res=(qi,t)=>{setQ(qi);const r=matchAns(t);return r.kind==='hit'?r.i:-1};
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -34,7 +34,23 @@ const C=[[3,'principe azul',0],[3,'madrasta',1],[3,'cuento de hadas',2],[3,'hada
  [215,'darle comida',0],[215,'alimentarla',0],[215,'pasearla',1],[215,'bañarlo',2],[215,'recoger su caca',3],[215,'jugar con el',4],[215,'llevarlo al vet',5],
  [218,'escuchar a la maestra',0],[218,'hablar de las calificaciones',1],[218,'firmar',2],[218,'platicar con los papas',3],[218,'chismear',3],[218,'ver el celular',4],[218,'dormirse',5],[218,'dormir',5],
  [7,'grande',-1],[7,'pie',-1],[6,'palo',-1],[0,'pelo',-1],[0,'comer',-1],[0,'pelo de colores',1],[0,'cabello pintado',1],[7,'bigfoot',0],[7,'nessie',5]];
-let cok=0;const cbad=[];C.forEach(([qi,t,e])=>{const r=res(qi,t);if(r===e)cok++;else cbad.push(`${qi} "${t}" → ${r<0?'no':DB.r[qi].a[r][0]} (esperaba ${e<0?'no':DB.r[qi].a[e][0]})`)});
+let cok=0;const cbad=[];C.forEach(([qi,t,e])=>{const r=res(qi,t);if(r===e)cok++;else cbad.push(`${qi} "${t}" → ${r<0?'no':(DB.r[qi].a[r]||['?'])[0]} (esperaba ${e<0?'no':(DB.r[qi].a[e]||['?'])[0]})`)});
 console.log(`errores de dedo: ${tok}/${tp} (${(100*tok/tp).toFixed(1)}%)`);miss1.forEach(x=>console.log('   ✗',x));
 console.log(`respuestas de otras preguntas que contaron: ${fp}/${ng} (${(100*fp/ng).toFixed(1)}%)`);fps.forEach(x=>console.log('   ?',x));
 console.log(`casos reales: ${cok}/${C.length}`);cbad.forEach(x=>console.log('   ✗',x));
+
+/* 4) Ronda Relámpago (mLoose): más flexible. Errores de dedo dobles, palabras de más, muletillas y solo una parte */
+let ft=0,fok=0;const fmiss=[];
+DB.r.forEach((q,qi)=>{q.a.forEach((a,i)=>{const ws=norm(a[0].replace(/[()]/g,' ')).split(/\s+/).filter(Boolean);const L=ws.reduce((b,w,j)=>w.length>ws[b].length?j:b,0);if(ws[L].length<6)return;
+  const t2=typo(typo(ws[L],1+Math.floor(rnd()*3)),3);const g=ws.map((w,j)=>j===L?t2:w).join(' ');ft++;const r=mLoose(q,g);if(r===i)fok++;else if(fmiss.length<10)fmiss.push(`${qi}.${i} "${g}" (${a[0]}) → ${r<0?'no':q.a[r][0]}`)})});
+let fng=0,ffp=0;const ffps=[];seed=7;
+DB.r.forEach((q,qi)=>{for(let k=0;k<12;k++){const oq=DB.r[Math.floor(rnd()*DB.r.length)];if(oq===q)continue;const oa=oq.a[Math.floor(rnd()*oq.a.length)][0];fng++;const r=mLoose(q,oa);if(r>=0){ffp++;if(ffps.length<25)ffps.push(`${qi} ${q.q.slice(0,40)} ← "${oa}" → ${q.a[r][0]}`)}}});
+const FC=[];const fq=t=>DB.r.findIndex(q=>q.q===t);
+[['Algo que hace la gente en el gimnasio','pesas','Levantar pesas'],['Algo que hace la gente en el gimnasio','pues levantar pesas','Levantar pesas'],
+ ['Algo que hace la gente en el gimnasio','creo que correr jaja','Correr'],
+ ['Algo que la gente hace en YouTube','un video','Ver videos'],['Algo que la gente hace en YouTube','los videos','Ver videos'],['Algo que la gente hace en YouTube','videoss','Ver videos'],
+ ['Algo que la gente hace en YouTube','escuchr musik','Escuchar música'],['Algo que la gente hace en YouTube','musica','Escuchar música']].forEach(([t,x,e])=>{const qi=fq(t);if(qi<0){FC.push('falta la pregunta '+t);return}
+  const r=mLoose(DB.r[qi],x),want=e==null?null:DB.r[qi].a.findIndex(a=>a[0]===e);if(e==null){if(r<0)FC.push(`"${x}" no contó (¿debería?)`)}else if(r!==want)FC.push(`"${x}" → ${r<0?'no':(DB.r[qi].a[r]||['?'])[0]} (esperaba ${e})`)});
+console.log(`relámpago, errores de dedo dobles: ${fok}/${ft} (${(100*fok/ft).toFixed(1)}%)`);fmiss.forEach(x=>console.log('   ✗',x));
+console.log(`relámpago, respuestas de otras preguntas que contaron: ${ffp}/${fng} (${(100*ffp/fng).toFixed(1)}%)`);ffps.forEach(x=>console.log('   ?',x));
+console.log('relámpago, casos:',FC.length?FC:'todos bien');

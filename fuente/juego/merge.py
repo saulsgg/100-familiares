@@ -62,5 +62,21 @@ for q in d['r']:
 fuera={norm(l) for l in open(H+'quitar.txt',encoding='utf-8') if l.strip() and not l.startswith('#')}
 n0=len(d['r']);d['r']=[q for q in d['r'] if q['q'] not in fuera]
 if n0-len(d['r'])!=len(fuera): probs.append(f'se quitaron {n0-len(d["r"])} de {len(fuera)}')
+# preguntas cortas de la Ronda Relámpago (dic 2026): van en "f"; la ronda las usa primero
+haveall={q['q'].lower() for q in d['r']}|{q['q'].lower() for q in d.get('f',[])}
+d.setdefault('f',[])
+for line in open(H+'relampago.txt',encoding='utf-8'):
+    line=line.strip()
+    if not line or line.startswith('#'): continue
+    qt,rest=line.split('||'); qt=norm(qt)
+    if qt.lower() in haveall: probs.append('relámpago repetida: '+qt); continue
+    ans=[]
+    for seg in rest.split('|'):
+        p=seg.split(':')
+        t,pts,al=norm(p[0]),int(p[1]),[norm(x) for x in (p[2] if len(p)>2 else '').split(',') if norm(x)]
+        ans.append([t,pts]+([al] if al else []))
+    pts=[a[1] for a in ans]
+    if pts!=sorted(pts,reverse=True) or sum(pts)>100 or len(ans)<5: probs.append('relámpago mal: '+qt); continue
+    d['f'].append({'q':qt,'an':0,'a':ans}); haveall.add(qt.lower())
 json.dump(d,open(H+'preguntas.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
-print('preguntas:',len(d['r']),'| problemas:',len(probs)); [print(' -',p) for p in probs]
+print('preguntas:',len(d['r']),'| relámpago:',len(d['f']),'| problemas:',len(probs)); [print(' -',p) for p in probs]

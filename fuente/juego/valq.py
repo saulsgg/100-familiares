@@ -1,7 +1,12 @@
-import json,sys
+import json,sys,os,glob
+H=os.path.dirname(os.path.abspath(__file__))+'/'
 d=json.load(open(H+'preguntas_base.json'));have={q['q'].lower() for q in d['r']}
-for line in open(H+'nuevas.txt',encoding='utf-8'):
-    if '||' in line: have.add(line.split('||')[0].strip().lower())
+have|={q['q'].lower() for q in d.get('f',[])}
+# las de los demás archivos (sin contar los que se están revisando)
+for fn in [H+'nuevas.txt']+sorted(glob.glob(H+'nuevas[0-9]*.txt'))+[H+'relampago.txt']:
+    if os.path.abspath(fn) in {os.path.abspath(x) for x in sys.argv[1:]}: continue
+    for line in open(fn,encoding='utf-8'):
+        if '||' in line and not line.startswith('#'): have.add(line.split('||')[0].strip().lower())
 tot=0
 for f in sys.argv[1:]:
     n=0;probs=[]

@@ -41,7 +41,12 @@ async def main():
             ph=await g.evaluate('__j.fl().ph'); b_=await g.evaluate('__j.fl().bat')
             if await g.evaluate('__j.fl().pl[0][__j.fl().bat]==="me"'):
                 await until(g,'!!document.querySelector("#mefli")',5000)
-                for i in range(5):
+                # «Paso» desde la pantalla: la primera se va al final y vuelve a salir con su aviso
+                q0=await g.text_content('.j-meq'); await g.click('#meflp'); await g.wait_for_timeout(150)
+                for i in range(4):
+                    await g.fill('#mefli',['tamal','gato','perro','sol','mar'][i]); await g.press('#mefli','Enter'); await g.wait_for_timeout(150)
+                print('Leo pasó la primera y le volvió a salir:',await g.text_content('.j-meq')==q0,'| con aviso:',await g.evaluate('!!document.querySelector(".j-mepz")'),'| la tele la anotó:',await g.evaluate('__j.fl().pz[0][__j.fl().bat][0]===1'))
+                for i in range(4,5):
                     await g.fill('#mefli',['tamal','gato','perro','sol','mar'][i]); await g.press('#mefli','Enter'); await g.wait_for_timeout(150)
                 print('Leo contestó la tanda',b_,'→',await g.evaluate('JSON.stringify(__j.fl().ans[0][__j.fl().bat])'))
                 await g.screenshot(path='me4_fl.png')

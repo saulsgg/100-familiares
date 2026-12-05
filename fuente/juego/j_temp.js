@@ -41,7 +41,8 @@ function grMerge(id){const L=[GD[id].own].concat(Object.values(GD[id].oth||{})).
     (Array.isArray(o.s)?o.s:[]).forEach(x=>S.add(x));(Array.isArray(o.b)?o.b:[]).forEach(x=>B.add(x))});
   return{M,NM,HS:[...HS.values()].sort((a,b)=>b.ts-a.ts),F,REC,S,B}}
 /* las preguntas que ya no deben salir en este grupo */
-function grExcl(){const id=GR.cur;if(!id)return new Set();const V=GV||grMerge(id),x=new Set(V.S);V.B.forEach(q=>x.add(q));return x}
+/* también lo que esta pantalla acaba de anotar (la vista GV se arma al cargar o al sincronizar) */
+function grExcl(){const id=GR.cur;if(!id)return new Set();const V=GV||grMerge(id),x=new Set(V.S);(GD[id].own.s||[]).forEach(q=>x.add(q));V.B.forEach(q=>x.add(q));return x}
 
 /* ===== lo que se muestra (se vuelve a armar cada vez que llega algo) ===== */
 const TEMP={m:mesKey(),p:{},past:[]},HIST=[];let GV=null;
