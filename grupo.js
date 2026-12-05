@@ -36,5 +36,10 @@ document.addEventListener('click',ev=>{const a=ev.target.closest('#betc [data-am
     if(b.k==='tm'){if(m.w===-1){r=b.a;t=`🤝 Empate: te regresé tus ${b.a} 🪙 de la apuesta.`}else if(m.w===b.v){r=b.a*b.x;t=`🎲 ¡Le atinaste! Ganaste ${r} 🪙 con tu apuesta.`}else t='🎲 Esta vez no se te hizo la apuesta.'}
     else{const mv=(m.pod||[]).find(x=>x&&x.r==='MVP');if(mv&&mv.uid===b.v){r=b.a*b.x;t=`⭐ ¡Le atinaste al MVP! Ganaste ${r} 🪙.`}else t='🎲 El MVP fue otro: esta vez no se te hizo.'}
     PF.bet=null;if(r){give(r);PF.c.betw=(PF.c.betw||0)+1}B.pfSave();setTimeout(()=>B.toast(t),2500);BS=null;draw()}}catch(e){}if(f0)f0(m)}}
+/* torneo: lo que llega al final (lugar, fichas y el título si fue el 1.º) */
+HX.tor=m=>{if(!m||typeof m!=='object')return;const L=Array.isArray(PF.tor)?PF.tor:(PF.tor=[]);const id=String(m.id||'');if(id&&L.some(x=>x.id===id))return;
+  const p=m.p|0,c=Math.max(0,Math.min(500,m.c|0));L.unshift({id,p,n:m.n|0,g:m.g|0,d:+m.d||Date.now()});L.length=Math.min(L.length,20);if(c)give(c);B.pfSave();
+  if(p===1){B.UNQ.push({id:'tor',r:5,ic:'🏆',lab:'¡Campeón del torneo!',n:'Campeón del torneo',d:'Ganaste el torneo de '+(m.g|0)+' partidas.',x:`+${c} 🪙 y el título «Campeón del torneo»`});B.unlNext()}
+  else B.toast(`🏆 Quedaste en ${p}.º lugar del torneo · +${c} 🪙`)};
 window.__grupo={draw,opts,get BS(){return BS}};
 })();
