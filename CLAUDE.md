@@ -629,6 +629,8 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   el probador): se actualizaron las pruebas. `tw` (aventar la ruleta) falló por «el gesto salió flojo»: pasa sola cuando la
   máquina no está ocupada (esa noche corrían dos rondas de pruebas a la vez).
 - Segunda ronda completa con todo lo de la noche junto (incluidas `ttuto`, `tclas` y `tevo`): **las 98 bien**.
+- Ronda de la v88 (100 pruebas): solo `tdia` falló, y era la prueba: las misiones del día salen al azar y le tocó «Contesta la
+  pregunta del día», que ya se había cobrado al contestarla. Ahora usa la primera misión que no esté hecha.
 
 ## PLAN NUEVO (dic 2026) — orden anterior (ya casi todo hecho)
 Orden general del dueño: **primero todo lo técnico** (errores, mecánicas, sistemas), **después los diseños**
