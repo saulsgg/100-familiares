@@ -461,6 +461,7 @@ balancear el botón con datos reales (ya se juntan: ver «¿El botón es parejo?
   sala navideña en Navidad) con la sala abierta, juego durante la partida, cortinilla al empezar la 1.ª ronda y «ganaron» al
   final. Los loops ya vienen de una vuelta exacta (`TRK[n].one`). «Las Mañanitas»: arreglo propio de la melodía tradicional;
   **hay que oírla** (el agente no pudo escucharla). Falta usar `oro.mp3` (pregunta de oro, punto 6).
+  ✅ **Lo que dijo el dueño (dic 2026)**: «la música de todo está increíble» (aprobada).
 - **Vestidor 2** (`vest2.js`, demo): tocar algo con candado abre el **probador** (`window.__vtry(g,v,porqué)`, los candados
   traen `data-pg`/`data-pv`; los poderes `data-pwid`): «Lo que traes» contra «Así se vería» en su contexto (caballo en carril
   con estela, letras en una ficha, burbuja con mensaje, entrada en una mini fila con `ENT.fx(...,{prev:1})`, título bajo el
@@ -477,6 +478,8 @@ balancear el botón con datos reales (ya se juntan: ver «¿El botón es parejo?
   nombres. Dice: bienvenida, primera/siguiente ronda, al botón, está en el tablero / la número uno, tache / tres taches,
   robo, se llevan los puntos, Ronda Relámpago, ganaron / empate. Las 4 voces de muestra: `fuente/rediseno/noche/voz/opciones/`.
   Ojo: «¡Robo!» a veces suena a «robot»; leer todas las preguntas costaría ~40 MB de audio (no se hizo).
+  ❌ **Lo que dijo el dueño (dic 2026)**: la voz del video «está muy feo». Se le mandaron las 4 voces de muestra para
+  que diga si alguna sirve; si ninguna, buscar otras voces libres o dejar el juego sin voz.
 - **Reacciones** (demo): más grandes, con la burbuja de quien la manda (`bu` en el aviso `react`, `reactFx` en
   `avatars.js`); si 3 distintos mandan la misma en 2.5 s sale «¡COMBO ×n!» al centro (`RXCB` en `j_cmd.js`,
   `reactCombo`); anti-spam: medio segundo entre toques en el celular. Prueba: `trx2`.
