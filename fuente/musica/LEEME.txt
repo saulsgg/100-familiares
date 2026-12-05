@@ -1,0 +1,83 @@
+Música de fondo y cortinillas de «100 Familiares Dijeron» (DEMO, dic 2026)
+==========================================================================
+
+Todo es música ORIGINAL, compuesta con código para este juego. No usa nada de la música del programa
+de la tele («100 Mexicanos Dijeron» / «Family Feud») ni de ninguna canción conocida.
+La única melodía que no es nuestra es «Las Mañanitas», que es tradicional mexicana (ver abajo).
+No hay pitidos hechos con código: todo suena con instrumentos de verdad grabados (banco de sonidos).
+
+Las piezas (están en sounds/musica/)
+------------------------------------
+Todas comparten un «motivo» de 5 notas, para que se reconozcan como del mismo juego:
+«pa-pa PAM-pa PAAAM» (sol-do-mi-re-sol, con el «mi» más largo).
+
+1. cortinilla.mp3     ~7 s   Fanfarria de presentación: redoble, trompetas con el motivo, platillos y
+                             un final grande (los acordes de «ta-ta-TAAAN»). Si bemol mayor.
+2. sala.mp3           ~74 s  Sala de espera, en LOOP. Cumbia ligera: marimba con la melodía (el motivo
+                             sale al principio de cada vuelta), acordeón en la segunda parte, güiro,
+                             congas, maracas, guitarra y bajo. Volumen bajo para no tapar las voces.
+3. juego.mp3          50 s   Durante la ronda, en LOOP. Muy discreta: pizzicato que late, tic-tac de
+                             reloj, cuerdas suaves y el motivo en menor con celesta.
+4. ganaron.mp3        ~6 s   Fanfarria corta de victoria con el motivo.
+5. oro.mp3            5 s    Suspenso para la «pregunta de oro»: redoble y cuerdas que suben, y golpe
+                             final brillante con campanitas «de oro».
+6. sala_navidad.mp3   ~74 s  La sala en versión navideña, en LOOP: celesta, cascabeles, arpa,
+                             pizzicato, flauta, campanas. Misma melodía original que la sala
+                             (no usa villancicos).
+7. mananitas.mp3      40 s   «Las Mañanitas» con arreglo propio tipo mariachi (trompetas, violines,
+                             guitarras y guitarrón): introducción, dos vueltas para cantar y final.
+                             En Sol mayor (cómodo para cantar). La primera vuelta la llevan los
+                             violines y la segunda las trompetas.
+
+Volumen: las cortas a -16 LUFS; sala y sala navideña a -20 LUFS; la de la ronda a -22 LUFS (más bajita).
+Todas en mp3 estéreo de 128 kbps.
+
+Los LOOP
+--------
+sala, sala_navidad y juego empalman solos: el final sigue exactamente en el principio (sin silencio
+ni clic). Para lograrlo, el programa toca la pieza 3 veces seguidas y se queda con la vuelta de en medio
+(así lo que suena al final, como el eco, sigue sonando al volver a empezar).
+Cada archivo dura EXACTAMENTE una vuelta (sala: 32 compases a 104 = 73.85 s; juego: 20 compases a 96 = 50 s).
+En el juego conviene tocarlos con Web Audio (AudioBufferSourceNode con loop = true); la etiqueta
+<audio loop> deja un huequito en algunos navegadores.
+
+«Las Mañanitas»
+---------------
+Es la canción tradicional mexicana de cumpleaños (se considera de dominio público; hay versiones y
+arreglos con autor, pero la melodía es del pueblo). Aquí NO se usa ninguna grabación ni partitura con
+derechos: las notas se tomaron de los cancioneros escolares de flauta y melódica (re re sol sol fa# sol
+la...), el ritmo se escribió a oído y el arreglo de mariachi (introducción, puente, final, armonía)
+es propio. Ojo: es la parte que más vale revisar de oído, para que suene como la que se canta en casa.
+
+Banco de sonidos y licencia
+---------------------------
+FluidR3_GM.sf2 (Frank Wen y colaboradores, 2000-2002 y 2008), licencia MIT: se puede usar, cambiar y
+repartir, también la música que se hace con él. En Ubuntu viene en el paquete «fluid-soundfont-gm»
+(/usr/share/sounds/sf2/FluidR3_GM.sf2). La música que sale es nuestra.
+
+Cómo volver a generarlo
+-----------------------
+Necesita: fluidsynth, ffmpeg, el banco FluidR3_GM y unas librerías de Python:
+    apt-get install -y fluidsynth fluid-soundfont-gm ffmpeg
+    pip install mido numpy soundfile pyloudnorm pillow
+Luego, desde la raíz del repo:
+    python3 fuente/musica/componer.py               (todas las piezas y el video de muestra)
+    python3 fuente/musica/componer.py sala oro      (solo esas)
+    python3 fuente/musica/componer.py video         (solo el video, con los mp3 que ya están)
+Los archivos de trabajo (MIDI, wav) van a una carpeta temporal (o a la que diga MUSICA_TMP).
+Otro banco de sonidos: SF2=/ruta/al/banco.sf2 python3 fuente/musica/componer.py
+Al terminar cada pieza imprime su duración, peso, volumen (LUFS), pico y, en los loops, cómo quedó la
+unión («union» menor que 1 = no se nota el corte).
+
+Cómo está hecho (para cambiarlo)
+--------------------------------
+Cada pieza es una función en componer.py (cortinilla(), sala(), juego()...). Las notas se escriben
+como texto: '0 .5 G4, .5 .5 C5' = (tiempo en que empieza, cuánto dura, nota), en tiempos del compás.
+El motivo está en MOTIVO. La melodía y los acordes de la sala están en SALA_A, SALA_B, SALA_C1/2 y
+SALA_AC (la navideña usa los mismos). «Las Mañanitas» está en MAN y MAN_AC.
+El sonido: FluidSynth toca el MIDI → compresor suave → volumen parejo (LUFS) → limitador → mp3.
+
+Video de muestra
+----------------
+fuente/rediseno/noche/musica/musica_demo.mp4: cortinilla → 20 s de sala → 15 s de juego → oro →
+ganaron → 20 s de sala navideña → 15 s de Las Mañanitas, con el nombre de cada pieza en pantalla.
