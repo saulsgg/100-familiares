@@ -28,6 +28,10 @@ async def main():
             q=await cc.new_page();q.on('pageerror',lambda e,nm=nm:errs.append(nm+' '+str(e)));P[nm]=q
             await q.goto('http://'+link);await q.fill('#pname',nm);await q.click('#joinf .big');await until(q,'!document.querySelector("#pick").hidden',15000);await q.click(f'#pteams [data-t="{t}"]')
         await g.wait_for_timeout(1500)
+        d=await g.evaluate('({n0:document.querySelector(".j-tname[data-t=\\"0\\"]").value,n1:document.querySelector(".j-tname[data-t=\\"1\\"]").value})')
+        ok(d['n0'] not in ('Turquesas','') and d['n1']=='Dorados',f'la dupla Ana y Caro sale con su nombre generado: «{d["n0"]}» (Beto solo se queda «Dorados»)')
+        await g.fill('.j-tname[data-t="0"]','Las Primas');await g.dispatch_event('.j-tname[data-t="0"]','change');await g.wait_for_timeout(300)
+        ok(await g.evaluate('Object.values(__j.GD.fam.own.duo||{}).some(x=>x.n==="Las Primas")'),'si lo cambian a mano se guarda para esa pareja')
         U=await g.evaluate('Object.fromEntries([...__j.NH.P.values()].map(p=>[p.name,p.uid]))')
         a,cc_,bb=U['Ana'],U['Caro'],U['Beto'];now=int(time.time()*1000)
         H=[]

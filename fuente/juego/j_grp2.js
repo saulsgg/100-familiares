@@ -52,3 +52,28 @@ function betSend(force){const pl=nhPlayers().filter(p=>p.team===0||p.team===1).m
 {const p0=NH.on.players;NH.on.players=isNew=>{p0(isNew);try{betSend(isNew)}catch(e){}}}
 {const lb=$('#lobby');if(lb)new MutationObserver(()=>{try{betSend()}catch(e){}}).observe(lb,{attributes:true,attributeFilter:['hidden']})}
 window.__j.grp2.betSend=betSend;
+/* ===== escudo por dupla (plan grande, dic 2026; demo): si un equipo es de 2, la primera vez se le pone un nombre y un
+   escudo generados (siempre los mismos para esa pareja) y, si lo cambian a mano en la sala, se guarda para la próxima
+   (en el grupo: own.duo[uidA|uidB] = {n,e,ts}). Solo se pone si el equipo trae su nombre de siempre o el de otra dupla. ===== */
+const DUN=['Tacos','Chiles','Elotes','Lobos','Gallos','Toros','Rayos','Nopales','Tamales','Cometas','Coyotes','Pumas','Halcones','Churros'],
+  DUA=['Veloces','Bravos','Locos','Felices','Sabios','Picosos','Astutos','Fieros','Alegres','Tremendos'],DUE=['🛡️','🦅','🐉','⚡','🌵','🔥','🌮','🎺','🌶️','⭐','🐺','🚀'];
+const duoKey=t=>{const L=nhPlayers().filter(p=>p.team===t&&!p.spec).map(pU).filter(Boolean);return L.length===2?L.sort().join('|'):''};
+function duoGet(k){if(!k||!GR.cur)return null;let b=null;[GD[GR.cur].own].concat(Object.values(GD[GR.cur].oth||{})).forEach(o=>{const d=o&&o.duo&&o.duo[k];if(d&&typeof d==='object'&&(!b||(+d.ts||0)>(+b.ts||0)))b=d});
+  if(b)return{n:String(b.n||'').slice(0,14),e:String(b.e||'🛡️').slice(0,4)};let h=0;for(let i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),16777619)>>>0;
+  const C=[];DUN.forEach(n=>DUA.forEach(a=>{if((n+' '+a).length<=14)C.push(n+' '+a)}));return{n:C[h%C.length],e:DUE[(h>>>8)%DUE.length],gen:1}}
+const DUOA=(x=>Array.isArray(x)&&x.length===2?x:['',''])(LSx.get('j-duoa',null)),DUOK=['',''];let DUOSET=0;
+function duoName(t,n){const i=$(`.j-tname[data-t="${t}"]`);if(!i||document.activeElement===i)return;DUOSET=1;try{i.value=n;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}finally{DUOSET=0}DUOA[t]=n;LSx.set('j-duoa',DUOA)}
+function duoApply(){if(!$('#lobby')||$('#lobby').hidden||!GR.cur)return;[0,1].forEach(t=>{const k=duoKey(t),def=['Turquesas','Dorados'][t];DUOK[t]=k;
+  /* ya no es dupla: regresa el nombre de siempre si traía el de una dupla */
+  if(!k){if(DUOA[t]&&NAMES[t]===DUOA[t])duoName(t,def);return}const d=duoGet(k);if(!d)return;
+  if(NAMES[t]!==def&&NAMES[t]!==DUOA[t])return;if(NAMES[t]===d.n)return;
+  duoName(t,d.n)})}
+{const p0=NH.on.players;NH.on.players=isNew=>{p0(isNew);try{duoApply()}catch(e){}}}
+{const lb=$('#lobby');if(lb)new MutationObserver(()=>{try{duoApply()}catch(e){}}).observe(lb,{attributes:true,attributeFilter:['hidden']})}
+/* si lo cambian a mano, se guarda para esa pareja */
+$('#lteams').addEventListener('change',e=>{const i=e.target.closest('.j-tname');if(!i||DUOSET||!GR.cur)return;const t=+i.dataset.t,k=duoKey(t);if(!k)return;const n=String(i.value||'').trim().slice(0,14);if(!n)return;
+  const o=GD[GR.cur].own,D=o.duo&&typeof o.duo==='object'?o.duo:(o.duo={}),old=duoGet(k)||{};D[k]={n,e:old.e||'🛡️',ts:Date.now()};DUOA[t]=n;LSx.set('j-duoa',DUOA);grSave(GR.cur,1)});
+/* el escudo sale junto al nombre en la presentación */
+{const f0=presData;presData=function(){const d=f0.apply(this,arguments);try{d.teams.forEach((tm,i)=>{const k=duoKey(i),x=k&&duoGet(k);if(x&&tm.n===x.n)tm.sh=x.e})}catch(e){}return d}}
+{const f0=presSide;presSide=function(tm,k){let h=f0.apply(this,arguments);if(tm.sh)h=h.replace(`<span>${esc(tm.n)}</span>`,`<span><em class="sh-duo">${esc(tm.sh)}</em> ${esc(tm.n)}</span>`);return h}}
+window.__j.grp2.duoGet=duoGet;window.__j.grp2.duoApply=duoApply;
