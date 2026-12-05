@@ -7267,6 +7267,15 @@ function wkShow(){const d=wkData();let m=$('#wkbox');if(!m){m=document.createEle
       :'<p class="j-wk0">Esta semana todavía no han jugado en este grupo. ¡A jugar!</p>')+`</div>`;m.hidden=false;try{play(SY.pick)}catch(e){}}
 {const tb=$('#shuffle')&&$('#shuffle').parentNode;if(tb){const b=document.createElement('button');b.type='button';b.className='l2-b';b.id='wkbtn';b.textContent='📰 Resumen de la semana';tb.appendChild(b);b.addEventListener('click',wkShow)}}
 window.__j.grp2={grChem,grRiv,grBest,wkData,wkShow,grChemSend,presData:()=>presData()};
+/* ===== apuestas (plan grande, dic 2026; demo): la sala avisa a los celulares si se puede apostar (antes de la 1.ª ronda)
+   y quiénes juegan; cada celular apuesta sus fichas y lo cobra con el «fin» (grupo.js en el celular) ===== */
+function betOk(){return !$('#lobby').hidden&&G.ri===0&&!G.sc[0]&&!G.sc[1]&&!G.ended}
+let BETK='';
+function betSend(force){const pl=nhPlayers().filter(p=>p.team===0||p.team===1).map(p=>({u:p.uid,n:String(p.name||'').slice(0,14),t:p.team})),msg={t:'x',k:'bet',on:betOk()?1:0,tn:[NAMES[0],NAMES[1]],pl};
+  const k=JSON.stringify(msg);if(k===BETK&&!force)return;BETK=k;NH.P.forEach(p=>{if(!p.local)try{nhTo(p,msg,1)}catch(e){}})}
+{const p0=NH.on.players;NH.on.players=isNew=>{p0(isNew);try{betSend(isNew)}catch(e){}}}
+{const lb=$('#lobby');if(lb)new MutationObserver(()=>{try{betSend()}catch(e){}}).observe(lb,{attributes:true,attributeFilter:['hidden']})}
+window.__j.grp2.betSend=betSend;
 
 /* ===================== VOZ DEL CONDUCTOR (demo del plan grande, dic 2026; SIN publicar hasta que el dueño la apruebe) =====================
    Frases hechas de antemano con una voz libre (Kokoro, Apache 2.0; ver fuente/voz/LEEME.txt) en sounds/voz/. Nunca lee nombres

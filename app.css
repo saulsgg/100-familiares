@@ -1100,3 +1100,9 @@ html.lite .vt-lane,html.lite .vt-hz,html.lite .vt-hz .hr-f{animation:none!import
 @media (prefers-reduced-motion:reduce){.vt-lane,.vt-hz,.vt-hz .hr-f{animation:none!important}.vt-hz .hr-f.fs{opacity:1}}
 .vt-hl{list-style:none;margin:10px 0 0;padding:0}.vt-hl li{background:#1a0b24;border-radius:12px;padding:8px 12px;margin:6px 0}
 .vt-hl b{display:block;font-size:14px}.vt-hl span{display:block;font-size:13px}.vt-hl small{opacity:.65;font-size:11px}
+/* apuestas (plan grande, dic 2026; demo) */
+.betc{margin:8px 12px 0;background:var(--card,#2a1238);border:2px solid #ffb627;border-radius:16px;padding:10px 12px}.betc[hidden]{display:none}
+.betc>b{display:block;font-size:15px}.betc>small,.betc>p{display:block;margin:2px 0 6px;font-size:12px;opacity:.85}.betc strong{color:#ffb627}
+.bet-am,.bet-o{display:flex;flex-wrap:wrap;margin:0 -3px}.bet-am>*,.bet-o>*{margin:3px}.bet-am .on{background:#ffb627;color:#1a0b24}
+.bet-op{display:flex;align-items:center;background:#35184a;border:1px solid rgba(255,255,255,.12);color:inherit;font:inherit;font-size:13px;border-radius:12px;padding:7px 10px}
+.bet-op em{font-style:normal;color:#ffb627;font-weight:800;margin-left:6px}
