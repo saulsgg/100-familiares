@@ -640,3 +640,5 @@ body.oro #qp{box-shadow:0 0 0 3px #ffd23f,0 0 28px rgba(255,196,46,.45)}
 .c2k.sel{border-color:#ffd23f;box-shadow:0 0 10px rgba(255,210,63,.6)}
 .c2k.can{border-color:#1fd1c1;box-shadow:0 0 10px rgba(31,209,193,.55)}
 .c2k.used{opacity:.35;filter:grayscale(1)}
+.c2k.pub{border-style:dashed}
+.pub-chip{background:#1fd1c1;color:#1a0b24}

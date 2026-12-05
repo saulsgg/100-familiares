@@ -508,6 +508,13 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
   el candado del otro; seguro = si les roban, se quedan con 20 % sin multiplicar (máx. 40); doble respuesta = si la
   siguiente respuesta escrita no está (o ya salió), otra oportunidad sin ✕ (si la pantalla marca ✕ a mano, sí cuenta).
   El celular recibe `{t:'x',k:'c2'}` y manda `{t:'x',k:'c2',a:'pick'|'use',c}` (en la tele `NH.on.x` → `XH`). Prueba: `tc2`.
+- **Modo público** (`fuente/juego/j_pub.js` en la tele y `publico.js` en el celular; demo): opción en Ajustes (`CFG.pub`,
+  apagada de entrada). Los de «Solo ver» votan en cada ronda qué equipo se la lleva (se cierra al destapar la primera o
+  con la primera ✕; +10 🪙 si atinan; en la tele el chip `#pubchip` con cuántos votaron) y apuestan como todos
+  (`grupo.js`). Los dos equipos traen 2 comodines más (`S.x`, no se reparten): 👉 Señalar (escogen a uno del público, que
+  les sopla una respuesta) y 🙋 Comodín del público (todos escriben y les sale lo más repetido, juntando las que dicen lo
+  mismo sin artículos ni plural: `pubKey`). El reloj se pausa hasta 12 s y la ayuda le llega a quien contesta como pista
+  (`hint`). Prueba: `tpub`.
 - **Logros de dupla** («desde mítico, con esa misma dupla sus cosas interactúan»): **no se hicieron** (necesitan dibujos
   de cómo interactúan las auras; queda para cuando el dueño diga cómo los quiere).
 
