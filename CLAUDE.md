@@ -576,6 +576,7 @@ balancear el botón con datos reales (ya se juntan: ver «¿El botón es parejo?
   esperaban lo de antes (el aura de Navidad es la 21 y tiene una sola capa; en el vestidor, tocar un poder con candado ahora abre
   el probador): se actualizaron las pruebas. `tw` (aventar la ruleta) falló por «el gesto salió flojo»: pasa sola cuando la
   máquina no está ocupada (esa noche corrían dos rondas de pruebas a la vez).
+- Segunda ronda completa con todo lo de la noche junto (incluidas `ttuto`, `tclas` y `tevo`): **las 98 bien**.
 
 ## PLAN NUEVO (dic 2026) — orden anterior (ya casi todo hecho)
 Orden general del dueño: **primero todo lo técnico** (errores, mecánicas, sistemas), **después los diseños**
