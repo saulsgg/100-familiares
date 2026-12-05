@@ -662,3 +662,6 @@ body.bigtxt .j-bank b,body.bigtxt .l2-bank b{font-size:1.2em}
 .cl-tab ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
 .cl-tab li{display:flex;align-items:center;gap:6px;font-weight:700}.cl-tab li em{opacity:.6;font-size:13px}
 .sh-pc .rkb{margin:2px 0}
+
+/* ===== RACHA EN LA PARTIDA (plan grande, dic 2026; demo) ===== */
+.l2-pop.rx-pop{color:#ffb627;font-weight:900;text-shadow:0 0 8px #ff5a00,0 2px 0 #3a1200}

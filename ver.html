@@ -1557,6 +1557,9 @@ body.bigtxt .j-bank b,body.bigtxt .l2-bank b{font-size:1.2em}
 .cl-tab li{display:flex;align-items:center;gap:6px;font-weight:700}.cl-tab li em{opacity:.6;font-size:13px}
 .sh-pc .rkb{margin:2px 0}
 
+/* ===== RACHA EN LA PARTIDA (plan grande, dic 2026; demo) ===== */
+.l2-pop.rx-pop{color:#ffb627;font-weight:900;text-shadow:0 0 8px #ff5a00,0 2px 0 #3a1200}
+
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
   background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 26%,transparent 80%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#24813f 0 34px,#2b9049 34px 68px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
@@ -2039,6 +2042,14 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 @keyframes tit67b{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-3deg)}75%{transform:translateY(-2px) rotate(3deg)}}
 .lite .rkb.rk-67,.lite .tit-dia,.lite .tit-67{animation:none}
 @media (prefers-reduced-motion:reduce){.rkb.rk-67,.tit-dia,.tit-67{animation:none}}
+/* ===== COSMÉTICOS QUE EVOLUCIONAN (plan grande, dic 2026; demo, dibujo provisional) =====
+   Maestría del aura: nivel 2 = capa de luz alrededor; nivel 3 = luz más fuerte con el color de energía que escojas.
+   Racha en la partida (rx1-rx3): el aura se enciende en 3 pasos. Todo con filter (no se pelea con las sombras del aura). */
+.aum2,.aum3,.rx1,.rx2,.rx3{filter:drop-shadow(0 0 var(--mg1,0px) var(--msc,#ffd23f)) drop-shadow(0 0 var(--mg2,0px) var(--msc,#ffd23f)) drop-shadow(0 0 var(--rg,0px) var(--rxc,#ff8a00))}
+.aum2{--mg1:4px;--mg2:9px}.aum3{--mg1:6px;--mg2:16px;--msc:#fff1a8}
+.aum3.aumc1{--msc:#ff2d8a}.aum3.aumc2{--msc:#1fd1c1}.aum3.aumc3{--msc:#ffb627}.aum3.aumc4{--msc:#b06cff}
+.rx1{--rg:6px}.rx2{--rg:12px;--rxc:#ff6a00}.rx3{--rg:20px;--rxc:#ff3d00}
+.rx-m{display:inline-block;margin-left:.4em;font-size:.8em;letter-spacing:1px;white-space:nowrap}.rx-m i{font-style:normal;opacity:.3}.rx-m i.on{opacity:1}
 
 /* ===== modo ligero: sin luces ni adornos pesados (lo importante se sigue viendo) ===== */
 .lite .marq canvas.l,.lite .rim canvas.l{animation:none!important;opacity:0!important}
@@ -3183,9 +3194,14 @@ const lgW=w=>typeof w==='string'&&/^lg[a-z]+$/.test(w)&&lgAu('lg_'+w.slice(2)),l
 const auvC=k=>{try{return window.AUV&&window.AUV[k]?' auv':''}catch(e){return''}};
 const auraCls=a=>typeof a==='string'?(a===CRE.a?' aura aus-creador'+auvC('creador'):lgAu(a)?' aura aul-'+a.slice(3)+auvC(a.slice(3)):shopIt('au',a)?' aura aus-'+a.slice(3)+auvC('s:'+a.slice(3)):''):a>=0&&a<RAR.length?' aura aura-'+RAR[a].k+auvC(RAR[a].k):'';
 /* lo que un jugador trae puesto, ya revisado (para que nadie mande cosas raras) */
+/* ===== COSMÉTICOS QUE EVOLUCIONAN (plan grande, dic 2026; demo): maestría del aura (nivel 1 a 3, el que se enseña) y color de
+   energía (solo en nivel 3). eq.ms = {l, c}. La cuenta la lleva el celular (evo.js); aquí solo se limpia y se dibuja. ===== */
+const MSCOL=[{n:'Original',c:'#ffd23f'},{n:'Rosa',c:'#ff2d8a'},{n:'Turquesa',c:'#1fd1c1'},{n:'Dorado',c:'#ffb627'},{n:'Morado',c:'#b06cff'}];
+const msClean=m=>m&&typeof m==='object'?{l:Math.max(1,Math.min(3,m.l|0)),c:Math.max(0,Math.min(MSCOL.length-1,m.c|0))}:{l:1,c:0};
+const msCls=e=>{const m=e&&e.ms;if(!m||!((m.l|0)>=2)||e.a==null||e.a===-1)return '';return ' aum'+Math.min(3,m.l|0)+((m.l|0)>=3&&(m.c|0)>0&&(m.c|0)<MSCOL.length?' aumc'+(m.c|0):'')};
 function eqClean(e){e=e&&typeof e==='object'?e:{};const S=(k,v)=>typeof v==='string'&&shopIt(k,v)?v:'';
   return{t:LGM[e.t]||TPTIT[e.t]||S('ti',e.t)?e.t:'',a:Number.isInteger(e.a)&&e.a>=0&&e.a<RAR.length?e.a:S('au',e.a)||(e.a===CRE.a||lgAu(e.a)?e.a:-1),h:HORSES.some(x=>x.id===e.h)?e.h:S('hz',e.h)||(e.h===CRE.h?CRE.h:''),w:WRITES.some(x=>x.id===e.w)?e.w:S('wr',e.w)||(e.w===CRE.w||lgW(e.w)?e.w:''),
-    sk:S('sk',e.sk),ac:S('ac',e.ac),fo:S('fo',e.fo)||(e.fo===CRE.fo?CRE.fo:''),bu:S('bu',e.bu)||(e.bu===CRE.bu||lgB(e.bu)?e.bu:''),ce:S('ce',e.ce)||(e.ce===CRE.ce?CRE.ce:''),md:mdClean(e.md),pw:typeof pwClean==='function'?pwClean(e.pw):{}}}
+    sk:S('sk',e.sk),ac:S('ac',e.ac),fo:S('fo',e.fo)||(e.fo===CRE.fo?CRE.fo:''),bu:S('bu',e.bu)||(e.bu===CRE.bu||lgB(e.bu)?e.bu:''),ce:S('ce',e.ce)||(e.ce===CRE.ce?CRE.ce:''),md:mdClean(e.md),pw:typeof pwClean==='function'?pwClean(e.pw):{},ms:msClean(e.ms)}}
 /* ===================== «MI TARJETA» (v75): 2 datos que salen en la presentación de los equipos =====================
    g 0: gratis · g 1: se abre con el logro lg · g 2: se compra ahí mismo (p fichas; queda en PF.own['td:'+k]).
    v(p): el valor con el perfil p. Se guardan en eq.md como «k1,k2» (el más viejo primero). */

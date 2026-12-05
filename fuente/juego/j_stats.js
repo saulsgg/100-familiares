@@ -166,7 +166,7 @@ function champTeam(){const c=(LSx.get('j-champ',{})||{})[GR.cur||''];if(!c||!Arr
 /* los 2 datos de «Mi tarjeta» (el celular los manda; el jugador de la tele los saca de su perfil) */
 function presMd(p){let L=p&&p.md;if(p&&p.local){try{const pr=meProf();if(pr){pr.c=pr.c||{};L=mdCard(pr,(k,id)=>!!(pr.own&&pr.own[k+':'+id]))}}catch(e){}}
   return (Array.isArray(L)?L:[]).map(x=>{const m=x&&MDM[x.k];return m?{k:x.k,e:m.e,n:m.n,v:String(x.v)}:null}).filter(Boolean).slice(0,2)}
-function presP(p){const ti=pTit(p);return{uid:p.uid,n:p.name,av:pAv(p),au:pAu(p),ti,tc:ti&&p.eq?titCls(p.eq.t).trim():'',md:presMd(p)}}
+function presP(p){const ti=pTit(p);return{uid:p.uid,n:p.name,av:pAv(p),au:pAu(p),ms:p.eq&&p.eq.ms||null,ti,tc:ti&&p.eq?titCls(p.eq.t).trim():'',md:presMd(p)}}
 /* presentación: los dos equipos con sus jugadores (los que tienen equipo) y quién trae la corona */
 function presData(){return{champ:champTeam(),teams:[0,1].map(t=>({t,n:NAMES[t],c:TCOL[t],av:AV[t],P:nhPlayers().filter(p=>p.team===t).map(presP)}))}}
 /* final: marcador, MVP y SVP, y los momentos que sí hubo, en orden */

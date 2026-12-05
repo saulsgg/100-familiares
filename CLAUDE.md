@@ -546,11 +546,28 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
   **Decisiones que el dueño debe confirmar**: el **podio de los kaijus sigue con la tabla de siempre** (no se cambió a la
   de la clasificatoria, para no mover premios sin su visto bueno); **no hay logros de la clasificatoria** todavía
   (proponer cuáles); quien juega **desde la pantalla** no lleva rango (solo los celulares).
+- **Cosméticos que evolucionan** (demo; celular `evo.js`, tele `fuente/juego/j_evo.js`, compartido `MSCOL`/`msClean`/`msCls`
+  en `logros.js` y estilos `.aum2`/`.aum3`/`.aumc1-4`/`.rx1-3` al final de `cmd.css`, todo con `filter: drop-shadow` para no
+  pelearse con las sombras de las auras). **Maestría** de las auras legendarias o más (rareza leg/mit/sec, las de logros
+  `lg_…` legendarios o más, las de la tienda r≥4 y la del creador): se gana con el aura puesta al terminar cada partida de 2+
+  rondas (jugar +3 · ganar +4 · atinada +1 hasta 5 · **reto de su tema** +4 cada vez hasta 16: el de su logro, o botones /
+  la #1 / robos / atinadas según la rareza). **Nivel 2** (60): capa de luz; **nivel 3** (180): luz más fuerte y **color de
+  energía a escoger** (Original, Rosa, Turquesa, Dorado, Morado). Se puede **enseñar un nivel más bajo**. `PF.ms` = puntos
+  por aura, `PF.msp` = lo que quieres enseñar, `PF.eq.ms` = lo que se enseña (lo ve la tele). En el vestidor, categoría
+  Aura: caja `#msbox` con la barra, el reto y los botones. Al subir de nivel: «¡Tu aura evolucionó!». **Racha en la
+  partida**: atinada desde tu celular o botón ganado +1, ✕ al contestar o adelantarte la apaga; cada 2 seguidas el aura se
+  enciende un paso (rx1-rx3, hasta 3); se ve en tu celular (`#me` con 🔥🔥🔥) y en la tele en la tarjeta de quien contesta
+  (`#sayav`, `#sayrx`); se reinicia cada partida (`G.st.p[uid].rx`). Prueba: `tevo`. **Provisional**: la «transformación»
+  del nivel 3 hoy es solo luz y color; la de verdad (cada aura con su capa propia) va con el rediseño y su visto bueno.
 - **Logros de dupla** («desde mítico, con esa misma dupla sus cosas interactúan»): **no se hicieron** (necesitan dibujos
   de cómo interactúan las auras; queda para cuando el dueño diga cómo los quiere).
 
 ### Lo que falló
 (se va agregando)
+- Ronda completa de la noche (rama de trabajo, antes de clasificatoria/evolución): 87 bien y 3 que fallaron: `taura` y `tpow`
+  esperaban lo de antes (el aura de Navidad es la 21 y tiene una sola capa; en el vestidor, tocar un poder con candado ahora abre
+  el probador): se actualizaron las pruebas. `tw` (aventar la ruleta) falló por «el gesto salió flojo»: pasa sola cuando la
+  máquina no está ocupada (esa noche corrían dos rondas de pruebas a la vez).
 
 ## PLAN NUEVO (dic 2026) — orden anterior (ya casi todo hecho)
 Orden general del dueño: **primero todo lo técnico** (errores, mecánicas, sistemas), **después los diseños**

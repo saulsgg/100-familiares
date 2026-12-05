@@ -75,8 +75,11 @@ async def main():
         sl=await vest(A)
         ok('Efectos en la tele' in sl,'sin poderes, la casilla explica qué son')
         n=await A.evaluate("document.querySelectorAll('#profeq [data-cat=pw] .pw-lk').length")
-        await A.click('#profeq [data-cat=pw] .pw-lk'); await A.wait_for_timeout(300); ts=await A.text_content('#toast')
-        ok(n==3 and 'noviembre 2026' in ts,'lo que no tiene sale con candado y al tocarlo dice de dónde sale (%d): %s'%(n,ts))
+        # (desde el vestidor 2 de dic 2026, tocar algo con candado abre el probador, que dice qué hace y de dónde sale)
+        await A.click('#profeq [data-cat=pw] .pw-lk'); await A.wait_for_timeout(400)
+        ts=await A.evaluate('(document.querySelector("#vtry")||document.querySelector("#toast")||{}).textContent||""')
+        ok(n==3 and 'noviembre 2026' in ts,'lo que no tiene sale con candado y al tocarlo dice de dónde sale (%d): %s'%(n,ts[:80]))
+        if await A.evaluate('!!document.querySelector("#vtry")'): await A.click('#vtry [data-vtx]')
         for pg in P.values(): await pg.click('#profx')
         await g.wait_for_timeout(800)
         # ---- partida 1: tablero perfecto de Ana (sale el suyo), luego el robo grande de Beto ya no sale (1 por partida);

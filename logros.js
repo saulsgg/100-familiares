@@ -150,9 +150,14 @@ const lgW=w=>typeof w==='string'&&/^lg[a-z]+$/.test(w)&&lgAu('lg_'+w.slice(2)),l
 const auvC=k=>{try{return window.AUV&&window.AUV[k]?' auv':''}catch(e){return''}};
 const auraCls=a=>typeof a==='string'?(a===CRE.a?' aura aus-creador'+auvC('creador'):lgAu(a)?' aura aul-'+a.slice(3)+auvC(a.slice(3)):shopIt('au',a)?' aura aus-'+a.slice(3)+auvC('s:'+a.slice(3)):''):a>=0&&a<RAR.length?' aura aura-'+RAR[a].k+auvC(RAR[a].k):'';
 /* lo que un jugador trae puesto, ya revisado (para que nadie mande cosas raras) */
+/* ===== COSMÉTICOS QUE EVOLUCIONAN (plan grande, dic 2026; demo): maestría del aura (nivel 1 a 3, el que se enseña) y color de
+   energía (solo en nivel 3). eq.ms = {l, c}. La cuenta la lleva el celular (evo.js); aquí solo se limpia y se dibuja. ===== */
+const MSCOL=[{n:'Original',c:'#ffd23f'},{n:'Rosa',c:'#ff2d8a'},{n:'Turquesa',c:'#1fd1c1'},{n:'Dorado',c:'#ffb627'},{n:'Morado',c:'#b06cff'}];
+const msClean=m=>m&&typeof m==='object'?{l:Math.max(1,Math.min(3,m.l|0)),c:Math.max(0,Math.min(MSCOL.length-1,m.c|0))}:{l:1,c:0};
+const msCls=e=>{const m=e&&e.ms;if(!m||!((m.l|0)>=2)||e.a==null||e.a===-1)return '';return ' aum'+Math.min(3,m.l|0)+((m.l|0)>=3&&(m.c|0)>0&&(m.c|0)<MSCOL.length?' aumc'+(m.c|0):'')};
 function eqClean(e){e=e&&typeof e==='object'?e:{};const S=(k,v)=>typeof v==='string'&&shopIt(k,v)?v:'';
   return{t:LGM[e.t]||TPTIT[e.t]||S('ti',e.t)?e.t:'',a:Number.isInteger(e.a)&&e.a>=0&&e.a<RAR.length?e.a:S('au',e.a)||(e.a===CRE.a||lgAu(e.a)?e.a:-1),h:HORSES.some(x=>x.id===e.h)?e.h:S('hz',e.h)||(e.h===CRE.h?CRE.h:''),w:WRITES.some(x=>x.id===e.w)?e.w:S('wr',e.w)||(e.w===CRE.w||lgW(e.w)?e.w:''),
-    sk:S('sk',e.sk),ac:S('ac',e.ac),fo:S('fo',e.fo)||(e.fo===CRE.fo?CRE.fo:''),bu:S('bu',e.bu)||(e.bu===CRE.bu||lgB(e.bu)?e.bu:''),ce:S('ce',e.ce)||(e.ce===CRE.ce?CRE.ce:''),md:mdClean(e.md),pw:typeof pwClean==='function'?pwClean(e.pw):{}}}
+    sk:S('sk',e.sk),ac:S('ac',e.ac),fo:S('fo',e.fo)||(e.fo===CRE.fo?CRE.fo:''),bu:S('bu',e.bu)||(e.bu===CRE.bu||lgB(e.bu)?e.bu:''),ce:S('ce',e.ce)||(e.ce===CRE.ce?CRE.ce:''),md:mdClean(e.md),pw:typeof pwClean==='function'?pwClean(e.pw):{},ms:msClean(e.ms)}}
 /* ===================== «MI TARJETA» (v75): 2 datos que salen en la presentación de los equipos =====================
    g 0: gratis · g 1: se abre con el logro lg · g 2: se compra ahí mismo (p fichas; queda en PF.own['td:'+k]).
    v(p): el valor con el perfil p. Se guardan en eq.md como «k1,k2» (el más viejo primero). */

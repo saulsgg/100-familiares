@@ -333,3 +333,11 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 @keyframes tit67b{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-3deg)}75%{transform:translateY(-2px) rotate(3deg)}}
 .lite .rkb.rk-67,.lite .tit-dia,.lite .tit-67{animation:none}
 @media (prefers-reduced-motion:reduce){.rkb.rk-67,.tit-dia,.tit-67{animation:none}}
+/* ===== COSMÉTICOS QUE EVOLUCIONAN (plan grande, dic 2026; demo, dibujo provisional) =====
+   Maestría del aura: nivel 2 = capa de luz alrededor; nivel 3 = luz más fuerte con el color de energía que escojas.
+   Racha en la partida (rx1-rx3): el aura se enciende en 3 pasos. Todo con filter (no se pelea con las sombras del aura). */
+.aum2,.aum3,.rx1,.rx2,.rx3{filter:drop-shadow(0 0 var(--mg1,0px) var(--msc,#ffd23f)) drop-shadow(0 0 var(--mg2,0px) var(--msc,#ffd23f)) drop-shadow(0 0 var(--rg,0px) var(--rxc,#ff8a00))}
+.aum2{--mg1:4px;--mg2:9px}.aum3{--mg1:6px;--mg2:16px;--msc:#fff1a8}
+.aum3.aumc1{--msc:#ff2d8a}.aum3.aumc2{--msc:#1fd1c1}.aum3.aumc3{--msc:#ffb627}.aum3.aumc4{--msc:#b06cff}
+.rx1{--rg:6px}.rx2{--rg:12px;--rxc:#ff6a00}.rx3{--rg:20px;--rxc:#ff3d00}
+.rx-m{display:inline-block;margin-left:.4em;font-size:.8em;letter-spacing:1px;white-space:nowrap}.rx-m i{font-style:normal;opacity:.3}.rx-m i.on{opacity:1}

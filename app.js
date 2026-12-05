@@ -280,7 +280,7 @@ async function playRTC(){if(!RTC_OK||P.pc||MODE!=='play')return;const pc=new RTC
 P.av=(a=>(a=avFix(a),AVM[a]?(LS.set('bt-myav',a),a):(()=>{const L=AVS3.filter(x=>!x.secret&&!x.lg&&!x.shop);const r=L[Math.floor(Math.random()*L.length)].id;LS.set('bt-myav',r);return r})()))(LS.get('bt-myav',''));
 const myAv=()=>P.av;
 function drawMe(){const t=P.team,v=$('#v-play');v.classList.toggle('t1',t===1);
-  $('#me').innerHTML=`<i class="me-av${auraCls(PF.eq.a)}">${avSVG(myAvF())}</i>`+`<span>${esc(P.name)}<small>${t>=0?NAMES[t]:P.spec?'👀 Viendo':'Sin equipo'}${PF.eq.t?` · <b class="${titCls(PF.eq.t)}">${esc(lgTitle(PF.eq.t))}</b>`:''}</small></span>`;
+  $('#me').innerHTML=`<i class="me-av${auraCls(PF.eq.a)+msCls(PF.eq)}">${avSVG(myAvF())}</i>`+`<span>${esc(P.name)}<small>${t>=0?NAMES[t]:P.spec?'👀 Viendo':'Sin equipo'}${PF.eq.t?` · <b class="${titCls(PF.eq.t)}">${esc(lgTitle(PF.eq.t))}</b>`:''}</small></span>`;
   $('#pav').innerHTML=avSVG(myAvF());$('#myavi').innerHTML=avSVG(myAvF());coinDraw();
   $('#chteam').hidden=!P.found}
 function playMsg(topic,m){
@@ -926,7 +926,7 @@ $('#unl').addEventListener('click',unlHide);
 function profOpen(tab){profDraw();ptabSet(tab==='v'||tab==='l'?tab:'p');$('#prof').hidden=false;if(!RM())$('.prof-in').animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1)'})}
 let VCAT='',VLK=false,VOWN={},VNEW={},LGF='near';
 function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=!PF.cre;if(PF.cre)creRes()}}const c=PF.c,got=Object.keys(PF.ach).filter(k=>LGM[k]),rm=pfRmax();
-  $('#profav').innerHTML=avSVG(myAvF());$('#profav').className='prof-av'+auraCls(PF.eq.a);$('#proft').textContent=PF.nm||'Tú';$('#nmchg').textContent=PF.nm?`✏️ Cambiar mi nombre · ${NMPRICE} 🪙`:'✏️ Ponerme nombre (gratis)';$('#proftt').textContent=PF.eq.t?'«'+lgTitle(PF.eq.t)+'»':'Sin título';$('#proftt').className=PF.eq.t?titCls(PF.eq.t).trim():'';
+  $('#profav').innerHTML=avSVG(myAvF());$('#profav').className='prof-av'+auraCls(PF.eq.a)+msCls(PF.eq);$('#proft').textContent=PF.nm||'Tú';$('#nmchg').textContent=PF.nm?`✏️ Cambiar mi nombre · ${NMPRICE} 🪙`:'✏️ Ponerme nombre (gratis)';$('#proftt').textContent=PF.eq.t?'«'+lgTitle(PF.eq.t)+'»':'Sin título';$('#proftt').className=PF.eq.t?titCls(PF.eq.t).trim():'';
   const st=[['🎮','Partidas',c.games||0],['🏆','Ganadas',c.wins||0],['🔔','Botones ganados',c.bz||0],['🎯','Atinadas',c.hits||0],['⭐','La #1',c.ones||0],['🕵️','Robos',c.steals||0],['⚡','Mejor tiempo',PF.best!=null?(PF.best/1000).toFixed(2)+' s':'—'],['🔥','Racha',(c.streak||0)+' (máx. '+(c.streakMax||0)+')']];
   $('#profst').innerHTML=st.map(([i,n,v])=>`<div><span>${i}</span><b>${esc(String(v))}</b><small>${n}</small></div>`).join('');
   const OWN={},CUR={},LK={},txt=h=>String(h).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
@@ -991,7 +991,7 @@ function vOpen(g){VCAT=g;VLK=false;if(g==='pw'){const s=LS.get('bt-vseen',{})||{
 function mdDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-cat=md]');if(!d){d=document.createElement('div');d.dataset.cat='md';eqv.appendChild(d)}
   d.hidden=VCAT!=='md';const card=mdCard(PF,own),ks=card.map(x=>x.k);
   d.innerHTML=`<div class="vc-hd"><button type="button" class="vc-bk" data-vback aria-label="Volver a lo que traes puesto">‹</button><h4>Mi tarjeta</h4><span>Escoge 2 datos</span></div><p class="md-s">Así sales en la presentación de los equipos</p>
-    <div class="md-card"><div><i class="md-av${auraCls(PF.eq.a)}">${avSVG(myAvF())}</i><b>${esc(PF.nm||P.name||'Tú')}</b><small class="${PF.eq.t?titCls(PF.eq.t).trim():''}">${PF.eq.t?'«'+esc(lgTitle(PF.eq.t))+'»':''}</small>
+    <div class="md-card"><div><i class="md-av${auraCls(PF.eq.a)+msCls(PF.eq)}">${avSVG(myAvF())}</i><b>${esc(PF.nm||P.name||'Tú')}</b><small class="${PF.eq.t?titCls(PF.eq.t).trim():''}">${PF.eq.t?'«'+esc(lgTitle(PF.eq.t))+'»':''}</small>
     <div class="md-ds">${card.map(x=>`<div><b>${esc(x.v)}</b><small>${x.e} ${esc(x.n)}</small></div>`).join('')}</div></div></div>
     <div class="md-ops">${[['Gratis para todos',0],['Por logro',1],['De la tienda (los más difíciles)',2]].map(([h,g])=>`<small class="md-og">${h}</small>`+MDAT.filter(x=>x.g===g).map(x=>{const ok=mdOk(PF,x,own),on=ok&&ks.includes(x.k);let v='';try{v=x.v(PF)}catch(e){}
       return `<button type="button" class="md-op${on?' on':''}${ok?'':' lock'}" data-md="${x.k}" aria-pressed="${on}"><span class="e">${x.e}</span><span class="t">${esc(x.n)}${ok?'':`<small>${x.g===1?'🔒 Logro «'+esc(LGM[x.lg].n)+'»':`<i class="md-buy">🪙 ${x.p}</i>`}</small>`}</span>${ok?`<em>${esc(String(v))}</em>`:''}</button>`}).join('')).join('')}</div>`}
@@ -1410,8 +1410,8 @@ $('#prof').addEventListener('click',e=>{const b=e.target.closest('[data-ptab]');
 $('#vsav').addEventListener('click',()=>{ac();loadSounds();myAvSheet()});
 /* lo nuevo del perfil: tarjeta de Mi perfil, probador del vestidor y resumen de logros */
 function profExtra(){try{
-  const av=$('#profav');av.className='prof-av'+auraCls(PF.eq.a);
-  const vs=$('#vsav');vs.innerHTML=avSVG(myAvF());vs.className='vs-av'+auraCls(PF.eq.a);$('#vsnm').textContent=PF.nm||'Tú';
+  const av=$('#profav');av.className='prof-av'+auraCls(PF.eq.a)+msCls(PF.eq);
+  const vs=$('#vsav');vs.innerHTML=avSVG(myAvF());vs.className='vs-av'+auraCls(PF.eq.a)+msCls(PF.eq);$('#vsnm').textContent=PF.nm||'Tú';
   const tt=$('#vstt');tt.textContent=PF.eq.t?lgTitle(PF.eq.t):'Sin título';tt.className=PF.eq.t?titCls(PF.eq.t).trim():'';
   const bu=PF.eq.bu;$('#vsbu').innerHTML=bu?`<span class="shop-bu bu-${esc(String(bu).replace(/^bu_/,''))}"><p>¡Ya me la sé!</p></span>`:'<span class="vs-bub">¡Ya me la sé!</span>';
   const got=Object.keys(PF.ach).filter(k=>LGM[k]).length,pc=LOGROS.length?Math.round(got/LOGROS.length*100):0;
@@ -1427,7 +1427,7 @@ $('#tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-htab]'
   else if(t==='tienda')$('#prof').hidden=true});
 {const mo=new MutationObserver(()=>{navSync();if($('#prof').hidden&&$('#shop').hidden&&HTAB==='inicio')hiDraw();if(!$('#nmfix').hidden)nmDraw()});['#prof','#shop','#avsheet'].forEach(k=>mo.observe($(k),{attributes:true,attributeFilter:['hidden']}))}
 /* saludo, logros, vitrina del día y novedades en el inicio */
-function hiDraw(){try{const av=$('#hiav');av.innerHTML=avSVG(myAvF());av.className='hi-av'+auraCls(PF.eq.a);
+function hiDraw(){try{const av=$('#hiav');av.innerHTML=avSVG(myAvF());av.className='hi-av'+auraCls(PF.eq.a)+msCls(PF.eq);
   $('#hihi').textContent=PF.nm?`¡Hola, ${PF.nm}!`:'¡Hola!';const t=$('#hitt');t.textContent=PF.eq.t?lgTitle(PF.eq.t):PF.nm?'Toca tu animalito para ver tu perfil':'Te pones nombre al entrar a jugar';t.className=PF.eq.t?titCls(PF.eq.t).trim():'';
   $('#hilgn').textContent=`${Object.keys(PF.ach).filter(k=>LGM[k]).length} de ${LOGROS.length}`;
   const S=shopToday(shopDay(),P.uid),o=S.find(x=>x.star)||S.slice().sort((a,b)=>b.it.r-a.it.r)[0];if(o){$('#hivitn').textContent=o.it.n;$('#hivits').textContent=`${RAR[o.it.r].n} · 🪙 ${o.p}`}

@@ -1,6 +1,6 @@
 /* Guarda la app en el aparato para que abra rápido; si hay versión nueva, la baja. */
 const V='botones-v85';
-const FILES=['./','index.html','juego.html','ver.html','app.css','race.css','cmd.css','app.js','version.js','news.js','lite.css','avatars.js','logros.js','auras.js','tienda.js','eventos.js','diario.js','vest2.js','grupo.js','comodines.js','publico.js','clas.js','cfmq.js','nube.js','vendor/qrcode.js','manifest.webmanifest',
+const FILES=['./','index.html','juego.html','ver.html','app.css','race.css','cmd.css','app.js','version.js','news.js','lite.css','avatars.js','logros.js','auras.js','tienda.js','eventos.js','diario.js','vest2.js','grupo.js','comodines.js','publico.js','clas.js','evo.js','cfmq.js','nube.js','vendor/qrcode.js','manifest.webmanifest',
   'fonts/lilita.woff2','fonts/rubik-500.woff2','fonts/rubik-700.woff2','fonts/rubik-800.woff2',
   'icons/icon-192.png','icons/icon-512.png','vendor/paho-mqtt.min.js',
   'sounds/lr.mp3','sounds/ya.mp3','sounds/bz0.mp3','sounds/bz1.mp3','sounds/fin.mp3','sounds/rec.mp3','sounds/went.mp3','img/tuto/1.webp','img/tuto/2.webp','img/tuto/3.webp','img/tuto/4.webp'];

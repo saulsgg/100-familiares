@@ -1165,3 +1165,11 @@ html.lite .vt-lane,html.lite .vt-hz,html.lite .vt-hz .hr-f{animation:none!import
 .rkcard .rkres-bar{margin:6px 0 2px}.rkcard .rkres-bar i{width:auto}.rkc-n{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rkc-past{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rkc-past>span{display:inline-flex;align-items:center;gap:4px}
 .rkc-how{display:block;opacity:.7;margin-top:6px}
+
+/* ===== COSMÉTICOS QUE EVOLUCIONAN (plan grande, dic 2026; demo) ===== */
+.msbox{margin:8px 0 10px}.ms-h{display:block;margin-bottom:6px}.ms-bar{margin:4px 0}.ms-r{margin:6px 0;font-size:13px;color:#e9c9ea}
+.ms-ops{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}.ms-ops>span{font-weight:800;font-size:13px;opacity:.8}
+.ms-ops .md-op{min-width:0;padding:6px 10px}.ms-ops .md-op[disabled]{opacity:.45}
+.ms-c i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;box-shadow:0 0 6px currentColor}
+.ms-n{display:block;opacity:.7;margin-top:6px}
+#me .rx-m{font-size:13px}

@@ -1626,6 +1626,9 @@ body.bigtxt .j-bank b,body.bigtxt .l2-bank b{font-size:1.2em}
 .cl-tab li{display:flex;align-items:center;gap:6px;font-weight:700}.cl-tab li em{opacity:.6;font-size:13px}
 .sh-pc .rkb{margin:2px 0}
 
+/* ===== RACHA EN LA PARTIDA (plan grande, dic 2026; demo) ===== */
+.l2-pop.rx-pop{color:#ffb627;font-weight:900;text-shadow:0 0 8px #ff5a00,0 2px 0 #3a1200}
+
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
   background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 26%,transparent 80%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#24813f 0 34px,#2b9049 34px 68px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
@@ -2108,6 +2111,14 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 @keyframes tit67b{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-3deg)}75%{transform:translateY(-2px) rotate(3deg)}}
 .lite .rkb.rk-67,.lite .tit-dia,.lite .tit-67{animation:none}
 @media (prefers-reduced-motion:reduce){.rkb.rk-67,.tit-dia,.tit-67{animation:none}}
+/* ===== COSMÉTICOS QUE EVOLUCIONAN (plan grande, dic 2026; demo, dibujo provisional) =====
+   Maestría del aura: nivel 2 = capa de luz alrededor; nivel 3 = luz más fuerte con el color de energía que escojas.
+   Racha en la partida (rx1-rx3): el aura se enciende en 3 pasos. Todo con filter (no se pelea con las sombras del aura). */
+.aum2,.aum3,.rx1,.rx2,.rx3{filter:drop-shadow(0 0 var(--mg1,0px) var(--msc,#ffd23f)) drop-shadow(0 0 var(--mg2,0px) var(--msc,#ffd23f)) drop-shadow(0 0 var(--rg,0px) var(--rxc,#ff8a00))}
+.aum2{--mg1:4px;--mg2:9px}.aum3{--mg1:6px;--mg2:16px;--msc:#fff1a8}
+.aum3.aumc1{--msc:#ff2d8a}.aum3.aumc2{--msc:#1fd1c1}.aum3.aumc3{--msc:#ffb627}.aum3.aumc4{--msc:#b06cff}
+.rx1{--rg:6px}.rx2{--rg:12px;--rxc:#ff6a00}.rx3{--rg:20px;--rxc:#ff3d00}
+.rx-m{display:inline-block;margin-left:.4em;font-size:.8em;letter-spacing:1px;white-space:nowrap}.rx-m i{font-style:normal;opacity:.3}.rx-m i.on{opacity:1}
 
 /* ===== modo ligero: sin luces ni adornos pesados (lo importante se sigue viendo) ===== */
 .lite .marq canvas.l,.lite .rim canvas.l{animation:none!important;opacity:0!important}
@@ -3272,9 +3283,14 @@ const lgW=w=>typeof w==='string'&&/^lg[a-z]+$/.test(w)&&lgAu('lg_'+w.slice(2)),l
 const auvC=k=>{try{return window.AUV&&window.AUV[k]?' auv':''}catch(e){return''}};
 const auraCls=a=>typeof a==='string'?(a===CRE.a?' aura aus-creador'+auvC('creador'):lgAu(a)?' aura aul-'+a.slice(3)+auvC(a.slice(3)):shopIt('au',a)?' aura aus-'+a.slice(3)+auvC('s:'+a.slice(3)):''):a>=0&&a<RAR.length?' aura aura-'+RAR[a].k+auvC(RAR[a].k):'';
 /* lo que un jugador trae puesto, ya revisado (para que nadie mande cosas raras) */
+/* ===== COSMÉTICOS QUE EVOLUCIONAN (plan grande, dic 2026; demo): maestría del aura (nivel 1 a 3, el que se enseña) y color de
+   energía (solo en nivel 3). eq.ms = {l, c}. La cuenta la lleva el celular (evo.js); aquí solo se limpia y se dibuja. ===== */
+const MSCOL=[{n:'Original',c:'#ffd23f'},{n:'Rosa',c:'#ff2d8a'},{n:'Turquesa',c:'#1fd1c1'},{n:'Dorado',c:'#ffb627'},{n:'Morado',c:'#b06cff'}];
+const msClean=m=>m&&typeof m==='object'?{l:Math.max(1,Math.min(3,m.l|0)),c:Math.max(0,Math.min(MSCOL.length-1,m.c|0))}:{l:1,c:0};
+const msCls=e=>{const m=e&&e.ms;if(!m||!((m.l|0)>=2)||e.a==null||e.a===-1)return '';return ' aum'+Math.min(3,m.l|0)+((m.l|0)>=3&&(m.c|0)>0&&(m.c|0)<MSCOL.length?' aumc'+(m.c|0):'')};
 function eqClean(e){e=e&&typeof e==='object'?e:{};const S=(k,v)=>typeof v==='string'&&shopIt(k,v)?v:'';
   return{t:LGM[e.t]||TPTIT[e.t]||S('ti',e.t)?e.t:'',a:Number.isInteger(e.a)&&e.a>=0&&e.a<RAR.length?e.a:S('au',e.a)||(e.a===CRE.a||lgAu(e.a)?e.a:-1),h:HORSES.some(x=>x.id===e.h)?e.h:S('hz',e.h)||(e.h===CRE.h?CRE.h:''),w:WRITES.some(x=>x.id===e.w)?e.w:S('wr',e.w)||(e.w===CRE.w||lgW(e.w)?e.w:''),
-    sk:S('sk',e.sk),ac:S('ac',e.ac),fo:S('fo',e.fo)||(e.fo===CRE.fo?CRE.fo:''),bu:S('bu',e.bu)||(e.bu===CRE.bu||lgB(e.bu)?e.bu:''),ce:S('ce',e.ce)||(e.ce===CRE.ce?CRE.ce:''),md:mdClean(e.md),pw:typeof pwClean==='function'?pwClean(e.pw):{}}}
+    sk:S('sk',e.sk),ac:S('ac',e.ac),fo:S('fo',e.fo)||(e.fo===CRE.fo?CRE.fo:''),bu:S('bu',e.bu)||(e.bu===CRE.bu||lgB(e.bu)?e.bu:''),ce:S('ce',e.ce)||(e.ce===CRE.ce?CRE.ce:''),md:mdClean(e.md),pw:typeof pwClean==='function'?pwClean(e.pw):{},ms:msClean(e.ms)}}
 /* ===================== «MI TARJETA» (v75): 2 datos que salen en la presentación de los equipos =====================
    g 0: gratis · g 1: se abre con el logro lg · g 2: se compra ahí mismo (p fichas; queda en PF.own['td:'+k]).
    v(p): el valor con el perfil p. Se guardan en eq.md como «k1,k2» (el más viejo primero). */
@@ -5480,7 +5496,7 @@ setInterval(aliveMark,3000);
 {const mq=new URLSearchParams(location.search).get('modo');if(mq==='celulares'||mq==='pantalla'){CEL=mq==='celulares';LSx.set('j-cel',CEL)}}
 const KIND3={casa:'directo por Wi-Fi',internet:'directo por internet',relevo:'por relevo'};
 function pLi(p){const st=p.local?'<small class="good">en esta pantalla</small>':`<small class="${p.ping==null?'':p.ping<120?'good':p.ping<300?'mid':'slow'}">${p.ping==null?'conectando…':(dcOpen(p.dc)?(KIND3[p.kind]||'directo'):'por servidor')+' · '+p.ping+' ms'}</small>`;
-  const ti=pTit(p),ec=typeof entCls==='function'?entCls(p):'';return `<li data-uid="${esc(p.uid)}"${ec?` class="${ec}"`:''}><span class="j-pav${auraCls(pAu(p))}">${avSVG(pAv(p))}</span><span class="j-pn"><span>${window.__tempChamp&&window.__tempChamp(p.uid)?'<b class="j-crown" title="Campeón de la temporada pasada">👑</b> ':''}${esc(p.name)}${ti?` <em class="j-ptit${titCls(p.eq.t)}">«${esc(ti)}»</em>`:''}</span>${st}</span><button type="button" class="j-pb" data-mv="${esc(p.uid)}" data-to="${1-p.team}" aria-label="Pasar a ${esc(NAMES[1-p.team])}" title="Pasar al otro equipo">⇄</button>${p.local?'':`<button type="button" class="j-pb" data-ren="${esc(p.uid)}" aria-label="Cambiarle el nombre a ${esc(p.name)}" title="Cambiarle el nombre">✏️</button>`}<button type="button" class="j-pb x" data-kick="${esc(p.uid)}" aria-label="Sacar a ${esc(p.name)} de la sala" title="Sacar de la sala">✕</button></li>`}
+  const ti=pTit(p),ec=typeof entCls==='function'?entCls(p):'';return `<li data-uid="${esc(p.uid)}"${ec?` class="${ec}"`:''}><span class="j-pav${auraCls(pAu(p))}${msCls(p.eq)}">${avSVG(pAv(p))}</span><span class="j-pn"><span>${window.__tempChamp&&window.__tempChamp(p.uid)?'<b class="j-crown" title="Campeón de la temporada pasada">👑</b> ':''}${esc(p.name)}${ti?` <em class="j-ptit${titCls(p.eq.t)}">«${esc(ti)}»</em>`:''}</span>${st}</span><button type="button" class="j-pb" data-mv="${esc(p.uid)}" data-to="${1-p.team}" aria-label="Pasar a ${esc(NAMES[1-p.team])}" title="Pasar al otro equipo">⇄</button>${p.local?'':`<button type="button" class="j-pb" data-ren="${esc(p.uid)}" aria-label="Cambiarle el nombre a ${esc(p.name)}" title="Cambiarle el nombre">✏️</button>`}<button type="button" class="j-pb x" data-kick="${esc(p.uid)}" aria-label="Sacar a ${esc(p.name)} de la sala" title="Sacar de la sala">✕</button></li>`}
 function drawLobby(){$('#lobcode').textContent=NH.code||'····';drawSala();
   if(NH.net&&NH.net.up){const u=nhURL();$('#qrlink').textContent=u.replace(/^https?:\/\//,'');if($('#qr').dataset.u!==u){try{const q=qrcode(0,'M');q.addData(u);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true,alt:'Código QR para unirse'});$('#qr').dataset.u=u}catch(e){}}}
   const L=nhPlayers(),ae=document.activeElement;
@@ -5912,7 +5928,7 @@ function champTeam(){const c=(LSx.get('j-champ',{})||{})[GR.cur||''];if(!c||!Arr
 /* los 2 datos de «Mi tarjeta» (el celular los manda; el jugador de la tele los saca de su perfil) */
 function presMd(p){let L=p&&p.md;if(p&&p.local){try{const pr=meProf();if(pr){pr.c=pr.c||{};L=mdCard(pr,(k,id)=>!!(pr.own&&pr.own[k+':'+id]))}}catch(e){}}
   return (Array.isArray(L)?L:[]).map(x=>{const m=x&&MDM[x.k];return m?{k:x.k,e:m.e,n:m.n,v:String(x.v)}:null}).filter(Boolean).slice(0,2)}
-function presP(p){const ti=pTit(p);return{uid:p.uid,n:p.name,av:pAv(p),au:pAu(p),ti,tc:ti&&p.eq?titCls(p.eq.t).trim():'',md:presMd(p)}}
+function presP(p){const ti=pTit(p);return{uid:p.uid,n:p.name,av:pAv(p),au:pAu(p),ms:p.eq&&p.eq.ms||null,ti,tc:ti&&p.eq?titCls(p.eq.t).trim():'',md:presMd(p)}}
 /* presentación: los dos equipos con sus jugadores (los que tienen equipo) y quién trae la corona */
 function presData(){return{champ:champTeam(),teams:[0,1].map(t=>({t,n:NAMES[t],c:TCOL[t],av:AV[t],P:nhPlayers().filter(p=>p.team===t).map(presP)}))}}
 /* final: marcador, MVP y SVP, y los momentos que sí hubo, en orden */
@@ -5956,7 +5972,7 @@ const shR=(a,b)=>a+Math.random()*(b-a),SHRC=['#ff2d8a','#1fd1c1','#ffb627','#7a5
 function shAn(e,k,o){if(!e||!e.animate)return null;o=Object.assign({fill:'forwards',easing:'ease-out'},o);if(k.length>2){const ez=o.easing;o.easing='linear';k=k.map(f=>Object.assign({easing:ez},f))}try{return e.animate(k,o)}catch(er){return null}}
 function shMk(host,html,css){const e=document.createElement('i');e.className='sh-pt';e.innerHTML=html||'';if(css)e.style.cssText+=css;host.appendChild(e);return e}
 function shEl(host,html){const t=document.createElement('div');t.innerHTML=html.trim();const e=t.firstChild;host.appendChild(e);return e}
-const shAv=(id,a,sz)=>`<i class="sh-av${auraCls(a)}"${sz?` style="width:${sz}px;height:${sz}px"`:''}>${avSVG(id)}</i>`;
+const shAv=(id,a,sz,ms)=>`<i class="sh-av${auraCls(a)}${ms?msCls({a,ms}):''}"${sz?` style="width:${sz}px;height:${sz}px"`:''}>${avSVG(id)}</i>`;
 function shFit(){const o=$('#shw');if(!o||o.hidden)return;const k=Math.min(innerWidth/1280,innerHeight/720);o.firstChild.style.transform=`translate(${Math.round((innerWidth-1280*k)/2)}px,${Math.round((innerHeight-720*k)/2)}px) scale(${k})`}
 function shStage(){let o=$('#shw');if(!o){o=document.createElement('div');o.id='shw';o.innerHTML='<div class="sh-st"></div>';document.body.appendChild(o);window.addEventListener('resize',shFit)}
   o.hidden=false;o.classList.toggle('sh-lt',shLite());o.firstChild.innerHTML='';shFit();return o.firstChild}
@@ -5973,7 +5989,7 @@ function presRun(cb){const o=$('#shw');if(o&&!o.hidden&&SHW.pres)return;let d=nu
   SHW.pres=1;const st=shStage(),run=++SHW.run;longStart('pres',fin);
   presPlay(st,d,run).then(fin,e=>{if(e!==SHSTOP)fin()})}
 function presCard(p,c){const md=(p.md||[]).map(x=>`<div class="sh-d"><strong${String(x.v).length>4?' class="sh-l"':''}>${x.e} ${esc(x.v)}</strong><small>${esc(x.n)}</small></div>`).join('');
-  return `<div class="sh-pc" style="width:${c.w}px;height:${c.h}px">${shAv(p.av,p.au,c.a)}<b>${esc(p.n)}</b><span class="sh-tt">${p.ti?`<span class="${p.tc}">«${esc(p.ti)}»</span>`:''}</span>${md}</div>`}
+  return `<div class="sh-pc" style="width:${c.w}px;height:${c.h}px">${shAv(p.av,p.au,c.a,p.ms)}<b>${esc(p.n)}</b><span class="sh-tt">${p.ti?`<span class="${p.tc}">«${esc(p.ti)}»</span>`:''}</span>${md}</div>`}
 function presSide(tm,k){const P=tm.P.slice(0,8),N=Math.max(1,P.length),cols=N<=3?N:N<=6?Math.ceil(N/2):4,rows=Math.ceil(N/cols),
     w=Math.min(N===1?220:200,Math.floor(518/cols)-12),h=Math.floor(436/rows)-12,a=rows>1?Math.min(70,w-40):Math.min(126,w-34),c={w,h,a};
   const cards=P.length?P.map(p=>presCard(p,c)).join(''):`<div class="sh-pc" style="width:${w}px;height:${h}px">${shAv(tm.av,-1,a)}<b>${esc(tm.n)}</b><span class="sh-tt"></span></div>`;
@@ -7778,6 +7794,28 @@ function clasHTML(){if(!GV)return '';const cur=GV.M[TEMP.m]||{},nm=u=>GV.NM[u]||
 /* Ajustes */
 document.addEventListener('click',e=>{if(e.target.closest('.j-cfg[data-k="clas"] [data-v]'))later(0,()=>{try{clLobby()}catch(x){}})});
 window.__j.clas={clasCalc,clasEnd,clasHTML,get R(){return G.st&&G.st.clasR},on:clasOn,g:clasG};
+
+/* ===================== COSMÉTICOS QUE EVOLUCIONAN EN LA TELE (plan grande, dic 2026; demo SIN publicar) =====================
+   - La maestría del aura (eq.ms, la lleva el celular en evo.js) se ve en la sala, en la presentación y en quien contesta
+     (msCls en logros.js: nivel 2 con una capa de luz, nivel 3 con su color de energía).
+   - RACHA EN LA PARTIDA: cada atinada (desde su celular) o botón ganado suma 1 a la racha de esa persona; un ✕ al contestar o
+     adelantarse en el botón la regresa a 0. Cada 2 seguidas su aura se enciende un paso más (hasta 3). Se ve en quien
+     contesta (#sayav con rx1-rx3 y 🔥 junto al nombre) y en su celular ({t:'x',k:'rx',s}). Se reinicia cada partida (G.st). */
+const RXSTEP=2;
+const rxOf=uid=>{const s=G.st&&G.st.p&&uid?G.st.p[uid]:null;return s?Math.min(3,Math.floor((s.rx|0)/RXSTEP)):0};
+const rxCls=p=>{const s=p&&p.uid?rxOf(p.uid):0;return s?' rx'+s:''};
+let RXU='';
+function rxBump(uid,name,good){if(!uid)return;const s=stP(uid,name);if(!s)return;const b=rxOf(uid);s.rx=good?(s.rx|0)+1:0;const a=rxOf(uid);
+  if(a!==b){const p=NH.P.get(uid);if(p&&!p.local)nhTo(p,{t:'x',k:'rx',s:a},1);if(RXU===uid)rxSay(a>b)}}
+function rxSay(up){const av=$('#sayav'),n=$('#sayn');if(!av)return;const s=rxOf(RXU);['rx1','rx2','rx3'].forEach(c=>av.classList.remove(c));if(s)av.classList.add('rx'+s);
+  let m=$('#sayrx');if(!m&&n){m=document.createElement('span');m.id='sayrx';m.className='rx-m';n.after(m)}
+  if(m){m.hidden=!s;m.innerHTML=[1,2,3].map(i=>`<i class="${i<=s?'on':''}">🔥</i>`).join('')}
+  if(up&&s)try{pop(av,s>=3?'🔥 ¡AL MÁXIMO!':'🔥 ¡RACHA!','rx-pop')}catch(e){}}
+{const s0=showSay;showSay=function(t,name,st,av,p){const r=s0.apply(this,arguments);try{RXU=p&&p.uid||'';const a=$('#sayav');if(a){const c=msCls(p&&p.eq).trim();if(c)c.split(/\s+/).forEach(x=>a.classList.add(x))}rxSay(false)}catch(e){}return r}}
+{const s0=stReveal;stReveal=function(i){const by=R&&R.by;const r=s0.apply(this,arguments);try{if(by&&by.uid)rxBump(by.uid,by.name,1)}catch(e){}return r}}
+{const r0=NH.on.result;NH.on.result=res=>{r0(res);try{if(res.kind==='ok'&&res.list&&res.list[0])rxBump(res.list[0].uid,res.list[0].name,1);else if(res.kind==='foul'&&res.foul)rxBump(res.foul.uid,res.foul.name,0)}catch(e){}}}
+{const s0=strike;strike=function(){try{if(ASK&&ASK.uids&&ASK.uids[0]&&R&&R.phase!=='steal')rxBump(ASK.uids[0],'',0)}catch(e){}return s0.apply(this,arguments)}}
+window.__j.evo={rxOf,rxBump,get u(){return RXU}};
 
 }
 </script>
