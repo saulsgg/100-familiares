@@ -50,7 +50,8 @@ function box(){const d=$('#profeq [data-cat="a"]');if(!d||d.hidden){return}const
     <p class="ms-r">Se gana jugando con ella puesta: jugar +${GAIN.g} · ganar +${GAIN.w} · cada atinada +1 · <b>reto de su tema</b>: ${esc(th.n)} (+${GAIN.th} cada vez).</p>
     <div class="ms-ops"><span>Enseñar:</span>${[1,2,3].map(i=>`<button type="button" class="md-op ms-l${cur.l===i?' on':''}" data-msl="${i}"${i>l?' disabled':''}>${i>l?'🔒 ':''}Nivel ${i}</button>`).join('')}</div>
     ${l>=3?`<div class="ms-ops"><span>Energía:</span>${MSCOL.map((c,i)=>`<button type="button" class="md-op ms-c${(cur.c|0)===i?' on':''}" data-msc="${i}" style="--rc:${c.c}"><i style="background:${c.c}"></i>${esc(c.n)}</button>`).join('')}</div>`:`<small class="ms-n">En el nivel 3 escoges el color de su energía.</small>`}`;
-  if(!b){b=document.createElement('div');b.id='msbox';b.className='pcard msbox';const hd=$('.vc-hd',d);hd?hd.after(b):d.prepend(b)}
+  /* debajo de la lista (v88): así las auras no se mueven al cambiar de una con maestría a una sin ella */
+  if(!b){b=document.createElement('div');b.id='msbox';b.className='pcard msbox';const ch=$('.prof-chips',d);ch?ch.after(b):d.append(b)}
   if(b._h!==h){b._h=h;b.innerHTML=h}}
 document.addEventListener('click',e=>{const l=e.target.closest('#msbox [data-msl]');if(l&&!l.disabled){const p=pref();p.l=+l.dataset.msl;PF.msp=p;sync(1);box();return}
   const c=e.target.closest('#msbox [data-msc]');if(c){const p=pref();p.c=+c.dataset.msc;PF.msp=p;sync(1);box();return}

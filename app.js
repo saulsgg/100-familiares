@@ -925,8 +925,23 @@ $('#unl').addEventListener('click',unlHide);
 /* ===== hoja "Mi perfil" ===== */
 function profOpen(tab){profDraw();ptabSet(tab==='v'||tab==='l'?tab:'p');$('#prof').hidden=false;if(!RM())$('.prof-in').animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1)'})}
 let VCAT='',VLK=false,VOWN={},VNEW={},LGF='near';
+/* redibujar sin rehacer (dic 2026, v88): solo se cambia lo que cambió, así el vestidor no brinca ni se reinician las
+   animaciones de lo que sigue igual. Lo que meten otros archivos (la maestría #msbox, «Mi tarjeta» y «Poder», con
+   data-ext) se queda en su lugar. */
+const MFOR=n=>n.nodeType===1&&(n.id==='msbox'||n.hasAttribute('data-ext'));
+function morph(el,html){if(!el)return;const t=document.createElement('template');t.innerHTML=html;mkids(el,t.content)}
+function mkids(a,b){const A=[...a.childNodes].filter(n=>!MFOR(n)),B=[...b.childNodes];let i=0;
+  for(;i<B.length;i++){const n=B[i],o=A[i];
+    if(!o){a.appendChild(n);continue}
+    if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName){a.replaceChild(n,o);continue}
+    if(o.nodeType!==1){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;continue}
+    if(o.namespaceURI==='http://www.w3.org/2000/svg'){if(o.outerHTML!==n.outerHTML)a.replaceChild(n,o);continue}
+    for(const at of [...o.attributes])if(!n.hasAttribute(at.name))o.removeAttribute(at.name);
+    for(const at of [...n.attributes])if(o.getAttribute(at.name)!==at.value)o.setAttribute(at.name,at.value);
+    mkids(o,n)}
+  for(;i<A.length;i++)A[i].remove()}
 function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=!PF.cre;if(PF.cre)creRes()}}const c=PF.c,got=Object.keys(PF.ach).filter(k=>LGM[k]),rm=pfRmax();
-  $('#profav').innerHTML=avSVG(myAvF());$('#profav').className='prof-av'+auraCls(PF.eq.a)+msCls(PF.eq);$('#proft').textContent=PF.nm||'Tú';$('#nmchg').textContent=PF.nm?`✏️ Cambiar mi nombre · ${NMPRICE} 🪙`:'✏️ Ponerme nombre (gratis)';$('#proftt').textContent=PF.eq.t?'«'+lgTitle(PF.eq.t)+'»':'Sin título';$('#proftt').className=PF.eq.t?titCls(PF.eq.t).trim():'';
+  morph($('#profav'),avSVG(myAvF()));$('#profav').className='prof-av'+auraCls(PF.eq.a)+msCls(PF.eq);$('#proft').textContent=PF.nm||'Tú';$('#nmchg').textContent=PF.nm?`✏️ Cambiar mi nombre · ${NMPRICE} 🪙`:'✏️ Ponerme nombre (gratis)';$('#proftt').textContent=PF.eq.t?'«'+lgTitle(PF.eq.t)+'»':'Sin título';$('#proftt').className=PF.eq.t?titCls(PF.eq.t).trim():'';
   const st=[['🎮','Partidas',c.games||0],['🏆','Ganadas',c.wins||0],['🔔','Botones ganados',c.bz||0],['🎯','Atinadas',c.hits||0],['⭐','La #1',c.ones||0],['🕵️','Robos',c.steals||0],['⚡','Mejor tiempo',PF.best!=null?(PF.best/1000).toFixed(2)+' s':'—'],['🔥','Racha',(c.streak||0)+' (máx. '+(c.streakMax||0)+')']];
   $('#profst').innerHTML=st.map(([i,n,v])=>`<div><span>${i}</span><b>${esc(String(v))}</b><small>${n}</small></div>`).join('');
   const OWN={},CUR={},LK={},txt=h=>String(h).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
@@ -959,14 +974,16 @@ function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=
   const aurLk=lockShop('au','a',false)+RAR.map((R0,i)=>pfHasR(i)?'':lk('a',`<i class="prof-dot${auraCls(i)}"></i>${R0.n}`,cosOrigin('a',i,PF),'',i)).join('');
   const horLk=HORSES.map(h=>(h.lg?PF.ach[h.lg]:h.r<0||pfHasR(h.r))?'':lk('h',esc(h.n),cosOrigin('h',h.id,PF),'',h.id)).join('')+lockShop('hz','h',false);
   const wriLk=WRITES.map(w=>w.r<0||pfHasR(w.r)?'':lk('w',esc(w.n),cosOrigin('w',w.id,PF),'',w.id)).join('')+lockShop('wr','w',false);
-  $('#profeq').innerHTML=box('av','Animalito',1,ani,orgAv)+
+  morph($('#profeq'),box('av','Animalito',1,ani,orgAv)+
     box('t','Título',0,tit+titLk,org('t')+'<em>🏅 Cada logro que sacas te da su título</em>')+
     box('a','Aura',0,aur+aurLk,org('a')+tpNote('au')+'<em>🏅 Los logros legendarios o mejores traen su propia aura</em>')+
     grp('sk','sk','Piel de tu animalito','Normal')+grp('ac','ac','Accesorio','Ninguno')+grp('fo','fo','Fondo','Normal',['fo_creador','🕰️ Túnel del tiempo'])+
     box('h','Caballo de carrera',0,hor+horLk,org('h'))+
     box('w','Letras de tus respuestas',0,wri+wriLk,(PF.eq.w?`<div class="prof-wrp">${wrPrev(PF.eq.w)}</div>`:'')+org('w')+tpNote('wr'))+
-    grp('bu','bu','Burbuja del chat','Normal',['bu_creador','🕰️ Atemporal'],lgc('bu','bu_lg'))+grp('ce','ce','Entrada en la sala de espera','Ninguna',['ce_creador','🕰️ Atemporal']);
-  VOWN=OWN;vSlots(OWN,CUR);mdDraw();pwDraw();lgDraw();profExtra()}
+    grp('bu','bu','Burbuja del chat','Normal',['bu_creador','🕰️ Atemporal'],lgc('bu','bu_lg'))+grp('ce','ce','Entrada en la sala de espera','Ninguna',['ce_creador','🕰️ Atemporal']));
+  VOWN=OWN;vSlots(OWN,CUR);mdDraw();pwDraw();lgDraw();profExtra();
+  /* la maestría del aura se acomoda en el mismo momento (antes llegaba después y el menú brincaba) */
+  try{const E=window.__evo;if(E){E.sync(0);E.box()}}catch(e){}}
 /* ===================== VESTIDOR (v75): «Lo que traes puesto» en casillas; al tocar una se abre solo esa categoría =====================
    El número rosa de cada casilla cuenta lo que tienes y todavía no has visto ahí (se guarda en este aparato: bt-vseen). */
 const VNM={av:'Animalito',t:'Título',a:'Aura',sk:'Piel',ac:'Accesorio',fo:'Fondo',h:'Caballo',w:'Letras',bu:'Burbuja',ce:'Entrada'};
@@ -988,7 +1005,7 @@ function vOpen(g){VCAT=g;VLK=false;if(g==='pw'){const s=LS.get('bt-vseen',{})||{
   const pi=$('#prof .prof-in');if(pi)pi.scrollTop=0}
 /* ===================== MI TARJETA (v75): 2 datos para la presentación de los equipos =====================
    Gratis, por logro o de tienda (se compran aquí mismo con dos toques). Un tercer dato cambia al más viejo. */
-function mdDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-cat=md]');if(!d){d=document.createElement('div');d.dataset.cat='md';eqv.appendChild(d)}
+function mdDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-cat=md]');if(!d){d=document.createElement('div');d.dataset.cat='md';d.setAttribute('data-ext','');eqv.appendChild(d)}
   d.hidden=VCAT!=='md';const card=mdCard(PF,own),ks=card.map(x=>x.k);
   d.innerHTML=`<div class="vc-hd"><button type="button" class="vc-bk" data-vback aria-label="Volver a lo que traes puesto">‹</button><h4>Mi tarjeta</h4><span>Escoge 2 datos</span></div><p class="md-s">Así sales en la presentación de los equipos</p>
     <div class="md-card"><div><i class="md-av${auraCls(PF.eq.a)+msCls(PF.eq)}">${avSVG(myAvF())}</i><b>${esc(PF.nm||P.name||'Tú')}</b><small class="${PF.eq.t?titCls(PF.eq.t).trim():''}">${PF.eq.t?'«'+esc(lgTitle(PF.eq.t))+'»':''}</small>
@@ -997,7 +1014,7 @@ function mdDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-c
       return `<button type="button" class="md-op${on?' on':''}${ok?'':' lock'}" data-md="${x.k}" aria-pressed="${on}"><span class="e">${x.e}</span><span class="t">${esc(x.n)}${ok?'':`<small>${x.g===1?'🔒 Logro «'+esc(LGM[x.lg].n)+'»':`<i class="md-buy">🪙 ${x.p}</i>`}</small>`}</span>${ok?`<em>${esc(String(v))}</em>`:''}</button>`}).join('')).join('')}</div>`}
 /* ===================== PODER (dic 2026): un efecto por momento (PWM/PWR en tienda.js) =====================
    Lo que tienes se escoge (o «Ninguno»); lo que te falta sale con candado y dice de dónde sale. */
-function pwDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-cat=pw]');if(!d){d=document.createElement('div');d.dataset.cat='pw';eqv.appendChild(d)}
+function pwDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-cat=pw]');if(!d){d=document.createElement('div');d.dataset.cat='pw';d.setAttribute('data-ext','');eqv.appendChild(d)}
   d.hidden=VCAT!=='pw';if(d.hidden){d.innerHTML='';return}const pw=PF.eq.pw||{},col=x=>RAR[x.r]?RAR[x.r].c:'',why=x=>tpWhere('pw:'+x.id)?tpTxt('pw:'+x.id):'🎁 Todavía no se puede conseguir';
   d.innerHTML=`<div class="vc-hd"><button type="button" class="vc-bk" data-vback aria-label="Volver a lo que traes puesto">‹</button><h4>Poder</h4><span>Uno por momento</span></div>
     <p class="md-s">Efectos en la tele para momentos raros de la partida. Puedes combinar poderes de distintos sets. Salen como mucho 2 por partida y, si se juntan, sale el más raro.</p>`+
@@ -1411,7 +1428,7 @@ $('#vsav').addEventListener('click',()=>{ac();loadSounds();myAvSheet()});
 /* lo nuevo del perfil: tarjeta de Mi perfil, probador del vestidor y resumen de logros */
 function profExtra(){try{
   const av=$('#profav');av.className='prof-av'+auraCls(PF.eq.a)+msCls(PF.eq);
-  const vs=$('#vsav');vs.innerHTML=avSVG(myAvF());vs.className='vs-av'+auraCls(PF.eq.a)+msCls(PF.eq);$('#vsnm').textContent=PF.nm||'Tú';
+  const vs=$('#vsav');morph(vs,avSVG(myAvF()));vs.className='vs-av'+auraCls(PF.eq.a)+msCls(PF.eq);$('#vsnm').textContent=PF.nm||'Tú';
   const tt=$('#vstt');tt.textContent=PF.eq.t?lgTitle(PF.eq.t):'Sin título';tt.className=PF.eq.t?titCls(PF.eq.t).trim():'';
   const bu=PF.eq.bu;$('#vsbu').innerHTML=bu?`<span class="shop-bu bu-${esc(String(bu).replace(/^bu_/,''))}"><p>¡Ya me la sé!</p></span>`:'<span class="vs-bub">¡Ya me la sé!</span>';
   const got=Object.keys(PF.ach).filter(k=>LGM[k]).length,pc=LOGROS.length?Math.round(got/LOGROS.length*100):0;
