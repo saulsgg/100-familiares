@@ -149,6 +149,47 @@ window.__diaGend=v=>{v=v||{};roll();if(v.rd!=null&&v.rd<2)return;cAdd('pxp',XP.g
 window.__diaFm=()=>{cAdd('fmg');save();check()};
 window.__diaChk=()=>{clearTimeout(window.__diaChk.t);window.__diaChk.t=setTimeout(check,400)};
 
+/* ===================== IMAGEN PARA PRESUMIR (fin de partida, lista para WhatsApp: 1080×1350) =====================
+   La tele manda {k:'fin'} con el podio (MVP/SVP) y los momentos; aquí se escoge TU mejor momento y se dibuja. */
+let FINX=null;
+window.__btXh.fin=m=>{FINX=m;later(400,bragBtn)};
+function bragBtn(){const sh=$('#finphshare');if(!sh||$('#finphbrag'))return;const b=document.createElement('button');b.type='button';b.className='big finph-brag';b.id='finphbrag';b.textContent='🌟 Imagen para presumir';
+  sh.parentNode.insertBefore(b,sh);b.addEventListener('click',async()=>{b.disabled=true;try{const u=await bragCard();await bragShare(u)}catch(e){toast('No se pudo armar la imagen.')}b.disabled=false})}
+function bragPick(m){const me=(B.P&&B.P.uid)||'',my=(m.pod||[]).find(x=>x.uid===me),mine=(m.hl||[]).filter(x=>x.uid===me),t=B.P&&B.P.team;
+  const H=k=>mine.find(x=>x.k===k);
+  if(my&&my.r==='MVP')return{k:'mvp',o:my,big:'¡Fui el MVP!',sub:my.why||`${my.pts} puntos para mi equipo`};
+  if(H('robo'))return{k:'robo',o:H('robo'),big:H('robo').flip?'¡Me robé la partida!':'¡El robo de la noche!',sub:`Me robé ${H('robo').pts} puntos${H('robo').ans?' con «'+H('robo').ans+'»':''}`};
+  if(H('one'))return{k:'one',o:H('one'),big:'¡Le atiné a la #1!',sub:`«${H('one').txt}» · ${H('one').pts} puntos`};
+  if(H('fast'))return{k:'fast',o:H('fast'),big:'¡El dedo más rápido!',sub:`${(H('fast').ms/1000).toFixed(2)} s en el botón`};
+  if(my)return{k:'svp',o:my,big:'¡SVP de la partida!',sub:my.why||`${my.pts} puntos`};
+  if(H('fun'))return{k:'fun',o:H('fun'),big:'¡El momento más divertido!',sub:`Contesté «${H('fun').txt}»`};
+  const mvp=(m.pod||[]).find(x=>x.r==='MVP');if(m.w>=0&&m.w===t)return{k:'win',o:mvp||{n:B.P.name,av:B.myAvF()},big:'¡Ganamos!',sub:mvp?`MVP: ${mvp.n}`:''};
+  return{k:'game',o:mvp||{n:B.P.name,av:B.myAvF()},big:mvp?'MVP de la noche':'¡Qué partidón!',sub:mvp?mvp.n+(mvp.why?' · '+mvp.why:''):''}}
+const svgImg=s=>new Promise((ok,no)=>{s=String(s).replace(/<svg([^>]*)>/,(a,b)=>'<svg'+(/xmlns=/.test(b)?'':' xmlns="http://www.w3.org/2000/svg"')+b.replace(/\s(width|height)="[^"]*"/g,'')+' width="400" height="400">');const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
+async function bragCard(m){m=m||FINX;if(!m)throw 0;try{await document.fonts.load('60px "Lilita One"')}catch(e){}const W=1080,H=1350,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;
+  const p=bragPick(m),N=m.names||['Turquesas','Dorados'],TC=['#3fe0cc','#ffc42e'];
+  /* fondo «Rosa mexicano» con rayos */
+  const g=x.createRadialGradient(W/2,560,60,W/2,560,900);g.addColorStop(0,'#5a1a72');g.addColorStop(.55,'#2a0f3a');g.addColorStop(1,'#14061c');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();x.translate(W/2,560);for(let i=0;i<24;i++){x.rotate(Math.PI/12);x.fillStyle=i%2?'rgba(255,45,138,.08)':'rgba(31,209,193,.06)';x.beginPath();x.moveTo(0,0);x.lineTo(-90,-1000);x.lineTo(90,-1000);x.fill()}x.restore();
+  x.textAlign='center';x.fillStyle='#ffb627';x.font='92px "Lilita One",Rubik,sans-serif';x.fillText('100',W/2-210,128);x.fillStyle='#fff5f8';x.font='60px "Lilita One",Rubik,sans-serif';x.fillText('Familiares',W/2+70,108);x.fillStyle='#ff2d8a';x.font='44px "Lilita One",Rubik,sans-serif';x.fillText('dijeron',W/2+70,150);
+  if(m.ev){x.fillStyle='#ffd23f';x.font='bold 30px Rubik,sans-serif';x.fillText(m.ev+(m.esp?' · partida Especial':''),W/2,205)}
+  /* el animalito grande con su aro */
+  const cy=530,R0=230;x.beginPath();x.arc(W/2,cy,R0+26,0,7);x.fillStyle='rgba(255,182,39,.18)';x.fill();x.lineWidth=14;x.strokeStyle=p.k==='mvp'||p.k==='win'?'#ffb627':'#ff2d8a';x.beginPath();x.arc(W/2,cy,R0+8,0,7);x.stroke();
+  try{const im=await svgImg(avSVG(p.o.av||B.myAvF()));x.save();x.beginPath();x.arc(W/2,cy,R0,0,7);x.clip();x.drawImage(im,W/2-R0,cy-R0,R0*2,R0*2);x.restore()}catch(e){}
+  const badge={mvp:'🏅 MVP',robo:'💰 ROBO',one:'🥇 LA #1',fast:'⚡ RAYO',svp:'🥈 SVP',fun:'😂 RISAS',win:'🏆',game:'🎉'}[p.k];
+  x.fillStyle='#ff2d8a';x.beginPath();x.roundRect?x.roundRect(W/2-150,cy+R0-20,300,76,38):x.rect(W/2-150,cy+R0-20,300,76);x.fill();x.fillStyle='#fff';x.font='44px "Lilita One",Rubik,sans-serif';x.fillText(badge,W/2,cy+R0+34);
+  x.fillStyle='#fff5f8';x.font='58px "Lilita One",Rubik,sans-serif';x.fillText(String(p.o.n||'').slice(0,16),W/2,cy+R0+128);
+  x.fillStyle='#ffb627';x.font='88px "Lilita One",Rubik,sans-serif';const L=wrap(x,p.big,W-120);L.slice(0,2).forEach((l,i)=>x.fillText(l,W/2,cy+R0+240+i*92));
+  let y=cy+R0+240+Math.min(2,L.length)*92-10;if(p.sub){x.fillStyle='#1fd1c1';x.font='bold 40px Rubik,sans-serif';wrap(x,p.sub,W-140).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,y+i*50));y+=100}
+  /* marcador */
+  const by=H-170;[0,1].forEach(t=>{const cx=t?W*.73:W*.27;x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.roundRect?x.roundRect(cx-210,by-60,420,120,24):x.rect(cx-210,by-60,420,120);x.fill();x.fillStyle=TC[t];x.font='bold 34px Rubik,sans-serif';x.fillText((m.w===t?'🏆 ':'')+String(N[t]).slice(0,14),cx,by-12);x.fillStyle='#fff';x.font='56px "Lilita One",Rubik,sans-serif';x.fillText(String(m.sc[t]),cx,by+46)});
+  x.fillStyle='rgba(255,245,248,.6)';x.font='28px Rubik,sans-serif';x.fillText(new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})+' · ¿Ustedes qué hubieran contestado?',W/2,H-36);
+  return c.toDataURL('image/png')}
+function wrap(x,t,max){const w=String(t).split(' '),L=[];let c='';w.forEach(p=>{const n=c?c+' '+p:p;if(x.measureText(n).width>max&&c){L.push(c);c=p}else c=n});if(c)L.push(c);return L}
+async function bragShare(u){try{if(navigator.canShare){const b=await (await fetch(u)).blob(),f=new File([b],'100-familiares-presumir.png',{type:'image/png'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'100 Familiares Dijeron'});return}}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=u;a.download='100-familiares-presumir.png';document.body.appendChild(a);a.click();a.remove()}
+window.__brag={bragCard,bragPick,set(m){FINX=m}};
+
 /* ===================== PANTALLA «HOY» ===================== */
 let DT='hoy';
 const bar=(p,n)=>`<span class="dia-bar"><i style="width:${Math.round(100*Math.min(1,p/n))}%"></i></span>`;

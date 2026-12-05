@@ -38,3 +38,9 @@ function evBday(){const L=nhPlayers().filter(p=>p.x&&p.x.bd);$$('#lteams li[data
 {const h0=NH.on.hello;NH.on.hello=p=>{if(h0)h0(p);try{evXSeen(p)}catch(e){}}}
 {const p0=NH.on.players;NH.on.players=isNew=>{p0(isNew);try{NH.P.forEach(evXSeen);evBday()}catch(e){}}}
 window.__j.ev={evEsp,evRow,evTvInit,evGrk,evBday,DB,evQOk,peGameEnd:(...a)=>peGameEnd(...a)};
+/* ===================== IMAGEN PARA PRESUMIR (plan grande, dic 2026) =====================
+   Al terminar, a cada celular le llega lo necesario para que arme su imagen con su mejor momento (diario.js). */
+{const f0=finStart;finStart=function(){const r=f0.apply(this,arguments);try{const d=(typeof SHW!=='undefined'&&SHW.fin)||finData(),ev=evNow();
+  const cut=o=>({uid:o.uid,n:o.n,av:o.av,au:o.au,tm:o.tm,r:o.r,pts:o.pts,why:o.why,k:o.k,ms:o.ms,by:o.by,txt:o.txt,q:o.q,m:o.m,flip:o.flip,ans:o.ans?String(o.ans).slice(0,40):undefined});
+  const msg={t:'x',k:'fin',w:d.w,sc:d.sc,names:d.names,pod:(d.pod||[]).map(cut),hl:(d.hl||[]).map(cut),ev:ev&&ev.deco?ev.e+' '+ev.n:'',esp:evEsp()?1:0};
+  NH.P.forEach(p=>{if(!p.local&&p.team>=0)try{nhTo(p,msg,1)}catch(e){}})}catch(e){}return r}}
