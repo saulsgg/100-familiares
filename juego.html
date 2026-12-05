@@ -2314,7 +2314,7 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 <script src="vendor/qrcode.js"></script>
 <script>
 {
-const APPV='botones-v86';
+const APPV='botones-v87';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={mute:false,music:'baja',gm:'j1',anime:true,order:'orden'};const view=()=>'tablero';let introOn=false;let flowTok=0;
@@ -3271,6 +3271,26 @@ const rkName=r=>{const t=r&&r.t|0;if(!(t>=0&&t<RKT.length))return '';return RKT[
 /* insignia del rango (el nombre se arma aquí, nunca con texto que llegue de fuera) */
 function rkBadge(r,sm){if(!r)return '';const t=r.t|0;if(!(t>=0&&t<RKT.length))return '';const T=RKT[t],pl=r.pl|0;
   return `<span class="rkb rk-${T.k}${sm?' sm':''}" style="--rk:${T.c}"><i aria-hidden="true">${pl?'🎯':T.e}</i>${pl?`Colocación ${Math.min(pl,RKPL)}/${RKPL}`:rkName(r)}</span>`}
+/* el rango guardado en el perfil (PF.rk): lo usan el celular (clas.js) y quien juega desde la pantalla (j_clas.js) */
+const RKPRZ=[40,80,120,200,300,500];
+function rkNorm(r,m){r=r&&typeof r==='object'?r:{};r.s=typeof r.s==='string'&&/^\d{4}-\d{2}$/.test(r.s)?r.s:m;r.rp=Math.max(0,Math.floor(+r.rp||0));r.pl=Math.max(0,Math.min(RKPL,r.pl|0));
+  r.pr=Math.max(0,Math.min(2,r.pr|0));r.best=Math.max(r.rp,Math.floor(+r.best||0));r.top=r.top==null?-1:Math.max(-1,Math.min(5,r.top|0));r.n=Math.max(0,r.n|0);
+  r.ids=Array.isArray(r.ids)?r.ids.filter(x=>typeof x==='string').slice(-30):[];r.past=r.past&&typeof r.past==='object'&&!Array.isArray(r.past)?r.past:{};return r}
+/* cambio de mes: insignia con lo más alto que llegaste y los puntos a la mitad; devuelve {s,b,c} si hubo premio */
+function rkRoll(r,m){if(r.s===m)return null;let o=null;
+  if(r.n>0&&r.pl>=RKPL){const b=rkOf(r.best);r.past[r.s]={t:b.t,d:b.d};o={s:r.s,b,c:RKPRZ[b.t]||0}}
+  r.s=m;r.rp=Math.floor(r.rp/2);r.best=r.rp;r.n=0;r.pr=0;return o}
+/* lo que una partida le hace al rango: colocación (doble al ganar, mitad al perder), protección al subir y títulos */
+function rkGame(r,cp){const b0=rkOf(r.rp),pl0=r.pl,plc=pl0<RKPL;let d=Math.max(-12,Math.min(40,cp|0)),prot=0;
+  if(plc){d=d>0?d*2:Math.round(d/2);r.pl++}
+  let rp=Math.max(0,r.rp+d);
+  if(!plc&&d<0&&r.pr>0&&b0.t>0&&rp<rkTierFl(b0.t)){rp=rkTierFl(b0.t);r.pr--;prot=1}
+  const a=rkOf(rp);if(!plc&&a.t>b0.t)r.pr=2;
+  r.rp=rp;r.n++;r.best=Math.max(r.best,rp);const t0=r.top;if(r.pl>=RKPL)r.top=Math.max(r.top,a.t);
+  const up=r.pl>=RKPL&&!plc&&(a.t>b0.t||a.t===b0.t&&a.d<b0.d),dn=!plc&&(a.t<b0.t||a.t===b0.t&&a.d>b0.d),done=plc&&r.pl>=RKPL;
+  return{d,b0,a,plc,done,up,dn,prot,pl:r.pl,dia:r.top>=4&&t0<4,s67:r.top>=5&&t0<5}}
+/* lo que se enseña de tu rango (en la sala y en la presentación) */
+function rkPub(r){if(!r||!r.n&&!r.pl&&r.top<0)return null;const o=rkOf(r.rp);return{t:o.t,d:o.d,pl:r.pl<RKPL?r.pl:0,rp:r.pl<RKPL?0:r.rp}}
 
 /* cosas del creador del juego: solo se activan en su perfil con su código */
 const CRE={a:'cr',w:'creador',h:'creador',fo:'fo_creador',bu:'bu_creador',ce:'ce_creador'};
@@ -6994,6 +7014,10 @@ const mesN=k=>{const p=String(k||'').split('-');return(MESES[+p[1]-1]||'')+(+p[0
 /* puntos de temporada: ganar 10 · empate 5 · jugar 2 · cada atinada 1 */
 const tempPts=x=>(x.w||0)*10+(x.e||0)*5+(x.g||0)*2+(x.h||0);
 const TPRIZE=[300,150,75];
+/* desde diciembre de 2026 el podio del mes (título, fichas y el set de temporada de los kaijus) sale de los puntos de la
+   clasificatoria (columnas 5 y 6: puntos y partidas, los pone j_clas.js) y hace falta jugar CLMIN partidas de clasificatoria.
+   Los meses de antes (noviembre ya se repartió) se quedan con la tabla de siempre. */
+const CLMIN=3,CLSP=30,CLDESDE='2026-12',tpNew=mk=>String(mk)>=CLDESDE;
 const GRPS=[{id:'fam',ic:'👪',n:'Familia'},{id:'ami',ic:'🎮',n:'Amigos'}];
 const GR=(g=>{g=g&&typeof g==='object'?g:{};if(!nubeValid(g.m||''))g.m=nubeCode();if(typeof g.dev!=='string'||!/^[a-z0-9]{6,12}$/.test(g.dev))g.dev=Math.random().toString(36).slice(2,10);
   if(!GRPS.some(x=>x.id===g.cur))g.cur=null;return g})(LSx.get('j-grp',null));
@@ -7035,12 +7059,15 @@ const TEMP={m:mesKey(),p:{},past:[]},HIST=[];let GV=null;
 const fDate=ts=>new Date(ts).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
 function grView(){const id=GR.cur;FAME.fast=[];['steal','score','streak'].forEach(k=>{delete FAME[k]});TEMP.m=mesKey();TEMP.p={};TEMP.past=[];HIST.length=0;GV=null;if(!id)return;
   const V=GV=grMerge(id),nm=u=>V.NM[u]||['Jugador','',0],cur=V.M[TEMP.m]||{};
-  for(const u in cur){const a=cur[u];TEMP.p[u]={n:nm(u)[0],av:nm(u)[1],g:a[0],w:a[1],e:a[2],h:a[3]}}
-  Object.keys(V.M).filter(k=>k<TEMP.m).sort().reverse().slice(0,12).forEach(k=>{const top=Object.entries(V.M[k]).map(([u,a])=>({u,n:nm(u)[0],av:nm(u)[1],g:a[0],w:a[1],pts:tempPts({g:a[0],w:a[1],e:a[2],h:a[3]})})).filter(x=>x.g>0).sort((a,b)=>b.pts-a.pts||b.w-a.w).slice(0,3);if(top.length)TEMP.past.push({m:k,top})});
+  for(const u in cur){const a=cur[u];TEMP.p[u]={n:nm(u)[0],av:nm(u)[1],g:a[0],w:a[1],e:a[2],h:a[3],sp:+a[4]||0,cg:+a[5]||0}}
+  Object.keys(V.M).filter(k=>k<TEMP.m).sort().reverse().slice(0,12).forEach(k=>{const top=tpNew(k)
+      ?Object.entries(V.M[k]).map(([u,a])=>({u,n:nm(u)[0],av:nm(u)[1],g:+a[5]||0,w:a[1],pts:+a[4]||0})).filter(x=>x.g>=CLMIN).sort((a,b)=>b.pts-a.pts||b.g-a.g||String(a.n).localeCompare(String(b.n))).slice(0,3)
+      :Object.entries(V.M[k]).map(([u,a])=>({u,n:nm(u)[0],av:nm(u)[1],g:a[0],w:a[1],pts:tempPts({g:a[0],w:a[1],e:a[2],h:a[3]})})).filter(x=>x.g>0).sort((a,b)=>b.pts-a.pts||b.w-a.w).slice(0,3);if(top.length)TEMP.past.push({m:k,top})});
   V.HS.slice(0,12).forEach(h=>HIST.push(h));
   FAME.fast=Object.entries(V.F).map(([u,a])=>({n:nm(u)[0],rt:a[0],d:a[1]?fDate(a[1]):''})).sort((a,b)=>a.rt-b.rt).slice(0,5);
   for(const k in V.REC){const r=V.REC[k];FAME[k]=Object.assign({},r,{d:r.ts?fDate(r.ts):''})}}
-function tempRank(){return Object.entries(TEMP.p).map(([u,x])=>Object.assign({},x,{u,pts:tempPts(x)})).filter(x=>x.g>0).sort((a,b)=>b.pts-a.pts||b.w-a.w||String(a.n).localeCompare(String(b.n)))}
+function tempRank(){if(tpNew(TEMP.m))return Object.entries(TEMP.p).map(([u,x])=>Object.assign({},x,{u,pts:x.sp,ok:x.cg>=CLMIN})).filter(x=>x.cg>0).sort((a,b)=>b.ok-a.ok||b.pts-a.pts||b.cg-a.cg||String(a.n).localeCompare(String(b.n)));
+  return Object.entries(TEMP.p).map(([u,x])=>Object.assign({},x,{u,pts:tempPts(x)})).filter(x=>x.g>0).sort((a,b)=>b.pts-a.pts||b.w-a.w||String(a.n).localeCompare(String(b.n)))}
 function tempRoll(){if(TEMP.m!==mesKey())grView()}
 function tempAdd(){}
 function histAdd(){}
@@ -7063,10 +7090,16 @@ const hDate=ts=>{const d=new Date(ts);return d.toLocaleDateString('es-MX',{day:'
 function grSync(){const n=Object.keys(GD[GR.cur]&&GD[GR.cur].oth||{}).length;return NUBE.up?`☁️ Conectado${n?` · junta lo de ${n+1} pantallas`:' · solo esta pantalla por ahora'}`:'☁️ Sin conexión: se sube en cuanto haya internet'}
 function tempHTML(){tempRoll();const L=tempRank(),d=new Date(),fin=new Date(d.getFullYear(),d.getMonth()+1,1),dias=Math.ceil((fin-d)/864e5);
   let h=`<div class="j-grh"><b>${esc(grpN(GR.cur)||'Sin grupo')}</b><small>${esc(grSync())}</small></div>`;
-  h+=`<h3>📅 Temporada de ${esc(mesN(TEMP.m))} <small>· ${dias<=1?'¡último día!':`faltan ${dias} días`}</small></h3>`+
-    `<p class="j-qc">Ganar <b>10</b> · Empate <b>5</b> · Jugar <b>2</b> · Cada atinada <b>1</b>. Al terminar el mes, el 1er lugar se lleva el título <b class="tit-camp">«Campeón de temporada»</b> y fichas: 🥇 ${TPRIZE[0]} · 🥈 ${TPRIZE[1]} · 🥉 ${TPRIZE[2]}.</p>`;
-  h+=L.length?'<ol class="j-fl j-tp">'+L.slice(0,10).map((x,k)=>`<li${k===0?' class="top"':''}><i class="j-tpav">${avSVG(AVM[x.av]?x.av:AV[0])}</i><b>${['🥇','🥈','🥉'][k]||(k+1)+'°'} ${esc(x.n)}</b><span>${x.pts} pts</span><small>${x.w} ganada${x.w===1?'':'s'} de ${x.g} · ${x.h} atinada${x.h===1?'':'s'}</small></li>`).join('')+'</ol>'
-    :'<p class="j-fe">Todavía nadie este mes. Cuentan todos los que juegan con su celular (y tú desde esta pantalla).</p>';
+  h+=`<h3>📅 Temporada de ${esc(mesN(TEMP.m))} <small>· ${dias<=1?'¡último día!':`faltan ${dias} días`}</small></h3>`;
+  const prz=`Al terminar el mes, el 1er lugar se lleva el título <b class="tit-camp">«Campeón de temporada»</b> y fichas: 🥇 ${TPRIZE[0]} · 🥈 ${TPRIZE[1]} · 🥉 ${TPRIZE[2]}, y los 3 su premio del set de temporada.`;
+  if(tpNew(TEMP.m)){
+    h+=`<p class="j-qc">Cuentan las partidas con <b>🏆 Clasificatoria</b> (se prende en Ajustes): Jugar <b>2</b> · Ganar <b>10</b> · Empate <b>5</b> · Cada atinada <b>1</b> · La #1 <b>+2</b> · Robo <b>+5</b> · MVP <b>+5</b> (máximo ${CLSP} por partida). Para el podio hacen falta <b>${CLMIN} partidas</b>. ${prz}</p>`;
+    h+=L.length?'<ol class="j-fl j-tp">'+L.slice(0,10).map((x,k)=>`<li${x.ok&&k===0?' class="top"':''}${x.ok?'':' style="opacity:.55"'}><i class="j-tpav">${avSVG(AVM[x.av]?x.av:AV[0])}</i><b>${x.ok?(['🥇','🥈','🥉'][k]||(k+1)+'°'):'·'} ${esc(x.n)}</b><span>${x.pts} pts</span><small>${x.cg} partida${x.cg===1?'':'s'}${x.ok?'':` · le falta${CLMIN-x.cg===1?'':'n'} ${CLMIN-x.cg}`}</small></li>`).join('')+'</ol>'
+      :'<p class="j-fe">Todavía nadie este mes. Para entrar a la temporada jueguen con «🏆 Clasificatoria» prendida en Ajustes (con su celular, o desde esta pantalla con tu perfil).</p>'}
+  else{
+    h+=`<p class="j-qc">Ganar <b>10</b> · Empate <b>5</b> · Jugar <b>2</b> · Cada atinada <b>1</b>. ${prz}</p>`;
+    h+=L.length?'<ol class="j-fl j-tp">'+L.slice(0,10).map((x,k)=>`<li${k===0?' class="top"':''}><i class="j-tpav">${avSVG(AVM[x.av]?x.av:AV[0])}</i><b>${['🥇','🥈','🥉'][k]||(k+1)+'°'} ${esc(x.n)}</b><span>${x.pts} pts</span><small>${x.w} ganada${x.w===1?'':'s'} de ${x.g} · ${x.h} atinada${x.h===1?'':'s'}</small></li>`).join('')+'</ol>'
+      :'<p class="j-fe">Todavía nadie este mes. Cuentan todos los que juegan con su celular (y tú desde esta pantalla).</p>'}
   if(TEMP.past.length)h+='<p class="j-tpp">👑 Campeones: '+TEMP.past.slice(0,4).map(s=>`<b>${esc(mesN(s.m))}</b> ${esc(s.top[0].n)}`).join(' · ')+'</p>';
   return h}
 /* la tabla de siempre: todo lo que llevan desde el reinicio */
@@ -7103,7 +7136,7 @@ NUBE.onState=grDraw;
 grView();grDraw();
 /* la primera vez se pregunta (en pruebas automáticas se usa Familia) */
 if(!GR.cur){if(navigator.webdriver)grSet('fam');else setTimeout(()=>{if(!GR.cur)grModal(true)},1200)}
-window.__tempChamp=tempChamp;window.__j.temp=()=>TEMP;window.__j.hist=()=>HIST;window.__j.tempRoll=tempRoll;window.__j.GR=GR;window.__j.GD=GD;window.__j.grSet=grSet;window.__j.grView=grView;window.__j.grSave=grSave;window.__j.grGame=grGame;window.__j.grExcl=grExcl;
+window.__tempChamp=tempChamp;window.__j.temp=()=>TEMP;window.__j.tempHTML=tempHTML;window.__j.hist=()=>HIST;window.__j.tempRoll=tempRoll;window.__j.GR=GR;window.__j.GD=GD;window.__j.grSet=grSet;window.__j.grView=grView;window.__j.grSave=grSave;window.__j.grGame=grGame;window.__j.grExcl=grExcl;
 
 /* ===================== MODO ENCUESTA: "100 familiares dijeron" de verdad =====================
    Mientras esperan en la sala, a cada celular le llega una pregunta de encuesta. Las respuestas se guardan
@@ -7733,16 +7766,19 @@ function bigRefit(){try{if(R)R.rev.forEach((v,i)=>{if(!v)return;const f=$(`#boar
 $('#tab-aj').addEventListener('click',e=>{const b=e.target.closest('.j-cfg[data-k="big"] button');if(b)later(0,()=>{bigApply();bigRefit()})});
 window.__j.big={bigApply,set(v){CFG.big=v?1:0;saveCfg();drawCfg();bigApply();bigRefit()},rv:i=>reveal(i)};
 
-/* ===================== CLASIFICATORIA (plan grande, dic 2026; demo SIN publicar) =====================
+/* ===================== CLASIFICATORIA (plan grande, dic 2026; publicada en la v86) =====================
    Opción en Ajustes («🏆 Clasificatoria», apagada de entrada; el modo normal se queda tranquilo). Se fija al empezar la
    partida (G.st.clas) y trae los comodines nuevos prendidos. Al final, a cada jugador con celular se le manda lo que ganó o
    perdió de rango ({t:'x',k:'clas'}): el celular (clas.js) lleva sus puntos de rango (RP), las 5 de colocación, la
-   protección al subir y la animación. Cuenta desde 3 rondas y con al menos un celular en cada equipo.
+   protección al subir y la animación. Cuenta desde 3 rondas y con al menos un jugador con rango en cada equipo.
+   Quien juega desde esta pantalla con su perfil (el «me» con puid) también lleva rango (v87, lo pidió el dueño): se le guarda
+   en su perfil de este aparato (bt-prof, rkGame de logros.js). Su botón ya lleva la penalización de mouse y teclado
+   (BZ_TACTIL en cfmq.js), así que no se le quita nada más.
    Puntos de rango: ganar +20 · empate +5 · perder −12, más lo que hizo cada quien (cada atinada +2 hasta 10, la #1 +3
    hasta 9, robo +6, MVP +6, SVP +3; al perder solo la mitad, y nunca se pierden más de 12 ni menos de 2). Tope +40.
    Puntos de temporada (la tabla «Clasificatoria» del mes, por grupo): jugar 2 · ganar 10 · empate 5 · cada atinada 1 ·
-   la #1 +2 · robo +5 · MVP +5, máximo 30 por partida; para salir en la tabla hacen falta 3 partidas del mes. */
-const CLMIN=3,CLSP=30;
+   la #1 +2 · robo +5 · MVP +5, máximo 30 por partida; para salir en la tabla hacen falta 3 partidas del mes. Desde diciembre
+   de 2026 esa es la tabla de la temporada y de ella sale el podio (CLMIN, CLSP y tpNew en j_temp.js). */
 const clasOn=()=>!!CFG.clas,clasG=()=>!!(G.st&&G.st.clas);
 /* al empezar la partida se fija si es clasificatoria (cambiar Ajustes a media partida no cuenta) */
 {const s0=startRound;startRound=function(){try{if(G.st&&G.st.clas==null&&(G.ri|0)===0&&!G.sd)G.st.clas=clasOn()?1:0}catch(e){}const r=s0.apply(this,arguments);try{clDraw()}catch(e){}return r}}
@@ -7756,32 +7792,45 @@ function clasCalc(s,res,mvp,svp){s=s||{};const h=s.hits|0,o=s.ones|0,st=(s.steal
   let cp;if(res>0)cp=Math.min(40,base+ind);else if(res===0)cp=Math.min(20,base+ind);else{cp=Math.max(-12,Math.min(-2,base+Math.floor(ind/2)));if(ind)why.push(['(al perder cuenta la mitad)',0])}
   const sp=Math.min(CLSP,2+(res>0?10:res===0?5:0)+h+o*2+(st?5:0)+(mvp?5:0));
   return{cp,sp,why:why.map(([t,v])=>v?`${t} ${v>0?'+':'−'}${Math.abs(v)}`:t)}}
-function clasEnd(){const[a,b]=G.sc,w=a===b?-1:a>b?0:1,L=nhPlayers().filter(p=>(p.team===0||p.team===1)&&!p.local);
+/* quien juega desde esta pantalla con su perfil */
+const clMe=p=>!!(p&&p.local&&p.uid==='me'&&p.puid&&meProf()),clU=p=>p.local?p.puid:p.uid;
+function clasEnd(){const[a,b]=G.sc,w=a===b?-1:a>b?0:1,L=nhPlayers().filter(p=>(p.team===0||p.team===1)&&(!p.local||clMe(p)));
   if((G.ri|0)+1<CLMIN){toast(`🏆 Clasificatoria: no cuenta (hacen falta ${CLMIN} rondas)`);return}
-  if(![0,1].every(t=>L.some(p=>p.team===t))){toast('🏆 Clasificatoria: no cuenta (hace falta un celular en cada equipo)');return}
+  if(![0,1].every(t=>L.some(p=>p.team===t))){toast('🏆 Clasificatoria: no cuenta (hace falta alguien con su celular o con su perfil en cada equipo)');return}
   let pod=[];try{pod=finData().pod||[]}catch(e){}const mvp=pod[0]&&pod[0].uid,svp=pod[1]&&pod[1].uid;
   const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),RS=G.st.clasR={id,p:{}};
   const gid=GR.cur,mk=mesKey(),mm=gid?(GD[gid].own.m[mk]||(GD[gid].own.m[mk]={})):null;
   L.forEach(p=>{const res=w<0?0:w===p.team?1:-1,x=clasCalc(G.st.p[p.uid],res,p.uid===mvp,p.uid===svp);RS.p[p.uid]=Object.assign({w:res},x);
-    if(mm){const r=mm[p.uid]||(mm[p.uid]=[0,0,0,0,0,0]);while(r.length<6)r.push(0);r[4]+=x.sp;r[5]++}});
+    if(mm){const u=clU(p),r=mm[u]||(mm[u]=[0,0,0,0,0,0]);while(r.length<6)r.push(0);r[4]+=x.sp;r[5]++}});
   saveG();if(gid){grSave(gid,1);grView()}clasSend(L);toast('🏆 Clasificatoria: ya les llegaron sus puntos de rango')}
-function clasSend(L){const RS=G.st.clasR;if(!RS)return;L.forEach(p=>{const x=RS.p[p.uid];if(x)nhTo(p,{t:'x',k:'clas',id:RS.id+'-'+p.uid,cp:x.cp,sp:x.sp,w:x.w,why:x.why},1)})}
+function clasSend(L){const RS=G.st.clasR;if(!RS)return;L.forEach(p=>{const x=RS.p[p.uid];if(!x)return;if(p.local)clasMeGot(RS.id+'-me',x);else nhTo(p,{t:'x',k:'clas',id:RS.id+'-'+p.uid,cp:x.cp,sp:x.sp,w:x.w,why:x.why},1)})}
+/* el rango de quien juega desde esta pantalla: se guarda en su perfil y se le avisa aquí */
+function clasMeRoll(p){const mk=mesKey();p.rk=rkNorm(p.rk,mk);if(p.rk.s===mk)return false;const o=rkRoll(p.rk,mk);
+  if(o){meCoin(p,o.c);later(2200,()=>toast(`${RKT[o.b.t].e} Clasificatoria de ${mesN(o.s)}: te quedas con la insignia de ${rkName(o.b)}${o.c?` · +${o.c} 🪙`:''}`))}return true}
+function clasMeGot(id,x){if(!meProf())return;const p=meLoad();clasMeRoll(p);const r=p.rk;if(r.ids.includes(id)){meDone(p);return}r.ids.push(id);
+  const o=rkGame(r,x.cp),a=o.a,nm=ME&&ME.name||'tú',dd=`${o.d>=0?'+':'−'}${Math.abs(o.d)} RP`;meDone(p);
+  const t=o.done?`🎯 ${nm}: ¡ya tienes rango! ${RKT[a.t].e} ${rkName(a)} (${dd})`:o.plc?`🎯 ${nm}: colocación ${o.pl}/${RKPL} (${dd})`
+    :o.up?`⬆️ ${nm}: ¡subiste a ${rkName(a)}! (${dd})`:o.dn?`⬇️ ${nm}: bajaste a ${rkName(a)} (${dd})`:`${RKT[a.t].e} ${nm}: ${rkName(a)} (${dd})${o.prot?' · 🛡️ te salvó la protección':''}`;
+  later(1800,()=>toast(t));if(o.dia)later(4200,()=>toast('💎 ¡Desbloqueaste el título «Diamante»!'));if(o.s67)later(4200,()=>toast('🔥 ¡Desbloqueaste el título «6-7»!'))}
+/* cambio de mes al abrir (solo se guarda si de veras cambió de mes) */
+{try{const p=meProf()&&meLoad();if(p&&p.rk&&typeof p.rk==='object'&&clasMeRoll(p))meDone(p)}catch(e){}}
 {const f0=finStart;finStart=function(){const r=f0.apply(this,arguments);try{if(clasG()&&!G.st.clasD){G.st.clasD=1;saveG();const st=G.st;later(2600,()=>{if(G.st===st)clasEnd()})}}catch(e){}return r}}
 /* si un celular se reconecta en el final, se le vuelve a mandar (el celular no lo cuenta dos veces) */
 {const h0=NH.on.hello;NH.on.hello=p=>{h0&&h0(p);try{if(p&&!p.local&&G.st&&G.st.clasR&&G.st.clasR.p[p.uid])later(800,()=>clasSend([p]))}catch(e){}}}
 
 /* ===== el rango que manda cada celular (p.x.rk) ===== */
+const clRk=p=>p&&p.local?(clMe(p)?rkPub(rkNorm(meLoad().rk,mesKey())):null):rkSafe(p&&p.x&&p.x.rk);
 const rkSafe=r=>{if(!r||typeof r!=='object')return null;const t=r.t|0;if(!(t>=0&&t<RKT.length))return null;return{t,d:Math.max(0,Math.min(3,r.d|0)),pl:Math.max(0,Math.min(RKPL,r.pl|0)),rp:Math.max(0,+r.rp||0)}};
 /* en la sala: tabla de rangos de los que están (solo con la clasificatoria prendida) */
 function clLobby(){const lt=$('#lteams');if(!lt)return;let d=$('#clastab');
   if(!clasOn()){if(d)d.hidden=true;return}
   if(!d){d=document.createElement('div');d.id='clastab';d.className='cl-tab';lt.after(d)}
-  const L=nhPlayers().filter(p=>!p.local).map(p=>({n:p.name,r:rkSafe(p.x&&p.x.rk)})).sort((a,b)=>(b.r?b.r.pl?-1:b.r.rp:-2)-(a.r?a.r.pl?-1:a.r.rp:-2));
+  const L=nhPlayers().filter(p=>!p.local||clMe(p)).map(p=>({n:p.name,r:clRk(p)})).sort((a,b)=>(b.r?b.r.pl?-1:b.r.rp:-2)-(a.r?a.r.pl?-1:a.r.rp:-2));
   const h=`<b>🏆 Clasificatoria</b><small>Esta partida cuenta para tu rango (con comodines)</small>`+(L.length?'<ol>'+L.map(x=>`<li><span>${esc(x.n||'Jugador')}</span>${x.r?rkBadge(x.r,1):'<em>sin rango todavía</em>'}</li>`).join('')+'</ol>':'');
   if(d._h!==h){d._h=h;d.innerHTML=h}d.hidden=false}
 {const d0=drawLobby;drawLobby=function(){const r=d0.apply(this,arguments);try{clLobby()}catch(e){}return r}}
 /* en la presentación: su rango en la tarjeta */
-{const pp=presP;presP=function(p){const o=pp.apply(this,arguments);try{if(clasOn()){const r=rkSafe(p.x&&p.x.rk);if(r)o.rk=r}}catch(e){}return o}}
+{const pp=presP;presP=function(p){const o=pp.apply(this,arguments);try{if(clasOn()){const r=clRk(p);if(r)o.rk=r}}catch(e){}return o}}
 {const pc=presCard;presCard=function(p,c){let h=pc.apply(this,arguments);try{if(p.rk)h=h.replace('<span class="sh-tt">',rkBadge(p.rk,1)+'<span class="sh-tt">')}catch(e){}return h}}
 /* en el salón de la fama: la tabla del mes de la clasificatoria (desde 3 partidas) */
 function clasHTML(){if(!GV)return '';const cur=GV.M[TEMP.m]||{},nm=u=>GV.NM[u]||['Jugador',''];
@@ -7789,11 +7838,11 @@ function clasHTML(){if(!GV)return '';const cur=GV.M[TEMP.m]||{},nm=u=>GV.NM[u]||
   if(!L.length)return '';
   return `<h3>🏆 Clasificatoria de ${esc(mesN(TEMP.m))}</h3><p class="j-qc">Jugar <b>2</b> · Ganar <b>10</b> · Empate <b>5</b> · Cada atinada <b>1</b> · La #1 <b>+2</b> · Robo <b>+5</b> · MVP <b>+5</b> (máximo ${CLSP} por partida). Para entrar a la tabla: <b>${CLMIN} partidas</b>.</p>`+
     '<ol class="j-fl j-tp">'+L.slice(0,10).map((x,k)=>{const ok=x.g>=CLMIN;return `<li${ok&&k===0?' class="top"':''}${ok?'':' style="opacity:.55"'}><i class="j-tpav">${avSVG(AVM[x.av]?x.av:AV[0])}</i><b>${ok?(['🥇','🥈','🥉'][k]||(k+1)+'°'):'·'} ${esc(x.n)}</b><span>${x.sp} pts</span><small>${x.g} partida${x.g===1?'':'s'}${ok?'':` · le falta${CLMIN-x.g===1?'':'n'} ${CLMIN-x.g}`}</small></li>`}).join('')+'</ol>'}
-{const fd=fameDraw;fameDraw=function(){fd.apply(this,arguments);try{const f=$('#fame'),h=clasHTML();if(!f||!h)return;const at=[...f.querySelectorAll('h3')].find(x=>x.textContent.indexOf('Tabla de siempre')>=0);
+{const fd=fameDraw;fameDraw=function(){fd.apply(this,arguments);try{const f=$('#fame'),h=tpNew(TEMP.m)?'':clasHTML();if(!f||!h)return;const at=[...f.querySelectorAll('h3')].find(x=>x.textContent.indexOf('Tabla de siempre')>=0);
   if(at)at.insertAdjacentHTML('beforebegin',h);else f.insertAdjacentHTML('afterbegin',h)}catch(e){}}}
 /* Ajustes */
 document.addEventListener('click',e=>{if(e.target.closest('.j-cfg[data-k="clas"] [data-v]'))later(0,()=>{try{clLobby()}catch(x){}})});
-window.__j.clas={clasCalc,clasEnd,clasHTML,get R(){return G.st&&G.st.clasR},on:clasOn,g:clasG};
+window.__j.clas={clasCalc,clasEnd,clasHTML,clasMeGot,clRk,get R(){return G.st&&G.st.clasR},on:clasOn,g:clasG};
 
 /* ===================== COSMÉTICOS QUE EVOLUCIONAN EN LA TELE (plan grande, dic 2026; demo SIN publicar) =====================
    - La maestría del aura (eq.ms, la lleva el celular en evo.js) se ve en la sala, en la presentación y en quien contesta

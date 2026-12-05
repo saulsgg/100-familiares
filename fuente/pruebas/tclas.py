@@ -66,7 +66,7 @@ async def main():
         # tabla del mes del grupo
         d=await g.evaluate(f'(()=>{{const m=__j.GD.fam.own.m["{mk}"];return [m["{uc}"],m["{ua}"]]}})()')
         ok(d[0][4]==24 and d[0][5]==1 and d[1][4]==7,f'en la temporada del grupo: Caro 24 pts y Ana 7 de clasificatoria ({d})')
-        h=await g.evaluate('__j.clas.clasHTML()');ok('Clasificatoria de' in h and 'le faltan 2' in h,'en el salón de la fama sale la tabla del mes (desde 3 partidas)')
+        h=await g.evaluate('__j.tempHTML()');ok('Clasificatoria' in h and 'le faltan 2' in h,'en el salón de la fama la temporada es la tabla de la clasificatoria (desde 3 partidas)')
         # no se cuenta dos veces
         rid=await g.evaluate(f'__j.clas.R.id+"-{uc}"')
         await C.evaluate(f'window.__btXh.clas({{id:"{rid}",cp:36,why:[]}})');await C.wait_for_timeout(300)

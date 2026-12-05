@@ -15,29 +15,19 @@ const HX=window.__btXh=window.__btXh||{};
 const mkey=()=>{const d=new Date(),t=localStorage.getItem('ev-date');const x=t&&/^\d{4}-\d{2}-\d{2}$/.test(t)?new Date(t+'T12:00'):d;return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const mesN=k=>{const p=String(k).split('-');return MES[+p[1]-1]||k};
-const PRZ=[40,80,120,200,300,500];
-function rk(){let r=PF.rk;r=r&&typeof r==='object'?r:{};r.s=typeof r.s==='string'&&/^\d{4}-\d{2}$/.test(r.s)?r.s:mkey();r.rp=Math.max(0,Math.floor(+r.rp||0));r.pl=Math.max(0,Math.min(RKPL,r.pl|0));
-  r.pr=Math.max(0,Math.min(2,r.pr|0));r.best=Math.max(r.rp,Math.floor(+r.best||0));r.top=r.top==null?-1:Math.max(-1,Math.min(5,r.top|0));r.n=Math.max(0,r.n|0);
-  r.ids=Array.isArray(r.ids)?r.ids.filter(x=>typeof x==='string').slice(-30):[];r.past=r.past&&typeof r.past==='object'&&!Array.isArray(r.past)?r.past:{};PF.rk=r;return r}
-/* cambio de mes: insignia y fichas por lo más alto que llegaste, y los puntos a la mitad */
-function roll(){const r=rk(),m=mkey();if(r.s===m)return;
-  if(r.n>0&&r.pl>=RKPL){const b=rkOf(r.best);r.past[r.s]={t:b.t,d:b.d};const c=PRZ[b.t]||0;
-    try{B.UNQ.push({id:'rk',r:Math.min(5,b.t),ic:RKT[b.t].e,lab:'¡Fin de temporada!',n:`Clasificatoria de ${mesN(r.s)}: ${rkName(b)}`,d:'Te quedas con la insignia de lo más alto que llegaste. Los puntos de rango empiezan a la mitad.',x:c?`+${c} 🪙`:''});B.coinAdd(c);B.unlNext()}catch(e){}}
-  r.s=m;r.rp=Math.floor(r.rp/2);r.best=r.rp;r.n=0;r.pr=0;B.pfSave()}
+function rk(){PF.rk=rkNorm(PF.rk,mkey());return PF.rk}
+/* cambio de mes: insignia y fichas por lo más alto que llegaste, y los puntos a la mitad (rkRoll en logros.js) */
+function roll(){const r=rk();if(r.s===mkey())return;const o=rkRoll(r,mkey());
+  if(o){const b=o.b,c=o.c;try{B.UNQ.push({id:'rk',r:Math.min(5,b.t),ic:RKT[b.t].e,lab:'¡Fin de temporada!',n:`Clasificatoria de ${mesN(o.s)}: ${rkName(b)}`,d:'Te quedas con la insignia de lo más alto que llegaste. Los puntos de rango empiezan a la mitad.',x:c?`+${c} 🪙`:''});B.coinAdd(c);B.unlNext()}catch(e){}}
+  B.pfSave()}
 /* lo que la tele ve de tu rango (en la sala y en la presentación) */
-const pub=()=>{const r=rk();if(!r.n&&!r.pl&&r.top<0)return null;const o=rkOf(r.rp);return{t:o.t,d:o.d,pl:r.pl<RKPL?r.pl:0,rp:r.pl<RKPL?0:r.rp}};
+const pub=()=>rkPub(rk());
 {const x0=window.__btX;window.__btX=()=>{const o=x0?x0():{};try{const p=pub();if(p)o.rk=p}catch(e){}return o}}
 /* llega el resultado de una partida */
 HX.clas=m=>{if(!m||typeof m.id!=='string')return;roll();const r=rk();if(r.ids.includes(m.id))return;r.ids.push(m.id);
-  const b0=rkOf(r.rp),pl0=r.pl,plc=pl0<RKPL;let d=Math.max(-12,Math.min(40,m.cp|0)),prot=0;
-  if(plc){d=d>0?d*2:Math.round(d/2);r.pl++}
-  let rp=Math.max(0,r.rp+d);
-  if(!plc&&d<0&&r.pr>0&&b0.t>0&&rp<rkTierFl(b0.t)){rp=rkTierFl(b0.t);r.pr--;prot=1}
-  const a=rkOf(rp);if(!plc&&a.t>b0.t)r.pr=2;
-  r.rp=rp;r.n++;r.best=Math.max(r.best,rp);if(r.pl>=RKPL){const t0=r.top;r.top=Math.max(r.top,a.t);if(r.top>=4&&t0<4)B.toast('💎 ¡Desbloqueaste el título «Diamante»!');if(r.top>=5&&t0<5)B.toast('🔥 ¡Desbloqueaste el título «6-7»!')}
+  const o=rkGame(r,m.cp);if(o.dia)B.toast('💎 ¡Desbloqueaste el título «Diamante»!');if(o.s67)B.toast('🔥 ¡Desbloqueaste el título «6-7»!');
   B.pfSave();try{B.meSend()}catch(e){}
-  const up=r.pl>=RKPL&&!plc&&(a.t>b0.t||a.t===b0.t&&a.d<b0.d),dn=!plc&&(a.t<b0.t||a.t===b0.t&&a.d>b0.d),done=plc&&r.pl>=RKPL;
-  setTimeout(()=>show({m,d,b0,a,plc,done,up,dn,prot,pl:r.pl}),1200);draw()};
+  setTimeout(()=>show(Object.assign({m},o)),1200);draw()};
 /* la tarjeta del resultado (con la animación de ascenso) */
 function show(o,n){{const u=$('#unl');if(u&&!u.hidden&&getComputedStyle(u).display!=='none'&&(n|0)<12){setTimeout(()=>show(o,(n|0)+1),1500);return}}let v=$('#rkres');if(!v){v=document.createElement('div');v.id='rkres';v.className='rkres';v.setAttribute('role','dialog');document.body.appendChild(v)}
   const lite=document.documentElement.classList.contains('lite')||document.body.classList.contains('lite')||(B.RM&&B.RM()),a=o.a,T=RKT[a.t];

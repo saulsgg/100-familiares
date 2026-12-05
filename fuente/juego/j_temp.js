@@ -8,6 +8,10 @@ const mesN=k=>{const p=String(k||'').split('-');return(MESES[+p[1]-1]||'')+(+p[0
 /* puntos de temporada: ganar 10 · empate 5 · jugar 2 · cada atinada 1 */
 const tempPts=x=>(x.w||0)*10+(x.e||0)*5+(x.g||0)*2+(x.h||0);
 const TPRIZE=[300,150,75];
+/* desde diciembre de 2026 el podio del mes (título, fichas y el set de temporada de los kaijus) sale de los puntos de la
+   clasificatoria (columnas 5 y 6: puntos y partidas, los pone j_clas.js) y hace falta jugar CLMIN partidas de clasificatoria.
+   Los meses de antes (noviembre ya se repartió) se quedan con la tabla de siempre. */
+const CLMIN=3,CLSP=30,CLDESDE='2026-12',tpNew=mk=>String(mk)>=CLDESDE;
 const GRPS=[{id:'fam',ic:'👪',n:'Familia'},{id:'ami',ic:'🎮',n:'Amigos'}];
 const GR=(g=>{g=g&&typeof g==='object'?g:{};if(!nubeValid(g.m||''))g.m=nubeCode();if(typeof g.dev!=='string'||!/^[a-z0-9]{6,12}$/.test(g.dev))g.dev=Math.random().toString(36).slice(2,10);
   if(!GRPS.some(x=>x.id===g.cur))g.cur=null;return g})(LSx.get('j-grp',null));
@@ -49,12 +53,15 @@ const TEMP={m:mesKey(),p:{},past:[]},HIST=[];let GV=null;
 const fDate=ts=>new Date(ts).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
 function grView(){const id=GR.cur;FAME.fast=[];['steal','score','streak'].forEach(k=>{delete FAME[k]});TEMP.m=mesKey();TEMP.p={};TEMP.past=[];HIST.length=0;GV=null;if(!id)return;
   const V=GV=grMerge(id),nm=u=>V.NM[u]||['Jugador','',0],cur=V.M[TEMP.m]||{};
-  for(const u in cur){const a=cur[u];TEMP.p[u]={n:nm(u)[0],av:nm(u)[1],g:a[0],w:a[1],e:a[2],h:a[3]}}
-  Object.keys(V.M).filter(k=>k<TEMP.m).sort().reverse().slice(0,12).forEach(k=>{const top=Object.entries(V.M[k]).map(([u,a])=>({u,n:nm(u)[0],av:nm(u)[1],g:a[0],w:a[1],pts:tempPts({g:a[0],w:a[1],e:a[2],h:a[3]})})).filter(x=>x.g>0).sort((a,b)=>b.pts-a.pts||b.w-a.w).slice(0,3);if(top.length)TEMP.past.push({m:k,top})});
+  for(const u in cur){const a=cur[u];TEMP.p[u]={n:nm(u)[0],av:nm(u)[1],g:a[0],w:a[1],e:a[2],h:a[3],sp:+a[4]||0,cg:+a[5]||0}}
+  Object.keys(V.M).filter(k=>k<TEMP.m).sort().reverse().slice(0,12).forEach(k=>{const top=tpNew(k)
+      ?Object.entries(V.M[k]).map(([u,a])=>({u,n:nm(u)[0],av:nm(u)[1],g:+a[5]||0,w:a[1],pts:+a[4]||0})).filter(x=>x.g>=CLMIN).sort((a,b)=>b.pts-a.pts||b.g-a.g||String(a.n).localeCompare(String(b.n))).slice(0,3)
+      :Object.entries(V.M[k]).map(([u,a])=>({u,n:nm(u)[0],av:nm(u)[1],g:a[0],w:a[1],pts:tempPts({g:a[0],w:a[1],e:a[2],h:a[3]})})).filter(x=>x.g>0).sort((a,b)=>b.pts-a.pts||b.w-a.w).slice(0,3);if(top.length)TEMP.past.push({m:k,top})});
   V.HS.slice(0,12).forEach(h=>HIST.push(h));
   FAME.fast=Object.entries(V.F).map(([u,a])=>({n:nm(u)[0],rt:a[0],d:a[1]?fDate(a[1]):''})).sort((a,b)=>a.rt-b.rt).slice(0,5);
   for(const k in V.REC){const r=V.REC[k];FAME[k]=Object.assign({},r,{d:r.ts?fDate(r.ts):''})}}
-function tempRank(){return Object.entries(TEMP.p).map(([u,x])=>Object.assign({},x,{u,pts:tempPts(x)})).filter(x=>x.g>0).sort((a,b)=>b.pts-a.pts||b.w-a.w||String(a.n).localeCompare(String(b.n)))}
+function tempRank(){if(tpNew(TEMP.m))return Object.entries(TEMP.p).map(([u,x])=>Object.assign({},x,{u,pts:x.sp,ok:x.cg>=CLMIN})).filter(x=>x.cg>0).sort((a,b)=>b.ok-a.ok||b.pts-a.pts||b.cg-a.cg||String(a.n).localeCompare(String(b.n)));
+  return Object.entries(TEMP.p).map(([u,x])=>Object.assign({},x,{u,pts:tempPts(x)})).filter(x=>x.g>0).sort((a,b)=>b.pts-a.pts||b.w-a.w||String(a.n).localeCompare(String(b.n)))}
 function tempRoll(){if(TEMP.m!==mesKey())grView()}
 function tempAdd(){}
 function histAdd(){}
@@ -77,10 +84,16 @@ const hDate=ts=>{const d=new Date(ts);return d.toLocaleDateString('es-MX',{day:'
 function grSync(){const n=Object.keys(GD[GR.cur]&&GD[GR.cur].oth||{}).length;return NUBE.up?`☁️ Conectado${n?` · junta lo de ${n+1} pantallas`:' · solo esta pantalla por ahora'}`:'☁️ Sin conexión: se sube en cuanto haya internet'}
 function tempHTML(){tempRoll();const L=tempRank(),d=new Date(),fin=new Date(d.getFullYear(),d.getMonth()+1,1),dias=Math.ceil((fin-d)/864e5);
   let h=`<div class="j-grh"><b>${esc(grpN(GR.cur)||'Sin grupo')}</b><small>${esc(grSync())}</small></div>`;
-  h+=`<h3>📅 Temporada de ${esc(mesN(TEMP.m))} <small>· ${dias<=1?'¡último día!':`faltan ${dias} días`}</small></h3>`+
-    `<p class="j-qc">Ganar <b>10</b> · Empate <b>5</b> · Jugar <b>2</b> · Cada atinada <b>1</b>. Al terminar el mes, el 1er lugar se lleva el título <b class="tit-camp">«Campeón de temporada»</b> y fichas: 🥇 ${TPRIZE[0]} · 🥈 ${TPRIZE[1]} · 🥉 ${TPRIZE[2]}.</p>`;
-  h+=L.length?'<ol class="j-fl j-tp">'+L.slice(0,10).map((x,k)=>`<li${k===0?' class="top"':''}><i class="j-tpav">${avSVG(AVM[x.av]?x.av:AV[0])}</i><b>${['🥇','🥈','🥉'][k]||(k+1)+'°'} ${esc(x.n)}</b><span>${x.pts} pts</span><small>${x.w} ganada${x.w===1?'':'s'} de ${x.g} · ${x.h} atinada${x.h===1?'':'s'}</small></li>`).join('')+'</ol>'
-    :'<p class="j-fe">Todavía nadie este mes. Cuentan todos los que juegan con su celular (y tú desde esta pantalla).</p>';
+  h+=`<h3>📅 Temporada de ${esc(mesN(TEMP.m))} <small>· ${dias<=1?'¡último día!':`faltan ${dias} días`}</small></h3>`;
+  const prz=`Al terminar el mes, el 1er lugar se lleva el título <b class="tit-camp">«Campeón de temporada»</b> y fichas: 🥇 ${TPRIZE[0]} · 🥈 ${TPRIZE[1]} · 🥉 ${TPRIZE[2]}, y los 3 su premio del set de temporada.`;
+  if(tpNew(TEMP.m)){
+    h+=`<p class="j-qc">Cuentan las partidas con <b>🏆 Clasificatoria</b> (se prende en Ajustes): Jugar <b>2</b> · Ganar <b>10</b> · Empate <b>5</b> · Cada atinada <b>1</b> · La #1 <b>+2</b> · Robo <b>+5</b> · MVP <b>+5</b> (máximo ${CLSP} por partida). Para el podio hacen falta <b>${CLMIN} partidas</b>. ${prz}</p>`;
+    h+=L.length?'<ol class="j-fl j-tp">'+L.slice(0,10).map((x,k)=>`<li${x.ok&&k===0?' class="top"':''}${x.ok?'':' style="opacity:.55"'}><i class="j-tpav">${avSVG(AVM[x.av]?x.av:AV[0])}</i><b>${x.ok?(['🥇','🥈','🥉'][k]||(k+1)+'°'):'·'} ${esc(x.n)}</b><span>${x.pts} pts</span><small>${x.cg} partida${x.cg===1?'':'s'}${x.ok?'':` · le falta${CLMIN-x.cg===1?'':'n'} ${CLMIN-x.cg}`}</small></li>`).join('')+'</ol>'
+      :'<p class="j-fe">Todavía nadie este mes. Para entrar a la temporada jueguen con «🏆 Clasificatoria» prendida en Ajustes (con su celular, o desde esta pantalla con tu perfil).</p>'}
+  else{
+    h+=`<p class="j-qc">Ganar <b>10</b> · Empate <b>5</b> · Jugar <b>2</b> · Cada atinada <b>1</b>. ${prz}</p>`;
+    h+=L.length?'<ol class="j-fl j-tp">'+L.slice(0,10).map((x,k)=>`<li${k===0?' class="top"':''}><i class="j-tpav">${avSVG(AVM[x.av]?x.av:AV[0])}</i><b>${['🥇','🥈','🥉'][k]||(k+1)+'°'} ${esc(x.n)}</b><span>${x.pts} pts</span><small>${x.w} ganada${x.w===1?'':'s'} de ${x.g} · ${x.h} atinada${x.h===1?'':'s'}</small></li>`).join('')+'</ol>'
+      :'<p class="j-fe">Todavía nadie este mes. Cuentan todos los que juegan con su celular (y tú desde esta pantalla).</p>'}
   if(TEMP.past.length)h+='<p class="j-tpp">👑 Campeones: '+TEMP.past.slice(0,4).map(s=>`<b>${esc(mesN(s.m))}</b> ${esc(s.top[0].n)}`).join(' · ')+'</p>';
   return h}
 /* la tabla de siempre: todo lo que llevan desde el reinicio */
@@ -117,4 +130,4 @@ NUBE.onState=grDraw;
 grView();grDraw();
 /* la primera vez se pregunta (en pruebas automáticas se usa Familia) */
 if(!GR.cur){if(navigator.webdriver)grSet('fam');else setTimeout(()=>{if(!GR.cur)grModal(true)},1200)}
-window.__tempChamp=tempChamp;window.__j.temp=()=>TEMP;window.__j.hist=()=>HIST;window.__j.tempRoll=tempRoll;window.__j.GR=GR;window.__j.GD=GD;window.__j.grSet=grSet;window.__j.grView=grView;window.__j.grSave=grSave;window.__j.grGame=grGame;window.__j.grExcl=grExcl;
+window.__tempChamp=tempChamp;window.__j.temp=()=>TEMP;window.__j.tempHTML=tempHTML;window.__j.hist=()=>HIST;window.__j.tempRoll=tempRoll;window.__j.GR=GR;window.__j.GD=GD;window.__j.grSet=grSet;window.__j.grView=grView;window.__j.grSave=grSave;window.__j.grGame=grGame;window.__j.grExcl=grExcl;
