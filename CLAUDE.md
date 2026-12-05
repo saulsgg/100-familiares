@@ -121,7 +121,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   `Pregunta || R:p:formas | …` o le agrega formas a una respuesta con `Pregunta ## i ## forma1,forma2` (i empieza en 0), y
   `relampago.txt` (mismo formato que `nuevas*.txt`) son las preguntas cortas de la **Ronda Relámpago** (van en `f` de
   `preguntas.json`). Prueba del comparador: `node fuente/juego/test_match.js` (errores de dedo, respuestas de otras
-  preguntas que no deben contar y los casos de la Ronda Relámpago).
+  preguntas que no deben contar, casos reales —van por el texto de la pregunta: si una ya no está, avisa— y los casos de la
+  Ronda Relámpago). Revisión del banco de dic 2026: `nuevas10.txt` (preguntas nuevas), `cambios.txt` y `quitar.txt` (repetidas).
 - **Ronda Relámpago** (`fuente/juego/j_flash.js`, dibujo en `flash_ui.js`, celular en `app.js` `flp…`, desde la pantalla
   `meFl…` en `j_me.js`). Dic 2026: el comparador es más flexible que en la ronda normal (`mLoose` en `j_match.js`:
   muletillas, palabras cortadas, más errores de dedo, números con letra y solo una parte de la respuesta; si se parece a
