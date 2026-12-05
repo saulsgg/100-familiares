@@ -549,14 +549,22 @@ function hudPanel(h){const p=document.getElementById('jhud');if(!p)return;if(!h)
 /* ===================== REACCIONES (solo emojis): salen flotando en la pantalla y en la vista del celular ===================== */
 const REACT=['😂','😱','👏','🔥','😮','🤦','❤️','🎉'];
 let RXN=0;
-function reactFx(e){const em=REACT[e.e|0];if(!em||!document.body)return;if(RXN>=14)return;RXN++;
+function reactFx(e){const em=REACT[e.e|0];if(!em||!document.body)return;if(e.cb){reactCombo(e);return}if(RXN>=14)return;RXN++;
   const lite=document.documentElement.classList.contains('lite'),d=document.createElement('div');d.className='rx';d.setAttribute('aria-hidden','true');
   d.style.left=(6+Math.random()*82).toFixed(1)+'%';if(e.tm===0||e.tm===1)d.style.setProperty('--tc',tcol(e.tm));
-  d.innerHTML=`<b>${em}</b>`+(e.av&&AVM[e.av]&&!lite?`<i>${avSVG(e.av)}</i>`:'');document.body.appendChild(d);
+  const bu=typeof e.bu==='string'&&/^bu_[a-z0-9_]+$/.test(e.bu)?e.bu.slice(3):'';
+  d.innerHTML=(bu?`<span class="shop-bu rx-bu bu-${bu}"><p>${em}</p></span>`:`<b>${em}</b>`)+(e.av&&AVM[e.av]&&!lite?`<i>${avSVG(e.av)}</i>`:'');document.body.appendChild(d);
   const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,H=innerHeight*(.45+Math.random()*.2),sw=(Math.random()*40-20).toFixed(0);
-  const a=d.animate(rm?[{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}]:[{opacity:0,transform:'translate(0,0) scale(.4)'},{opacity:1,transform:`translate(${sw/2}px,-${H*.15}px) scale(1.15)`,offset:.12},{opacity:1,transform:`translate(${-sw}px,-${H*.55}px) scale(1)`,offset:.55},{opacity:0,transform:`translate(${sw}px,-${H}px) scale(.9)`}],{duration:rm?1800:2600+Math.random()*700,easing:'cubic-bezier(.3,.6,.4,1)'});
+  const a=d.animate(rm?[{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}]:[{opacity:0,transform:'translate(0,0) scale(.4)'},{opacity:1,transform:`translate(${sw/2}px,-${H*.15}px) scale(1.3) rotate(-8deg)`,offset:.12},{opacity:1,transform:`translate(${-sw/2}px,-${H*.33}px) scale(1.05) rotate(7deg)`,offset:.33},{opacity:1,transform:`translate(${-sw}px,-${H*.55}px) scale(1) rotate(-3deg)`,offset:.55},{opacity:0,transform:`translate(${sw}px,-${H}px) scale(.9)`}],{duration:rm?1800:2600+Math.random()*700,easing:'cubic-bezier(.3,.6,.4,1)'});
   a.onfinish=()=>{d.remove();RXN--}}
 
+/* combo (plan grande, dic 2026): 3 o más mandan el mismo emoji casi al mismo tiempo → estalla en grande en el centro */
+function reactCombo(e){const em=REACT[e.e|0];if(!em||!document.body)return;document.querySelectorAll('.rxc').forEach(x=>x.remove());
+  const lite=document.documentElement.classList.contains('lite'),rm=lite||window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,n=Math.max(3,e.cb|0);
+  const d=document.createElement('div');d.className='rxc';d.setAttribute('aria-hidden','true');
+  d.innerHTML=`<b>${em}</b><span>¡COMBO ×${n}!</span>`+(rm?'':Array.from({length:10},(_,i)=>`<i style="--a:${i*36}deg">${em}</i>`).join(''));document.body.appendChild(d);
+  const a=d.animate(rm?[{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}]:[{opacity:0,transform:'translate(-50%,-50%) scale(.3)'},{opacity:1,transform:'translate(-50%,-50%) scale(1.25)',offset:.18},{opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.35},{opacity:1,transform:'translate(-50%,-50%) scale(1.05)',offset:.8},{opacity:0,transform:'translate(-50%,-50%) scale(1.4)'}],{duration:2200,easing:'cubic-bezier(.3,.6,.4,1)'});
+  a.onfinish=()=>d.remove()}
 /* ===================== RULETA: 5 niveles de fuerza =====================
    La fuerza se mide con lo rápido que giró el dedo al soltarla (en por lo menos 60 ms, para que un jalón chiquito no cuente como súper giro). */
 const WLV=[{k:'deb',n:'¡Uy, qué débil! 😴',s:'débil',min:0},{k:'nor',n:'',s:'normal',min:600},{k:'fast',n:'¡Qué fuerza!',s:'¡qué fuerza!',min:1600},{k:'sup',n:'¡SÚPER GIRO!',s:'¡súper giro!',min:2700},{k:'brk',n:'¡ROMPISTE LA RULETA!',s:'¡rompió la ruleta!',min:4000}];

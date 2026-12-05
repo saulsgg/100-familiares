@@ -118,7 +118,11 @@ function hudStealWait(){const H=R&&R.hud;if(!H)return 2600;const w=Math.max(2600
 /* ===================== REACCIONES: cada quien manda emojis desde su celular (sin texto) ===================== */
 const RXL={};
 NH.on.react=(pl,m)=>{const i=m.e|0;if(!(i>=0&&i<REACT.length))return;const now=performance.now(),L=RXL[pl.uid]=(RXL[pl.uid]||[]).filter(t=>now-t<3000);if(L.length>=4)return;L.push(now);
-  const e={t:'ev',k:'react',e:i,av:pAv(pl),tm:pl.team,at:now};reactFx(e);NH.P.forEach(p=>{if(!p.local&&p.uid!==pl.uid)nhTo(p,e)})};
+  const e={t:'ev',k:'react',e:i,av:pAv(pl),tm:pl.team,at:now,bu:(pl.eq&&pl.eq.bu)||undefined};reactFx(e);NH.P.forEach(p=>{if(!p.local&&p.uid!==pl.uid)nhTo(p,e)});
+  /* combo: 3 o más distintos con el mismo emoji en 2.5 s (una vez cada 6 s por emoji) */
+  const C=RXCB[i]=(RXCB[i]||{L:[],t:-1e9});C.L=C.L.filter(x=>now-x.t<2500&&x.u!==pl.uid);C.L.push({u:pl.uid,t:now});
+  if(C.L.length>=3&&now-C.t>6000){C.t=now;const n=C.L.length,c={t:'ev',k:'react',e:i,cb:n,at:now};C.L=[];later(250,()=>{reactFx(c);NH.P.forEach(p=>{if(!p.local)nhTo(p,c)})})}};
+const RXCB={};
 
 /* foto de los ganadores: llega solo por conexión directa y se queda en la memoria (no se guarda) */
 NH.on.wphoto=(pl,m)=>{const img=String(m.img||'');if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img)||img.length>450000)return 'mal';if(!R||R.phase!=='end'||!R.fin)return 'fin';
