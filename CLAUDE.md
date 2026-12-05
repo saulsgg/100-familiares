@@ -490,6 +490,13 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
 - **Escudo por dupla** (en `j_grp2.js`, demo): equipo de 2 → nombre y escudo generados siempre iguales para esa pareja
   (`DUN`/`DUA`/`DUE`); si lo cambian a mano se guarda en el grupo (`own.duo[uidA|uidB]`). Solo se pone si el equipo
   trae su nombre de siempre o el de otra dupla.
+- **Pregunta de oro** (`fuente/juego/j_oro.js`, demo): como mucho una por partida, nunca en la 1.ª ronda ni en el
+  desempate ni al «Cambiar la pregunta»; probabilidad por ronda 12 % + diferencia/450 (máx. +45 %), y +25 % en la última si
+  alguien va perdiendo por 100 o más (tope 85 %). Vale el **doble de lo que dio la ruleta** (`R.m*=2` justo antes de destapar
+  la pregunta; con «rompe ruletas» ×8). Anuncio: con la voz prendida la sala se oscurece (`oro-sus`) y dice «Atención…
+  ésta es… ¡la pregunta de oro!»; luego letrero, fanfarria `sounds/musica/oro.mp3`, lluvia de monedas (no en ligero),
+  chip «🥇 Vale ×N» y tablero con borde dorado (`body.oro`). Los celulares lo ven (`view.oro`). Opción en Ajustes
+  (`CFG.oro`). En las pruebas va apagada (`j-oro=0` en `pinprueba.py`). Prueba: `toro`. Capturas: `fuente/rediseno/noche/oro/`.
 - **Logros de dupla** («desde mítico, con esa misma dupla sus cosas interactúan»): **no se hicieron** (necesitan dibujos
   de cómo interactúan las auras; queda para cuando el dueño diga cómo los quiere).
 

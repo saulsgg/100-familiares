@@ -1581,6 +1581,19 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .j-torpp b{font-size:26px;margin-top:6px}.j-torpp small{opacity:.8}.j-torpp span{font-size:44px}
 .sh-duo{font-style:normal;display:inline-block;margin-right:4px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
 
+/* ===== PREGUNTA DE ORO (plan grande, dic 2026; demo) ===== */
+#game{transition:filter .6s}
+body.oro-sus #game{filter:brightness(.4) saturate(.6)}
+body.oro #board{box-shadow:0 0 0 4px #ffd23f,0 0 36px rgba(255,196,46,.55)}
+body.oro #qp{box-shadow:0 0 0 3px #ffd23f,0 0 28px rgba(255,196,46,.45)}
+.l3-mult.oro{background:linear-gradient(180deg,#fff0a0,#ffc42e 55%,#d48a00);color:#4a1a00;box-shadow:0 0 18px rgba(255,196,46,.8)}
+.l3-mult.oro::before{content:'🥇 '}
+.oro-rain{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:60;overflow:hidden}
+.oro-rain i{position:absolute;top:-40px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c0,#ffd23f 45%,#c98a00);box-shadow:0 0 8px rgba(255,210,63,.8);animation:oroFall 2s linear forwards}
+@keyframes oroFall{to{transform:translateY(110vh) rotate(540deg)}}
+.lite body.oro-sus #game,body.lite.oro-sus #game{filter:none}
+@media (prefers-reduced-motion:reduce){#game{transition:none}}
+
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
   background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 26%,transparent 80%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#24813f 0 34px,#2b9049 34px 68px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
@@ -2152,6 +2165,7 @@ button.ctk:active .ctk-d{transform:scale(.88)}
         <div class="l3-rule j-cfg" data-k="wheel"><span>Ruleta que multiplica los puntos</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
         <div class="l3-rule j-cfg" data-k="gamer"><span>🎮 Preguntas de anime y videojuegos</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
         <div class="l3-rule j-cfg" data-k="flash"><span>⚡ Ronda Relámpago al final (puntos dobles)</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
+        <div class="l3-rule j-cfg" data-k="oro"><span>🥇 Pregunta de oro (una vez por partida, vale el doble)</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
         <div class="l3-rule j-cfg" data-k="cara"><span>🥊 Cara a cara como en la tele (pasa uno de cada equipo al botón)</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
         <div class="l3-rule j-cfg" data-k="ans"><span>¿Quién escribe la respuesta?</span><button type="button" data-v="turnos">Por turnos</button><button type="button" data-v="equipo">Cualquiera del equipo</button></div>
         <div class="l3-rule" id="rule"><span>Si alguien toca antes del ¡YA!</span><button type="button" data-r="foul" aria-pressed="true">Pierde el turno</button><button type="button" data-r="soft" aria-pressed="false">Solo espera tantito</button></div>
@@ -7385,6 +7399,53 @@ function torCer(){if(!TOR.end)return;const L=torRank(),top=L.slice(0,3),d=new Da
 {const f0=admState;admState=function(){const s=f0.apply(this,arguments);try{s.tor=TOR.on?{g:TOR.g,n:TOR.n}:0}catch(e){}return s}}
 setTimeout(torDraw,0);
 window.__j.tor={TOR,torStart,torStop,torGame,torCer,torRank};
+
+/* ===================== PREGUNTA DE ORO (plan grande, dic 2026; demo SIN publicar) =====================
+   Como mucho una por partida (desde la 2.ª ronda; nunca en el desempate): esa ronda vale el doble de lo que dio la ruleta.
+   Sale más seguido si un equipo va perdiendo por mucho; puede remontar, pero no está garantizado (el botón decide quién
+   contesta). El conductor la anuncia con suspenso: la sala se oscurece, la voz (si está prendida) dice «Atención… ésta
+   es… ¡la pregunta de oro!», y al final sale el letrero con la fanfarria (sounds/musica/oro.mp3) y el tablero se pone
+   dorado. Se apaga en Ajustes («🥇 Pregunta de oro»). En las pruebas va apagada (localStorage j-oro=0). */
+if(CFG.oro==null)CFG.oro=1;
+const ORO={force:0,
+  ok(){return CFG.oro!==0&&LSx.get('j-oro',1)!==0},
+  /* probabilidad de que esta ronda sea de oro: 12 % de base, más mientras más grande la diferencia; en la última ronda,
+     si alguien va perdiendo por 100 o más, mucho más */
+  p(){const d=Math.abs((G.sc[0]|0)-(G.sc[1]|0));let p=.12+Math.min(.45,d/450);if(lastRound()&&d>=100)p+=.25;return Math.min(.85,p)},
+  ld:null,
+  load(){if(this.ld||!ac())return this.ld||Promise.resolve();if(BUF['m:oro'])return this.ld=Promise.resolve();
+    this.ld=fetch('sounds/musica/oro.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{BUF['m:oro']=b}).catch(()=>{});return this.ld},
+  log:[]};
+{const l0=loadSounds;loadSounds=function(){const r=l0.apply(this,arguments);try{ORO.load()}catch(e){}return r}}
+try{drawCfg()}catch(e){}
+function oroLook(on){document.body.classList.toggle('oro',!!on);document.body.classList.remove('oro-sus');const mu=$('#mult');if(mu)mu.classList.toggle('oro',!!on)}
+/* al empezar cada ronda se decide si es de oro */
+{const s0=startRound;startRound=function(skip,fq){const pr=R,po=!!(skip&&pr&&pr.oro),px=po&&pr.oroX;const r=s0.apply(this,arguments);
+  try{if(R){if(po){R.oro=1;R.oroX=px;oroLook(px)}
+    else{oroLook(0);if(!skip&&!G.sd&&!R.sd&&!fq&&ORO.ok()&&G.st&&G.st.oro==null&&G.ri>=1&&(ORO.force||Math.random()<ORO.p())){ORO.force=0;R.oro=1;G.st.oro=G.ri;saveG();ORO.log.push(G.ri)}}}}catch(e){}
+  return r}}
+/* cuando ya se sabe cuánto vale (después de la ruleta), antes de destapar la pregunta: el anuncio */
+function oroShow(go){const vz=(()=>{try{return VZ.on&&!S.mute&&!!BUF['v:oro']}catch(e){return false}})(),lite=(()=>{try{return fxLite()}catch(e){return false}})();
+  const hit=()=>{oroLook(1);const mu=$('#mult');mu.hidden=false;$('#multv').textContent='×'+R.m;bankShow();
+    const snd=!S.mute&&!!BUF['m:oro'];cinta('¡PREGUNTA DE ORO!',`Esta ronda vale ×${R.m}`,'c-gold oro',snd?false:undefined);
+    if(snd){try{MUS.duck(5200)}catch(e){}sf('m:oro',.8)}
+    if(!lite&&!RM())oroRain();viewTick()};
+  nhInfo('🥇 ¡Pregunta de oro!',`Esta ronda vale ×${R.m}`);
+  if(vz){document.body.classList.add('oro-sus');try{VZ.say('oro',{force:1})}catch(e){}T(2600,hit);T(2600+3000,go)}
+  else{hit();T(3400,go)}}
+/* lluvia de monedas doradas (sencilla; nada en modo ligero) */
+function oroRain(){const L=document.createElement('div');L.className='oro-rain';L.setAttribute('aria-hidden','true');
+  for(let i=0;i<26;i++){const c=document.createElement('i');c.style.left=(Math.random()*100).toFixed(1)+'%';c.style.animationDelay=(Math.random()*1.2).toFixed(2)+'s';c.style.animationDuration=(1.6+Math.random()*1.2).toFixed(2)+'s';L.appendChild(c)}
+  document.body.appendChild(L);later(4200,()=>L.remove())}
+{const q0=qReveal;qReveal=function(){const a=arguments;if(R&&R.oro&&!R.oroX){R.oroX=1;R.m=(R.m||1)*2;saveG();oroShow(()=>{if(R)q0.apply(this,a)});return}return q0.apply(this,a)}}
+/* si la pantalla se recarga a media ronda, sigue siendo de oro (y no se vuelve a doblar) */
+{const s0=rSnap;rSnap=function(){const s=s0.apply(this,arguments);if(s&&R&&R.oro)s.oro=R.oroX?2:1;return s}}
+{const r0=restoreRound;restoreRound=function(s){const r=r0.apply(this,arguments);try{if(R&&s&&s.oro){R.oro=1;R.oroX=s.oro===2;oroLook(R.oroX)}}catch(e){}return r}}
+/* los celulares también se enteran */
+{const v0=viewMsg;viewMsg=function(){const v=v0.apply(this,arguments);if(R&&R.oro&&R.oroX)v.oro=1;return v}}
+{const n0=newGame;newGame=function(){const r=n0.apply(this,arguments);oroLook(0);return r}}
+{const f0=finStart;finStart=function(){oroLook(0);return f0.apply(this,arguments)}}
+window.__j.oro={ORO,get on(){return !!(R&&R.oro)},force(){ORO.force=1}};
 
 }
 </script>

@@ -410,7 +410,7 @@ function gvDraw(v){const old=GV;GV=v;gvShow();verSend(v);drawCmdBar();if(!$('#ch
   [0,1].forEach(t=>{$('#gvs'+t).textContent=v.sc[t];if(P.st)$('#gva'+t).innerHTML=avSVG(P.st.av[t]);
     const turn=v.ph==='steal'?1-v.ctl:v.ctl;$('#gvt'+t).classList.toggle('on',(v.ph==='play'||v.ph==='steal')&&turn===t);
     if(old&&old.sc[t]<v.sc[t]){sf('pts',.8);if(!RM())$('#gvt'+t).animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:500,easing:'cubic-bezier(.3,1.6,.5,1)'})}});
-  $('#gvb').textContent=v.bank||0;$('#gvm').textContent=v.m>1?'×'+v.m+' al final':'';$('#gvr').textContent='Ronda '+v.rn+(v.rr?' de '+v.rr:'');
+  $('#gvb').textContent=v.bank||0;$('#gvm').textContent=(v.oro?'🥇 Pregunta de oro · ':'')+(v.m>1?'×'+v.m+' al final':'');$('#v-play').classList.toggle('oro',!!v.oro);$('#gvr').textContent='Ronda '+v.rn+(v.rr?' de '+v.rr:'');
   $('#gvq').textContent=v.q||(v.ph==='wheel'?'Están girando la ruleta…':'Esperando la pregunta…');
   const n=v.n||0,rev=new Map((v.rev||[]).map(r=>[r[0],r])),b=$('#gvboard');
   if(b.children.length!==n||!old||old.q!==v.q)b.innerHTML=Array.from({length:n},(_,i)=>`<li data-i="${i}"><span class="gv-n">${i+1}</span><span class="gv-a"></span><b class="gv-p"></b></li>`).join('');
