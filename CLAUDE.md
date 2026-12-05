@@ -399,7 +399,53 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
 10. **Otros**: letra grande (opción solo para la tele) · tutorial rápido con imágenes para nuevos.
 
 ### Decisiones de la noche
-(se van agregando)
+- **Cómo quedó armado** (todo en la rama, sin publicar):
+  - `eventos.js` (compartido celular/tele, va después de `tienda.js`): calendario `EVS` (Navidad a Reyes = grande, 24 dic–6 ene;
+    fechas chicas con regalo diario: Candelaria, Amor y Amistad, Niño, Mamás, Maestro, Fiestas Patrias, Muertos),
+    `evNow()/evKey()/evDay()/evLeft()`, `evQOk()` (las preguntas con `ev` solo salen en partida Especial de su evento), la
+    decoración (`EVDECO.nav`: guirnalda con foquitos SMIL, nieve con `transform`, ramas de pino en las esquinas, gorritos de
+    nieve `.ev-cap` en tarjetas; quieta en `.lite`/`.tvlow`) y las preguntas del día `QDQ` (+ `EVM.navidad.qdq`; `qdOf()`).
+    **Para probar fuera de fecha**: `localStorage ev-test=navidad` (u `off`), `ev-date=AAAA-MM-DD`, o `?ev=navidad` en la tele.
+  - Tele `fuente/juego/j_ev.js`: fila «¿Qué partida juegan? Normal / Especial de Navidad» (`#evrow`, arriba de «¿Juegas desde
+    esta pantalla?»; en cada evento nuevo empieza en Especial), chip en el marcador (`#evchip`), `nextQ`/`flPickQs` prefieren
+    las del evento (y ahí no aplica la regla de un tema por partida), `gend.ev` a los celulares, llave del grupo (`x`/`grk`),
+    preguntas del día → encuestas del grupo (`ENCQ[1000+i]`), cumpleaños (marco `.ev-bd` y mañanitas una vez al día) y los
+    datos de la imagen para presumir (`x`/`fin`). Prueba: `tev` (ya en `correr_todas.sh`).
+  - Preguntas: `fuente/juego/evento_navidad.txt` (72) y `evento_navidad_rel.txt` (30, Relámpago); `merge.py` lee
+    `evento_<id>.txt` y `evento_<id>_rel.txt` y les pone `ev`.
+  - Celular `diario.js` (después de `app.js`; usa `window.__bt`, que ahora presta PF, pfSave, coinAdd, toast, accPost, etc.):
+    página «Hoy» `#dia` (pestañas Hoy / Semana / Pase / Evento / Álbum) y filas en el inicio (`#hidia`, `#hiev`).
+    Canal nuevo celular↔tele: `x` en hello/me (`window.__btX`) y mensajes `{t:'x',k}` (`NH.on.x`, `window.__btXh[k]`).
+  - Servidor: `/cuenta/dia` y `/cuenta/diaver` (respuestas por día y llave de grupo; además el conteo general sin nombres) y
+    `/cuenta/diatop` (creador: lo más contestado de 14 días). Se guardan 40 días.
+  - `nube.js`: `rw` (premios ya dados, días del evento) y `qd` (respuestas) se juntan entre aparatos; `mi` (bases de las
+    misiones y del pase) y `bd` (cumpleaños) los gana el aparato que los cambió al último (`o.x`).
+- **Misiones**: 3 diarias y 3 semanales escogidas con semilla (día/semana + uid); miden cuánto subió un contador de `PF.c`
+  desde el inicio del periodo (`PF.mi.bd/bw/be`). Se cobran solas con la animación de desbloqueo. Partidas de 1 sola ronda
+  no cuentan para el pase ni el evento (para que no se haga trampa).
+- **Pase**: uno por mes, 30 niveles de 120 ⭐ (`PF.c.pxp` − base del mes). Premios: fichas en todos, estampa cada 5, títulos
+  «Pasajero Frecuente» (10), «Coleccionista de Estrellas» (20) y «Leyenda del Pase» (30; +500). Si ya tenías el título, +150.
+- **Pregunta del día**: 20 🪙 y 20 ⭐; racha = días seguidos contestando; cada 7 días +200 🪙 y una estampa. Durante Navidad
+  salen preguntas navideñas. Los nombres de tu grupo salen junto a su respuesta (con la llave del grupo que da la tele).
+- **Estampas = las piezas de las colecciones** (ya no salen en la tienda: `x.est`). Caen: misión del día 15 %, de la semana
+  100 %, del evento 50 %, pregunta del día 12 %, fin de partida 4 %, racha de 7 días y niveles 5/10/15/20/25/30 del pase.
+  Peso por rareza 6/4/3/2/1/0.5. Repetida = 25 % de su precio en fichas (mín. 20). El álbum está en «Hoy → Álbum» (falta
+  ponerle un botón en el perfil).
+- **Ficha de evento (Navidad)**: da el aura «Nevada mágica» (`au_navidad`, dibujo provisional en `AU.navidad`). Probabilidad:
+  1 % por partida, 1.5 % por pregunta del día, 4 % por misión del evento (y por racha de 5+). Cálculo: quien juega ~3 partidas
+  al día los 14 días, contesta diario y hace 6 misiones: 1−(0.99^42·0.985^14·0.96^6) ≈ **58 %**; quien juega 1 al día y contesta
+  la mitad: ≈ **31 %**. Sin «lástima» (es suerte). Se ajusta en `EVM.navidad.tok`.
+- **Secreto de Navidad**: una piñata 🪅 escondida (cambia de lugar cada día: perfil, tienda, «Hoy» o Jugar); hay que pegarle
+  9 veces (las 9 posadas) → 300 🪙. En la pestaña Evento solo se avisa que existe.
+- **Misiones y racha del evento**: 6 misiones (3 Especiales, 25 atinadas, 5 preguntas del día, 8 veces la #1, 6 ganadas →
+  título «Espíritu Navideño», 7 días distintos → «Rey Mago del Tablero») y racha de días seguidos jugando (3, 5, 7 →
+  «Alma de la Posada», 10, 14).
+- **Cumpleaños**: al abrir el vestidor sale la tarjetita (día y mes; «Ahora no» no vuelve a preguntar). Ese día: +300 🪙,
+  marco dorado con 🎂 en la sala de la tele y mañanitas (`sounds/musica/mananitas.mp3`, del arreglo propio) una vez al día.
+- **Avisos**: con «periodicsync» del sw.js (sin servidor de push): el celular deja su estado en la caché `bt-estado`. Solo
+  funciona con la app instalada en Android/Chrome; en iPhone no hay forma gratis sin servidor de push (anotado).
+- **Imagen para presumir**: botón «🌟 Imagen para presumir» en el final del celular; 1080×1350 con TU mejor momento (MVP > robo
+  > la #1 > dedo más rápido > SVP > momento divertido > «¡Ganamos!»), animalito grande, marcador y fecha.
 
 ### Lo que falló
 (se va agregando)
