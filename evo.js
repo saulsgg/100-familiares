@@ -46,7 +46,7 @@ function gend(v){RX=0;paint();const k=auKey(PF.eq.a);if(!k||(v.rd!=null&&v.rd<2)
 function box(){const d=$('#profeq [data-cat="a"]');if(!d||d.hidden){return}const k=auKey(PF.eq.a);let b=$('#msbox',d);
   if(!k){if(b)b.remove();return}
   const x=ms()[k]||0,l=lvOf(x),p=pref(),nx=l<3?MSL[l]:null,pc=nx?Math.round((x-MSL[l-1])/(nx-MSL[l-1])*100):100,th=theme(k),cur=PF.eq.ms||{l:1,c:0};
-  const h=`<b class="ms-h">✨ Maestría de tu aura · nivel ${l}</b><div class="rkres-bar ms-bar"><i style="width:${pc}%"></i></div><small>${nx?`${x} / ${nx} para el nivel ${l+1}`:`${x} · ¡nivel máximo!`}</small>
+  const h=`<b class="ms-h">✨ Maestría de tu aura · nivel ${l}</b><button type="button" class="ghost sm ms-pv" data-msprev>👁 Ver los 3 niveles</button><div class="rkres-bar ms-bar"><i style="width:${pc}%"></i></div><small>${nx?`${x} / ${nx} para el nivel ${l+1}`:`${x} · ¡nivel máximo!`}</small>
     <p class="ms-r">Se gana jugando con ella puesta: jugar +${GAIN.g} · ganar +${GAIN.w} · cada atinada +1 · <b>reto de su tema</b>: ${esc(th.n)} (+${GAIN.th} cada vez).</p>
     <div class="ms-ops"><span>Enseñar:</span>${[1,2,3].map(i=>`<button type="button" class="md-op ms-l${cur.l===i?' on':''}" data-msl="${i}"${i>l?' disabled':''}>${i>l?'🔒 ':''}Nivel ${i}</button>`).join('')}</div>
     ${l>=3?`<div class="ms-ops"><span>Energía:</span>${MSCOL.map((c,i)=>`<button type="button" class="md-op ms-c${(cur.c|0)===i?' on':''}" data-msc="${i}" style="--rc:${c.c}"><i style="background:${c.c}"></i>${esc(c.n)}</button>`).join('')}</div>`:`<small class="ms-n">En el nivel 3 escoges el color de su energía.</small>`}`;
