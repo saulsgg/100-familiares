@@ -343,6 +343,8 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
 (nada en `main`, todo es visual o cambia el juego y espera su visto bueno; capturas en `fuente/rediseno/noche/`). Falta:
 punto 9 (conductor animado: espera su imagen de referencia), logros de dupla y de la clasificatoria (proponer cuáles),
 balancear el botón con datos reales (ya se juntan: ver «¿El botón es parejo?») y oír «Las Mañanitas».
+✅ **El dueño vio las demos (dic 2026): «todo se ve increíble por ahora»** → todo se publica en la **v86** (la música nueva
+prendida de entrada; la voz se queda apagada porque no le gustó).
 1. **Demos primero (rápidas)**:
    - Voz del conductor: voz original y gratis (TTS libre), estilo conductor de concursos, animada y natural, sin imitar a
      nadie real. Frases generadas de antemano (archivos), exactamente a la par del texto en pantalla (se precargan y el
@@ -461,7 +463,8 @@ balancear el botón con datos reales (ya se juntan: ver «¿El botón es parejo?
   sala navideña en Navidad) con la sala abierta, juego durante la partida, cortinilla al empezar la 1.ª ronda y «ganaron» al
   final. Los loops ya vienen de una vuelta exacta (`TRK[n].one`). «Las Mañanitas»: arreglo propio de la melodía tradicional;
   **hay que oírla** (el agente no pudo escucharla). Falta usar `oro.mp3` (pregunta de oro, punto 6).
-  ✅ **Lo que dijo el dueño (dic 2026)**: «la música de todo está increíble» (aprobada).
+  ✅ **Lo que dijo el dueño (dic 2026)**: «la música de todo está increíble» (aprobada, también «Las Mañanitas», que iba en
+  el video). Desde la v86 va **prendida de entrada** (`j-mus2` vale 1 si no hay nada; `?mus=vieja` regresa la de antes).
 - **Vestidor 2** (`vest2.js`, demo): tocar algo con candado abre el **probador** (`window.__vtry(g,v,porqué)`, los candados
   traen `data-pg`/`data-pv`; los poderes `data-pwid`): «Lo que traes» contra «Así se vería» en su contexto (caballo en carril
   con estela, letras en una ficha, burbuja con mensaje, entrada en una mini fila con `ENT.fx(...,{prev:1})`, título bajo el
@@ -478,8 +481,10 @@ balancear el botón con datos reales (ya se juntan: ver «¿El botón es parejo?
   nombres. Dice: bienvenida, primera/siguiente ronda, al botón, está en el tablero / la número uno, tache / tres taches,
   robo, se llevan los puntos, Ronda Relámpago, ganaron / empate. Las 4 voces de muestra: `fuente/rediseno/noche/voz/opciones/`.
   Ojo: «¡Robo!» a veces suena a «robot»; leer todas las preguntas costaría ~40 MB de audio (no se hizo).
-  ❌ **Lo que dijo el dueño (dic 2026)**: la voz del video «está muy feo». Se le mandaron las 4 voces de muestra para
-  que diga si alguna sirve; si ninguna, buscar otras voces libres o dejar el juego sin voz.
+  ❌ **Lo que dijo el dueño (dic 2026)**: la voz del video «está muy feo»; de las 4 muestras: «se escuchan sin emoción y muy
+  artificiales». Sigue **apagada** (solo con `?voz=1`). Opciones que se le dieron: probar Chatterbox (licencia MIT, trae
+  perilla de emoción; necesita abrir huggingface.co, que está bloqueado en el entorno), sonidos de público libres
+  (aplausos, «¡ooh!») en lugar de voz, o grabar las frases alguien de la familia.
 - **Reacciones** (demo): más grandes, con la burbuja de quien la manda (`bu` en el aviso `react`, `reactFx` en
   `avatars.js`); si 3 distintos mandan la misma en 2.5 s sale «¡COMBO ×n!» al centro (`RXCB` en `j_cmd.js`,
   `reactCombo`); anti-spam: medio segundo entre toques en el celular. Prueba: `trx2`.

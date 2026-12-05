@@ -1,10 +1,10 @@
-/* ===================== MÚSICA NUEVA (demo del plan grande, dic 2026; SIN publicar hasta que el dueño la apruebe) =====================
+/* ===================== MÚSICA NUEVA (plan grande, dic 2026; aprobada por el dueño y prendida de entrada desde la v86) =====================
    Piezas originales en sounds/musica/ (las arma fuente/musica/componer.py): sala (en la sala de espera; en Navidad la
    versión navideña), juego (durante la partida, más bajita), cortinilla (al empezar la partida) y ganaron (al final).
-   Los loops ya vienen de una sola vuelta exacta: se repiten tal cual. Se prende con ?mus=nueva o localStorage j-mus2=1
-   (y se apaga con ?mus=vieja). */
+   Los loops ya vienen de una sola vuelta exacta: se repiten tal cual. Va prendida de entrada; ?mus=vieja (o localStorage j-mus2=0)
+   vuelve a la música de antes y ?mus=nueva la regresa. */
 const MU2={on:false,ld:null,
-  want(){try{const q=new URLSearchParams(location.search).get('mus');if(q==='nueva')LSx.set('j-mus2',1);else if(q==='vieja')LSx.set('j-mus2',0)}catch(e){}return !!LSx.get('j-mus2',0)},
+  want(){try{const q=new URLSearchParams(location.search).get('mus');if(q==='nueva')LSx.set('j-mus2',1);else if(q==='vieja')LSx.set('j-mus2',0)}catch(e){}return !!LSx.get('j-mus2',1)},
   load(){if(this.ld||!ac())return this.ld||Promise.resolve();
     this.ld=Promise.all(['sala','sala_navidad','juego','cortinilla','ganaron','oro'].map(n=>fetch('sounds/musica/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{BUF['m:'+n]=b;if(TRK['m:'+n])MUS.sync()}).catch(()=>{})));return this.ld}};
 MU2.on=MU2.want();
