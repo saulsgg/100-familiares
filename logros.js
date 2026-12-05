@@ -126,7 +126,19 @@ const rarCensus=p=>({a:Object.keys(p&&p.ach||{}).filter(k=>LGM[k]),g:+(p&&p.c&&p
 const HORSES=[{id:'',n:'Normal',r:-1},{id:'fuego',n:'Caballo de fuego',r:4},{id:'uni',n:'Unicornio arcoíris',r:5},{id:'fant',n:'Caballo fantasma',r:6},{id:'helios',n:'Daitaku Helios',r:-1,lg:'helios'},{id:'pinto',n:'Pinto',r:-1,lg:'jinete'},{id:'corona',n:'Corona de oro',r:-1,lg:'bicampeon'}];
 const WRITES=[{id:'',n:'Normales',r:-1},{id:'oro',n:'Letras de oro',r:5},{id:'rayo',n:'Letras de rayo',r:6}];
 /* títulos que no salen de logros: el de campeón de temporada (lo da la pantalla) y los de la tienda */
-const TPTIT={tp_campeon:{n:'Campeón de temporada',r:5,c:' tit-camp'},tp_torneo:{n:'Campeón del torneo',r:5,c:' tit-camp'},tp_creador:{n:'Atemporal',r:6,c:' tit-atm'}};
+const TPTIT={tp_campeon:{n:'Campeón de temporada',r:5,c:' tit-camp'},tp_torneo:{n:'Campeón del torneo',r:5,c:' tit-camp'},tp_creador:{n:'Atemporal',r:6,c:' tit-atm'},tp_diamante:{n:'Diamante',r:5,c:' tit-dia'},tp_67:{n:'6-7',r:6,c:' tit-67'}};
+/* ===== CLASIFICATORIA (plan grande, dic 2026; demo): rangos por puntos de rango (RP). Bronce a Diamante con 3 divisiones
+   (III, II, I) de 50 RP cada una y arriba de todo «6-7». Lo comparten el celular (clas.js) y la tele (j_clas.js). ===== */
+const RKT=[{k:'br',n:'Bronce',c:'#d08a4e',e:'🥉'},{k:'pl',n:'Plata',c:'#cfd8e3',e:'🥈'},{k:'or',n:'Oro',c:'#ffd23f',e:'🥇'},{k:'pt',n:'Platino',c:'#5ee0d0',e:'💠'},{k:'di',n:'Diamante',c:'#8fb8ff',e:'💎'},{k:'67',n:'6-7',c:'#ff2d8a',e:'🔥'}];
+const RKDIV=50,RKTOP=15*RKDIV,RKPL=5;
+const rkTierFl=t=>t*3*RKDIV;
+function rkOf(rp){rp=Math.max(0,Math.floor(+rp||0));if(rp>=RKTOP)return{t:5,d:0,fl:RKTOP,nx:null,rp};const t=Math.floor(rp/(3*RKDIV)),d=3-Math.floor((rp-rkTierFl(t))/RKDIV);
+  return{t,d,fl:rkTierFl(t)+(3-d)*RKDIV,nx:rkTierFl(t)+(4-d)*RKDIV,rp}}
+const rkName=r=>{const t=r&&r.t|0;if(!(t>=0&&t<RKT.length))return '';return RKT[t].n+(t<5&&r.d>=1&&r.d<=3?' '+['I','II','III'][r.d-1]:'')};
+/* insignia del rango (el nombre se arma aquí, nunca con texto que llegue de fuera) */
+function rkBadge(r,sm){if(!r)return '';const t=r.t|0;if(!(t>=0&&t<RKT.length))return '';const T=RKT[t],pl=r.pl|0;
+  return `<span class="rkb rk-${T.k}${sm?' sm':''}" style="--rk:${T.c}"><i aria-hidden="true">${pl?'🎯':T.e}</i>${pl?`Colocación ${Math.min(pl,RKPL)}/${RKPL}`:rkName(r)}</span>`}
+
 /* cosas del creador del juego: solo se activan en su perfil con su código */
 const CRE={a:'cr',w:'creador',h:'creador',fo:'fo_creador',bu:'bu_creador',ce:'ce_creador'};
 const shopIt=(k,id)=>{try{return shopGet(k,id)}catch(e){return null}};

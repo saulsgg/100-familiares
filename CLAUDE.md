@@ -529,6 +529,23 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
   llevan una captura del propio juego (`img/tuto/1..4.webp`, `#tutimg`; las demás su emoji). Sale **solo** la primera vez
   que alguien **nuevo** (sin partidas) llega a escoger equipo (`bt-tuto`); a quien ya jugó no. `pinprueba.py` pone
   `bt-tuto=1` en todas las pruebas; `ttuto` lo quita. Las capturas son provisionales (se rehacen si cambia el diseño).
+- **Clasificatoria** (demo; tele `fuente/juego/j_clas.js`, celular `clas.js`, rangos compartidos `RKT`/`rkOf`/`rkBadge` en
+  `logros.js`, estilos `.rkb`/`.tit-dia`/`.tit-67` en `cmd.css`): opción «🏆 Clasificatoria» en Ajustes (apagada: el modo
+  normal se queda igual); se fija al empezar (`G.st.clas`) y prende los comodines nuevos (`c2On`). Cuenta desde 3 rondas y
+  con un celular en cada equipo. **Puntos de rango (RP)**: ganar +20 · empate +5 · perder −12, más lo individual (atinada +2
+  hasta 10, la #1 +3 hasta 9, robo +6, MVP +6, SVP +3; al perder cuenta la mitad y se pierden entre 2 y 12); tope +40
+  (`clasCalc`). **Rangos**: Bronce, Plata, Oro, Platino y Diamante con divisiones III-II-I de 50 RP y «6-7» desde 750.
+  **5 de colocación** (cuentan doble al ganar y la mitad al perder; mientras dice «Colocación n/5»), **protección al
+  subir** (2 derrotas sin bajar del rango nuevo), animación de ascenso en el celular (`#rkres`, espera a que acabe el
+  aviso de logro), tarjeta en «Mi perfil» (`#rkcard`), tabla de rangos en la sala (`#clastab`), rango en la tarjeta de la
+  presentación (`presP`/`presCard`), chip en el marcador. **Tabla del mes** por grupo: columnas 5 y 6 de la temporada
+  (`a[4]` puntos, `a[5]` partidas; `grMerge` ya suma 6): jugar 2 · ganar 10 · empate 5 · atinada 1 · la #1 +2 · robo +5 ·
+  MVP +5, máx. 30 por partida, en la tabla desde 3 partidas (en el salón de la fama). **Cada mes**: insignia con lo más
+  alto que llegaste y fichas (40/80/120/200/300/500), y los puntos a la mitad. Títulos para siempre: «💎 Diamante» y «🔥 6-7»
+  (animado) (`TPTIT`, `__rkTop`). `PF.rk` se junta entre aparatos como `mi`. Prueba: `tclas`.
+  **Decisiones que el dueño debe confirmar**: el **podio de los kaijus sigue con la tabla de siempre** (no se cambió a la
+  de la clasificatoria, para no mover premios sin su visto bueno); **no hay logros de la clasificatoria** todavía
+  (proponer cuáles); quien juega **desde la pantalla** no lleva rango (solo los celulares).
 - **Logros de dupla** («desde mítico, con esa misma dupla sus cosas interactúan»): **no se hicieron** (necesitan dibujos
   de cómo interactúan las auras; queda para cuando el dueño diga cómo los quiere).
 

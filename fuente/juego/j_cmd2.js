@@ -24,7 +24,7 @@ const C2=[
 const C2M={};C2.forEach(c=>C2M[c.k]=c);
 if(CFG.c2==null)CFG.c2=0;if(CFG.pub==null)CFG.pub=0;
 try{drawCfg()}catch(e){}
-const c2On=()=>!!CFG.c2,pubOn=()=>!!CFG.pub,c2S=()=>G.st&&G.st.c2||null;
+const c2On=()=>!!CFG.c2||!!(G.st&&G.st.clas),pubOn=()=>!!CFG.pub,c2S=()=>G.st&&G.st.c2||null;
 const c2N=S=>S.n==null?2:S.n,c2X=(S,t)=>S.x&&S.x[t]||[];
 const c2Fl=()=>typeof FL!=='undefined'&&FL&&(FL.ph==='b1'||FL.ph==='b2');
 function c2Deal(){let L=C2.filter(c=>!c.pub).map(c=>c.k);if(CFG.flash===0)L=L.filter(k=>k!=='m5');

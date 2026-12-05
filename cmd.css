@@ -322,3 +322,14 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .rxc i{position:absolute;left:50%;top:40%;font-style:normal;font-size:clamp(26px,3.4vw,46px);transform:translate(-50%,-50%) rotate(var(--a)) translateY(-1em);animation:rxcOut 1.3s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes rxcOut{to{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-4.2em) rotate(calc(-1 * var(--a)));opacity:0}}
 .ver .rxc b{font-size:90px}.ver .rxc span{font-size:26px}
+/* ===== CLASIFICATORIA (plan grande, dic 2026; demo, dibujo provisional): insignia del rango y títulos ===== */
+.rkb{display:inline-flex;align-items:center;gap:.35em;padding:.18em .7em .18em .45em;border-radius:99px;font-weight:800;font-size:14px;line-height:1.2;color:#fff;white-space:nowrap;
+  background:#2a1238;background:linear-gradient(135deg,rgba(0,0,0,.25),rgba(0,0,0,.55)),var(--rk,#888);box-shadow:inset 0 0 0 2px var(--rk,#888),0 2px 8px rgba(0,0,0,.35);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.rkb>i{font-style:normal}.rkb>i+*{margin-left:.35em}.rkb.sm{font-size:12px;padding:.1em .55em .1em .35em}
+.rkb.rk-67{background:linear-gradient(90deg,#ff2d8a,#ffb627,#1fd1c1,#ff2d8a);background-size:300% 100%;animation:rk67 3s linear infinite}
+@keyframes rk67{from{background-position:0 0}to{background-position:300% 0}}
+.tit-dia{display:inline-block;background:linear-gradient(100deg,#5b8fe0 0%,#bfe0ff 35%,#ffffff 50%,#bfe0ff 65%,#5b8fe0 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:titCamp 3.2s linear infinite}
+.tit-67{display:inline-block;color:#ff2d8a;background:linear-gradient(90deg,#ff2d8a,#ffb627,#1fd1c1,#ff2d8a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:rk67 2.4s linear infinite,tit67b 1.2s ease-in-out infinite}
+@keyframes tit67b{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-3deg)}75%{transform:translateY(-2px) rotate(3deg)}}
+.lite .rkb.rk-67,.lite .tit-dia,.lite .tit-67{animation:none}
+@media (prefers-reduced-motion:reduce){.rkb.rk-67,.tit-dia,.tit-67{animation:none}}

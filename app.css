@@ -1146,3 +1146,22 @@ html.lite .vt-lane,html.lite .vt-hz,html.lite .vt-hz .hr-f{animation:none!import
 /* tutorial con imágenes (plan grande, dic 2026): capturas del propio juego */
 .tut-img{display:block;width:auto;max-width:100%;height:auto;max-height:30vh;border-radius:16px;box-shadow:0 0 0 2px rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.45)}
 .tut-img[hidden]{display:none}.tut-ic.sm{font-size:30px;margin-top:-4px}
+
+/* ===== CLASIFICATORIA (plan grande, dic 2026; demo, dibujo provisional) ===== */
+.rkres{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(18,6,26,.88)}
+.rkres[hidden]{display:none}
+.rkres-c{position:relative;display:grid;justify-items:center;gap:8px;width:min(92vw,380px);padding:18px;border-radius:24px;background:linear-gradient(180deg,#44195c,#2a1238);box-shadow:0 0 0 3px var(--rk,#ffb627),0 20px 60px rgba(0,0,0,.6);text-align:center;overflow:visible}
+.rkres-h{font:400 26px var(--disp)}
+.rkres-e{display:grid;place-items:center;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff8,transparent 60%),var(--rk,#ffb627);box-shadow:0 0 0 6px rgba(255,255,255,.12),0 0 40px var(--rk,#ffb627)}
+.rkres-e i{font-style:normal;font-size:60px;line-height:1}
+.rkres.up .rkres-e{box-shadow:0 0 0 6px rgba(255,255,255,.2),0 0 70px 10px var(--rk,#ffb627)}
+.rkres p{margin:0;color:#f3dcf0}.rkres ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;font-size:13px;color:#e9c9ea}
+.rkres-d{font:400 30px var(--disp)}.rkres-d.pos{color:#1fd1c1}.rkres-d.neg{color:#ff7a9c}.rkres-d small{display:block;font:600 12px var(--body,inherit);color:#e9c9ea}
+.rkres-bar{width:100%;height:12px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden}
+.rkres-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--rk,#ffb627),#fff5f8);transition:width 1.1s cubic-bezier(.2,.9,.3,1)}
+.rkres.lite .rkres-bar i{transition:none}
+.rkres-x{opacity:.8}.rkres-p{font-weight:800;color:#ffd23f!important}
+.rkres-s{position:absolute;left:50%;top:150px;color:#fff6c8;font-size:20px;pointer-events:none;text-shadow:0 0 8px var(--rk,#ffb627)}
+.rkcard .rkres-bar{margin:6px 0 2px}.rkcard .rkres-bar i{width:auto}.rkc-n{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rkc-past{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rkc-past>span{display:inline-flex;align-items:center;gap:4px}
+.rkc-how{display:block;opacity:.7;margin-top:6px}

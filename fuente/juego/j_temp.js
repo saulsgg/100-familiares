@@ -33,7 +33,7 @@ if(!LSx.get('j-grmig',0)){try{const old=LSx.get('j-qplay',[]),ban=Array.isArray(
 
 /* ===== juntar lo de todas las pantallas del grupo ===== */
 function grMerge(id){const L=[GD[id].own].concat(Object.values(GD[id].oth||{})).filter(x=>x&&typeof x==='object'),M={},NM={},HS=new Map(),F={},REC={},S=new Set(),B=new Set();
-  L.forEach(o=>{const om=o.m&&typeof o.m==='object'?o.m:{};for(const mk in om){if(!/^\d{4}-\d{2}$/.test(mk))continue;const mm=M[mk]||(M[mk]={});for(const u in om[mk]){const a=om[mk][u];if(!Array.isArray(a))continue;const t=mm[u]||(mm[u]=[0,0,0,0]);for(let i=0;i<4;i++)t[i]+=+a[i]||0}}
+  L.forEach(o=>{const om=o.m&&typeof o.m==='object'?o.m:{};for(const mk in om){if(!/^\d{4}-\d{2}$/.test(mk))continue;const mm=M[mk]||(M[mk]={});for(const u in om[mk]){const a=om[mk][u];if(!Array.isArray(a))continue;const t=mm[u]||(mm[u]=[0,0,0,0,0,0]);for(let i=0;i<6;i++)t[i]=(t[i]||0)+(+a[i]||0)}}
     const on=o.nm&&typeof o.nm==='object'?o.nm:{};for(const u in on){const a=on[u];if(Array.isArray(a)&&typeof a[0]==='string'&&(!NM[u]||(+a[2]||0)>(+NM[u][2]||0)))NM[u]=a}
     (Array.isArray(o.hs)?o.hs:[]).forEach(h=>{if(h&&h.id&&Array.isArray(h.sc)&&!HS.has(h.id))HS.set(h.id,h)});
     const of=o.fast&&typeof o.fast==='object'?o.fast:{};for(const u in of){const a=of[u];if(Array.isArray(a)&&a[0]>0&&(!F[u]||a[0]<F[u][0]))F[u]=a}
