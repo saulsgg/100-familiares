@@ -497,6 +497,17 @@ Lo pidió el dueño para trabajar toda la madrugada y la mañana sin detenerse (
   ésta es… ¡la pregunta de oro!»; luego letrero, fanfarria `sounds/musica/oro.mp3`, lluvia de monedas (no en ligero),
   chip «🥇 Vale ×N» y tablero con borde dorado (`body.oro`). Los celulares lo ven (`view.oro`). Opción en Ajustes
   (`CFG.oro`). En las pruebas va apagada (`j-oro=0` en `pinprueba.py`). Prueba: `toro`. Capturas: `fuente/rediseno/noche/oro/`.
+- **Comodines nuevos** (`fuente/juego/j_cmd2.js` en la tele y `comodines.js` en el celular; demo): opción en Ajustes
+  (`CFG.c2`, apagada de entrada). Al empezar la partida a cada equipo le salen 3 de 10 al azar (`G.st.c2.d`; sin Ronda
+  Relámpago no sale «+5 s») y escoge 2 (`p`) desde el celular o la tele; uno por partida cada uno (`u`). Los 3 de siempre
+  siguen. Lo de cada ronda va en `R.c2x`. Reglas que se decidieron: pasar al compañero = el siguiente de la fila con +5 s
+  (no con «cualquiera del equipo»); cambio de pregunta = solo el que tiene el turno y antes de destapar, se queda con el
+  turno; robo doble = desde la 2.ª ✕ o ya robando, solo ×1; candado = antes de la 2.ª ✕ (el que roba se lleva la mitad);
+  tomar el turno = justo después del botón, antes de contestar (si pierden la ronda, el otro se lleva ×1.5); reloj rápido =
+  −5 s a la siguiente respuesta del otro equipo, aunque sea otra ronda (`S.rr`); espejo = regresa el reloj rápido o rompe
+  el candado del otro; seguro = si les roban, se quedan con 20 % sin multiplicar (máx. 40); doble respuesta = si la
+  siguiente respuesta escrita no está (o ya salió), otra oportunidad sin ✕ (si la pantalla marca ✕ a mano, sí cuenta).
+  El celular recibe `{t:'x',k:'c2'}` y manda `{t:'x',k:'c2',a:'pick'|'use',c}` (en la tele `NH.on.x` → `XH`). Prueba: `tc2`.
 - **Logros de dupla** («desde mítico, con esa misma dupla sus cosas interactúan»): **no se hicieron** (necesitan dibujos
   de cómo interactúan las auras; queda para cuando el dueño diga cómo los quiere).
 

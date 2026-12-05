@@ -1106,3 +1106,17 @@ html.lite .vt-lane,html.lite .vt-hz,html.lite .vt-hz .hr-f{animation:none!import
 .bet-am,.bet-o{display:flex;flex-wrap:wrap;margin:0 -3px}.bet-am>*,.bet-o>*{margin:3px}.bet-am .on{background:#ffb627;color:#1a0b24}
 .bet-op{display:flex;align-items:center;background:#35184a;border:1px solid rgba(255,255,255,.12);color:inherit;font:inherit;font-size:13px;border-radius:12px;padding:7px 10px}
 .bet-op em{font-style:normal;color:#ffb627;font-weight:800;margin-left:6px}
+
+/* ===== COMODINES NUEVOS (plan grande, dic 2026; demo) ===== */
+.c2bar{display:flex;flex-wrap:wrap;align-items:stretch;margin:6px 0}
+.c2bar>*{margin:3px}
+.c2l{width:100%;font-size:12px;font-weight:800;color:#ffb627}
+.c2l em{font-style:normal;color:#ff2d8a}
+.c2c{flex:1 1 30%;min-width:96px;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--card,#2a1238);border:2px solid var(--line,rgba(255,255,255,.15));border-radius:14px;padding:6px 4px;color:#fff5f8;font:inherit}
+.c2c i{font-style:normal;font-size:22px}
+.c2c b{font-size:12px;margin-top:2px}
+.c2c small{font-size:10.5px;opacity:.8;margin-top:2px;line-height:1.2}
+.c2c.sel{border-color:#ffb627;box-shadow:0 0 10px rgba(255,182,39,.5)}
+.c2c.can{border-color:#1fd1c1;box-shadow:0 0 10px rgba(31,209,193,.5)}
+.c2c.used{opacity:.4;filter:grayscale(1)}
+.c2ask .c2c small{display:none}

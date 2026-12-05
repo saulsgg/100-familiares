@@ -630,3 +630,13 @@ body.oro #qp{box-shadow:0 0 0 3px #ffd23f,0 0 28px rgba(255,196,46,.45)}
 @keyframes oroFall{to{transform:translateY(110vh) rotate(540deg)}}
 .lite body.oro-sus #game,body.lite.oro-sus #game{filter:none}
 @media (prefers-reduced-motion:reduce){#game{transition:none}}
+
+/* ===== COMODINES NUEVOS (plan grande, dic 2026; demo) ===== */
+.l2-c2{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:4px}
+.l2-c2>*{margin:2px 3px}
+.l2-c2 small{font-size:12px;font-weight:800;color:#ffd23f}
+.c2k{display:inline-flex;align-items:center;border:2px solid rgba(255,255,255,.25);background:#2a1238;color:#fff5f8;border-radius:999px;padding:3px 10px 3px 4px;font:800 12px/1.1 inherit;cursor:pointer}
+.c2k i{font-style:normal;font-size:16px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#35184a;margin-right:5px}
+.c2k.sel{border-color:#ffd23f;box-shadow:0 0 10px rgba(255,210,63,.6)}
+.c2k.can{border-color:#1fd1c1;box-shadow:0 0 10px rgba(31,209,193,.55)}
+.c2k.used{opacity:.35;filter:grayscale(1)}
