@@ -37,4 +37,4 @@ function evBday(){const L=nhPlayers().filter(p=>p.x&&p.x.bd);$$('#lteams li[data
   if(!fxLite()){try{const li=$(`#lteams li[data-uid="${p.uid}"]`);if(li)spk(li,30,['#ffd23f','#ff2d8a','#1fd1c1','#fff'])}catch(e){}}}
 {const h0=NH.on.hello;NH.on.hello=p=>{if(h0)h0(p);try{evXSeen(p)}catch(e){}}}
 {const p0=NH.on.players;NH.on.players=isNew=>{p0(isNew);try{NH.P.forEach(evXSeen);evBday()}catch(e){}}}
-window.__j.ev={evEsp,evRow,evTvInit,evGrk,evBday};
+window.__j.ev={evEsp,evRow,evTvInit,evGrk,evBday,DB,evQOk,peGameEnd:(...a)=>peGameEnd(...a)};
