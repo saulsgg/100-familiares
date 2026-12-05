@@ -43,7 +43,7 @@ async def main():
         print('fase tras ruleta',ph); await g.wait_for_timeout(1500); await g.screenshot(path=f'r_g3_{W}.png')
         print('botones de la pantalla:',await g.evaluate('[...document.querySelectorAll(".l3-half,.l3-b,[class*=half]")].slice(0,4).map(e=>e.className+"|"+(e.offsetParent?"vis":"oc")).join(" ; ")'))
         print('BZ',await g.evaluate('JSON.stringify({st:__j.BZ&&__j.BZ.st})'))
-        for i in range(30):
+        for i in range(80):  # el ¡YA! sale tras leer la pregunta y una espera al azar: puede tardar más de 9 s
             st=await g.evaluate('__j.BZ&&__j.BZ.st')
             if st=='go': break
             await g.wait_for_timeout(300)

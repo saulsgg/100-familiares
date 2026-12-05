@@ -1923,11 +1923,16 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .ent-p{position:absolute;left:0;top:0;display:block;font-style:normal;line-height:1;will-change:transform,opacity}
 /* Ronda Relámpago: «Paso» (dic 2026) — puntito ámbar = la pasó; «¡PASO!» junto al nombre cuando lo dice */
 .fl-p u.ps{background:transparent;box-shadow:inset 0 0 0 3px #ff9f1c,0 0 8px rgba(255,159,28,.7)}
-.fl-p>span{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+/* sin «gap» de lado: en teles viejas (Chrome 79) no existe y el nombre es texto suelto; el letrero lleva su margen */
+.fl-p>span{display:flex;align-items:center;flex-wrap:wrap;min-width:0}.fl-paso,.fl-pn{margin:2px 0 2px 8px;white-space:nowrap}.fl-paso i{font-style:normal}
 .fl-paso{display:inline-block;padding:2px 10px;border-radius:99px;background:#ff9f1c;color:#2a1238;font:400 20px 'Lilita One',Rubik,sans-serif;font:400 clamp(13px,1.6vw,20px) 'Lilita One',Rubik,sans-serif;letter-spacing:.03em;animation:flPaso .45s cubic-bezier(.3,1.6,.5,1)}
 .fl-pn{color:#ffc46b;font-weight:800;font-size:.8em}
 @keyframes flPaso{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
 .lite .fl-paso{animation:none}
+/* pantalla angosta (la «tele» es un celular o una tableta parada): los puntitos van debajo del nombre (antes se le
+   enciman) y del «Paso» solo sale el ⏭ */
+@media (max-width:600px){.fl-p{display:grid;grid-template-columns:auto min0;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;align-items:center}.fl-p>i{grid-row:span 2}
+  .fl-p>span{font-size:14px}.fl-p>em{gap:4px}.fl-paso{padding:1px 6px;margin-left:4px;font-size:12px}.fl-paso i,.fl-pn{display:none}}
 
 /* ===== modo ligero: sin luces ni adornos pesados (lo importante se sigue viendo) ===== */
 .lite .marq canvas.l,.lite .rim canvas.l{animation:none!important;opacity:0!important}
@@ -2103,7 +2108,7 @@ body.ver{overflow-x:hidden}
 
 <script>
 {
-const APPV='botones-v84';
+const APPV='botones-v85';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={mute:false,music:'baja',gm:'j1',anime:true,order:'orden'};const view=()=>'tablero';let introOn=false;let flowTok=0;
@@ -4030,7 +4035,7 @@ function flDraw(v){const b=flBox();if(!v||v.ph==='done'){if(!b.hidden){b.hidden=
       const qs=((v.qst||[])[t]||[])[j],pp=on&&((v.pp||[])[t]||[])[j],pn=((v.pn||[])[t]||[])[j]||0;
       /* puntitos: dorado = contestada, ámbar con ⏭ = la pasó (le puede volver a salir); «¡PASO!» junto al nombre cuando lo dice */
       const dots=v.ph==='pick'?'':Array.from({length:5},(_,x)=>{const s=qs?qs[x]:(x<n?1:0);return `<u class="${s===1?'on':s===2?'ps':''}"></u>`}).join('');
-      return `<div class="fl-p${on?' on':''}${p?'':' empty'}"><i class="${p&&(()=>{try{return typeof auraCls==='function'}catch(e){return false}})()?auraCls(p.a==null?-1:p.a):''}">${p?avSVG(p.av):'?'}</i><span>${p?avEsc(p.n):'(libre)'}${pp?'<b class="fl-paso">⏭ ¡PASO!</b>':''}${pn&&!pp?`<small class="fl-pn">⏭ ${pn}</small>`:''}</span><em>${dots}</em></div>`}).join('')+'</div>').join('')}}
+      return `<div class="fl-p${on?' on':''}${p?'':' empty'}"><i class="${p&&(()=>{try{return typeof auraCls==='function'}catch(e){return false}})()?auraCls(p.a==null?-1:p.a):''}">${p?avSVG(p.av):'?'}</i><span>${p?avEsc(p.n):'(libre)'}${pp?'<b class="fl-paso">⏭<i> ¡PASO!</i></b>':''}${pn&&!pp?`<small class="fl-pn">⏭ ${pn}</small>`:''}</span><em>${dots}</em></div>`}).join('')+'</div>').join('')}}
   else{if(FLD.ph!=='rev'||bd.dataset.id!==String(v.id)){bd.dataset.id=String(v.id);FLD.n=0;
       bd.innerHTML=`<div class="fl-row fl-hd"><span></span>${[0,1].map(t=>`<b style="--tc:${TCOL[t]}">${avEsc(tn[t])}</b>`).join('')}</div>`+(v.qs||[]).map((q,k)=>`<div class="fl-row"><span class="fl-q">${k+1}. ${avEsc(q)}</span>${[0,1].map(t=>`<div class="fl-cs" style="--tc:${TCOL[t]}">${[0,1].map(j=>`<div class="fl-c" data-c="${j}-${k}-${t}"><small></small><b></b><em></em></div>`).join('')}</div>`).join('')}</div>`).join('')}
     const cs=v.cells||[];for(let i=FLD.n;i<cs.length;i++){const c=cs[i],el=bd.querySelector(`[data-c="${c.b}-${c.k}-${c.t}"]`);if(!el)continue;
