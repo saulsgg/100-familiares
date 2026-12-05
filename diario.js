@@ -1,0 +1,203 @@
+/* ===================== DIARIO: razones para volver (plan grande, dic 2026) =====================
+   Celular. Va después de app.js y usa lo que app.js le presta en window.__bt.
+   - Misiones diarias (3) y semanales (3): miden cuánto subió un contador del perfil (PF.c) desde que empezó el día/semana
+     (bases en PF.mi). Dan fichas, puntos del pase y a veces una estampa.
+   - Pase de temporada gratis (un pase por mes, 30 niveles): puntos en PF.c.pxp (se suman entre aparatos).
+   - Pregunta del día (QDQ en eventos.js): da fichas y racha; cada 7 días seguidos, premio grande. Lo que contestó tu grupo
+     se ve con el servidor propio (/cuenta/dia y /cuenta/diaver, con la llave del grupo que da la tele).
+   - Estampas (las piezas de las colecciones): ya no se venden; caen en misiones, la racha, la pregunta del día y a veces
+     al terminar una partida. Las repetidas se cambian por fichas.
+   - Eventos (eventos.js): regalo por entrar cada día (fechas chicas); misiones, racha, ficha de evento y secreto (grandes).
+   - Cumpleaños (solo día y mes), avisos inteligentes (sw.js) y lo que se le manda a la tele en «x» (hello/me).
+   Lo que se guarda: PF.mi (bases; gana el aparato más nuevo), PF.rw (premios ya dados), PF.qd (respuestas), PF.bd. */
+(function(){'use strict';
+const B=window.__bt;if(!B||!B.PF)return;
+const PF=B.PF,LS=B.LS,$=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const later=(ms,f)=>setTimeout(f,ms),RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lite=()=>document.documentElement.classList.contains('lite');
+const O=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
+PF.mi=O(PF.mi);PF.rw=O(PF.rw);PF.qd=O(PF.qd);if(typeof PF.bd!=='string'||!/^\d\d-\d\d$/.test(PF.bd))delete PF.bd;
+const today=()=>shopDay(evToday()),month=()=>today().slice(0,7);
+const weekKey=()=>{const d=evToday(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7),12);return 'S'+shopDay(m)};
+const dayAdd=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return shopDay(d)};
+const cAdd=(k,n)=>{PF.c[k]=(+PF.c[k]||0)+(n==null?1:n)};
+const save=()=>B.pfSave();
+
+/* ===================== MISIONES ===================== */
+const MK={games:{e:'🎮',t:n=>`Juega ${n} partida${n>1?'s':''}`},wins:{e:'🏆',t:n=>`Gana ${n} partida${n>1?'s':''}`},hits:{e:'🎯',t:n=>`Atina ${n} respuestas`},
+  ones:{e:'🥇',t:n=>`Atina la respuesta #1 ${n} ${n>1?'veces':'vez'}`},bz:{e:'🔘',t:n=>`Gana el botón ${n} ${n>1?'veces':'vez'}`},steals:{e:'💰',t:n=>`Haz ${n} robo${n>1?'s':''}`},
+  qd:{e:'📅',t:n=>n>1?`Contesta ${n} preguntas del día`:'Contesta la pregunta del día'},fmg:{e:'⚡',t:n=>n>1?`Juega ${n} Rondas Relámpago`:'Juega una Ronda Relámpago'},
+  evg:{e:'🎄',t:n=>`Juega ${n} partidas Especiales`},evd:{e:'📆',t:n=>`Juega ${n} días distintos del evento`}};
+const MD=[['games',2,40],['games',3,60],['hits',6,40],['hits',10,60],['ones',2,50],['bz',3,40],['bz',5,60],['wins',1,50],['wins',2,80],['steals',1,60],['qd',1,30],['fmg',1,40]];
+const MW=[['games',10,200],['wins',5,220],['hits',35,220],['ones',10,200],['bz',15,200],['steals',4,220],['qd',5,150],['fmg',4,180]];
+const XP={md:40,mw:150,me:80,game:25,win:15,qd:20,q7:100};
+function evDays(k){return Object.keys(PF.rw).filter(x=>x.startsWith('evd:'+k+':')).map(x=>x.split(':')[2]).sort()}
+const val=k=>{if(k==='evd'){const e=evNow();return e?evDays(evKey(e)).length:0}return +PF.c[k]||0};
+const snap=()=>{const o={};Object.keys(MK).forEach(k=>o[k]=val(k));return o};
+const pick=(L,seed,n)=>{const r=shopRng(seed),pool=L.slice(),out=[],used=new Set();while(out.length<n&&pool.length){const x=pool.splice(Math.floor(r()*pool.length),1)[0];if(used.has(x[0]))continue;used.add(x[0]);out.push(x)}return out};
+function roll(){const mi=PF.mi,d=today(),w=weekKey(),m=month();let ch=0;
+  if(mi.d!==d){mi.d=d;mi.bd=snap();ch=1}if(mi.w!==w){mi.w=w;mi.bw=snap();ch=1}if(mi.pm!==m){mi.pm=m;mi.pb=+PF.c.pxp||0;ch=1}
+  const e=evNow();if(e&&e.big){const k=evKey(e);if(mi.ek!==k){mi.ek=k;mi.be=snap();ch=1}}
+  if(ch)save()}
+function missions(){roll();const mi=PF.mi,uid=(B.P&&B.P.uid)||'x',L=[];
+  pick(MD,'md:'+mi.d+':'+uid,3).forEach(([k,n,c])=>L.push({id:'md:'+mi.d+':'+k,g:'md',k,n,c,xp:XP.md,b:O(mi.bd)[k]}));
+  pick(MW,'mw:'+mi.w+':'+uid,3).forEach(([k,n,c])=>L.push({id:'mw:'+mi.w+':'+k,g:'mw',k,n,c,xp:XP.mw,b:O(mi.bw)[k]}));
+  const e=evNow();if(e&&e.big&&e.msn)e.msn.forEach((x,i)=>L.push({id:'me:'+mi.ek+':'+i,g:'me',k:x.k,n:x.n,c:x.c,xp:XP.me,it:x.it,t:x.t,b:x.k==='evd'?0:O(mi.be)[x.k]}));
+  L.forEach(x=>{const b=x.b==null?val(x.k):x.b;x.p=Math.max(0,Math.min(x.n,val(x.k)-b));x.done=!!PF.rw[x.id];x.t=x.t||MK[x.k].t(x.n);x.e=MK[x.k].e});return L}
+let CHK=0;
+function check(){if(CHK)return;CHK=1;try{roll();const got=[];
+  missions().forEach(x=>{if(x.done||x.p<x.n)return;PF.rw[x.id]=Date.now();got.push(x);B.coinAdd(x.c);cAdd('pxp',x.xp);
+    let extra='';if(x.it&&!PF.own[x.it]){PF.own[x.it]=1;const it=itemOf(x.it);extra=it?` · ${it.n}`:''}
+    const est=x.g==='mw'||Math.random()<(x.g==='me'?.5:.15)?stDrop('misión'):null;if(est)extra+=` · 🧩 ${est.n}`;
+    if(x.g==='me')tokRoll('m');
+    B.UNQ.push({id:'mis',r:x.g==='md'?1:x.g==='mw'?2:3,ic:'✅',lab:x.g==='md'?'¡Misión del día!':x.g==='mw'?'¡Misión de la semana!':'¡Misión del evento!',n:x.t,d:'¡Cumplida!',x:`+${x.c} 🪙 · +${x.xp} ⭐ del pase${extra}`})});
+  evStreak();passCheck();if(got.length){save();B.unlNext();draw()}else save();notifPrep()}finally{CHK=0}}
+
+/* ===================== PASE DE TEMPORADA (gratis; uno por mes) ===================== */
+const PXL=120,PMAX=30;
+const PASS=(()=>{const L=[];for(let l=1;l<=PMAX;l++){let r={l,c:l*5+40};if(l%5===0)r={l,est:1,c:60};if(l===10)r={l,it:'ti:ti_pase1',c:100};if(l===20)r={l,it:'ti:ti_pase2',c:150};if(l===30)r={l,it:'ti:ti_pase3',c:500};L.push(r)}return L})();
+const pxp=()=>Math.max(0,(+PF.c.pxp||0)-(+PF.mi.pb||0)),plv=()=>Math.min(PMAX,Math.floor(pxp()/PXL));
+function passCheck(){roll();const m=PF.mi.pm,lv=plv();let n=0;
+  PASS.forEach(r=>{if(r.l>lv)return;const id='ps:'+m+':'+r.l;if(PF.rw[id])return;PF.rw[id]=Date.now();n++;let x=`+${r.c} 🪙`;B.coinAdd(r.c);
+    if(r.it){if(!PF.own[r.it]){PF.own[r.it]=1;const it=itemOf(r.it);if(it)x+=` · ${it.n}`}else{B.coinAdd(150);x+=' · +150 🪙 (ya tenías el título)'}}
+    if(r.est){const s=stDrop('pase');if(s)x+=` · 🧩 ${s.n}`}
+    B.UNQ.push({id:'pase',r:r.l%10===0?4:r.l%5===0?2:1,ic:'🎫',lab:'¡Subiste de nivel en el pase!',n:'Nivel '+r.l,d:mesTxt(m),x})});
+  if(n){save();B.unlNext()}}
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const mesTxt=m=>'Pase de '+(MESES[+String(m).split('-')[1]-1]||'');
+
+/* ===================== ESTAMPAS (piezas de las colecciones) ===================== */
+const itemOf=k=>{const[g,id]=String(k).split(':');return shopGet(g,id)};
+const EST=(()=>{const L=[];COLS.forEach(c=>c.it.forEach(k=>{const x=itemOf(k);if(x&&!L.some(y=>y.k===k))L.push({k,c:c.id,r:x.r,n:x.n})}));return L})();
+/* peso por rareza: lo raro cae menos */
+const EW=[6,4,3,2,1,.5,.3];
+function stDrop(src,force){const pool=EST;if(!pool.length)return null;let t=pool.reduce((a,x)=>a+EW[x.r],0),r=Math.random()*t,x=pool[0];for(const y of pool){r-=EW[y.r];if(r<=0){x=y;break}}
+  const it=itemOf(x.k);if(!it)return null;const dup=!!PF.own[x.k];
+  if(dup){const c=Math.max(20,Math.round(PRICE[it.r]*.25));B.coinAdd(c);cAdd('estd');toast(`🧩 Estampa repetida: ${it.n} → +${c} 🪙`);return{n:it.n+' (repetida)',dup:1}}
+  PF.own[x.k]=1;cAdd('estn');save();try{B.colCheck()}catch(e){}
+  B.UNQ.push({id:'est',r:Math.min(5,it.r+1),ic:'🧩',lab:'¡Estampa nueva!',n:it.n,d:`De la colección «${(COLS.find(c=>c.id===x.c)||{}).n||''}» (${src})`,x:'Ya es tuya: búscala en el vestidor'});B.unlNext();return{n:it.n}}
+function toast(m){try{B.toast(m)}catch(e){}}
+
+/* ===================== EVENTOS ===================== */
+function evStreak(){const e=evNow();if(!e||!e.big||!e.rch)return;const k=evKey(e),D=evDays(k);let n=0,d=today();if(!D.includes(d))d=dayAdd(d,-1);while(D.includes(d)){n++;d=dayAdd(d,-1)}
+  e.rch.forEach(([dd,c,it])=>{const id='evr:'+k+':'+dd;if(n<dd||PF.rw[id])return;PF.rw[id]=Date.now();B.coinAdd(c);let x=`+${c} 🪙`;if(it&&!PF.own[it]){PF.own[it]=1;const t=itemOf(it);if(t)x+=' · '+t.n}
+    if(dd>=7){const s=stDrop('racha del evento');if(s)x+=` · 🧩 ${s.n}`}if(dd>=5)tokRoll('m');
+    B.UNQ.push({id:'evr',r:dd>=10?4:dd>=7?3:2,ic:e.e,lab:'¡Racha del evento!',n:dd+' días seguidos',d:e.n,x})});return n}
+const evStreakN=()=>{const e=evNow();if(!e||!e.big)return 0;const D=evDays(evKey(e));let n=0,d=today();if(!D.includes(d))d=dayAdd(d,-1);while(D.includes(d)){n++;d=dayAdd(d,-1)}return n};
+/* ficha de evento: muy rara; da el artículo exclusivo (solo sale así) */
+function tokRoll(src){const e=evNow();if(!e||!e.big||!e.tok||!e.item)return false;if(PF.own[e.item])return false;
+  const p=+e.tok[src]||0,force=LS.get('ev-tokforce',0);if(!(force||Math.random()<p))return false;
+  PF.own[e.item]=1;PF.rw['tok:'+evKey(e)]=Date.now();save();
+  B.UNQ.push({id:'tok',r:6,ic:'🎟️',lab:'¡FICHA DE EVENTO!',n:e.itemN||'Artículo exclusivo',d:`La ficha más rara de «${e.n}». Casi nadie la saca.`,x:'Es tuya: ve a ponértela en el vestidor'});B.unlNext();return true}
+/* regalos de las fechas chicas: uno por día */
+function evGift(){const e=evNow();if(!e||!e.gift)return;const id='eg:'+evKey(e)+':'+today();if(PF.rw[id])return;PF.rw[id]=Date.now();
+  const i=Math.min(e.gift.length-1,evDay(e)),c=e.gift[i];B.coinAdd(c);save();
+  B.UNQ.push({id:'eg',r:i===e.gift.length-1?3:1,ic:e.e,lab:'¡Regalo del día!',n:e.n,d:i===e.gift.length-1?'¡El regalo grande del último día!':'Entra mañana por otro',x:`+${c} 🪙`});later(1500,B.unlNext)}
+/* el secreto del evento (Navidad: una piñata escondida; hay que pegarle 9 veces, como las 9 posadas) */
+const EGGS=['#prof .prof-h','#shop .prof-h','#dia .prof-h','#hjugar'];
+function eggPlace(){$$('.egg-pin').forEach(x=>x.remove());const e=evNow();if(!e||!e.egg)return;const k='egg:'+evKey(e);if(PF.rw[k])return;
+  const r=shopRng('egg:'+today()+':'+((B.P&&B.P.uid)||''))(),host=$(EGGS[Math.floor(r*EGGS.length)]);if(!host)return;
+  const b=document.createElement('button');b.type='button';b.className='egg-pin';b.setAttribute('aria-label','Piñata');b.textContent='🪅';b.dataset.n='0';
+  if(getComputedStyle(host).position==='static')host.style.position='relative';host.appendChild(b);
+  b.addEventListener('click',ev=>{ev.stopPropagation();const n=+b.dataset.n+1;b.dataset.n=n;if(!RM())b.animate([{transform:'rotate(0)'},{transform:'rotate(-25deg) scale(1.2)'},{transform:'rotate(18deg)'},{transform:'rotate(0)'}],{duration:350});
+    if(n<9)return;PF.rw[k]=Date.now();B.coinAdd(e.egg.c);save();b.textContent='💥';later(600,()=>b.remove());
+    B.UNQ.push({id:'egg',r:5,ic:'🥚',lab:'¡Encontraste el secreto!',n:'La piñata escondida',d:'Le diste sus 9 golpes, como las 9 posadas.',x:`+${e.egg.c} 🪙`});B.unlNext();draw()})}
+
+/* ===================== PREGUNTA DEL DÍA ===================== */
+const GRK=()=>O(LS.get('bt-grk',{}));
+function qdStreak(){let n=0,d=today();if(!PF.qd[d])d=dayAdd(d,-1);while(PF.qd[d]){n++;d=dayAdd(d,-1)}return n}
+let QDV=null;
+async function qdSend(a){a=String(a||'').trim().replace(/\s+/g,' ').slice(0,40);if(a.length<1)return;const d=today(),q=qdOf();if(PF.qd[d])return;
+  PF.qd[d]=a;cAdd('qd');cAdd('pxp',XP.qd);B.coinAdd(20);save();let x='+20 🪙 · +20 ⭐';
+  if(Math.random()<.12){const s=stDrop('pregunta del día');if(s)x+=` · 🧩 ${s.n}`}tokRoll('q');
+  const n=qdStreak();if(n>0&&n%7===0&&!PF.rw['qs:'+d]){PF.rw['qs:'+d]=Date.now();B.coinAdd(200);cAdd('pxp',XP.q7);const s=stDrop('racha de 7 días');x+=` · ¡Racha de ${n} días! +200 🪙`+(s?` · 🧩 ${s.n}`:'');save()}
+  toast('📅 ¡Gracias por contestar! '+x);
+  const g=Object.values(GRK()).filter(v=>typeof v==='string').slice(0,2);
+  try{const r=await B.accPost('dia',{d,q:q.i,qt:q.q,a,n:PF.nm||(B.P&&B.P.name)||'',g});if(r&&Array.isArray(r.L))QDV=r.L}catch(e){}
+  check();draw()}
+async function qdLoad(){const g=GRK(),k=g.fam||g.ami;if(!k||!PF.qd[today()])return;try{const r=await B.accPost('diaver',{d:today(),g:k});if(r&&Array.isArray(r.L)){QDV=r.L;if(DT==='hoy')draw()}}catch(e){}}
+
+/* ===================== CUMPLEAÑOS (solo día y mes) ===================== */
+const isBday=()=>!!PF.bd&&PF.bd===today().slice(5);
+function bdayCheck(){if(!isBday())return;const id='bday:'+today().slice(0,4);if(PF.rw[id])return;PF.rw[id]=Date.now();B.coinAdd(300);save();
+  B.UNQ.push({id:'bday',r:4,ic:'🎂',lab:'¡Feliz cumpleaños!',n:PF.nm||'¡Hoy es tu día!',d:'Hoy tu tarjeta sale con marco especial y en la sala te cantan las mañanitas.',x:'+300 🪙 de regalo'});later(1200,B.unlNext)}
+function bdAsk(){if(PF.bd||LS.get('bt-bdno',0)||$('#bdask'))return;const box=document.createElement('div');box.className='bd-ask';box.id='bdask';box.setAttribute('role','dialog');
+  const ms=MESES.map((m,i)=>`<option value="${String(i+1).padStart(2,'0')}">${m}</option>`).join(''),ds=Array.from({length:31},(_,i)=>`<option>${String(i+1).padStart(2,'0')}</option>`).join('');
+  box.innerHTML=`<div class="bd-in"><b>🎂 ¿Cuándo es tu cumpleaños?</b><p>Ese día tu tarjeta sale con marco especial, te cantan las mañanitas en la sala y te llevas un regalo. Solo guardamos el día y el mes.</p><div class="bd-sel"><select id="bdd" aria-label="Día">${ds}</select><select id="bdm" aria-label="Mes">${ms}</select></div><div class="bd-b"><button type="button" class="big" id="bdok">Guardar</button><button type="button" class="ghost sm" id="bdno">Ahora no</button></div></div>`;
+  document.body.appendChild(box);$('#bdok').onclick=()=>{PF.bd=$('#bdm').value+'-'+$('#bdd').value;save();box.remove();toast('🎂 ¡Listo! Te lo vamos a festejar.');bdayCheck();try{B.meSend()}catch(e){}};
+  $('#bdno').onclick=()=>{LS.set('bt-bdno',Date.now());box.remove()}}
+
+/* ===================== AVISOS INTELIGENTES (sw.js los muestra con «periodicsync») =====================
+   Solo a quien entró en los últimos 2 días, máximo 1 al día, nunca de noche (9 a 21 h). Tipos: tienda nueva, cumpleaños
+   y misión a punto de completarse (80 %). Este celular le deja al sw.js lo que necesita en la caché «bt-estado». */
+async function notifPrep(){try{if(!('caches' in window))return;const L=missions().filter(x=>!x.done&&x.p/x.n>=.8&&x.p<x.n).map(x=>x.t);
+  const st={last:Date.now(),on:!!LS.get('bt-notif',0),bd:PF.bd||'',mis:L.slice(0,2),day:today()};const c=await caches.open('bt-estado');await c.put('/__estado',new Response(JSON.stringify(st),{headers:{'content-type':'application/json'}}))}catch(e){}}
+async function notifOn(){try{if(!('Notification' in window)){toast('Este celular no deja mandar avisos.');return}const p=await Notification.requestPermission();if(p!=='granted'){toast('Sin permiso para avisos.');return}
+  LS.set('bt-notif',1);const r=await navigator.serviceWorker.ready;if(r.periodicSync){try{await r.periodicSync.register('bt-avisos',{minInterval:12*3600e3})}catch(e){}}
+  else toast('Listo. (En este celular los avisos llegan solo con la app instalada.)');notifPrep();draw()}catch(e){toast('No se pudieron prender los avisos.')}}
+
+/* ===================== LO QUE SE LE MANDA A LA TELE (hello/me) ===================== */
+window.__btX=()=>{const o={};if(isBday())o.bd=1;const s=qdStreak();if(s)o.qs=s;const q=PF.qd[today()];if(q)o.qd=[qdOf().i,q];return o};
+window.__btXm=m=>{if(m.k==='grk'&&typeof m.g==='string'&&/^[a-f0-9]{16,64}$/.test(m.g)&&(m.gi==='fam'||m.gi==='ami')){const g=GRK();if(g[m.gi]!==m.g){g[m.gi]=m.g;LS.set('bt-grk',g)}}
+  if(window.__btXh&&window.__btXh[m.k])try{window.__btXh[m.k](m)}catch(e){}};
+window.__btXh=window.__btXh||{};
+/* al terminar una partida (aviso «gend» de la tele) */
+window.__diaGend=v=>{v=v||{};roll();if(v.rd!=null&&v.rd<2)return;cAdd('pxp',XP.game+(v.won?XP.win:0));
+  const e=evNow();if(e&&e.big){PF.rw['evd:'+evKey(e)+':'+today()]=1;if(v.ev===e.id)cAdd('evg');tokRoll('g')}
+  if(Math.random()<.04)stDrop('fin de partida');save();check()};
+window.__diaFm=()=>{cAdd('fmg');save();check()};
+window.__diaChk=()=>{clearTimeout(window.__diaChk.t);window.__diaChk.t=setTimeout(check,400)};
+
+/* ===================== PANTALLA «HOY» ===================== */
+let DT='hoy';
+const bar=(p,n)=>`<span class="dia-bar"><i style="width:${Math.round(100*Math.min(1,p/n))}%"></i></span>`;
+const misHTML=L=>L.map(x=>`<li class="dia-m${x.done?' ok':''}"><i aria-hidden="true">${x.e}</i><span><b>${esc(x.t)}</b>${bar(x.p,x.n)}<small>${x.done?'✅ ¡Cumplida!':x.p+' de '+x.n}</small></span><em>+${x.c} 🪙</em></li>`).join('');
+function tabHoy(){const q=qdOf(),a=PF.qd[today()],s=qdStreak(),L=missions().filter(x=>x.g==='md');
+  const nx=7-(s%7||7)+ (s%7===0&&s>0&&a?7:0);
+  return `<section class="dia-card dia-qd"><h3>📅 Pregunta del día</h3><p class="dia-q">${esc(q.q)}</p>`+
+    (a?`<p class="dia-mine">Tú dijiste: <b>${esc(a)}</b></p>`+(QDV?`<ul class="dia-grp">${QDV.slice(0,12).map(x=>`<li><b>${esc(x[0]||'Alguien')}</b> ${esc(x[1]||'')}</li>`).join('')||'<li>Todavía nadie de tu grupo contesta.</li>'}</ul>`:`<p class="dia-s">${Object.keys(GRK()).length?'Cargando lo que dijo tu grupo…':'Juega una partida en la tele de tu grupo para ver lo que contestaron.'}</p>`)
+      :`<form class="dia-f" id="qdf"><input id="qdi" maxlength="40" placeholder="Tu respuesta…" autocomplete="off" enterkeyhint="send" aria-label="Tu respuesta"><button type="submit" class="big">Contestar</button></form><p class="dia-s">Da 20 🪙. Lo que contestes se ve en tu grupo y sirve para inventar preguntas nuevas.</p>`)+
+    `<p class="dia-rch">🔥 Racha: <b>${s} ${s===1?'día':'días'}</b> · ${a?'¡Vuelve mañana!':'Contesta hoy para no perderla'} · cada 7 días seguidos: <b>+200 🪙 y una estampa</b>${s?` (faltan ${7-(s%7)||7})`:''}</p></section>`+
+    `<section class="dia-card"><h3>✅ Misiones de hoy <small>cambian a medianoche</small></h3><ul class="dia-ms">${misHTML(L)}</ul></section>`+
+    `<section class="dia-card dia-nt"><h3>🔔 Avisos</h3><p class="dia-s">Máximo uno al día y nunca de noche: tienda nueva, tu cumpleaños o una misión a punto de lograrse.</p>${LS.get('bt-notif',0)?'<p class="dia-s">✅ Prendidos en este celular.</p>':'<button type="button" class="ghost sm" id="ntfon">Prender avisos</button>'}</section>`}
+function tabSem(){const L=missions().filter(x=>x.g==='mw');return `<section class="dia-card"><h3>📆 Misiones de la semana <small>cambian el lunes</small></h3><ul class="dia-ms">${misHTML(L)}</ul><p class="dia-s">Cada misión de la semana da además una estampa.</p></section>`}
+function tabPase(){const xp=pxp(),lv=plv(),m=PF.mi.pm,in1=xp-lv*PXL;
+  return `<section class="dia-card dia-ps"><h3>🎫 ${mesTxt(m)} <small>gratis · se reinicia cada mes</small></h3><div class="dia-pl"><b>Nivel ${lv}</b><span>${lv>=PMAX?'¡Completaste el pase!':in1+' de '+PXL+' ⭐ para el nivel '+(lv+1)}</span></div>${bar(lv>=PMAX?1:in1,lv>=PMAX?1:PXL)}
+    <p class="dia-s">⭐ salen de jugar (25, +15 si ganas), las misiones (40 del día, 150 de la semana) y la pregunta del día (20).</p>
+    <ol class="dia-pass">${PASS.map(r=>{const got=!!PF.rw['ps:'+m+':'+r.l],it=r.it&&itemOf(r.it);return `<li class="${got?'ok':r.l<=lv?'':'lk'}${r.it?' big':''}"><b>${r.l}</b><span>${it?'🏷️ '+esc(it.n):r.est?'🧩 Estampa':'🪙'} <small>+${r.c} 🪙</small></span>${got?'<i>✅</i>':''}</li>`}).join('')}</ol></section>`}
+function tabEv(){const e=evNow();if(!e)return '<p class="dia-s">Ahorita no hay evento.</p>';const left=evLeft(e);
+  if(!e.big)return `<section class="dia-card"><h3>${e.e} ${esc(e.n)}</h3><p class="dia-s">Entra cada día del evento y llévate un regalo.${left?` Quedan ${left} ${left===1?'día':'días'}.`:' ¡Hoy es el último día!'}</p></section>`;
+  const L=missions().filter(x=>x.g==='me'),n=evStreakN(),k=evKey(e),tok=!!PF.own[e.item],egg=!!PF.rw['egg:'+k];
+  return `<section class="dia-card dia-evh"><h3>${e.e} ${esc(e.n)} <small>${left?`quedan ${left} ${left===1?'día':'días'}`:'¡último día!'}</small></h3><p class="dia-s">En la tele escojan la partida <b>${esc(e.esp)}</b> para las preguntas del evento. Todo se decora mientras dura.</p></section>`+
+    `<section class="dia-card dia-tok${tok?' ok':''}"><h3>🎟️ Ficha de evento</h3><div class="dia-tokr"><i class="prof-av${auraCls(String(e.item).split(':')[1])}">${avSVG(B.myAvF())}</i><span><b>${esc(e.itemN)}</b><small>${tok?'✅ ¡La conseguiste!':'Muy, muy rara. Puede caer al terminar una partida, al contestar la pregunta del día o al cumplir misiones del evento. Solo se consigue así.'}</small></span></div></section>`+
+    `<section class="dia-card"><h3>✅ Misiones del evento</h3><ul class="dia-ms">${misHTML(L)}</ul></section>`+
+    `<section class="dia-card"><h3>🔥 Racha del evento: ${n} ${n===1?'día':'días'}</h3><p class="dia-s">Juega una partida cada día del evento.</p><ol class="dia-rch2">${e.rch.map(([d,c,it])=>`<li class="${PF.rw['evr:'+k+':'+d]?'ok':''}"><b>${d}</b><small>${it?'🏷️ '+esc((itemOf(it)||{}).n||''):'+'+c+' 🪙'}</small></li>`).join('')}</ol></section>`+
+    `<section class="dia-card dia-egg${egg?' ok':''}"><h3>🥚 Secreto del evento</h3><p class="dia-s">${egg?'✅ ¡Lo encontraste! Shhh… no le digas a nadie.':esc(e.egg.h)+` Si lo encuentras: <b>+${e.egg.c} 🪙</b>.`}</p></section>`}
+function tabAlb(){const n=EST.filter(x=>PF.own[x.k]).length;
+  return `<section class="dia-card"><h3>🧩 Álbum de estampas <small>${n} de ${EST.length}</small></h3>${bar(n,EST.length)}<p class="dia-s">Las estampas ya no se compran: caen en las misiones, la racha diaria, la pregunta del día y, con suerte, al terminar una partida. Las repetidas se cambian por fichas. Completa una colección y te ganas su premio.</p></section>`+
+    COLS.map(c=>{const got=c.it.filter(k=>PF.own[k]).length,done=!!PF.col[c.id];return `<section class="dia-card dia-col${done?' ok':''}"><h3>${c.ic} ${esc(c.n)} <small>${got} de ${c.it.length}${done?' · ✅ completa':` · premio ${c.c} 🪙`}</small></h3><ul class="dia-est">${c.it.map(k=>{const x=itemOf(k),h=!!PF.own[k];return `<li class="${h?'ok':'lk'}"><b>${h?'🧩':'❔'}</b><small>${h&&x?esc(x.n):'???'}</small></li>`}).join('')}</ul></section>`}).join('')}
+function draw(){const box=$('#diabody');if(!box||$('#dia').hidden){hiDia();return}const e=evNow();$('#diatabs [data-dt=ev]').hidden=!e;if(DT==='ev'&&!e)DT='hoy';
+  $$('#diatabs [data-dt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dt===DT)));
+  box.innerHTML=DT==='sem'?tabSem():DT==='pase'?tabPase():DT==='ev'?tabEv():DT==='alb'?tabAlb():tabHoy();
+  $('#diasub').textContent=e?e.e+' '+e.n:'Misiones, pase y pregunta del día';
+  const f=$('#qdf');if(f)f.addEventListener('submit',ev=>{ev.preventDefault();qdSend($('#qdi').value)});const nb=$('#ntfon');if(nb)nb.onclick=notifOn;
+  try{B.coinDraw()}catch(er){}hiDia()}
+function open(t){DT=t||DT;const s=$('#dia');s.hidden=false;draw();eggPlace();qdLoad();if(!RM())$('.prof-in',s).animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1)'})}
+/* tarjetas del inicio */
+function hiDia(){const b=$('#hidia');if(!b)return;const L=missions(),md=L.filter(x=>x.g==='md'),dn=md.filter(x=>x.done).length,a=!!PF.qd[today()];
+  $('#hidiat').textContent=`${a?'✅':'📅'} Pregunta del día · ${dn} de ${md.length} misiones · Pase nivel ${plv()}`;$('#hidiad').hidden=a&&dn===md.length;
+  const e=evNow(),c=$('#hiev');if(c){c.hidden=!e;if(e){$('#hievi').textContent=e.e;$('#hievt').textContent=e.n;$('#hievs').textContent=e.big?(PF.own[e.item]?'✅ Ya tienes la ficha · ':'')+`Misiones, racha y ficha de evento · ${evLeft(e)?'quedan '+evLeft(e)+' días':'¡último día!'}`:'¡Regalo por entrar cada día!'}}}
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-dia]');if(t){open(t.dataset.dia||'hoy');return}const b=ev.target.closest('#diatabs [data-dt]');if(b){DT=b.dataset.dt;draw();eggPlace()}
+  if(ev.target.closest('#diax')||ev.target.closest('#tabbar')){const s=$('#dia');if(s)s.hidden=true}});
+/* el vestidor pregunta el cumpleaños (una vez) */
+{const pr=$('#prof');if(pr)new MutationObserver(()=>{if(pr.hidden)return;later(500,()=>{const v=$('#prof [data-ptab=v]');if(!pr.hidden&&v&&(v.getAttribute('aria-selected')==='true'||v.getAttribute('aria-pressed')==='true'||v.classList.contains('on')))bdAsk()});eggPlace()}).observe(pr,{attributes:true,attributeFilter:['hidden']});
+  document.addEventListener('click',ev=>{if(ev.target.closest('#prof [data-ptab=v]'))later(400,bdAsk)})}
+{const sh=$('#shop');if(sh)new MutationObserver(()=>{if(!sh.hidden)eggPlace()}).observe(sh,{attributes:true,attributeFilter:['hidden']})}
+
+/* ===================== ARRANQUE ===================== */
+try{evDecoApply(['.hcard.hc-create','.hmini','#dia .prof-h','#prof .prof-h','#shop .prof-h'])}catch(e){}
+roll();later(800,()=>{evGift();bdayCheck();check();hiDia();notifPrep();eggPlace()});
+setInterval(()=>{roll();hiDia()},60000);
+window.__dia={open,draw,check,missions,stDrop,tokRoll,qdSend,pxp,plv,EST,PASS,evStreakN,qdStreak};
+})();

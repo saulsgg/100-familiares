@@ -1473,6 +1473,13 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 #meflf .j-mepaso{background:rgba(255,196,46,.12);border:2px solid #ffc42e;color:#ffd23f}
 .j-mepz{display:inline-block;margin:4px 0;padding:2px 10px;border-radius:99px;background:#ffc42e;color:#2a1238;font-weight:800;font-style:normal;font-size:13px}
 
+/* ===================== PLAN GRANDE (dic 2026): eventos de temporada y cumpleaños ===================== */
+.j-evrow{background:linear-gradient(100deg,rgba(200,16,46,.35),rgba(31,122,69,.35));box-shadow:0 0 0 2px #ffd23f inset}
+.j-evrow[hidden]{display:none}
+#evchip{margin-left:.6em;font-size:.7em;vertical-align:middle}#evchip[hidden]{display:none}
+#lteams li.ev-bd{box-shadow:0 0 0 3px #ffd23f,0 0 18px rgba(255,210,63,.7);border-radius:12px;position:relative}
+#lteams li.ev-bd::after{content:'🎂';position:absolute;right:-8px;top:-12px;font-size:22px}
+
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
   background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 26%,transparent 80%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#24813f 0 34px,#2b9049 34px 68px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
@@ -2039,7 +2046,7 @@ body.ver{overflow-x:hidden}
 <div class="j-wrap" id="game">
   <header class="j-top">
     <div class="j-logo"><b>100</b><span>Familiares</span></div>
-    <span class="l3-rnd">Ronda <b id="rn">1</b></span>
+    <span class="l3-rnd">Ronda <b id="rn">1</b></span><span class="ev-chip" id="evchip" hidden></span>
     <span class="l3-mult" id="mult" hidden>Vale <b id="multv">×2</b></span>
     <span class="j-pz" id="pzchip" hidden>🎁 <b id="pzt"></b></span>
     <span class="j-sp"></span>
@@ -3167,6 +3174,9 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
   const x=shopIt(COSK[g]||g,v);if(!x)return'';
   if(x.lg&&LGM[x.lg])return lg(x.lg).replace('🏅 Logro','🏅 '+((typeof SHOPK!=='undefined'&&SHOPK[x.k])||'Premio')+' del logro');
   if(x.tp)return tpTxt(x.k+':'+x.id);
+  if(x.ev){const e=typeof EVM!=='undefined'&&EVM[x.ev];const en=e?e.e+' '+e.n:'evento';if(x.tok)return `🎟️ Exclusivo del evento «${en}»: solo con la ficha de evento (muy rara)`;const m=e&&e.msn&&e.msn.find(z=>z.it===x.k+':'+x.id);if(m)return `${e.e} Misión del evento «${e.n}»: ${m.t}`;const r=e&&e.rch&&e.rch.find(z=>z[2]===x.k+':'+x.id);if(r)return `${e.e} Racha del evento «${e.n}»: juega ${r[0]} días seguidos`;return `${e?e.e:'🎉'} Premio del evento «${e?e.n:''}»`}
+  if(x.ps)return `🎫 Pase de temporada: nivel ${x.ps}`;
+  if(x.est)return `🧩 Estampa: sale en misiones, la racha diaria, la pregunta del día o al terminar una partida`;
   if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
   let c=null;try{c=COLS.find(o=>o.it.includes(x.k+':'+x.id))}catch(e){}
   return `🛒 De la tiendita (${x.p} 🪙)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
@@ -3500,6 +3510,17 @@ AU.creador={n:'Atemporal',k:'creador',t:'Reloj de bolsillo',sub:'Aura del set «
    brasas que suben; arriba a la derecha su cristal de ámbar, que salta cada 6 s. Va en la clase de siempre (.aus-kaiju). */
 /* la textura de lava, chiquita (la pone fuente/kaiju/aura_tex.py) */
 /* LVT> */const LVT='data:image/webp;base64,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';/* <LVT */
+/* evento Navidad a Reyes (plan grande, dic 2026; dibujo provisional, demo): exclusiva de la ficha de evento */
+AU.navidad={n:'Nevada mágica',k:'navidad',shop:1,t:'Nevada mágica',sub:'Exclusiva del evento «Navidad a Reyes»',em:'',snap:1.2,
+ d:'Un <b>aro de escarcha</b> con <b>copos de nieve</b> que giran despacito, una <b>guirnalda de foquitos</b> rojos, verdes y dorados que se prenden en ola y una <b>estrella</b> arriba que late.',
+ g(p,D){const fl=(x,y,r,c,w)=>{let s='';for(let i=0;i<6;i++){const a=i*60*Math.PI/180,x1=x+r*Math.sin(a),y1=y-r*Math.cos(a),xm=x+r*.55*Math.sin(a),ym=y-r*.55*Math.cos(a);
+     s+=`<line x1="${x}" y1="${y}" x2="${f(x1)}" y2="${f(y1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+     for(const d of[-1,1]){const b=a+d*.7;s+=`<line x1="${f(xm)}" y1="${f(ym)}" x2="${f(xm+r*.32*Math.sin(b))}" y2="${f(ym-r*.32*Math.cos(b))}" stroke="${c}" stroke-width="${f(w*.8)}" stroke-linecap="round"/>`}}return s};
+  const b=`${halo(p,D,'#bfe6ff',104,150,.7)}${circ(106,'#e8f6ff',5)}${circ(106,'#7cc4ff',1.6,'stroke-dasharray="3 7"')}`;
+  let flakes='';for(let i=0;i<8;i++){const[x,y]=pol(122+(i%2)*12,i*45+10);flakes+=`<g transform="translate(${x} ${y})"><g>${fl(0,0,i%2?7:10,'#fff',2.2)}${AT('rotate','0;360',f(6+rnd(i)*4))}</g></g>`}
+  let bulbs='';const C=['#ff3b5c','#2fd27a','#ffd23f'];for(let i=0;i<18;i++){const[x,y]=pol(106,i*20);bulbs+=`<circle cx="${x}" cy="${y}" r="4.6" fill="${C[i%3]}" stroke="#123d24" stroke-width="1.2" opacity=".35">${A('opacity','.35;1;.35',1.8,`begin="${f(i*.1)}s"`)}</circle>`}
+  const[sx,sy]=pol(132,0);
+  return{b,f:`<g>${flakes}${spin(40)}</g>${bulbs}<g transform="translate(${sx} ${sy})"><g>${star5(0,0,15,'#ffd23f','#8a6410')}${AT('scale','.85;1.12;.85',1.6)}</g></g>`}}};
 AU.kaiju={n:'Lava',k:'kaiju',shop:1,t:'Anillo de magma',sub:'Aura del set «Kaiju volcán»',em:'',snap:1.3,
  g(p,D){const RM=111,OL='#2a0c05';
   D.push(`<radialGradient id="${p}M" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="${RM+10}"><stop offset="${f((RM-10)/(RM+10))}" stop-color="#c2300a"/><stop offset="${f((RM-3)/(RM+10))}" stop-color="#ff7a14"/><stop offset="${f(RM/(RM+10))}" stop-color="#ffd23f"/><stop offset="${f((RM+3)/(RM+10))}" stop-color="#ff7a14"/><stop offset="1" stop-color="#b0280a"/></radialGradient>`);
@@ -3628,6 +3649,10 @@ const SHOP=[
   {id:'fo_meta',k:'fo',r:2,n:'Fondo línea de meta',ns:1,lg:'nariz'},{id:'ce_podio',k:'ce',r:3,n:'Entrada: podio',ns:1,lg:'podio'},
   /* no se vende: se da como compensación */
   {id:'ti_veterano',k:'ti',r:4,n:'Veterano',ns:1},
+  /* evento Navidad a Reyes (plan grande, dic 2026): el aura solo sale con la ficha de evento; los títulos con misiones y racha del evento */
+  {id:'au_navidad',k:'au',r:5,n:'Aura «Nevada mágica»',ns:1,ev:'navidad',tok:1},{id:'ti_navidad',k:'ti',r:3,n:'Espíritu Navideño',ns:1,ev:'navidad'},{id:'ti_reyes',k:'ti',r:4,n:'Rey Mago del Tablero',ns:1,ev:'navidad'},{id:'ti_posada',k:'ti',r:2,n:'Alma de la Posada',ns:1,ev:'navidad'},
+  /* pase de temporada (plan grande): títulos de los niveles 10, 20 y 30 */
+  {id:'ti_pase1',k:'ti',r:2,n:'Pasajero Frecuente',ns:1,ps:10},{id:'ti_pase2',k:'ti',r:3,n:'Coleccionista de Estrellas',ns:1,ps:20},{id:'ti_pase3',k:'ti',r:4,n:'Leyenda del Pase',ns:1,ps:30},
   /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
   {id:'au_kaiju',k:'au',r:5,n:'Aura de kaiju volcán',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras de kaiju (rayo)',ns:1,tp:1},
   {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja de kaiju',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: ¡llegó el kaiju!',ns:1,tp:1},
@@ -3700,6 +3725,8 @@ function tpWhere(key){for(const m of TPM){const S=TPSETS[m],pl=[1,2,3].filter(i=
 const TPMES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 function tpTxt(key){const w=tpWhere(key);if(!w)return`👑 Premio de temporada (set «${TPSET.n}»)`;const mes=TPMES[+w.m.slice(5)-1]+' '+w.m.slice(0,4);
   return`👑 Premio de la temporada de ${mes} (set «${w.n}»): `+(w.pl.length===1&&w.pl[0]===1?'solo para el 1er lugar':w.pl.map(i=>i+'°').join(' y ')+' lugar')}
+/* estampas (plan grande, dic 2026): las piezas de las colecciones ya no se venden, caen (diario.js) */
+COLS.forEach(c=>c.it.forEach(k=>{const[g,id]=k.split(':');const x=SHOP.find(y=>y.k===g&&y.id===id);if(x)x.est=1}));
 const SHOPM={};SHOP.forEach(x=>{x.p=PRICE[x.r];SHOPM[x.k+':'+x.id]=x;if(!SHOPM[x.id])SHOPM[x.id]=x});
 const shopGet=(k,id)=>SHOPM[k+':'+id]||null;
 const SHOPK={av:'Animalito',sk:'Piel',ac:'Accesorio',fo:'Fondo',au:'Aura',ti:'Título',wr:'Letras',hz:'Caballo',bu:'Burbuja',ce:'Entrada'};
@@ -3711,7 +3738,7 @@ function shopRng(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt
 const SHOPW=[34,28,20,11,5.5,1.5],SHOPWF=[0,0,45,32,18,5];
 function shopToday(day,uid){const rnd=shopRng('100f-tienda:'+(day||shopDay())+(uid?':'+uid:'')),used=new Set(),out=[];
   const roll=w=>{let x=rnd()*w.reduce((a,b)=>a+b,0);for(let r=0;r<w.length;r++){x-=w[r];if(x<0)return r}return 0};
-  const pickOf=r=>{for(let rr=r;rr>=0;rr--){const L=SHOP.filter(x=>x.r===rr&&!x.ns&&!used.has(x.k+':'+x.id));if(L.length){const it=L[Math.floor(rnd()*L.length)];used.add(it.k+':'+it.id);return it}}return null};
+  const pickOf=r=>{for(let rr=r;rr>=0;rr--){const L=SHOP.filter(x=>x.r===rr&&!x.ns&&!x.est&&!used.has(x.k+':'+x.id));if(L.length){const it=L[Math.floor(rnd()*L.length)];used.add(it.k+':'+it.id);return it}}return null};
   const f=pickOf(roll(SHOPWF));if(f)out.push({it:f,p:Math.round(f.p*.85/10)*10,star:1});
   while(out.length<7){const it=pickOf(roll(SHOPW));if(!it)break;out.push({it,p:it.p})}return out}
 
@@ -4015,6 +4042,118 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     await wait(ms+60);X.L.forEach(d=>d.remove());RUN=RUN.filter(d=>X.L.indexOf(d)<0)}
   function stop(){if(AT)atmOff(AT);RUN.forEach(d=>d.remove());RUN=[];ANI.forEach(a=>{try{a.cancel()}catch(e){}});ANI=[];CK.T.forEach(x=>clearTimeout(x.id));CK.T=[];CK.A=[];CK.v=vnow();CK.t0=rnow();CK.rate=1}
   return{fx,tier,stop,MS,ICO,X:XFX,speed,wait,tset,reg,now:vnow,rate:()=>CK.rate}})();
+
+/* ===================== EVENTOS DE TEMPORADA (plan grande, dic 2026) =====================
+   Compartido por el celular (index.html, después de tienda.js) y la tele (build.py, después de tienda.js).
+   - EVS: el calendario. Fechas grandes (big:1): partida Normal o Especial (preguntas temáticas con «ev» en
+     preguntas.json), decoración de todo, misiones y racha del evento, ficha de evento muy rara (da el artículo
+     exclusivo) y un secreto escondido. Fechas chicas: regalos por entrar cada día.
+   - Para probar fuera de fecha: localStorage «ev-test» = id del evento (o «off» para apagarlos) y «ev-date» = 'AAAA-MM-DD'.
+     En la tele también sirve ?ev=navidad en la dirección.
+   - La decoración se arma aquí mismo (CSS y capas); en modo ligero (.lite) o teles viejas (.tvlow) va quieta. */
+const EVS=[
+  {id:'navidad',e:'🎄',n:'Navidad a Reyes',big:1,a:'12-24',b:'01-06',deco:'nav',esp:'Especial de Navidad',
+    item:'au:au_navidad',itemN:'Aura «Nevada mágica»',
+    /* probabilidad de la ficha (ver CLAUDE.md, «Decisiones de la noche»): por partida, por pregunta del día y por misión */
+    tok:{g:.01,q:.015,m:.04},
+    egg:{c:300,h:'Hay un secreto navideño escondido en la app. Nadie te va a decir dónde… pero dicen que hay que pegarle con ganas.'},
+    msn:[{k:'evg',n:3,c:120,t:'Juega 3 partidas Especiales de Navidad'},{k:'hits',n:25,c:150,t:'Atina 25 respuestas'},
+      {k:'qd',n:5,c:120,t:'Contesta 5 preguntas del día'},{k:'ones',n:8,c:150,t:'Atina 8 veces la respuesta #1'},
+      {k:'wins',n:6,c:200,t:'Gana 6 partidas',it:'ti:ti_navidad'},{k:'evd',n:7,c:250,t:'Juega 7 días distintos del evento',it:'ti:ti_reyes'}],
+    rch:[[3,60],[5,100],[7,150,'ti:ti_posada'],[10,200],[14,400]]},
+  /* fechas chicas: regalo por entrar cada día (fichas); el último día uno más grande */
+  {id:'reyes0',e:'👑',n:'Día de la Candelaria',a:'02-02',b:'02-02',gift:[60]},
+  {id:'amor',e:'💘',n:'Día del Amor y la Amistad',a:'02-12',b:'02-14',gift:[30,30,80]},
+  {id:'ninos',e:'🧸',n:'Día del Niño',a:'04-28',b:'04-30',gift:[30,30,80]},
+  {id:'mamas',e:'🌷',n:'Día de las Mamás',a:'05-08',b:'05-10',gift:[30,30,80]},
+  {id:'maestros',e:'🍎',n:'Día del Maestro',a:'05-15',b:'05-15',gift:[50]},
+  {id:'patrias',e:'🇲🇽',n:'Fiestas Patrias',a:'09-14',b:'09-16',gift:[30,30,100]},
+  {id:'muertos',e:'💀',n:'Día de Muertos',a:'10-31',b:'11-02',gift:[30,30,100]}];
+const EVM={};EVS.forEach(e=>EVM[e.id]=e);
+const evLS=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+(function(){try{const m=/[?&]ev=([a-z0-9]+)/.exec(location.search);if(m)localStorage.setItem('ev-test',m[1])}catch(e){}})();
+const evToday=()=>{const t=evLS('ev-date');if(/^\d{4}-\d\d-\d\d$/.test(t))return new Date(t+'T12:00:00');return new Date()};
+const evMD=d=>String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const evIn=(md,a,b)=>a<=b?md>=a&&md<=b:md>=a||md<=b;
+/* el evento de hoy (o null). Con ev-test se fuerza uno (para probarlo y para las demos). */
+function evNow(d){d=d||evToday();const t=evLS('ev-test');if(t==='off')return null;if(t&&EVM[t])return EVM[t];const md=evMD(d);return EVS.find(e=>evIn(md,e.a,e.b))||null}
+/* llave de esta vez del evento (navidad-2026 dura del 24 dic 2026 al 6 ene 2027) */
+function evKey(e,d){d=d||evToday();if(!e)return '';let y=d.getFullYear();if(e.a>e.b&&evMD(d)<=e.b)y--;if(evLS('ev-test')===e.id&&!evIn(evMD(d),e.a,e.b))y=d.getFullYear();return e.id+'-'+y}
+/* qué día del evento es (0 = el primero) y cuántos faltan */
+function evDay(e,d){d=d||evToday();if(!e)return 0;const k=evKey(e,d),y=+k.split('-').pop(),[m,dd]=e.a.split('-').map(Number),s=new Date(y,m-1,dd,12);return Math.max(0,Math.round((d-s)/864e5))}
+function evLen(e){const[m1,d1]=e.a.split('-').map(Number),[m2,d2]=e.b.split('-').map(Number),s=new Date(2001,m1-1,d1),f=new Date(e.a>e.b?2002:2001,m2-1,d2);return Math.round((f-s)/864e5)+1}
+function evLeft(e,d){return e?Math.max(0,evLen(e)-1-evDay(e,d)):0}
+/* ¿esta pregunta se puede usar? las de evento solo en su evento y en partida Especial */
+const evQOk=(q,esp)=>!q.ev||(!!esp&&q.ev===esp&&!!evNow()&&evNow().id===q.ev);
+
+/* ===================== DECORACIÓN ===================== */
+const EVDECO={};
+EVDECO.nav=(function(){
+  const u=s=>'url("data:image/svg+xml,'+encodeURIComponent(s)+'")';
+  /* guirnalda: cable que cuelga y foquitos que prenden alternados (SMIL: sirve en Chrome 79) */
+  const G=(anim)=>{const C=['#ff3b5c','#ffd23f','#2fd27a','#3fa9ff','#ff9a3c','#fff6d0'];let s='<svg xmlns="http://www.w3.org/2000/svg" width="240" height="40" viewBox="0 0 240 40"><path d="M0 6Q60 30 120 6T240 6" fill="none" stroke="#1f5a34" stroke-width="3"/><path d="M0 6Q60 30 120 6T240 6" fill="none" stroke="#2e7d4a" stroke-width="1.2"/>';
+    for(let i=0;i<6;i++){const x=20+i*40,t=x/240,y=6+24*Math.sin(Math.PI*((x%120)/120))*0.92,c=C[i];
+      s+=`<g transform="translate(${x} ${y.toFixed(1)})"><rect x="-3" y="-2" width="6" height="5" rx="1" fill="#5b6b5f"/><ellipse cx="0" cy="9" rx="5.5" ry="8" fill="${c}"><${anim?'animate':'set'} attributeName="opacity" ${anim?`values="1;.35;1" dur="1.6s" begin="${(i%2)*.8}s" repeatCount="indefinite"`:'to="1"'}/></ellipse><ellipse cx="-1.8" cy="6" rx="1.6" ry="2.6" fill="#fff" opacity=".7"/></g>`}
+    return s+'</svg>'};
+  /* copitos de nieve (dos tamaños) */
+  const F=(n,sz,seed)=>{let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${sz}" height="${sz}">`;for(let i=0;i<n;i++){const r=(Math.sin((i+seed)*91.7)*43758.5)%1,q=(Math.sin((i+seed)*37.3)*24634.6)%1,x=Math.abs(r)*sz,y=Math.abs(q)*sz,rr=1+Math.abs((r*7)%1)*2.2;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="#fff" opacity="${(.45+Math.abs(q*3)%.5).toFixed(2)}"/>`}return s+'</svg>'};
+  /* gorrito de nieve para encima de las tarjetas */
+  const CAP='<svg xmlns="http://www.w3.org/2000/svg" width="200" height="22" viewBox="0 0 200 22" preserveAspectRatio="none"><path d="M0 9Q8 0 20 4T45 5T70 3T96 6T122 3T150 5T176 3T200 7V12Q192 22 182 14Q175 21 166 13Q158 20 150 13Q140 22 128 13Q118 19 108 12Q98 21 88 13Q78 20 68 12Q58 21 48 13Q38 20 28 12Q18 21 10 13Q4 19 0 14Z" fill="#fbfdff"/><path d="M0 9Q8 0 20 4T45 5T70 3T96 6T122 3T150 5T176 3T200 7" fill="none" stroke="#d8e8ff" stroke-width="1.5"/></svg>';
+  /* ramas de pino con esferas para las esquinas de abajo */
+  const PINO='<svg xmlns="http://www.w3.org/2000/svg" width="220" height="140" viewBox="0 0 220 140"><g stroke="#123d24" stroke-width="3" stroke-linejoin="round"><path d="M-10 140L40 70L20 72L70 20L55 24L110 0L95 30L120 25L90 70L115 66L70 120L95 118L60 140Z" fill="#1f6b3d"/><path d="M-10 140L30 95L60 60L80 30" fill="none" stroke="#2e8a50" stroke-width="2"/></g><circle cx="78" cy="62" r="13" fill="#ff3b5c" stroke="#7a1022" stroke-width="3"/><circle cx="73" cy="57" r="4" fill="#fff" opacity=".6"/><circle cx="42" cy="104" r="11" fill="#ffd23f" stroke="#8a6410" stroke-width="3"/><circle cx="38" cy="100" r="3.5" fill="#fff" opacity=".6"/><circle cx="100" cy="22" r="9" fill="#3fa9ff" stroke="#14477a" stroke-width="3"/><path d="M78 49v-6M42 93v-5M100 13v-5" stroke="#c9a23a" stroke-width="3"/></svg>';
+  const css=
+  ':root[data-ev=nav] .ev-garl{position:fixed;left:0;right:0;top:0;height:30px;z-index:60;pointer-events:none;background:'+u(G(1))+' repeat-x 0 0/auto 30px}'+
+  ':root.lite[data-ev=nav] .ev-garl,:root.tvlow[data-ev=nav] .ev-garl{background-image:'+u(G(0))+'}'+
+  ':root[data-ev=nav] .ev-snow{position:fixed;left:0;right:0;top:-100vh;height:200vh;z-index:1;pointer-events:none;background:'+u(F(26,260,1))+' 0 0/260px 260px repeat,'+u(F(14,410,7))+' 40px 90px/410px 410px repeat;opacity:.55;animation:evsnow 26s linear infinite}'+
+  '@keyframes evsnow{from{transform:translateY(0)}to{transform:translateY(50%)}}'+
+  ':root.lite[data-ev=nav] .ev-snow,:root.tvlow[data-ev=nav] .ev-snow{animation:none;opacity:.25}'+
+  ':root[data-ev=nav] .ev-pino{position:fixed;bottom:0;width:150px;height:96px;z-index:2;pointer-events:none;background:'+u(PINO)+' no-repeat 0 100%/contain}'+
+  ':root[data-ev=nav] .ev-pino.l{left:-14px}:root[data-ev=nav] .ev-pino.r{right:-14px;transform:scaleX(-1)}'+
+  ':root[data-ev=nav] .ev-cap{position:absolute;left:-3px;right:-3px;top:-9px;height:16px;z-index:3;pointer-events:none;background:'+u(CAP)+' 0 0/100% 100% no-repeat;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}'+
+  /* en el celular la barra de abajo tapa las ramas: van más chiquitas y más arriba */
+  ':root[data-ev=nav] body:not(.ev-tv) .ev-pino{width:92px;height:60px;bottom:calc(var(--navh,64px) - 6px);opacity:.92}'+
+  ':root[data-ev=nav] body:not([data-v=home]):not(.ev-tv) .ev-pino{bottom:0}'+
+  /* chip del evento */
+  '.ev-chip{display:inline-flex;align-items:center;gap:.35em;padding:.15em .7em;border-radius:999px;background:linear-gradient(90deg,#c8102e,#1f7a45);color:#fff;font-weight:800;font-size:.85em;box-shadow:0 0 0 2px #ffd23f inset}';
+  return{css,cap:1};
+})();
+let EVON=null;const evQ=s=>Array.prototype.slice.call(document.querySelectorAll(s));
+/* prende la decoración del evento de hoy (o la quita). caps = dónde ponerle nieve encima a las tarjetas */
+function evDecoApply(caps){const e=evNow(),de=e&&e.deco&&EVDECO[e.deco],root=document.documentElement;
+  if(!de){if(EVON){root.removeAttribute('data-ev');evQ('.ev-deco,.ev-cap').forEach(x=>x.remove());EVON=null}return null}
+  if(!document.getElementById('evcss')){const st=document.createElement('style');st.id='evcss';st.textContent=de.css;document.head.appendChild(st)}
+  root.setAttribute('data-ev',e.deco);
+  if(!document.querySelector('.ev-deco')){const d=document.createElement('div');d.className='ev-deco';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="ev-snow"></div><div class="ev-garl"></div><div class="ev-pino l"></div><div class="ev-pino r"></div>';document.body.appendChild(d)}
+  (caps||[]).forEach(sel=>evQ(sel).forEach(el=>{if(el.querySelector(':scope>.ev-cap'))return;if(getComputedStyle(el).position==='static')el.style.position='relative';const i=document.createElement('i');i.className='ev-cap';i.setAttribute('aria-hidden','true');el.appendChild(i)}));
+  EVON=e;return e}
+
+/* ===================== PREGUNTA DEL DÍA (plan grande, dic 2026) =====================
+   Una encuesta al día, igual para todos (QDQ[día % largo]; en un evento grande, sus propias). Lo que contesta cada quien
+   lo ve su grupo y, en la tele, se junta con el modo encuesta para armar preguntas nuevas (ENCQ, ver j_ev.js).
+   Ojo: no cambiar el orden ni quitar (la tele las guarda por número); las nuevas van al final. */
+const QDQ=['Algo que haces nada más despertar','Un antojo que se te hace agua la boca','Algo que siempre traes en la bolsa o mochila','Una palabra que dices mucho',
+  'Algo que te da pena hacer en público','Un lugar de tu casa donde te gusta estar','Algo que haces cuando no puedes dormir','Un postre que no rechazarías nunca',
+  'Algo que te recuerda a tu infancia','Una tarea de la casa que odias','Algo que harías si te sacaras la lotería','Un apodo cariñoso que se usa en tu familia',
+  'Algo que se te antoja un domingo en la mañana','Una canción para cantar a todo pulmón','Algo que tu mamá siempre te decía','Un olor que te encanta',
+  'Algo que haces mientras esperas en una fila','Una botana para ver el futbol','Algo que siempre se pierde en tu casa','Un lugar para ir de vacaciones en familia',
+  'Algo que llevas a una fiesta','Una excusa para llegar tarde','Algo que te pone nervioso','Una fruta que te encanta',
+  'Algo que haces el primer día del año','Un sabor de helado','Algo que haces cuando se va la luz','Un consejo de la abuela',
+  'Algo que compras y nunca usas','Un programa de tele que veías de niño','Algo que no puede faltar en una carne asada','Un juego del recreo',
+  'Algo que haces para quitarte el estrés','Una comida que preparas cuando hay visitas','Algo que le dirías a tu yo de niño','Un animal que te da miedo',
+  'Algo que haces en el baño además de bañarte','Una cosa que siempre se te olvida en el súper','Algo que te hace sentir importante','Un regalo que nunca falla',
+  'Algo que se dice en una reunión familiar','Un lugar para una primera cita','Algo que te gustaría aprender','Un pan dulce de la panadería',
+  'Algo que haces cuando estás feliz','Una cosa que no le prestas a nadie','Algo que se hace en una boda','Un superhéroe que te cae bien',
+  'Algo que haces el fin de quincena','Un deporte que te gustaría practicar','Algo que se escucha en la calle de tu colonia','Un antojito de la calle',
+  'Algo que te hace llorar de risa','Una costumbre de tu familia','Algo que llevas cuando sales de viaje','Un aparato que no podrías dejar',
+  'Algo que dices cuando te pegas en el dedito del pie (sin groserías)','Una cosa que te gusta del lugar donde vives','Algo que haces antes de un examen','Un color para pintar tu cuarto'];
+EVM.navidad.qdq=['Algo que pides en tu carta de Navidad','Algo que no puede faltar en la cena de Nochebuena','Un propósito de Año Nuevo','Algo que se hace en una posada',
+  'Algo que encuentras en la rosca de Reyes','Un villancico que todos se saben','Algo que pides con las 12 uvas','Algo que se pone en el nacimiento',
+  'Un regalo que te dieron y no te gustó','Algo que haces en las vacaciones de diciembre','Algo que se rellena en la piñata','Algo que tomas cuando hace frío',
+  'Algo que te regala la tía de siempre','Algo que se hace el 31 de diciembre a la medianoche'];
+/* la pregunta del día de una fecha: {i: número (para guardarla), q: texto} */
+function qdOf(d){d=d||evToday();const e=evNow(d),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);
+  if(e&&e.qdq){const j=((n%e.qdq.length)+e.qdq.length)%e.qdq.length;return{i:QDQ.length+EVS.indexOf(e)*100+j,q:e.qdq[j],ev:e.id}}
+  const j=((n%QDQ.length)+QDQ.length)%QDQ.length;return{i:j,q:QDQ[j]}}
 
 /* ===================== RONDA RELÁMPAGO: lo que se ve en la pantalla grande (y en la vista del celular) =====================
    v = {ph:'pick'|'b1'|'b2'|'rev'|'done', id, left, tot, tn:[nombres], ps:[[{n,av,a},…],…], prog:[[n,n],[n,n]], bat, qs:[…], cells:[{b,k,t,txt,ans,pts,dup}], sum:[a,b], dbl} */

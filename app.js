@@ -263,7 +263,8 @@ function playStart(code,name,bi){MODE='play';P.code=code;P.name=name;P.st=null;P
 function probe(){if(P.found||MODE!=='play'||!P.net)return;const nb=(P.bi+1)%BROKERS.length;if(BROKERS.length>1){P.net.switchTo(nb)}
   padState('idle',`Buscando la partida ${P.code}…`,'Revisen que la pantalla grande esté abierta y que el código sea el mismo.');
   clearTimeout(P.probeT);P.probeT=later(5000,probe)}
-function hello(){if(P.net)P.net.pub(ptp('h'),{t:'hello',u:P.uid,name:P.name,team:P.team,av:myAvF(),spec:P.spec?1:0,eq:PF.eq,md:mdSend(),seen:SEEN.slice(-400)},1)}
+function hello(){if(P.net)P.net.pub(ptp('h'),{t:'hello',u:P.uid,name:P.name,team:P.team,av:myAvF(),spec:P.spec?1:0,eq:PF.eq,md:mdSend(),seen:SEEN.slice(-400),x:xSend()},1)}
+function xSend(){try{return window.__btX?window.__btX():undefined}catch(e){return undefined}}
 function psend(m,q){if(dcLive()){try{P.dc.send(JSON.stringify(m));return}catch(e){}}if(P.net)P.net.pub(ptp('h'),{...m,u:P.uid},q||0)}
 /* siempre por el servidor (para mandar la foto cuando la conexión directa no contestó) */
 function psendNet(m,q){if(P.net)P.net.pub(ptp('h'),{...m,u:P.uid},q||0);else psend(m,q)}
@@ -290,6 +291,7 @@ function playMsg(topic,m){
   if(m.t&&m.t.startsWith('adm-')){admMsg(m);return}
   if(m.t==='ev'){const f=$('#gvf');if(VERok&&f.contentWindow)try{f.contentWindow.postMessage({t:'ev',e:m,_d:isFinite(P.hoff)?performance.timeOrigin-P.hoff:null},'*')}catch(e){}return}
   if(m.t==='who'){hello();return}
+  if(m.t==='x'){if(window.__btXm)try{window.__btXm(m)}catch(e){}return}
   if(m.t==='rtc-answer'){if(P.pc&&typeof m.sdp==='string'&&P.pc.signalingState==='have-local-offer')P.pc.setRemoteDescription({type:'answer',sdp:m.sdp}).catch(()=>dropP());return}
   if(m.t==='state'){const firstFound=!P.found,prevT=P.team;P.found=true;setNames(m.names);if(m.info&&m.info.text)P.info=m.info;if(Array.isArray(m.av))preAnimals(m.av);clearTimeout(P.probeT);P.st=m;P.foul=!!m.foul;if(m.team===0||m.team===1){P.team=m.team;P.spec=false;$('#v-play').classList.remove('spec')}else if(m.team===-1)P.team=-1;
     if(!dcOpen(P.dc))setStat('#pstat','Conectado por servidor','ok');drawMe();admHello();admUI();if(firstFound)later(300,playRTC);
@@ -861,14 +863,15 @@ const PEN=new Set(),UNQ=[];let UNON=false;
 function pfSave(){LS.set('bt-prof',PF);try{psSaved(PF,P.av)}catch(e){}}
 function pfAdd(k,v){PF.c[k]=(PF.c[k]||0)+(v==null?1:v);pfCheck()}
 function pfCheck(){const nu=[];LOGROS.forEach(l=>{if(PF.ach[l.id])return;const v=lgVal(PF,l);if(v>=l.goal){PF.ach[l.id]=Date.now();PF.achr[l.id]=lgR(l.id);nu.push(Object.assign({},l,{r:lgR(l.id)}))}});pfSave();if(nu.length)coinAdd(nu.reduce((a,l)=>a+COIN.ach[l.r],0));
-  if(nu.length){nu.sort((a,b)=>a.r-b.r).forEach(l=>UNQ.push(l));unlNext();if(!$('#prof').hidden)profDraw()}}
+  if(nu.length){nu.sort((a,b)=>a.r-b.r).forEach(l=>UNQ.push(l));unlNext();if(!$('#prof').hidden)profDraw()}
+  if(window.__diaChk)try{window.__diaChk()}catch(e){}}
 /* lo que tengo desbloqueado para ponerme */
 const pfRmax=()=>Math.max(-1,...Object.keys(PF.ach).filter(k=>LGM[k]).map(k=>lgKept(PF,k)));
 const pfHasR=r=>Object.keys(PF.ach).some(k=>LGM[k]&&lgKept(PF,k)===r);
 /* si un logro bajó de rareza: fichas de compensación y te quedas con lo que te dio */
 function pfRar(){const r=rarComp(PF);pfSave();if(!(r.coin>0))return;coinAdd(r.coin);
   r.L.forEach(x=>UNQ.push({id:'rar',r:x.from,ic:'🎁',lab:'¡Compensación!',n:x.l.n,d:lgR(x.l.id)===x.l.r?`Reacomodamos las rarezas: ahora es ${RAR[x.to].n} (antes era ${RAR[x.from].n}). Te quedas con todo lo que te dio.`:`Este logro ya lo tiene mucha gente, así que bajó de ${RAR[x.from].n} a ${RAR[x.to].n}. Te quedas con todo lo que te dio.`,x:`+${x.n} 🪙 de compensación`}));unlNext()}
-function meSend(){psend({t:'me',av:myAvF(),eq:PF.eq,n:PF.nm||undefined,md:mdSend()},1)}
+function meSend(){psend({t:'me',av:myAvF(),eq:PF.eq,n:PF.nm||undefined,md:mdSend(),x:xSend()},1)}
 /* v76: los 2 datos de «Mi tarjeta» con su valor, para la presentación de equipos en la tele */
 function mdSend(){try{return mdCard(PF,own).map(x=>({k:x.k,v:x.v}))}catch(e){return undefined}}
 /* avisos de la pantalla grande sobre lo que hiciste */
@@ -879,8 +882,8 @@ function onPe(m){const key=P.code+':'+m.n;if(m.n!=null){if(PEN.has(key))return;P
     case 'gend':PF.c.games=(PF.c.games||0)+1;lgGame(PF,v);if(v.won){PF.c.wins=(PF.c.wins||0)+1;PF.c.streak=(PF.c.streak||0)+1;PF.c.streakMax=Math.max(PF.c.streakMax||0,PF.c.streak);
         if(v.diff>=300)PF.c.win300=(PF.c.win300||0)+1;if(v.perfect)PF.c.perfect=(PF.c.perfect||0)+1;if(v.comeback)PF.c.comeback=(PF.c.comeback||0)+1;if(v.edge)PF.c.edge=(PF.c.edge||0)+1}
       else if(!v.tie)PF.c.streak=0;later(4000,()=>rarSync(1));
-      {const d=shopDay(),k=v.rd==null||v.rd>=3?1:.5;coinAdd(k*(COIN.game+(v.won?COIN.win:v.tie?COIN.tie:0))+(PF.day!==d?COIN.day:0)+(v.won&&PF.c.streak>=3?COIN.streak:0));PF.day=d}pfCheck();return;
-    case 'fm':if(v.solo>0)coinAdd(Math.min(COIN.flMax,Math.round(v.solo/10)));if(v.solo>=150)PF.c.fm150=(PF.c.fm150||0)+1;if(v.team>=200)PF.c.fm200=(PF.c.fm200||0)+1;if(v.all1)PF.c.mente=(PF.c.mente||0)+1;pfCheck();return;
+      {const d=shopDay(),k=v.rd==null||v.rd>=3?1:.5;coinAdd(k*(COIN.game+(v.won?COIN.win:v.tie?COIN.tie:0))+(PF.day!==d?COIN.day:0)+(v.won&&PF.c.streak>=3?COIN.streak:0));PF.day=d}pfCheck();if(window.__diaGend)try{window.__diaGend(v)}catch(e){}return;
+    case 'fm':if(v.solo>0)coinAdd(Math.min(COIN.flMax,Math.round(v.solo/10)));if(v.solo>=150)PF.c.fm150=(PF.c.fm150||0)+1;if(v.team>=200)PF.c.fm200=(PF.c.fm200||0)+1;if(v.all1)PF.c.mente=(PF.c.mente||0)+1;pfCheck();if(window.__diaFm)try{window.__diaFm(v)}catch(e){}return;
     case 'temp':tpPrize(v);return;
     case 'comp':compGet(v);return;
     default:if(lgCount(PF,m.e,v))pfCheck();else if(['steal3','clean','sup','brk','brk4','cmd3'].includes(m.e))pfAdd(m.e)}}
@@ -1445,5 +1448,5 @@ $('#scanb').addEventListener('click',()=>{ac();scanOpen()});$('#scanx').addEvent
 if(!$('#v-home').hidden)document.body.dataset.v='home';
 navSync();codeDraw();if(HTAB==='inicio')later(0,()=>{hiDraw();bulbsFit()});
 window.__resc={nubeAuto,creRes,esIncognito,regalos,get PSY(){return PSY}};
-window.__bt={H,P,WP,UPD,updCheck,AD,meSend};
+window.__bt={H,P,WP,UPD,updCheck,AD,meSend,hello,PF,LS,pfSave,coinAdd,coinDraw,toast,accPost,own,colCheck,profOpen,shopOpen,profDraw,UNQ,unlNext,psend,myAvF};
 }

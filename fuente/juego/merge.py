@@ -102,5 +102,22 @@ for line in open(H+'relampago.txt',encoding='utf-8'):
     pts=[a[1] for a in ans]
     if pts!=sorted(pts,reverse=True) or sum(pts)>100 or len(ans)<5: probs.append('relámpago mal: '+qt); continue
     d['f'].append({'q':qt,'an':0,'a':ans}); haveall.add(qt.lower())
+# preguntas de eventos de temporada (plan grande, dic 2026): evento_<id>.txt va a la ronda normal y evento_<id>_rel.txt a la Relámpago, con «ev»
+for f in sorted(glob.glob(H+'evento_*.txt')):
+    base=os.path.basename(f)[:-4];rel=base.endswith('_rel');ev=base[len('evento_'):];ev=ev[:-4] if rel else ev;dst=d['f'] if rel else d['r']
+    for line in open(f,encoding='utf-8'):
+        line=line.strip()
+        if not line or line.startswith('#') or '||' not in line: continue
+        qt,rest=line.split('||',1); qt=norm(qt)
+        if qt.lower() in haveall: probs.append('evento repetida: '+qt); continue
+        ans=[]
+        for seg in rest.split('|'):
+            p=seg.split(':')
+            if len(p)<2: probs.append('evento mal formato: '+qt); ans=[]; break
+            t,pts,al=norm(p[0]),int(p[1]),[norm(x) for x in (p[2] if len(p)>2 else '').split(',') if norm(x)]
+            ans.append([t,pts]+([al] if al else []))
+        pts=[a[1] for a in ans]
+        if not ans or pts!=sorted(pts,reverse=True) or sum(pts)>100 or len(ans)<5: probs.append('evento mal: '+qt); continue
+        dst.append({'q':qt,'an':0,'a':ans,'ev':ev}); haveall.add(qt.lower())
 json.dump(d,open(H+'preguntas.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print('preguntas:',len(d['r']),'| relámpago:',len(d['f']),'| problemas:',len(probs)); [print(' -',p) for p in probs]

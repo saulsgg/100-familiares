@@ -5,7 +5,7 @@
 <div class="j-wrap" id="game">
   <header class="j-top">
     <a class="j-logo" href="./" aria-label="Volver al inicio"><b>100</b><span>Familiares</span></a>
-    <span class="l3-rnd">Ronda <b id="rn">1</b></span>
+    <span class="l3-rnd">Ronda <b id="rn">1</b></span><span class="ev-chip" id="evchip" hidden></span>
     <span class="l3-mult" id="mult" hidden>Vale <b id="multv">×2</b></span>
     <span class="j-pz" id="pzchip" hidden>🎁 <b id="pzt"></b></span>
     <span class="j-sp"></span>
@@ -63,6 +63,7 @@
     </div>
     <div class="j-tabs" role="tablist"><button type="button" role="tab" data-tab="eq" aria-selected="true">👥 Equipos</button><button type="button" role="tab" data-tab="aj" aria-selected="false">⚙ Ajustes</button><button type="button" role="tab" data-tab="fama" aria-selected="false">🏆 Fama</button></div>
     <section class="j-tab" id="tab-eq" role="tabpanel">
+      <div class="l3-rule j-evrow" id="evrow" hidden><span id="evrowt">¿Qué partida juegan?</span><button type="button" data-ev="" aria-pressed="false">Normal</button><button type="button" data-ev="1" aria-pressed="true">Especial</button></div>
       <div class="l3-rule j-me" id="mebox"><span>¿Juegas desde esta pantalla?</span><input id="mename" maxlength="14" placeholder="Tu nombre" autocomplete="off" aria-label="Tu nombre"><button type="button" data-t="0" aria-pressed="false" class="mt0">Equipo 1</button><button type="button" data-t="1" aria-pressed="false" class="mt1">Equipo 2</button><button type="button" data-t="-1" aria-pressed="true">No</button><small class="j-mehint" id="mehint" hidden>¿Tú también juegas desde este celular? Escribe tu nombre aquí y elige equipo. No abras la app de jugador aparte: esta pantalla se congela y todos se quedan «Reconectando».</small></div>
       <div class="j-lgrid">
         <div class="j-qr"><div id="qr"></div><p>Escaneen con la cámara del celular<br><b id="qrlink"></b></p><div class="j-code">Código <b id="lobcode">····</b></div></div>

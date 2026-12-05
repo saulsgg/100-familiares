@@ -124,12 +124,14 @@ if(CFG.gamer==null)CFG.gamer=1;
 /* temas: para que en una misma partida no salgan dos de fiestas, dos de papás, dos de escuela... */
 const QTH=[['fiesta',/fiesta|posada|cumplea|boda|xv a|graduaci/i],['familia',/pap[aá]s?\b|mam[aá]s?\b|padres|abuel|hijos?\b/i],['ninos',/niñ|beb[eé]/i],['escuela',/escuela|maestr|clase|tarea|recreo|materia/i],['navidad',/navidad|año nuevo|reyes|rosca/i],['novios',/novi|pareja|14 de febrero/i],['taco',/taco|taquer/i],['gamer',/videojueg|anime|gamer|pok[eé]mon|minecraft|nintendo|consola|streamer|dragon ball|mario/i],['cel',/celular|whatsapp|\bapp\b|tiktok/i],['futbol',/futbol|estadio|\bgol\b/i],['comida',/comida|come[sn]?\b|postre|antojito|guisado|fruta|pan\b/i]];
 const qTh=q=>{for(const[k,r]of QTH)if(r.test(q.q))return k;return ''};
-function nextQ(){const bl=new Set(LSx.get('j-black',[])),ok=i=>!bl.has(DB.r[i].q)&&(CFG.gamer!==0||DB.r[i].c!=='gamer')&&(!DB.r[i].g||DB.r[i].g===GR.cur);let pool=DB.r.map((q,i)=>i).filter(i=>!G.used.includes(i)&&ok(i));
+function nextQ(){const bl=new Set(LSx.get('j-black',[])),es=evEsp(),ok=i=>!bl.has(DB.r[i].q)&&(CFG.gamer!==0||DB.r[i].c!=='gamer')&&(!DB.r[i].g||DB.r[i].g===GR.cur)&&evQOk(DB.r[i],es);let pool=DB.r.map((q,i)=>i).filter(i=>!G.used.includes(i)&&ok(i));
   /* que no salga una que ya vio alguien de los que están (cada celular recuerda las suyas); si ya no hay, se vale repetir */
   /* que no salga una que ya salió con este grupo (en cualquiera de sus pantallas) ni una de las que ya se quitaron */
   {const gx=grExcl(),f1=pool.filter(i=>!gx.has(qid(DB.r[i].q)));if(f1.length)pool=f1}
   {const sn=new Set();NH.P.forEach(p=>{if(p.seen&&(p.team>=0))p.seen.forEach(x=>sn.add(x))});const fresh=pool.filter(i=>!sn.has(qid(DB.r[i].q)));if(fresh.length)pool=fresh}
-  {const ut=new Set(G.used.map(i=>DB.r[i]&&qTh(DB.r[i])).filter(Boolean)),f=pool.filter(i=>{const t=qTh(DB.r[i]);return !t||!ut.has(t)});if(f.length)pool=f}
+  /* partida Especial (evento de temporada): primero las del evento, y ahí sí se valen varias del mismo tema */
+  if(es){const f=pool.filter(i=>DB.r[i].ev===es);if(f.length)pool=f}
+  if(!es){const ut=new Set(G.used.map(i=>DB.r[i]&&qTh(DB.r[i])).filter(Boolean)),f=pool.filter(i=>{const t=qTh(DB.r[i]);return !t||!ut.has(t)});if(f.length)pool=f}
   if(!pool.length){G.used=[];pool=DB.r.map((q,i)=>i).filter(ok)}const i=pool[Math.floor(Math.random()*pool.length)];G.used.push(i);saveG();return DB.r[i]}
 function ctl(mode){const c=$('#ctl');
   c.innerHTML=mode==='fl'?`<button class="l2-b" type="button" data-a="flskip">⏭ Saltar la Ronda Relámpago</button>`

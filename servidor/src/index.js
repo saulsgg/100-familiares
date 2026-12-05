@@ -235,6 +235,31 @@ export class Cuentas extends DurableObject {
       const L = (await S.get('g:' + uid)) || []; L.push({ id: rid(), f: 0, a: ids, t: Date.now() }); await S.put('g:' + uid, L.slice(-20));
       return json({ ok: 1, n: acc.n || String(b.n).slice(0, 14), a: ids.length });
     }
+    /* pregunta del día (plan grande, dic 2026): cada quien manda su respuesta con la llave de su grupo (la da la tele;
+       no se puede sacar el código del grupo de ella). Se guarda por día y grupo, y además se cuenta en general (sin
+       nombres) para que el creador arme preguntas nuevas. Se guardan los últimos 40 días (lo viejo se borra al escribir). */
+    if (a === 'dia' || a === 'diaver') {
+      const acc = await who(); if (!acc) return json({ e: 'auth' }, 403);
+      const d = String(b.d || ''); if (!/^\d{4}-\d\d-\d\d$/.test(d)) return json({ e: 'dia' }, 400);
+      const gs = (Array.isArray(b.g) ? b.g : [b.g]).filter(g => typeof g === 'string' && /^[a-f0-9]{16,64}$/.test(g)).slice(0, 2);
+      if (a === 'dia') {
+        const ans = String(b.a || '').replace(/\s+/g, ' ').trim().slice(0, 40), nm = String(b.n || acc.n || '').slice(0, 14), qi = b.q | 0;
+        if (!ans) return json({ e: 'vacia' }, 400);
+        for (const g of gs) { const k = 'dg:' + d + ':' + g, L = (await S.get(k)) || {}; if (Object.keys(L).length < 80 || L[b.uid]) { L[b.uid] = [nm, ans, Date.now()]; await S.put(k, L); } }
+        if (Math.random() < .05) { const old = new Date(Date.now() - 40 * 864e5).toISOString().slice(0, 10), Lk = await S.list({ prefix: 'dg:', end: 'dg:' + old, limit: 200 }); for (const k of Lk.keys()) await S.delete(k); const Lt = await S.list({ prefix: 'dt:', end: 'dt:' + old, limit: 50 }); for (const k of Lt.keys()) await S.delete(k); }
+        const kt = 'dt:' + d, T = (await S.get(kt)) || { q: qi, qt: String(b.qt || '').slice(0, 120), a: {} }, nk = ans.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ ]/g, '').trim();
+        if (nk && !(T.u = T.u || {})[b.uid]) { T.u[b.uid] = 1; T.a[nk] = (T.a[nk] || 0) + 1; await S.put(kt, T); }
+      }
+      const L = gs.length ? ((await S.get('dg:' + d + ':' + gs[0])) || {}) : {};
+      return json({ ok: 1, L: Object.values(L).sort((x, y) => x[2] - y[2]).map(x => [x[0], x[1]]) });
+    }
+    /* el creador ve lo más contestado de los últimos días (para armar preguntas nuevas) */
+    if (a === 'diatop') {
+      if (!(await this.firmaOk('creador', b.t))) return json({ e: 'auth' }, 403);
+      const out = [];
+      for (let i = 0; i < 14; i++) { const t = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10), T = await S.get('dt:' + t); if (T) out.push({ d: t, q: T.qt, n: Object.keys(T.u || {}).length, top: Object.entries(T.a).sort((x, y) => y[1] - x[1]).slice(0, 10) }); }
+      return json({ ok: 1, L: out });
+    }
     if (a === 'regalos') {
       /* el jugador cobra sus regalos (una sola vez: se borran al dárselos) */
       const acc = await who(); if (!acc) return json({ e: 'auth' }, 403);

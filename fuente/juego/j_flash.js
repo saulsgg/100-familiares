@@ -18,9 +18,9 @@ function flMatch(q,text){return flIsPaso(text)?-1:mLoose(q,text)}
    ya usó esta pantalla (j-flu). Si ya no alcanzan, se vale repetir. Al escogerlas se anotan igual que las normales. */
 function flPickQs(){const bl=new Set(LSx.get('j-black',[])),gx=grExcl(),sn=new Set(),lu=new Set(LSx.get('j-flu',[]));
   NH.P.forEach(p=>{if(p.seen&&p.team>=0)p.seen.forEach(x=>sn.add(x))});
-  const ok=q=>q&&q.a&&q.a.length>=5&&!bl.has(q.q)&&(CFG.gamer!==0||q.c!=='gamer')&&(!q.g||q.g===GR.cur),fresh=q=>{const k=qid(q.q);return!gx.has(k)&&!lu.has(k)&&!sn.has(k)};
+  const es=evEsp(),ok=q=>q&&q.a&&q.a.length>=5&&!bl.has(q.q)&&(CFG.gamer!==0||q.c!=='gamer')&&(!q.g||q.g===GR.cur)&&evQOk(q,es),fresh=q=>{const k=qid(q.q);return!gx.has(k)&&!lu.has(k)&&!sn.has(k)};
   const F=(DB.f||[]).filter(ok),RI=DB.r.map((q,i)=>i).filter(i=>ok(DB.r[i]));
-  const tiers=[F.filter(fresh),RI.filter(i=>!G.used.includes(i)&&fresh(DB.r[i])).map(i=>DB.r[i]),F.filter(q=>!gx.has(qid(q.q))),RI.filter(i=>!G.used.includes(i)).map(i=>DB.r[i]),F,RI.map(i=>DB.r[i])];
+  const tiers=[es?F.filter(q=>q.ev===es&&fresh(q)):[],es?RI.map(i=>DB.r[i]).filter(q=>q.ev===es&&fresh(q)):[],F.filter(fresh),RI.filter(i=>!G.used.includes(i)&&fresh(DB.r[i])).map(i=>DB.r[i]),F.filter(q=>!gx.has(qid(q.q))),RI.filter(i=>!G.used.includes(i)).map(i=>DB.r[i]),F,RI.map(i=>DB.r[i])];
   const out=[];for(const T of tiers){const pool=T.filter(q=>!out.includes(q));while(out.length<5&&pool.length)out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);if(out.length>=5)break}
   const L=LSx.get('j-flu',[]).filter(x=>typeof x==='string');
   out.forEach(q=>{const k=qid(q.q),i=DB.r.indexOf(q);if(i>=0&&!G.used.includes(i))G.used.push(i);if(!L.includes(k))L.push(k);try{grSeen(k)}catch(e){}NH.P.forEach(p=>{try{pe(p,'q',null,{id:k})}catch(e){}})});

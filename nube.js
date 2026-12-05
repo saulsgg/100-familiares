@@ -47,10 +47,11 @@ const nubeValid=s=>/^([a-z]+-){4}\d{2}$/.test(s);
    Cada aparato lleva la cuenta de SU parte (lo que ganó, gastó y jugó ahí) y la sube; el perfil que ves es la suma de
    todas las partes. Así nunca se pierde nada aunque juegues en la compu y en el celular. Lo que traes puesto y tu nombre:
    gana el último que lo cambió. */
-const PSLW=['streak'],PSMX=['streakMax','helios','bzrun','duelMax','roboMax'],PSSETS=['ach','own','col','comp','tp','achr','achc','grp','tms'];
+const PSLW=['streak'],PSMX=['streakMax','helios','bzrun','duelMax','roboMax'],PSSETS=['ach','own','col','comp','tp','achr','achc','grp','tms','rw','qd'];
 const psLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const psO=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
-const psSnap=(p,av)=>({c:Object.assign({},psO(p.c)),coin:+p.coin||0,eq:JSON.stringify(p.eq||{}),nm:p.nm||'',av:av||''});
+const psX=p=>JSON.stringify({mi:p.mi||null,bd:p.bd||''});
+const psSnap=(p,av)=>({c:Object.assign({},psO(p.c)),coin:+p.coin||0,eq:JSON.stringify(p.eq||{}),nm:p.nm||'',av:av||'',x:psX(p)});
 let PSY=psLS.get('bt-psync',null);if(!(PSY&&nubeValid(PSY.m||'')&&PSY.own))PSY=null;else{delete PSY.last;PSY.oth=psO(PSY.oth)}
 /* lo guardado es de todo el aparato (puede haber dos pestañas): se vuelve a leer antes de cada cambio; 'last' es de esta pestaña */
 function psCur(){const c=psLS.get('bt-psync',null);if(c&&PSY&&c.m===PSY.m&&c.dev===PSY.dev&&c.own){PSY.own=c.own;PSY.oth=psO(c.oth)}}
@@ -64,6 +65,7 @@ function psSaved(p,av){if(!PSY||!p)return;psCur();if(!PSY.last){PSY.last=psSnap(
   for(const k in c){const v=+c[k]||0;if(PSLW.includes(k)){if(v!==(+L.c[k]||0))o.st=[v,Date.now()]}else if(PSMX.includes(k))o.c[k]=Math.max(+o.c[k]||0,v);else{const d=v-(+L.c[k]||0);if(d)o.c[k]=(+o.c[k]||0)+d}}
   const dc=(+p.coin||0)-L.coin;if(dc)o.coin=(+o.coin||0)+dc;
   PSSETS.forEach(k=>{o[k]=Object.assign(psO(o[k]),psO(p[k]))});if(p.best!=null&&(o.best==null||p.best<o.best))o.best=p.best;if(p.cre)o.cre=1;if((p.day||'')>(o.day||''))o.day=p.day;
+  if(psX(p)!==L.x){o.x={mi:p.mi||null,bd:p.bd||'',t:Date.now()}}
   if(JSON.stringify(p.eq||{})!==L.eq||(p.nm||'')!==L.nm||(av||'')!==L.av){o.eq=p.eq;o.nm=p.nm||'';o.av=av||'';o.t=Date.now()}
   PSY.last=psSnap(p,av);psStore();clearTimeout(psSaved.t);psSaved.t=setTimeout(()=>{try{nubePut('perfil',Object.assign({},PSY.own))}catch(e){}},700)}
 /* juntar lo de todos los aparatos en el perfil de aquí */
@@ -73,6 +75,7 @@ function psMerge(p,av){if(!PSY)return null;psCur();const L=[PSY.own].concat(Obje
   if(st)c.streak=st[0];else if(p.c.streak!=null)c.streak=p.c.streak;p.c=c;p.coin=Math.max(0,Math.round(coin));
   PSSETS.forEach(k=>{const m={};L.forEach(o=>Object.assign(m,psO(o[k])));p[k]=m});if(best!=null)p.best=best;if(L.some(o=>o.cre))p.cre=1;
   const day=L.reduce((a,o)=>(o.day||'')>a?o.day:a,'');if(day)p.day=day;
+  {const xw=L.filter(o=>o.x&&typeof o.x==='object').sort((a,b)=>(+b.x.t||0)-(+a.x.t||0))[0];if(xw){if(xw.x.mi&&typeof xw.x.mi==='object')p.mi=xw.x.mi;if(typeof xw.x.bd==='string'&&xw.x.bd)p.bd=xw.x.bd}}
   if(lw){if(lw.eq)p.eq=typeof eqClean==='function'?eqClean(lw.eq):lw.eq;if(typeof lw.nm==='string'&&lw.nm)p.nm=lw.nm;if(lw.av)av=lw.av}
   if(first&&typeof first.u==='string'&&first.u&&psLS.get('bt-uid','')!==first.u)psLS.set('bt-uid',first.u);
   /* la llave de la cuenta: la más nueva (después de un rescate la cuenta tiene llave nueva); si no, la del primer aparato */

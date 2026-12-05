@@ -56,6 +56,8 @@
   </section>
       <button type="button" class="hcard hc-join" data-go="join"><span class="hc-tx"><b>Unirme a<br>una partida</b><small>Escanea el QR o escribe el código que te pasen.</small></span><svg class="hc-ill" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(8 60 60)"><rect x="30" y="14" width="56" height="96" rx="12" fill="#2a0f3a"/><rect x="36" y="24" width="44" height="74" rx="6" fill="#fff"/><g fill="#2a0f3a"><rect x="41" y="31" width="13" height="13" rx="2"/><rect x="62" y="31" width="13" height="13" rx="2"/><rect x="41" y="52" width="13" height="13" rx="2"/><rect x="62" y="55" width="5" height="5"/><rect x="70" y="52" width="5" height="5"/><rect x="66" y="60" width="9" height="5"/></g><rect x="41" y="74" width="34" height="16" rx="5" fill="#ff2d8a"/><text x="58" y="86" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="11" fill="#fff">ENTRAR</text></g></svg></button>
     </div>
+    <button type="button" class="hrow hev" id="hiev" data-dia="ev" hidden><i aria-hidden="true" id="hievi">🎉</i><span><b id="hievt">Evento</b><small id="hievs"></small></span><em aria-hidden="true">›</em></button>
+    <button type="button" class="hrow hdia" id="hidia" data-dia="hoy"><i aria-hidden="true">📅</i><span><b>Hoy</b><small id="hidiat">Pregunta del día, misiones y pase</small></span><em class="hdia-dot" id="hidiad" aria-hidden="true"></em><em aria-hidden="true">›</em></button>
     <div class="hduo">
       <button type="button" class="hmini" data-prof="l" id="hilg"><small>Tus logros</small><b id="hilgn">0 de 0</b><span>Toca para verlos</span><i aria-hidden="true">🏅</i></button>
       <button type="button" class="hmini" data-shop="1" id="hivit"><small>Vitrina de hoy</small><b id="hivitn">La tiendita</b><span id="hivits">Cambia todos los días</span><i aria-hidden="true">✨</i></button>
@@ -265,6 +267,11 @@
       <div id="proflg"></div>
     </div>
   </div></section>
+  <section class="prof dia" id="dia" hidden role="dialog" aria-modal="true" aria-labelledby="diat"><div class="prof-in">
+    <header class="prof-h"><span class="shop-ic" aria-hidden="true">📅</span><div><b id="diat">Hoy</b><small id="diasub"></small></div><span class="coinb">🪙 <b data-coins>0</b></span><button type="button" class="prof-x" id="diax" aria-label="Cerrar">✕</button></header>
+    <nav class="dia-tabs" id="diatabs"><button type="button" data-dt="hoy" aria-pressed="true">Hoy</button><button type="button" data-dt="sem" aria-pressed="false">Semana</button><button type="button" data-dt="pase" aria-pressed="false">Pase</button><button type="button" data-dt="ev" aria-pressed="false" hidden>Evento</button><button type="button" data-dt="alb" aria-pressed="false">Álbum</button></nav>
+    <div class="dia-body" id="diabody"></div>
+  </div></section>
   <section class="prof shop" id="shop" hidden role="dialog" aria-modal="true" aria-labelledby="shopt"><div class="prof-in">
     <header class="prof-h"><span class="shop-ic" aria-hidden="true">🛒</span><div><b id="shopt">La tiendita</b><small id="shopcd"></small></div><span class="coinb">🪙 <b data-coins>0</b></span><button type="button" class="prof-x" id="shopx" aria-label="Cerrar">✕</button></header>
     <p class="shop-s">Cosas de adorno para presumir (no ayudan a ganar). Cambia todos los días a medianoche y es solo tuya: a cada quien le sale distinta. Lo más raro casi no sale.</p>
@@ -325,8 +332,10 @@
 <script src="logros.js"></script>
 <script src="auras.js"></script>
 <script src="tienda.js"></script>
+<script src="eventos.js"></script>
 <script src="cfmq.js"></script>
 <script src="nube.js"></script>
 <script src="app.js"></script>
+<script src="diario.js"></script>
 </body>
 </html>

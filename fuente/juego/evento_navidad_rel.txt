@@ -1,0 +1,32 @@
+# ===== Evento «Navidad a Reyes» (24 dic – 6 ene): preguntas cortas para la Ronda Relámpago =====
+# Mismo formato que relampago.txt.
+Algo que va en la punta del árbol de Navidad || Estrella:62:estrellita | Ángel:16:angelito | Moño:8:liston | Esfera:6:bola | Santa Claus:4:santa
+Un animal del nacimiento || Burro:34:burrito,mula | Vaca:20:buey,toro | Borrego:18:oveja,borreguito | Camello:12:camellos | Gallo:6:gallina | Elefante:4
+Algo rojo de la Navidad || Santa Claus:30:santa,traje de santa | Nochebuena:22:flor de nochebuena | Esferas:14:esfera | Moño:10:liston | Nariz de Rodolfo:8:rodolfo,reno | Gorro:8:gorro de santa
+Algo que se come o se toma el Día de Reyes || Rosca:60:rosca de reyes | Chocolate:16:chocolate caliente | Tamales:10:tamal | Café:6 | Atole:4:champurrado
+Un color de calzones para Año Nuevo || Amarillo:46:amarillos | Rojo:30:rojos | Blanco:8:blancos | Verde:6:verdes | Rosa:4:rosado | Dorado:3:oro
+Algo que le llevaron los Reyes Magos al Niño Dios || Oro:36 | Incienso:26 | Mirra:24 | Regalos:6 | Juguetes:4
+Algo que tiene un muñeco de nieve || Nariz de zanahoria:36:zanahoria,nariz | Bufanda:18 | Sombrero:14:gorro | Botones:12:boton | Brazos de rama:10:ramas,palitos,brazos | Ojos de carbón:6:carbon,ojos
+Algo que se le pone al pavo || Relleno:24 | Mantequilla:18 | Salsa:16:gravy | Especias:12:sal,pimienta,condimentos | Ciruelas:10:ciruela | Tocino:8 | Manzanas:6:manzana
+Algo que llevas a una posada || Regalo:24:regalo para el intercambio | Comida:20:tamales,un platillo | Refresco:16 | Ponche:10 | Dulces:10:colacion | Velitas:8:vela,velas,veladora | Piñata:6
+Algo que dice Santa Claus || Jo, jo, jo:70:jojojo,ho ho ho,jo jo jo | Feliz Navidad:16:merry christmas | ¿Te portaste bien?:6:te portaste bien,portaste bien | Hola, niños:4:hola | ¿Qué quieres de regalo?:3:que quieres
+Algo que se tira a la basura después de Navidad || Papel de regalo:40:papel,envolturas | Cajas:20:caja,cajas de los juguetes | Comida:12:sobras,recalentado | Moños:10:moño,listones | Bolsas de regalo:8:bolsas | Unicel:4:empaques
+Algo que tiene un reno || Cuernos:50:astas,cornamenta | Nariz roja:18:nariz | Pezuñas:10:patas | Pelo:8:pelaje | Cola:6:colita | Cascabeles:4:collar
+Una fruta de la piñata || Mandarina:28:naranja,mandarinas | Caña:22:caña de azucar | Jícama:14 | Tejocote:12:tejocotes | Guayaba:10 | Lima:6:limas
+Una bebida de Navidad || Ponche:48 | Chocolate:20:chocolate caliente | Atole:12:champurrado | Rompope:8 | Café:6:cafe de olla | Sidra:4
+Algo que tiene una piñata || Picos:34:pico,cucuruchos | Dulces:24:dulce | Papel de colores:14:papel,papel china,papel crepe | Fruta:12:frutas | Olla:8:olla de barro,barro | Cuerda:4:mecate,lazo
+Algo que se le pone al buñuelo || Miel:34:miel de piloncillo,piloncillo | Azúcar:26 | Canela:20 | Harina:10:masa | Anís:4
+Una fecha importante de diciembre || 24 de diciembre:34:nochebuena,24 | 25 de diciembre:22:navidad,25 | 31 de diciembre:20:fin de año,31 | 12 de diciembre:14:virgen de guadalupe,dia de la virgen,12 | 28 de diciembre:6:dia de los inocentes,inocentes,28
+Algo que se hace el Día de los Inocentes || Bromas:50:broma,hacer bromas | Pedir prestado:20:prestar,no prestar | Engañar:12:mentir,mentiras | Decir «inocente palomita»:10:inocente palomita,palomita | Esconder cosas:4:esconder
+Algo que le dices a alguien en Navidad || Feliz Navidad:60:feliz nochebuena,merry christmas | Te quiero:12:te amo | Gracias:10:gracias por el regalo | Felices fiestas:8 | Salud:6:brindar
+Algo que se pone en la mesa de Navidad || Mantel:26:mantel navideño | Velas:20:vela,candelabro | Centro de mesa:16:arreglo,flores | Platos:14:vajilla | Copas:10:vasos | Servilletas:8
+Algo que ves en la tele en diciembre || Películas de Navidad:32:peliculas,mi pobre angelito,el grinch | Comerciales de Navidad:20:comerciales,anuncios | Teletón:16 | Futbol americano:12:futbol,nfl | Caricaturas:8 | Conciertos navideños:6:conciertos,villancicos
+Una parte del cuerpo que se te enfría || Manos:40 | Pies:30 | Nariz:14 | Orejas:10 | Cara:4
+Algo que se te reseca con el frío || Labios:40:boca | Manos:24 | Piel:18:cara | Nariz:8 | Pies:6:talones
+Un dulce de Navidad || Bastón de caramelo:30:baston,bastoncito,caramelo | Turrón:16 | Colación:16 | Galletas de jengibre:10:galletas,hombre de jengibre | Chocolates:10:chocolate | Mazapán:8 | Buñuelos:6:buñuelo
+Algo que se hace con nieve || Muñeco de nieve:40:muñeco,mono de nieve | Guerra de bolas:30:bolas de nieve,guerra de nieve,aventar nieve | Ángel de nieve:12:angelitos,angel | Esquiar:8:ski,esqui | Trineo:6:deslizarse
+Una palabra que rima con «Navidad» || Felicidad:34 | Amistad:20 | Verdad:14 | Ciudad:12 | Bondad:8 | Mitad:6 | Unidad:4 | Edad:2
+Algo que la gente estrena en Año Nuevo || Ropa:36:ropa nueva,vestido,camisa | Zapatos:22:tenis | Calzones:14:ropa interior | Agenda:10:calendario,libreta | Celular:8 | Perfume:4:locion
+Algo que haces con el dinero que te regalan en Navidad || Guardarlo:30:ahorrar,guardar | Gastarlo:24:gastar,comprar algo | Contarlo:16:contar | Dar las gracias:12:gracias | Dárselo a tu mamá:8:a mi mama,mama | Esconderlo:6
+Algo que se oye en Navidad || Villancicos:36:musica navideña,canciones | Campanas:22:campanitas,cascabeles | Risas:12:gente riendo | Cohetes:12:cuetes | Jo, jo, jo:8:jojojo | Papel rompiéndose:4:papel de regalo
+Algo que haces en una tarde de frío || Tomar chocolate:28:chocolate,cafe,algo calientito | Taparte con una cobija:24:cobija,taparse | Ver películas:20:peliculas,ver la tele,series | Dormir:14:siesta | Comer pan dulce:6:pan dulce | Jugar juegos de mesa:4:juegos de mesa

@@ -578,3 +578,10 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 /* Ronda Relámpago desde la pantalla: botón «Paso» (dic 2026) */
 #meflf .j-mepaso{background:rgba(255,196,46,.12);border:2px solid #ffc42e;color:#ffd23f}
 .j-mepz{display:inline-block;margin:4px 0;padding:2px 10px;border-radius:99px;background:#ffc42e;color:#2a1238;font-weight:800;font-style:normal;font-size:13px}
+
+/* ===================== PLAN GRANDE (dic 2026): eventos de temporada y cumpleaños ===================== */
+.j-evrow{background:linear-gradient(100deg,rgba(200,16,46,.35),rgba(31,122,69,.35));box-shadow:0 0 0 2px #ffd23f inset}
+.j-evrow[hidden]{display:none}
+#evchip{margin-left:.6em;font-size:.7em;vertical-align:middle}#evchip[hidden]{display:none}
+#lteams li.ev-bd{box-shadow:0 0 0 3px #ffd23f,0 0 18px rgba(255,210,63,.7);border-radius:12px;position:relative}
+#lteams li.ev-bd::after{content:'🎂';position:absolute;right:-8px;top:-12px;font-size:22px}
