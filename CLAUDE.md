@@ -359,16 +359,15 @@ vuelve a llamar en la misma caja (tocarla en el vestidor) cancela lo de antes (`
 afectan la escala ni las animaciones). Dura ~1.3 s más que antes (la tele espera a que acabe para calificar). Historia:
 la 1.ª demo (`atm_letras.js`, congeladas en gris) no le gustó; la 2.ª (`atm_letras2.js`: A «El reloj que estalla» y
 B «La grieta del tiempo», video `atm_letras2.mp4`) escogió la A sin reloj. Video de la v89: `atm_letras/atm_letras3.mp4`.
-📨 **Esperando al dueño**: el **logo nuevo de la app** (le pareció feo el de ahora; 1.ª muestra A «La burbuja»,
+📨 **Esperando al dueño** (el logo ya quedó): el **logo nuevo de la app** (le pareció feo el de ahora; 1.ª muestra A «La burbuja»,
 B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html` y `logo/opciones.png`: **no le gustaron**;
 2.ª muestra con los animalitos: D «La familia del tablero», E «La placa del ajolote», F «El botón y sus fans» en
 `fuente/rediseno/logo/logo2.js` (`logo2(k)`, se arma con `AVM`) y `logo/opciones2.png`: **tampoco le gustaron** (dic 2026). Él pidió una 3.ª ronda: G «El letrero de neón», H «Papel
 picado», I «La carta de lotería» (el ajolote) y J «Las letras del juego» (el mismo logo de letras de la app) en
-`fuente/rediseno/logo/logo3.js` (`logo3(k)`, se arma con `AVM`) y `logo/opciones3.png`, esperando cuál escoge. Si tampoco:
-que diga qué quiere (colores, estilo, iconos que le gusten) o que lo haga en Gemini con
-`logo/prompt_gemini.txt` y se calca;
-al escoger, cambiar `icons/icon-192.png`, `icon-512.png` e `icon-maskable.png` —la maskable con el dibujo dentro del 80 %
-del centro— y quizá el logo de letras de `index.html`/`#spl`), la **imagen del conductor** (los textos para Gemini y una
+`fuente/rediseno/logo/logo3.js` (`logo3(k)`, se arma con `AVM`) y `logo/opciones3.png`. ✅ **Escogió la J** (dic 2026):
+publicada en la **v90** como icono de la app (`icons/icon-192.png`, `icon-512.png` e `icon-maskable.png`, esta con las
+letras dentro del círculo del 80 % del centro). Se rehacen con `python3 fuente/rediseno/logo/hacer_icono.py` (no necesita
+servidor). El logo de letras de `index.html`/`#spl` ya era ese, no se tocó), la **imagen del conductor** (los textos para Gemini y una
 imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **logros de pareja y de clasificatoria** quiere
 (propuesta abajo, en «Logros de dupla»).
 1. **Demos primero (rápidas)**:
