@@ -411,7 +411,20 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   cada letra pintados en 8 colores (`EC`), así salen cientos sin trabarse. **Robo** (`FXP.papu.st`): ya no parece que el marcador se
   traga las fichas: la ficha **se queda** (brilla y tiembla) y **proyecta sus fotogramas** hacia el marcador: un frente de luz va dejando
   copias de luz cada `SPD` px (cada vez más chicas, sin meterse al marcador) que se apagan solas; el marcador brilla al llegar el frente.
-  La mini demo del vestidor hace lo mismo. Video: `papu3_grabar.py` → `papu3.mp4`. 📨 Esperando su visto bueno.
+  La mini demo del vestidor hace lo mismo. Video: `papu3_grabar.py` → `papu3.mp4`.
+  🔁 **v4 de las letras (dic 2026; no le gustó que fueran en vertical, una por una)**: «El recorrido que se repite» (`wrPapuIn`):
+  la palabra entera recorre en cámara lenta un camino fijo en S desde la izquierda (primero se dibuja la línea de luz del camino)
+  y 8 ecos de colores la siguen 70 ms detrás cada uno, repitiendo su mismo movimiento, hasta juntarse con ella; el tiempo regresa
+  con un jalón de color. Los ecos van en el lienzo `.ppx`. 📨 Video en la vitrina (abajo), esperando su visto bueno.
+- 🎬 **Vitrina del set** (dic 2026, lo pidió el dueño: «un área especial para el showcase, sin tablero, que se aprecie todo»;
+  **desde ahora los videos de demos se graban aquí**): `fuente/juego/j_vit.js` (estilos `.vit`/`.vt-…` al final de `juego.css`).
+  Escenario oscuro de 1280×720 escalado a la pantalla con el color del set, y por pieza una escena corta con su letrero «Pieza ·
+  Nombre» y qué hace: entrada en una mini sala, aura en grande (y en chiquito), letras en grande, título, burbuja en un chat,
+  fondo, caballo en carrera y el poder en un tablerito propio (`FXP.<set>.st` acepta `o.bd/o.sc/o.tiles/o.gm`, `o.vit` y
+  `o.onBack`). Lo mejor se repite en **cámara lenta con zoom**: `TS` frena de verdad toda la página (performance.now, esperas,
+  cuadros y animaciones) mientras la vitrina está abierta. Sets en `VIT.SETS` (`{n,e,c,c2,bg,bg2,steps:[{k,id,d,slow}]}`).
+  Se abre con `VIT.play('papu')` o `juego.html?vit=papu`; el video: `python3 fuente/rediseno/vitrina/grabar.py papu` →
+  `fuente/rediseno/vitrina/papu.mp4`. Falta: botón en el celular (para quien tenga el set) y abrirla al recibir un regalo.
 - 📨 **Después de Papupistan y Caprini (lo pidió el dueño, dic 2026)**: (1) **regalar cualquier set** (también de edición limitada; lista
   automática de sets) con **mensaje** del creador; al abrir el juego, animación de **caja de regalo** con el mensaje y las piezas que
   salen, y botones «🎬 Ver el set» y «Ponérmelo todo»; (2) **vitrina del set** (showcase): escenario aparte sin tablero donde cada pieza

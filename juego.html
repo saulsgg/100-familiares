@@ -1731,6 +1731,86 @@ body.bigtxt .j-bank b,body.bigtxt .l2-bank b{font-size:1.2em}
 @keyframes fxMvr{0%,100%{filter:drop-shadow(0 0 10px #ff2a3a) drop-shadow(0 0 26px rgba(255,20,45,.75))}50%{filter:drop-shadow(0 0 18px #ff9aa3) drop-shadow(0 0 44px rgba(255,20,45,.95))}}
 .lite .fx-mvr{animation:none;filter:drop-shadow(0 0 12px #ff2a3a)}
 
+/* ===================== VITRINA DEL SET (j_vit.js, dic 2026) =====================
+   escenario oscuro de 1280×720 escalado a la pantalla; debajo de los efectos de los sets (.kai-l 95, .ent-l 96) */
+.vit{position:fixed;left:0;top:0;width:100%;height:100%;z-index:90;background:#05020a;overflow:hidden;font-family:Rubik,system-ui,sans-serif;color:#fff5f8}
+.vit .vt-stg{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden}
+.vit .vt-bg{position:absolute;left:0;top:0;width:100%;height:100%;background:radial-gradient(ellipse 70% 62% at 50% 42%,var(--vbg2),var(--vbg) 58%,#020104)}
+.vit .vt-bg::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px)}
+.vit .vt-floor{position:absolute;left:50%;top:500px;width:900px;height:120px;margin-left:-450px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.1),rgba(255,255,255,0) 68%);box-shadow:0 0 0 1px rgba(255,255,255,.04)}
+.vit .vt-hd{position:absolute;left:28px;top:20px;display:flex;align-items:center;gap:10px;font:800 20px/1 Rubik,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--vc);text-shadow:0 0 12px var(--vc)}
+.vit .vt-hd b{font-size:26px;text-shadow:none}
+.vit .vt-dots{position:absolute;right:30px;top:28px;display:flex;margin:0;padding:0;list-style:none}
+.vit .vt-dots li{width:11px;height:11px;margin-left:9px;border-radius:50%;background:rgba(255,255,255,.18);transition:background .3s,box-shadow .3s,transform .3s}
+.vit .vt-dots li.done{background:var(--vc2)}
+.vit .vt-dots li.on{background:var(--vc);box-shadow:0 0 10px var(--vc);transform:scale(1.35)}
+.vit .vt-slow{position:absolute;left:50%;top:18px;transform:translateX(-50%);padding:6px 16px;border-radius:99px;border:2px solid var(--vc);color:var(--vc);font:900 17px/1 Rubik,sans-serif;letter-spacing:.14em;background:rgba(0,0,0,.55);box-shadow:0 0 14px var(--vc);animation:vtSlow 1s ease-in-out infinite;z-index:3}
+@keyframes vtSlow{50%{opacity:.45}}
+.vit .vt-cam{position:absolute;left:0;top:60px;width:1280px;height:540px}
+.vit .vt-sc{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.vit .vt-cap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);min-width:560px;max-width:1120px;padding:12px 28px 14px;border-radius:18px;background:rgba(0,0,0,.62);box-shadow:inset 0 0 0 2px var(--vc),0 0 24px rgba(0,0,0,.6);text-align:center;z-index:3}
+.vit .vt-cap b{display:block;font:900 30px/1.15 Rubik,sans-serif;color:#fff}
+.vit .vt-cap b i{font-style:normal;color:var(--vc)}
+.vit .vt-cap span{display:block;margin-top:5px;font:600 21px/1.3 Rubik,sans-serif;color:rgba(255,245,248,.86)}
+.vit .vt-x{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer;z-index:4;opacity:.6}
+.vit .vt-x:hover{opacity:1}
+.vit.slowmo .vt-bg{filter:saturate(1.3)}
+/* lo que se enseña (tamaños propios, sin escalar, para que los efectos midan bien) */
+.vit .j-pav{flex:none;display:block;width:54px;height:54px;margin-right:12px}.vit .j-pav svg{width:100%;height:100%}
+.vit .auv::before,.vit .auv::after{clip-path:none!important}
+.vit .j-pav.vt-big{width:300px;height:300px;margin:0}
+.vit .j-pav.vt-mid{width:150px;height:150px;margin:0 0 12px}
+.vit .j-pl{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.vit .j-pl li{display:flex;align-items:center;padding:12px 18px;border-radius:16px;background:rgba(255,255,255,.07);font-weight:800;font-size:26px}
+.vit .j-pl li small{margin-left:auto;padding-left:18px;font-size:16px;color:#35e08a}
+.vit .j-pn{display:flex;align-items:center;flex:1;min-width:0}
+.vit .j-ptit{margin-left:10px;font-size:.78em}
+.vit .vt-sala{width:640px}
+.vit .vt-sala .j-team{padding:18px;border-radius:22px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 3px var(--tc)}
+.vit .vt-sala header{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.vit .vt-sala .tav,.vit .vt-tm .tav{display:block;width:60px;height:60px;flex:none}.vit .tav svg{width:100%;height:100%}
+.vit .vt-tn{display:block;font:900 30px/1 Rubik,sans-serif;color:var(--tc)}
+.vit .vt-sala header small{color:rgba(255,245,248,.6);font-size:15px}
+.vit .vt-au{display:flex;flex-direction:column;align-items:center}
+.vit .vt-small{margin-top:46px;width:560px;text-align:center}
+.vit .vt-small>small{display:block;margin-bottom:8px;color:rgba(255,245,248,.55);font:700 15px Rubik,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.vit .vt-au .vt-small{margin-top:60px}
+.vit .vt-ti{display:flex;flex-direction:column;align-items:center}
+.vit .vt-nm{font:900 54px/1 Rubik,sans-serif}
+.vit .vt-ti>em.j-ptit{margin:14px 0 0;font-size:44px}
+.vit .vt-ti .vt-small{margin-top:40px}
+.vit .vt-wr{display:flex;flex-direction:column;align-items:center;width:1100px}
+.vit .vt-who{display:flex;align-items:center;gap:4px;margin-bottom:26px;font-size:28px}
+.vit .vt-who small{margin-left:10px;color:rgba(255,245,248,.6);font-size:20px}
+.vit .vt-wr .j-saytx{position:relative;font-size:72px;min-height:1.45em;width:100%}
+.vit .vt-chat{display:flex;flex-direction:column;gap:22px;width:760px}
+.vit .vt-msg{display:flex;align-items:flex-end}
+.vit .vt-msg .j-pav{width:64px;height:64px}
+.vit .vt-msg p{margin:0;padding:12px 22px 14px;border-radius:22px 22px 22px 6px;background:rgba(255,255,255,.1);font:600 28px/1.3 Rubik,sans-serif;max-width:600px}
+.vit .vt-msg p b{display:block;font-size:17px;color:#1fd1c1}
+.vit .vt-msg.me p b{color:var(--vc2)}
+.vit .vt-fo{display:flex;align-items:center;justify-content:center}
+.vit .vt-hz{width:640px;transform:scale(1.65);transform-origin:50% 50%}
+body.vit-on #toast,body.vit-on .toast,body.vit-on .unl,body.vit-on .lite-note{display:none!important}
+.vit .vt-gm{display:flex;flex-direction:column;align-items:center;gap:26px;width:1040px;padding:22px;border-radius:26px;background:rgba(26,11,36,.75);box-shadow:inset 0 0 0 2px rgba(255,255,255,.06)}
+.vit .vt-tms{display:flex;justify-content:space-between;width:100%}
+.vit .vt-tm{display:flex;align-items:center;gap:14px;min-width:330px;padding:10px 18px;border-radius:18px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 3px var(--tc)}
+.vit .vt-tm.t1{flex-direction:row-reverse}
+.vit .vt-tm b{font:900 24px/1 Rubik,sans-serif;color:var(--tc)}
+.vit .vt-pt{display:block;margin-left:auto;font:900 50px/1 Rubik,sans-serif;font-style:normal;color:#fff;text-shadow:0 0 12px var(--tc)}
+.vit .vt-tm.t1 .vt-pt{margin-left:0;margin-right:auto}
+.vit .vt-bd{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,64px);gap:12px 18px;width:100%}
+.vit .vt-tile{position:relative;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(180deg,#3a1650,#2a0f3c);box-shadow:inset 0 0 0 2px rgba(255,45,138,.35),0 3px 0 rgba(0,0,0,.45)}
+.vit .vt-tile i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#ff2d8a;color:#fff;font:900 22px/1 Rubik,sans-serif;font-style:normal}
+.vit .vt-tile.on{justify-content:flex-start;padding:0 14px;background:linear-gradient(180deg,#ff4f9e,#d81b72);box-shadow:inset 0 0 0 2px #ffd0e6,0 3px 0 rgba(0,0,0,.45)}
+.vit .vt-tile.on i{width:34px;height:34px;font-size:18px;background:rgba(0,0,0,.25)}
+.vit .vt-tile.on b{flex:1;margin-left:14px;font:900 28px/1 Rubik,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.vit .vt-tile.on em{display:flex;align-items:center;justify-content:center;min-width:56px;height:44px;border-radius:9px;background:linear-gradient(180deg,#ffd36a,#ffb627);color:#3a2200;font:900 26px/1 Rubik,sans-serif;font-style:normal}
+.vit .vt-end{display:flex;align-items:center;gap:56px}
+.vit .vt-end em.j-ptit{display:block;margin:10px 0 0;font-size:34px}
+.vit .vt-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;margin:24px 0 0;padding:0;list-style:none;font:800 21px/1.2 Rubik,sans-serif}
+.vit .vt-list small{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--vc)}
+
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
   background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 26%,transparent 80%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#24813f 0 34px,#2b9049 34px 68px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
@@ -3756,35 +3836,34 @@ function wrAtmIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));
   const me={a:AN,t:TM,r:fin};box.__atm=me;W(TEND+200,fin);
   return end+60+Math.round(n*sh)+340}
 /* LETRAS «Papupistan» (v91; antes «Letras glitch», mismo id 'glitch' para que nadie pierda nada). Es el poder del set del
-   mismo nombre. v2 (dic 2026, lo pidió el dueño: «más fotogramas, muy fluido», como la entrada y el robo):
-   1) se ACTIVA: pulso verde, rayita que barre, corchetes de mira y el tinte de «tiempo lento».
-   2) EL ARRANQUE: cada letra llega en vertical (una de arriba, la siguiente de abajo, para que su columna de ecos no se
-      encime con las de al lado): primero salen 5 ecos de luz (solo su contorno, del aguamarina al amarillo) que dibujan su
-      camino con una rayita de luz: los ecos llegan primero.
-   3) la letra los SIGUE en cámara lenta (estirada y enderezándose); cada eco que alcanza brilla y se apaga, y ella suelta
-      los suyos cada vez que avanza casi media letra (fotogramas separados que se leen), que se quedan donde pasó, cambian
-      de color y se desvanecen.
-   4) se clava con un chispazo; cuando llega la última el tiempo REGRESA de golpe: los ecos que quedan se recogen hacia su
-      letra, onda lima y un jalón de color.
-   Los ecos se dibujan en un lienzo (.ppx, encima de las fichas y debajo de las letras) con «sellos» de cada letra ya pintados
-   en 8 colores: así salen cientos de fotogramas sin trabarse. Se quita solo. Inspirado en el «poder de cámara lenta con
-   ecos» de las historias cyberpunk, con diseño propio (sin nombres ni logos de nadie). */
+   mismo nombre. v4 (dic 2026, idea del dueño: «el recorrido del poder es fijo y sus ecos imitan el movimiento del original»):
+   «El recorrido que se repite». 1) se ACTIVA: pulso verde, rayita que barre, corchetes y tinte de «tiempo lento»; una rayita de
+   luz marca el camino. 2) la PALABRA COMPLETA entra de izquierda a derecha, despacio, por un camino fijo en S (sale de abajo,
+   cruza, pasa por arriba y se clava). 3) atrás vienen 8 ECOS de la palabra (solo su contorno de luz, del amarillo al
+   aguamarina), cada uno 70 ms más atrasado, haciendo EXACTAMENTE el mismo recorrido. 4) la palabra se clava y los ecos van
+   llegando uno por uno a su lugar y se funden en ella (cada uno da un destellito y la palabra brilla más). 5) el tiempo
+   REGRESA de golpe: onda lima y un jalón de color. Los ecos van en un lienzo (.ppx) con «sellos» de cada letra ya pintados en 8
+   colores (así salen fluidos aunque sean muchos). Inspirado en el «poder de cámara lenta con ecos» de las historias cyberpunk,
+   con diseño propio (sin nombres ni logos de nadie). */
 function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
   const old=box.__ppu;if(old){old.a.forEach(a=>{try{a.cancel()}catch(e){}});old.t.forEach(clearTimeout);old.r()}
   [].slice.call(box.querySelectorAll('.ppx')).forEach(e=>e.remove());
-  const fx=v=>+(+v).toFixed(3),R=(a,b)=>a+Math.random()*(b-a),AN=[],TM=[],ps=cs.map(el=>[el.style.position,el.style.zIndex]);
+  const fx=v=>+(+v).toFixed(3),AN=[],TM=[],ps=cs.map(el=>[el.style.position,el.style.zIndex]);
   const A=(el,kf,o)=>{try{const a=el.animate(kf,o);AN.push(a);return a}catch(e){return null}},W=(t,f)=>TM.push(setTimeout(f,t));
   if(getComputedStyle(box).position==='static')box.style.position='relative';
   const cs0=getComputedStyle(cs[0]),fs=parseFloat(cs0.fontSize)||16,bw=box.clientWidth||box.offsetWidth,bh=box.clientHeight||box.offsetHeight;
   const bR=box.getBoundingClientRect(),sc=box.offsetWidth?bR.width/box.offsetWidth||1:1;
   const pos=el=>{let x=0,y=0,e=el;while(e&&e!==box){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}if(e===box)return [x,y,el.offsetWidth,el.offsetHeight];
     const r=el.getBoundingClientRect();return [(r.left-bR.left)/sc,(r.top-bR.top)/sc,r.width/sc,r.height/sc]};
-  const TA=200,st=Math.min(34,n>1?560/(n-1):34),DA=150,D=900,NE=5,LIFE=480,LAND=TA+Math.round((n-1)*st)+DA+D,TB=LAND+60,END=TB+420;
+  const TA=200,RL=320,T0=TA+200,D=1150,NE=8,DL=70,ARR=T0+D,LAST=ARR+NE*DL,TB=LAST+60,END=TB+420;
   const EC=u=>`hsl(${Math.round(168-112*u)},100%,${Math.round(58+12*u)}%)`,NC=8;
+  /* el camino fijo de la palabra (lo que le falta para llegar a su lugar): de izquierda a derecha, en S, frenando al final */
+  const Dx=Math.max(fs*5,Math.min(bw*.8,fs*10)),AY=fs*1.05,ease=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),2.2);
+  const O=u=>{const e=ease(u);return[-Dx*(1-e),AY*(1-e)*Math.cos(Math.PI*1.5*e)]},SK=u=>-.2*(1-ease(u));
   const ov=document.createElement('span');ov.className='ppx';ov.style.cssText=`position:absolute;left:0;top:0;width:${bw}px;height:${bh}px;pointer-events:none;z-index:1;overflow:visible`;
   box.insertBefore(ov,box.firstChild);
   const mk=(html,css)=>{const e=document.createElement('span');e.style.cssText='position:absolute;display:block;'+css;e.innerHTML=html||'';ov.appendChild(e);return e};
-  /* 1) se activa: destello verde, rayita que barre la caja y el tinte de «tiempo lento» que se queda */
+  /* 1) se activa */
   const tint=mk('',`left:-6px;top:-6px;right:-6px;bottom:-6px;border-radius:10px;background:radial-gradient(ellipse at 50% 50%,rgba(61,255,138,.05),rgba(61,255,138,.22));box-shadow:inset 0 0 0 2px rgba(61,255,138,.55),0 0 18px rgba(61,255,138,.35);opacity:0`);
   A(tint,[{opacity:0},{opacity:1,offset:fx(TA*.6/TB)},{opacity:.75,offset:fx((TB-60)/TB)},{opacity:1,offset:fx((TB-20)/TB)},{opacity:0}],{duration:TB+260,fill:'both'});
   const scan=mk('',`left:0;top:-10%;width:${fx(fs*.18)}px;height:120%;background:linear-gradient(90deg,rgba(61,255,138,0),#eafff2 45%,#3dff8a 60%,rgba(61,255,138,0));box-shadow:0 0 14px #3dff8a;opacity:0`);
@@ -3792,61 +3871,48 @@ function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'))
   const ring=(t,c)=>{const z=Math.max(bw,bh)*1.3,e=mk('',`left:${fx(bw/2-z/2)}px;top:${fx(bh/2-z/2)}px;width:${fx(z)}px;height:${fx(z)}px;border-radius:50%;border:2px solid ${c};box-shadow:0 0 12px ${c};opacity:0`);
     A(e,[{transform:'scale(.05)',opacity:0},{transform:'scale(.1)',opacity:1,offset:.08},{transform:'scale(1)',opacity:0}],{duration:520,delay:t,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'})};
   ring(0,'#3dff8a');ring(TB,'#a8ff3e');
-  /* corchetes de mira en las esquinas mientras dura */
   [[0,0,'border-left','border-top'],[1,0,'border-right','border-top'],[0,1,'border-left','border-bottom'],[1,1,'border-right','border-bottom']].forEach(([x,y,b1,b2])=>{const z=Math.max(8,Math.min(18,bh*.35)),e=mk('',`${x?'right':'left'}:-4px;${y?'bottom':'top'}:-4px;width:${z}px;height:${z}px;${b1}:2px solid #3dff8a;${b2}:2px solid #3dff8a;opacity:0`);
     A(e,[{opacity:0,transform:`translate(${x?8:-8}px,${y?8:-8}px)`},{opacity:1,transform:'translate(0,0)',offset:fx(TA/TB)},{opacity:1,transform:'translate(0,0)',offset:.97},{opacity:0,transform:`translate(${x?-3:3}px,${y?-3:3}px)`}],{duration:TB,easing:'ease-out',fill:'both'})});
-  /* 2) y 3) el camino de cada letra (u = tiempo de 0 a 1; frena al llegar) y su animación en cámara lenta */
-  const ease=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),2.2),tu=s=>String(cs0.textTransform)==='uppercase'?s.toUpperCase():s;
-  /* v2.1: cada letra llega en vertical (una de arriba, la siguiente de abajo): así su columna de ecos no se enciman con las
-     letras de al lado y cada fotograma se lee */
-  const Ls=cs.map(()=>fs*R(2.4,2.7)),Lmx=Math.max.apply(null,Ls);
-  const L1=cs.map((el,i)=>{const q=pos(el),sg=i%2?1:-1,L=Ls[i]*sg,dl=TA+Math.round(i*st),tw0=dl+DA,ch=tu((el.textContent||'').trim());
-    const P=u=>{const e=ease(u);return[0,L*(1-e)]};
-    el.style.position='relative';el.style.zIndex='2';
-    const K=[];for(let k=0;k<=16;k++){const u=k/16,p=P(u);K.push({offset:k?fx(.02+.98*u):0,opacity:k?1:0,transform:`translate(${fx(p[0])}px,${fx(p[1])}px) scaleY(${fx(1+.22*(1-u))}) scaleX(${fx(1-.08*(1-u))})`,
-      filter:`brightness(${fx(1+1.1*(1-u))})`,textShadow:`0 0 ${fx(.16*(1-u)+.02)}em #3dff8a,0 ${fx(-.07*sg*(1-u))}em 0 rgba(33,255,207,${fx(.6*(1-u))})`})}
-    A(el,K,{duration:D,delay:tw0,easing:'linear',fill:'backwards'});
-    /* al clavarse: chispazo blanco-verde */
-    A(el,[{filter:'brightness(1)'},{filter:'brightness(2.7)',textShadow:'0 0 6px #fff,0 0 16px #3dff8a',offset:.3},{filter:'brightness(1)'}],{duration:260,delay:tw0+D});
-    if(snd)W(tw0+D,snd);
-    /* los ecos que suelta: uno cada vez que avanza SP (así quedan separados, como fotogramas), cada uno con su color */
-    const SP=Math.max(fs*.34,q[3]*.46),TE=[];let lx=L;for(let te=8;te<D;te+=8){const xx=P(te/D)[1];if(Math.abs(xx-lx)>=SP){TE.push(te);lx=xx}}
-    /* los del arranque: parejos en distancia; uI = cuándo los alcanza la letra */
-    const DU=[];for(let k=1;k<=NE;k++){const v=k/(NE+1);DU.push([v,1-Math.pow(1-v,1/2.2)])}
-    return{cx:q[0]+q[2]/2,cy:q[1]+q[3]/2,ch,dl,tw0,P,TE,DU}});
-  /* el lienzo de los ecos: cubre la caja y lo que queda a su izquierda (de donde llegan las letras) */
-  const PL=Math.ceil(fs),PR=Math.ceil(fs),PT=Math.ceil(Lmx+fs*1.2),cw=bw+PL+PR,chh=bh+PT*2,dpr=Math.min(3,Math.max(1,(window.devicePixelRatio||1)*sc));
+  /* 2) la palabra completa hace el recorrido en cámara lenta (todas las letras juntas) */
+  const tu=s=>String(cs0.textTransform)==='uppercase'?s.toUpperCase():s;
+  const K=[];for(let k=0;k<=24;k++){const u=k/24,p=O(u),sk=SK(u);K.push({offset:k?fx(.03+.97*u):0,opacity:k?1:0,transform:`translate(${fx(p[0])}px,${fx(p[1])}px) skewX(${fx(sk*57.3)}deg) scaleX(${fx(1-sk*.6)})`,
+    filter:`brightness(${fx(1+.9*(1-u))})`,textShadow:`0 0 ${fx(.14*(1-u)+.02)}em #3dff8a`})}
+  const L1=cs.map(el=>{const q=pos(el);el.style.position='relative';el.style.zIndex='2';
+    A(el,K,{duration:D,delay:T0,easing:'linear',fill:'backwards'});
+    /* se clava y, mientras se le juntan los ecos, brilla cada vez más; al regresar el tiempo se apaga el brillo */
+    A(el,[{filter:'brightness(1)',textShadow:'0 0 0 rgba(61,255,138,0)'},{filter:'brightness(2.2)',textShadow:'0 0 6px #fff,0 0 14px #3dff8a',offset:.06},{filter:'brightness(1.2)',textShadow:'0 0 .12em #3dff8a',offset:.2},
+      {filter:'brightness(1.5)',textShadow:'0 0 .3em #a8ff3e,0 0 .06em #fff',offset:.92},{filter:'brightness(1)',textShadow:'0 0 0 rgba(61,255,138,0)'}],{duration:TB-ARR+120,delay:ARR,easing:'linear'});
+    return{cx:q[0]+q[2]/2,cy:q[1]+q[3]/2,ch:tu((el.textContent||'').trim())}});
+  if(snd)W(ARR,snd);
+  /* el lienzo de los ecos: cubre la caja, lo de su izquierda (de donde llega) y arriba/abajo (la S) */
+  const PL=Math.ceil(Dx+fs*1.6),PR=Math.ceil(fs),PT=Math.ceil(AY+fs*1.3),cw=bw+PL+PR,chh=bh+PT*2,dpr=Math.min(3,Math.max(1,(window.devicePixelRatio||1)*sc));
   let cv=null,x=null;try{cv=document.createElement('canvas');cv.width=Math.ceil(cw*dpr);cv.height=Math.ceil(chh*dpr);x=cv.getContext('2d')}catch(e){x=null}
   let raf=0,dead=false;
   if(x){cv.style.cssText=`position:absolute;left:${-PL}px;top:${-PT}px;width:${cw}px;height:${chh}px;pointer-events:none`;ov.appendChild(cv);
     const font=`${cs0.fontStyle||'normal'} ${cs0.fontWeight||'700'} ${fs}px ${cs0.fontFamily}`;
-    /* sellos: cada letra pintada una vez por color (contorno de luz, brillo suave y un relleno muy tenue) */
+    /* sellos: cada letra pintada una vez por color (contorno de luz, brillo angosto y un relleno muy tenue) */
     const SP={},sw=Math.ceil(fs*1.9),shh=Math.ceil(fs*1.7);
     const stamp=(c,ci)=>{const key=c+'|'+ci;if(SP[key])return SP[key];const s=document.createElement('canvas');s.width=Math.ceil(sw*dpr);s.height=Math.ceil(shh*dpr);
       const z=s.getContext('2d');z.scale(dpr,dpr);z.font=font;z.textAlign='center';z.textBaseline='middle';z.lineJoin='round';const col=EC(ci/(NC-1)),mx=sw/2,my=shh/2+fs*.04;
       z.globalAlpha=.2;z.strokeStyle=col;z.lineWidth=fs*.13;z.strokeText(c,mx,my);z.globalAlpha=.12;z.fillStyle=col;z.fillText(c,mx,my);
       z.globalAlpha=1;z.lineWidth=Math.max(1.2,fs*.06);z.strokeText(c,mx,my);return SP[key]=s};
-    const ci=u=>Math.max(0,Math.min(NC-1,Math.round(u*(NC-1)))),tri=v=>{const f=v%2;return f<1?f:2-f};
-    const put=(c,k,px,py,a,sk)=>{if(a<=.01||!c)return;const s=stamp(c,k);x.globalAlpha=Math.min(1,a);x.setTransform(dpr,0,0,dpr,(px+PL)*dpr,(py+PT)*dpr);if(sk)x.scale(1+sk*.4,1-sk);x.drawImage(s,-sw/2,-shh/2,sw,shh)};
-    const t0=performance.now();
+    const put=(c,k,px,py,a,sk)=>{if(a<=.01||!c)return;const s=stamp(c,k);x.globalAlpha=Math.min(1,a);x.setTransform(dpr,0,0,dpr,(px+PL)*dpr,(py+PT)*dpr);if(sk)x.transform(1,0,sk,1,0,0);x.drawImage(s,-sw/2,-shh/2,sw,shh)};
+    /* el centro de la palabra, para la rayita del camino */
+    const wx=(L1[0].cx+L1[n-1].cx)/2,wy=L1.reduce((a,l)=>a+l.cy,0)/n,t0=performance.now();
     const fr=()=>{if(dead)return;const t=performance.now()-t0;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);
-      /* al regresar el tiempo, los ecos que quedan se recogen hacia su letra */
-      const bk=t>TB?Math.min(1,(t-TB)/230):0,cl=(1-bk)*(1-bk);
-      L1.forEach(l=>{if(t<l.dl)return;
-        /* la rayita de luz del arranque */
-        const ra=t<l.tw0?1:Math.max(0,1-(t-l.tw0)/500);if(ra>0){const v=Math.min(1,(t-l.dl)/DA),p0=l.P(0),p1=l.P(v);x.setTransform(dpr,0,0,dpr,PL*dpr,PT*dpr);x.lineCap='round';
-          [[fs*.28,.12],[fs*.1,.35],[Math.max(1,fs*.035),.85]].forEach(([lw,al],j)=>{x.globalAlpha=al*ra;x.lineWidth=lw;x.strokeStyle=j===2?'#efffd8':'#3dff8a';x.beginPath();x.moveTo(l.cx+p0[0],l.cy+p0[1]);x.lineTo(l.cx+p1[0],l.cy+p1[1]);x.stroke()})}
-        /* los ecos del arranque: llegan primero, esperan y la letra los alcanza */
-        l.DU.forEach(([v,u],k)=>{const tA=l.dl+DA*v,tP=l.tw0+D*u;if(t<tA)return;let a;
-          if(t<tA+40)a=.9*(t-tA)/40;else if(t<tP-30)a=.62+.1*Math.sin((t-tA)/45+k);else if(t<tP+20)a=1;else if(t<tP+150)a=1-(t-tP-20)/130;else return;
-          const p=l.P(u);put(l.ch,ci(v),l.cx+p[0]*cl,l.cy+p[1]*cl,a*(1-bk),-.2*(1-u)*cl)});
-        /* los ecos que va soltando la letra: uno cada TR ms, se quedan donde pasó y cambian de color */
-        for(let j=0;j<l.TE.length;j++){const te=l.TE[j],ta=l.tw0+te;if(ta>t)break;const age=t-ta;if(age>LIFE)continue;const u=te/D,p=l.P(u),a=.9*Math.pow(1-age/LIFE,1.3);
-          put(l.ch,ci(tri(ta/520)),l.cx+p[0]*cl,l.cy+p[1]*cl,a*(1-bk),-.23*(1-u)*cl)}});
+      /* la rayita de luz que marca el camino fijo (sale antes que la palabra y se apaga cuando llega) */
+      if(t>TA&&t<ARR+300){const v=Math.min(1,(t-TA)/RL),al=t<ARR?1:1-(t-ARR)/300;x.setTransform(dpr,0,0,dpr,PL*dpr,PT*dpr);x.lineCap='round';x.lineJoin='round';
+        [[fs*.3,.1,'#3dff8a'],[fs*.1,.3,'#a8ff3e'],[Math.max(1,fs*.035),.75,'#efffd8']].forEach(([lw,a2,c])=>{x.globalAlpha=a2*al;x.lineWidth=lw;x.strokeStyle=c;x.beginPath();
+          for(let k=0;k<=40;k++){const p=O(v*k/40);k?x.lineTo(wx+p[0],wy+p[1]):x.moveTo(wx+p[0],wy+p[1])}x.stroke()})}
+      /* los ecos: el 1 va 70 ms atrás de la palabra, el 8 a 560 ms; todos por el mismo camino. Del más viejo al más nuevo */
+      for(let k=NE;k>=1;k--){const tk=t-T0-k*DL;if(tk<0)continue;const u=tk/D;let a=(.92-.07*k)*Math.min(1,tk/80),uu=u;
+        if(u>=1){const g=tk-D;if(g>150)continue;uu=1;a=g<40?1:1-(g-40)/110}
+        const p=O(uu),sk=SK(uu),c=Math.round((1-(k-1)/(NE-1))*(NC-1));
+        L1.forEach(l=>put(l.ch,c,l.cx+p[0],l.cy+p[1],a,sk))}
       x.globalAlpha=1;
       if(t<END)raf=requestAnimationFrame(fr);else{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height)}};
     raf=requestAnimationFrame(fr)}
-  /* 4) el tiempo regresa: jalón de color en toda la palabra */
+  /* 5) el tiempo regresa: jalón de color en toda la palabra */
   cs.forEach(el=>A(el,[{textShadow:'0 0 0 rgba(0,0,0,0)'},{textShadow:'-.12em 0 0 rgba(61,255,138,.9),.08em 0 0 rgba(255,43,214,.7)',offset:.25},{textShadow:'.06em 0 0 rgba(61,255,138,.6),-.04em 0 0 rgba(255,43,214,.4)',offset:.6},{textShadow:'0 0 0 rgba(0,0,0,0)'}],{duration:300,delay:TB}));
   const fin=()=>{dead=true;cancelAnimationFrame(raf);ov.remove();cs.forEach((el,i)=>{el.style.position=ps[i][0];el.style.zIndex=ps[i][1]});if(box.__ppu===me)box.__ppu=null};
   const me={a:AN,t:TM,r:fin};box.__ppu=me;W(END+150,fin);
@@ -4418,7 +4484,7 @@ const PWM=[{k:'st',e:'💰',n:'Robo grande',d:'Sale cuando tú haces un robo gra
 const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'Las fichas robadas se ponen al rojo vivo, se derriten y gotean; los puntos vuelan con fuego a tu marcador y la pantalla tiembla'},
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
-  {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta, todo se pone verde y las fichas robadas viajan a tu marcador dejando sus ecos; luego el tiempo regresa de golpe'},
+  {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta, todo se pone verde y las fichas robadas proyectan sus fotogramas hacia tu marcador; luego el tiempo regresa de golpe'},
   {id:'capri_mv',m:'mv',fx:'capri',r:5,e:'🔴',n:'Pulso EMP',d:'Tu tarjeta junta un campo rojo, suelta rayos a toda la pantalla y revienta un pulso que la apaga un instante; luego todo reinicia y tú te quedas brillando'}];
 const PWMM={},PWRM={};PWM.forEach(x=>PWMM[x.k]=x);PWR.forEach(x=>PWRM[x.id]=x);
 /* lo que trae puesto, revisado (solo poderes que existen y en su casilla) */
@@ -7257,7 +7323,7 @@ FXP.arcoiris=(()=>{const RB=['#ff3b5c','#ff9a2e','#ffe14d','#3ee07a','#2fb6ff','
    mueve deja ECOS (copias que se quedan donde pasó, del turquesa al lima, y se apagan) y al final el tiempo REGRESA de golpe
    (aro lima y un jalón de color). Sin sonidos todavía (se escogen después, como los de Lava). */
 FXP.papu=(()=>{
-  const GM=()=>[$('#game'),$('#bgstage')].filter(Boolean),PC=['#21ffcf','#2dffa8','#3dff8a','#7dff4a','#c6ff4e','#efff7a'],ez=u=>u<.5?2*u*u:1-2*(1-u)*(1-u);
+  const GM0=()=>[$('#game'),$('#bgstage')].filter(Boolean),PC=['#21ffcf','#2dffa8','#3dff8a','#7dff4a','#c6ff4e','#efff7a'],ez=u=>u<.5?2*u*u:1-2*(1-u)*(1-u);
   const E8=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const GF='saturate(.3) brightness(.85) sepia(.3) hue-rotate(65deg)';
   /* el aro que se abre desde un punto */
@@ -7295,10 +7361,12 @@ FXP.papu=(()=>{
      la ficha (solo su contorno de luz, del aguamarina al amarillo, cada vez un poco más chica): la fila de fotogramas une la
      ficha con el marcador, como su pasado. 3) los fotogramas se apagan solos del más viejo al más nuevo (de la ficha hacia el
      marcador); el marcador brilla cuando le llega el frente. 4) el tiempo regresa de golpe y salen los puntos con su estela. */
-  function st(o){return new Promise(res=>{const t=o.t===1?1:0,bd=$('#board'),sc=$('#ts'+t)||$('#tm'+t);
-    const tiles=R&&bd?R.rev.slice(0,R.n).map((v,i)=>v?tile(i):null).filter(e=>e&&e.offsetWidth>0).slice(0,6):[];
+  /* o.bd/o.sc/o.tiles/o.gm: para la vitrina del set (j_vit.js), que trae su propio tablerito; o.vit: sin los puntos que vuelan
+     ni el letrero del juego; o.onBack: se llama cuando el tiempo regresa */
+  function st(o){return new Promise(res=>{const t=o.t===1?1:0,bd=o.bd||$('#board'),sc=o.sc||$('#ts'+t)||$('#tm'+t),GM=()=>o.gm||GM0();
+    const tiles=o.tiles?o.tiles.slice(0,6):R&&bd?R.rev.slice(0,R.n).map((v,i)=>v?tile(i):null).filter(e=>e&&e.offsetWidth>0).slice(0,6):[];
     if(o.lite||!bd||!sc){const F=fxLay('pw-papu'),v=kP(F,'width:100%;height:100%;background:radial-gradient(circle at 50% 50%,rgba(61,255,138,.08),rgba(4,40,22,.45) 75%)');
-      kA(v,[{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1600});fxHoldCinta(0,'fx-papu');
+      kA(v,[{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1600});if(!o.vit)fxHoldCinta(0,'fx-papu');if(o.onBack)setTimeout(o.onBack,1100);
       tiles.forEach(e=>kA(e,[{filter:'none'},{filter:'sepia(1) saturate(4) hue-rotate(70deg) brightness(1.2)',offset:.25},{filter:'sepia(1) saturate(4) hue-rotate(70deg) brightness(1.2)',offset:.6},{filter:'none'}],{duration:1600,fill:'none'}));
       setTimeout(()=>{fxDone(F);res()},1700);return}
     const T0=420,GAP=150,n=tiles.length,TB=T0+Math.max(0,n-1)*GAP+760+620,END=TB+700;
@@ -7312,7 +7380,11 @@ FXP.papu=(()=>{
     /* la copia lleva su estilo calculado ya puesto (fuera de #board pierde sus reglas: las palabras se juntaban) */
     const inl=(a,b)=>{const cs=getComputedStyle(a);let t='';for(let i=0;i<cs.length;i++){const p=cs[i];if(/^(transition|animation)/.test(p))continue;t+=p+':'+cs.getPropertyValue(p)+';'}
       b.style.cssText=t+'transition:none;animation:none';for(let i=0;i<a.children.length&&i<b.children.length;i++)inl(a.children[i],b.children[i])};
-    const twin=(el,r,base)=>{let c;if(base)c=base.cloneNode(true);else{c=el.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(z=>z.removeAttribute('id'));inl(el,c)}
+    /* si la ficha se ve más grande o más chica que su tamaño de verdad (la vitrina con zoom, una pantalla escalada), la copia va
+       en una cajita de su tamaño en pantalla y adentro escalada, para que sus letras no se descuadren */
+    const twin=(el,r,base)=>{let c;if(base)c=base.cloneNode(true);else{c=el.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(z=>z.removeAttribute('id'));inl(el,c);
+        const w0=el.offsetWidth||r.width,k=w0?r.width/w0:1;if(Math.abs(k-1)>.01){const h0=el.offsetHeight||r.height,wr=document.createElement('div');
+          c.style.position='absolute';c.style.left='0';c.style.top='0';c.style.width=w0+'px';c.style.height=h0+'px';c.style.margin='0';c.style.transformOrigin='0 0';c.style.transform=`scale(${k.toFixed(4)})`;wr.appendChild(c);c=wr}}
       c.style.position='absolute';c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';c.style.height=r.height+'px';c.style.margin='0';c.style.transformOrigin='50% 50%';c.style.pointerEvents='none';c.style.filter='';c.style.boxShadow='';c.style.opacity='';
       F.appendChild(c);return c};
     const E=kFx(F),t00=kNow(),PD=760,FL=1050;
@@ -7347,10 +7419,11 @@ FXP.papu=(()=>{
     Tm0(TB,()=>{ring(F,bc[0],bc[1],'#a8ff3e',0,600);const fl=kP(F,'width:100%;height:100%;background:rgba(214,255,226,.35)');kA(fl,[{opacity:0},{opacity:1,offset:.15},{opacity:0}],{duration:420});
       GM().forEach(g=>kA(g,[{transform:'translateX(0)'},{transform:'translateX(-8px)',offset:.2},{transform:'translateX(6px)',offset:.45},{transform:'translateX(-2px)',offset:.7},{transform:'translateX(0)'}],{duration:320,fill:'none'}))});
     /* los puntos: salen cuando el tiempo regresó, con su estela de ecos de colores */
-    fxHoldFly(TB-200,el=>{if(!el)return;el.classList.add('fx-papu');let n2=0;const iv=setInterval(()=>{if(!el.isConnected||n2++>22||!F.isConnected){clearInterval(iv);return}
+    if(o.onBack)Tm0(TB,o.onBack);
+    if(!o.vit)fxHoldFly(TB-200,el=>{if(!el)return;el.classList.add('fx-papu');let n2=0;const iv=setInterval(()=>{if(!el.isConnected||n2++>22||!F.isConnected){clearInterval(iv);return}
       const r=el.getBoundingClientRect(),c=EC((n2%10)/10),e=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:999px;border:2px solid ${c};box-shadow:0 0 12px ${c};opacity:0`);
       kA(e,[{opacity:.8},{opacity:0}],{duration:460})},35)});
-    fxHoldCinta(TB,'fx-papu',ribEcho);
+    if(!o.vit)fxHoldCinta(TB,'fx-papu',ribEcho);
     setTimeout(()=>{fxDone(F);res()},END+300)})}
 
   /* ===== ENTRADA «Modo Papupistan» (mítica, ~3 s; v2 dic 2026: con muchos más fotogramas, como el poder de verdad)
@@ -7543,6 +7616,137 @@ FXP.capri=(()=>{
   return{ce:'ce_capri',entMs:2900,ent,mv}})();
 Object.keys(FXP).forEach(k=>{const P=FXP[k];if(!P||!P.ent||!P.ce||!window.ENT||!ENT.X)return;const f=(F,el,ms,o,lite)=>P.ent(F,el,ms,o||{},lite);f.ms=P.entMs||3600;ENT.X[P.ce.replace(/^ce_/,'')]=f});
 window.__j.fxp=FXP;
+
+/* ===================== VITRINA DEL SET (dic 2026, lo pidió el dueño) =====================
+   Un escenario oscuro, aparte del tablero, donde cada pieza de un set tiene su momento corto: entrada, aura en grande,
+   letras, título, burbuja, fondo, caballo y poderes, cada una con su nombre y qué hace, ~40 s. Las mejores partes se
+   repiten en cámara lenta y con zoom. Se abre con VIT.play('papu') (o juego.html?vit=papu, así se graban los videos);
+   VIT.close() la quita. Escenario de 1280×720 escalado a la pantalla (como el final, #shw).
+   La cámara lenta (TS) frena de verdad todo lo de la página mientras dura: el reloj (performance.now), las esperas
+   (setTimeout/setInterval), los cuadros (requestAnimationFrame) y las animaciones (las de CSS y las de animate()); así los
+   efectos de los sets (j_fxp.js), que mezclan las tres cosas, se ven igualitos pero lentos. Solo se instala mientras la
+   vitrina está abierta. En modo ligero no hay cámara lenta y los efectos salen en su versión sencilla. */
+const VIT=(()=>{
+  const PL={n:'Beto',av:'ajolote'},PALS=[{n:'Ana',av:'jaguar'},{n:'Caro',av:'tortuga'}];
+  /* cada set: colores del escenario y lo que dice cada pieza (corto: qué hace) */
+  const SETS={
+    papu:{n:'Papupistan',e:'🟢',c:'#3dff8a',c2:'#a8ff3e',bg:'#03140c',bg2:'#0b3a24',
+      steps:[
+        {k:'ce',id:'ce_papu',d:'Todo va en cámara lenta: tu fila llega corriendo y deja sus ecos',slow:.5},
+        {k:'au',id:'au_papu',d:'Un aro de neón que de repente da un tirón y deja ecos de colores'},
+        {k:'wr',id:'glitch',d:'La palabra hace su recorrido y sus ecos lo repiten detrás',words:['Tortuga','Mi abuelita'],slow:.45},
+        {k:'ti',id:'ti_papu',d:'Tu título en letras de neón verde que parpadean'},
+        {k:'bu',id:'bu_papu',d:'Tus mensajes en una pantalla verde que se descompone',msg:['¡Ese robo estuvo épico!','Ya ni nos vieron venir']},
+        {k:'fo',id:'fo_papu',d:'Tu animalito en una ciudad de noche bajo la lluvia'},
+        {k:'hz',id:'papu',d:'En la carrera deja 8 ecos de colores, como en cámara lenta'},
+        {k:'pw',id:'papu_st',d:'Robo grande: las fichas robadas proyectan sus fotogramas hacia tu marcador',slow:.42}]}
+  };
+  const $v=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const LITE=()=>{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
+  const CAT={ce:'Entrada',au:'Aura',wr:'Letras',ti:'Título',bu:'Burbuja',fo:'Fondo',hz:'Caballo',pw:'Poder'};
+  const pieceName=st=>{if(st.n)return st.n;if(st.k==='pw'){const p=typeof PWRM!=='undefined'&&PWRM[st.id];return p?p.n:st.id}
+    const x=typeof SHOPM!=='undefined'&&SHOPM[st.k+':'+st.id];return x?String(x.n).replace(/^(Entrada|Aura|Burbuja|Fondo|Letras)[:]?\s*/,'').replace(/^«|»$/g,''):st.id};
+
+  /* ===== cámara lenta de toda la página ===== */
+  const TS=(()=>{let on=false,rate=1,b0=0,v0=0,nid=1,raf=0;const T=new Map(),pn=performance.now.bind(performance),st0=window.setTimeout,ct0=window.clearTimeout,si0=window.setInterval,ci0=window.clearInterval,rf0=window.requestAnimationFrame,an0=Element.prototype.animate;
+    const vn=()=>v0+(pn()-b0)*rate;
+    const arm=x=>{ct0.call(window,x.r);x.r=st0.call(window,()=>{if(!T.has(x.id))return;if(x.iv){x.at+=x.iv;arm(x)}else T.delete(x.id);try{x.fn.apply(window,x.a)}catch(e){setTimeout(()=>{throw e})}},Math.max(0,(x.at-vn())/rate))};
+    const add=(fn,ms,a,iv)=>{if(typeof fn!=='function')return(iv?si0:st0).call(window,fn,ms);const x={id:1e7+nid++,fn,a,at:vn()+(+ms||0),iv:iv?Math.max(4,+ms||0):0,r:0};T.set(x.id,x);arm(x);return x.id};
+    const clr=(id,nat)=>{const x=T.get(id);if(x){ct0.call(window,x.r);T.delete(id)}else nat.call(window,id)};
+    const anims=()=>{try{return document.getAnimations()}catch(e){return[]}};
+    const fix=a=>{try{if(a.__vr==null)a.__vr=a.playbackRate;const w=a.__vr*rate;if(a.playbackRate!==w)a.playbackRate=w}catch(e){}};
+    const loop=()=>{raf=0;if(!on||rate===1)return;anims().forEach(fix);raf=rf0.call(window,loop)};
+    function install(){if(on)return;on=true;rate=1;b0=pn();v0=b0;
+      performance.now=vn;window.setTimeout=(f,ms,...a)=>add(f,ms,a,0);window.setInterval=(f,ms,...a)=>add(f,ms,a,1);
+      window.clearTimeout=id=>clr(id,ct0);window.clearInterval=id=>clr(id,ci0);window.requestAnimationFrame=cb=>rf0.call(window,()=>cb(vn()));
+      Element.prototype.animate=function(k,o){const a=an0.call(this,k,o);try{a.__vr=a.playbackRate;if(rate!==1)a.playbackRate=a.__vr*rate}catch(e){}return a}}
+    function set(r){r=Math.max(.05,+r||1);if(!on||r===rate)return;v0=vn();b0=pn();rate=r;T.forEach(arm);anims().forEach(fix);if(rate!==1&&!raf)raf=rf0.call(window,loop)}
+    function uninstall(){if(!on)return;set(1);on=false;performance.now=pn;window.setTimeout=st0;window.setInterval=si0;window.clearTimeout=ct0;window.clearInterval=ci0;window.requestAnimationFrame=rf0;Element.prototype.animate=an0;
+      /* lo que quedó esperando sigue con el reloj normal */
+      T.forEach(x=>{ct0.call(window,x.r);const left=Math.max(0,x.at-vn());if(x.iv){x.r=0}else st0.call(window,()=>{try{x.fn.apply(window,x.a)}catch(e){}},left)});T.clear()}
+    return{install,set,uninstall,rate:()=>rate}})();
+
+  let V=null,RUNID=0;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  function fit(){if(!V)return;const k=Math.min(innerWidth/1280,innerHeight/720);V.stg.style.transform=`translate(${(innerWidth-1280*k)/2}px,${(innerHeight-720*k)/2}px) scale(${k})`}
+  function build(S){close(true);const d=document.createElement('div');d.id='vit';d.className='vit';d.setAttribute('role','dialog');d.setAttribute('aria-label','Vitrina del set '+S.n);
+    d.style.setProperty('--vc',S.c);d.style.setProperty('--vc2',S.c2);d.style.setProperty('--vbg',S.bg);d.style.setProperty('--vbg2',S.bg2);
+    d.innerHTML=`<div class="vt-stg"><div class="vt-bg"></div><div class="vt-floor"></div>
+      <header class="vt-hd"><b>${E(S.e)}</b><span>Set «${E(S.n)}»</span></header><ol class="vt-dots">${S.steps.map(s=>`<li title="${E(CAT[s.k])}"></li>`).join('')}</ol>
+      <div class="vt-slow" hidden>⏱ CÁMARA LENTA</div>
+      <div class="vt-cam"><div class="vt-sc"></div></div>
+      <div class="vt-cap" hidden><b></b><span></span></div></div>
+      <button type="button" class="vt-x" aria-label="Cerrar la vitrina">✕</button>`;
+    document.body.appendChild(d);const stg=d.querySelector('.vt-stg');V={d,stg,S,cam:d.querySelector('.vt-cam'),sc:d.querySelector('.vt-sc'),cap:d.querySelector('.vt-cap'),slow:d.querySelector('.vt-slow')};
+    document.body.classList.add('vit-on');d.querySelector('.vt-x').addEventListener('click',()=>close());addEventListener('resize',fit);fit();if(!LITE())TS.install();return V}
+  function close(quiet){RUNID++;if(!V)return;try{if(typeof fxStop==='function')fxStop()}catch(e){}try{ENT.stop()}catch(e){}TS.uninstall();removeEventListener('resize',fit);V.d.remove();document.body.classList.remove('vit-on');V=null;if(!quiet)try{window.__vitClosed&&window.__vitClosed()}catch(e){}}
+  /* letrero de abajo: «Entrada · Modo Papupistan» y qué hace */
+  function cap(st){const c=V.cap;if(!st){c.hidden=true;return}c.querySelector('b').innerHTML=`${E(CAT[st.k]||'')} <i>·</i> ${E(pieceName(st))}`;c.querySelector('span').textContent=st.d||'';c.hidden=false;
+    c.animate([{opacity:0,transform:'translate(-50%,16px)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'})}
+  function dot(i){V.d.querySelectorAll('.vt-dots li').forEach((l,j)=>{l.classList.toggle('on',j===i);l.classList.toggle('done',j<i)})}
+  /* cambio de escena: lo de antes se va, lo nuevo entra con un empujoncito de cámara */
+  async function scene(html,cls){const sc=V.sc;if(sc.firstChild){const a=sc.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'});await wait(260)}
+    V.cam.style.transform='';V.cam.getAnimations&&V.cam.getAnimations().forEach(a=>a.cancel());sc.className='vt-sc '+(cls||'');sc.innerHTML=html;
+    sc.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'});return sc}
+  /* zoom a un elemento (para la repetición en cámara lenta): la cámara se queda quieta mientras pasa el efecto */
+  async function zoom(el,k,ms,cy){if(!el)return;const cr=V.cam.getBoundingClientRect(),r=el.getBoundingClientRect(),sk=cr.width/1280||1;
+    const ox=(r.left+r.width/2-cr.left)/sk,oy=(r.top+r.height/2-cr.top)/sk,to=`translate(${((640-ox)/k).toFixed(1)}px,${(((cy||270)-oy)/k).toFixed(1)}px)`;
+    V.cam.style.transformOrigin=`${ox}px ${oy}px`;const a=V.cam.animate([{transform:'none'},{transform:`scale(${k}) ${to}`}],{duration:ms||650,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});await wait((ms||650)+40)}
+  async function unzoom(){const a=V&&V.cam.getAnimations&&V.cam.getAnimations();if(a&&a.length){const b=V.cam.animate([{transform:getComputedStyle(V.cam).transform},{transform:'none'}],{duration:420,easing:'ease-in-out',fill:'forwards'});await wait(440);a.forEach(x=>x.cancel());b.cancel()}}
+  async function slowOn(r){if(LITE())return;V.slow.hidden=false;V.d.classList.add('slowmo');TS.set(r)}
+  function slowOff(){if(!V)return;TS.set(1);V.slow.hidden=true;V.d.classList.remove('slowmo')}
+  const eq=st=>{const S=V.S,o={};S.steps.forEach(s=>{if(s.k==='au')o.a=s.id;if(s.k==='ti')o.t=s.id;if(s.k==='wr')o.w=s.id;if(s.k==='fo')o.fo=s.id;if(s.k==='bu')o.bu=s.id;if(s.k==='hz')o.h=s.id});return o};
+  const avOf=(fo)=>{if(fo&&typeof avComp==='function')try{return avComp(avJoin(PL.av,'','',fo))}catch(e){}return avSVG(PL.av)};
+  const titOf=()=>{const q=eq(),x=q.t&&typeof SHOPM!=='undefined'&&SHOPM['ti:'+q.t];return x?{t:x.n,c:titCls(q.t)}:null};
+  const row=(p,me)=>{const q=me?eq():{},ti=me?titOf():null;return `<li class="${me?'vt-me':''}" data-uid="${me?'vt-me':E(p.n)}"><span class="j-pav${me?auraCls(q.a):''}">${avSVG(p.av)}</span><span class="j-pn"><span>${E(p.n)}${ti?` <em class="j-ptit${ti.c}">«${E(ti.t)}»</em>`:''}</span><small class="good">Listo</small></span></li>`};
+  const sala=(me)=>`<div class="vt-sala"><div class="j-team" style="--tc:#1fd1c1"><header><span class="tav">${avSVG('xolo')}</span><div class="j-tnw"><b class="vt-tn">Los Dorados</b><small>3 jugadores</small></div></header><ul class="j-pl">${PALS.map(p=>row(p)).join('')}${me?row(PL,1):''}</ul></div></div>`;
+
+  /* ===== las escenas ===== */
+  const SC={
+    async ce(st){const sc=await scene(sala(1),'vs-ce'),li=()=>sc.querySelector('.vt-me'),room=sc.querySelector('.vt-sala'),q=eq(),ti=titOf();
+      const go=async()=>{const el=li();if(!el)return;await ENT.fx(st.id,el,{room,snd:(n,v)=>{try{sfr(n,v)}catch(e){}},p:{n:PL.n,t:ti?ti.t:'',tc:ti?ti.c.trim():'',av:PL.av,au:q.a}})};
+      li().style.opacity='0';await wait(600);li().style.opacity='';await go();await wait(400);
+      if(st.slow&&!LITE()){await zoom(li(),1.22,650,330);await slowOn(st.slow);await go();slowOff();await wait(300);await unzoom()}await wait(400)},
+    async au(st){await scene(`<div class="vt-au"><span class="j-pav vt-big${auraCls(st.id)}">${avOf()}</span><div class="vt-small"><small>Así se ve en la sala</small><ul class="j-pl">${row(PL,1)}</ul></div></div>`,'vs-au');await wait(5000)},
+    async wr(st){const sc=await scene(`<div class="vt-wr w-${E(st.id)}"><div class="vt-who"><span class="j-pav${auraCls(eq().a)}">${avOf()}</span><b>${E(PL.n)}</b><small>contestó:</small></div><div class="l3-qb j-saytx"></div></div>`,'vs-wr'),box=sc.querySelector('.j-saytx');
+      const say=async w=>{box.removeAttribute('data-win');box.innerHTML=cellsHTML(w);const ms=wrIn(box,st.id)||0;await wait(Math.max(1400,ms)+900)};
+      await wait(500);for(const w of st.words||['Tortuga'])await say(w);
+      if(st.slow&&!LITE()){box.innerHTML=cellsHTML(' ');await zoom(box,1.25);await slowOn(st.slow);await say((st.words||['Tortuga'])[0]);slowOff();await unzoom()}},
+    async ti(st){const ti=titOf()||{t:pieceName(st),c:''};await scene(`<div class="vt-ti"><span class="j-pav vt-mid${auraCls(eq().a)}">${avOf()}</span><b class="vt-nm">${E(PL.n)}</b><em class="j-ptit${ti.c}">«${E(ti.t)}»</em><div class="vt-small"><ul class="j-pl">${row(PL,1)}</ul></div></div>`,'vs-ti');await wait(3000)},
+    async bu(st){const sc=await scene(`<div class="vt-chat"></div>`,'vs-bu'),ch=sc.querySelector('.vt-chat');await wait(400);
+      const msgs=[[PALS[0],'¿Quién se los robó?',0]].concat((st.msg||['¡Hola!']).map(m=>[PL,m,1]));
+      for(const [p,m,me] of msgs){const d=document.createElement('div');d.className='vt-msg'+(me?' me':'');d.innerHTML=`<span class="j-pav${me?auraCls(eq().a):''}">${avSVG(p.av)}</span><span class="${me?'shop-bu '+E(st.id.replace(/^bu_/,'bu-')):'vt-pb'}"><p><b>${E(p.n)}</b>${E(m)}</p></span>`;ch.appendChild(d);
+        d.animate([{opacity:0,transform:'translateY(24px) scale(.9)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.9,.3,1.3)',fill:'both'});const p2=d.querySelector('.shop-bu p');if(p2){p2.classList.remove('tic');void p2.offsetWidth;p2.classList.add('tic')}await wait(1100)}
+      await wait(1300)},
+    async fo(st){await scene(`<div class="vt-fo"><span class="j-pav vt-big">${avOf(st.id)}</span></div>`,'vs-fo');await wait(3200)},
+    async hz(st){const q=eq(),L=[{uid:'vt-me',name:PL.n,av:PL.av,team:0,au:q.a,hz:st.id,rt:2000},{uid:'vt-o',name:PALS[0].n,av:PALS[0].av,team:1,au:-1,hz:'',rt:2240}];
+      const sc=await scene(`<div class="vt-hz"></div>`,'vs-hz'),box=sc.querySelector('.vt-hz');
+      box.innerHTML=raceHTML(L,[PL.av,PALS[0].av],['#ff2d8a','#1fd1c1']);await wait(500);try{raceRun(box,L,!LITE())}catch(e){}await wait(3600)},
+    async pw(st){const pw=typeof PWRM!=='undefined'&&PWRM[st.id];if(!pw||!FXP[pw.fx]||!FXP[pw.fx][pw.m])return wait(400);
+      const A=[['Perro',38],['Gato',24],['Pájaro',14],['Pez',9]],H=['5','6','7','8'];
+      const brd=()=>`<div class="vt-gm"><div class="vt-tms"><div class="vt-tm t0" style="--tc:#1fd1c1"><span class="tav">${avSVG('xolo')}</span><b>Los Dorados</b><i class="vt-pt">120</i></div>
+        <div class="vt-tm t1" style="--tc:#ffb627"><span class="tav">${avSVG(PL.av)}</span><b>Los Veloces</b><i class="vt-pt">40</i></div></div>
+        <div class="vt-bd">${A.map((a,i)=>`<div class="vt-tile on"><i>${i+1}</i><b>${E(a[0])}</b><em>${a[1]}</em></div>`).join('')}${H.map(n=>`<div class="vt-tile"><i>${n}</i></div>`).join('')}</div></div>`;
+      const run=async()=>{const sc=V.sc,bd=sc.querySelector('.vt-bd'),tm=sc.querySelector('.vt-tm.t1'),pt=tm.querySelector('.vt-pt'),tiles=[...sc.querySelectorAll('.vt-tile.on')],tot=A.reduce((s,a)=>s+a[1],0);
+        pt.textContent='40';const back=()=>{const t0=performance.now(),a=40,b=40+tot;const f=()=>{const u=Math.min(1,(performance.now()-t0)/700);pt.textContent=Math.round(a+(b-a)*u);if(u<1&&pt.isConnected)requestAnimationFrame(f)};f();
+          tm.animate([{transform:'scale(1)'},{transform:'scale(1.12)',offset:.3},{transform:'scale(1)'}],{duration:600})};
+        await FXP[pw.fx][pw.m]({t:1,pts:tot,bd,sc:pt,tiles,gm:[sc.querySelector('.vt-gm')],vit:1,lite:LITE(),onBack:back,el:sc.querySelector('.vt-tm.t1 .tav')})};
+      await scene(brd(),'vs-pw');await wait(900);await run();await wait(700);
+      if(st.slow&&!LITE()){await scene(brd(),'vs-pw');await wait(500);await zoom(V.sc.querySelector('.vt-gm'),1.12);await slowOn(st.slow);await run();slowOff();await wait(300);await unzoom()}},
+    /* final: todo junto */
+    async end(){const q=eq(),ti=titOf(),S=V.S;await scene(`<div class="vt-end"><span class="j-pav vt-big${auraCls(q.a)}">${avOf(q.fo)}</span><div><b class="vt-nm">${E(PL.n)}</b>${ti?`<em class="j-ptit${ti.c}">«${E(ti.t)}»</em>`:''}
+      <ul class="vt-list">${S.steps.map(s=>`<li><small>${E(CAT[s.k])}</small>${E(pieceName(s))}</li>`).join('')}</ul></div></div>`,'vs-end');
+      V.cap.querySelector('b').innerHTML=`${E(S.e)} Set «${E(S.n)}» completo`;V.cap.querySelector('span').textContent=`${S.steps.length} piezas`;V.cap.hidden=false;await wait(4200)}
+  };
+  async function play(id,o){o=o||{};const S=SETS[id];if(!S)return;build(S);const me=++RUNID;
+    try{for(let i=0;i<S.steps.length;i++){if(me!==RUNID)return;const st=S.steps[i];dot(i);cap(st);if(o.only&&o.only.indexOf(st.k)<0)continue;await SC[st.k](st)}
+      if(me!==RUNID)return;dot(S.steps.length);await SC.end()}catch(e){console.warn('vitrina',e)}
+    if(me===RUNID&&!o.keep)close()}
+  /* para las propuestas: otros sets se agregan aquí (SETS[id] = {...}) */
+  const api={play,close,SETS,TS,SC,cap:s=>V&&cap(s),scene:(h,c)=>V&&scene(h,c),wait,zoom,unzoom,slowOn,slowOff,build:id=>build(SETS[id]),get V(){return V}};
+  try{const q=new URLSearchParams(location.search).get('vit');if(q&&SETS[q])addEventListener('load',()=>setTimeout(()=>{window.__vitDone=0;play(q,{keep:1}).then(()=>{window.__vitDone=1})},600))}catch(e){}
+  return api})();
+window.__j.vit=VIT;
 
 /* ===================== COMODINES: 💡 pista · 🤫 silencio · 💬 junta de equipo (cada equipo, 1 vez por partida) ===================== */
 const CMDS=[{k:'p',i:'💡',n:'Pista'},{k:'s',i:'🤫',n:'Silencio'},{k:'c',i:'💬',n:'Junta'}],CHAT_S=30,SIL_WAIT=350;

@@ -433,35 +433,34 @@ function wrAtmIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));
   const me={a:AN,t:TM,r:fin};box.__atm=me;W(TEND+200,fin);
   return end+60+Math.round(n*sh)+340}
 /* LETRAS «Papupistan» (v91; antes «Letras glitch», mismo id 'glitch' para que nadie pierda nada). Es el poder del set del
-   mismo nombre. v2 (dic 2026, lo pidió el dueño: «más fotogramas, muy fluido», como la entrada y el robo):
-   1) se ACTIVA: pulso verde, rayita que barre, corchetes de mira y el tinte de «tiempo lento».
-   2) EL ARRANQUE: cada letra llega en vertical (una de arriba, la siguiente de abajo, para que su columna de ecos no se
-      encime con las de al lado): primero salen 5 ecos de luz (solo su contorno, del aguamarina al amarillo) que dibujan su
-      camino con una rayita de luz: los ecos llegan primero.
-   3) la letra los SIGUE en cámara lenta (estirada y enderezándose); cada eco que alcanza brilla y se apaga, y ella suelta
-      los suyos cada vez que avanza casi media letra (fotogramas separados que se leen), que se quedan donde pasó, cambian
-      de color y se desvanecen.
-   4) se clava con un chispazo; cuando llega la última el tiempo REGRESA de golpe: los ecos que quedan se recogen hacia su
-      letra, onda lima y un jalón de color.
-   Los ecos se dibujan en un lienzo (.ppx, encima de las fichas y debajo de las letras) con «sellos» de cada letra ya pintados
-   en 8 colores: así salen cientos de fotogramas sin trabarse. Se quita solo. Inspirado en el «poder de cámara lenta con
-   ecos» de las historias cyberpunk, con diseño propio (sin nombres ni logos de nadie). */
+   mismo nombre. v4 (dic 2026, idea del dueño: «el recorrido del poder es fijo y sus ecos imitan el movimiento del original»):
+   «El recorrido que se repite». 1) se ACTIVA: pulso verde, rayita que barre, corchetes y tinte de «tiempo lento»; una rayita de
+   luz marca el camino. 2) la PALABRA COMPLETA entra de izquierda a derecha, despacio, por un camino fijo en S (sale de abajo,
+   cruza, pasa por arriba y se clava). 3) atrás vienen 8 ECOS de la palabra (solo su contorno de luz, del amarillo al
+   aguamarina), cada uno 70 ms más atrasado, haciendo EXACTAMENTE el mismo recorrido. 4) la palabra se clava y los ecos van
+   llegando uno por uno a su lugar y se funden en ella (cada uno da un destellito y la palabra brilla más). 5) el tiempo
+   REGRESA de golpe: onda lima y un jalón de color. Los ecos van en un lienzo (.ppx) con «sellos» de cada letra ya pintados en 8
+   colores (así salen fluidos aunque sean muchos). Inspirado en el «poder de cámara lenta con ecos» de las historias cyberpunk,
+   con diseño propio (sin nombres ni logos de nadie). */
 function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
   const old=box.__ppu;if(old){old.a.forEach(a=>{try{a.cancel()}catch(e){}});old.t.forEach(clearTimeout);old.r()}
   [].slice.call(box.querySelectorAll('.ppx')).forEach(e=>e.remove());
-  const fx=v=>+(+v).toFixed(3),R=(a,b)=>a+Math.random()*(b-a),AN=[],TM=[],ps=cs.map(el=>[el.style.position,el.style.zIndex]);
+  const fx=v=>+(+v).toFixed(3),AN=[],TM=[],ps=cs.map(el=>[el.style.position,el.style.zIndex]);
   const A=(el,kf,o)=>{try{const a=el.animate(kf,o);AN.push(a);return a}catch(e){return null}},W=(t,f)=>TM.push(setTimeout(f,t));
   if(getComputedStyle(box).position==='static')box.style.position='relative';
   const cs0=getComputedStyle(cs[0]),fs=parseFloat(cs0.fontSize)||16,bw=box.clientWidth||box.offsetWidth,bh=box.clientHeight||box.offsetHeight;
   const bR=box.getBoundingClientRect(),sc=box.offsetWidth?bR.width/box.offsetWidth||1:1;
   const pos=el=>{let x=0,y=0,e=el;while(e&&e!==box){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}if(e===box)return [x,y,el.offsetWidth,el.offsetHeight];
     const r=el.getBoundingClientRect();return [(r.left-bR.left)/sc,(r.top-bR.top)/sc,r.width/sc,r.height/sc]};
-  const TA=200,st=Math.min(34,n>1?560/(n-1):34),DA=150,D=900,NE=5,LIFE=480,LAND=TA+Math.round((n-1)*st)+DA+D,TB=LAND+60,END=TB+420;
+  const TA=200,RL=320,T0=TA+200,D=1150,NE=8,DL=70,ARR=T0+D,LAST=ARR+NE*DL,TB=LAST+60,END=TB+420;
   const EC=u=>`hsl(${Math.round(168-112*u)},100%,${Math.round(58+12*u)}%)`,NC=8;
+  /* el camino fijo de la palabra (lo que le falta para llegar a su lugar): de izquierda a derecha, en S, frenando al final */
+  const Dx=Math.max(fs*5,Math.min(bw*.8,fs*10)),AY=fs*1.05,ease=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),2.2);
+  const O=u=>{const e=ease(u);return[-Dx*(1-e),AY*(1-e)*Math.cos(Math.PI*1.5*e)]},SK=u=>-.2*(1-ease(u));
   const ov=document.createElement('span');ov.className='ppx';ov.style.cssText=`position:absolute;left:0;top:0;width:${bw}px;height:${bh}px;pointer-events:none;z-index:1;overflow:visible`;
   box.insertBefore(ov,box.firstChild);
   const mk=(html,css)=>{const e=document.createElement('span');e.style.cssText='position:absolute;display:block;'+css;e.innerHTML=html||'';ov.appendChild(e);return e};
-  /* 1) se activa: destello verde, rayita que barre la caja y el tinte de «tiempo lento» que se queda */
+  /* 1) se activa */
   const tint=mk('',`left:-6px;top:-6px;right:-6px;bottom:-6px;border-radius:10px;background:radial-gradient(ellipse at 50% 50%,rgba(61,255,138,.05),rgba(61,255,138,.22));box-shadow:inset 0 0 0 2px rgba(61,255,138,.55),0 0 18px rgba(61,255,138,.35);opacity:0`);
   A(tint,[{opacity:0},{opacity:1,offset:fx(TA*.6/TB)},{opacity:.75,offset:fx((TB-60)/TB)},{opacity:1,offset:fx((TB-20)/TB)},{opacity:0}],{duration:TB+260,fill:'both'});
   const scan=mk('',`left:0;top:-10%;width:${fx(fs*.18)}px;height:120%;background:linear-gradient(90deg,rgba(61,255,138,0),#eafff2 45%,#3dff8a 60%,rgba(61,255,138,0));box-shadow:0 0 14px #3dff8a;opacity:0`);
@@ -469,61 +468,48 @@ function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'))
   const ring=(t,c)=>{const z=Math.max(bw,bh)*1.3,e=mk('',`left:${fx(bw/2-z/2)}px;top:${fx(bh/2-z/2)}px;width:${fx(z)}px;height:${fx(z)}px;border-radius:50%;border:2px solid ${c};box-shadow:0 0 12px ${c};opacity:0`);
     A(e,[{transform:'scale(.05)',opacity:0},{transform:'scale(.1)',opacity:1,offset:.08},{transform:'scale(1)',opacity:0}],{duration:520,delay:t,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'})};
   ring(0,'#3dff8a');ring(TB,'#a8ff3e');
-  /* corchetes de mira en las esquinas mientras dura */
   [[0,0,'border-left','border-top'],[1,0,'border-right','border-top'],[0,1,'border-left','border-bottom'],[1,1,'border-right','border-bottom']].forEach(([x,y,b1,b2])=>{const z=Math.max(8,Math.min(18,bh*.35)),e=mk('',`${x?'right':'left'}:-4px;${y?'bottom':'top'}:-4px;width:${z}px;height:${z}px;${b1}:2px solid #3dff8a;${b2}:2px solid #3dff8a;opacity:0`);
     A(e,[{opacity:0,transform:`translate(${x?8:-8}px,${y?8:-8}px)`},{opacity:1,transform:'translate(0,0)',offset:fx(TA/TB)},{opacity:1,transform:'translate(0,0)',offset:.97},{opacity:0,transform:`translate(${x?-3:3}px,${y?-3:3}px)`}],{duration:TB,easing:'ease-out',fill:'both'})});
-  /* 2) y 3) el camino de cada letra (u = tiempo de 0 a 1; frena al llegar) y su animación en cámara lenta */
-  const ease=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),2.2),tu=s=>String(cs0.textTransform)==='uppercase'?s.toUpperCase():s;
-  /* v2.1: cada letra llega en vertical (una de arriba, la siguiente de abajo): así su columna de ecos no se enciman con las
-     letras de al lado y cada fotograma se lee */
-  const Ls=cs.map(()=>fs*R(2.4,2.7)),Lmx=Math.max.apply(null,Ls);
-  const L1=cs.map((el,i)=>{const q=pos(el),sg=i%2?1:-1,L=Ls[i]*sg,dl=TA+Math.round(i*st),tw0=dl+DA,ch=tu((el.textContent||'').trim());
-    const P=u=>{const e=ease(u);return[0,L*(1-e)]};
-    el.style.position='relative';el.style.zIndex='2';
-    const K=[];for(let k=0;k<=16;k++){const u=k/16,p=P(u);K.push({offset:k?fx(.02+.98*u):0,opacity:k?1:0,transform:`translate(${fx(p[0])}px,${fx(p[1])}px) scaleY(${fx(1+.22*(1-u))}) scaleX(${fx(1-.08*(1-u))})`,
-      filter:`brightness(${fx(1+1.1*(1-u))})`,textShadow:`0 0 ${fx(.16*(1-u)+.02)}em #3dff8a,0 ${fx(-.07*sg*(1-u))}em 0 rgba(33,255,207,${fx(.6*(1-u))})`})}
-    A(el,K,{duration:D,delay:tw0,easing:'linear',fill:'backwards'});
-    /* al clavarse: chispazo blanco-verde */
-    A(el,[{filter:'brightness(1)'},{filter:'brightness(2.7)',textShadow:'0 0 6px #fff,0 0 16px #3dff8a',offset:.3},{filter:'brightness(1)'}],{duration:260,delay:tw0+D});
-    if(snd)W(tw0+D,snd);
-    /* los ecos que suelta: uno cada vez que avanza SP (así quedan separados, como fotogramas), cada uno con su color */
-    const SP=Math.max(fs*.34,q[3]*.46),TE=[];let lx=L;for(let te=8;te<D;te+=8){const xx=P(te/D)[1];if(Math.abs(xx-lx)>=SP){TE.push(te);lx=xx}}
-    /* los del arranque: parejos en distancia; uI = cuándo los alcanza la letra */
-    const DU=[];for(let k=1;k<=NE;k++){const v=k/(NE+1);DU.push([v,1-Math.pow(1-v,1/2.2)])}
-    return{cx:q[0]+q[2]/2,cy:q[1]+q[3]/2,ch,dl,tw0,P,TE,DU}});
-  /* el lienzo de los ecos: cubre la caja y lo que queda a su izquierda (de donde llegan las letras) */
-  const PL=Math.ceil(fs),PR=Math.ceil(fs),PT=Math.ceil(Lmx+fs*1.2),cw=bw+PL+PR,chh=bh+PT*2,dpr=Math.min(3,Math.max(1,(window.devicePixelRatio||1)*sc));
+  /* 2) la palabra completa hace el recorrido en cámara lenta (todas las letras juntas) */
+  const tu=s=>String(cs0.textTransform)==='uppercase'?s.toUpperCase():s;
+  const K=[];for(let k=0;k<=24;k++){const u=k/24,p=O(u),sk=SK(u);K.push({offset:k?fx(.03+.97*u):0,opacity:k?1:0,transform:`translate(${fx(p[0])}px,${fx(p[1])}px) skewX(${fx(sk*57.3)}deg) scaleX(${fx(1-sk*.6)})`,
+    filter:`brightness(${fx(1+.9*(1-u))})`,textShadow:`0 0 ${fx(.14*(1-u)+.02)}em #3dff8a`})}
+  const L1=cs.map(el=>{const q=pos(el);el.style.position='relative';el.style.zIndex='2';
+    A(el,K,{duration:D,delay:T0,easing:'linear',fill:'backwards'});
+    /* se clava y, mientras se le juntan los ecos, brilla cada vez más; al regresar el tiempo se apaga el brillo */
+    A(el,[{filter:'brightness(1)',textShadow:'0 0 0 rgba(61,255,138,0)'},{filter:'brightness(2.2)',textShadow:'0 0 6px #fff,0 0 14px #3dff8a',offset:.06},{filter:'brightness(1.2)',textShadow:'0 0 .12em #3dff8a',offset:.2},
+      {filter:'brightness(1.5)',textShadow:'0 0 .3em #a8ff3e,0 0 .06em #fff',offset:.92},{filter:'brightness(1)',textShadow:'0 0 0 rgba(61,255,138,0)'}],{duration:TB-ARR+120,delay:ARR,easing:'linear'});
+    return{cx:q[0]+q[2]/2,cy:q[1]+q[3]/2,ch:tu((el.textContent||'').trim())}});
+  if(snd)W(ARR,snd);
+  /* el lienzo de los ecos: cubre la caja, lo de su izquierda (de donde llega) y arriba/abajo (la S) */
+  const PL=Math.ceil(Dx+fs*1.6),PR=Math.ceil(fs),PT=Math.ceil(AY+fs*1.3),cw=bw+PL+PR,chh=bh+PT*2,dpr=Math.min(3,Math.max(1,(window.devicePixelRatio||1)*sc));
   let cv=null,x=null;try{cv=document.createElement('canvas');cv.width=Math.ceil(cw*dpr);cv.height=Math.ceil(chh*dpr);x=cv.getContext('2d')}catch(e){x=null}
   let raf=0,dead=false;
   if(x){cv.style.cssText=`position:absolute;left:${-PL}px;top:${-PT}px;width:${cw}px;height:${chh}px;pointer-events:none`;ov.appendChild(cv);
     const font=`${cs0.fontStyle||'normal'} ${cs0.fontWeight||'700'} ${fs}px ${cs0.fontFamily}`;
-    /* sellos: cada letra pintada una vez por color (contorno de luz, brillo suave y un relleno muy tenue) */
+    /* sellos: cada letra pintada una vez por color (contorno de luz, brillo angosto y un relleno muy tenue) */
     const SP={},sw=Math.ceil(fs*1.9),shh=Math.ceil(fs*1.7);
     const stamp=(c,ci)=>{const key=c+'|'+ci;if(SP[key])return SP[key];const s=document.createElement('canvas');s.width=Math.ceil(sw*dpr);s.height=Math.ceil(shh*dpr);
       const z=s.getContext('2d');z.scale(dpr,dpr);z.font=font;z.textAlign='center';z.textBaseline='middle';z.lineJoin='round';const col=EC(ci/(NC-1)),mx=sw/2,my=shh/2+fs*.04;
       z.globalAlpha=.2;z.strokeStyle=col;z.lineWidth=fs*.13;z.strokeText(c,mx,my);z.globalAlpha=.12;z.fillStyle=col;z.fillText(c,mx,my);
       z.globalAlpha=1;z.lineWidth=Math.max(1.2,fs*.06);z.strokeText(c,mx,my);return SP[key]=s};
-    const ci=u=>Math.max(0,Math.min(NC-1,Math.round(u*(NC-1)))),tri=v=>{const f=v%2;return f<1?f:2-f};
-    const put=(c,k,px,py,a,sk)=>{if(a<=.01||!c)return;const s=stamp(c,k);x.globalAlpha=Math.min(1,a);x.setTransform(dpr,0,0,dpr,(px+PL)*dpr,(py+PT)*dpr);if(sk)x.scale(1+sk*.4,1-sk);x.drawImage(s,-sw/2,-shh/2,sw,shh)};
-    const t0=performance.now();
+    const put=(c,k,px,py,a,sk)=>{if(a<=.01||!c)return;const s=stamp(c,k);x.globalAlpha=Math.min(1,a);x.setTransform(dpr,0,0,dpr,(px+PL)*dpr,(py+PT)*dpr);if(sk)x.transform(1,0,sk,1,0,0);x.drawImage(s,-sw/2,-shh/2,sw,shh)};
+    /* el centro de la palabra, para la rayita del camino */
+    const wx=(L1[0].cx+L1[n-1].cx)/2,wy=L1.reduce((a,l)=>a+l.cy,0)/n,t0=performance.now();
     const fr=()=>{if(dead)return;const t=performance.now()-t0;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);
-      /* al regresar el tiempo, los ecos que quedan se recogen hacia su letra */
-      const bk=t>TB?Math.min(1,(t-TB)/230):0,cl=(1-bk)*(1-bk);
-      L1.forEach(l=>{if(t<l.dl)return;
-        /* la rayita de luz del arranque */
-        const ra=t<l.tw0?1:Math.max(0,1-(t-l.tw0)/500);if(ra>0){const v=Math.min(1,(t-l.dl)/DA),p0=l.P(0),p1=l.P(v);x.setTransform(dpr,0,0,dpr,PL*dpr,PT*dpr);x.lineCap='round';
-          [[fs*.28,.12],[fs*.1,.35],[Math.max(1,fs*.035),.85]].forEach(([lw,al],j)=>{x.globalAlpha=al*ra;x.lineWidth=lw;x.strokeStyle=j===2?'#efffd8':'#3dff8a';x.beginPath();x.moveTo(l.cx+p0[0],l.cy+p0[1]);x.lineTo(l.cx+p1[0],l.cy+p1[1]);x.stroke()})}
-        /* los ecos del arranque: llegan primero, esperan y la letra los alcanza */
-        l.DU.forEach(([v,u],k)=>{const tA=l.dl+DA*v,tP=l.tw0+D*u;if(t<tA)return;let a;
-          if(t<tA+40)a=.9*(t-tA)/40;else if(t<tP-30)a=.62+.1*Math.sin((t-tA)/45+k);else if(t<tP+20)a=1;else if(t<tP+150)a=1-(t-tP-20)/130;else return;
-          const p=l.P(u);put(l.ch,ci(v),l.cx+p[0]*cl,l.cy+p[1]*cl,a*(1-bk),-.2*(1-u)*cl)});
-        /* los ecos que va soltando la letra: uno cada TR ms, se quedan donde pasó y cambian de color */
-        for(let j=0;j<l.TE.length;j++){const te=l.TE[j],ta=l.tw0+te;if(ta>t)break;const age=t-ta;if(age>LIFE)continue;const u=te/D,p=l.P(u),a=.9*Math.pow(1-age/LIFE,1.3);
-          put(l.ch,ci(tri(ta/520)),l.cx+p[0]*cl,l.cy+p[1]*cl,a*(1-bk),-.23*(1-u)*cl)}});
+      /* la rayita de luz que marca el camino fijo (sale antes que la palabra y se apaga cuando llega) */
+      if(t>TA&&t<ARR+300){const v=Math.min(1,(t-TA)/RL),al=t<ARR?1:1-(t-ARR)/300;x.setTransform(dpr,0,0,dpr,PL*dpr,PT*dpr);x.lineCap='round';x.lineJoin='round';
+        [[fs*.3,.1,'#3dff8a'],[fs*.1,.3,'#a8ff3e'],[Math.max(1,fs*.035),.75,'#efffd8']].forEach(([lw,a2,c])=>{x.globalAlpha=a2*al;x.lineWidth=lw;x.strokeStyle=c;x.beginPath();
+          for(let k=0;k<=40;k++){const p=O(v*k/40);k?x.lineTo(wx+p[0],wy+p[1]):x.moveTo(wx+p[0],wy+p[1])}x.stroke()})}
+      /* los ecos: el 1 va 70 ms atrás de la palabra, el 8 a 560 ms; todos por el mismo camino. Del más viejo al más nuevo */
+      for(let k=NE;k>=1;k--){const tk=t-T0-k*DL;if(tk<0)continue;const u=tk/D;let a=(.92-.07*k)*Math.min(1,tk/80),uu=u;
+        if(u>=1){const g=tk-D;if(g>150)continue;uu=1;a=g<40?1:1-(g-40)/110}
+        const p=O(uu),sk=SK(uu),c=Math.round((1-(k-1)/(NE-1))*(NC-1));
+        L1.forEach(l=>put(l.ch,c,l.cx+p[0],l.cy+p[1],a,sk))}
       x.globalAlpha=1;
       if(t<END)raf=requestAnimationFrame(fr);else{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height)}};
     raf=requestAnimationFrame(fr)}
-  /* 4) el tiempo regresa: jalón de color en toda la palabra */
+  /* 5) el tiempo regresa: jalón de color en toda la palabra */
   cs.forEach(el=>A(el,[{textShadow:'0 0 0 rgba(0,0,0,0)'},{textShadow:'-.12em 0 0 rgba(61,255,138,.9),.08em 0 0 rgba(255,43,214,.7)',offset:.25},{textShadow:'.06em 0 0 rgba(61,255,138,.6),-.04em 0 0 rgba(255,43,214,.4)',offset:.6},{textShadow:'0 0 0 rgba(0,0,0,0)'}],{duration:300,delay:TB}));
   const fin=()=>{dead=true;cancelAnimationFrame(raf);ov.remove();cs.forEach((el,i)=>{el.style.position=ps[i][0];el.style.zIndex=ps[i][1]});if(box.__ppu===me)box.__ppu=null};
   const me={a:AN,t:TM,r:fin};box.__ppu=me;W(END+150,fin);

@@ -1,0 +1,130 @@
+/* ===================== VITRINA DEL SET (dic 2026, lo pidió el dueño) =====================
+   Un escenario oscuro, aparte del tablero, donde cada pieza de un set tiene su momento corto: entrada, aura en grande,
+   letras, título, burbuja, fondo, caballo y poderes, cada una con su nombre y qué hace, ~40 s. Las mejores partes se
+   repiten en cámara lenta y con zoom. Se abre con VIT.play('papu') (o juego.html?vit=papu, así se graban los videos);
+   VIT.close() la quita. Escenario de 1280×720 escalado a la pantalla (como el final, #shw).
+   La cámara lenta (TS) frena de verdad todo lo de la página mientras dura: el reloj (performance.now), las esperas
+   (setTimeout/setInterval), los cuadros (requestAnimationFrame) y las animaciones (las de CSS y las de animate()); así los
+   efectos de los sets (j_fxp.js), que mezclan las tres cosas, se ven igualitos pero lentos. Solo se instala mientras la
+   vitrina está abierta. En modo ligero no hay cámara lenta y los efectos salen en su versión sencilla. */
+const VIT=(()=>{
+  const PL={n:'Beto',av:'ajolote'},PALS=[{n:'Ana',av:'jaguar'},{n:'Caro',av:'tortuga'}];
+  /* cada set: colores del escenario y lo que dice cada pieza (corto: qué hace) */
+  const SETS={
+    papu:{n:'Papupistan',e:'🟢',c:'#3dff8a',c2:'#a8ff3e',bg:'#03140c',bg2:'#0b3a24',
+      steps:[
+        {k:'ce',id:'ce_papu',d:'Todo va en cámara lenta: tu fila llega corriendo y deja sus ecos',slow:.5},
+        {k:'au',id:'au_papu',d:'Un aro de neón que de repente da un tirón y deja ecos de colores'},
+        {k:'wr',id:'glitch',d:'La palabra hace su recorrido y sus ecos lo repiten detrás',words:['Tortuga','Mi abuelita'],slow:.45},
+        {k:'ti',id:'ti_papu',d:'Tu título en letras de neón verde que parpadean'},
+        {k:'bu',id:'bu_papu',d:'Tus mensajes en una pantalla verde que se descompone',msg:['¡Ese robo estuvo épico!','Ya ni nos vieron venir']},
+        {k:'fo',id:'fo_papu',d:'Tu animalito en una ciudad de noche bajo la lluvia'},
+        {k:'hz',id:'papu',d:'En la carrera deja 8 ecos de colores, como en cámara lenta'},
+        {k:'pw',id:'papu_st',d:'Robo grande: las fichas robadas proyectan sus fotogramas hacia tu marcador',slow:.42}]}
+  };
+  const $v=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const LITE=()=>{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
+  const CAT={ce:'Entrada',au:'Aura',wr:'Letras',ti:'Título',bu:'Burbuja',fo:'Fondo',hz:'Caballo',pw:'Poder'};
+  const pieceName=st=>{if(st.n)return st.n;if(st.k==='pw'){const p=typeof PWRM!=='undefined'&&PWRM[st.id];return p?p.n:st.id}
+    const x=typeof SHOPM!=='undefined'&&SHOPM[st.k+':'+st.id];return x?String(x.n).replace(/^(Entrada|Aura|Burbuja|Fondo|Letras)[:]?\s*/,'').replace(/^«|»$/g,''):st.id};
+
+  /* ===== cámara lenta de toda la página ===== */
+  const TS=(()=>{let on=false,rate=1,b0=0,v0=0,nid=1,raf=0;const T=new Map(),pn=performance.now.bind(performance),st0=window.setTimeout,ct0=window.clearTimeout,si0=window.setInterval,ci0=window.clearInterval,rf0=window.requestAnimationFrame,an0=Element.prototype.animate;
+    const vn=()=>v0+(pn()-b0)*rate;
+    const arm=x=>{ct0.call(window,x.r);x.r=st0.call(window,()=>{if(!T.has(x.id))return;if(x.iv){x.at+=x.iv;arm(x)}else T.delete(x.id);try{x.fn.apply(window,x.a)}catch(e){setTimeout(()=>{throw e})}},Math.max(0,(x.at-vn())/rate))};
+    const add=(fn,ms,a,iv)=>{if(typeof fn!=='function')return(iv?si0:st0).call(window,fn,ms);const x={id:1e7+nid++,fn,a,at:vn()+(+ms||0),iv:iv?Math.max(4,+ms||0):0,r:0};T.set(x.id,x);arm(x);return x.id};
+    const clr=(id,nat)=>{const x=T.get(id);if(x){ct0.call(window,x.r);T.delete(id)}else nat.call(window,id)};
+    const anims=()=>{try{return document.getAnimations()}catch(e){return[]}};
+    const fix=a=>{try{if(a.__vr==null)a.__vr=a.playbackRate;const w=a.__vr*rate;if(a.playbackRate!==w)a.playbackRate=w}catch(e){}};
+    const loop=()=>{raf=0;if(!on||rate===1)return;anims().forEach(fix);raf=rf0.call(window,loop)};
+    function install(){if(on)return;on=true;rate=1;b0=pn();v0=b0;
+      performance.now=vn;window.setTimeout=(f,ms,...a)=>add(f,ms,a,0);window.setInterval=(f,ms,...a)=>add(f,ms,a,1);
+      window.clearTimeout=id=>clr(id,ct0);window.clearInterval=id=>clr(id,ci0);window.requestAnimationFrame=cb=>rf0.call(window,()=>cb(vn()));
+      Element.prototype.animate=function(k,o){const a=an0.call(this,k,o);try{a.__vr=a.playbackRate;if(rate!==1)a.playbackRate=a.__vr*rate}catch(e){}return a}}
+    function set(r){r=Math.max(.05,+r||1);if(!on||r===rate)return;v0=vn();b0=pn();rate=r;T.forEach(arm);anims().forEach(fix);if(rate!==1&&!raf)raf=rf0.call(window,loop)}
+    function uninstall(){if(!on)return;set(1);on=false;performance.now=pn;window.setTimeout=st0;window.setInterval=si0;window.clearTimeout=ct0;window.clearInterval=ci0;window.requestAnimationFrame=rf0;Element.prototype.animate=an0;
+      /* lo que quedó esperando sigue con el reloj normal */
+      T.forEach(x=>{ct0.call(window,x.r);const left=Math.max(0,x.at-vn());if(x.iv){x.r=0}else st0.call(window,()=>{try{x.fn.apply(window,x.a)}catch(e){}},left)});T.clear()}
+    return{install,set,uninstall,rate:()=>rate}})();
+
+  let V=null,RUNID=0;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  function fit(){if(!V)return;const k=Math.min(innerWidth/1280,innerHeight/720);V.stg.style.transform=`translate(${(innerWidth-1280*k)/2}px,${(innerHeight-720*k)/2}px) scale(${k})`}
+  function build(S){close(true);const d=document.createElement('div');d.id='vit';d.className='vit';d.setAttribute('role','dialog');d.setAttribute('aria-label','Vitrina del set '+S.n);
+    d.style.setProperty('--vc',S.c);d.style.setProperty('--vc2',S.c2);d.style.setProperty('--vbg',S.bg);d.style.setProperty('--vbg2',S.bg2);
+    d.innerHTML=`<div class="vt-stg"><div class="vt-bg"></div><div class="vt-floor"></div>
+      <header class="vt-hd"><b>${E(S.e)}</b><span>Set «${E(S.n)}»</span></header><ol class="vt-dots">${S.steps.map(s=>`<li title="${E(CAT[s.k])}"></li>`).join('')}</ol>
+      <div class="vt-slow" hidden>⏱ CÁMARA LENTA</div>
+      <div class="vt-cam"><div class="vt-sc"></div></div>
+      <div class="vt-cap" hidden><b></b><span></span></div></div>
+      <button type="button" class="vt-x" aria-label="Cerrar la vitrina">✕</button>`;
+    document.body.appendChild(d);const stg=d.querySelector('.vt-stg');V={d,stg,S,cam:d.querySelector('.vt-cam'),sc:d.querySelector('.vt-sc'),cap:d.querySelector('.vt-cap'),slow:d.querySelector('.vt-slow')};
+    document.body.classList.add('vit-on');d.querySelector('.vt-x').addEventListener('click',()=>close());addEventListener('resize',fit);fit();if(!LITE())TS.install();return V}
+  function close(quiet){RUNID++;if(!V)return;try{if(typeof fxStop==='function')fxStop()}catch(e){}try{ENT.stop()}catch(e){}TS.uninstall();removeEventListener('resize',fit);V.d.remove();document.body.classList.remove('vit-on');V=null;if(!quiet)try{window.__vitClosed&&window.__vitClosed()}catch(e){}}
+  /* letrero de abajo: «Entrada · Modo Papupistan» y qué hace */
+  function cap(st){const c=V.cap;if(!st){c.hidden=true;return}c.querySelector('b').innerHTML=`${E(CAT[st.k]||'')} <i>·</i> ${E(pieceName(st))}`;c.querySelector('span').textContent=st.d||'';c.hidden=false;
+    c.animate([{opacity:0,transform:'translate(-50%,16px)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'})}
+  function dot(i){V.d.querySelectorAll('.vt-dots li').forEach((l,j)=>{l.classList.toggle('on',j===i);l.classList.toggle('done',j<i)})}
+  /* cambio de escena: lo de antes se va, lo nuevo entra con un empujoncito de cámara */
+  async function scene(html,cls){const sc=V.sc;if(sc.firstChild){const a=sc.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'});await wait(260)}
+    V.cam.style.transform='';V.cam.getAnimations&&V.cam.getAnimations().forEach(a=>a.cancel());sc.className='vt-sc '+(cls||'');sc.innerHTML=html;
+    sc.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'});return sc}
+  /* zoom a un elemento (para la repetición en cámara lenta): la cámara se queda quieta mientras pasa el efecto */
+  async function zoom(el,k,ms,cy){if(!el)return;const cr=V.cam.getBoundingClientRect(),r=el.getBoundingClientRect(),sk=cr.width/1280||1;
+    const ox=(r.left+r.width/2-cr.left)/sk,oy=(r.top+r.height/2-cr.top)/sk,to=`translate(${((640-ox)/k).toFixed(1)}px,${(((cy||270)-oy)/k).toFixed(1)}px)`;
+    V.cam.style.transformOrigin=`${ox}px ${oy}px`;const a=V.cam.animate([{transform:'none'},{transform:`scale(${k}) ${to}`}],{duration:ms||650,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});await wait((ms||650)+40)}
+  async function unzoom(){const a=V&&V.cam.getAnimations&&V.cam.getAnimations();if(a&&a.length){const b=V.cam.animate([{transform:getComputedStyle(V.cam).transform},{transform:'none'}],{duration:420,easing:'ease-in-out',fill:'forwards'});await wait(440);a.forEach(x=>x.cancel());b.cancel()}}
+  async function slowOn(r){if(LITE())return;V.slow.hidden=false;V.d.classList.add('slowmo');TS.set(r)}
+  function slowOff(){if(!V)return;TS.set(1);V.slow.hidden=true;V.d.classList.remove('slowmo')}
+  const eq=st=>{const S=V.S,o={};S.steps.forEach(s=>{if(s.k==='au')o.a=s.id;if(s.k==='ti')o.t=s.id;if(s.k==='wr')o.w=s.id;if(s.k==='fo')o.fo=s.id;if(s.k==='bu')o.bu=s.id;if(s.k==='hz')o.h=s.id});return o};
+  const avOf=(fo)=>{if(fo&&typeof avComp==='function')try{return avComp(avJoin(PL.av,'','',fo))}catch(e){}return avSVG(PL.av)};
+  const titOf=()=>{const q=eq(),x=q.t&&typeof SHOPM!=='undefined'&&SHOPM['ti:'+q.t];return x?{t:x.n,c:titCls(q.t)}:null};
+  const row=(p,me)=>{const q=me?eq():{},ti=me?titOf():null;return `<li class="${me?'vt-me':''}" data-uid="${me?'vt-me':E(p.n)}"><span class="j-pav${me?auraCls(q.a):''}">${avSVG(p.av)}</span><span class="j-pn"><span>${E(p.n)}${ti?` <em class="j-ptit${ti.c}">«${E(ti.t)}»</em>`:''}</span><small class="good">Listo</small></span></li>`};
+  const sala=(me)=>`<div class="vt-sala"><div class="j-team" style="--tc:#1fd1c1"><header><span class="tav">${avSVG('xolo')}</span><div class="j-tnw"><b class="vt-tn">Los Dorados</b><small>3 jugadores</small></div></header><ul class="j-pl">${PALS.map(p=>row(p)).join('')}${me?row(PL,1):''}</ul></div></div>`;
+
+  /* ===== las escenas ===== */
+  const SC={
+    async ce(st){const sc=await scene(sala(1),'vs-ce'),li=()=>sc.querySelector('.vt-me'),room=sc.querySelector('.vt-sala'),q=eq(),ti=titOf();
+      const go=async()=>{const el=li();if(!el)return;await ENT.fx(st.id,el,{room,snd:(n,v)=>{try{sfr(n,v)}catch(e){}},p:{n:PL.n,t:ti?ti.t:'',tc:ti?ti.c.trim():'',av:PL.av,au:q.a}})};
+      li().style.opacity='0';await wait(600);li().style.opacity='';await go();await wait(400);
+      if(st.slow&&!LITE()){await zoom(li(),1.22,650,330);await slowOn(st.slow);await go();slowOff();await wait(300);await unzoom()}await wait(400)},
+    async au(st){await scene(`<div class="vt-au"><span class="j-pav vt-big${auraCls(st.id)}">${avOf()}</span><div class="vt-small"><small>Así se ve en la sala</small><ul class="j-pl">${row(PL,1)}</ul></div></div>`,'vs-au');await wait(5000)},
+    async wr(st){const sc=await scene(`<div class="vt-wr w-${E(st.id)}"><div class="vt-who"><span class="j-pav${auraCls(eq().a)}">${avOf()}</span><b>${E(PL.n)}</b><small>contestó:</small></div><div class="l3-qb j-saytx"></div></div>`,'vs-wr'),box=sc.querySelector('.j-saytx');
+      const say=async w=>{box.removeAttribute('data-win');box.innerHTML=cellsHTML(w);const ms=wrIn(box,st.id)||0;await wait(Math.max(1400,ms)+900)};
+      await wait(500);for(const w of st.words||['Tortuga'])await say(w);
+      if(st.slow&&!LITE()){box.innerHTML=cellsHTML(' ');await zoom(box,1.25);await slowOn(st.slow);await say((st.words||['Tortuga'])[0]);slowOff();await unzoom()}},
+    async ti(st){const ti=titOf()||{t:pieceName(st),c:''};await scene(`<div class="vt-ti"><span class="j-pav vt-mid${auraCls(eq().a)}">${avOf()}</span><b class="vt-nm">${E(PL.n)}</b><em class="j-ptit${ti.c}">«${E(ti.t)}»</em><div class="vt-small"><ul class="j-pl">${row(PL,1)}</ul></div></div>`,'vs-ti');await wait(3000)},
+    async bu(st){const sc=await scene(`<div class="vt-chat"></div>`,'vs-bu'),ch=sc.querySelector('.vt-chat');await wait(400);
+      const msgs=[[PALS[0],'¿Quién se los robó?',0]].concat((st.msg||['¡Hola!']).map(m=>[PL,m,1]));
+      for(const [p,m,me] of msgs){const d=document.createElement('div');d.className='vt-msg'+(me?' me':'');d.innerHTML=`<span class="j-pav${me?auraCls(eq().a):''}">${avSVG(p.av)}</span><span class="${me?'shop-bu '+E(st.id.replace(/^bu_/,'bu-')):'vt-pb'}"><p><b>${E(p.n)}</b>${E(m)}</p></span>`;ch.appendChild(d);
+        d.animate([{opacity:0,transform:'translateY(24px) scale(.9)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.9,.3,1.3)',fill:'both'});const p2=d.querySelector('.shop-bu p');if(p2){p2.classList.remove('tic');void p2.offsetWidth;p2.classList.add('tic')}await wait(1100)}
+      await wait(1300)},
+    async fo(st){await scene(`<div class="vt-fo"><span class="j-pav vt-big">${avOf(st.id)}</span></div>`,'vs-fo');await wait(3200)},
+    async hz(st){const q=eq(),L=[{uid:'vt-me',name:PL.n,av:PL.av,team:0,au:q.a,hz:st.id,rt:2000},{uid:'vt-o',name:PALS[0].n,av:PALS[0].av,team:1,au:-1,hz:'',rt:2240}];
+      const sc=await scene(`<div class="vt-hz"></div>`,'vs-hz'),box=sc.querySelector('.vt-hz');
+      box.innerHTML=raceHTML(L,[PL.av,PALS[0].av],['#ff2d8a','#1fd1c1']);await wait(500);try{raceRun(box,L,!LITE())}catch(e){}await wait(3600)},
+    async pw(st){const pw=typeof PWRM!=='undefined'&&PWRM[st.id];if(!pw||!FXP[pw.fx]||!FXP[pw.fx][pw.m])return wait(400);
+      const A=[['Perro',38],['Gato',24],['Pájaro',14],['Pez',9]],H=['5','6','7','8'];
+      const brd=()=>`<div class="vt-gm"><div class="vt-tms"><div class="vt-tm t0" style="--tc:#1fd1c1"><span class="tav">${avSVG('xolo')}</span><b>Los Dorados</b><i class="vt-pt">120</i></div>
+        <div class="vt-tm t1" style="--tc:#ffb627"><span class="tav">${avSVG(PL.av)}</span><b>Los Veloces</b><i class="vt-pt">40</i></div></div>
+        <div class="vt-bd">${A.map((a,i)=>`<div class="vt-tile on"><i>${i+1}</i><b>${E(a[0])}</b><em>${a[1]}</em></div>`).join('')}${H.map(n=>`<div class="vt-tile"><i>${n}</i></div>`).join('')}</div></div>`;
+      const run=async()=>{const sc=V.sc,bd=sc.querySelector('.vt-bd'),tm=sc.querySelector('.vt-tm.t1'),pt=tm.querySelector('.vt-pt'),tiles=[...sc.querySelectorAll('.vt-tile.on')],tot=A.reduce((s,a)=>s+a[1],0);
+        pt.textContent='40';const back=()=>{const t0=performance.now(),a=40,b=40+tot;const f=()=>{const u=Math.min(1,(performance.now()-t0)/700);pt.textContent=Math.round(a+(b-a)*u);if(u<1&&pt.isConnected)requestAnimationFrame(f)};f();
+          tm.animate([{transform:'scale(1)'},{transform:'scale(1.12)',offset:.3},{transform:'scale(1)'}],{duration:600})};
+        await FXP[pw.fx][pw.m]({t:1,pts:tot,bd,sc:pt,tiles,gm:[sc.querySelector('.vt-gm')],vit:1,lite:LITE(),onBack:back,el:sc.querySelector('.vt-tm.t1 .tav')})};
+      await scene(brd(),'vs-pw');await wait(900);await run();await wait(700);
+      if(st.slow&&!LITE()){await scene(brd(),'vs-pw');await wait(500);await zoom(V.sc.querySelector('.vt-gm'),1.12);await slowOn(st.slow);await run();slowOff();await wait(300);await unzoom()}},
+    /* final: todo junto */
+    async end(){const q=eq(),ti=titOf(),S=V.S;await scene(`<div class="vt-end"><span class="j-pav vt-big${auraCls(q.a)}">${avOf(q.fo)}</span><div><b class="vt-nm">${E(PL.n)}</b>${ti?`<em class="j-ptit${ti.c}">«${E(ti.t)}»</em>`:''}
+      <ul class="vt-list">${S.steps.map(s=>`<li><small>${E(CAT[s.k])}</small>${E(pieceName(s))}</li>`).join('')}</ul></div></div>`,'vs-end');
+      V.cap.querySelector('b').innerHTML=`${E(S.e)} Set «${E(S.n)}» completo`;V.cap.querySelector('span').textContent=`${S.steps.length} piezas`;V.cap.hidden=false;await wait(4200)}
+  };
+  async function play(id,o){o=o||{};const S=SETS[id];if(!S)return;build(S);const me=++RUNID;
+    try{for(let i=0;i<S.steps.length;i++){if(me!==RUNID)return;const st=S.steps[i];dot(i);cap(st);if(o.only&&o.only.indexOf(st.k)<0)continue;await SC[st.k](st)}
+      if(me!==RUNID)return;dot(S.steps.length);await SC.end()}catch(e){console.warn('vitrina',e)}
+    if(me===RUNID&&!o.keep)close()}
+  /* para las propuestas: otros sets se agregan aquí (SETS[id] = {...}) */
+  const api={play,close,SETS,TS,SC,cap:s=>V&&cap(s),scene:(h,c)=>V&&scene(h,c),wait,zoom,unzoom,slowOn,slowOff,build:id=>build(SETS[id]),get V(){return V}};
+  try{const q=new URLSearchParams(location.search).get('vit');if(q&&SETS[q])addEventListener('load',()=>setTimeout(()=>{window.__vitDone=0;play(q,{keep:1}).then(()=>{window.__vitDone=1})},600))}catch(e){}
+  return api})();
+window.__j.vit=VIT;

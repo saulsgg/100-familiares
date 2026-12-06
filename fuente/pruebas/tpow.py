@@ -81,7 +81,7 @@ async def main():
         ok(n==5 and 'noviembre 2026' in ts,'lo que no tiene sale con candado (los 3 de Lava, el de «Papupistan» y el de «Caprini») y al tocarlo dice de dónde sale (%d): %s'%(n,ts[:80]))
         await A.evaluate("(()=>{const s=document.querySelector('#vtry');if(s)s.remove()})()")
         lk=await A.evaluate("(document.querySelector('#profeq [data-cat=pw] .pw-lk[data-pwid=papu_st]')||{}).textContent||''")
-        ok('Papupistan' in lk and 'Misión 7' in lk,'el de «Papupistan» dice de qué misión sale: '+lk[:90])
+        ok('Papupistan' in lk and 'Regalo especial' in lk,'el de «Papupistan» dice que es regalo especial del set: '+lk[:90])
         if await A.evaluate('!!document.querySelector("#vtry")'): await A.click('#vtry [data-vtx]')
         for pg in P.values(): await pg.click('#profx')
         await g.wait_for_timeout(800)
