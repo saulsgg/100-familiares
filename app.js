@@ -1002,7 +1002,7 @@ function profDraw(){try{nubeDraw()}catch(e){}{const cp=$('#crep');if(cp&&cp.hidd
     grp('bu','bu','Burbuja del chat','Normal',['bu_creador','🕰️ Atemporal'],lgc('bu','bu_lg'))+grp('ce','ce','Entrada en la sala de espera','Ninguna',['ce_creador','🕰️ Atemporal']));
   VOWN=OWN;vSlots(OWN,CUR);mdDraw();pwDraw();lgDraw();profExtra();
   /* la maestría del aura se acomoda en el mismo momento (antes llegaba después y el menú brincaba) */
-  try{const E=window.__evo;if(E){E.sync(0);E.box()}}catch(e){}}
+  try{const E=window.__evo;if(E){E.sync(0);E.box()}}catch(e){}try{window.__fgBox&&window.__fgBox()}catch(e){}}
 /* ===================== VESTIDOR (v75): «Lo que traes puesto» en casillas; al tocar una se abre solo esa categoría =====================
    El número rosa de cada casilla cuenta lo que tienes y todavía no has visto ahí (se guarda en este aparato: bt-vseen). */
 const VNM={av:'Animalito',t:'Título',a:'Aura',sk:'Piel',ac:'Accesorio',fo:'Fondo',h:'Caballo',w:'Letras',bu:'Burbuja',ce:'Entrada'};
@@ -1153,7 +1153,7 @@ const STAT_I={'Conectado directo (Wi-Fi)':'📶 Directo por Wi-Fi: tu celular y 
 $('#pstat').addEventListener('click',()=>{const t=STAT_I[$('#pstat').title];if(t)toast(t)});
 /* ===================== FICHAS 🪙 Y LA TIENDITA (todo se guarda en este celular) ===================== */
 /* cuánto da cada cosa: una partida normal deja como 55–70 fichas */
-function myAvF(){return avJoin(P.av,PF.eq.sk,PF.eq.ac,PF.eq.fo)}
+function myAvF(){return avJoin(P.av,PF.eq.sk,PF.eq.ac,foFx(PF.eq))}
 window.avOwn=id=>own('av',id);
 const own=(k,id)=>!!PF.own[k+':'+id]||(x=>!!x&&!!x.lg&&!!PF.ach[x.lg])(shopGet(k,id));
 let COINQ=0,COINT=0;

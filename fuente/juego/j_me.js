@@ -6,7 +6,7 @@ function meLoad(){const p=meProf()||{};p.c=p.c&&typeof p.c==='object'?p.c:{};p.a
   p.coin=Number.isFinite(p.coin)&&p.coin>0?Math.floor(p.coin):0;p.own=p.own&&typeof p.own==='object'?p.own:{};p.tp=p.tp&&typeof p.tp==='object'?p.tp:{};tpFix(p);p.achr=p.achr&&typeof p.achr==='object'?p.achr:{};p.achc=p.achc&&typeof p.achc==='object'?p.achc:{};return p}
 const meSave=p=>{LSx.set('bt-prof',p);try{psSaved(p,LSx.get('bt-myav',null))}catch(e){}};
 /* el animalito del perfil con su piel, accesorio y fondo */
-function meAv(p){const b=avFix(LSx.get('bt-myav',null));if(!(typeof b==='string'&&AVM[b]))return null;return avJoin(b,p.eq.sk,p.eq.ac,p.eq.fo)}
+function meAv(p){const b=avFix(LSx.get('bt-myav',null));if(!(typeof b==='string'&&AVM[b]))return null;return avJoin(b,p.eq.sk,p.eq.ac,foFx(p.eq))}
 let MEGAIN=0,MET=0;
 function meCoin(p,n){n=Math.round(n);if(!(n>0))return;p.coin=(p.coin||0)+n;MEGAIN+=n}
 function meCheck(p){const nu=[];LOGROS.forEach(l=>{if(p.ach[l.id])return;const v=lgVal(p,l);if(v>=l.goal){p.ach[l.id]=Date.now();p.achr[l.id]=lgR(l.id);nu.push(l)}});

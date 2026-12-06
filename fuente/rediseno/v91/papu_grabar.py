@@ -16,6 +16,15 @@ LIST="(()=>{const R=__j.R,L=['Perro','Gato','Pájaro','Tortuga','Pez','Hámster'
 CAP="""([t,fs,bt])=>{let d=document.getElementById('kcap');if(!d){d=document.createElement('div');d.id='kcap';document.body.appendChild(d)}
   d.style.cssText=`position:fixed;left:50%;${bt?'bottom:14px':'top:10px'};transform:translateX(-50%);z-index:2147483647;background:rgba(6,20,12,.82);color:#effff4;font:700 ${fs}px Rubik,system-ui,sans-serif;padding:6px 16px;border-radius:12px;border:2px solid #3dff8a;box-shadow:0 0 14px rgba(61,255,138,.6);max-width:92vw;text-align:center;pointer-events:none`;
   d.textContent=t;d.hidden=!t}"""
+RACE='''(()=>{const d=document.createElement("div");d.id="kra";d.style.cssText="position:fixed;left:3%;top:30%;width:94%;z-index:2147483646;background:#1a0b24;border:3px solid #3dff8a;border-radius:18px;padding:16px;box-shadow:0 0 40px rgba(61,255,138,.45);--hw:150px";document.body.appendChild(d);
+  const L=[{name:"Ana",team:0,rt:1300,uid:"a"},{name:"Beto",team:1,rt:1750,hz:"papu",uid:"b"}],go=()=>{if(!d.isConnected)return;d.innerHTML=raceHTML(L,["ajolote","venado"],["#1fd1c1","#ffb627"],"b");const h=d.querySelector(".hr");h.style.zoom=2.2;raceRun(d,L,true);setTimeout(go,3700)};go()})()'''
+ZAV='''(()=>{const li=%s,v=li.querySelector(".j-pav")||li.querySelector("svg"),L=document.querySelector("#lobby")||li.parentElement;L.style.transition="none";L.style.transform="";void L.offsetWidth;const a=L.getBoundingClientRect(),r=v.getBoundingClientRect();L.style.transformOrigin=(r.left+r.width/2-a.left)+"px "+(r.top+r.height/2-a.top)+"px";L.style.transform="scale(5)"})()'''
+ZOUT='(()=>{const L=document.querySelector("#lobby");L.style.transition="none";L.style.transform="";void L.offsetWidth})()'
+# el aura en grande (en la sala, en chiquito, se recorta al círculo): su animalito grande y en chiquito, sin recorte
+BIG='''(()=>{const li=%s,v=li.querySelector(".j-pav"),d=document.createElement("div");d.id="kau";
+ d.style.cssText="position:fixed;inset:0;z-index:2147483646;background:radial-gradient(circle,#2a1238,#12061a 70%%);display:flex;align-items:center;justify-content:center;gap:12vw";
+ const c=v.cloneNode(true),c2=v.cloneNode(true);c.style.cssText+=";width:40vh;height:40vh;flex:none;margin:0";c2.style.cssText+=";width:12vh;height:12vh;flex:none;margin:0";d.appendChild(c);d.appendChild(c2);
+ const st=document.createElement("style");st.textContent="#kau .auv::before,#kau .auv::after{clip-path:none!important}";d.appendChild(st);document.body.appendChild(d)})()'''
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
@@ -43,12 +52,15 @@ async def main():
         await until(g,'ENTQ.busy',8000);await until(g,'!ENTQ.busy',10000);await g.wait_for_timeout(1500)
         LI='[...document.querySelectorAll("#lteams li")].find(l=>l.textContent.includes("Beto"))'
         await cap('La misma entrada, en cámara lenta');await g.wait_for_timeout(600)
-        await g.evaluate('ENT.speed(.35)');await g.evaluate(f'ENT.fx("ce_papu",{LI},{{p:{{n:"Beto"}}}})');await g.wait_for_timeout(int(2700/.35*.8));await g.evaluate('ENT.speed(1)');await g.wait_for_timeout(700)
+        await g.evaluate('ENT.speed(.35)');await g.evaluate(f'ENT.fx("ce_papu",{LI},{{p:{{n:"Beto"}}}})');await g.evaluate('ENT.speed(1)');await g.wait_for_timeout(500)   # ENT.fx espera a que termine
         await cap('Teles viejas y modo ligero: versión sencilla');await g.wait_for_timeout(500)
-        await g.evaluate(f'ENT.fx("ce_papu",{LI},{{lite:true,p:{{n:"Beto"}}}})');await g.wait_for_timeout(1800)
-        await cap('En la sala: su aura «Implante de neón» y su título «Fantasma de Neón»')
+        await g.evaluate(f'ENT.fx("ce_papu",{LI},{{lite:true,p:{{n:"Beto"}}}})');await g.wait_for_timeout(500)
+        await cap('En la sala: su aura «Implante de neón» y su título «Edgerunner»')
         await g.evaluate(f'(()=>{{const li={LI},L=document.querySelector("#lobby")||li.parentElement,a=L.getBoundingClientRect(),r=li.getBoundingClientRect();L.style.transition="transform .7s ease";L.style.transformOrigin=(r.left+r.width/2-a.left)+"px "+(r.top+r.height/2-a.top)+"px";L.style.transform="scale(2.4)"}})()')
-        await g.wait_for_timeout(4200);await g.evaluate('(()=>{const L=document.querySelector("#lobby");if(L){L.style.transition="";L.style.transform=""}})()');await g.wait_for_timeout(300)
+        await g.wait_for_timeout(3000);await cap('El aura de cerca: delgadita, y cada tanto da un tirón y deja sus ecos')
+        await g.evaluate('(()=>{const L=document.querySelector("#lobby");if(L){L.style.transition="";L.style.transform=""}})()')
+        await g.evaluate(BIG%LI);await g.wait_for_timeout(7000);await g.evaluate('document.getElementById("kau").remove()');await g.wait_for_timeout(300)
+        await cap('Su caballo «Corcel cromado»: 8 ecos, cada uno en otro paso del galope');await g.evaluate(RACE);await g.wait_for_timeout(7400);await g.evaluate('document.getElementById("kra").remove()')
         # a jugar
         await g.set_viewport_size({'width':1920,'height':1080});cap=lambda t,fs=40:g.evaluate(CAP,[t,fs,1])   # la partida, en tamaño de tele (letrero abajo: arriba va el marcador)
         await cap('')
@@ -69,6 +81,8 @@ async def main():
         await until(g,'__j.R.phase==="done"',20000);await g.wait_for_timeout(7500)
         await cap('Teles viejas y modo ligero: robo grande sencillo');await g.wait_for_timeout(500)
         await g.evaluate("void __j.fxp.papu.st({t:1,lite:true})");await g.wait_for_timeout(2300)
+        await cap('Otra vez el robo grande: los ecos llegan primero y la respuesta los sigue');await g.wait_for_timeout(600)
+        await g.evaluate("void __j.fxp.papu.st({t:1,pts:100})");await g.wait_for_timeout(4600)
         tB=time.time()-t0
         for pg in P.values(): await pg.context.close()
         await tv.close()
@@ -85,7 +99,7 @@ async def main():
         await q.evaluate("Object.assign(__bt.PF.own,%s);__bt.PF.eq=eqClean(%s);__bt.pfSave()"%(json.dumps(SET),json.dumps(EQ)))
         await q.evaluate("__bt.profOpen()");await q.wait_for_timeout(400);await q.click('[data-ptab=v]');await q.wait_for_timeout(300)
         await cq('Vestidor con todo el set puesto');await q.wait_for_timeout(2600)
-        for gk,v,t,ms in [('a','au_papu','Aura «Implante de neón»',3800),('t','ti_papu','Título «Fantasma de Neón»',2600),('w','glitch','Letras «Papupistan»',3400),('bu','bu_papu','Burbuja «Pantalla rota»',3000),
+        for gk,v,t,ms in [('a','au_papu','Aura «Implante de neón»',3800),('t','ti_papu','Título «Edgerunner»',2600),('w','glitch','Letras «Papupistan»',3400),('bu','bu_papu','Burbuja «Pantalla rota»',3000),
                           ('fo','fo_papu','Fondo «Ciudad bajo la lluvia»',3200),('h','papu','Caballo «Corcel cromado»',4600),('ce','ce_papu','Entrada «Modo Papupistan»',3600),('pw','papu_st','Poder «Robo en cámara lenta»',4200)]:
             await q.evaluate("(()=>{const s=document.querySelector('#vtry');if(s)s.remove()})()")
             await cq(t);await q.evaluate(f"__vtry({json.dumps(gk)},{json.dumps(v)},'')");await q.wait_for_timeout(ms)

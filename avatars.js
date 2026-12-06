@@ -409,7 +409,8 @@ const HSKIN={fuego:['#c2410c','#ffb020'],uni:['#fbf8ff','url(#hrRain)'],fant:['r
   /* del logro «Daitaku Helios»: café oscuro con crin café y azul rey */helios:['#7a4426','url(#hrHel)'],
   /* del logro «Jinete»: blanco con manchas cafés (HPIN) y crin café */pinto:['#f6f0e4','#5a3418'],
   /* del logro «Bicampeón»: dorado con crin morada, corona con piedras y destellos */corona:['#f5c518','#7b2cbf'],
-  /* del set «Papupistan»: cromado oscuro con crin verde; papueco = sus ecos verdes en la carrera */papu:['#2c3440','#3dff8a'],papueco:['#3dff8a','#efff7a']};
+  /* del set «Papupistan»: cromado oscuro con crin verde; papueco = sus ecos verdes en la carrera */papu:['#2c3440','#3dff8a'],papueco:['#3dff8a','#efff7a'],
+  /* del set «Caprini»: casi negro con crin roja; en la carrera lo rodea su campo magnético con rayos (HCPZ) */capri:['#24121a','#ff2a3a']};
 /* oscurece un color #rrggbb (contornos y patas de atrás); si no es un color simple, usa el de repuesto */
 const hxDk=(c,f,d)=>{const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return d;const n=parseInt(m[1],16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*f).toString(16).padStart(2,'0')).join('')};
 /* galope: [rodilla, casco] medidos desde la cadera (h) o el hombro (f); las patas del otro lado van un cuadro adelantadas */
@@ -461,15 +462,31 @@ function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxD
   <ellipse cx="303" cy="65" rx="6" ry="3.6" fill="#ff7aa6" opacity=".5"/>
   <g fill="none" stroke-linecap="round"><path d="M284 40C286 54 290 64 296 72L308 77M323 44L308 77" stroke="${O}" stroke-width="9"/><path d="M284 40C286 54 290 64 296 72L308 77M323 44L308 77" stroke="#ffd23f" stroke-width="5"/></g>
   <circle cx="296" cy="72" r="4.5" fill="#fff3b0" stroke="${O}" stroke-width="2.5"/></svg>`}
+/* el campo del «Corcel magnético» (set «Caprini»): líneas de campo que corren alrededor y rayos rojos que chisporrotean
+   (cambian de forma cada ~80 ms y se prenden a ratos); mismo viewBox que el caballo. Solo SMIL (sirve en Chrome 79). */
+const HCPZ=(function(){let sd=7;const rn=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
+  const jit=(P,j)=>P.map((p,i)=>i&&i<P.length-1?[p[0]+(rn()-.5)*j,p[1]+(rn()-.5)*j]:p).map(p=>p[0].toFixed(0)+','+p[1].toFixed(0)).join(' ');
+  const A=[[[52,80],[82,60],[108,72],[138,50],[168,62],[198,46],[230,58],[256,32],[284,18]],[[118,158],[138,176],[160,164],[186,186],[212,170],[238,184],[262,156]],
+    [[326,30],[344,16],[336,6],[358,-4]],[[40,104],[22,116],[30,128],[8,140]],[[250,140],[276,152],[270,170],[296,182]]];
+  let s='<svg viewBox="0 -6 360 230" aria-hidden="true"><g fill="none" stroke-linecap="round">';
+  /* las líneas de campo: dos óvalos punteados que corren en sentidos contrarios */
+  [[178,104,182,74,'#ff2a3a','-60'],[188,108,158,92,'#ff8a95','60']].forEach(([cx,cy,rx,ry,c,o],i)=>{s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" stroke="${c}" stroke-width="${i?4:6}" stroke-dasharray="30 14 8 14" opacity="${i?.55:.75}"><animate attributeName="stroke-dashoffset" values="0;${o}" dur="${i?.7:.5}s" repeatCount="indefinite"/></ellipse>`});
+  A.forEach((P,i)=>{const v=[0,1,2].map(()=>jit(P,30)).join(';'),d=(.8+rn()*.8).toFixed(2),k=(rn()*.5).toFixed(2);
+    s+=`<g opacity="0"><animate attributeName="opacity" values="0;1;.3;1;.2;1;0;0" keyTimes="0;.04;.09;.14;.2;.28;.36;1" dur="${d}s" begin="-${k}s" repeatCount="indefinite"/>`+
+      [['#ff1a30',16,.4],['#ff2a3a',8,.95],['#ffe6e9',3.2,1]].map(([c,w,o])=>`<polyline points="${jit(P,0)}" stroke="${c}" stroke-width="${w}" opacity="${o}" stroke-linejoin="round"><animate attributeName="points" values="${v}" dur=".24s" calcMode="discrete" repeatCount="indefinite"/></polyline>`).join('')+'</g>'});
+  return s+'</g></svg>'})();
 function raceHTML(L,av,col,me){const A=p=>p.av&&AVM[p.av]?p.av:av[p.team],E=s=>String(s).replace(/[<>"&]/g,'');
   return `<div class="hr" role="img" aria-label="Carrera: ${L.map((p,i)=>`${i+1}. ${E(p.name)}`).join(', ')}">`+
-  L.map((p,i)=>{let a=null;try{a=p.au!=null&&p.au!==-1&&p.hz!=='creador'&&p.hz!=='papu'&&auraCol(p.au)}catch(e){}
+  L.map((p,i)=>{let a=null;try{a=p.au!=null&&p.au!==-1&&p.hz!=='creador'&&p.hz!=='papu'&&p.hz!=='capri'&&auraCol(p.au)}catch(e){}
     /* el caballo «Atemporal» deja dos ecos de sí mismo desfasados en el tiempo (en vez de la estela del aura) */
     const ec=p.hz==='creador'?['e2','e1'].map(k=>`<span class="hr-echo ${k}">${horseSVG(i,'atmeco',0)}</span>`).join(''):'';
-    /* el «Corcel cromado» (set «Papupistan») deja atrás ecos verdes que se quedan donde pasó y se apagan (el poder de cámara lenta) */
-    const ep=p.hz==='papu'?['p1','p2','p3','p4'].map(k=>`<span class="hr-echo hr-pe ${k}">${horseSVG(i,'papueco',0)}</span>`).join(''):'';
-    return `<div class="hr-lane${me&&p.uid===me?' me':''}${a?' au':''}" style="--c:${col[p.team]}${a?`;--a1:${a[0]};--a2:${a[1]}`:''}"><span class="hr-nm">${avSVG(A(p),'hr-av')}<span>${E(p.name)}</span></span>`+
-    `<span class="hr-trk"><i class="hr-gate"></i><span class="hr-go"><i class="hr-tr"></i><span class="hr-run${a?' hra':''}"><i class="hr-dust"></i><i class="hr-aur"></i>${ec}${ep}${horseSVG(i,p.hz,i+1)}</span></span><u class="hr-meta"></u></span>`+
+    /* el «Corcel cromado» (set «Papupistan») deja atrás 8 ecos (uno cada 90 ms, cada uno congelado en su paso del galope y de otro
+       color, del amarillo al aguamarina) que se quedan donde pasó y se apagan (el poder de cámara lenta) */
+    const ep=p.hz==='papu'?[1,2,3,4,5,6,7,8].map(k=>`<span class="hr-echo hr-pe p${k}">${horseSVG(i,'papueco',0)}</span>`).join(''):'';
+    /* el «Corcel magnético» (set «Caprini») corre dentro de su campo, con rayos rojos y una estela de interferencia */
+    const ez=p.hz==='capri'?'<i class="hr-cpt"></i>':'',ez2=p.hz==='capri'?'<span class="hr-cpz">'+HCPZ+'</span>':'';
+    return `<div class="hr-lane${me&&p.uid===me?' me':''}${a?' au':''}${p.hz==='papu'?' hz-pp':''}" style="--c:${col[p.team]}${a?`;--a1:${a[0]};--a2:${a[1]}`:''}"><span class="hr-nm">${avSVG(A(p),'hr-av')}<span>${E(p.name)}</span></span>`+
+    `<span class="hr-trk"><i class="hr-gate"></i><span class="hr-go"><i class="hr-tr"></i><span class="hr-run${a?' hra':''}"><i class="hr-dust"></i><i class="hr-aur"></i>${ec}${ep}${ez}${horseSVG(i,p.hz,i+1)}${ez2}</span></span><u class="hr-meta"></u></span>`+
     `<span class="hr-t"><em>${i+1}°</em>${(p.rt/1000).toFixed(2)} s</span></div>`}).join('')+`<span class="hr-flash"></span><span class="hr-slowt">📸 FOTO FINISH</span><span class="hr-photo">¡Por una nariz!</span></div>`}
 /* foto final: si los dos primeros llegaron casi juntos, sale una foto con las dos cabezas en la meta y sus tiempos */
 function racePhoto(hr,L){if(!hr||!L[1]||hr.querySelector('.hr-pf'))return;const H=hr.clientHeight;if(H<70)return;

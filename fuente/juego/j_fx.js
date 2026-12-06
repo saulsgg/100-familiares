@@ -183,6 +183,13 @@ window.__cinta=function(){return cinta.apply(this,arguments)};
 function fxTrail(E,el,f){let lx=null,ly=null;E.d((x,t,dt)=>{if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   if(lx!=null&&dt>0)f(E,cx,cy,(cx-lx)/dt,(cy-ly)/dt,dt);lx=cx;ly=cy;return true})}
 /* el rectángulo de un elemento en la pantalla */
+/* copia de un elemento con su estilo calculado ya puesto (fuera de su lugar pierde las reglas de su contenedor); con r, encima
+   de donde está (si la página está escalada, la copia lleva la misma escala: transform-origin arriba a la izquierda) */
+function fxInl(a,b){const cs=getComputedStyle(a);let t='';for(let i=0;i<cs.length;i++){const p=cs[i];if(/^(transition|animation)/.test(p))continue;t+=p+':'+cs.getPropertyValue(p)+';'}
+  b.style.cssText=t+'transition:none;animation:none';for(let i=0;i<a.children.length&&i<b.children.length;i++)fxInl(a.children[i],b.children[i])}
+function fxClone(el,r){const c=el.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(z=>z.removeAttribute('id'));fxInl(el,c);
+  if(r){const w=el.offsetWidth||r.width,h=el.offsetHeight||r.height,k=w?r.width/w:1;c.style.position='absolute';c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=w+'px';c.style.height=h+'px';
+    c.style.margin='0';c.style.pointerEvents='none';c.style.opacity='1';c.style.filter='none';c.style.transformOrigin='0 0';c.style.transform=k!==1?`scale(${k.toFixed(4)})`:'none';c.__k=k}return c}
 const fxRect=el=>{try{return el.getBoundingClientRect()}catch(e){return{left:0,top:0,width:0,height:0,right:0,bottom:0}}};
 /* ¿modo ligero? */
 const fxLite=()=>{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};

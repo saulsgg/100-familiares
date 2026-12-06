@@ -267,19 +267,27 @@ AU.navidad={n:'Nevada mágica',k:'navidad',shop:1,t:'Nevada mágica',sub:'Exclus
 /* set «Papupistan» (v91; dibujo provisional): implante de circuito verde con datos que corren y una mira que gira y se
    detiene; cada 4 s el poder se activa: el aro deja 3 ecos (turquesa, verde y lima) que se quedan atrás y se apagan. */
 AU.papu={n:'Implante de neón',k:'papu',shop:1,t:'Implante de neón',sub:'Aura del set «Papupistan»',em:'',snap:1.25,
- d:'Un <b>aro de circuito verde</b> con datos que corren y una <b>mira</b> que gira y se detiene. Cada tanto <b>el poder se activa</b>: el aro deja <b>ecos</b> de colores que se quedan atrás y se apagan.',
- g(p,D){const KT='keyTimes="0;.72;.76;.9;1"';
-  const echo=(dx,c,o)=>`<g opacity="0">${circ(112,c,4)}${circ(112,c,10,'stroke-opacity=".25"')}${A('opacity',`0;0;${o};0;0`,4,KT)}${AT('translate',`0 0;0 0;${dx} 0;${f(dx*1.15)} 0;0 0`,4,KT)}</g>`;
-  let b=`<g>${halo(p,D,'#3dff8a',106,150,.6)}${A('opacity','.75;.75;1;.75;.75',4,KT)}</g>`+echo(-34,'#21ffcf',.55)+echo(-22,'#3dff8a',.7)+echo(-11,'#a8ff3e',.85)+
-    circ(112,'#062616',12)+`<g>${circ(112,'#3dff8a',3.2,'stroke-dasharray="30 8 6 8 60 14 4 10" stroke-linecap="round"')}${spin(9)}</g>`+
-    `<g>${circ(124,'#a8ff3e',1.6,'stroke-dasharray="3 9" opacity=".7"')}${spin(14,1)}</g>`+
-    `<circle cx="100" cy="100" r="112" fill="none" stroke="#efffd8" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="14 690">${A('stroke-dashoffset','0;-704',2.2)}</circle>`;
-  /* la mira: 4 marcas que giran, se detienen y vuelven a girar */
-  let mi='';[0,90,180,270].forEach(a=>{const[x1,y1]=pol(128,a),[x2,y2]=pol(144,a);mi+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#3dff8a" stroke-width="4" stroke-linecap="round"/>`});
-  const arcs=[[-30,30],[150,210]].map(([a0,a1])=>{const[x0,y0]=pol(136,a0),[x1,y1]=pol(136,a1);return `<path d="M${x0} ${y0}A136 136 0 0 1 ${x1} ${y1}" fill="none" stroke="#21ffcf" stroke-width="2.6" stroke-linecap="round"/>`}).join('');
-  const fr=`<g>${mi}${arcs}${AT('rotate','0 100 100;90 100 100;90 100 100;200 100 100;200 100 100;360 100 100',5,'keyTimes="0;.2;.45;.6;.85;1"')}</g>`+
-    `<g fill="#3dff8a" font-family="monospace" font-weight="800" font-size="12"><text x="168" y="-6">0x64</text><text x="-34" y="214">100%</text>${A('opacity','1;1;0;1;0;1',3,'keyTimes="0;.7;.74;.78;.82;1"')}</g>`;
-  return{b,f:fr}}};
+  d:'Un <b>aro de circuito verde</b>, delgadito, con datos que corren y una <b>mira</b> que gira y se detiene. Cada tanto <b>el poder se activa</b>: el aro da un tirón de lado a lado y en cada lugar por donde pasa deja un <b>eco</b> de color (del aguamarina al amarillo) que se queda quieto y se apaga.',
+  g(p,D){const T=4.6,a0=.6,a1=.8,N=8,
+   /* el tirón: a la izquierda, a la derecha y de regreso al centro (más corto cada vez) */
+   X=u=>-26*Math.sin(2*Math.PI*u)*(1-.38*u),
+   EC=u=>mix('#46e8ff','#efff7a',u),
+   KT=[0,a0];for(let i=1;i<=N;i++)KT.push(f(a0+(a1-a0)*i/N));KT.push(1);
+   const mv=AT('translate',['0 0','0 0'].concat(Array.from({length:N},(_,i)=>f(X((i+1)/N))+' 0'),['0 0']).join(';'),T,`keyTimes="${KT.join(';')}"`);
+   let b=`<g>${halo(p,D,'#3dff8a',106,146,.45)}${A('opacity','.6;.6;1;.6;.6',T,`keyTimes="0;${a0};${f((a0+a1)/2)};${f(a1+.08)};1"`)}</g>`;
+   /* los ecos: uno en cada lugar por donde pasó el aro (se quedan quietos y se apagan; el más viejo, aguamarina) */
+   for(let k=1;k<N;k++){const u=k/N,t=f(a0+(a1-a0)*u),t2=f(Math.min(.985,+t+.15)),c=EC(u),x=f(X(u));
+     b+=`<g transform="translate(${x} 0)" opacity="0">${A('opacity',`0;0;.85;.5;0;0`,T,`keyTimes="0;${t};${f(+t+.004)};${f(+t+.06)};${t2};1"`)}${circ(112,c,7,'stroke-opacity=".2"')}${circ(112,c,2)}</g>`}
+   /* el aro (delgadito) con su tirón */
+   b+=`<g>${mv}${circ(112,'#062616',5.5,'opacity=".75"')}<g>${circ(112,'#3dff8a',2,'stroke-dasharray="30 8 6 8 60 14 4 10" stroke-linecap="round"')}${spin(9)}</g>`+
+     `<circle cx="100" cy="100" r="112" fill="none" stroke="#efffd8" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="14 690">${A('stroke-dashoffset','0;-704',2.2)}</circle></g>`+
+     `<g>${circ(122,'#a8ff3e',1.1,'stroke-dasharray="3 9" opacity=".6"')}${spin(14,1)}</g>`;
+   /* la mira: 4 marcas que giran, se detienen y vuelven a girar; en el tirón se va con el aro */
+   let mi='';[0,90,180,270].forEach(a=>{const[x1,y1]=pol(128,a),[x2,y2]=pol(142,a);mi+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#3dff8a" stroke-width="3" stroke-linecap="round"/>`});
+   const arcs=[[-30,30],[150,210]].map(([q0,q1])=>{const[x0,y0]=pol(135,q0),[x1,y1]=pol(135,q1);return `<path d="M${x0} ${y0}A135 135 0 0 1 ${x1} ${y1}" fill="none" stroke="#21ffcf" stroke-width="1.8" stroke-linecap="round"/>`}).join('');
+   const fr=`<g>${mv}<g>${mi}${arcs}${AT('rotate','0 100 100;90 100 100;90 100 100;200 100 100;200 100 100;360 100 100',5,'keyTimes="0;.2;.45;.6;.85;1"')}</g></g>`+
+     `<g fill="#3dff8a" font-family="monospace" font-weight="800" font-size="11"><text x="168" y="-6">0x64</text><text x="-34" y="214">100%</text>${A('opacity','1;1;0;1;0;1',3,'keyTimes="0;.7;.74;.78;.82;1"')}</g>`;
+   return{b,f:fr}}};
 /* «Campo magnético» del set «Caprini» (regalo, dic 2026; DEMO en rojo): líneas de fuerza que corren alrededor del animalito,
    un aro rojo con un pulso EMP que sale cada tanto y rayos rojos que chisporrotean de un lado a otro del aro. */
 AU.capri={n:'Campo magnético',k:'capri',shop:1,t:'Campo magnético',sub:'Aura del set «Caprini»',em:'',snap:1.25,
@@ -289,12 +297,17 @@ AU.capri={n:'Campo magnético',k:'capri',shop:1,t:'Campo magnético',sub:'Aura d
   let b=`<g>${halo(p,D,RC,108,150,.6)}${A('opacity','.65;1;.65',1.7)}</g>`;
   /* las líneas de fuerza: 3 elipses que corren (detrás del animalito) */
   [0,60,120].forEach((rot,i)=>{b+=`<g transform="rotate(${rot} 100 100)"><ellipse cx="100" cy="100" rx="152" ry="56" fill="none" stroke="${i===1?RL:RC}" stroke-width="2.4" stroke-dasharray="20 10 4 10" stroke-linecap="round" opacity=".8">${A('stroke-dashoffset',i%2?'0;88':'88;0',1.4+i*.35)}</ellipse></g>`});
+  /* chispas que viajan por las líneas de fuerza (pasan por detrás del animalito: como si le dieran la vuelta) */
+  [0,60,120].forEach((rot,i)=>{const P='M-52 100a152 56 0 1 0 304 0a152 56 0 1 0-304 0';for(let k=0;k<2;k++){const du=f(2.2+i*.4),bg=f(k*du/2+i*.3);
+    b+=`<g transform="rotate(${rot} 100 100)"><g opacity="0">${A('opacity','0;1;1;0',du,`keyTimes="0;.08;.9;1" begin="-${bg}s"`)}<circle r="9" fill="${RC}" opacity=".35"/><circle r="4.2" fill="${RL}"/><circle r="2" fill="${RW}"/><animateMotion path="${P}" dur="${du}s" begin="-${bg}s" repeatCount="indefinite"${i%2?' keyPoints="1;0" keyTimes="0;1" calcMode="linear"':''}/></g></g>`}});
   b+=circ(112,'#2a0006',13)+circ(112,RC,3.2)+`<g>${circ(124,RL,1.6,'stroke-dasharray="3 9" opacity=".75"')}${spin(10,1)}</g>`+
     `<circle cx="100" cy="100" r="112" fill="none" stroke="${RW}" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 694">${A('stroke-dashoffset','0;-704',1.8)}</circle>`;
   /* el pulso EMP que sale del aro cada 3 s */
   b+=`<circle cx="100" cy="100" r="112" fill="none" stroke="${RC}" stroke-width="3" opacity="0">${A('r','112;112;158;158',3,'keyTimes="0;.7;.95;1"')}${A('opacity','0;0;.9;0;0',3,'keyTimes="0;.69;.71;.95;1"')}${A('stroke-width','3;3;6;1;1',3,'keyTimes="0;.7;.72;.95;1"')}</circle>`;
   /* enfrente: rayos rojos que cruzan pedazos del aro y parpadean, cada uno a su tiempo */
-  let fr='';[[200,282,0],[18,96,.7],[110,172,1.45],[298,352,2.1],[60,130,2.6]].forEach(([a0,a1,o])=>{const d=zz(a0,a1,118,.55);
+  /* ramita que le sale a cada rayo hacia afuera */
+  const br=(a,r0,r1)=>{const P=[pol(r0,a)];for(let k=1;k<=3;k++){const u=k/3;P.push(pol(r0+(r1-r0)*u,a+(Math.random()-.5)*14))}return 'M'+P.map(q=>f(q[0])+' '+f(q[1])).join('L')};
+  let fr='';[[200,282,0],[18,96,.7],[110,172,1.45],[298,352,2.1],[60,130,2.6]].forEach(([a0,a1,o])=>{const d=zz(a0,a1,118,.55)+br((a0+a1)/2+(Math.random()-.5)*20,118,146)+br(a0+(a1-a0)*.25,118,96);
     fr+=`<g opacity="0"><path d="${d}" fill="none" stroke="${RC}" stroke-width="8" stroke-opacity=".3" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${RL}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${RW}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>${A('opacity','0;1;.25;1;0;0',3,`keyTimes="0;.04;.07;.1;.14;1" begin="-${o}s"`)}</g>`});
   /* chispitas sobre el aro */
   [[40,.3],[150,1.2],[250,2],[330,.8]].forEach(([a,o])=>{const[x,y]=pol(112,a);fr+=`<circle cx="${x}" cy="${y}" r="3.4" fill="${RW}" opacity="0"><animate attributeName="opacity" values="0;1;0;0" dur="1.5s" keyTimes="0;.1;.25;1" begin="-${o}s" repeatCount="indefinite"/></circle>`});
@@ -353,7 +366,7 @@ const SVG=(D,body)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 32
 /* versión quieta (modo ligero): sin animaciones, cada cosa con el primer valor de su animación */
 let still=s=>s;
 try{const DP=new DOMParser(),XS=new XMLSerializer();still=s=>{try{const d=DP.parseFromString(s,'image/svg+xml');if(d.getElementsByTagName('parsererror').length)return s;
-  ['animate','animateTransform'].forEach(tg=>{const L=d.getElementsByTagName(tg);for(let i=L.length-1;i>=0;i--){const an=L[i],pa=an.parentNode,v=String(an.getAttribute('values')||an.getAttribute('from')||'').split(';')[0].trim();
+  ['animate','animateTransform','animateMotion'].forEach(tg=>{const L=d.getElementsByTagName(tg);for(let i=L.length-1;i>=0;i--){const an=L[i],pa=an.parentNode,v=tg==='animateMotion'?'':String(an.getAttribute('values')||an.getAttribute('from')||'').split(';')[0].trim();
     if(v&&pa){if(tg==='animateTransform')pa.setAttribute('transform',(an.getAttribute('type')||'translate')+'('+v+')');else pa.setAttribute(an.getAttribute('attributeName'),v)}pa.removeChild(an)}});
   return XS.serializeToString(d)}catch(e){return s}}}catch(e){}
 const URLS=[];const url=s=>{let u;try{u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));URLS.push(u)}catch(e){u='data:image/svg+xml,'+encodeURIComponent(s)}return 'url("'+u+'")'};

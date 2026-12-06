@@ -46,7 +46,7 @@ const SHOP=[
      cyberpunk, con diseño propio. Sale de la cadena de 7 «Misiones Papupistan» (SETCH en eventos.js, una nueva cada 3 días);
      del 27 al 31 de diciembre las piezas 1 a 5 que falten se pueden comprar ahí mismo (caras). Las letras «Papupistan» son las
      de la tienda (id 'glitch'). */
-  {id:'bu_papu',k:'bu',r:4,n:'Burbuja «Pantalla rota»',ns:1,set:'papu'},{id:'ti_papu',k:'ti',r:4,n:'Fantasma de Neón',ns:1,set:'papu',c:' tit-papu'},
+  {id:'bu_papu',k:'bu',r:4,n:'Burbuja «Pantalla rota»',ns:1,set:'papu'},{id:'ti_papu',k:'ti',r:4,n:'Edgerunner',ns:1,set:'papu',c:' tit-papu'},
   {id:'fo_papu',k:'fo',r:4,n:'Fondo «Ciudad bajo la lluvia»',ns:1,set:'papu'},{id:'papu',k:'hz',r:4,n:'Corcel cromado',ns:1,set:'papu'},
   {id:'ce_papu',k:'ce',r:5,n:'Entrada: «Modo Papupistan»',ns:1,set:'papu'},{id:'au_papu',k:'au',r:5,n:'Aura «Implante de neón»',ns:1,set:'papu'},
   /* evento Navidad a Reyes (plan grande, dic 2026): el aura solo sale con la ficha de evento; los títulos con misiones y racha del evento */
@@ -61,6 +61,8 @@ const SHOP=[
      (rayos rojos, pulso EMP, interferencia), sin personaje. */
   {id:'ce_capri',k:'ce',r:5,n:'Entrada: «Apagón»',ns:1,set:'capri'},{id:'au_capri',k:'au',r:5,n:'Aura «Campo magnético»',ns:1,set:'capri'},
   {id:'capri',k:'wr',r:4,n:'Letras hackeadas',ns:1,set:'capri'},
+  {id:'bu_capri',k:'bu',r:4,n:'Burbuja «Interferencia»',ns:1,set:'capri'},{id:'ti_capri',k:'ti',r:4,n:'IA Rebelde',ns:1,set:'capri',c:' tit-capri'},
+  {id:'fo_capri',k:'fo',r:4,n:'Fondo «Tormenta eléctrica»',ns:1,set:'capri'},{id:'capri',k:'hz',r:4,n:'Corcel magnético',ns:1,set:'capri'},
   {id:'neon',k:'wr',r:2,n:'Letras neón'},{id:'hielo',k:'wr',r:3,n:'Letras de hielo'},{id:'fuego',k:'wr',r:4,n:'Letras de fuego'},{id:'arcoiris',k:'wr',r:5,n:'Letras arcoíris'},
   {id:'chicle',k:'wr',r:0,n:'Letras de chicle'},{id:'tiza',k:'wr',r:0,n:'Letras de gis'},{id:'comic',k:'wr',r:1,n:'Letras de cómic'},{id:'retro',k:'wr',r:1,n:'Letras de maquinita'},
   {id:'mar',k:'wr',r:2,n:'Letras de mar'},{id:'sombra',k:'wr',r:2,n:'Letras 3D'},{id:'glitch',k:'wr',r:3,n:'Letras Papupistan'},{id:'holo',k:'wr',r:4,n:'Letras holograma'},
@@ -206,6 +208,56 @@ FOND.fo_papu=['<linearGradient id="fg-papu" x1="0" y1="0" x2="0" y2="1"><stop of
   s+='<text x="66" y="70" font-family="Rubik,sans-serif" font-weight="800" font-size="8" fill="#a8ff3e" style="filter:drop-shadow(0 0 2px #a8ff3e)">TACOS 24H</text>';
   let rain='<g stroke="#b9ffd6" stroke-width=".7" opacity=".4">';for(let i=0;i<26;i++){const rx=Math.round(r(i+40)*130),ry=Math.round(r(i+70)*120);rain+=`<line x1="${rx}" y1="${ry}" x2="${rx-2}" y2="${ry+7}"><animateTransform attributeName="transform" type="translate" from="0 -120" to="-12 120" dur="${(.7+r(i)*.5).toFixed(2)}s" begin="-${r(i+9).toFixed(2)}s" repeatCount="indefinite"/></line>`}
   return s+rain+'</g><rect y="108" width="120" height="12" fill="#010a06" opacity=".7"/>'})()];
+/* set «Caprini»: cielo rojo de tormenta eléctrica sobre una torre de alta tensión; los rayos caen al azar (dibujo provisional) */
+FOND.fo_capri=['<linearGradient id="fg-capri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a030b"/><stop offset=".55" stop-color="#5a0816"/><stop offset="1" stop-color="#120104"/></linearGradient>','url(#fg-capri)',(function(){
+  const r=i=>{const x=Math.sin(i*57.3+7.7)*9173.1;return x-Math.floor(x)};
+  /* nubes de tormenta arriba */
+  let s='<g fill="#1c0207" opacity=".8"><ellipse cx="14" cy="10" rx="34" ry="14"/><ellipse cx="60" cy="4" rx="34" ry="12"/><ellipse cx="108" cy="12" rx="32" ry="14"/></g>';
+  /* todo el cielo se prende de rojo cuando cae un rayo (se nota alrededor del animalito) */
+  s+='<rect width="120" height="120" fill="#ff2a3a" opacity="0"><animate attributeName="opacity" values="0;0;.45;.08;.35;0;0" keyTimes="0;.42;.44;.46;.48;.56;1" dur="3.7s" repeatCount="indefinite"/></rect>';
+  s+='<rect width="120" height="120" fill="#ffd0d5" opacity="0"><animate attributeName="opacity" values="0;0;.3;0;0" keyTimes="0;.12;.135;.17;1" dur="2.9s" repeatCount="indefinite"/></rect>';
+  /* rayos en las orillas (lo que no tapa el animalito): un tramo grueso rojo y el centro casi blanco; parpadean dos veces */
+  const B=[['M8 2L14 16L6 21L15 36L8 40L13 58',.42,'3.7s'],['M112 0L104 15L113 20L103 34L110 38L102 54',.12,'2.9s'],['M36 0L32 9L38 12L33 20',.7,'4.3s'],['M86 0L90 8L84 12L89 19',.25,'3.3s']];
+  B.forEach(([d,k,dur])=>{const v=`<animate attributeName="opacity" values="0;0;1;.15;.9;0;0" keyTimes="0;${k};${(k+.015).toFixed(3)};${(k+.03).toFixed(3)};${(k+.045).toFixed(3)};${(k+.09).toFixed(3)};1" dur="${dur}" repeatCount="indefinite"/>`;
+    s+=`<g opacity="0" fill="none" stroke-linejoin="round" stroke-linecap="round">${v}<path d="${d}" stroke="#ff2a3a" stroke-width="4.5" opacity=".5"/><path d="${d}" stroke="#ff6a78" stroke-width="2.2"/><path d="${d}" stroke="#fff0f2" stroke-width=".9"/></g>`});
+  /* dos torres de alta tensión a los lados con su foco que parpadea y los cables */
+  const tw=(x,h,k)=>`<g transform="translate(${x} ${120-h}) scale(${k})" stroke="#0e0103" stroke-width="2.2" fill="none" stroke-linejoin="round"><path d="M-10 ${h/k}L0 0L10 ${h/k}M-8 ${h/k*.8}L8 ${h/k*.8}M-6 ${h/k*.55}L6 ${h/k*.55}M-4 ${h/k*.3}L4 ${h/k*.3}M-8 ${h/k*.8}L6 ${h/k*.55}M8 ${h/k*.8}L-6 ${h/k*.55}M-6 ${h/k*.55}L4 ${h/k*.3}M6 ${h/k*.55}L-4 ${h/k*.3}M-13 ${h/k*.18}L13 ${h/k*.18}"/></g>`+
+    `<circle cx="${x}" cy="${120-h-1}" r="1.8" fill="#ff2a3a"><animate attributeName="opacity" values="1;.15;1" dur="1.4s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${120-h-1}" r="5" fill="#ff2a3a" opacity=".3"><animate attributeName="opacity" values=".4;0;.4" dur="1.4s" repeatCount="indefinite"/></circle>`;
+  s+=tw(9,62,1)+tw(111,54,.9);
+  s+='<g stroke="#ff4a5a" stroke-width=".6" fill="none" opacity=".75"><path d="M0 69Q9 70 22 73Q60 84 98 76Q104 74 120 72"/></g>';
+  /* chispitas que corren por el cable */
+  s+='<g opacity="0"><animate attributeName="opacity" values="1;1" dur="1s" repeatCount="indefinite"/>';for(let i=0;i<3;i++)s+=`<circle r="1.3" fill="#ffd0d5"><animateMotion path="M0 69Q9 70 22 73Q60 84 98 76Q104 74 120 72" dur="${(1.8+r(i)*.8).toFixed(2)}s" begin="-${r(i+5).toFixed(2)}s" repeatCount="indefinite"/></circle>`;s+='</g>';
+  /* lluvia fina */
+  let rain='<g stroke="#ffc2c8" stroke-width=".6" opacity=".35">';for(let i=0;i<22;i++){const rx=Math.round(r(i+40)*130),ry=Math.round(r(i+70)*120);rain+=`<line x1="${rx}" y1="${ry}" x2="${rx-2}" y2="${ry+6}"><animateTransform attributeName="transform" type="translate" from="0 -120" to="-12 120" dur="${(.75+r(i)*.5).toFixed(2)}s" begin="-${r(i+9).toFixed(2)}s" repeatCount="indefinite"/></line>`}
+  return s+rain+'</g><rect y="112" width="120" height="8" fill="#050001" opacity=".8"/>'})()];
+/* el mismo fondo con su «efecto especial» prendido (opción del vestidor, PF.eq.fg): el animalito se glitchea con los rayos.
+   Viaja dentro del id del animalito (…~fo_caprig) para que la tele lo vea igual. */
+FOND.fo_caprig=FOND.fo_capri.concat(['g']);
+/* DEMO (dic 2026): el animalito «se teletransporta» al mismo ritmo que caen los rayos del fondo (3.7 s y 2.9 s): le cae un rayo,
+   se apaga en estática roja, salta de lugar con doble imagen roja y blanca, lo cortan en franjas que se corren y regresa.
+   Todo en el espacio de 200×200 del animalito; ids fg- + letras (avComp les pone número). */
+function avGlitch(art){const D='dur="3.7s" repeatCount="indefinite"',D2='dur="2.9s" repeatCount="indefinite"';
+  const T=(v,k,d)=>`<animateTransform attributeName="transform" type="translate" calcMode="discrete" values="${v}" keyTimes="${k}" ${d||D}/>`,O=(v,k,d)=>`<animate attributeName="opacity" calcMode="discrete" values="${v}" keyTimes="${k}" ${d||D}/>`;
+  const defs='<defs><filter id="fg-caprir" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .16  0 0 0 0 .23  0 0 0 1 0"/></filter>'+
+    '<filter id="fg-capriw" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .93  0 0 0 .85 0"/></filter>'+
+    '<clipPath id="fg-capria"><rect x="-20" width="240" height="26"><animate attributeName="y" calcMode="discrete" values="40;40;118;62;150;40" keyTimes="0;.42;.44;.46;.475;.5" '+D+'/></rect></clipPath>'+
+    '<clipPath id="fg-caprib"><rect x="-20" width="240" height="14"><animate attributeName="y" calcMode="discrete" values="90;90;30;160;96" keyTimes="0;.425;.445;.465;.49" '+D+'/></rect></clipPath>'+
+    '<pattern id="fg-capris" width="200" height="6" patternUnits="userSpaceOnUse"><rect width="200" height="2.4" fill="#ff2a3a" opacity=".55"/></pattern></defs>';
+  /* el animalito: brinca de lugar y se apaga un instante en el rayo grande; en el rayo chico da un saltito */
+  let s=defs+`<g>${T('0 0;0 0;-14 0;16 3;-6 0;0 0','0;.42;.435;.45;.465;.49')}${O('1;1;0;1;.35;1;1','0;.42;.43;.445;.46;.475;1')}`+
+    `<g>${T('0 0;0 0;7 0;-4 0;0 0','0;.12;.13;.145;.16',D2)}${art}</g></g>`;
+  /* su doble imagen: roja corrida a la derecha y blanca a la izquierda (solo en el golpe) */
+  s+=`<g opacity="0" filter="url(#fg-caprir)" style="mix-blend-mode:screen">${O('0;0;.9;.45;.7;0','0;.42;.43;.445;.46;.5')}${T('0 0;0 0;10 0;-8 0;12 0;0 0','0;.42;.435;.45;.465;.5')}${art}</g>`;
+  s+=`<g opacity="0" filter="url(#fg-capriw)" style="mix-blend-mode:screen">${O('0;0;.45;0;.4;0','0;.425;.435;.45;.46;.48')}${T('0 0;0 0;-12 0;-6 0;0 0','0;.425;.44;.455;.48')}${art}</g>`;
+  s+=`<g opacity="0" filter="url(#fg-caprir)" style="mix-blend-mode:screen">${O('0;0;.75;0','0;.12;.13;.16',D2)}<g transform="translate(-7 0)">${art}</g></g>`;
+  /* franjas cortadas que se corren de lado */
+  s+=`<g clip-path="url(#fg-capria)" opacity="0">${O('0;0;1;1;1;0','0;.42;.43;.45;.47;.5')}<g>${T('0 0;0 0;22 0;-18 0;9 0;0 0','0;.42;.435;.45;.465;.5')}${art}</g></g>`;
+  s+=`<g clip-path="url(#fg-caprib)" opacity="0">${O('0;0;1;1;0','0;.425;.44;.46;.49')}<g filter="url(#fg-caprir)">${T('0 0;0 0;-20 0;14 0;0 0','0;.425;.44;.46;.49')}${art}</g></g>`;
+  /* estática roja encima mientras se teletransporta y el rayo que le cae */
+  s+=`<rect x="0" y="0" width="200" height="200" fill="url(#fg-capris)" opacity="0">${O('0;0;.7;.35;.55;0','0;.42;.43;.445;.46;.49')}${T('0 0;0 0;0 3;0 -2;0 1;0 0','0;.42;.43;.445;.46;.49')}</rect>`;
+  const bolt='M150 0L132 30L146 36L120 70L134 76L104 110';
+  s+=`<g opacity="0" fill="none" stroke-linecap="round" stroke-linejoin="round">${O('0;0;1;.2;.9;0','0;.415;.42;.43;.44;.47')}<path d="${bolt}" stroke="#ff2a3a" stroke-width="16" opacity=".45"/><path d="${bolt}" stroke="#ff6a78" stroke-width="7"/><path d="${bolt}" stroke="#fff0f2" stroke-width="2.6"/></g>`;
+  return s}
 FOND.fo_creador[2]=(function(){const f=n=>+(+n).toFixed(2);let s='<g stroke="#43d6ef" stroke-width=".5" opacity=".2">';for(let i=0;i<16;i++){const a=i*22.5*Math.PI/180;s+=`<path d="M${f(60+Math.cos(a)*9)} ${f(55+Math.sin(a)*9)}L${f(60+Math.cos(a)*72)} ${f(55+Math.sin(a)*72)}"/>`}s+='</g>';
   const sp='calcMode="spline" keyTimes="0;1" keySplines=".7 0 .95 .7"';
   for(let i=0;i<6;i++){const d=i%2,bg=-(i*1.1).toFixed(2),A=(at,v,x)=>`<animate attributeName="${at}" values="${v}" dur="6.6s" begin="${bg}s" repeatCount="indefinite" ${x||''}/>`;
@@ -213,7 +265,7 @@ FOND.fo_creador[2]=(function(){const f=n=>+(+n).toFixed(2);let s='<g stroke="#43
   return s+'<circle cx="60" cy="55" r="7" fill="#e9fdff" opacity=".3"><animate attributeName="opacity" values=".2;.5;.2" dur="3.3s" repeatCount="indefinite"/></circle>'})();
 function avComp(id,cls){const lt=typeof avLite==='function'&&avLite(),k=id+'|'+(cls||'')+(lt?'|l':'');let svg=AVC.get(k);if(!svg){const q=avParse(id),a=AVM[q.b]||AVS3[0],F=q.f?FOND[q.f]:null,P=q.s?SKPAL[q.s]:null;
   const bg=F?F[1]:P?P[1]:a.bg,base=typeof avArt==='function'?avArt(a):a.art,art=q.s?skinArt(base,q.s):base,op=q.s==='sk_fantasma'?' opacity=".82"':'';
-  svg=avBox(a,cls,bg,F,art,op,q.c?ACC[q.c]:'');
+  svg=avBox(a,cls,bg,F,F&&F[3]==='g'&&!lt?avGlitch(art):art,op,q.c?ACC[q.c]:'');
     if(AVC.size>300)AVC.clear();AVC.set(k,svg)}
   return svg.includes('fg-')?svg.replace(/fg-([a-z]+)/g,'fg-$1-'+(++AVN)):svg}
 
@@ -322,12 +374,20 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     arcoiris(el,c,ms){flash(el,'#ffffff',ms);bounce(el,ms);const{w,h}=c,B=['#ff3b5c','#ff9a2e','#ffe14d','#3ee07a','#2fb6ff','#9a5cff'];
       const s=mk(c.fx,`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${B.map((b,i)=>`<path d="M ${-10+i*8} ${h+10} A ${w/2+10-i*8} ${h*.9-i*6} 0 0 1 ${w+10-i*8} ${h+10}" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>`).join('')}</svg>`);
       s.querySelectorAll('path').forEach((e,i)=>an(e,[{strokeDashoffset:100},{strokeDashoffset:0,offset:.5},{strokeDashoffset:0,offset:.8},{strokeDashoffset:-100}],{duration:ms,delay:i*30,easing:'ease-in-out'}))},
-    /* «Modo Papupistan» en chiquito (vista previa y respaldo): su animalito llega corriendo con ecos verdes y una rayita que barre */
-    papu(el,c,ms){flash(el,'#3dff8a',ms);const{w,h}=c,P=['#21ffcf','#2dffa8','#3dff8a','#7dff4a','#c6ff4e'],v=avOf(el);
-      if(v)elAn(v,[{transform:'translateX(-40px) skewX(-12deg)',opacity:0},{transform:'translateX(-40px) skewX(-12deg)',opacity:0,offset:.15},{transform:'translateX(4px) skewX(3deg)',opacity:1,offset:.55},{transform:'translateX(0)',opacity:1}],{duration:ms*.8});
-      P.forEach((col,i)=>{const z=h*.8,e=mk(c.fx,'',`width:${z}px;height:${z}px;border-radius:50%;border:2px solid ${col};box-shadow:0 0 10px ${col}`),x=6+i*z*.28;
-        an(e,[{transform:`translate(${x-50}px,${h*.1}px)`,opacity:0},{transform:`translate(${x}px,${h*.1}px)`,opacity:.8,offset:.3+i*.04},{transform:`translate(${x}px,${h*.1}px)`,opacity:.45,offset:.62},{transform:`translate(6px,${h*.1}px)`,opacity:0}],{duration:ms})});
-      const s=mk(c.fx,'',`width:4px;height:${h}px;background:#efffd8;box-shadow:0 0 14px #3dff8a`);an(s,[{transform:'translateX(0)',opacity:0},{transform:'translateX(0)',opacity:1,offset:.1},{transform:`translateX(${w}px)`,opacity:1,offset:.6},{transform:`translateX(${w}px)`,opacity:0}],{duration:ms})},
+    /* «Modo Papupistan» en chiquito (vista previa y respaldo; v2 dic 2026, como la grande): de golpe, 8 ecos de luz de la tarjeta
+       (del aguamarina al amarillo) dibujan el camino desde la izquierda; luego su animalito los sigue en cámara lenta y cada eco
+       que alcanza brilla y se apaga; al final se clava y la rayita barre */
+    papu(el,c,ms){const{w,h}=c,v=avOf(el),N=8,D=Math.min(w*.75,160),ez=u=>u<.5?2*u*u:1-2*(1-u)*(1-u),X=u=>-D*(1-ez(u)),
+      EC=(u,a)=>`hsla(${Math.round(168-112*u)},100%,${Math.round(58+12*u)}%,${a})`,A0=.06,DA=.14,B0=.28,B1=.7,M=x=>Math.max(0,Math.min(.999,x));
+      const tn=mk(c.fx,'',`width:${w}px;height:${h}px;background:radial-gradient(circle,rgba(61,255,138,.05),rgba(4,40,22,.4))`);an(tn,[{opacity:0},{opacity:1,offset:.08},{opacity:1,offset:B1},{opacity:0,offset:M(B1+.12)},{opacity:0}],{duration:ms,easing:'linear'});
+      if(v){const K=[{transform:`translateX(${-D}px) skewX(-12deg)`,opacity:0},{transform:`translateX(${-D}px) skewX(-12deg)`,opacity:0,offset:B0}];
+        for(let k=1;k<=8;k++){const u=k/8;K.push({transform:`translateX(${X(u).toFixed(1)}px) skewX(${(-12*(1-u)).toFixed(1)}deg)`,opacity:1,offset:M(B0+(B1-B0)*u)})}
+        K.push({transform:'translateX(3px) skewX(2deg)',opacity:1,offset:M(B1+.04)},{transform:'none',opacity:1});elAn(v,K,{duration:ms,easing:'linear'})}
+      for(let k=0;k<N;k++){const u=(k+1)/(N+1),tA=A0+DA*u,tP=B0+(B1-B0)*u,x=X(u).toFixed(1),col=EC(u,1),
+        e=mk(c.fx,'',`width:${w}px;height:${h}px;border-radius:12px;border:2px solid ${col};box-shadow:0 0 10px ${EC(u,.8)},inset 0 0 10px ${EC(u,.4)};background:${EC(u,.06)};opacity:0`);
+        const T=`translateX(${x}px)`;an(e,[{transform:T,opacity:0},{transform:T,opacity:0,offset:M(tA)},{transform:T,opacity:1,offset:M(tA+.015)},{transform:T,opacity:.6,offset:M(tA+.1)},{transform:T,opacity:.55,offset:M(tP-.03)},{transform:T,opacity:1,offset:M(tP-.01)},{transform:T,opacity:0,offset:M(tP+.04)},{transform:T,opacity:0}],{duration:ms,easing:'linear'})}
+      tset(()=>flash(el,'#a8ff3e',ms*.3),ms*B1);
+      const s=mk(c.fx,'',`width:4px;height:${h}px;background:#efffd8;box-shadow:0 0 14px #3dff8a`);an(s,[{transform:'translateX(0)',opacity:0},{transform:'translateX(0)',opacity:0,offset:M(B1)},{transform:'translateX(0)',opacity:1,offset:M(B1+.02)},{transform:`translateX(${w}px)`,opacity:1,offset:M(B1+.2)},{transform:`translateX(${w}px)`,opacity:0}],{duration:ms,easing:'linear'})},
     /* «Apagón» en chiquito: la caja parpadea, rayitos rojos cruzan y prende con su borde rojo */
     capri(el,c,ms){flash(el,'#ff2a3a',ms);const{w,h}=c,v=avOf(el);
       if(v)elAn(v,[{opacity:1},{opacity:.15,offset:.08},{opacity:.9,offset:.12},{opacity:0,offset:.18},{opacity:0,offset:.42},{opacity:1,filter:'brightness(2) sepia(1) saturate(5) hue-rotate(-38deg)',transform:'translateX(-5px)',offset:.46},{opacity:.4,transform:'translateX(4px)',offset:.5},{opacity:1,filter:'none',transform:'none',offset:.6},{opacity:1}],{duration:ms});

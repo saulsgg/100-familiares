@@ -175,9 +175,11 @@ const auraCls=a=>typeof a==='string'?(a===CRE.a?' aura aus-creador'+auvC('creado
 const MSCOL=[{n:'Original',c:'#ffd23f'},{n:'Rosa',c:'#ff2d8a'},{n:'Turquesa',c:'#1fd1c1'},{n:'Dorado',c:'#ffb627'},{n:'Morado',c:'#b06cff'}];
 const msClean=m=>m&&typeof m==='object'?{l:Math.max(1,Math.min(3,m.l|0)),c:Math.max(0,Math.min(MSCOL.length-1,m.c|0))}:{l:1,c:0};
 const msCls=e=>{const m=e&&e.ms;if(!m||!((m.l|0)>=2)||e.a==null||e.a===-1)return '';return ' aum'+Math.min(3,m.l|0)+((m.l|0)>=3&&(m.c|0)>0&&(m.c|0)<MSCOL.length?' aumc'+(m.c|0):'')};
+/* el fondo que va en el id del animalito: «Tormenta eléctrica» con su efecto especial prendido es fo_caprig */
+const foFx=e=>e&&e.fo==='fo_capri'&&e.fg?'fo_caprig':e&&e.fo||'';
 function eqClean(e){e=e&&typeof e==='object'?e:{};const S=(k,v)=>typeof v==='string'&&shopIt(k,v)?v:'';
   return{t:LGM[e.t]||TPTIT[e.t]||S('ti',e.t)?e.t:'',a:Number.isInteger(e.a)&&e.a>=0&&e.a<RAR.length?e.a:S('au',e.a)||(e.a===CRE.a||lgAu(e.a)?e.a:-1),h:HORSES.some(x=>x.id===e.h)?e.h:S('hz',e.h)||(e.h===CRE.h?CRE.h:''),w:WRITES.some(x=>x.id===e.w)?e.w:S('wr',e.w)||(e.w===CRE.w||lgW(e.w)?e.w:''),
-    sk:S('sk',e.sk),ac:S('ac',e.ac),fo:S('fo',e.fo)||(e.fo===CRE.fo?CRE.fo:''),bu:S('bu',e.bu)||(e.bu===CRE.bu||lgB(e.bu)?e.bu:''),ce:S('ce',e.ce)||(e.ce===CRE.ce?CRE.ce:''),md:mdClean(e.md),pw:typeof pwClean==='function'?pwClean(e.pw):{},ms:msClean(e.ms)}}
+    sk:S('sk',e.sk),ac:S('ac',e.ac),fo:S('fo',e.fo)||(e.fo===CRE.fo?CRE.fo:''),bu:S('bu',e.bu)||(e.bu===CRE.bu||lgB(e.bu)?e.bu:''),ce:S('ce',e.ce)||(e.ce===CRE.ce?CRE.ce:''),md:mdClean(e.md),pw:typeof pwClean==='function'?pwClean(e.pw):{},ms:msClean(e.ms),fg:e.fg?1:0}}
 /* ===================== «MI TARJETA» (v75): 2 datos que salen en la presentación de los equipos =====================
    g 0: gratis · g 1: se abre con el logro lg · g 2: se compra ahí mismo (p fichas; queda en PF.own['td:'+k]).
    v(p): el valor con el perfil p. Se guardan en eq.md como «k1,k2» (el más viejo primero). */
@@ -525,8 +527,14 @@ function wrCapIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));
   /* el código cambia cada 50 ms y el rayo salta de la letra que ya quedó a la que se descifra */
   const sv=mk(`<svg width="${bw}" height="${bh}" viewBox="0 0 ${bw} ${bh}" style="overflow:visible"><polyline fill="none" stroke="#ff2a3a" stroke-width="${fx(fs*.28)}" stroke-opacity=".35" stroke-linejoin="round" stroke-linecap="round"/><polyline fill="none" stroke="#fff0f2" stroke-width="${fx(Math.max(1,fs*.08))}" stroke-linejoin="round" stroke-linecap="round"/></svg>`,`left:0;top:0;width:${bw}px;height:${bh}px;overflow:visible`);
   const PL=[].slice.call(sv.querySelectorAll('polyline')),t0=Date.now();
+  /* la barra que escanea de izquierda a derecha siguiendo a la letra que se descifra */
+  if(G.length){const xa=G[0].q[0],xb=G[G.length-1].q[0]+G[G.length-1].q[2],sb=mk('',`left:${fx(xa-6)}px;top:${fx(-bh*.15)}px;width:4px;height:${fx(bh*1.3)}px;background:linear-gradient(180deg,rgba(255,40,60,0),#fff0f2 30%,#ff2a3a 70%,rgba(255,40,60,0));box-shadow:0 0 10px #ff2a3a,0 0 22px rgba(255,30,50,.7);opacity:0`);
+    A(sb,[{opacity:0,transform:'translateX(0)'},{opacity:1,transform:'translateX(0)',offset:.06},{opacity:1,transform:`translateX(${fx(xb-xa+8)}px)`,offset:.94},{opacity:0,transform:`translateX(${fx(xb-xa+12)}px)`}],{duration:LAND-TA+SCR*.2,delay:TA+SCR*.6,easing:'linear',fill:'both'})}
+  /* al quedar cada letra: chispitas rojas que saltan */
+  G.forEach(o=>{const cx=o.q[0]+o.q[2]/2,cy=o.q[1]+o.q[3]/2;for(let k=0;k<4;k++){const a=R(0,6.28),d=R(.5,1.1)*fs,e=mk('',`left:${fx(cx-2)}px;top:${fx(cy-2)}px;width:4px;height:4px;border-radius:50%;background:#fff0f2;box-shadow:0 0 6px #ff2a3a,0 0 2px #fff;opacity:0`);
+    A(e,[{opacity:1,transform:'translate(0,0) scale(1)'},{opacity:0,transform:`translate(${fx(Math.cos(a)*d)}px,${fx(Math.sin(a)*d)}px) scale(.3)`}],{duration:R(220,340),delay:o.lk,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'})}});
   const iv=setInterval(()=>{const t=Date.now()-t0;let a=null,b=null;
-    G.forEach(o=>{if(t>=o.dl&&t<o.lk){o.g.textContent=GL[Math.floor(Math.random()*GL.length)];if(!b)b=o}else if(t>=o.lk){if(o.g.isConnected)o.g.remove();a=o}});
+    G.forEach(o=>{if(t>=o.dl&&t<o.lk){o.g.textContent=GL[Math.floor(Math.random()*GL.length)];o.g.style.color=Math.random()<.22?'#fff0f2':'#ff4d5e';if(!b)b=o}else if(t>=o.lk){if(o.g.isConnected)o.g.remove();a=o}});
     if(a&&b&&Math.random()<.85){const x0=a.q[0]+a.q[2]/2,y0=a.q[1]+a.q[3]/2,x1=b.q[0]+b.q[2]/2,y1=b.q[1]+b.q[3]/2,P=[[x0,y0]];
       for(let k=1;k<6;k++){const u=k/6;P.push([x0+(x1-x0)*u+R(-2,2),y0+(y1-y0)*u+R(-.45,.45)*fs])}P.push([x1,y1]);const s=P.map(p=>fx(p[0])+','+fx(p[1])).join(' ');PL.forEach(l=>l.setAttribute('points',s))}
     else PL.forEach(l=>l.setAttribute('points',''));

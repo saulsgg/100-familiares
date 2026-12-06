@@ -760,7 +760,8 @@ body.bigtxt .j-bank b,body.bigtxt .l2-bank b{font-size:1.2em}
 .rib.rib-pe{background:none!important;color:#a8ff3e;box-shadow:0 -3px 0 currentColor,0 3px 0 currentColor!important;opacity:.55;pointer-events:none}
 .rib.rib-pe::before,.rib.rib-pe::after{display:none}
 .rib.rib-pe b,.rib.rib-pe small{color:transparent!important;text-shadow:none!important;-webkit-text-stroke:2px currentColor;animation:none!important}
-.ban.on .rib.rib-pe.e1{animation-delay:.045s}.ban.on .rib.rib-pe.e2{animation-delay:.09s;color:#3dff8a;opacity:.38}.ban.on .rib.rib-pe.e3{animation-delay:.135s;color:#21ffcf;opacity:.24}
+/* v2: 7 ecos, cada uno 30 ms más atrasado y de otro color (amarillo → lima → verde → aguamarina), como el poder */
+.ban.on .rib.rib-pe.e1{animation-delay:.03s;color:#efff7a;opacity:.62}.ban.on .rib.rib-pe.e2{animation-delay:.06s;color:#c6ff4e;opacity:.54}.ban.on .rib.rib-pe.e3{animation-delay:.09s;color:#a8ff3e;opacity:.46}.ban.on .rib.rib-pe.e4{animation-delay:.12s;color:#7dff4a;opacity:.38}.ban.on .rib.rib-pe.e5{animation-delay:.15s;color:#3dff8a;opacity:.3}.ban.on .rib.rib-pe.e6{animation-delay:.18s;color:#2dffa8;opacity:.23}.ban.on .rib.rib-pe.e7{animation-delay:.21s;color:#21ffcf;opacity:.16}
 .lite .rib.fx-papu::after{display:none}.lite .rib.fx-papu b{animation:none}
 /* Caprini (demo, dic 2026): la tarjeta del MVP se queda brillando en rojo tras el «Pulso EMP» */
 .fx-mvr{animation:fxMvr 1.3s ease-in-out infinite}

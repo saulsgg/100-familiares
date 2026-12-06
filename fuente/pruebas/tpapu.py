@@ -41,7 +41,7 @@ async def main():
         x=await st();ok(x['i']==1 and not x['open'],'la misión 2 todavía no se abre (le toca el 9 de diciembre): %s'%x)
         await q.evaluate("__bt.PF.c.hits+=20;__dia.chCheck()");ok(not await q.evaluate("!!__bt.PF.own['ti:ti_papu']"),'lo que atines antes de que se abra no cuenta')
         await q.evaluate("localStorage.setItem('ev-date','2026-12-09');__dia.chRoll()");x=await st();ok(x['i']==1 and x['open'] and x['p']==0,'el 9 se abre la 2 (desde cero): %s'%x)
-        await q.evaluate("__bt.PF.c.hits+=15;__dia.chCheck()");ok(await q.evaluate("!!__bt.PF.own['ti:ti_papu']"),'15 atinadas: el título «Fantasma de Neón»')
+        await q.evaluate("__bt.PF.c.hits+=15;__dia.chCheck()");ok(await q.evaluate("!!__bt.PF.own['ti:ti_papu']"),'15 atinadas: el título «Edgerunner»')
         # en «Hoy»: la tarjeta con las 7
         await q.evaluate("__dia.open()");await q.wait_for_timeout(500)
         d=await q.evaluate("(()=>{const s=document.querySelector('#dia .dia-ch');return s?{n:s.querySelectorAll('.dia-chl li').length,buy:s.querySelectorAll('[data-chbuy]').length,t:s.querySelector('h3').textContent}:null})()")

@@ -1206,6 +1206,7 @@ html.lite .vt-lane,html.lite .vt-hz,html.lite .vt-hz .hr-f{animation:none!import
 .pd-card{justify-self:center;display:flex;align-items:center;gap:6px;background:#2a1238;border-radius:12px;padding:4px 10px 4px 4px;font:700 12px Rubik,sans-serif;transition:box-shadow .4s}
 .pd-card em{font:400 11px var(--disp);color:#ffd23f;font-style:normal}
 .pd-card.pd-chg{box-shadow:0 0 0 2px #ffd23f,0 0 22px #ff7a1a}.pd-card.pd-mvl{box-shadow:0 0 0 2px #ffb627,0 0 18px #ff7a1a}
+.pd-card.pd-cpg{box-shadow:0 0 0 2px #ff2a3a,0 0 18px #ff2a3a,0 0 34px rgba(255,20,45,.6)}.pd-rs{background:#ff5a68!important;box-shadow:0 0 6px #ff2a3a!important}.pd-cpb{width:30px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,242,.9),rgba(255,40,60,.5) 60%,rgba(255,0,30,0))}
 .pd-tint{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:0;mix-blend-mode:screen;z-index:3}
 .pd-b{position:absolute;pointer-events:none;z-index:4}
 .pd-em{width:5px;height:5px;border-radius:50%;background:#ffd23f;box-shadow:0 0 6px #ff7a1a}
@@ -1252,3 +1253,6 @@ html.lite .pd-f.pd-hot{animation:none}
 .dia-chl li.lk{opacity:.55}.dia-chl li.ok{background:#0f3a26}.dia-chl li.ok>b{background:#3dff8a;color:#062616}
 .dia-chl li.cur{box-shadow:inset 0 0 0 2px #3dff8a}
 .dia-chl li .dia-bar{margin-top:4px}
+
+/* DEMO: efecto especial del fondo «Tormenta eléctrica» (vest2.js fgBox) */
+.fg-row{display:flex;gap:12px;align-items:center;margin:6px 0}.fg-row .vt-av{flex:0 0 76px;width:76px;height:76px}.fg-row p{margin:0;font-size:.85em;line-height:1.35}
