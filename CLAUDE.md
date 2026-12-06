@@ -643,6 +643,13 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
 - Segunda ronda completa con todo lo de la noche junto (incluidas `ttuto`, `tclas` y `tevo`): **las 98 bien**.
 - Ronda de la v88 (100 pruebas): solo `tdia` falló, y era la prueba: las misiones del día salen al azar y le tocó «Contesta la
   pregunta del día», que ya se había cobrado al contestarla. Ahora usa la primera misión que no esté hecha.
+- `trar` (rarezas con el servidor propio; no está en `correr_todas.sh`) fallaba desde antes de la v90 con 2 cosas, y las dos
+  eran la prueba que se quedó vieja: (1) leía «3 de 57» en `#profn`, que desde los logros compactos (v75) solo trae el
+  número (el «3 de 57 logros» está en `#lgsumt`; los 57 logros están bien: 7/9/9/7/11/9/5); (2) esperaba que el aura de
+  océano dijera «tiendita», pero desde dic 2026 las piezas de las colecciones son estampas (`x.est`) y ya no se venden.
+  Lo que sí se arregló en el juego: el texto de la estampa (`cosOrigin()` en `logros.js`) ya no decía de qué colección es;
+  ahora dice «🧩 Estampa de la colección «Pirata» 🏴‍☠️: sale en…». Con el servidor limpio pasan `trar`, `tacc` y
+  `tresc` (y también `tvest`, `tdia` y `tcos`).
 
 ## PLAN NUEVO (dic 2026) — orden anterior (ya casi todo hecho)
 Orden general del dueño: **primero todo lo técnico** (errores, mecánicas, sistemas), **después los diseños**
