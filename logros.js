@@ -208,7 +208,7 @@ function mdcClean(a){if(!Array.isArray(a))return null;const o=[];a.slice(0,6).fo
 /* identificador corto y estable de cada pregunta (para recordar cuáles ya vio cada celular) */
 function qid(q){const s=String(q||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
 /* títulos con efecto desde legendario (más raro = más efecto; ver cmd.css) */
-const titCls=id=>{const r=LGM[id]?lgR(id):TPTIT[id]?-2:(shopIt('ti',id)||{r:-1}).r;return r===-2?TPTIT[id].c:r>=4?' tit-'+RAR[r].k:''};
+const titCls=id=>{const si=!LGM[id]&&!TPTIT[id]&&shopIt('ti',id);if(si&&si.c)return si.c;const r=LGM[id]?lgR(id):TPTIT[id]?-2:(si||{r:-1}).r;return r===-2?TPTIT[id].c:r>=4?' tit-'+RAR[r].k:''};
 
 /* ===================== AURA PROPIA DE CADA LOGRO (legendarios, míticos y secretos) =====================
    c: los dos colores · g: anillo que gira detrás · e: el emoji de la esquina · t: qué tan rápido late */
@@ -286,6 +286,7 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
   if(x.lg&&LGM[x.lg])return lg(x.lg).replace('🏅 Logro','🏅 '+((typeof SHOPK!=='undefined'&&SHOPK[x.k])||'Premio')+' del logro');
   if(x.tp)return tpTxt(x.k+':'+x.id);
   if(x.ev){const e=typeof EVM!=='undefined'&&EVM[x.ev];const en=e?e.e+' '+e.n:'evento';if(x.tok)return `🎟️ Exclusivo del evento «${en}»: solo con la ficha de evento (muy rara)`;const m=e&&e.msn&&e.msn.find(z=>z.it===x.k+':'+x.id);if(m)return `${e.e} Misión del evento «${e.n}»: ${m.t}`;const r=e&&e.rch&&e.rch.find(z=>z[2]===x.k+':'+x.id);if(r)return `${e.e} Racha del evento «${e.n}»: juega ${r[0]} días seguidos`;return `${e?e.e:'🎉'} Premio del evento «${e?e.n:''}»`}
+  if(x.set&&typeof setTxt==='function')return setTxt(x.k+':'+x.id)||'🟢 Set «Papupistan»';
   if(x.ps)return `🎫 Pase de temporada: nivel ${x.ps}`;
   if(x.est)return `🧩 Estampa: sale en misiones, la racha diaria, la pregunta del día o al terminar una partida`;
   if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
@@ -309,11 +310,11 @@ const WRIN={
   retro:{k:[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1)'}],d:300,s:85,e:'steps(4,end)'},
   mar:{k:[{opacity:0,transform:'translateY(95%) rotate(22deg)'},{opacity:1,transform:'translateY(-28%) rotate(-10deg)',offset:.55},{transform:'translateY(9%) rotate(4deg)',offset:.8},{opacity:1,transform:'translateY(0) rotate(0deg)'}],d:720,s:40,e:'ease-out'},
   sombra:{k:[{opacity:0,transform:'perspective(240px) rotateX(-95deg)'},{opacity:1,transform:'perspective(240px) rotateX(18deg)',offset:.7},{opacity:1,transform:'perspective(240px) rotateX(0deg)'}],d:500,s:50,or:'50% 100%'},
-  glitch:{k:[{opacity:0,transform:'translate(9px,0) skewX(35deg)'},{opacity:1,transform:'translate(-7px,2px) skewX(0deg)',offset:.22},{transform:'translate(5px,-2px) skewX(-25deg)',offset:.45},{opacity:.25,transform:'translate(-3px,0) skewX(0deg)',offset:.6},{opacity:1,transform:'translate(2px,1px) skewX(0deg)',offset:.8},{opacity:1,transform:'translate(0,0) skewX(0deg)'}],d:420,s:45,o:'rnd',e:'linear'},
   holo:{k:[{opacity:0,transform:'scaleY(0)',filter:'hue-rotate(0deg) brightness(2.2)'},{opacity:.65,transform:'scaleY(1.25)',filter:'hue-rotate(180deg) brightness(1.6)',offset:.5},{opacity:.4,transform:'scaleY(1.1)',offset:.65},{opacity:1,transform:'scaleY(1)',filter:'hue-rotate(360deg) brightness(1)'}],d:640,s:40,or:'50% 100%',e:'ease-out'},
   /* kaiju «Lava» (dic 2026): cada letra brota de abajo como lava al rojo blanco, rebota y se enfría a su color; al final pisotón */
   kaiju:{k:[{opacity:0,transform:'translateY(110%) scale(.45,1.6)',filter:'brightness(3)'},{opacity:1,transform:'translateY(-38%) scale(1.15,.86)',filter:'brightness(2.3)',offset:.5},{transform:'translateY(7%) scale(.94,1.06)',filter:'brightness(1.5)',offset:.74},{opacity:1,transform:'translateY(0) scale(1,1)',filter:'brightness(1)'}],d:560,s:55,o:'rnd',e:'ease-out',or:'50% 100%',sh:1},
   creador:{f:(b,snd)=>wrAtmIn(b,snd)},   /* «Atemporal»: aparecen rebobinando (wrAtmIn, abajo) */
+  glitch:{f:(b,snd)=>wrPapuIn(b,snd)},   /* «Papupistan» (v91, antes «glitch»): el poder de cámara lenta con ecos verdes (wrPapuIn, abajo) */
   /* letras propias de los logros legendarios, míticos y secretos */
   lgrayo:{k:[{opacity:0,transform:'scale(1.8)',filter:'brightness(4)'},{opacity:1,transform:'scale(1)',filter:'brightness(2.5)',offset:.15},{opacity:.2,offset:.3},{opacity:1,filter:'brightness(1.5)',offset:.45},{transform:'translateX(2px)',offset:.6},{transform:'translateX(-2px)',offset:.75},{opacity:1,transform:'translateX(0)',filter:'brightness(1)'}],d:420,s:28,e:'linear'},
   lgguante:{k:[{opacity:0,transform:'translateX(140%)'},{opacity:.6,transform:'translateX(-8%)',offset:.75},{opacity:1,transform:'translateX(0)'}],d:520,s:50,o:'rev',e:'ease-out'},
@@ -428,6 +429,67 @@ function wrAtmIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));
   const fin=()=>{ov.remove();cs.forEach((el,i)=>{el.style.position=ps[i][0];el.style.zIndex=ps[i][1]});if(box.__atm===me)box.__atm=null};
   const me={a:AN,t:TM,r:fin};box.__atm=me;W(TEND+200,fin);
   return end+60+Math.round(n*sh)+340}
+/* LETRAS «Papupistan» (v91; antes «Letras glitch», mismo id 'glitch' para que nadie pierda nada). Es el poder del set del
+   mismo nombre: se ACTIVA (pulso verde, rayita que barre y todo se tiñe: el tiempo se alenta), cada letra cruza en cámara lenta
+   dejando atrás sus ecos (copias verdes que se quedan donde pasó y se apagan poco a poco) y al llegar se clava; cuando llega la
+   última el tiempo REGRESA de golpe: los ecos se recogen hacia su letra, onda verde y un jalón de color. Los efectos van en una
+   capa .ppx dentro de la caja (encima de las fichas, debajo de las letras) que se quita sola. Inspirado en el «poder de
+   cámara lenta con ecos» de las historias cyberpunk, con diseño propio (sin nombres ni logos de nadie). */
+/* los ecos, del más viejo (el más lejos) al más nuevo: turquesa → verde → lima → amarillo verdoso */
+const PPC=['#21ffcf','#2dffa8','#3dff8a','#7dff4a','#c6ff4e','#efff7a'];
+function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
+  const old=box.__ppu;if(old){old.a.forEach(a=>{try{a.cancel()}catch(e){}});old.t.forEach(clearTimeout);old.r()}
+  [].slice.call(box.querySelectorAll('.ppx')).forEach(e=>e.remove());
+  const fx=v=>+(+v).toFixed(3),R=(a,b)=>a+Math.random()*(b-a),AN=[],TM=[],ps=cs.map(el=>[el.style.position,el.style.zIndex]);
+  const A=(el,kf,o)=>{try{const a=el.animate(kf,o);AN.push(a);return a}catch(e){return null}},W=(t,f)=>TM.push(setTimeout(f,t));
+  if(getComputedStyle(box).position==='static')box.style.position='relative';
+  const cs0=getComputedStyle(cs[0]),fs=parseFloat(cs0.fontSize)||16,bw=box.clientWidth||box.offsetWidth,bh=box.clientHeight||box.offsetHeight;
+  /* dónde está cada letra dentro de la caja (offsetLeft: no le afectan la escala ni las animaciones) */
+  const bR=box.getBoundingClientRect(),sc=box.offsetWidth?bR.width/box.offsetWidth||1:1;
+  const pos=el=>{let x=0,y=0,e=el;while(e&&e!==box){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}if(e===box)return [x,y,el.offsetWidth,el.offsetHeight];
+    const r=el.getBoundingClientRect();return [(r.left-bR.left)/sc,(r.top-bR.top)/sc,r.width/sc,r.height/sc]};
+  const TA=230,st=Math.min(32,n>1?520/(n-1):32),D=820,ECO=5,LAND=TA+Math.round((n-1)*st)+D,TB=LAND+40,END=TB+520;
+  const ov=document.createElement('span');ov.className='ppx';ov.style.cssText=`position:absolute;left:0;top:0;width:${bw}px;height:${bh}px;pointer-events:none;z-index:1;overflow:visible`;
+  box.insertBefore(ov,box.firstChild);
+  const mk=(html,css)=>{const e=document.createElement('span');e.style.cssText='position:absolute;display:block;'+css;e.innerHTML=html||'';ov.appendChild(e);return e};
+  /* 1) se activa: destello verde, rayita que barre la caja y el tinte de «tiempo lento» que se queda */
+  const tint=mk('',`left:-6px;top:-6px;right:-6px;bottom:-6px;border-radius:10px;background:radial-gradient(ellipse at 50% 50%,rgba(61,255,138,.05),rgba(61,255,138,.22));box-shadow:inset 0 0 0 2px rgba(61,255,138,.55),0 0 18px rgba(61,255,138,.35);opacity:0`);
+  A(tint,[{opacity:0},{opacity:1,offset:fx(TA*.6/TB)},{opacity:.75,offset:fx((TB-60)/TB)},{opacity:1,offset:fx((TB-20)/TB)},{opacity:0}],{duration:TB+260,fill:'both'});
+  const scan=mk('',`left:0;top:-10%;width:${fx(fs*.18)}px;height:120%;background:linear-gradient(90deg,rgba(61,255,138,0),#eafff2 45%,#3dff8a 60%,rgba(61,255,138,0));box-shadow:0 0 14px #3dff8a;opacity:0`);
+  A(scan,[{transform:'translateX(-20px)',opacity:0},{transform:'translateX(0)',opacity:1,offset:.1},{transform:`translateX(${bw}px)`,opacity:1,offset:.9},{transform:`translateX(${bw+20}px)`,opacity:0}],{duration:TA+60,easing:'cubic-bezier(.6,0,.4,1)',fill:'both'});
+  const ring=(t,c)=>{const z=Math.max(bw,bh)*1.3,e=mk('',`left:${fx(bw/2-z/2)}px;top:${fx(bh/2-z/2)}px;width:${fx(z)}px;height:${fx(z)}px;border-radius:50%;border:2px solid ${c};box-shadow:0 0 12px ${c};opacity:0`);
+    A(e,[{transform:'scale(.05)',opacity:0},{transform:'scale(.1)',opacity:1,offset:.08},{transform:'scale(1)',opacity:0}],{duration:520,delay:t,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'})};
+  ring(0,'#3dff8a');ring(TB,'#a8ff3e');
+  /* rayitas de velocidad que cruzan la caja mientras el tiempo va lento */
+  for(let k=0;k<7;k++){const y=fx(bh*R(.1,.9)),w=fx(bw*R(.18,.38)),t0=R(TA*.6,TB-500),e=mk('',`left:0;top:${y}px;width:${w}px;height:${k%3?1:2}px;background:linear-gradient(90deg,rgba(61,255,138,0),rgba(168,255,62,.75),rgba(239,255,244,.9));opacity:0`);
+    A(e,[{transform:`translateX(${fx(-w)}px)`,opacity:0},{transform:`translateX(${fx(bw*.2)}px)`,opacity:.9,offset:.2},{transform:`translateX(${fx(bw+w*.2)}px)`,opacity:0}],{duration:R(420,620),delay:t0,easing:'linear',fill:'both'})}
+  /* corchetes de mira en las esquinas mientras dura */
+  [[0,0,'border-left','border-top'],[1,0,'border-right','border-top'],[0,1,'border-left','border-bottom'],[1,1,'border-right','border-bottom']].forEach(([x,y,b1,b2])=>{const z=Math.max(8,Math.min(18,bh*.35)),e=mk('',`${x?'right':'left'}:-4px;${y?'bottom':'top'}:-4px;width:${z}px;height:${z}px;${b1}:2px solid #3dff8a;${b2}:2px solid #3dff8a;opacity:0`);
+    A(e,[{opacity:0,transform:`translate(${x?8:-8}px,${y?8:-8}px)`},{opacity:1,transform:'translate(0,0)',offset:fx(TA/TB)},{opacity:1,transform:'translate(0,0)',offset:.97},{opacity:0,transform:`translate(${x?-3:3}px,${y?-3:3}px)`}],{duration:TB,easing:'ease-out',fill:'both'})});
+  /* 2) cada letra cruza en cámara lenta y deja sus ecos donde va pasando */
+  const fam=cs0.fontFamily,fw=cs0.fontWeight,ease=t=>1-Math.pow(1-t,2.2);
+  cs.forEach((el,i)=>{const q=pos(el),ch=(el.textContent||'').trim();const L=fs*R(3.3,3.8),dy=fs*R(-.08,.08),dl=TA+Math.round(i*st);
+    const at=t=>-L*(1-ease(Math.min(1,Math.max(0,t))));
+    el.style.position='relative';el.style.zIndex='2';
+    A(el,[{transform:`translate(${fx(-L)}px,${fx(dy)}px) skewX(-14deg)`,opacity:0,filter:'brightness(2.2)',textShadow:'0 0 .3em #3dff8a'},
+      {transform:`translate(${fx(at(.12))}px,${fx(dy*.88)}px) skewX(-10deg)`,opacity:1,filter:'brightness(1.8)',textShadow:'0 0 .3em #3dff8a',offset:.12},
+      {transform:`translate(${fx(at(.92))}px,${fx(dy*.08)}px) skewX(-3deg)`,opacity:1,filter:'brightness(1.5)',textShadow:'0 0 .25em #3dff8a',offset:.92},
+      {transform:'translate(0,0) skewX(0deg)',opacity:1,filter:'brightness(1)',textShadow:'0 0 0 rgba(61,255,138,0)'}],{duration:D,delay:dl,easing:'linear',fill:'backwards'});
+    /* al clavarse: chispazo blanco-verde */
+    A(el,[{filter:'brightness(1)'},{filter:'brightness(2.6)',textShadow:'0 0 6px #fff,0 0 16px #3dff8a',offset:.3},{filter:'brightness(1)'}],{duration:260,delay:dl+D});
+    if(snd)W(dl+D,snd);
+    if(!ch)return;
+    for(let k=0;k<ECO;k++){const t=(k+.35)/ECO*.86,x=at(t),c=PPC[Math.round(k*(PPC.length-1)/(ECO-1))],t0=dl+Math.round(t*D);
+      const e=mk(ch.replace(/[&<>]/g,''),`left:${fx(q[0])}px;top:${fx(q[1])}px;width:${fx(q[2])}px;height:${fx(q[3])}px;line-height:${fx(q[3])}px;text-align:center;font-family:${fam};font-weight:${fw};font-size:${fs}px;font-style:normal;color:${c};text-shadow:0 0 .25em ${c},0 0 .6em ${c};opacity:0`);
+      const life=Math.max(260,Math.min(TB-t0,560+k*90)),dy2=dy*(1-ease(t));
+      /* el eco se queda quieto donde pasó la letra; cuando el tiempo regresa, se recoge hacia su letra y se apaga */
+      A(e,[{transform:`translate(${fx(x)}px,${fx(dy2)}px) skewX(-8deg)`,opacity:0},{transform:`translate(${fx(x)}px,${fx(dy2)}px) skewX(-8deg)`,opacity:.85,offset:fx(30/(life+200))},
+        {transform:`translate(${fx(x)}px,${fx(dy2)}px) skewX(-8deg)`,opacity:fx(.32+.08*k),offset:fx(life/(life+200))},{transform:'translate(0,0) skewX(0deg)',opacity:0}],{duration:life+200,delay:t0,easing:'cubic-bezier(.5,0,.7,.3)',fill:'both'})}});
+  /* 3) el tiempo regresa: jalón de color en toda la palabra */
+  cs.forEach(el=>A(el,[{textShadow:'0 0 0 rgba(0,0,0,0)'},{textShadow:'-.12em 0 0 rgba(61,255,138,.9),.08em 0 0 rgba(255,43,214,.7)',offset:.25},{textShadow:'.06em 0 0 rgba(61,255,138,.6),-.04em 0 0 rgba(255,43,214,.4)',offset:.6},{textShadow:'0 0 0 rgba(0,0,0,0)'}],{duration:300,delay:TB}));
+  const fin=()=>{ov.remove();cs.forEach((el,i)=>{el.style.position=ps[i][0];el.style.zIndex=ps[i][1]});if(box.__ppu===me)box.__ppu=null};
+  const me={a:AN,t:TM,r:fin};box.__ppu=me;W(END+150,fin);
+  return TB+300}
 function wrIn(box,w,snd){const a=WRIN[w];if(!a||!box||wrLite())return 0;if(a.f){let r=0;try{r=a.f(box,snd)||0}catch(e){}box.setAttribute('data-win',w);return r}let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
   const st=Math.min(a.s,n>1?1500/(n-1):a.s);let ord=cs.map((_,i)=>i);
   if(a.o==='rnd')for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t}else if(a.o==='rev')ord=ord.reverse();else if(a.o==='pair')ord=ord.map(i=>i>>1);

@@ -264,6 +264,22 @@ AU.navidad={n:'Nevada mágica',k:'navidad',shop:1,t:'Nevada mágica',sub:'Exclus
   let bulbs='';const C=['#ff3b5c','#2fd27a','#ffd23f'];for(let i=0;i<18;i++){const[x,y]=pol(106,i*20);bulbs+=`<circle cx="${x}" cy="${y}" r="4.6" fill="${C[i%3]}" stroke="#123d24" stroke-width="1.2" opacity=".35">${A('opacity','.35;1;.35',1.8,`begin="${f(i*.1)}s"`)}</circle>`}
   const[sx,sy]=pol(132,0);
   return{b,f:`<g>${flakes}${spin(40)}</g>${bulbs}<g transform="translate(${sx} ${sy})"><g>${star5(0,0,15,'#ffd23f','#8a6410')}${AT('scale','.85;1.12;.85',1.6)}</g></g>`}}};
+/* set «Papupistan» (v91; dibujo provisional): implante de circuito verde con datos que corren y una mira que gira y se
+   detiene; cada 4 s el poder se activa: el aro deja 3 ecos (turquesa, verde y lima) que se quedan atrás y se apagan. */
+AU.papu={n:'Implante de neón',k:'papu',shop:1,t:'Implante de neón',sub:'Aura del set «Papupistan»',em:'',snap:1.25,
+ d:'Un <b>aro de circuito verde</b> con datos que corren y una <b>mira</b> que gira y se detiene. Cada tanto <b>el poder se activa</b>: el aro deja <b>ecos</b> de colores que se quedan atrás y se apagan.',
+ g(p,D){const KT='keyTimes="0;.72;.76;.9;1"';
+  const echo=(dx,c,o)=>`<g opacity="0">${circ(112,c,4)}${circ(112,c,10,'stroke-opacity=".25"')}${A('opacity',`0;0;${o};0;0`,4,KT)}${AT('translate',`0 0;0 0;${dx} 0;${f(dx*1.15)} 0;0 0`,4,KT)}</g>`;
+  let b=`<g>${halo(p,D,'#3dff8a',106,150,.6)}${A('opacity','.75;.75;1;.75;.75',4,KT)}</g>`+echo(-34,'#21ffcf',.55)+echo(-22,'#3dff8a',.7)+echo(-11,'#a8ff3e',.85)+
+    circ(112,'#062616',12)+`<g>${circ(112,'#3dff8a',3.2,'stroke-dasharray="30 8 6 8 60 14 4 10" stroke-linecap="round"')}${spin(9)}</g>`+
+    `<g>${circ(124,'#a8ff3e',1.6,'stroke-dasharray="3 9" opacity=".7"')}${spin(14,1)}</g>`+
+    `<circle cx="100" cy="100" r="112" fill="none" stroke="#efffd8" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="14 690">${A('stroke-dashoffset','0;-704',2.2)}</circle>`;
+  /* la mira: 4 marcas que giran, se detienen y vuelven a girar */
+  let mi='';[0,90,180,270].forEach(a=>{const[x1,y1]=pol(128,a),[x2,y2]=pol(144,a);mi+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#3dff8a" stroke-width="4" stroke-linecap="round"/>`});
+  const arcs=[[-30,30],[150,210]].map(([a0,a1])=>{const[x0,y0]=pol(136,a0),[x1,y1]=pol(136,a1);return `<path d="M${x0} ${y0}A136 136 0 0 1 ${x1} ${y1}" fill="none" stroke="#21ffcf" stroke-width="2.6" stroke-linecap="round"/>`}).join('');
+  const fr=`<g>${mi}${arcs}${AT('rotate','0 100 100;90 100 100;90 100 100;200 100 100;200 100 100;360 100 100',5,'keyTimes="0;.2;.45;.6;.85;1"')}</g>`+
+    `<g fill="#3dff8a" font-family="monospace" font-weight="800" font-size="12"><text x="168" y="-6">0x64</text><text x="-34" y="214">100%</text>${A('opacity','1;1;0;1;0;1',3,'keyTimes="0;.7;.74;.78;.82;1"')}</g>`;
+  return{b,f:fr}}};
 AU.kaiju={n:'Lava',k:'kaiju',shop:1,t:'Anillo de magma',sub:'Aura del set «Kaiju volcán»',em:'',snap:1.3,
  g(p,D){const RM=111,OL='#2a0c05';
   D.push(`<radialGradient id="${p}M" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="${RM+10}"><stop offset="${f((RM-10)/(RM+10))}" stop-color="#c2300a"/><stop offset="${f((RM-3)/(RM+10))}" stop-color="#ff7a14"/><stop offset="${f(RM/(RM+10))}" stop-color="#ffd23f"/><stop offset="${f((RM+3)/(RM+10))}" stop-color="#ff7a14"/><stop offset="1" stop-color="#b0280a"/></radialGradient>`);

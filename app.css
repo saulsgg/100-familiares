@@ -1209,6 +1209,8 @@ html.lite .vt-lane,html.lite .vt-hz,html.lite .vt-hz .hr-f{animation:none!import
 .pd-tint{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:0;mix-blend-mode:screen;z-index:3}
 .pd-b{position:absolute;pointer-events:none;z-index:4}
 .pd-em{width:5px;height:5px;border-radius:50%;background:#ffd23f;box-shadow:0 0 6px #ff7a1a}
+.pd-pg{border:2px solid;border-radius:8px;background:rgba(61,255,138,.12);box-shadow:0 0 10px currentColor,inset 0 0 8px currentColor}
+.pd-psc{width:5px;background:linear-gradient(90deg,rgba(61,255,138,0),#efffd8 45%,#3dff8a 60%,rgba(61,255,138,0));box-shadow:0 0 18px #3dff8a}
 .pd-drop{width:5px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ff7a1a;box-shadow:0 0 6px #ff5a1a}
 .pd-smk{width:14px;height:14px;border-radius:50%;background:rgba(80,70,80,.8)}
 .pd-pts{font:400 20px var(--disp);color:#fff6c8;text-shadow:0 0 6px #ff7a1a,0 0 12px #ff3a0a;z-index:5}
@@ -1237,3 +1239,16 @@ html.lite .pd-f.pd-hot{animation:none}
 .c2v-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff2d8a,#ffb627);transition:width .25s linear}
 .c2v-st{margin-top:12px;text-align:center;font:700 14px Rubik,sans-serif;min-height:56px}
 .c2v-st em{display:block;font:400 21px 'Lilita One',Rubik,sans-serif;color:#1fd1c1;font-style:normal}
+/* v91: cadena de misiones del set «Papupistan» (diario.js, chHTML) */
+.dia-ch{box-shadow:inset 0 0 0 2px rgba(61,255,138,.45),0 0 18px rgba(61,255,138,.15)}
+.dia-ch h3{color:#c6ffd8}
+.dia-chl{list-style:none;margin:10px 0 0;padding:0}
+.dia-chl li{display:flex;align-items:center;background:var(--card2,#35184a);border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.dia-chl li>b{width:26px;height:26px;flex:none;border-radius:50%;background:#062616;color:#3dff8a;font:800 14px/26px Rubik,sans-serif;text-align:center;margin-right:10px;box-shadow:0 0 0 2px #3dff8a}
+.dia-chl li>span{flex:1;min-width:0}
+.dia-chl li em{display:block;font-style:normal;font-weight:800;color:#fff5f8}
+.dia-chl li small{display:block;opacity:.75;font-size:12px}
+.dia-chl li>i{font-style:normal;margin-left:8px}
+.dia-chl li.lk{opacity:.55}.dia-chl li.ok{background:#0f3a26}.dia-chl li.ok>b{background:#3dff8a;color:#062616}
+.dia-chl li.cur{box-shadow:inset 0 0 0 2px #3dff8a}
+.dia-chl li .dia-bar{margin-top:4px}

@@ -42,6 +42,13 @@ const SHOP=[
   {id:'fo_meta',k:'fo',r:2,n:'Fondo línea de meta',ns:1,lg:'nariz'},{id:'ce_podio',k:'ce',r:3,n:'Entrada: podio',ns:1,lg:'podio'},
   /* no se vende: se da como compensación */
   {id:'ti_veterano',k:'ti',r:4,n:'Veterano',ns:1},
+  /* set «Papupistan» (v91, dic 2026; lo pidió el dueño): inspirado en el poder de cámara lenta con ecos verdes de las historias
+     cyberpunk, con diseño propio. Sale de la cadena de 7 «Misiones Papupistan» (SETCH en eventos.js, una nueva cada 3 días);
+     del 27 al 31 de diciembre las piezas 1 a 5 que falten se pueden comprar ahí mismo (caras). Las letras «Papupistan» son las
+     de la tienda (id 'glitch'). */
+  {id:'bu_papu',k:'bu',r:4,n:'Burbuja «Pantalla rota»',ns:1,set:'papu'},{id:'ti_papu',k:'ti',r:4,n:'Fantasma de Neón',ns:1,set:'papu',c:' tit-papu'},
+  {id:'fo_papu',k:'fo',r:4,n:'Fondo «Ciudad bajo la lluvia»',ns:1,set:'papu'},{id:'papu',k:'hz',r:4,n:'Corcel cromado',ns:1,set:'papu'},
+  {id:'ce_papu',k:'ce',r:5,n:'Entrada: «Modo Papupistan»',ns:1,set:'papu'},{id:'au_papu',k:'au',r:5,n:'Aura «Implante de neón»',ns:1,set:'papu'},
   /* evento Navidad a Reyes (plan grande, dic 2026): el aura solo sale con la ficha de evento; los títulos con misiones y racha del evento */
   {id:'au_navidad',k:'au',r:5,n:'Aura «Nevada mágica»',ns:1,ev:'navidad',tok:1},{id:'ti_navidad',k:'ti',r:3,n:'Espíritu Navideño',ns:1,ev:'navidad'},{id:'ti_reyes',k:'ti',r:4,n:'Rey Mago del Tablero',ns:1,ev:'navidad'},{id:'ti_posada',k:'ti',r:2,n:'Alma de la Posada',ns:1,ev:'navidad'},
   /* pase de temporada (plan grande): títulos de los niveles 10, 20 y 30 */
@@ -52,7 +59,7 @@ const SHOP=[
   /* letras de tus respuestas en la pantalla */
   {id:'neon',k:'wr',r:2,n:'Letras neón'},{id:'hielo',k:'wr',r:3,n:'Letras de hielo'},{id:'fuego',k:'wr',r:4,n:'Letras de fuego'},{id:'arcoiris',k:'wr',r:5,n:'Letras arcoíris'},
   {id:'chicle',k:'wr',r:0,n:'Letras de chicle'},{id:'tiza',k:'wr',r:0,n:'Letras de gis'},{id:'comic',k:'wr',r:1,n:'Letras de cómic'},{id:'retro',k:'wr',r:1,n:'Letras de maquinita'},
-  {id:'mar',k:'wr',r:2,n:'Letras de mar'},{id:'sombra',k:'wr',r:2,n:'Letras 3D'},{id:'glitch',k:'wr',r:3,n:'Letras glitch'},{id:'holo',k:'wr',r:4,n:'Letras holograma'},
+  {id:'mar',k:'wr',r:2,n:'Letras de mar'},{id:'sombra',k:'wr',r:2,n:'Letras 3D'},{id:'glitch',k:'wr',r:3,n:'Letras Papupistan'},{id:'holo',k:'wr',r:4,n:'Letras holograma'},
   /* caballos */
   {id:'rosa',k:'hz',r:0,n:'Pony rosa'},{id:'cebra',k:'hz',r:1,n:'Cebra'},{id:'noche',k:'hz',r:2,n:'Caballo de medianoche'},{id:'dorado',k:'hz',r:3,n:'Caballo dorado'},
   {id:'choco',k:'hz',r:0,n:'Caballo chocolate'},{id:'hielo',k:'hz',r:1,n:'Caballo de hielo'},{id:'neon',k:'hz',r:2,n:'Caballo neón'},{id:'galaxia',k:'hz',r:4,n:'Caballo galaxia'},
@@ -87,7 +94,8 @@ const PWM=[{k:'st',e:'💰',n:'Robo grande',d:'Sale cuando tú haces un robo gra
   {k:'pn',e:'🏇',n:'Por una nariz',d:'Sale cuando ganas el botón en una foto final (por menos de 0.025 s)'}];
 const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'Las fichas robadas se ponen al rojo vivo, se derriten y gotean; los puntos vuelan con fuego a tu marcador y la pantalla tiembla'},
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
-  {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'}];
+  {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
+  {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta, todo se pone verde y las fichas robadas viajan a tu marcador dejando sus ecos; luego el tiempo regresa de golpe'}];
 const PWMM={},PWRM={};PWM.forEach(x=>PWMM[x.k]=x);PWR.forEach(x=>PWRM[x.id]=x);
 /* lo que trae puesto, revisado (solo poderes que existen y en su casilla) */
 function pwClean(e){const o={};if(e&&typeof e==='object')PWM.forEach(m=>{const v=e[m.k];if(typeof v==='string'&&PWRM[v]&&PWRM[v].m===m.k)o[m.k]=v});return o}
@@ -184,6 +192,15 @@ function avParse(id){const p=String(id||'').split('~');return{b:AVM[p[0]]?p[0]:n
 const avValid=id=>!!avParse(id).b;
 const avJoin=(b,s,c,f)=>[b,s||'',c||'',f||''].join('~').replace(/~+$/,'');
 const AVC=new Map();let AVN=0;
+/* set «Papupistan»: ciudad de noche bajo la lluvia, con letreros verdes propios (dibujo provisional) */
+FOND.fo_papu=['<linearGradient id="fg-papu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03140c"/><stop offset=".62" stop-color="#0a3a24"/><stop offset="1" stop-color="#021009"/></linearGradient>','url(#fg-papu)',(function(){
+  const r=i=>{const x=Math.sin(i*91.7+13.1)*4375.85;return x-Math.floor(x)};let s='<circle cx="94" cy="22" r="11" fill="#3dff8a" opacity=".16"/>',x=-2;
+  for(let i=0;i<9;i++){const w=10+Math.round(r(i)*9),h=34+Math.round(r(i+20)*48);s+=`<rect x="${x}" y="${120-h}" width="${w}" height="${h}" fill="${i%2?'#06281a':'#041d13'}"/>`;
+    for(let k=0;k<4;k++){const wx=x+2+Math.round(r(i*7+k)*(w-5)),wy=120-h+4+Math.round(r(i*5+k+3)*(h-10));s+=`<rect x="${wx}" y="${wy}" width="2" height="3" fill="${['#3dff8a','#a8ff3e','#21ffcf'][k%3]}" opacity="${(.35+r(i+k)*.6).toFixed(2)}"/>`}x+=w+1}
+  s+='<text x="10" y="52" font-family="Lilita One,Rubik,sans-serif" font-size="14" fill="#3dff8a" style="filter:drop-shadow(0 0 3px #3dff8a)">100<animate attributeName="opacity" values="1;1;.25;1;.4;1" keyTimes="0;.8;.83;.86;.9;1" dur="3s" repeatCount="indefinite"/></text>';
+  s+='<text x="66" y="70" font-family="Rubik,sans-serif" font-weight="800" font-size="8" fill="#a8ff3e" style="filter:drop-shadow(0 0 2px #a8ff3e)">TACOS 24H</text>';
+  let rain='<g stroke="#b9ffd6" stroke-width=".7" opacity=".4">';for(let i=0;i<26;i++){const rx=Math.round(r(i+40)*130),ry=Math.round(r(i+70)*120);rain+=`<line x1="${rx}" y1="${ry}" x2="${rx-2}" y2="${ry+7}"><animateTransform attributeName="transform" type="translate" from="0 -120" to="-12 120" dur="${(.7+r(i)*.5).toFixed(2)}s" begin="-${r(i+9).toFixed(2)}s" repeatCount="indefinite"/></line>`}
+  return s+rain+'</g><rect y="108" width="120" height="12" fill="#010a06" opacity=".7"/>'})()];
 FOND.fo_creador[2]=(function(){const f=n=>+(+n).toFixed(2);let s='<g stroke="#43d6ef" stroke-width=".5" opacity=".2">';for(let i=0;i<16;i++){const a=i*22.5*Math.PI/180;s+=`<path d="M${f(60+Math.cos(a)*9)} ${f(55+Math.sin(a)*9)}L${f(60+Math.cos(a)*72)} ${f(55+Math.sin(a)*72)}"/>`}s+='</g>';
   const sp='calcMode="spline" keyTimes="0;1" keySplines=".7 0 .95 .7"';
   for(let i=0;i<6;i++){const d=i%2,bg=-(i*1.1).toFixed(2),A=(at,v,x)=>`<animate attributeName="${at}" values="${v}" dur="6.6s" begin="${bg}s" repeatCount="indefinite" ${x||''}/>`;
@@ -300,6 +317,12 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     arcoiris(el,c,ms){flash(el,'#ffffff',ms);bounce(el,ms);const{w,h}=c,B=['#ff3b5c','#ff9a2e','#ffe14d','#3ee07a','#2fb6ff','#9a5cff'];
       const s=mk(c.fx,`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${B.map((b,i)=>`<path d="M ${-10+i*8} ${h+10} A ${w/2+10-i*8} ${h*.9-i*6} 0 0 1 ${w+10-i*8} ${h+10}" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>`).join('')}</svg>`);
       s.querySelectorAll('path').forEach((e,i)=>an(e,[{strokeDashoffset:100},{strokeDashoffset:0,offset:.5},{strokeDashoffset:0,offset:.8},{strokeDashoffset:-100}],{duration:ms,delay:i*30,easing:'ease-in-out'}))},
+    /* «Modo Papupistan» en chiquito (vista previa y respaldo): su animalito llega corriendo con ecos verdes y una rayita que barre */
+    papu(el,c,ms){flash(el,'#3dff8a',ms);const{w,h}=c,P=['#21ffcf','#2dffa8','#3dff8a','#7dff4a','#c6ff4e'],v=avOf(el);
+      if(v)elAn(v,[{transform:'translateX(-40px) skewX(-12deg)',opacity:0},{transform:'translateX(-40px) skewX(-12deg)',opacity:0,offset:.15},{transform:'translateX(4px) skewX(3deg)',opacity:1,offset:.55},{transform:'translateX(0)',opacity:1}],{duration:ms*.8});
+      P.forEach((col,i)=>{const z=h*.8,e=mk(c.fx,'',`width:${z}px;height:${z}px;border-radius:50%;border:2px solid ${col};box-shadow:0 0 10px ${col}`),x=6+i*z*.28;
+        an(e,[{transform:`translate(${x-50}px,${h*.1}px)`,opacity:0},{transform:`translate(${x}px,${h*.1}px)`,opacity:.8,offset:.3+i*.04},{transform:`translate(${x}px,${h*.1}px)`,opacity:.45,offset:.62},{transform:`translate(6px,${h*.1}px)`,opacity:0}],{duration:ms})});
+      const s=mk(c.fx,'',`width:4px;height:${h}px;background:#efffd8;box-shadow:0 0 14px #3dff8a`);an(s,[{transform:'translateX(0)',opacity:0},{transform:'translateX(0)',opacity:1,offset:.1},{transform:`translateX(${w}px)`,opacity:1,offset:.6},{transform:`translateX(${w}px)`,opacity:0}],{duration:ms})},
     kaiju(el,c,ms){const{w,h}=c,k=sc(c,1);const bg=mk(c.fx,'',`width:${w}px;height:${h}px;background:radial-gradient(${w}px ${h*1.4}px at 50% 120%,#ff5a1f,#7a1408 55%,transparent 90%)`);an(bg,[{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}],{duration:ms});
       [.1,.35].forEach(t=>tset(()=>elAn(el,[{transform:'translate(0,0)'},{transform:'translate(-4px,3px)'},{transform:'translate(4px,-3px)'},{transform:'translate(-2px,2px)'},{transform:'translate(0,0)'}],{duration:300}),ms*t));
       for(let i=0;i<18;i++){const e=mk(c.fx,'',`width:${R(3,6)}px;height:${R(3,6)}px;border-radius:50%;background:${['#ffd23f','#ff8a1a','#ff4d1a'][i%3]};box-shadow:0 0 6px #ff8a1a`),x=R(0,w);an(e,[{transform:`translate(${x}px,${h+4}px)`,opacity:1},{transform:`translate(${x+R(-20,20)}px,${R(0,h*.6)}px)`,opacity:0}],{duration:R(ms*.4,ms*.8),delay:R(0,ms*.4)})}
@@ -417,7 +440,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     an(hd,[{transform:'rotate(180deg)',opacity:0},{transform:'rotate(180deg)',opacity:1,offset:.2},{transform:'rotate(-180deg)',opacity:1,offset:.6},{transform:'rotate(-180deg)',opacity:0,offset:.7}],{duration:ms,easing:'ease-in-out'});
     const rg=mk(c.fx,'',`left:${ax-20}px;top:${h/2-20}px;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #ffe6a0,0 0 12px #e9c46a`);
     an(rg,[{transform:'scale(.3)',opacity:0},{transform:'scale(.3)',opacity:0,offset:.58},{transform:'scale(.6)',opacity:1,offset:.62},{transform:'scale(5)',opacity:0}],{duration:ms})};
-  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'🪙',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️'};
+  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'🪙',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',papu:'🟢'};
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
     if(t===4&&!o.prev)return atm(el,o,lite);

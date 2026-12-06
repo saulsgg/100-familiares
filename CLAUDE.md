@@ -382,6 +382,20 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   al cambiar de tamaño o aparecer (el juego en vivo del celular). Prueba: `tflw`. **Aura proporcionada** en todas partes: `taura2`.
 - **Conexión directa del celular**: ya no se rinde tras 4 intentos (`rtcRetry` en `app.js`) y el registro de red de la sala dice
   por qué va «por servidor» (`rtc-fail` con los tipos de camino que encontró cada lado, `rtcTypes`).
+- 📨 **Set «Papupistan»** (diciembre; inspirado en el poder de cámara lenta de cierta serie cyberpunk, **verde**, sin nombres ni
+  personajes de ella; el dueño pidió meter al personaje de la serie y se le dijo que no: repo público y personaje con dueño; si quiere
+  uno, que sea original con imagen de Gemini). **En la rama, video esperando su visto bueno** (`fuente/rediseno/v91/papu.mp4`,
+  lo graba `papu_grabar.py`). Piezas (ids `*_papu`, `set:'papu'` en `SHOP`): burbuja «Pantalla rota» (`.bu-papu`), título
+  «Fantasma de Neón» (`.tit-papu`; `titCls` usa la `c` de la pieza de tienda), fondo «Ciudad bajo la lluvia» (`FOND.fo_papu`),
+  caballo «Corcel cromado» (`HSKIN.papu`, 4 ecos `.hr-pe` en `raceHTML`, sin estela de aura), entrada «Modo Papupistan»
+  (`FXP.papu.ent`, mítica de 2.6 s: la sala en verde y la fila llega corriendo dejando ecos; `CARD.papu` en `tienda.js` es la
+  versión chica), aura «Implante de neón» (`AU.papu`), poder `papu_st` «Robo en cámara lenta» (`FXP.papu.st`: el juego en verde,
+  las fichas viajan lento al marcador dejando 5 ecos, el tiempo regresa de golpe; mini demo en `pdPlay` de `vest2.js`) y las
+  letras `glitch` renombradas «Letras Papupistan» (`wrPapuIn` en `logros.js`: cada letra llega corriendo con 5 ecos de colores).
+  **Cómo se gana**: `SETCH` en `eventos.js` = cadena de 7 misiones (una nueva cada 3 días desde el 6 de dic.; cuentan desde que
+  se abren; lógica `ch…` en `diario.js`, tarjeta en «Hoy», guardado en `PF.mi.ch` y `PF.rw['ch:papu:i']`); del 27 al 31 de dic.
+  las piezas 1 a 5 se compran a 1500 🪙; el aura y el poder solo con misiones. `setTxt()` dice de dónde sale cada pieza.
+  Sin sonidos todavía (se escogen como los de Lava). Prueba: `tpapu` (también `taura` cuenta 22 auras).
 📨 **Esperando al dueño** (el logo ya quedó): el **logo nuevo de la app** (le pareció feo el de ahora; 1.ª muestra A «La burbuja»,
 B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html` y `logo/opciones.png`: **no le gustaron**;
 2.ª muestra con los animalitos: D «La familia del tablero», E «La placa del ajolote», F «El botón y sus fans» en

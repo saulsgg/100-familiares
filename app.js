@@ -1034,7 +1034,7 @@ function mdDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-c
 /* ===================== PODER (dic 2026): un efecto por momento (PWM/PWR en tienda.js) =====================
    Lo que tienes se escoge (o «Ninguno»); lo que te falta sale con candado y dice de dónde sale. */
 function pwDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-cat=pw]');if(!d){d=document.createElement('div');d.dataset.cat='pw';d.setAttribute('data-ext','');eqv.appendChild(d)}
-  d.hidden=VCAT!=='pw';if(d.hidden){d.innerHTML='';return}const pw=PF.eq.pw||{},col=x=>RAR[x.r]?RAR[x.r].c:'',why=x=>tpWhere('pw:'+x.id)?tpTxt('pw:'+x.id):'🎁 Todavía no se puede conseguir';
+  d.hidden=VCAT!=='pw';if(d.hidden){d.innerHTML='';return}const pw=PF.eq.pw||{},col=x=>RAR[x.r]?RAR[x.r].c:'',why=x=>tpWhere('pw:'+x.id)?tpTxt('pw:'+x.id):(typeof setTxt==='function'&&setTxt('pw:'+x.id))||'🎁 Todavía no se puede conseguir';
   d.innerHTML=`<div class="vc-hd"><button type="button" class="vc-bk" data-vback aria-label="Volver a lo que traes puesto">‹</button><h4>Poder</h4><span>Uno por momento</span></div>
     <p class="md-s">Efectos en la tele para momentos raros de la partida. Puedes combinar poderes de distintos sets. Salen como mucho 2 por partida y, si se juntan, sale el más raro.</p>`+
     PWM.map(m=>{const L=PWR.filter(x=>x.m===m.k),mine=L.filter(x=>own('pw',x.id)),lk=L.filter(x=>!own('pw',x.id)),cur=pw[m.k]&&PWRM[pw[m.k]];

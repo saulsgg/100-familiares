@@ -25,6 +25,16 @@ const EVS=[
   {id:'patrias',e:'🇲🇽',n:'Fiestas Patrias',a:'09-14',b:'09-16',gift:[30,30,100]},
   {id:'muertos',e:'💀',n:'Día de Muertos',a:'10-31',b:'11-02',gift:[30,30,100]}];
 const EVM={};EVS.forEach(e=>EVM[e.id]=e);
+/* SETS CON CADENA DE MISIONES (v91): el set «Papupistan» se gana con 7 misiones seguidas, aparte de las normales. Se abre una
+   nueva cada 3 días (desde a) y solo cuando ya terminaste la anterior; cada una cuenta desde que se abrió para ti. Hasta el
+   31 de dic. (b). Del 27 al 31 (shop) las piezas 1 a buy que falten se compran ahí mismo a price fichas. Lo lleva diario.js. */
+const SETCH={papu:{id:'papu',e:'🟢',n:'Papupistan',a:'2026-12-06',b:'2026-12-31',every:3,shop:'2026-12-27',buy:5,price:1500,
+  msn:[{k:'games',n:3,c:80,t:'Juega 3 partidas',it:'bu:bu_papu'},{k:'hits',n:15,c:100,t:'Atina 15 respuestas',it:'ti:ti_papu'},
+    {k:'bz',n:6,c:100,t:'Gana el botón 6 veces',it:'fo:fo_papu'},{k:'ones',n:6,c:120,t:'Atina 6 veces la respuesta #1',it:'hz:papu'},
+    {k:'wins',n:4,c:150,t:'Gana 4 partidas',it:'ce:ce_papu'},{k:'steals',n:3,c:180,t:'Haz 3 robos',it:'au:au_papu'},
+    {k:'wins',n:6,c:250,t:'Gana 6 partidas más (la última y la más difícil)',it:'pw:papu_st'}]}};
+/* de qué misión de cadena sale una pieza ('ti:ti_papu' → texto) o '' */
+function setTxt(key){for(const id in SETCH){const S=SETCH[id],i=S.msn.findIndex(z=>z.it===key);if(i>=0)return `${S.e} Misión ${i+1} de ${S.msn.length} de «${S.n}» (diciembre): ${S.msn[i].t}`+(i<S.buy?` · del 27 al 31 de dic. también se compra (${S.price} 🪙)`:'')}return ''}
 const evLS=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 (function(){try{const m=/[?&]ev=([a-z0-9]+)/.exec(location.search);if(m)localStorage.setItem('ev-test',m[1])}catch(e){}})();
 const evToday=()=>{const t=evLS('ev-date');if(/^\d{4}-\d\d-\d\d$/.test(t))return new Date(t+'T12:00:00');return new Date()};

@@ -243,6 +243,94 @@ FXP.arcoiris=(()=>{const RB=['#ff3b5c','#ff9a2e','#ffe14d','#3ee07a','#2fb6ff','
     [...arc.querySelectorAll('path')].forEach((p,i)=>reg(kA(p,[{strokeDashoffset:100},{strokeDashoffset:100,offset:M(.3+i*.025)},{strokeDashoffset:0,offset:M(.56+i*.025)},{strokeDashoffset:0}],{duration:ms,easing:'linear'})));
     reg(kA(arc,[{opacity:.8},{opacity:.8,offset:M(.78)},{opacity:0}],{duration:ms,easing:'linear'}))}
   return{ce:'ce_arcoiris',entMs:2200,ent}})();
+/* ===================== PAPUPISTAN (set de diciembre 2026, cadena de misiones; v91) =====================
+   El poder de cámara lenta con ecos verdes (inspirado en las historias cyberpunk; diseño propio, sin nombres ni logos de nadie):
+   se ACTIVA (pulso verde, rayita que barre la pantalla, todo se desatura y se pone verdoso: el tiempo va lento), lo que se
+   mueve deja ECOS (copias que se quedan donde pasó, del turquesa al lima, y se apagan) y al final el tiempo REGRESA de golpe
+   (aro lima y un jalón de color). Sin sonidos todavía (se escogen después, como los de Lava). */
+FXP.papu=(()=>{
+  const GM=()=>[$('#game'),$('#bgstage')].filter(Boolean),PC=['#21ffcf','#2dffa8','#3dff8a','#7dff4a','#c6ff4e','#efff7a'],ez=u=>u<.5?2*u*u:1-2*(1-u)*(1-u);
+  const E8=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const GF='saturate(.3) brightness(.85) sepia(.3) hue-rotate(65deg)';
+  /* el aro que se abre desde un punto */
+  const ring=(F,x,y,c,d,dur,big,reg)=>{const s=big||Math.max(innerWidth,innerHeight)*1.6,e=kP(F,`left:${x-s/2}px;top:${y-s/2}px;width:${s}px;height:${s}px;border-radius:50%;border:3px solid ${c};box-shadow:0 0 30px ${c},inset 0 0 30px ${c};opacity:0`);
+    const a=kA(e,[{transform:'scale(.03)',opacity:0},{transform:'scale(.05)',opacity:1,offset:.06},{transform:'scale(1)',opacity:0}],{duration:dur||650,delay:d||0,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});if(reg)reg(a);return e};
+  /* la rayita que barre toda la pantalla */
+  const scan=(F,d,dur,reg)=>{const e=kP(F,'width:7px;height:100%;background:linear-gradient(90deg,rgba(61,255,138,0),#efffd8 45%,#3dff8a 60%,rgba(61,255,138,0));box-shadow:0 0 26px #3dff8a;opacity:0');
+    const a=kA(e,[{transform:'translateX(-20px)',opacity:0},{transform:'translateX(0)',opacity:1,offset:.08},{transform:`translateX(${innerWidth}px)`,opacity:1,offset:.92},{transform:`translateX(${innerWidth+20}px)`,opacity:0}],{duration:dur||480,delay:d||0,easing:'cubic-bezier(.6,0,.4,1)',fill:'both'});if(reg)reg(a)};
+  /* corchetes de mira en las esquinas */
+  const hud=(F,T,reg)=>{const z=Math.max(26,Math.min(60,innerHeight*.07));[[0,0],[1,0],[0,1],[1,1]].forEach(([x,y])=>{const e=kP(F,`${x?'right':'left'}:${16}px;${y?'bottom':'top'}:16px;left:${x?'auto':'16px'};top:${y?'auto':'16px'};width:${z}px;height:${z}px;border-${x?'right':'left'}:4px solid #3dff8a;border-${y?'bottom':'top'}:4px solid #3dff8a;filter:drop-shadow(0 0 6px #3dff8a);opacity:0`);
+    const a=kA(e,[{opacity:0,transform:`translate(${x?14:-14}px,${y?14:-14}px)`},{opacity:1,transform:'translate(0,0)',offset:T[0]},{opacity:1,transform:'translate(0,0)',offset:T[1]},{opacity:0,transform:`translate(${x?-4:4}px,${y?-4:4}px)`,offset:T[2]},{opacity:0}],{duration:T[3],easing:'ease-out'});if(reg)reg(a)})};
+  /* rayitas de velocidad que cruzan la pantalla mientras el tiempo va lento */
+  const streaks=(F,n,d0,d1,reg)=>{for(let k=0;k<n;k++){const y=kR(.06,.94)*innerHeight,w=kR(.12,.3)*innerWidth,e=kP(F,`top:${y}px;width:${w}px;height:${k%3?2:3}px;background:linear-gradient(90deg,rgba(61,255,138,0),rgba(168,255,62,.7),rgba(239,255,244,.9));opacity:0`);
+    const a=kA(e,[{transform:`translateX(${-w}px)`,opacity:0},{transform:`translateX(${innerWidth*.2}px)`,opacity:.85,offset:.2},{transform:`translateX(${innerWidth+w*.2}px)`,opacity:0}],{duration:kR(700,1100),delay:kR(d0,d1),easing:'linear',fill:'both'});if(reg)reg(a)}};
+
+  /* ===== ROBO GRANDE «Robo en cámara lenta» =====
+     se activa desde el tablero; de cada ficha robada sale una copia verde que viaja EN CÁMARA LENTA al marcador de quien robó,
+     dejando sus ecos en el camino; al llegar el marcador brilla, el tiempo regresa de golpe y salen los puntos (con su estela). */
+  function st(o){return new Promise(res=>{const t=o.t===1?1:0,bd=$('#board'),sc=$('#ts'+t)||$('#tm'+t);
+    const tiles=R&&bd?R.rev.slice(0,R.n).map((v,i)=>v?tile(i):null).filter(e=>e&&e.offsetWidth>0).slice(0,8):[];
+    if(o.lite||!bd||!sc){const F=fxLay('pw-papu'),v=kP(F,'width:100%;height:100%;background:radial-gradient(circle at 50% 50%,rgba(61,255,138,.08),rgba(4,40,22,.45) 75%)');
+      kA(v,[{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1600});fxHoldCinta(0,'fx-papu');
+      tiles.forEach(e=>kA(e,[{filter:'none'},{filter:'sepia(1) saturate(4) hue-rotate(70deg) brightness(1.2)',offset:.25},{filter:'sepia(1) saturate(4) hue-rotate(70deg) brightness(1.2)',offset:.6},{filter:'none'}],{duration:1600,fill:'none'}));
+      setTimeout(()=>{fxDone(F);res()},1700);return}
+    const F=fxLay('pw-papu'),END=4200,br=fxRect(bd),bc=[br.left+br.width/2,br.top+br.height/2],S=fxRect(sc),sx=S.left+S.width/2,sy=S.top+S.height/2;
+    /* 1) se activa: el tiempo va lento */
+    const tint=kP(F,'width:100%;height:100%;background:radial-gradient(circle at 50% 50%,rgba(61,255,138,.05),rgba(4,40,22,.4) 72%,rgba(2,24,12,.62))');
+    kA(tint,[{opacity:0},{opacity:1,offset:.06},{opacity:1,offset:.8},{opacity:0,offset:.9},{opacity:0}],{duration:END,easing:'linear'});
+    GM().forEach(g=>kA(g,[{filter:'none'},{filter:GF,offset:.06},{filter:GF,offset:.8},{filter:'none',offset:.88},{filter:'none'}],{duration:END,easing:'linear',fill:'none'}));
+    ring(F,bc[0],bc[1],'#3dff8a',0,700);scan(F,60,520);hud(F,[.06,.8,.88,END],null);streaks(F,12,300,END*.7);
+    /* 2) las fichas: copias verdes que viajan en cámara lenta y dejan ecos */
+    const D=1700,T0=520;let last=0;
+    tiles.forEach((el,i)=>{const r=fxRect(el),txt=(el.textContent||'').replace(/\s+/g,' ').trim().slice(0,40),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=sx-cx,dy=sy-cy,d0=T0+i*110;
+      kA(el,[{filter:'none'},{filter:'sepia(1) saturate(4) hue-rotate(70deg) brightness(1.35)',offset:.1},{filter:'sepia(1) saturate(4) hue-rotate(70deg) brightness(.9) opacity(.55)',offset:.75},{filter:'none'}],{duration:D+500,delay:d0-150,fill:'none'});
+      const mk=(c,o)=>kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${Math.min(12,r.height*.2)}px;border:2px solid ${c};background:linear-gradient(90deg,rgba(61,255,138,.1),rgba(61,255,138,.26));box-shadow:0 0 16px ${c},inset 0 0 12px rgba(61,255,138,.35);color:${c};font:800 ${Math.round(r.height*.34)}px/1 Rubik,sans-serif;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-shadow:0 0 8px ${c};opacity:0`,E8(txt));
+      const at=u=>{const e=ez(u);return `translate(${(dx*e).toFixed(1)}px,${(dy*e-Math.sin(e*Math.PI)*r.height*1.2).toFixed(1)}px) scale(${(1-.65*e).toFixed(3)})`};
+      const g=mk('#efffd8');kA(g,[{transform:at(0),opacity:0},{transform:at(.02),opacity:1,offset:.04},{transform:at(1),opacity:1,offset:.96},{transform:at(1),opacity:0}],{duration:D,delay:d0,easing:'linear',fill:'both'});
+      const K=5;for(let k=0;k<K;k++){const u=(k+.6)/(K+.4),c=PC[k],e2=mk(c),t1=d0+Math.round(u*D),hold=Math.max(300,END*.8-t1);
+        kA(e2,[{transform:at(u),opacity:0},{transform:at(u),opacity:.8,offset:.04},{transform:at(u),opacity:.35+k*.07,offset:.75},{transform:at(1),opacity:0}],{duration:hold+260,delay:t1,easing:'linear',fill:'both'})}
+      last=Math.max(last,d0+D)});
+    /* 3) al llegar: el marcador brilla */
+    setTimeout(()=>{if(!F.isConnected)return;kA(sc,[{transform:'scale(1)',filter:'none'},{transform:'scale(1.25)',filter:'drop-shadow(0 0 16px #3dff8a) brightness(1.4)',offset:.3},{transform:'scale(1)',filter:'none'}],{duration:600,fill:'none'});ring(F,sx,sy,'#a8ff3e',0,600,Math.max(S.width,S.height)*4)},last||T0+D);
+    /* 4) el tiempo regresa de golpe: aro lima y un jalón de color en el juego */
+    const TB=Math.round(END*.8);
+    setTimeout(()=>{if(!F.isConnected)return;ring(F,bc[0],bc[1],'#a8ff3e',0,600);const fl=kP(F,'width:100%;height:100%;background:rgba(214,255,226,.35)');kA(fl,[{opacity:0},{opacity:1,offset:.15},{opacity:0}],{duration:420});
+      GM().forEach(g=>kA(g,[{transform:'translateX(0)'},{transform:'translateX(-8px)',offset:.2},{transform:'translateX(6px)',offset:.45},{transform:'translateX(-2px)',offset:.7},{transform:'translateX(0)'}],{duration:320,fill:'none'}))},TB);
+    /* los puntos: salen cuando el tiempo regresó, con su estela de ecos */
+    fxHoldFly(TB-200,el=>{if(!el)return;el.classList.add('fx-papu');let n=0;const iv=setInterval(()=>{if(!el.isConnected||n++>14||!F.isConnected){clearInterval(iv);return}
+      const r=el.getBoundingClientRect(),c=PC[n%PC.length],e=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:999px;border:2px solid ${c};box-shadow:0 0 12px ${c};opacity:0`);
+      kA(e,[{opacity:.75},{opacity:0}],{duration:520})},55)});
+    fxHoldCinta(TB,'fx-papu');
+    setTimeout(()=>{fxDone(F);res()},END+300)})}
+
+  /* ===== ENTRADA «Modo Papupistan» (mítica, ~2.6 s): la sala se pone en cámara lenta (verde, rayita que barre, corchetes de
+     mira) y la fila del jugador llega CORRIENDO desde la izquierda, dejando ecos de su borde y de su animalito (del turquesa al
+     lima) donde va pasando; se clava, el tiempo regresa de golpe (aro lima) y los ecos se recogen hacia su lugar. */
+  function ent(F,el,ms,o,lite){F.classList.add('kai-ent');const Tm=kTm(F);
+    const reg=a=>{try{if(a&&window.ENT&&ENT.reg)ENT.reg(a)}catch(e){}return a},M=x=>Math.max(0,Math.min(.999,x));
+    try{o.reveal&&o.reveal()}catch(e){}
+    reg(kA(kP(F,'width:1px;height:1px;opacity:0'),[{opacity:0},{opacity:0}],{duration:ms,easing:'linear'}));
+    const tint=kP(F,'width:100%;height:100%;background:radial-gradient(circle at 50% 50%,rgba(61,255,138,.04),rgba(4,40,22,.38) 72%,rgba(2,24,12,.55))');
+    reg(kA(tint,[{opacity:0},{opacity:1,offset:M(.1)},{opacity:1,offset:M(.66)},{opacity:0,offset:M(.82)},{opacity:0}],{duration:ms,easing:'linear'}));
+    reg(kA(el,[{boxShadow:'0 0 0 0 rgba(61,255,138,0)'},{boxShadow:'0 0 0 0 rgba(61,255,138,0)',offset:M(.6)},{boxShadow:'0 0 0 3px #a8ff3e,0 0 26px 4px rgba(61,255,138,.8)',offset:M(.66)},{boxShadow:'0 0 0 2px rgba(61,255,138,.6),0 0 12px 2px rgba(61,255,138,.4)',offset:M(.85)},{boxShadow:'0 0 0 0 rgba(61,255,138,0)'}],{duration:ms,easing:'linear',fill:'none'}));
+    if(lite)return;
+    const R0=fxRect(el);scan(F,ms*.02,ms*.16,reg);hud(F,[M(.1),M(.66),M(.78),ms],reg);streaks(F,8,ms*.12,ms*.5,reg);
+    ring(F,R0.left+R0.width/2,R0.top+R0.height/2,'#3dff8a',0,ms*.24,0,reg);
+    /* la fila corre desde la izquierda en cámara lenta */
+    const Dx=Math.min(R0.left+R0.width*.85,Math.max(260,R0.width*1.4)),t0=.14,t1=.62,P=u=>-Dx*(1-ez(u));
+    reg(kA(el,[{transform:`translateX(${-Dx}px) skewX(-12deg)`,opacity:0},{transform:`translateX(${-Dx}px) skewX(-12deg)`,opacity:0,offset:M(t0)},{transform:`translateX(${P(.08).toFixed(1)}px) skewX(-10deg)`,opacity:1,offset:M(t0+.03)},
+      {transform:'translateX(-6px) skewX(-3deg)',opacity:1,offset:M(t1-.02)},{transform:'translateX(3px) skewX(2deg)',opacity:1,offset:M(t1+.02)},{transform:'translateX(0) skewX(0deg)',opacity:1,offset:M(t1+.06)},{transform:'none',opacity:1}],{duration:ms,easing:'linear',fill:'none'}));
+    /* sus ecos: el borde de la fila y una copia de su animalito, que se quedan donde pasó */
+    const av=el.querySelector('.j-pav')||el.querySelector('svg'),ar=av?fxRect(av):null,rad=getComputedStyle(el).borderRadius||'12px';
+    const K=5;for(let k=0;k<K;k++){const u=(k+.4)/(K+.2),c=PC[k],x=P(u),tA=t0+.03+u*(t1-t0-.05);
+      const g=kP(F,`left:${R0.left}px;top:${R0.top}px;width:${R0.width}px;height:${R0.height}px;border-radius:${rad};border:2px solid ${c};background:linear-gradient(90deg,rgba(61,255,138,.06),rgba(61,255,138,.2));box-shadow:0 0 14px ${c};opacity:0`);
+      if(av&&ar){const cl=av.cloneNode(true);cl.removeAttribute('id');cl.style.cssText=`position:absolute;left:${ar.left-R0.left-2}px;top:${ar.top-R0.top-2}px;width:${ar.width}px;height:${ar.height}px;margin:0;filter:sepia(1) saturate(5) hue-rotate(${60+k*12}deg) brightness(1.15) drop-shadow(0 0 6px ${c});opacity:.85`;
+        cl.querySelectorAll('svg').forEach(z=>{z.style.width='100%';z.style.height='100%'});if(cl.tagName.toLowerCase()==='svg'){cl.style.width=ar.width+'px';cl.style.height=ar.height+'px'}g.appendChild(cl)}
+      reg(kA(g,[{transform:`translateX(${x.toFixed(1)}px) skewX(-8deg)`,opacity:0},{transform:`translateX(${x.toFixed(1)}px) skewX(-8deg)`,opacity:0,offset:M(tA)},{transform:`translateX(${x.toFixed(1)}px) skewX(-8deg)`,opacity:.78,offset:M(tA+.015)},
+        {transform:`translateX(${x.toFixed(1)}px) skewX(-8deg)`,opacity:.3+k*.08,offset:M(.66)},{transform:'translateX(0) skewX(0deg)',opacity:0,offset:M(.76)},{opacity:0}],{duration:ms,easing:'linear'}))}
+    /* el tiempo regresa de golpe */
+    Tm(ms*.66,()=>{ring(F,R0.left+R0.width/2,R0.top+R0.height/2,'#a8ff3e',0,ms*.22,0,reg);const fl=kP(F,'width:100%;height:100%;background:rgba(214,255,226,.3)');reg(kA(fl,[{opacity:0},{opacity:1,offset:.15},{opacity:0}],{duration:360}))})}
+  return{ce:'ce_papu',entMs:2600,ent,st}})();
 /* las entradas con marco de cada paquete (ENT.X en tienda.js) */
 Object.keys(FXP).forEach(k=>{const P=FXP[k];if(!P||!P.ent||!P.ce||!window.ENT||!ENT.X)return;const f=(F,el,ms,o,lite)=>P.ent(F,el,ms,o||{},lite);f.ms=P.entMs||3600;ENT.X[P.ce.replace(/^ce_/,'')]=f});
 window.__j.fxp=FXP;

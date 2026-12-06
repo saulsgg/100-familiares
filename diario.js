@@ -39,7 +39,7 @@ const pick=(L,seed,n)=>{const r=shopRng(seed),pool=L.slice(),out=[],used=new Set
 function roll(){const mi=PF.mi,d=today(),w=weekKey(),m=month();let ch=0;
   if(mi.d!==d){mi.d=d;mi.bd=snap();ch=1}if(mi.w!==w){mi.w=w;mi.bw=snap();ch=1}if(mi.pm!==m){mi.pm=m;mi.pb=+PF.c.pxp||0;ch=1}
   const e=evNow();if(e&&e.big){const k=evKey(e);if(mi.ek!==k){mi.ek=k;mi.be=snap();ch=1}}
-  if(ch)save()}
+  if(ch)save();chRoll()}
 function missions(){roll();const mi=PF.mi,uid=(B.P&&B.P.uid)||'x',L=[];
   pick(MD,'md:'+mi.d+':'+uid,3).forEach(([k,n,c])=>L.push({id:'md:'+mi.d+':'+k,g:'md',k,n,c,xp:XP.md,b:O(mi.bd)[k]}));
   pick(MW,'mw:'+mi.w+':'+uid,3).forEach(([k,n,c])=>L.push({id:'mw:'+mi.w+':'+k,g:'mw',k,n,c,xp:XP.mw,b:O(mi.bw)[k]}));
@@ -52,8 +52,38 @@ function check(){if(CHK)return;CHK=1;try{roll();const got=[];
     const est=x.g==='mw'||Math.random()<(x.g==='me'?.5:.15)?stDrop('misión'):null;if(est)extra+=` · 🧩 ${est.n}`;
     if(x.g==='me')tokRoll('m');
     B.UNQ.push({id:'mis',r:x.g==='md'?1:x.g==='mw'?2:3,ic:'✅',lab:x.g==='md'?'¡Misión del día!':x.g==='mw'?'¡Misión de la semana!':'¡Misión del evento!',n:x.t,d:'¡Cumplida!',x:`+${x.c} 🪙 · +${x.xp} ⭐ del pase${extra}`})});
-  evStreak();passCheck();if(got.length){save();B.unlNext();draw()}else save();notifPrep()}finally{CHK=0}}
+  evStreak();passCheck();if(chCheck())draw();if(got.length){save();B.unlNext();draw()}else save();notifPrep()}finally{CHK=0}}
 
+/* ===================== SETS CON CADENA DE MISIONES (v91: «Papupistan», SETCH en eventos.js) =====================
+   Una misión a la vez: la siguiente se abre cuando terminaste la anterior y ya llegó su día (una nueva cada 3 días). Cada una
+   cuenta desde que se abrió para ti (base en PF.mi.ch[id].b) y da su pieza del set. Del día «shop» al último, las piezas
+   1 a «buy» que falten se compran aquí mismo. */
+const chOpen=(S,i)=>dayAdd(S.a,i*S.every);
+const chOn=S=>{const d=today();return d>=S.a&&d<=S.b};
+function chSt(S){PF.mi.ch=O(PF.mi.ch);const st=PF.mi.ch[S.id]=O(PF.mi.ch[S.id]);st.i=Math.max(0,Math.min(S.msn.length,+st.i||0));
+  while(st.i<S.msn.length&&PF.rw['ch:'+S.id+':'+st.i]){st.i++;st.b=null}return st}
+function chRoll(){let ch=0;for(const id in SETCH){const S=SETCH[id];if(!chOn(S))continue;const st=chSt(S);if(st.i<S.msn.length&&!st.b&&today()>=chOpen(S,st.i)){st.b=snap();ch=1}}if(ch)save()}
+function chCur(S){const st=chSt(S);if(st.i>=S.msn.length)return null;const x=S.msn[st.i],open=!!st.b&&today()>=chOpen(S,st.i);
+  return{S,i:st.i,id:'ch:'+S.id+':'+st.i,k:x.k,n:x.n,c:x.c,it:x.it,t:x.t,e:(MK[x.k]||{}).e||S.e,open,from:chOpen(S,st.i),p:open?Math.max(0,Math.min(x.n,val(x.k)-(+st.b[x.k]||0))):0}}
+function chGive(key){if(PF.own[key])return '';PF.own[key]=1;try{if(key.slice(0,3)==='pw:'&&typeof pwGot==='function')pwGot(PF,key)}catch(e){}
+  const pw=key.slice(0,3)==='pw:'&&typeof PWRM!=='undefined'&&PWRM[key.slice(3)];if(pw)return `Poder «${pw.n}»`;const it=itemOf(key);return it?it.n:''}
+function chCheck(){let got=0;for(const id in SETCH){const S=SETCH[id];if(!chOn(S))continue;let x;while((x=chCur(S))&&x.open&&x.p>=x.n){
+    PF.rw[x.id]=Date.now();B.coinAdd(x.c);const nm=chGive(x.it),st=chSt(S);st.b=null;chRoll();got++;
+    B.UNQ.push({id:'mis',r:x.i>=5?5:4,ic:S.e,lab:`¡Misión ${x.i+1} de ${S.msn.length} de ${S.n}!`,n:x.t,d:'¡Cumplida!',x:`+${x.c} 🪙${nm?' · '+nm:''}`})}}
+  if(got){save();B.unlNext()}return got}
+function chBuy(id,i){const S=SETCH[id];if(!S||i>=S.buy)return;const d=today();if(d<S.shop||d>S.b){B.toast('Todavía no se puede comprar');return}
+  const key=S.msn[i].it;if(PF.own[key])return;if((PF.coin||0)<S.price){B.toast(`Te faltan ${S.price-(PF.coin||0)} 🪙`);return}
+  PF.coin-=S.price;const nm=chGive(key);save();try{B.coinDraw()}catch(e){}B.toast(`¡Listo! Ya tienes ${nm}`);draw()}
+function chHTML(){let h='';for(const id in SETCH){const S=SETCH[id];if(!chOn(S))continue;const x=chCur(S),d=today(),shop=d>=S.shop&&d<=S.b,nOwn=S.msn.filter(z=>PF.own[z.it]).length;
+    const nm=k=>{if(k.slice(0,3)==='pw:'){const p=typeof PWRM!=='undefined'&&PWRM[k.slice(3)];return p?'Poder «'+p.n+'»':k}const it=itemOf(k);return it?it.n:k};
+    const dd=s2=>{const[y,m,dy]=s2.split('-').map(Number);return dy+' de '+MESES[m-1]};
+    h+=`<section class="dia-card dia-ch"><h3>${S.e} Misiones ${esc(S.n)} <small>${nOwn} de ${S.msn.length} piezas · hasta el ${dd(S.b)}</small></h3>
+      <p class="dia-s">El set del mes: el poder de cámara lenta con ecos verdes. Una misión a la vez; se abre una nueva cada ${S.every} días.</p>
+      <ol class="dia-chl">${S.msn.map((z,i)=>{const done=!!PF.rw['ch:'+id+':'+i],cur=x&&x.i===i,own=!!PF.own[z.it];
+        return `<li class="${done||own?'ok':cur?'cur':'lk'}"><b>${i+1}</b><span><em>${esc(nm(z.it))}</em><small>${esc(z.t)}${cur?(x.open?` · ${x.p} de ${x.n}`:` · se abre el ${dd(x.from)}`):''}</small>${cur&&x.open?bar(x.p,x.n):''}</span>`+
+          (done||own?'<i>✅</i>':shop&&i<S.buy?`<button type="button" class="ghost sm" data-chbuy="${id}:${i}">🪙 ${S.price}</button>`:`<i>${cur?'🔓':'🔒'}</i>`)+`</li>`}).join('')}</ol>
+      ${shop?`<p class="dia-s">Para que nadie se quede sin él: hasta el ${dd(S.b)} las piezas 1 a ${S.buy} que te falten se compran aquí. El aura y el poder, solo con misiones.</p>`:`<p class="dia-s">Del ${dd(S.shop)} al ${dd(S.b)}, las piezas 1 a ${S.buy} que te falten también se podrán comprar.</p>`}</section>`}
+  return h}
 /* ===================== PASE DE TEMPORADA (gratis; uno por mes) ===================== */
 const PXL=120,PMAX=30;
 const PASS=(()=>{const L=[];for(let l=1;l<=PMAX;l++){let r={l,c:l*5+40};if(l%5===0)r={l,est:1,c:60};if(l===10)r={l,it:'ti:ti_pase1',c:100};if(l===20)r={l,it:'ti:ti_pase2',c:150};if(l===30)r={l,it:'ti:ti_pase3',c:500};L.push(r)}return L})();
@@ -201,6 +231,7 @@ function tabHoy(){const q=qdOf(),a=PF.qd[today()],s=qdStreak(),L=missions().filt
       :`<form class="dia-f" id="qdf"><input id="qdi" maxlength="40" placeholder="Tu respuesta…" autocomplete="off" enterkeyhint="send" aria-label="Tu respuesta"><button type="submit" class="big">Contestar</button></form><p class="dia-s">Da 20 🪙. Lo que contestes se ve en tu grupo y sirve para inventar preguntas nuevas.</p>`)+
     `<p class="dia-rch">🔥 Racha: <b>${s} ${s===1?'día':'días'}</b> · ${a?'¡Vuelve mañana!':'Contesta hoy para no perderla'} · cada 7 días seguidos: <b>+200 🪙 y una estampa</b>${s?` (faltan ${7-(s%7)||7})`:''}</p></section>`+
     `<section class="dia-card"><h3>✅ Misiones de hoy <small>cambian a medianoche</small></h3><ul class="dia-ms">${misHTML(L)}</ul></section>`+
+    chHTML()+
     `<section class="dia-card dia-nt"><h3>🔔 Avisos</h3><p class="dia-s">Máximo uno al día y nunca de noche: tienda nueva, tu cumpleaños o una misión a punto de lograrse.</p>${LS.get('bt-notif',0)?'<p class="dia-s">✅ Prendidos en este celular.</p>':'<button type="button" class="ghost sm" id="ntfon">Prender avisos</button>'}</section>`}
 function tabSem(){const L=missions().filter(x=>x.g==='mw');return `<section class="dia-card"><h3>📆 Misiones de la semana <small>cambian el lunes</small></h3><ul class="dia-ms">${misHTML(L)}</ul><p class="dia-s">Cada misión de la semana da además una estampa.</p></section>`}
 function tabPase(){const xp=pxp(),lv=plv(),m=PF.mi.pm,in1=xp-lv*PXL;
@@ -229,6 +260,7 @@ function open(t){DT=t||DT;const s=$('#dia');s.hidden=false;draw();eggPlace();qdL
 function hiDia(){const b=$('#hidia');if(!b)return;const L=missions(),md=L.filter(x=>x.g==='md'),dn=md.filter(x=>x.done).length,a=!!PF.qd[today()];
   $('#hidiat').textContent=`${a?'✅':'📅'} Pregunta del día · ${dn} de ${md.length} misiones · Pase nivel ${plv()}`;$('#hidiad').hidden=a&&dn===md.length;
   const e=evNow(),c=$('#hiev');if(c){c.hidden=!e;if(e){$('#hievi').textContent=e.e;$('#hievt').textContent=e.n;$('#hievs').textContent=e.big?(PF.own[e.item]?'✅ Ya tienes la ficha · ':'')+`Misiones, racha y ficha de evento · ${evLeft(e)?'quedan '+evLeft(e)+' días':'¡último día!'}`:'¡Regalo por entrar cada día!'}}}
+document.addEventListener('click',ev=>{const cb=ev.target.closest('[data-chbuy]');if(cb){const[id,i]=cb.dataset.chbuy.split(':');chBuy(id,+i);return}});
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-dia]');if(t){open(t.dataset.dia||'hoy');return}const b=ev.target.closest('#diatabs [data-dt]');if(b){DT=b.dataset.dt;draw();eggPlace()}
   if(ev.target.closest('#diax')||ev.target.closest('#tabbar')){const s=$('#dia');if(s)s.hidden=true}});
 /* el vestidor pregunta el cumpleaños (una vez) */
@@ -246,5 +278,5 @@ function palb(){const e=$('#palbn');if(!e)return;const n=EST.filter(x=>PF.own[x.
 try{evDecoApply(['.hcard.hc-create','.hmini','#dia .prof-h','#prof .prof-h','#shop .prof-h'])}catch(e){}
 roll();later(800,()=>{evGift();bdayCheck();check();hiDia();notifPrep();eggPlace()});
 setInterval(()=>{roll();hiDia()},60000);
-window.__dia={open,draw,check,missions,stDrop,tokRoll,qdSend,pxp,plv,EST,PASS,evStreakN,qdStreak};
+window.__dia={open,draw,check,missions,chCur,chRoll,chCheck,chBuy,stDrop,tokRoll,qdSend,pxp,plv,EST,PASS,evStreakN,qdStreak};
 })();
