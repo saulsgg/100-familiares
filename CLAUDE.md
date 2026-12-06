@@ -453,6 +453,14 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   `CARD.papu` y `pdPlay`). **Robo**: las fichas ya llegan **al centro del marcador** y se meten encogiéndose. Caballo: los ecos cambian
   de color (rosa → cian) con `hue-rotate` dentro de `hrPe` (`cmd.css`; `horseSVG(i,'papueco',0)`). Letras: sellos con brillo suave del
   color del eco, más separados, y al alcanzarlas aceleran. Video: `grabar.py papu` → `fuente/rediseno/vitrina/papu.mp4`.
+  🔁 **v9 (dic 2026; el dueño: «en el robo parece que absorbe los ecos; tienen que regresar uno por uno juntos, como contraerse;
+  aplícalo en todas las animaciones»)**: ya que llegó el original, su fila de ecos **se contrae** (`ppGhosts` en `tienda.js`: la
+  distancia de cada eco se encoge igual, d·(1−c), con c de 0 a 1 en `CT` arrancando firme y asentándose suave; todos se mueven a la
+  vez conservando su orden y se esconden detrás del original uno por uno, el más cercano primero) y **sin destellos de «tragar»**: el
+  original solo brilla parejo mientras se recogen y da un solo pulso al final. Igual en las letras (`wrPapuIn`), la entrada
+  (`FXP.papu.ent`, `CARD.papu`), la mini demo (`pdPlay`) y el aura (`AU.papu`: cuando el aro regresa al centro, sus ecos se recogen
+  hacia él). **Robo**: la ficha ya viaja de su tamaño (si se encogía al llegar parecía que el marcador se tragaba sus ecos), queda
+  encima del marcador, ahí se le contrae su fila y cuando el tiempo regresa se mete al marcador encogiéndose.
 - 🎬 **Vitrina del set** (dic 2026, lo pidió el dueño: «un área especial para el showcase, sin tablero, que se aprecie todo»;
   **desde ahora los videos de demos se graban aquí**): `fuente/juego/j_vit.js` (estilos `.vit`/`.vt-…` al final de `juego.css`).
   Escenario oscuro de 1280×720 escalado a la pantalla con el color del set, y por pieza una escena corta con su letrero «Pieza ·

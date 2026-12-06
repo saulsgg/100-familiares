@@ -13,14 +13,14 @@ const VIT=(()=>{
   const SETS={
     papu:{n:'Papupistan',e:'🟢',c:'#3dff8a',c2:'#a8ff3e',bg:'#03140c',bg2:'#0b3a24',
       steps:[
-        {k:'ce',id:'ce_papu',d:'Todo va en cámara lenta: tu fila llega dejando sus ecos de colores y, ya que llegó, sus ecos terminan el recorrido y se le juntan',slow:.5},
-        {k:'au',id:'au_papu',d:'Un aro de neón que de repente da un tirón y deja ecos de colores'},
-        {k:'wr',id:'glitch',d:'Las letras llegan de izquierda a derecha dejando sus ecos y, ya en su lugar, los ecos terminan el recorrido',words:['Tortuga','Mi abuelita'],slow:.45},
+        {k:'ce',id:'ce_papu',d:'Todo va en cámara lenta: tu fila llega dejando sus ecos de colores y, ya que llegó, su fila de ecos se contrae y se esconde detrás de ella',slow:.5},
+        {k:'au',id:'au_papu',d:'Un aro de neón que de repente da un tirón, deja ecos de colores y los recoge'},
+        {k:'wr',id:'glitch',d:'Las letras llegan de izquierda a derecha dejando sus ecos y, ya en su lugar, sus ecos se contraen hacia ellas',words:['Tortuga','Mi abuelita'],slow:.45},
         {k:'ti',id:'ti_papu',d:'Tu título en letras de neón verde que parpadean'},
         {k:'bu',id:'bu_papu',d:'Tus mensajes en una pantalla verde que se descompone',msg:['¡Ese robo estuvo épico!','Ya ni nos vieron venir']},
         {k:'fo',id:'fo_papu',d:'Tu animalito en una ciudad de noche bajo la lluvia'},
         {k:'hz',id:'papu',d:'En la carrera deja 8 ecos de colores, como en cámara lenta'},
-        {k:'pw',id:'papu_st',d:'Robo grande: las fichas robadas viajan a tu marcador dejando sus ecos de colores y, al llegar, sus ecos las alcanzan',slow:.42}]},
+        {k:'pw',id:'papu_st',d:'Robo grande: las fichas robadas viajan a tu marcador dejando sus ecos de colores y, al llegar, su fila de ecos se contrae',slow:.42}]},
     capri:{n:'Caprini',e:'🔴',c:'#ff2a3a',c2:'#ff8a95',bg:'#14030a',bg2:'#3a0812',
       steps:[
         {k:'ce',id:'ce_capri',d:'Apagón: la sala se va a negro entre rayos rojos y apareces en la interferencia',slow:.5},

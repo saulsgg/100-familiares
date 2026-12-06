@@ -267,7 +267,7 @@ AU.navidad={n:'Nevada mágica',k:'navidad',shop:1,t:'Nevada mágica',sub:'Exclus
 /* set «Papupistan» (v91; dibujo provisional): implante de circuito verde con datos que corren y una mira que gira y se
    detiene; cada 4 s el poder se activa: el aro deja 3 ecos (turquesa, verde y lima) que se quedan atrás y se apagan. */
 AU.papu={n:'Implante de neón',k:'papu',shop:1,t:'Implante de neón',sub:'Aura del set «Papupistan»',em:'',snap:1.25,
-  d:'Un <b>aro de circuito verde</b>, delgadito, con datos que corren y una <b>mira</b> que gira y se detiene. Cada tanto <b>el poder se activa</b>: el aro da un tirón de lado a lado y en cada lugar por donde pasa deja un <b>eco</b> de color (del aguamarina al amarillo) que se queda quieto y se apaga.',
+  d:'Un <b>aro de circuito verde</b>, delgadito, con datos que corren y una <b>mira</b> que gira y se detiene. Cada tanto <b>el poder se activa</b>: el aro da un tirón de lado a lado y en cada lugar por donde pasa deja un <b>eco</b> de color (del aguamarina al amarillo); cuando regresa, sus ecos se recogen hacia él.',
   g(p,D){const T=4.6,a0=.6,a1=.8,N=8,
    /* el tirón: a la izquierda, a la derecha y de regreso al centro (más corto cada vez) */
    X=u=>-26*Math.sin(2*Math.PI*u)*(1-.38*u),
@@ -275,9 +275,12 @@ AU.papu={n:'Implante de neón',k:'papu',shop:1,t:'Implante de neón',sub:'Aura d
    KT=[0,a0];for(let i=1;i<=N;i++)KT.push(f(a0+(a1-a0)*i/N));KT.push(1);
    const mv=AT('translate',['0 0','0 0'].concat(Array.from({length:N},(_,i)=>f(X((i+1)/N))+' 0'),['0 0']).join(';'),T,`keyTimes="${KT.join(';')}"`);
    let b=`<g>${halo(p,D,'#3dff8a',106,146,.45)}${A('opacity','.6;.6;1;.6;.6',T,`keyTimes="0;${a0};${f((a0+a1)/2)};${f(a1+.08)};1"`)}</g>`;
-   /* los ecos: uno en cada lugar por donde pasó el aro (se quedan quietos y se apagan; el más viejo, aguamarina) */
-   for(let k=1;k<N;k++){const u=k/N,t=f(a0+(a1-a0)*u),t2=f(Math.min(.985,+t+.15)),c=EC(u),x=f(X(u));
-     b+=`<g transform="translate(${x} 0)" opacity="0">${A('opacity',`0;0;.85;.5;0;0`,T,`keyTimes="0;${t};${f(+t+.004)};${f(+t+.06)};${t2};1"`)}${circ(112,c,7,'stroke-opacity=".2"')}${circ(112,c,2)}</g>`}
+   /* los ecos: uno en cada lugar por donde pasó el aro; se quedan quietos y, cuando el aro regresa al centro, la fila de ecos SE
+      CONTRAE hacia él (v9, el dueño: «que regresen juntos, como contraerse»): todos a la vez, cada vez más pegaditos, y se
+      esconden en el aro (el más viejo, aguamarina) */
+   const c0=f(a1+.015),c1=f(a1+.13);
+   for(let k=1;k<N;k++){const u=k/N,t=+f(a0+(a1-a0)*u),c=EC(u),x=f(X(u)),tA=f(Math.max(t+.008,Math.min(t+.06,a1-.002)));
+     b+=`<g transform="translate(${x} 0)" opacity="0">${AT('translate',`${x} 0;${x} 0;0 0;0 0`,T,`keyTimes="0;${c0};${c1};1" calcMode="spline" keySplines="0 0 1 1;.25 .7 .35 1;0 0 1 1"`)}${A('opacity',`0;0;.85;.55;.55;0;0`,T,`keyTimes="0;${f(t)};${f(t+.004)};${tA};${c0};${c1};1"`)}${circ(112,c,7,'stroke-opacity=".2"')}${circ(112,c,2)}</g>`}
    /* el aro (delgadito) con su tirón */
    b+=`<g>${mv}${circ(112,'#062616',5.5,'opacity=".75"')}<g>${circ(112,'#3dff8a',2,'stroke-dasharray="30 8 6 8 60 14 4 10" stroke-linecap="round"')}${spin(9)}</g>`+
      `<circle cx="100" cy="100" r="112" fill="none" stroke="#efffd8" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="14 690">${A('stroke-dashoffset','0;-704',2.2)}</circle></g>`+

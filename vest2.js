@@ -71,20 +71,22 @@ function pdPlay(tv){if(!tv||!tv.isConnected)return;const m=tv.dataset.m,fx=tv.cl
     if(m==='st'&&sc){const[x1,y1]=at(sc);
       /* v8 (dic 2026, como el de la tele): cada ficha viaja HASTA DENTRO del marcador, cada vez más chica, dejando sus ecos
          (siluetas lisas a la misma distancia: rosa-morado junto a ella → cian claro el más lejano; ppGhosts en tienda.js) y, ya
-         adentro, sus ecos se le juntan acelerando; en el tablero la ficha se queda apagadita hasta que el tiempo regresa */
+         adentro, su fila de ecos se contrae (v9: todos a la vez, cada vez más pegaditos, y se esconden detrás de ella uno por uno);
+         en el tablero la ficha se queda apagadita hasta que el tiempo regresa */
       const EZ=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),2.6),GL='sepia(1) saturate(4) hue-rotate(72deg) brightness(1.3)',TT=T+300,SR=sc.getBoundingClientRect();
-      F.forEach((f,j)=>{const r=f.getBoundingClientRect(),x0=r.left-R.left,y0=r.top-R.top,w=r.width,h=r.height,dx=x1-(x0+w/2),dy=y1-(y0+h/2),t0=320+j*260,TR=1050,HOLD=90,CT=480,tL=t0+TR;
-        const sF=Math.max(.16,Math.min(.7,SR.width*1.5/w,SR.height*1.3/h)),P=q=>`translate(${(dx*q).toFixed(1)}px,${(dy*q).toFixed(1)}px) scale(${(1-(1-sF)*q).toFixed(3)})`,o=x=>+Math.max(0,Math.min(1,x/TT)).toFixed(4);
+      F.forEach((f,j)=>{const r=f.getBoundingClientRect(),x0=r.left-R.left,y0=r.top-R.top,w=r.width,h=r.height,dx=x1-(x0+w/2),dy=y1-(y0+h/2),t0=320+j*260,TR=1050,HOLD=90,CT=560,tL=t0+TR;
+        const sF=Math.max(.16,Math.min(.7,SR.width*1.5/w,SR.height*1.3/h)),P=q=>`translate(${(dx*q).toFixed(1)}px,${(dy*q).toFixed(1)}px)`,o=x=>+Math.max(0,Math.min(1,x/TT)).toFixed(4);
         f.animate([{filter:'none',opacity:1},{filter:GL,opacity:1,offset:o(t0-150)},{filter:GL,opacity:1,offset:o(t0)},{filter:'grayscale(1) brightness(.45)',opacity:.55,offset:o(t0+100)},{filter:'grayscale(1) brightness(.45)',opacity:.55,offset:o(T)},{filter:'none',opacity:1}],{duration:TT});
         const rad=getComputedStyle(f).borderTopLeftRadius||'6px';
         const ME=ppGhosts({D:TT,t0,TR,ez:EZ,hold:HOLD,CT,len:Math.hypot(dx,dy)||1,step:Math.max(7,h*1.05),pos:P,FAR:.55,a1:.38,glow:8}).map(g=>{
           pdBit(tv,'',`left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;border-radius:${rad};opacity:0`,g.K,{duration:TT,easing:'linear',fill:'both'});return g.tm});
-        /* la ficha (una copia verde) encima de sus ecos: viaja, frena dentro del marcador y brilla cada vez que la alcanza uno */
+        /* la ficha (una copia verde) encima de sus ecos: viaja, frena dentro del marcador y brilla parejo mientras su fila de ecos
+           se recoge (un solo pulso al esconderse el último) */
         const g=f.cloneNode(true);g.classList.add('pd-b');g.style.cssText=`position:absolute;left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;margin:0;filter:${GL} drop-shadow(0 0 8px #3dff8a);pointer-events:none;opacity:0;z-index:2`;tv.appendChild(g);
         const K=[{transform:P(0),opacity:0,offset:0},{transform:P(0),opacity:0,offset:o(t0-1)}];for(let k=0;k<=24;k++){const s2=k/24;K.push({transform:P(EZ(s2)),opacity:1,offset:o(t0+TR*s2)})}
-        ME.forEach(tm=>K.push({transform:P(1)+' scale(1.1)',opacity:1,offset:o(tm)},{transform:P(1),opacity:1,offset:o(tm+40)}));K.sort((x,y)=>x.offset-y.offset);
+        const tZ=Math.max(tL+HOLD+CT*.6,...ME);K.push({transform:P(1),opacity:1,filter:`${GL} drop-shadow(0 0 8px #3dff8a) brightness(1.5)`,offset:o(tZ)},{transform:P(1)+' scale(1.08)',opacity:1,filter:`${GL} drop-shadow(0 0 10px #3dff8a) brightness(1.9)`,offset:o(tZ+60)},{transform:P(1),opacity:1,filter:`${GL} drop-shadow(0 0 8px #3dff8a)`,offset:o(tZ+160)});K.sort((x,y)=>x.offset-y.offset);
         K.push({transform:P(1),opacity:1,offset:o(T)},{transform:P(1)+' scale(.08)',opacity:0,offset:o(T+200)},{transform:P(1),opacity:0,offset:1});
-        const an=g.animate(K,{duration:TT,easing:'linear',fill:'both'});an.onfinish=()=>g.remove();
+        K.forEach(k=>{if(!k.filter)k.filter=`${GL} drop-shadow(0 0 8px #3dff8a)`});const an=g.animate(K,{duration:TT,easing:'linear',fill:'both'});an.onfinish=()=>g.remove();
         setTimeout(()=>{if(tv.isConnected)sc.animate([{transform:'scale(1)'},{transform:'scale(1.4)',color:'#3dff8a',offset:.3},{transform:'scale(1)'}],{duration:420})},tL)})}
     setTimeout(()=>{if(!tv.isConnected)return;pdTint(tv,'#d6ffe2',.55,450);tv.animate([{transform:'none'},{transform:'translateX(-6px)',offset:.25},{transform:'translateX(4px)',offset:.5},{transform:'none'}],{duration:320});
       if(m==='st'&&sc){sc.textContent='177';sc.animate([{transform:'scale(1.6)',color:'#3dff8a'},{transform:'none'}],{duration:500})}},T);return}

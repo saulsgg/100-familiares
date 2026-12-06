@@ -113,26 +113,31 @@ function pwGot(p,key){if(typeof key!=='string'||key.slice(0,3)!=='pw:')return;co
    nombre desde su panel (le llega como «logro» set<id> por /cuenta/darlogros y regalos() en app.js le da todas las piezas).
    Piezas = lo de SHOP con set:<id> + sus poderes (PWR con fx:<id>) + lo de x. */
 const SETG={papu:{n:'Papupistan',e:'🟢',x:['wr:glitch'],vit:'papu'},capri:{n:'Caprini',e:'🔴',x:[],vit:'capri'}};
-/* los ecos «Papupistan» (v8, dic 2026; el dueño: «se ve extraño el eco»): cada eco es una silueta lisa del color de su edad
-   (ppSV de logros.js: rosa-morado junto al original → cian claro el más lejano), van a la misma distancia entre sí (no se
-   amontonan cuando el original frena) y, ya que llegó el original, se le juntan ACELERANDO, el más cercano primero. Arma los
-   cuadros de cada eco; los usan la entrada y el robo de la tele (j_fxp.js), la entrada en chiquito (CARD.papu) y la mini demo
-   del vestidor (vest2.js). o: {D duración total, t0 sale, TR tarda en llegar, ez su frenado, hold espera al llegar, CT lo que
-   tarda el más lejano, len largo del camino (px), step distancia entre ecos (px), pos(p) → transform, FAR, a1 (opacidad del más
-   lejano), glow}. Regresa [{p,tm,K}] (tm: cuándo se junta). */
-function ppGhosts(o){const{D,t0,TR,ez,CT,len,step,pos}=o,tL=t0+TR,tC=tL+(o.hold||0),FAR=o.FAR||.6,A1=o.a1==null?.5:o.a1,gw=o.glow==null?14:o.glow,out=[];
+/* los ecos «Papupistan» (v9, dic 2026). v8: cada eco es una silueta lisa del color de su edad (ppSV de logros.js: rosa-morado
+   junto al original → cian claro el más lejano) y van a la misma distancia entre sí (no se amontonan cuando el original frena).
+   v9 (el dueño: «parece que absorbe los ecos; tienen que regresar uno por uno juntos, como contraerse»): ya que llegó el
+   original, la fila de ecos SE CONTRAE: todos se mueven a la vez hacia él, cada uno conserva su lugar en la fila y se van
+   pegando (la distancia de cada uno se encoge igual: d·(1−c)), y se van escondiendo detrás del original uno por uno, el más
+   cercano primero; sin destellos de «tragar». Arma los cuadros de cada eco; los usan la entrada y el robo de la tele
+   (j_fxp.js), la entrada en chiquito (CARD.papu) y la mini demo del vestidor (vest2.js). o: {D duración total, t0 sale, TR
+   tarda en llegar, ez su frenado, hold espera al llegar, CT lo que dura la contracción, len largo del camino (px), step
+   distancia entre ecos (px), pos(p) → transform, FAR, a1 (opacidad del más lejano), glow, cover (a qué distancia ya queda
+   tapado)}. Regresa [{p,tm,K}] (tm: cuándo se esconde). */
+function ppGhosts(o){const{D,t0,TR,ez,CT,len,step,pos}=o,tL=t0+TR,tC=tL+(o.hold||0),FAR=o.FAR||.6,A1=o.a1==null?.5:o.a1,gw=o.glow==null?14:o.glow,cov=o.cover||step*.6,out=[];
   const inv=p=>{let a=0,b=1;for(let k=0;k<24;k++){const m=(a+b)/2;if(ez(m)<p)a=m;else b=m}return(a+b)/2};
   const lead=t=>t<=t0?0:t>=tL?1:ez((t-t0)/TR),P=[];
   for(let d=step;d<len-step*.75;d+=step)P.push(d/len);
   if(!P.length)return out;
-  const acc=2*(1-P[0])/(CT*CT),fo=t=>+Math.max(0,Math.min(1,t/D)).toFixed(5);
-  P.forEach(p=>{const tk=t0+TR*inv(p),tm=tC+Math.sqrt(2*(1-p)/acc),pe=t=>t<tC?p:Math.min(1,p+.5*acc*(t-tC)*(t-tC));
-    const S=(t,ov)=>{const q=pe(t),u=Math.min(1,Math.max(0,(lead(t)-q)/FAR));
-      return Object.assign({_t:t,transform:pos(q),opacity:+(.95-(.95-A1)*u).toFixed(3),backgroundColor:ppSV(u,.9),boxShadow:`0 0 0 2px ${ppSV(u,null,20)},0 0 ${gw}px ${ppSV(u,.6)},inset 0 2px 0 rgba(255,255,255,.3)`},ov||{})};
+  /* la contracción (c de 0 a 1 en CT): arranca firme y se asienta suave, como un resorte que se recoge */
+  const EX=2.2,cv=u=>1-Math.pow(1-Math.max(0,Math.min(1,u)),EX),fo=t=>+Math.max(0,Math.min(1,t/D)).toFixed(5);
+  P.forEach(p=>{const tk=t0+TR*inv(p),dd=(1-p)*len,cH=Math.max(0,1-cov/dd),tm=tC+CT*(1-Math.pow(1-cH,1/EX)),fw=Math.max(1,Math.min(cov*1.2,dd-cov)),
+    pe=t=>t<tC?p:1-(1-p)*(1-cv((t-tC)/CT));
+    const S=(t,ov)=>{const q=pe(t),u=Math.min(1,Math.max(0,(lead(t)-q)/FAR)),fd=t<tC?1:Math.max(0,Math.min(1,((1-q)*len-cov)/fw));
+      return Object.assign({_t:t,transform:pos(q),opacity:+((.95-(.95-A1)*u)*fd).toFixed(3),backgroundColor:ppSV(u,.9),boxShadow:`0 0 0 2px ${ppSV(u,null,20)},0 0 ${gw}px ${ppSV(u,.6)},inset 0 2px 0 rgba(255,255,255,.3)`},ov||{})};
     const L=[S(tk,{opacity:0}),S(tk+30,{opacity:1,backgroundColor:ppSV(0,.95,16)})];
     for(let t=tk+90;t<tC;t+=80)L.push(S(t));L.push(S(tC));
-    for(let t=tC+40;t<tm-20;t+=40)L.push(S(t));
-    L.push(S(tm-14,{opacity:1,backgroundColor:ppSV(0,.95,20)}),S(tm,{opacity:0}));
+    for(let t=tC+30;t<tm-8;t+=30)L.push(S(t));
+    L.push(S(tm,{opacity:0}));
     let pt=-1;const K=[];L.forEach(k=>{const f=fo(k._t);if(f<=pt)return;pt=f;delete k._t;k.offset=f;K.push(k)});
     K.unshift(Object.assign({},K[0],{offset:0,opacity:0}));K.push(Object.assign({},K[K.length-1],{offset:1,opacity:0}));
     out.push({p,tm,K})});

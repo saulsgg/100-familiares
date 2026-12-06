@@ -438,8 +438,9 @@ function wrAtmIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));
    2) las letras entran de IZQUIERDA A DERECHA, en línea recta y en cámara lenta, como un tren (la de hasta la derecha va
       adelante); cada una va dejando MUCHOS ecos de sí misma (uno cada 28 ms) que se quedan donde pasó, muy juntitos, de colores
       como en el poder de verdad: rosa-morado los que acaba de dejar, luego morado, azul y cian claro los más lejos.
-   3) cada letra frena suave y se queda en su lugar (sin pasarse ni rebotar). Entonces SUS ECOS TERMINAN EL RECORRIDO: toda la
-      fila de ecos avanza por el mismo camino y se va metiendo en la letra, el más lejano al último.
+   3) cada letra frena suave y se queda en su lugar (sin pasarse ni rebotar). Entonces su fila de ecos SE CONTRAE (v9, el dueño:
+      «no que los absorba; que regresen juntos, como contraerse»): todos se mueven a la vez hacia la letra conservando su orden,
+      cada vez más pegaditos, y se esconden detrás de ella uno por uno, el más cercano primero.
    4) cuando entró el último eco, el tiempo REGRESA de golpe: onda lima y un jalón de color. Los ecos van en un lienzo (.ppx) con
       «sellos» de cada letra ya pintados en 10 colores (así salen fluidos aunque sean cientos). Inspirado en el «poder de cámara
       lenta con ecos» de las historias cyberpunk, con diseño propio (sin nombres ni logos de nadie). */
@@ -508,9 +509,12 @@ function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'))
     const fr=()=>{if(dead)return;const t=performance.now()-t0;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);
       for(const l of L1){const lx=t>=l.tl?0:X((t-l.dl)/D),cat=Math.max(0,t-l.tl);
         /* del más viejo (el más lejos) al más nuevo, para que los nuevos queden encima */
-        /* ya que llegó la letra, sus ecos se le juntan ACELERANDO (como si los jalara), el más cercano primero */
-        for(const p of l.P){if(t<p[0])break;const px=cat?Math.min(0,p[1]+.5*AC*cat*cat):p[1];if(cat&&px>=-.5)continue;
-          const u=Math.min(1,(lx-px)/FAR),a=(.92-.5*u)*Math.min(1,(t-p[0])/50);put(l.ch,Math.round(u*(NC-1)),l.cx+px,l.cy,a)}}
+        /* ya que llegó la letra, su fila de ecos se CONTRAE: la distancia de cada eco se encoge igual (todos a la vez, en orden) y
+           cada uno se apaga al quedar detrás de la letra (el más cercano primero) */
+        const cc=cat?1-Math.pow(1-Math.min(1,cat/CT),2.2):0;
+        for(const p of l.P){if(t<p[0])break;const px=p[1]*(1-cc),cv=fs*.2;if(cat&&px>-cv)continue;
+          const fd=cat?Math.min(1,(-px-cv)/Math.max(1,Math.min(fs*.35,-p[1]-cv))):1;
+          const u=Math.min(1,(lx-px)/FAR),a=(.92-.5*u)*Math.min(1,(t-p[0])/50)*fd;put(l.ch,Math.round(u*(NC-1)),l.cx+px,l.cy,a)}}
       x.globalAlpha=1;
       if(t<END)raf=requestAnimationFrame(fr);else{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height)}};
     raf=requestAnimationFrame(fr)}

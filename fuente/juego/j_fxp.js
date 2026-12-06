@@ -349,8 +349,10 @@ FXP.papu=(()=>{
      - cada eco es una SILUETA lisa del color de su edad (rosa-morado junto al original → morado → azul → cian claro el más
        lejano), con su orilla clara y un brillito arriba; el más nuevo encima: se leen como franjas de colores, como en el poder;
      - van a la MISMA distancia entre sí (antes se amontonaban cuando el original frenaba);
-     - cuando el original llega, se le juntan ACELERANDO (como si los jalara), el más cercano primero; mientras se acercan
-       regresan al rosa-morado y cada uno que entra le da un destellito.
+     - v9 (el dueño: «parece que absorbe los ecos; tienen que regresar juntos, como contraerse»): cuando el original llega, la
+       fila de ecos SE CONTRAE: todos se mueven a la vez hacia él conservando su orden, cada vez más pegaditos, y se van
+       escondiendo detrás de él uno por uno (el más cercano primero); mientras se recogen regresan al rosa-morado. Sin destellos
+       de «tragar»: el original solo brilla parejo mientras se recogen.
      Los cuadros los arma ppGhosts (tienda.js, lo comparten la tele y el celular); aquí además: F capa, r rectángulo de inicio, rad
      esquinas y an(e,K). Regresa [{e,p,tm}] (tm: cuándo se junta). */
   const invE=(f,p)=>{let a=0,b=1;for(let k=0;k<24;k++){const m=(a+b)/2;if(f(m)<p)a=m;else b=m}return(a+b)/2};
@@ -366,10 +368,11 @@ FXP.papu=(()=>{
 
   /* ===== ROBO GRANDE «Robo en cámara lenta» (v8) =====
      1) se activa: todo va lento y se pone verde.
-     2) cada ficha robada se despega (una copia verde) y viaja en línea recta HASTA DENTRO del marcador de quien robó, cada vez
-        más chica para caber, dejando sus ecos (siluetas de colores) en el camino; en el tablero queda apagadita.
-     3) ya adentro del marcador brilla y sus ecos se le juntan acelerando, uno por uno.
-     4) el tiempo regresa de golpe: la ficha se funde en el marcador y salen los puntos con su estela. */
+     2) cada ficha robada se despega (una copia verde) y viaja en línea recta, de su tamaño, hasta quedar encima del marcador de
+        quien robó, dejando sus ecos (siluetas de colores) en el camino; en el tablero queda apagadita.
+     3) ya adentro del marcador brilla y su fila de ecos se contrae: todos a la vez, cada vez más pegaditos, y se esconden
+        detrás de ella uno por uno.
+     4) el tiempo regresa de golpe: la ficha se mete al marcador encogiéndose y salen los puntos con su estela. */
   /* o.bd/o.sc/o.tiles/o.gm: para la vitrina del set (j_vit.js), que trae su propio tablerito; o.vit: sin los puntos que vuelan
      ni el letrero del juego; o.onBack: se llama cuando el tiempo regresa */
   function st(o){return new Promise(res=>{const t=o.t===1?1:0,bd=o.bd||$('#board'),sc=o.sc||$('#ts'+t)||$('#tm'+t),GM=()=>o.gm||GM0();
@@ -380,8 +383,8 @@ FXP.papu=(()=>{
       setTimeout(()=>{fxDone(F);res()},1700);return}
     const F=fxLay('pw-papu'),br=fxRect(bd),bc=[br.left+br.width/2,br.top+br.height/2],S=fxRect(sc),sx=S.left+S.width/2,sy=S.top+S.height/2;
     /* tiempos: T0 se activa; cada ficha sale GAP después de la anterior; TR lo que tarda en llegar; HOLD lo que espera ya adentro
-       del marcador; CT lo que tarda su eco más lejano en alcanzarla */
-    const T0=420,GAP=330,TR=1200,HOLD=110,CT=520;
+       del marcador; CT lo que dura la contracción de su fila de ecos */
+    const T0=420,GAP=330,TR=1200,HOLD=120,CT=640;
     /* la copia lleva su estilo calculado ya puesto (fuera de #board pierde sus reglas: las palabras se juntaban) */
     const inl=(a,b)=>{const cs=getComputedStyle(a);let t='';for(let i=0;i<cs.length;i++){const p=cs[i];if(/^(transition|animation)/.test(p))continue;t+=p+':'+cs.getPropertyValue(p)+';'}
       b.style.cssText=t+'transition:none;animation:none';for(let i=0;i<a.children.length&&i<b.children.length;i++)inl(a.children[i],b.children[i])};
@@ -397,7 +400,7 @@ FXP.papu=(()=>{
     const P=tiles.map((el,i)=>{const r=fxRect(el),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=sx-cx,dy=sy-cy,dist=Math.hypot(dx,dy)||1;
       const sF=Math.max(.16,Math.min(.85,S.width*.7/(r.width||1),S.height*.78/(r.height||1)));
       const t0=T0+220+i*GAP;return{el,r,cx,cy,dx,dy,dist,sF,t0,A:t0+TR,Z:t0+TR+HOLD+CT}});
-    const LAST=P.reduce((m,p)=>Math.max(m,p.Z),T0+900),TB=LAST+140,END=TB+800,fu=x=>Math.max(0,Math.min(.999,x/END));
+    const LAST=P.reduce((m,p)=>Math.max(m,p.Z),T0+900),TB=LAST+240,END=TB+800,fu=x=>Math.max(0,Math.min(.999,x/END));
     /* 1) se activa: el tiempo va lento */
     const tint=kP(F,'width:100%;height:100%;background:radial-gradient(circle at 50% 50%,rgba(61,255,138,.05),rgba(4,40,22,.4) 72%,rgba(2,24,12,.62))');
     kA(tint,[{opacity:0},{opacity:1,offset:fu(260)},{opacity:1,offset:fu(TB)},{opacity:0,offset:fu(TB+380)},{opacity:0}],{duration:END,easing:'linear'});
@@ -408,22 +411,28 @@ FXP.papu=(()=>{
     /* dos capas: abajo todos los ecos y encima todas las fichas (así el rastro de una ficha no tapa a la que ya llegó) */
     const LE=kP(F,''),LL=kP(F,'');
     P.forEach(p=>{const{el,r,dx,dy,dist,sF,t0}=p;
-      /* en línea recta: q=0 la ficha y q=1 el centro del marcador, cada vez más chica */
-      const at=q=>`translate(${(dx*q).toFixed(1)}px,${(dy*q).toFixed(1)}px) scale(${(1-(1-sF)*q).toFixed(3)})`;
+      /* en línea recta: q=0 la ficha y q=1 el centro del marcador; viaja de su tamaño (v9: si se encogía al llegar, su fila de
+         ecos parecía que se la tragaba el marcador): ahí se le contrae su fila de ecos y ya cuando el tiempo regresa se mete al
+         marcador encogiéndose */
+      const at=q=>`translate(${(dx*q).toFixed(1)}px,${(dy*q).toFixed(1)}px)`;
       /* la ficha del tablero: brilla en verde al activarse; cuando se despega se queda apagadita y al regresar el tiempo vuelve */
       kA(el,[{filter:'none',opacity:1},{filter:GL,opacity:1,offset:fu(t0-160)},{filter:GL,opacity:1,offset:fu(t0)},{filter:DIM,opacity:.55,offset:fu(t0+120)},{filter:DIM,opacity:.55,offset:fu(TB)},{filter:'none',opacity:1,offset:fu(TB+200)},{filter:'none',opacity:1}],{duration:END,easing:'linear',fill:'none'});
       const base=twin(el,r);base.remove();
-      /* 2) el rastro: sus ecos lisos a la misma distancia; 3) ya adentro, se le juntan acelerando */
+      /* 2) el rastro: sus ecos lisos a la misma distancia; 3) ya adentro, la fila de ecos se contrae */
       const E=ghosts({F:LE,D:END,t0,TR,ez:ez7,hold:HOLD,CT,len:dist,step:Math.max(12,Math.min(44,r.height*1.05)),r,rad:radOf(el,el.offsetWidth?r.width/el.offsetWidth:1),pos:at,FAR:.55,a1:.38,
         an:(e,K)=>kA(e,K,{duration:END,easing:'linear',fill:'both'})});
-      /* la ficha (una copia en verde) encima de sus ecos: sale rápido, frena suave dentro del marcador, ahí brilla con cada eco que
-         le entra y cuando el tiempo regresa se funde en el marcador */
+      /* la ficha (una copia en verde) encima de sus ecos: sale rápido, frena suave dentro del marcador, ahí brilla cada vez más
+         (parejo) mientras su fila de ecos se recoge, da un solo pulso cuando se escondió el último y cuando el tiempo regresa se
+         funde en el marcador */
       const g=twin(el,r,base,LL);g.style.filter=GL;g.style.opacity='0';
       const K=[{transform:at(0),opacity:0,offset:0},{transform:at(0),opacity:0,offset:fu(t0-1)}];
       for(let k=0;k<=40;k++){const s2=k/40,v=Math.pow(1-s2,1.6);K.push({transform:at(ez7(s2)),opacity:1,filter:`${GL} brightness(${(1+.6*v).toFixed(2)})`,offset:fu(t0+TR*s2)})}
-      E.forEach(q=>K.push({transform:at(1)+' scale(1.1)',opacity:1,filter:`${GL} brightness(1.8)`,offset:fu(q.tm)},{transform:at(1),opacity:1,filter:GL,offset:fu(q.tm+45)}));
+      const tC=t0+TR+HOLD,tZ=E.reduce((m,q)=>Math.max(m,q.tm),tC+CT*.6);
+      K.push({transform:at(1),opacity:1,filter:`${GL} brightness(1.1)`,offset:fu(tC)},{transform:at(1),opacity:1,filter:`${GL} brightness(1.55)`,offset:fu(tZ)},
+        {transform:at(1)+' scale(1.08)',opacity:1,filter:`${GL} brightness(1.9)`,offset:fu(tZ+60)},{transform:at(1),opacity:1,filter:`${GL} brightness(1.3)`,offset:fu(tZ+170)});
       K.sort((a,b)=>a.offset-b.offset);
       K.push({transform:at(1),opacity:1,filter:GL,offset:fu(TB)},{transform:at(1)+' scale(.08)',opacity:0,filter:`${GL} brightness(2.2)`,offset:fu(TB+240)},{transform:at(1)+' scale(.08)',opacity:0,offset:1});
+      K.forEach(k=>{if(!k.filter)k.filter=GL});
       kA(g,K,{duration:END,easing:'linear',fill:'both'});
       /* un destellito en la ficha cuando se despega, y en el marcador cuando entra */
       Tm0(t0,()=>ring(F,p.cx,p.cy,SV(.2),0,420,Math.max(r.width,r.height)*1.4));
@@ -444,8 +453,8 @@ FXP.papu=(()=>{
   /* ===== ENTRADA «Modo Papupistan» (mítica, 3.6 s; v8 dic 2026) =====
      la sala se pone en cámara lenta (verde, rayita que barre, corchetes de mira); su fila entra desde la izquierda, rápido al
      principio y frenando suave, dejando sus ecos (siluetas lisas de colores, a la misma distancia, rosa-morado junto a ella → cian
-     claro el más lejano). Al llegar se queda brillando y sus ecos se le juntan acelerando, uno por uno; el tiempo regresa de golpe
-     (aro lima) con una doble imagen de colores. */
+     claro el más lejano). Al llegar se queda brillando y su fila de ecos se contrae (todos a la vez, cada vez más pegaditos, y se
+     esconden detrás de ella uno por uno); el tiempo regresa de golpe (aro lima) con una doble imagen de colores. */
   function ent(F,el,ms,o,lite){F.classList.add('kai-ent');const Tm=kTm(F);
     const reg=a=>{try{if(a&&window.ENT&&ENT.reg)ENT.reg(a)}catch(e){}return a},M=x=>Math.max(0,Math.min(.999,x));
     try{o.reveal&&o.reveal()}catch(e){}
@@ -474,10 +483,11 @@ FXP.papu=(()=>{
       const LE=kP(F,''),LL=kP(F,'');
       const E=ghosts({F:LE,D:ms,t0,TR,ez:ez7,hold:HOLD,CT,len:Dx,step:Math.max(14,Math.min(64,R0.width*.1)),r:R0,rad:radOf(el,k0),FAR:.6,
         pos:p=>`translateX(${X(p).toFixed(1)}px) skewX(${SK(p).toFixed(2)}deg)`,an:(g,K2)=>reg(kA(g,K2,{duration:ms,easing:'linear',fill:'both'}))});
-      /* la copia que corre, con su fondo lleno (que no se le transparenten los ecos): llega, brilla cada vez que se le junta uno y
-         al regresar el tiempo se vuelve la fila de verdad */
+      /* la copia que corre, con su fondo lleno (que no se le transparenten los ecos): llega, brilla parejo mientras su fila de ecos
+         se recoge y al regresar el tiempo se vuelve la fila de verdad */
       const ld=base.cloneNode(true);ld.style.backgroundColor=opq(el);ld.style.opacity='0';LL.appendChild(ld);
-      E.forEach(q=>K.push({transform:'translateX(0px)'+sc,filter:'brightness(1.45)',opacity:1,offset:M(q.tm/ms)},{transform:'translateX(0px)'+sc,filter:'brightness(1.05)',opacity:1,offset:M((q.tm+50)/ms)}));
+      const tZ=E.reduce((m,q)=>Math.max(m,q.tm),tL+HOLD+CT*.6);
+      K.push({transform:'translateX(0px)'+sc,filter:'brightness(1.05)',opacity:1,offset:M((tL+HOLD)/ms)},{transform:'translateX(0px)'+sc,filter:'brightness(1.35)',opacity:1,offset:M(tZ/ms)});
       K.sort((x,y)=>(x.offset||0)-(y.offset||0));
       K.push({transform:'translateX(0px)'+sc,filter:'brightness(1.2)',opacity:1,offset:M(B1)},{transform:'translateX(0px)'+sc,opacity:0,offset:M(B1+.005)},{transform:'translateX(0px)'+sc,opacity:0});
       reg(kA(ld,K,{duration:ms,easing:'linear',fill:'both'}));
