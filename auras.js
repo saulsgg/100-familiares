@@ -339,8 +339,12 @@ css='.auv{--auE:none}'+css+'.aura.auv{position:relative;isolation:isolate;box-sh
   '.tk>i.aura.auv{box-shadow:0 0 0 3px var(--tc,#ffd76a)}'+
   /* en chiquito (inicio, sala, chat, quien contesta, juntas, relámpago): solo lo cercano al aro, sin lo que queda lejos
      ni el emoji, para que no tape nombres ni se salga del recuadro */
-  (()=>{const C=['.hi-av','.j-sayav','.tk>i','.fl-p>i','.chat-m .bub>i','.j-pav','.me-av'].map(x=>x+'.auv');
-    return C.map(x=>x+'::before,'+x+'::after').join(',')+'{clip-path:circle(40% at 50% 50%)}'+
+  /* v91 (de raíz, lo pidió el dueño: «el ícono chico y el aura gigante»): en todo lo chico el aura es solo un aro delgado
+     ALREDEDOR del ícono y proporcional a él en cualquier tamaño: se ve hasta el 62 % del ancho del ícono desde su centro
+     (aro de 12 % por fuera) y la capa de enfrente no tapa el ícono (solo su orilla, desde el 48 %). */
+  (()=>{const C=['.hi-av','.j-sayav','.tk>i','.fl-p>i','.chat-m .bub>i','.j-pav','.me-av','.vt-av.sm','.prof-av.sm'].map(x=>x+'.auv');
+    return C.map(x=>x+'::before,'+x+'::after').join(',')+'{clip-path:circle(39% at 50% 50%)}'+
+      C.map(x=>x+'::after').join(',')+'{-webkit-mask-image:radial-gradient(circle farthest-side,transparent 59%,#000 62%);mask-image:radial-gradient(circle farthest-side,transparent 59%,#000 62%)}'+
       C.map(x=>x+'::after').join(',')+'{background-image:var(--auF)!important}'+C.map(x=>'.lite '+x+'::after').join(',')+'{background-image:var(--auFs)!important}'})()+
   /* en grande (tu perfil y el vestidor): espacio alrededor para que el aura completa quepa sin tapar tu nombre */
   '.pme .prof-av.auv{margin:30px 0 34px}.vstage .vs-av{margin:26px 30px 30px 22px}';

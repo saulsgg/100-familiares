@@ -1560,6 +1560,27 @@ body.bigtxt .j-bank b,body.bigtxt .l2-bank b{font-size:1.2em}
 /* ===== RACHA EN LA PARTIDA (plan grande, dic 2026; demo) ===== */
 .l2-pop.rx-pop{color:#ffb627;font-weight:900;text-shadow:0 0 8px #ff5a00,0 2px 0 #3a1200}
 
+/* v91: sala compacta (en la compu ya no hay que bajar): Revolver, Resumen y Torneo en un solo renglón */
+.j-tbtns{flex-wrap:wrap;align-items:center;margin-top:8px}
+.j-tbtns>*{margin:3px 5px}
+.j-tbtns .l2-b{padding:8px 14px;font-size:14px}
+.j-tor{margin:3px 5px}
+.j-tor.on{flex:1 1 100%;order:-1}
+.j-torb .l2-b{min-width:42px;padding:8px 10px}
+.j-torb span{font-size:14px}
+.j-hint{margin-top:8px}
+.j-lbtns{margin-top:8px}
+
+/* v91: en la presentación y el final el aura no tapa el nombre (el reloj de «Atemporal» lo tapaba): el aura se ve hasta
+   1.3 veces el ícono y el ícono deja ese espacio libre arriba y abajo */
+#shw .sh-av.auv::before,#shw .sh-av.auv::after{clip-path:circle(41% at 50% 50%)}
+#shw .sh-av.auv{margin-top:calc(var(--sz,160px)*.16 + 4px)!important;margin-bottom:calc(var(--sz,160px)*.16 + 10px)!important}
+#shw .sh-av.auv::after{background-image:var(--auF)!important}.lite #shw .sh-av.auv::after{background-image:var(--auFs)!important}
+
+/* v91: dos renglones con celdas más bajitas para que la letra de una respuesta larga no se haga diminuta (flwFit) */
+#board .back .l2-flw.two{row-gap:2px}
+#board .back .l2-flw.two .l2-c{height:1.14em}
+
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
   background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 26%,transparent 80%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#24813f 0 34px,#2b9049 34px 68px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
@@ -3822,8 +3843,12 @@ css='.auv{--auE:none}'+css+'.aura.auv{position:relative;isolation:isolate;box-sh
   '.tk>i.aura.auv{box-shadow:0 0 0 3px var(--tc,#ffd76a)}'+
   /* en chiquito (inicio, sala, chat, quien contesta, juntas, relámpago): solo lo cercano al aro, sin lo que queda lejos
      ni el emoji, para que no tape nombres ni se salga del recuadro */
-  (()=>{const C=['.hi-av','.j-sayav','.tk>i','.fl-p>i','.chat-m .bub>i','.j-pav','.me-av'].map(x=>x+'.auv');
-    return C.map(x=>x+'::before,'+x+'::after').join(',')+'{clip-path:circle(40% at 50% 50%)}'+
+  /* v91 (de raíz, lo pidió el dueño: «el ícono chico y el aura gigante»): en todo lo chico el aura es solo un aro delgado
+     ALREDEDOR del ícono y proporcional a él en cualquier tamaño: se ve hasta el 62 % del ancho del ícono desde su centro
+     (aro de 12 % por fuera) y la capa de enfrente no tapa el ícono (solo su orilla, desde el 48 %). */
+  (()=>{const C=['.hi-av','.j-sayav','.tk>i','.fl-p>i','.chat-m .bub>i','.j-pav','.me-av','.vt-av.sm','.prof-av.sm'].map(x=>x+'.auv');
+    return C.map(x=>x+'::before,'+x+'::after').join(',')+'{clip-path:circle(39% at 50% 50%)}'+
+      C.map(x=>x+'::after').join(',')+'{-webkit-mask-image:radial-gradient(circle farthest-side,transparent 59%,#000 62%);mask-image:radial-gradient(circle farthest-side,transparent 59%,#000 62%)}'+
       C.map(x=>x+'::after').join(',')+'{background-image:var(--auF)!important}'+C.map(x=>'.lite '+x+'::after').join(',')+'{background-image:var(--auFs)!important}'})()+
   /* en grande (tu perfil y el vestidor): espacio alrededor para que el aura completa quepa sin tapar tu nombre */
   '.pme .prof-av.auv{margin:30px 0 34px}.vstage .vs-av{margin:26px 30px 30px 22px}';
@@ -4436,13 +4461,34 @@ function flipCell(cell,fin,n,st,tk){const el=$('i',cell),pool=poolOf(fin);if(!po
   for(let s=0;s<=n;s++)(tk?T:later)(st+s*55,()=>{el.textContent=s===n?fin:pool[Math.floor(Math.random()*pool.length)];if(s===n)cell.classList.remove('bl');if(!RM())el.animate([{transform:'scaleY(1)'},{transform:'scaleY(.06)',offset:.45},{transform:'scaleY(1)'}],{duration:54});flapSnd()});
   return st+n*55}
 /* respuestas largas del tablero: letras un poco más chicas para que quepan en un renglón */
-function flwFit(box,text){if(!box||!box.classList||!box.classList.contains('l2-flw'))return;const set=v=>box.style.setProperty('--k',v.toFixed(2));set(1);
-  /* se mide con las letras de verdad contra el cuadro de la respuesta: un renglón si se lee bien; si no, dos renglones que sí quepan */
-  const H=box.parentElement?box.parentElement.clientHeight:0,c=box.querySelector('.l2-c');
-  if(!H||!c){const n=String(text).length;set(n<=13?1:n<=16?.88:n<=19?.78:n<=23?.68:.6);return}
-  const wide=()=>box.scrollWidth<=box.clientWidth+1,one=()=>box.offsetHeight<c.offsetHeight*1.6&&wide(),fits=()=>box.offsetHeight<=H-6&&wide();
-  let k1=0,k2=0;for(let k=1;k>=.5;k-=.04){set(k);if(!k2&&fits())k2=k;if(one()){k1=k;break}}
-  set(k1>=.72?k1:k2||k1||.5)}
+/* v91 (el dueño: «a veces las respuestas se ven diminutas», en la compu y en el celular): antes, una respuesta larga se
+   encogía hasta 60 % en un renglón (en un cuadro bajito, como el de una compu de 657 px, dos renglones normales no caben),
+   y si se destapaba con el tablero escondido (el juego en vivo del celular se esconde mientras uno contesta) se adivinaba
+   el tamaño y ya no se volvía a medir. Ahora: en pantallas angostas la letra crece con el cuadro (hasta ~42 % de su alto,
+   máx. 20 px), dos renglones van con las celdas más bajitas (.two) para que quepa letra más grande, se escoge lo que deje
+   la letra más grande (un renglón si sale casi igual) y se vuelve a medir cuando el tablero cambia de tamaño o aparece. */
+function flwFit(box,text){if(!box||!box.classList||!box.classList.contains('l2-flw'))return;const set=v=>box.style.setProperty('--k',v.toFixed(2));
+  box.__t=text;box.classList.remove('two');set(1);
+  const P=box.parentElement,H=P?P.clientHeight:0,c=box.querySelector('.l2-c');box.__H=H;box.__W=P?P.clientWidth:0;
+  if(!H||!c){const n=String(text).length;set(n<=16?1:n<=23?.86:.76);flwLater(box);return}
+  const wide=()=>box.scrollWidth<=box.clientWidth+1,one=()=>box.offsetHeight<c.offsetHeight*1.6&&wide(),fits=()=>box.offsetHeight<=H-4&&wide();
+  const f0=parseFloat(getComputedStyle(c).fontSize)||16,kx=Math.max(1,Math.min(20,H*.42)/f0);
+  let k1=0;for(let k=kx;k>=.5;k-=.04){set(k);if(one()){k1=k;break}}
+  if(k1>=kx*.8){set(k1);return}
+  box.classList.add('two');let k2=0;for(let k=kx;k>=.4;k-=.04){set(k);if(fits()&&box.offsetHeight<c.offsetHeight*2.7){k2=k;break}}
+  if(k2>k1*1.08){set(k2);return}
+  box.classList.remove('two');set(k1||k2||.5)}
+/* si se destapó sin tamaño (tablero escondido), se vuelve a intentar cada medio segundo hasta que se vea */
+function flwLater(box){if(box.__lt)return;let n=0;const tick=()=>{box.__lt=0;if(!box.isConnected||box.__t==null)return;const P=box.parentElement;
+  if(P&&P.clientHeight){flwFit(box,box.__t);return}if(++n<120)box.__lt=setTimeout(tick,500)};box.__lt=setTimeout(tick,500)}
+/* volver a medir las respuestas destapadas cuando el tablero cambia de tamaño, aparece o cargan las letras */
+function flwRefit(all){document.querySelectorAll('#board .tile.on .l2-flw').forEach(f=>{if(f.__t==null)return;const P=f.parentElement;if(!P)return;
+  if(all||Math.abs(P.clientHeight-(f.__H||0))>2||Math.abs(P.clientWidth-(f.__W||0))>2)flwFit(f,f.__t)})}
+(function(){let q=0;const go=all=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>flwRefit(all))};addEventListener('resize',()=>go());
+  const watch=()=>{const b=document.getElementById('board');if(!b)return setTimeout(watch,500);if(window.ResizeObserver)new ResizeObserver(()=>go()).observe(b);
+    else setInterval(()=>go(),1500)};watch();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
+  try{document.fonts&&document.fonts.ready.then(()=>go(1))}catch(e){}})();
 function flapText(box,text,digits){box.innerHTML=cellsHTML(text);flwFit(box,text);box.innerHTML=cellsHTML(text,true);const chars=[...String(text).toUpperCase().replace(/ /g,'')];let end=0;
   $$('.l2-c',box).forEach((c,k)=>{end=Math.max(end,flipCell(c,chars[k],2+Math.floor(Math.random()*3)+Math.floor(k/4),k*45))});return end}
 

@@ -20,7 +20,7 @@ const shR=(a,b)=>a+Math.random()*(b-a),SHRC=['#ff2d8a','#1fd1c1','#ffb627','#7a5
 function shAn(e,k,o){if(!e||!e.animate)return null;o=Object.assign({fill:'forwards',easing:'ease-out'},o);if(k.length>2){const ez=o.easing;o.easing='linear';k=k.map(f=>Object.assign({easing:ez},f))}try{return e.animate(k,o)}catch(er){return null}}
 function shMk(host,html,css){const e=document.createElement('i');e.className='sh-pt';e.innerHTML=html||'';if(css)e.style.cssText+=css;host.appendChild(e);return e}
 function shEl(host,html){const t=document.createElement('div');t.innerHTML=html.trim();const e=t.firstChild;host.appendChild(e);return e}
-const shAv=(id,a,sz,ms)=>`<i class="sh-av${auraCls(a)}${ms?msCls({a,ms}):''}"${sz?` style="width:${sz}px;height:${sz}px"`:''}>${avSVG(id)}</i>`;
+const shAv=(id,a,sz,ms)=>`<i class="sh-av${auraCls(a)}${ms?msCls({a,ms}):''}"${sz?` style="width:${sz}px;height:${sz}px;--sz:${sz}px"`:''}>${avSVG(id)}</i>`;
 function shFit(){const o=$('#shw');if(!o||o.hidden)return;const k=Math.min(innerWidth/1280,innerHeight/720);o.firstChild.style.transform=`translate(${Math.round((innerWidth-1280*k)/2)}px,${Math.round((innerHeight-720*k)/2)}px) scale(${k})`}
 function shStage(){let o=$('#shw');if(!o){o=document.createElement('div');o.id='shw';o.innerHTML='<div class="sh-st"></div>';document.body.appendChild(o);window.addEventListener('resize',shFit)}
   o.hidden=false;o.classList.toggle('sh-lt',shLite());o.firstChild.innerHTML='';shFit();return o.firstChild}

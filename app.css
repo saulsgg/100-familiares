@@ -495,7 +495,7 @@ body:has(#chat:not([hidden])) .rxbar,body:has(#ask:not([hidden])) .rxbar,body:ha
 .finph-pic{display:grid;justify-items:center;gap:8px}.finph-pic img{display:block;width:min(70vw,260px);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.6);transform:rotate(-2deg)}
 .finph-pb{display:flex;gap:8px}.finph-pic small{max-width:300px;color:var(--mute);font-size:12px;font-weight:700;text-align:center}
 
-.me-av{display:block;flex:none;width:36px;height:36px}.me-av svg{width:100%;height:100%}
+.me-av{display:block;flex:none;width:40px;height:40px}.me-av svg{width:100%;height:100%}
 /* ===== logro desbloqueado ===== */
 .unl{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;pointer-events:auto}
 .unl-bg{position:absolute;inset:0;background:rgba(14,4,22,.85)}

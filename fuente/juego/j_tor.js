@@ -9,10 +9,10 @@ const torU=p=>p.local?p.puid:p.uid;
 function torRank(){return Object.entries(TOR.p||{}).map(([u,x])=>Object.assign({u},x)).sort((a,b)=>b.p-a.p||b.w-a.w||b.h-a.h)}
 function torStart(n){n=Math.max(3,Math.min(5,n|0));Object.keys(TOR).forEach(k=>delete TOR[k]);Object.assign(TOR,{on:1,n,g:0,p:{},ts:Date.now(),id:Date.now().toString(36)});torSave();torDraw();toast(`🏆 ¡Empieza el torneo! ${n} partidas`);try{play(SY.pick)}catch(e){}}
 function torStop(){TOR.on=0;torSave();torDraw();toast('Se canceló el torneo')}
-function torDraw(){let t=$('#tortab');const lb=$('#lobby .j-tbtns');if(!t&&lb){t=document.createElement('div');t.id='tortab';t.className='j-tor';lb.parentNode.insertBefore(t,lb)}
+function torDraw(){let t=$('#tortab');const lb=$('#lobby .j-tbtns');if(!t&&lb){t=document.createElement('div');t.id='tortab';t.className='j-tor';lb.appendChild(t)}
   let c=$('#torchip');if(!c){c=document.createElement('span');c.id='torchip';c.className='ev-chip tor-chip';const ec=$('#evchip');if(ec)ec.after(c)}
   if(c){c.hidden=!TOR.on;c.textContent=TOR.on?`🏆 Torneo · partida ${Math.min(TOR.g+1,TOR.n)} de ${TOR.n}`:''}
-  if(!t)return;if(!TOR.on){t.innerHTML=`<div class="j-torb"><span>🏆 Torneo:</span>${[3,4,5].map(n=>`<button type="button" class="l2-b" data-tor="${n}">${n} partidas</button>`).join('')}</div>`;return}
+  if(!t)return;t.classList.toggle('on',!!TOR.on);if(!TOR.on){t.innerHTML=`<div class="j-torb"><span>🏆 Torneo de</span>${[3,4,5].map(n=>`<button type="button" class="l2-b" data-tor="${n}" aria-label="Torneo de ${n} partidas">${n}</button>`).join('')}<span>partidas</span></div>`;return}
   const L=torRank().slice(0,8);t.innerHTML=`<div class="j-torh"><b>🏆 Torneo · partida ${Math.min(TOR.g+1,TOR.n)} de ${TOR.n}</b><button type="button" class="l2-b" data-tor="x">Cancelar</button></div>`+
     (L.length?`<ol class="j-torl">${L.map((x,i)=>`<li><em>${i+1}</em><i>${avSVG(x.av||AV[0])}</i><b>${esc(x.n)}</b><small>${x.w} ganada${x.w===1?"":"s"}</small><strong>${x.p}</strong></li>`).join('')}</ol>`:'<p class="j-tor0">La tabla sale después de la primera partida.</p>')}
 document.addEventListener('click',e=>{const b=e.target.closest('#tortab [data-tor]');if(!b)return;const v=b.dataset.tor;if(v==='x'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='¿Seguro? Toca otra vez';return}torStop()}else torStart(+v)});

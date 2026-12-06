@@ -665,3 +665,24 @@ body.bigtxt .j-bank b,body.bigtxt .l2-bank b{font-size:1.2em}
 
 /* ===== RACHA EN LA PARTIDA (plan grande, dic 2026; demo) ===== */
 .l2-pop.rx-pop{color:#ffb627;font-weight:900;text-shadow:0 0 8px #ff5a00,0 2px 0 #3a1200}
+
+/* v91: sala compacta (en la compu ya no hay que bajar): Revolver, Resumen y Torneo en un solo renglón */
+.j-tbtns{flex-wrap:wrap;align-items:center;margin-top:8px}
+.j-tbtns>*{margin:3px 5px}
+.j-tbtns .l2-b{padding:8px 14px;font-size:14px}
+.j-tor{margin:3px 5px}
+.j-tor.on{flex:1 1 100%;order:-1}
+.j-torb .l2-b{min-width:42px;padding:8px 10px}
+.j-torb span{font-size:14px}
+.j-hint{margin-top:8px}
+.j-lbtns{margin-top:8px}
+
+/* v91: en la presentación y el final el aura no tapa el nombre (el reloj de «Atemporal» lo tapaba): el aura se ve hasta
+   1.3 veces el ícono y el ícono deja ese espacio libre arriba y abajo */
+#shw .sh-av.auv::before,#shw .sh-av.auv::after{clip-path:circle(41% at 50% 50%)}
+#shw .sh-av.auv{margin-top:calc(var(--sz,160px)*.16 + 4px)!important;margin-bottom:calc(var(--sz,160px)*.16 + 10px)!important}
+#shw .sh-av.auv::after{background-image:var(--auF)!important}.lite #shw .sh-av.auv::after{background-image:var(--auFs)!important}
+
+/* v91: dos renglones con celdas más bajitas para que la letra de una respuesta larga no se haga diminuta (flwFit) */
+#board .back .l2-flw.two{row-gap:2px}
+#board .back .l2-flw.two .l2-c{height:1.14em}

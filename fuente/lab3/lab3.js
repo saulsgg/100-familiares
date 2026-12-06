@@ -35,13 +35,34 @@ function flipCell(cell,fin,n,st,tk){const el=$('i',cell),pool=poolOf(fin);if(!po
   for(let s=0;s<=n;s++)(tk?T:later)(st+s*55,()=>{el.textContent=s===n?fin:pool[Math.floor(Math.random()*pool.length)];if(s===n)cell.classList.remove('bl');if(!RM())el.animate([{transform:'scaleY(1)'},{transform:'scaleY(.06)',offset:.45},{transform:'scaleY(1)'}],{duration:54});flapSnd()});
   return st+n*55}
 /* respuestas largas del tablero: letras un poco más chicas para que quepan en un renglón */
-function flwFit(box,text){if(!box||!box.classList||!box.classList.contains('l2-flw'))return;const set=v=>box.style.setProperty('--k',v.toFixed(2));set(1);
-  /* se mide con las letras de verdad contra el cuadro de la respuesta: un renglón si se lee bien; si no, dos renglones que sí quepan */
-  const H=box.parentElement?box.parentElement.clientHeight:0,c=box.querySelector('.l2-c');
-  if(!H||!c){const n=String(text).length;set(n<=13?1:n<=16?.88:n<=19?.78:n<=23?.68:.6);return}
-  const wide=()=>box.scrollWidth<=box.clientWidth+1,one=()=>box.offsetHeight<c.offsetHeight*1.6&&wide(),fits=()=>box.offsetHeight<=H-6&&wide();
-  let k1=0,k2=0;for(let k=1;k>=.5;k-=.04){set(k);if(!k2&&fits())k2=k;if(one()){k1=k;break}}
-  set(k1>=.72?k1:k2||k1||.5)}
+/* v91 (el dueño: «a veces las respuestas se ven diminutas», en la compu y en el celular): antes, una respuesta larga se
+   encogía hasta 60 % en un renglón (en un cuadro bajito, como el de una compu de 657 px, dos renglones normales no caben),
+   y si se destapaba con el tablero escondido (el juego en vivo del celular se esconde mientras uno contesta) se adivinaba
+   el tamaño y ya no se volvía a medir. Ahora: en pantallas angostas la letra crece con el cuadro (hasta ~42 % de su alto,
+   máx. 20 px), dos renglones van con las celdas más bajitas (.two) para que quepa letra más grande, se escoge lo que deje
+   la letra más grande (un renglón si sale casi igual) y se vuelve a medir cuando el tablero cambia de tamaño o aparece. */
+function flwFit(box,text){if(!box||!box.classList||!box.classList.contains('l2-flw'))return;const set=v=>box.style.setProperty('--k',v.toFixed(2));
+  box.__t=text;box.classList.remove('two');set(1);
+  const P=box.parentElement,H=P?P.clientHeight:0,c=box.querySelector('.l2-c');box.__H=H;box.__W=P?P.clientWidth:0;
+  if(!H||!c){const n=String(text).length;set(n<=16?1:n<=23?.86:.76);flwLater(box);return}
+  const wide=()=>box.scrollWidth<=box.clientWidth+1,one=()=>box.offsetHeight<c.offsetHeight*1.6&&wide(),fits=()=>box.offsetHeight<=H-4&&wide();
+  const f0=parseFloat(getComputedStyle(c).fontSize)||16,kx=Math.max(1,Math.min(20,H*.42)/f0);
+  let k1=0;for(let k=kx;k>=.5;k-=.04){set(k);if(one()){k1=k;break}}
+  if(k1>=kx*.8){set(k1);return}
+  box.classList.add('two');let k2=0;for(let k=kx;k>=.4;k-=.04){set(k);if(fits()&&box.offsetHeight<c.offsetHeight*2.7){k2=k;break}}
+  if(k2>k1*1.08){set(k2);return}
+  box.classList.remove('two');set(k1||k2||.5)}
+/* si se destapó sin tamaño (tablero escondido), se vuelve a intentar cada medio segundo hasta que se vea */
+function flwLater(box){if(box.__lt)return;let n=0;const tick=()=>{box.__lt=0;if(!box.isConnected||box.__t==null)return;const P=box.parentElement;
+  if(P&&P.clientHeight){flwFit(box,box.__t);return}if(++n<120)box.__lt=setTimeout(tick,500)};box.__lt=setTimeout(tick,500)}
+/* volver a medir las respuestas destapadas cuando el tablero cambia de tamaño, aparece o cargan las letras */
+function flwRefit(all){document.querySelectorAll('#board .tile.on .l2-flw').forEach(f=>{if(f.__t==null)return;const P=f.parentElement;if(!P)return;
+  if(all||Math.abs(P.clientHeight-(f.__H||0))>2||Math.abs(P.clientWidth-(f.__W||0))>2)flwFit(f,f.__t)})}
+(function(){let q=0;const go=all=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>flwRefit(all))};addEventListener('resize',()=>go());
+  const watch=()=>{const b=document.getElementById('board');if(!b)return setTimeout(watch,500);if(window.ResizeObserver)new ResizeObserver(()=>go()).observe(b);
+    else setInterval(()=>go(),1500)};watch();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
+  try{document.fonts&&document.fonts.ready.then(()=>go(1))}catch(e){}})();
 function flapText(box,text,digits){box.innerHTML=cellsHTML(text);flwFit(box,text);box.innerHTML=cellsHTML(text,true);const chars=[...String(text).toUpperCase().replace(/ /g,'')];let end=0;
   $$('.l2-c',box).forEach((c,k)=>{end=Math.max(end,flipCell(c,chars[k],2+Math.floor(Math.random()*3)+Math.floor(k/4),k*45))});return end}
 

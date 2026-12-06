@@ -87,3 +87,16 @@ applyNames();applySecs();rnLabel();drawCfg();
 
 /* cambiarle el nombre a alguien (gratis, solo desde aquí o el celular del admin) */
 function renP(u,n){const p=NH.P.get(u),v=nmCheck(n);if(!p||p.local)return;if(v[0]){toast(v[0]);return}p.name=v[1];nhTo(p,{t:'ren',n:v[1]},1);NH.on.players();nhState();toast(`Ahora se llama «${v[1]}».`)}
+
+/* v91: la sala cabe en la pantalla sin tener que bajar (en la compu crecía con los botones nuevos). En pantallas
+   acostadas, si la tarjeta de «Equipos» es más alta que la ventana, se achica un poco (mínimo 75 %) desde arriba; el
+   espacio que sobra se quita con un margen negativo para que ya no haya barra. No toca la pestaña de Ajustes (es larga a
+   propósito) ni los celulares. Se usa transform (no zoom) para que las entradas midan bien las tarjetas. */
+function lobFit(){const L=$('#lobby'),I=L&&L.querySelector('.j-lin');if(!I)return;const eq=$('#tab-eq'),on=!L.hidden&&eq&&!eq.hidden&&innerWidth>innerHeight;
+  let s=1;if(on){const h=I.offsetHeight,av=L.clientHeight-36;if(h>av)s=Math.max(.75,av/h)}
+  if(s>.995){if(I.style.transform){I.style.transform='';I.style.marginBottom='';I.style.marginTop=''}lobFit.s=1;return}
+  if(Math.abs((lobFit.s||1)-s)<.004)return;lobFit.s=s;I.style.transformOrigin='50% 0';I.style.transform=`scale(${s.toFixed(3)})`;I.style.marginBottom=(-(1-s)*I.offsetHeight).toFixed(1)+'px'}
+{let t=0;const go=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(lobFit)};addEventListener('resize',go);
+  const L=$('#lobby');if(L){new MutationObserver(go).observe(L,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true});
+    if(window.ResizeObserver){const I=L.querySelector('.j-lin');if(I)new ResizeObserver(go).observe(I)}}
+  later(500,go);window.__j=window.__j||{};window.__j.lobFit=lobFit}
