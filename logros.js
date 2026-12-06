@@ -286,7 +286,7 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
   if(x.lg&&LGM[x.lg])return lg(x.lg).replace('🏅 Logro','🏅 '+((typeof SHOPK!=='undefined'&&SHOPK[x.k])||'Premio')+' del logro');
   if(x.tp)return tpTxt(x.k+':'+x.id);
   if(x.ev){const e=typeof EVM!=='undefined'&&EVM[x.ev];const en=e?e.e+' '+e.n:'evento';if(x.tok)return `🎟️ Exclusivo del evento «${en}»: solo con la ficha de evento (muy rara)`;const m=e&&e.msn&&e.msn.find(z=>z.it===x.k+':'+x.id);if(m)return `${e.e} Misión del evento «${e.n}»: ${m.t}`;const r=e&&e.rch&&e.rch.find(z=>z[2]===x.k+':'+x.id);if(r)return `${e.e} Racha del evento «${e.n}»: juega ${r[0]} días seguidos`;return `${e?e.e:'🎉'} Premio del evento «${e?e.n:''}»`}
-  if(x.set&&typeof setTxt==='function')return setTxt(x.k+':'+x.id)||'🟢 Set «Papupistan»';
+  if(x.set&&typeof setTxt==='function')return setTxt(x.k+':'+x.id)||(x.set==='capri'?'🔴 Set «Caprini»':'🟢 Set «Papupistan»');
   if(x.ps)return `🎫 Pase de temporada: nivel ${x.ps}`;
   if(x.est)return `🧩 Estampa: sale en misiones, la racha diaria, la pregunta del día o al terminar una partida`;
   if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
@@ -314,7 +314,8 @@ const WRIN={
   /* kaiju «Lava» (dic 2026): cada letra brota de abajo como lava al rojo blanco, rebota y se enfría a su color; al final pisotón */
   kaiju:{k:[{opacity:0,transform:'translateY(110%) scale(.45,1.6)',filter:'brightness(3)'},{opacity:1,transform:'translateY(-38%) scale(1.15,.86)',filter:'brightness(2.3)',offset:.5},{transform:'translateY(7%) scale(.94,1.06)',filter:'brightness(1.5)',offset:.74},{opacity:1,transform:'translateY(0) scale(1,1)',filter:'brightness(1)'}],d:560,s:55,o:'rnd',e:'ease-out',or:'50% 100%',sh:1},
   creador:{f:(b,snd)=>wrAtmIn(b,snd)},   /* «Atemporal»: aparecen rebobinando (wrAtmIn, abajo) */
-  glitch:{f:(b,snd)=>wrPapuIn(b,snd)},   /* «Papupistan» (v91, antes «glitch»): el poder de cámara lenta con ecos verdes (wrPapuIn, abajo) */
+  glitch:{f:(b,snd)=>wrPapuIn(b,snd)},
+  capri:{f:(b,snd)=>wrCapIn(b,snd)},   /* «Letras hackeadas» del set «Caprini» (demo, dic 2026; wrCapIn, abajo) */   /* «Papupistan» (v91, antes «glitch»): el poder de cámara lenta con ecos verdes (wrPapuIn, abajo) */
   /* letras propias de los logros legendarios, míticos y secretos */
   lgrayo:{k:[{opacity:0,transform:'scale(1.8)',filter:'brightness(4)'},{opacity:1,transform:'scale(1)',filter:'brightness(2.5)',offset:.15},{opacity:.2,offset:.3},{opacity:1,filter:'brightness(1.5)',offset:.45},{transform:'translateX(2px)',offset:.6},{transform:'translateX(-2px)',offset:.75},{opacity:1,transform:'translateX(0)',filter:'brightness(1)'}],d:420,s:28,e:'linear'},
   lgguante:{k:[{opacity:0,transform:'translateX(140%)'},{opacity:.6,transform:'translateX(-8%)',offset:.75},{opacity:1,transform:'translateX(0)'}],d:520,s:50,o:'rev',e:'ease-out'},
@@ -490,6 +491,53 @@ function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'))
   const fin=()=>{ov.remove();cs.forEach((el,i)=>{el.style.position=ps[i][0];el.style.zIndex=ps[i][1]});if(box.__ppu===me)box.__ppu=null};
   const me={a:AN,t:TM,r:fin};box.__ppu=me;W(END+150,fin);
   return TB+300}
+/* LETRAS «hackeadas» del set «Caprini» (regalo, dic 2026; DEMO en rojo): una IA se mete a la pantalla. Cada letra sale
+   como código rojo que cambia sin parar y se «descifra» en su lugar, de izquierda a derecha; un rayo rojo salta de la letra
+   que ya quedó a la que se está descifrando, y al final la palabra da un pulso con doble imagen roja. */
+function wrCapIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
+  const old=box.__cpi;if(old){old.a.forEach(a=>{try{a.cancel()}catch(e){}});old.t.forEach(clearTimeout);clearInterval(old.iv);old.r()}
+  [].slice.call(box.querySelectorAll('.cpx')).forEach(e=>e.remove());
+  const fx=v=>+(+v).toFixed(2),R=(a,b)=>a+Math.random()*(b-a),AN=[],TM=[],ps=cs.map(el=>[el.style.position,el.style.zIndex,el.style.opacity]);
+  const A=(el,kf,o)=>{try{const a=el.animate(kf,o);AN.push(a);return a}catch(e){return null}},W=(t,f)=>TM.push(setTimeout(f,t));
+  if(getComputedStyle(box).position==='static')box.style.position='relative';
+  const cs0=getComputedStyle(cs[0]),fs=parseFloat(cs0.fontSize)||16,bw=box.clientWidth||box.offsetWidth,bh=box.clientHeight||box.offsetHeight;
+  const bR=box.getBoundingClientRect(),sc=box.offsetWidth?bR.width/box.offsetWidth||1:1;
+  const pos=el=>{let x=0,y=0,e=el;while(e&&e!==box){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}if(e===box)return [x,y,el.offsetWidth,el.offsetHeight];
+    const r=el.getBoundingClientRect();return [(r.left-bR.left)/sc,(r.top-bR.top)/sc,r.width/sc,r.height/sc]};
+  const GL='01<>/\\#%&$@=+*?ABCDEFX0123456789',TA=160,st=Math.min(60,n>1?760/(n-1):60),SCR=420,LAND=TA+Math.round((n-1)*st)+SCR,END=LAND+560;
+  const ov=document.createElement('span');ov.className='cpx';ov.style.cssText=`position:absolute;left:0;top:0;width:${bw}px;height:${bh}px;pointer-events:none;z-index:1;overflow:visible`;box.insertBefore(ov,box.firstChild);
+  const mk=(html,css)=>{const e=document.createElement('span');e.style.cssText='position:absolute;display:block;'+css;e.innerHTML=html||'';ov.appendChild(e);return e};
+  /* 1) interferencia: la caja parpadea en rojo con rayitas de pantalla vieja */
+  const tint=mk('',`left:-6px;top:-6px;right:-6px;bottom:-6px;border-radius:10px;background:repeating-linear-gradient(0deg,rgba(255,40,60,.2) 0 2px,rgba(255,40,60,0) 2px 5px),radial-gradient(ellipse at 50% 50%,rgba(255,40,60,.05),rgba(255,30,50,.22));box-shadow:inset 0 0 0 2px rgba(255,42,58,.55),0 0 18px rgba(255,30,50,.35);opacity:0`);
+  A(tint,[{opacity:0},{opacity:1,offset:.04},{opacity:.3,offset:.07},{opacity:1,offset:.1},{opacity:.8,offset:.85},{opacity:0}],{duration:LAND+200,fill:'both'});
+  for(let k=0;k<6;k++){const y=fx(bh*R(.05,.95)),e=mk('',`left:-4%;top:${y}px;width:108%;height:${k%3?1:2}px;background:linear-gradient(90deg,rgba(255,40,60,0),rgba(255,120,130,.8),rgba(255,40,60,0));opacity:0`);
+    A(e,[{opacity:0,transform:'translateX(0)'},{opacity:1,transform:`translateX(${fx(R(-10,10))}px)`,offset:.3},{opacity:0,transform:`translateX(${fx(R(-20,20))}px)`}],{duration:R(90,180),delay:R(0,LAND),fill:'both'})}
+  /* 2) cada letra: código que cambia y se descifra en su lugar */
+  const fam="ui-monospace,Menlo,Consolas,monospace",G=[];
+  cs.forEach((el,i)=>{const q=pos(el),ch=(el.textContent||'').trim(),dl=TA+Math.round(i*st),lk=dl+SCR;el.style.position='relative';el.style.zIndex='2';
+    A(el,[{opacity:0},{opacity:0,offset:.999},{opacity:1}],{duration:lk,fill:'backwards'});
+    A(el,[{filter:'brightness(3)',textShadow:'0 0 6px #fff,0 0 18px #ff2a3a',transform:'translateX(-3px)'},{filter:'brightness(1.6)',textShadow:'-.1em 0 0 rgba(255,40,60,.8),.06em 0 0 rgba(255,236,238,.6)',transform:'translateX(2px)',offset:.3},{filter:'brightness(1)',textShadow:'0 0 0 rgba(0,0,0,0)',transform:'none'}],{duration:320,delay:lk});
+    if(snd)W(lk,snd);
+    if(!ch)return;
+    const g=mk('',`left:${fx(q[0])}px;top:${fx(q[1])}px;width:${fx(q[2])}px;height:${fx(q[3])}px;line-height:${fx(q[3])}px;text-align:center;font-family:${fam};font-weight:800;font-size:${fx(fs*.92)}px;color:#ff4d5e;text-shadow:0 0 .2em #ff2a3a,0 0 .5em rgba(255,20,45,.8);opacity:0`);
+    A(g,[{opacity:0},{opacity:0,offset:fx(dl/lk)},{opacity:1,offset:fx(Math.min(.99,(dl+40)/lk))},{opacity:1}],{duration:lk,fill:'both'});
+    G.push({g,dl,lk,q})});
+  /* el código cambia cada 50 ms y el rayo salta de la letra que ya quedó a la que se descifra */
+  const sv=mk(`<svg width="${bw}" height="${bh}" viewBox="0 0 ${bw} ${bh}" style="overflow:visible"><polyline fill="none" stroke="#ff2a3a" stroke-width="${fx(fs*.28)}" stroke-opacity=".35" stroke-linejoin="round" stroke-linecap="round"/><polyline fill="none" stroke="#fff0f2" stroke-width="${fx(Math.max(1,fs*.08))}" stroke-linejoin="round" stroke-linecap="round"/></svg>`,`left:0;top:0;width:${bw}px;height:${bh}px;overflow:visible`);
+  const PL=[].slice.call(sv.querySelectorAll('polyline')),t0=Date.now();
+  const iv=setInterval(()=>{const t=Date.now()-t0;let a=null,b=null;
+    G.forEach(o=>{if(t>=o.dl&&t<o.lk){o.g.textContent=GL[Math.floor(Math.random()*GL.length)];if(!b)b=o}else if(t>=o.lk){if(o.g.isConnected)o.g.remove();a=o}});
+    if(a&&b&&Math.random()<.85){const x0=a.q[0]+a.q[2]/2,y0=a.q[1]+a.q[3]/2,x1=b.q[0]+b.q[2]/2,y1=b.q[1]+b.q[3]/2,P=[[x0,y0]];
+      for(let k=1;k<6;k++){const u=k/6;P.push([x0+(x1-x0)*u+R(-2,2),y0+(y1-y0)*u+R(-.45,.45)*fs])}P.push([x1,y1]);const s=P.map(p=>fx(p[0])+','+fx(p[1])).join(' ');PL.forEach(l=>l.setAttribute('points',s))}
+    else PL.forEach(l=>l.setAttribute('points',''));
+    if(t>LAND+60){clearInterval(iv);PL.forEach(l=>l.setAttribute('points',''))}},50);
+  /* 3) el pulso final: aro rojo y doble imagen roja en toda la palabra */
+  const z=Math.max(bw,bh)*1.3,rg=mk('',`left:${fx(bw/2-z/2)}px;top:${fx(bh/2-z/2)}px;width:${fx(z)}px;height:${fx(z)}px;border-radius:50%;border:2px solid #ff2a3a;box-shadow:0 0 14px #ff2a3a;opacity:0`);
+  A(rg,[{transform:'scale(.05)',opacity:0},{transform:'scale(.1)',opacity:1,offset:.08},{transform:'scale(1)',opacity:0}],{duration:560,delay:LAND,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});
+  cs.forEach(el=>A(el,[{textShadow:'0 0 0 rgba(0,0,0,0)'},{textShadow:'-.12em 0 0 rgba(255,40,60,.9),.08em 0 0 rgba(255,236,238,.7)',offset:.25},{textShadow:'.06em 0 0 rgba(255,40,60,.6),-.04em 0 0 rgba(255,236,238,.4)',offset:.6},{textShadow:'0 0 0 rgba(0,0,0,0)'}],{duration:320,delay:LAND+40}));
+  const fin=()=>{clearInterval(iv);ov.remove();cs.forEach((el,i)=>{el.style.position=ps[i][0];el.style.zIndex=ps[i][1]});if(box.__cpi===me)box.__cpi=null};
+  const me={a:AN,t:TM,iv,r:fin};box.__cpi=me;W(END+150,fin);
+  return LAND+300}
 function wrIn(box,w,snd){const a=WRIN[w];if(!a||!box||wrLite())return 0;if(a.f){let r=0;try{r=a.f(box,snd)||0}catch(e){}box.setAttribute('data-win',w);return r}let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
   const st=Math.min(a.s,n>1?1500/(n-1):a.s);let ord=cs.map((_,i)=>i);
   if(a.o==='rnd')for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t}else if(a.o==='rev')ord=ord.reverse();else if(a.o==='pair')ord=ord.map(i=>i>>1);

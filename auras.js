@@ -280,6 +280,25 @@ AU.papu={n:'Implante de neón',k:'papu',shop:1,t:'Implante de neón',sub:'Aura d
   const fr=`<g>${mi}${arcs}${AT('rotate','0 100 100;90 100 100;90 100 100;200 100 100;200 100 100;360 100 100',5,'keyTimes="0;.2;.45;.6;.85;1"')}</g>`+
     `<g fill="#3dff8a" font-family="monospace" font-weight="800" font-size="12"><text x="168" y="-6">0x64</text><text x="-34" y="214">100%</text>${A('opacity','1;1;0;1;0;1',3,'keyTimes="0;.7;.74;.78;.82;1"')}</g>`;
   return{b,f:fr}}};
+/* «Campo magnético» del set «Caprini» (regalo, dic 2026; DEMO en rojo): líneas de fuerza que corren alrededor del animalito,
+   un aro rojo con un pulso EMP que sale cada tanto y rayos rojos que chisporrotean de un lado a otro del aro. */
+AU.capri={n:'Campo magnético',k:'capri',shop:1,t:'Campo magnético',sub:'Aura del set «Caprini»',em:'',snap:1.25,
+ d:'Un <b>campo electromagnético rojo</b>: líneas de fuerza que corren alrededor de tu animalito, un <b>pulso</b> que sale cada tanto y <b>rayos rojos</b> que chisporrotean de un lado a otro.',
+ g(p,D){const RC='#ff2a3a',RL='#ff7a85',RW='#fff0f2';
+  const zz=(a0,a1,r,j)=>{let P=[pol(r,a0),pol(r,a1)];for(let k=0;k<3;k++){const Q=[P[0]];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,o=(Math.random()-.5)*j*L;Q.push([f((a[0]+b[0])/2-dy/L*o),f((a[1]+b[1])/2+dx/L*o)],b)}P=Q}return 'M'+P.map(q=>q[0]+' '+q[1]).join('L')};
+  let b=`<g>${halo(p,D,RC,108,150,.6)}${A('opacity','.65;1;.65',1.7)}</g>`;
+  /* las líneas de fuerza: 3 elipses que corren (detrás del animalito) */
+  [0,60,120].forEach((rot,i)=>{b+=`<g transform="rotate(${rot} 100 100)"><ellipse cx="100" cy="100" rx="152" ry="56" fill="none" stroke="${i===1?RL:RC}" stroke-width="2.4" stroke-dasharray="20 10 4 10" stroke-linecap="round" opacity=".8">${A('stroke-dashoffset',i%2?'0;88':'88;0',1.4+i*.35)}</ellipse></g>`});
+  b+=circ(112,'#2a0006',13)+circ(112,RC,3.2)+`<g>${circ(124,RL,1.6,'stroke-dasharray="3 9" opacity=".75"')}${spin(10,1)}</g>`+
+    `<circle cx="100" cy="100" r="112" fill="none" stroke="${RW}" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 694">${A('stroke-dashoffset','0;-704',1.8)}</circle>`;
+  /* el pulso EMP que sale del aro cada 3 s */
+  b+=`<circle cx="100" cy="100" r="112" fill="none" stroke="${RC}" stroke-width="3" opacity="0">${A('r','112;112;158;158',3,'keyTimes="0;.7;.95;1"')}${A('opacity','0;0;.9;0;0',3,'keyTimes="0;.69;.71;.95;1"')}${A('stroke-width','3;3;6;1;1',3,'keyTimes="0;.7;.72;.95;1"')}</circle>`;
+  /* enfrente: rayos rojos que cruzan pedazos del aro y parpadean, cada uno a su tiempo */
+  let fr='';[[200,282,0],[18,96,.7],[110,172,1.45],[298,352,2.1],[60,130,2.6]].forEach(([a0,a1,o])=>{const d=zz(a0,a1,118,.55);
+    fr+=`<g opacity="0"><path d="${d}" fill="none" stroke="${RC}" stroke-width="8" stroke-opacity=".3" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${RL}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${RW}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>${A('opacity','0;1;.25;1;0;0',3,`keyTimes="0;.04;.07;.1;.14;1" begin="-${o}s"`)}</g>`});
+  /* chispitas sobre el aro */
+  [[40,.3],[150,1.2],[250,2],[330,.8]].forEach(([a,o])=>{const[x,y]=pol(112,a);fr+=`<circle cx="${x}" cy="${y}" r="3.4" fill="${RW}" opacity="0"><animate attributeName="opacity" values="0;1;0;0" dur="1.5s" keyTimes="0;.1;.25;1" begin="-${o}s" repeatCount="indefinite"/></circle>`});
+  return{b,f:fr}}};
 AU.kaiju={n:'Lava',k:'kaiju',shop:1,t:'Anillo de magma',sub:'Aura del set «Kaiju volcán»',em:'',snap:1.3,
  g(p,D){const RM=111,OL='#2a0c05';
   D.push(`<radialGradient id="${p}M" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="${RM+10}"><stop offset="${f((RM-10)/(RM+10))}" stop-color="#c2300a"/><stop offset="${f((RM-3)/(RM+10))}" stop-color="#ff7a14"/><stop offset="${f(RM/(RM+10))}" stop-color="#ffd23f"/><stop offset="${f((RM+3)/(RM+10))}" stop-color="#ff7a14"/><stop offset="1" stop-color="#b0280a"/></radialGradient>`);

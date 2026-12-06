@@ -53,6 +53,8 @@ function kSpr(n){if(KSP[n])return KSP[n];const S=n==='smoke'||n==='fog'||n==='du
   if(n==='glow')rg(r,r,r,[[0,'#fffef4'],[.14,'rgba(255,236,170,.95)'],[.32,'rgba(255,160,50,.6)'],[.62,'rgba(255,80,10,.18)'],[1,'rgba(255,50,0,0)']]);
   else if(n==='hot')rg(r,r,r,[[0,'rgba(255,170,80,.9)'],[.45,'rgba(255,90,20,.4)'],[1,'rgba(255,50,0,0)']]);
   else if(n==='spark')rg(r,r,r,[[0,'#fff'],[.25,'rgba(255,232,160,.9)'],[.6,'rgba(255,150,40,.3)'],[1,'rgba(255,100,0,0)']]);
+  else if(n==='rglow')rg(r,r,r,[[0,'#fff2f3'],[.14,'rgba(255,170,178,.95)'],[.32,'rgba(255,40,62,.6)'],[.62,'rgba(200,0,30,.18)'],[1,'rgba(160,0,20,0)']]);   /* rojos: Caprini */
+  else if(n==='rspark')rg(r,r,r,[[0,'#fff'],[.25,'rgba(255,196,200,.92)'],[.6,'rgba(255,40,62,.36)'],[1,'rgba(200,0,20,0)']]);
   else if(n==='speck')rg(r,r,r,[[0,'rgba(178,158,142,1)'],[.5,'rgba(150,130,118,.85)'],[1,'rgba(120,100,90,0)']]);
   else{/* humo, niebla y polvo: varias bolitas suaves encimadas */const col=n==='fog'?'50,38,62':n==='dust'?'132,112,100':'56,46,58';
     for(let i=0;i<9;i++){const a=i*.7,d=i?r*kR(.12,.42):0,rr=r*(i?kR(.3,.5):.55);rg(r+Math.cos(a)*d,r+Math.sin(a)*d,rr,[[0,`rgba(${col},${i?.32:.5})`],[1,`rgba(${col},0)`]])}}
@@ -172,8 +174,11 @@ function fxHoldFly(ms,on){FXHOLD={ms,on}}
 /* lo mismo con el letrero de los puntos («¡+80 para…!»): sale cuando ya terminó el efecto, para que no lo tape */
 /* fxHoldCinta(ms,cls): el siguiente letrero («¡+80 para…!», cinta en new.js) espera ms y sale con las clases cls (p. ej. 'fx-fire fx-lava') */
 let FXHC=null;{const c0=cinta;cinta=function(){const h=FXHC,a=arguments;if(!h)return c0.apply(this,a);FXHC=null;
-  setTimeout(()=>{c0.apply(window,a);if(h.cls){const r=$('#rib');if(r)h.cls.split(' ').forEach(c=>{if(c)r.classList.add(c)})}},h.ms)}}
-function fxHoldCinta(ms,cls){FXHC={ms:ms||0,cls:cls||''}}
+  setTimeout(()=>{c0.apply(window,a);const r=$('#rib');if(h.cls&&r)h.cls.split(' ').forEach(c=>{if(c)r.classList.add(c)});try{h.on&&h.on(r)}catch(e){}},h.ms)}}
+/* on(rib): algo más que hacer con el letrero en cuanto sale (p. ej. sus ecos en «Papupistan») */
+function fxHoldCinta(ms,cls,on){FXHC={ms:ms||0,cls:cls||'',on:on||null}}
+/* para las pruebas y los videos: el letrero de adentro (el de window es el de antes de envolverlo) */
+window.__cinta=function(){return cinta.apply(this,arguments)};
 /* estela que sigue a un elemento mientras se mueve (f(E,x,y,vx,vy,dt) suelta las partículas) */
 function fxTrail(E,el,f){let lx=null,ly=null;E.d((x,t,dt)=>{if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   if(lx!=null&&dt>0)f(E,cx,cy,(cx-lx)/dt,(cy-ly)/dt,dt);lx=cx;ly=cy;return true})}

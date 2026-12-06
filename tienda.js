@@ -57,6 +57,10 @@ const SHOP=[
   {id:'au_kaiju',k:'au',r:5,n:'Aura de kaiju volcán',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras de kaiju (rayo)',ns:1,tp:1},
   {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja de kaiju',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: ¡llegó el kaiju!',ns:1,tp:1},
   /* letras de tus respuestas en la pantalla */
+  /* set «Caprini» (regalo, dic 2026; DEMO en rojo): puro efecto de una IA rebelde que controla los campos electromagnéticos
+     (rayos rojos, pulso EMP, interferencia), sin personaje. */
+  {id:'ce_capri',k:'ce',r:5,n:'Entrada: «Apagón»',ns:1,set:'capri'},{id:'au_capri',k:'au',r:5,n:'Aura «Campo magnético»',ns:1,set:'capri'},
+  {id:'capri',k:'wr',r:4,n:'Letras hackeadas',ns:1,set:'capri'},
   {id:'neon',k:'wr',r:2,n:'Letras neón'},{id:'hielo',k:'wr',r:3,n:'Letras de hielo'},{id:'fuego',k:'wr',r:4,n:'Letras de fuego'},{id:'arcoiris',k:'wr',r:5,n:'Letras arcoíris'},
   {id:'chicle',k:'wr',r:0,n:'Letras de chicle'},{id:'tiza',k:'wr',r:0,n:'Letras de gis'},{id:'comic',k:'wr',r:1,n:'Letras de cómic'},{id:'retro',k:'wr',r:1,n:'Letras de maquinita'},
   {id:'mar',k:'wr',r:2,n:'Letras de mar'},{id:'sombra',k:'wr',r:2,n:'Letras 3D'},{id:'glitch',k:'wr',r:3,n:'Letras Papupistan'},{id:'holo',k:'wr',r:4,n:'Letras holograma'},
@@ -95,7 +99,8 @@ const PWM=[{k:'st',e:'💰',n:'Robo grande',d:'Sale cuando tú haces un robo gra
 const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'Las fichas robadas se ponen al rojo vivo, se derriten y gotean; los puntos vuelan con fuego a tu marcador y la pantalla tiembla'},
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
-  {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta, todo se pone verde y las fichas robadas viajan a tu marcador dejando sus ecos; luego el tiempo regresa de golpe'}];
+  {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta, todo se pone verde y las fichas robadas viajan a tu marcador dejando sus ecos; luego el tiempo regresa de golpe'},
+  {id:'capri_mv',m:'mv',fx:'capri',r:5,e:'🔴',n:'Pulso EMP',d:'Tu tarjeta junta un campo rojo, suelta rayos a toda la pantalla y revienta un pulso que la apaga un instante; luego todo reinicia y tú te quedas brillando'}];
 const PWMM={},PWRM={};PWM.forEach(x=>PWMM[x.k]=x);PWR.forEach(x=>PWRM[x.id]=x);
 /* lo que trae puesto, revisado (solo poderes que existen y en su casilla) */
 function pwClean(e){const o={};if(e&&typeof e==='object')PWM.forEach(m=>{const v=e[m.k];if(typeof v==='string'&&PWRM[v]&&PWRM[v].m===m.k)o[m.k]=v});return o}
@@ -323,6 +328,14 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
       P.forEach((col,i)=>{const z=h*.8,e=mk(c.fx,'',`width:${z}px;height:${z}px;border-radius:50%;border:2px solid ${col};box-shadow:0 0 10px ${col}`),x=6+i*z*.28;
         an(e,[{transform:`translate(${x-50}px,${h*.1}px)`,opacity:0},{transform:`translate(${x}px,${h*.1}px)`,opacity:.8,offset:.3+i*.04},{transform:`translate(${x}px,${h*.1}px)`,opacity:.45,offset:.62},{transform:`translate(6px,${h*.1}px)`,opacity:0}],{duration:ms})});
       const s=mk(c.fx,'',`width:4px;height:${h}px;background:#efffd8;box-shadow:0 0 14px #3dff8a`);an(s,[{transform:'translateX(0)',opacity:0},{transform:'translateX(0)',opacity:1,offset:.1},{transform:`translateX(${w}px)`,opacity:1,offset:.6},{transform:`translateX(${w}px)`,opacity:0}],{duration:ms})},
+    /* «Apagón» en chiquito: la caja parpadea, rayitos rojos cruzan y prende con su borde rojo */
+    capri(el,c,ms){flash(el,'#ff2a3a',ms);const{w,h}=c,v=avOf(el);
+      if(v)elAn(v,[{opacity:1},{opacity:.15,offset:.08},{opacity:.9,offset:.12},{opacity:0,offset:.18},{opacity:0,offset:.42},{opacity:1,filter:'brightness(2) sepia(1) saturate(5) hue-rotate(-38deg)',transform:'translateX(-5px)',offset:.46},{opacity:.4,transform:'translateX(4px)',offset:.5},{opacity:1,filter:'none',transform:'none',offset:.6},{opacity:1}],{duration:ms});
+      const dk=mk(c.fx,'',`width:${w}px;height:${h}px;background:rgba(10,0,3,.7)`);an(dk,[{opacity:0},{opacity:1,offset:.18},{opacity:1,offset:.42},{opacity:0,offset:.6},{opacity:0}],{duration:ms});
+      const zz=()=>{let P=[[0,h*Math.random()],[w,h*Math.random()]];for(let k=0;k<3;k++){const Q=[P[0]];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];Q.push([(a[0]+b[0])/2,(a[1]+b[1])/2+(Math.random()-.5)*h*.5],b)}P=Q}return P.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')};
+      [0,1,2].forEach(i=>{const s=mk(c.fx,`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${zz()}" fill="none" stroke="#ff2a3a" stroke-width="6" stroke-opacity=".35" stroke-linejoin="round"/><polyline points="${zz()}" fill="none" stroke="#fff0f2" stroke-width="1.6" stroke-linejoin="round"/></svg>`,`width:${w}px;height:${h}px`);
+        an(s,[{opacity:0},{opacity:0,offset:.2+i*.07},{opacity:1,offset:.22+i*.07},{opacity:0,offset:.26+i*.07},{opacity:1,offset:.3+i*.07},{opacity:0,offset:.34+i*.07},{opacity:0}],{duration:ms})});
+      const sl=mk(c.fx,'',`width:${w}px;height:${h}px;background:repeating-linear-gradient(0deg,rgba(255,40,60,.3) 0 2px,transparent 2px 5px)`);an(sl,[{opacity:0},{opacity:0,offset:.42},{opacity:1,offset:.46},{opacity:0,offset:.66},{opacity:0}],{duration:ms})},
     kaiju(el,c,ms){const{w,h}=c,k=sc(c,1);const bg=mk(c.fx,'',`width:${w}px;height:${h}px;background:radial-gradient(${w}px ${h*1.4}px at 50% 120%,#ff5a1f,#7a1408 55%,transparent 90%)`);an(bg,[{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}],{duration:ms});
       [.1,.35].forEach(t=>tset(()=>elAn(el,[{transform:'translate(0,0)'},{transform:'translate(-4px,3px)'},{transform:'translate(4px,-3px)'},{transform:'translate(-2px,2px)'},{transform:'translate(0,0)'}],{duration:300}),ms*t));
       for(let i=0;i<18;i++){const e=mk(c.fx,'',`width:${R(3,6)}px;height:${R(3,6)}px;border-radius:50%;background:${['#ffd23f','#ff8a1a','#ff4d1a'][i%3]};box-shadow:0 0 6px #ff8a1a`),x=R(0,w);an(e,[{transform:`translate(${x}px,${h+4}px)`,opacity:1},{transform:`translate(${x+R(-20,20)}px,${R(0,h*.6)}px)`,opacity:0}],{duration:R(ms*.4,ms*.8),delay:R(0,ms*.4)})}
@@ -440,7 +453,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     an(hd,[{transform:'rotate(180deg)',opacity:0},{transform:'rotate(180deg)',opacity:1,offset:.2},{transform:'rotate(-180deg)',opacity:1,offset:.6},{transform:'rotate(-180deg)',opacity:0,offset:.7}],{duration:ms,easing:'ease-in-out'});
     const rg=mk(c.fx,'',`left:${ax-20}px;top:${h/2-20}px;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #ffe6a0,0 0 12px #e9c46a`);
     an(rg,[{transform:'scale(.3)',opacity:0},{transform:'scale(.3)',opacity:0,offset:.58},{transform:'scale(.6)',opacity:1,offset:.62},{transform:'scale(5)',opacity:0}],{duration:ms})};
-  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'🪙',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',papu:'🟢'};
+  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'🪙',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',papu:'🟢',capri:'🔴'};
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
     if(t===4&&!o.prev)return atm(el,o,lite);

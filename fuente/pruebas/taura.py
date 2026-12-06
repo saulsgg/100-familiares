@@ -21,7 +21,7 @@ CHECK="""(async()=>{const ids=Object.keys(window.AUV||{}),out={n:ids.length,bad:
     const us=['--auB','--auF','--auBs','--auFs'].map(k=>cs.getPropertyValue(k).trim().replace(/^url\\(["']?|["']?\\)$/g,''));
     const tx=await Promise.all(us.map(u=>fetch(u).then(r=>r.text()).catch(()=>'')));
     const nb=(a.match(/url\\(/g)||[]).length;
-    if(!/^url\\(/.test(b)||nb!==(id==='mit'||id==='sec'||id==='creador'||id==='s:kaiju'||id==='s:navidad'||id==='s:papu'?1:2)||cs.boxShadow!=='none'||!tx.every(t=>t.includes('<svg'))||!/<animate/.test(tx[0]+tx[1])||/<animate/.test(tx[2]+tx[3]))out.bad.push(id+' '+nb+' '+cs.boxShadow)}
+    if(!/^url\\(/.test(b)||nb!==(id==='mit'||id==='sec'||id==='creador'||id==='s:kaiju'||id==='s:navidad'||id==='s:papu'||id==='s:capri'?1:2)||cs.boxShadow!=='none'||!tx.every(t=>t.includes('<svg'))||!/<animate/.test(tx[0]+tx[1])||/<animate/.test(tx[2]+tx[3]))out.bad.push(id+' '+nb+' '+cs.boxShadow)}
   box.remove();return JSON.stringify(out)})()"""
 async def main():
     async with async_playwright() as p:
@@ -29,7 +29,7 @@ async def main():
         errs=[]
         g=await (await b.new_context(viewport={'width':1280,'height':720})).new_page(); g.on('pageerror',lambda e:errs.append('tele '+str(e)))
         await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000); link=await g.text_content('#qrlink')
-        r=json.loads(await g.evaluate(CHECK)); ok(r['n']==22 and not r['bad'],f'en la tele se arman las 22 auras (18 + «Atemporal» + «Lava» + «Nevada mágica» + «Implante de neón») (atrás, enfrente, quietas para modo ligero): {r}')
+        r=json.loads(await g.evaluate(CHECK)); ok(r['n']==23 and not r['bad'],f'en la tele se arman las 23 auras (18 + «Atemporal» + «Lava» + «Nevada mágica» + «Implante de neón» + «Campo magnético») (atrás, enfrente, quietas para modo ligero): {r}')
         P={}
         for n,t,a in [('Ana',0,'lg_mente'),('Beto',1,5),('Caro',0,'lg_rayo'),('Dani',1,'lg_imparable')]:
             prof={'wel':1,'coin':10,'c':{'games':3},'ach':{k:1 for k in ACH},'eq':{'a':a}}
@@ -39,7 +39,7 @@ async def main():
             await pg.goto('http://'+link); await pg.fill('#pname',n); await pg.click('#joinf .big'); await until(pg,'!document.querySelector("#pick").hidden',15000); await pg.click(f'#pteams [data-t="{t}"]'); P[n]=pg
             await until(g,f'[...__j.NH.P.values()].filter(p=>p.team>=0).length==={len(P)}',8000)
         A=P['Ana']
-        r=json.loads(await A.evaluate(CHECK)); ok(r['n']==22 and not r['bad'],f'en el celular también: {r}')
+        r=json.loads(await A.evaluate(CHECK)); ok(r['n']==23 and not r['bad'],f'en el celular también: {r}')
         await g.wait_for_timeout(1500)
         cls=await g.evaluate("[...document.querySelectorAll('.j-pav')].map(e=>e.className)")
         print('   sala de la tele:',cls)
