@@ -348,19 +348,23 @@ prendida de entrada; la voz se queda apagada porque no le gustó).
 ✅ **v87 (dic 2026, lo pidió el dueño)**: el podio de la temporada sale de la clasificatoria y quien juega desde la pantalla
 lleva rango (ver «Clasificatoria» abajo). **Por ahora sin voz ni sonidos de público** (lo decidió el dueño).
 ✅ **v88 (dic 2026, lo pidió el dueño)**: el vestidor ya no brinca al cambiar de aura y cada cosa trae vista previa 👁
-(ver «Vestidor 2» abajo). 📨 **Esperando al dueño**: la entrada nueva de las letras «Atemporal». La 1.ª demo (congeladas en gris, `wrAtmIn2` en
-`fuente/rediseno/atm_letras/atm_letras.js`) **no le gustó**: pidió el mismo rebobinado pero algo más llamativo y trabajado.
-Demo 2 (`atm_letras2.js`, `wrAtmFx(box,snd,'A'|'B')`, video `atm_letras2.mp4`): A «El reloj que estalla» (reloj de bolsillo
-que se adelanta y estalla en letras, cristales y engranes; se congela en gris y todo se rebobina, el reloj se rearma) y
-B «La grieta del tiempo» (grieta de luz con carátula que gira; las letras salen disparadas, se congela y se rebobina
-mientras se cierra). Las dos ponen una capa `.atx` dentro de la caja de las letras (para el juego: que la caja de la tele
-y del celular deje que se salga, y quitar la capa al terminar). Con su visto bueno: `WRIN.creador` en `logros.js` con la
-que escoja (revisar `tcre`/`tatm`).
+(ver «Vestidor 2» abajo).
+✅ **v89 (dic 2026)**: **entrada nueva de las letras «Atemporal»** = la opción A de la demo 2 **sin el reloj** («me encantó
+el efecto de la A, quítale los relojes»). `wrAtmIn` en `logros.js` (lo usa `WRIN.creador`): una chispa de luz dorada se
+carga (rayitos que le llegan y 2 aros que se cierran), estalla en letras, cristales y engranes, todo se congela en gris
+(ondas) y se rebobina: los pedazos regresan al centro y se apagan en un brillo, las letras regresan volteadas con sus
+ecos y se clavan; destello y luz final. Efectos en la capa `.atx` (primer hijo de la caja, `z-index:1`: encima de las
+fichas de la tele y debajo de las letras, que van con `z-index:2`); se quita sola y regresa el estilo de las letras. Si se
+vuelve a llamar en la misma caja (tocarla en el vestidor) cancela lo de antes (`box.__atm`). Mide con `offsetLeft` (no le
+afectan la escala ni las animaciones). Dura ~1.3 s más que antes (la tele espera a que acabe para calificar). Historia:
+la 1.ª demo (`atm_letras.js`, congeladas en gris) no le gustó; la 2.ª (`atm_letras2.js`: A «El reloj que estalla» y
+B «La grieta del tiempo», video `atm_letras2.mp4`) escogió la A sin reloj. Video de la v89: `atm_letras/atm_letras3.mp4`.
 📨 **Esperando al dueño**: el **logo nuevo de la app** (le pareció feo el de ahora; 1.ª muestra A «La burbuja»,
 B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html` y `logo/opciones.png`: **no le gustaron**;
 2.ª muestra con los animalitos: D «La familia del tablero», E «La placa del ajolote», F «El botón y sus fans» en
-`fuente/rediseno/logo/logo2.js` (`logo2(k)`, se arma con `AVM`) y `logo/opciones2.png`; si tampoco, el texto para Gemini en
-`logo/prompt_gemini.txt`;
+`fuente/rediseno/logo/logo2.js` (`logo2(k)`, se arma con `AVM`) y `logo/opciones2.png`: **tampoco le gustaron** (dic 2026). Ya no hacer más rondas a
+ciegas: que diga qué quiere (colores, estilo, iconos que le gusten) o que lo haga en Gemini con
+`logo/prompt_gemini.txt` y se calca;
 al escoger, cambiar `icons/icon-192.png`, `icon-512.png` e `icon-maskable.png` —la maskable con el dibujo dentro del 80 %
 del centro— y quizá el logo de letras de `index.html`/`#spl`), la **imagen del conductor** (los textos para Gemini y una
 imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **logros de pareja y de clasificatoria** quiere

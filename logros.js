@@ -342,21 +342,92 @@ const WRIN={
   lgluz:{k:[{opacity:0,transform:'scale(.15)',filter:'blur(8px) brightness(5)'},{opacity:1,transform:'scale(1.05)',filter:'blur(0px) brightness(2)',offset:.5},{opacity:1,transform:'scale(1)',filter:'blur(0px) brightness(1)'}],d:260,s:18,e:'ease-out'}};
 const wrLite=()=>{try{return document.documentElement.classList.contains('lite')}catch(e){return false}};
 /* anima las letras que ya están en box con la entrada de su estilo; regresa cuándo termina (ms) o 0 si no hay entrada */
-/* LETRAS «Atemporal»: aparecen rebobinando, al revés (la última primero): cada letra regresa volando de espaldas, con sus
-   ecos, se voltea al llegar y se clava (ahí suena el tic de cada letra); al final pasa una luz por toda la palabra. */
+/* LETRAS «Atemporal» (v89, la opción A sin reloj): donde va la palabra se carga una chispa de luz dorada (le llegan
+   rayitos de luz y un aro se cierra sobre ella), tiembla y ESTALLA: salen volando las letras, pedazos de cristal y
+   engranes. El tiempo se detiene (todo quieto en gris, onda dorada) y todo se rebobina: los pedazos regresan al centro y
+   se apagan en un brillo, y las letras regresan volteadas con sus ecos, de la última a la primera, se voltean y se clavan
+   (ahí suena el tic de cada letra); destello y una luz pasa por toda la palabra. Los efectos van en una capa .atx dentro
+   de la caja (encima de las fichas y debajo de las letras) que se quita sola al terminar. */
 function wrAtmIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
-  const R=(a,b)=>a+Math.random()*(b-a),fx=v=>+(+v).toFixed(2),RD=Math.PI/180,st=Math.min(70,n>1?1500/(n-1):70),d=950;let end=0;
-  cs.forEach((el,i)=>{const dl=Math.round((n-1-i)*st),a=R(0,Math.PI*2),dist=R(2.4,3.8),ox=Math.cos(a)*dist,oy=Math.sin(a)*dist*.75,cv=R(.35,.6)*(Math.random()<.5?-1:1),r0=R(140,260)*(Math.random()<.5?-1:1);
-    const P=[[ox,oy,r0,-1,1.25],[ox*.5-oy*cv,oy*.5+ox*cv,r0*.45,-1,1.12],[ox*.1,oy*.1,r0*.08,-1,1.06],[0,0,0,1,1.18],[0,0,0,1,1]];
+  /* si ya estaba corriendo en esta caja (p. ej. al tocarla otra vez), se quita lo de antes */
+  const old=box.__atm;if(old){old.a.forEach(a=>{try{a.cancel()}catch(e){}});old.t.forEach(clearTimeout);old.r()}
+  [].slice.call(box.querySelectorAll('.atx')).forEach(e=>e.remove());
+  const R=(a,b)=>a+Math.random()*(b-a),fx=v=>+(+v).toFixed(3),RD=Math.PI/180,st=Math.min(70,n>1?1500/(n-1):70),d=950;
+  const TI=480,BD=340,FZ=460,TF=TI+BD+FZ,LAND=TF+Math.round((n-1)*st)+d,TP=TF+Math.min(820,Math.round((LAND-TF)*.6)),sh=Math.min(45,600/n),TEND=LAND+n*sh+420;
+  const AN=[],TM=[],ps=cs.map(el=>[el.style.position,el.style.zIndex]);
+  const A=(el,kf,o)=>{try{const a=el.animate(kf,o);AN.push(a);return a}catch(e){return null}},W=(t,f)=>TM.push(setTimeout(f,t));
+  if(getComputedStyle(box).position==='static')box.style.position='relative';
+  const fs=parseFloat(getComputedStyle(cs[0]).fontSize)||16;
+  /* dónde está cada letra respecto al centro de la caja (con offsetLeft: no le afectan las animaciones ni la escala) */
+  const bw=box.clientWidth||box.offsetWidth,bh=box.clientHeight||box.offsetHeight;const bR=box.getBoundingClientRect(),sc=box.offsetWidth?bR.width/box.offsetWidth||1:1;
+  const pos=el=>{let x=0,y=0,e=el;while(e&&e!==box){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}
+    if(e===box)return [(bw/2-(x+el.offsetWidth/2))/fs,(bh/2-(y+el.offsetHeight/2))/fs];
+    const r=el.getBoundingClientRect();return [(bR.left+bR.width/2-(r.left+r.width/2))/sc/fs,(bR.top+bR.height/2-(r.top+r.height/2))/sc/fs]};
+  const GR=(g,b)=>`grayscale(${g}) brightness(${b})`,tf=(x,y,r,s,k)=>`translate(${fx(x)}em,${fx(y)}em) rotate(${fx(r)}deg) scaleX(${s}) scale(${k})`;
+  /* ===== capa de efectos ===== */
+  const ov=document.createElement('span');ov.className='atx';ov.style.cssText=`position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:1;font-size:${fs}px`;
+  box.insertBefore(ov,box.firstChild);
+  const mk=(html,css)=>{const e=document.createElement('span');e.style.cssText='position:absolute;left:0;top:0;display:block;'+css;e.innerHTML=html||'';ov.appendChild(e);return e};
+  const ring=(t,c,w,s)=>{const e=mk('',`width:1em;height:1em;margin:-.5em 0 0 -.5em;border-radius:50%;border:${w}em solid ${c};opacity:0`);
+    A(e,[{transform:'scale(.2)',opacity:0},{transform:'scale(.2)',opacity:1,offset:.001},{transform:`scale(${s||5.5})`,opacity:0}],{duration:700,delay:t,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'})};
+  const flash=(t,sz,c)=>{const e=mk('',`width:${sz}em;height:${sz}em;margin:-${sz/2}em 0 0 -${sz/2}em;border-radius:50%;background:radial-gradient(circle,#fff 0,${c} 30%,rgba(255,210,120,0) 70%);opacity:0`);
+    A(e,[{transform:'scale(.2)',opacity:0},{transform:'scale(.4)',opacity:1,offset:.15},{transform:'scale(1.6)',opacity:0}],{duration:380,delay:t,easing:'ease-out',fill:'both'})};
+  /* 1) la carga: una chispa de luz que crece y tiembla, rayitos que le llegan de todos lados y aros que se cierran */
+  const D0=TI+90,o0=t=>fx(t/D0);
+  const core=mk('',`width:1.6em;height:1.6em;margin:-.8em 0 0 -.8em;border-radius:50%;background:radial-gradient(circle,#fff 0,#fff3c8 18%,rgba(255,206,96,.7) 40%,rgba(255,180,60,0) 70%);opacity:0`);
+  const cj=[];for(let k=0;k<6;k++)cj.push({transform:`translate(${fx(R(-.05,.05))}em,${fx(R(-.05,.05))}em) scale(${fx(.85+k*.07)})`,opacity:1,offset:o0(TI-200+k*32)});
+  A(core,[{transform:'translate(0,0) scale(0)',opacity:0},{transform:'translate(0,0) scale(.6)',opacity:1,offset:o0(130)},{transform:'translate(0,0) scale(.7)',opacity:1,offset:o0(TI-230)},...cj,
+    {transform:'translate(0,0) scale(1.3)',opacity:1,offset:o0(TI)},{transform:'translate(0,0) scale(2.2)',opacity:0}],{duration:D0,fill:'both'});
+  const cr=(t,s,c)=>{const e=mk('',`width:${s}em;height:${s}em;margin:-${s/2}em 0 0 -${s/2}em;border-radius:50%;border:.07em solid ${c};box-shadow:0 0 .2em ${c};opacity:0`);
+    A(e,[{transform:'scale(1.1)',opacity:0},{transform:'scale(.9)',opacity:.95,offset:.3},{transform:'scale(.1)',opacity:.4,offset:.97},{transform:'scale(.1)',opacity:0}],{duration:TI-t,delay:t,easing:'cubic-bezier(.5,0,.9,.5)',fill:'both'})};
+  cr(0,3.6,'#ffd27a');cr(130,2.6,'rgba(143,246,255,.9)');
+  for(let k=0;k<14;k++){const a=k/14*360+R(-10,10),ds=R(1.9,3),t0=R(0,170),len=R(.35,.65),c=k%3?'#ffe9a8':'#8ff6ff',
+    e=mk('',`width:${fx(len)}em;height:.1em;margin-top:-.05em;border-radius:.05em;background:linear-gradient(90deg,#fff,${c} 30%,rgba(255,255,255,0));box-shadow:0 0 .12em ${c};transform-origin:0 50%;opacity:0`);
+    A(e,[{transform:`rotate(${fx(a)}deg) translateX(${fx(ds)}em) scaleX(.4)`,opacity:0},{transform:`rotate(${fx(a)}deg) translateX(${fx(ds*.8)}em) scaleX(1)`,opacity:1,offset:.25},
+      {transform:`rotate(${fx(a)}deg) translateX(.1em) scaleX(.3)`,opacity:1,offset:.9},{transform:`rotate(${fx(a)}deg) translateX(0) scaleX(.1)`,opacity:0}],{duration:TI-50-t0,delay:t0,easing:'cubic-bezier(.5,0,.9,.6)',fill:'both'})}
+  /* 2) estalla; 3) el tiempo se detiene (ondas); al final, destello */
+  flash(TI,2.6,'#ffe9a8');ring(TI,'#fff3c8',.1,4.2);ring(TI+BD,'#ffd27a',.07);ring(TI+BD+110,'rgba(230,230,240,.85)',.04);flash(LAND-60,2.2,'#ffd27a');
+  /* pedazos de cristal y engranes: salen con el estallido, se quedan quietos en gris, regresan al centro y se apagan */
+  const gear=c=>{let p='';for(let k=0;k<8;k++){const a=k*45*RD,b=a+22.5*RD;p+=`${k?'L':'M'}${fx(10+Math.cos(a-.2)*9.5)} ${fx(10+Math.sin(a-.2)*9.5)}L${fx(10+Math.cos(a+.2)*9.5)} ${fx(10+Math.sin(a+.2)*9.5)}L${fx(10+Math.cos(b-.25)*7)} ${fx(10+Math.sin(b-.25)*7)}L${fx(10+Math.cos(b+.25)*7)} ${fx(10+Math.sin(b+.25)*7)}`}
+    return `<svg viewBox="0 0 20 20" width="100%" height="100%"><path d="${p}Z" fill="${c}" stroke="#7a4a08" stroke-width="1"/><circle cx="10" cy="10" r="2.6" fill="#140a22" stroke="#7a4a08" stroke-width=".8"/></svg>`};
+  const shard=(c,s)=>{const pts=[[R(0,6),R(0,8)],[R(14,20),R(0,6)],[R(8,20),R(14,20)],[R(0,6),R(12,20)]].slice(0,Math.random()<.5?3:4).map(p=>p.map(fx).join(' ')).join(' ');
+    return `<svg viewBox="0 0 20 20" width="100%" height="100%"><polygon points="${pts}" fill="${c}" stroke="${s}" stroke-width="1.1" stroke-linejoin="round"/></svg>`};
+  const PCS=[];for(let k=0;k<11;k++)PCS.push([shard(k%3?'rgba(200,250,255,.75)':'#f2b53a',k%3?'#fff':'#7a4a08'),R(.2,.34)]);for(let k=0;k<5;k++)PCS.push([gear(k%2?'#ffd27a':'#e0a030'),R(.3,.44)]);
+  PCS.forEach(([h,s],k)=>{const e=mk(h,`width:${fx(s)}em;height:${fx(s)}em;margin:-${fx(s/2)}em 0 0 -${fx(s/2)}em;opacity:0`),a=k/PCS.length*Math.PI*2+R(-.25,.25),ds=R(1.5,3.2),px=Math.cos(a)*ds*1.35,py=Math.sin(a)*ds*.9,rr=R(240,720)*(Math.random()<.5?-1:1),T2=TP+R(-60,60);
+    const p=(x,y,r,k2)=>`translate(${fx(x)}em,${fx(y)}em) rotate(${fx(r)}deg) scale(${k2})`;
+    A(e,[{transform:p(0,0,0,.3),opacity:0,filter:GR(0,1.4)},{transform:p(0,0,0,.3),opacity:0,filter:GR(0,1.4),offset:fx(TI/T2),easing:'cubic-bezier(.12,.75,.3,1)'},
+      {transform:p(px,py,rr,1),opacity:1,filter:GR(0,1.3),offset:fx((TI+BD)/T2)},{transform:p(px,py,rr,1),opacity:1,filter:GR(1,.75),offset:fx((TI+BD+80)/T2)},
+      {transform:p(px,py,rr,1),opacity:1,filter:GR(1,.75),offset:fx(TF/T2),easing:'cubic-bezier(.55,0,.8,.4)'},{transform:p(px*1.06,py*1.06,rr*1.04,1),opacity:1,filter:GR(0,1.9),offset:fx((TF+90)/T2),easing:'cubic-bezier(.5,0,.75,0)'},
+      {transform:p(0,0,0,.4),opacity:0,filter:GR(0,2.2)}],{duration:T2,fill:'both'})});
+  const gl=mk('',`width:2em;height:2em;margin:-1em 0 0 -1em;border-radius:50%;background:radial-gradient(circle,rgba(255,240,200,.95) 0,rgba(255,206,96,.45) 35%,rgba(255,180,60,0) 70%);opacity:0`);
+  A(gl,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)',offset:.35},{opacity:0,transform:'scale(1.5)'}],{duration:520,delay:TP-160,easing:'ease-out',fill:'both'});
+  /* ===== las letras: salen disparadas del centro, se detienen en gris y rebobinan ===== */
+  let end=0;
+  cs.forEach((el,i)=>{const q=pos(el),dx=q[0],dy=q[1];
+    const dl=TF+Math.round((n-1-i)*st),T=dl+d,a=R(0,Math.PI*2),dist=R(2.4,3.8),ox=Math.cos(a)*dist,oy=Math.sin(a)*dist*.75,cv=R(.35,.6)*(Math.random()<.5?-1:1),r0=R(140,260)*(Math.random()<.5?-1:1);
     /* los ecos van hacia donde venía la letra (en sus propias medidas, porque va volteada y girada) */
     const echo=(x,y,r,s,o)=>{if(o<=0)return '0 0 5px rgba(143,246,255,.9),0 0 14px rgba(67,214,239,.55)';const t=-r*RD,lx=(x*Math.cos(t)-y*Math.sin(t))*s,ly=x*Math.sin(t)+y*Math.cos(t),k=.32;
       return `${fx(lx*k)}em ${fx(ly*k)}em 0 rgba(143,246,255,${o}),${fx(lx*k*2)}em ${fx(ly*k*2)}em 0 rgba(143,246,255,${fx(o/2)}),0 0 5px rgba(143,246,255,.9)`};
-    const O=[0,.85,1,1,1],E=[.5,.45,.25,0,0],B=[1.9,1.6,1.4,2.3,1],OF=[0,.38,.68,.82,1];
-    const kf=P.map(([x,y,r,s,sc],j)=>({opacity:O[j],transform:`translate(${fx(x)}em,${fx(y)}em) rotate(${fx(r)}deg) scaleX(${s}) scale(${sc})`,textShadow:echo(x,y,r,s,E[j]),filter:`brightness(${B[j]})`,offset:OF[j],
-      easing:j<2?'cubic-bezier(.55,0,.85,.45)':j===2?'cubic-bezier(.4,0,.6,1)':'ease-out'}));
-    try{el.animate(kf,{duration:d,delay:dl,fill:'backwards'})}catch(e){}if(snd)setTimeout(snd,dl+d*.82);end=Math.max(end,dl+d)});
-  cs.forEach((el,i)=>{try{el.animate([{filter:'brightness(1)'},{filter:'brightness(2.4)',textShadow:'0 0 8px #fff,0 0 22px rgba(143,246,255,1)',offset:.35},{filter:'brightness(1)'}],{duration:340,delay:end+60+i*45})}catch(e){}});
-  return end+60+n*45+340}
+    const at=t=>fx(t/T),bx=(dx-ox)*.55,by=(dy-oy)*.55;
+    const kf=[{offset:0,opacity:0,transform:tf(dx,dy,0,1,.2),textShadow:echo(0,0,0,1,0),filter:GR(0,3)},
+      {offset:at(TI),opacity:0,transform:tf(dx,dy,0,1,.2),textShadow:echo(0,0,0,1,0),filter:GR(0,3),easing:'cubic-bezier(.12,.75,.3,1)'},
+      /* sale disparada y se voltea en el aire */
+      {offset:at(TI+BD),opacity:1,transform:tf(ox,oy,r0,-1,1.25),textShadow:echo(bx,by,r0,-1,.55),filter:GR(0,1.9)},
+      /* el tiempo se detiene: gris y quieta */
+      {offset:at(TI+BD+80),opacity:1,transform:tf(ox,oy,r0,-1,1.25),textShadow:echo(bx*.5,by*.5,r0,-1,.3),filter:GR(1,.78)},
+      {offset:at(dl),opacity:1,transform:tf(ox,oy,r0,-1,1.25),textShadow:echo(bx*.5,by*.5,r0,-1,.3),filter:GR(1,.78),easing:'ease-out'},
+      /* rebobina */
+      {offset:at(dl+d*.1),opacity:1,transform:tf(ox*1.05,oy*1.05,r0*1.04,-1,1.22),textShadow:echo(ox,oy,r0,-1,.5),filter:GR(0,2.1),easing:'cubic-bezier(.55,0,.85,.45)'},
+      {offset:at(dl+d*.38),opacity:1,transform:tf(ox*.5-oy*cv,oy*.5+ox*cv,r0*.45,-1,1.12),textShadow:echo(ox*.5-oy*cv,oy*.5+ox*cv,r0*.45,-1,.45),filter:GR(0,1.6),easing:'cubic-bezier(.4,0,.6,1)'},
+      {offset:at(dl+d*.68),opacity:1,transform:tf(ox*.1,oy*.1,r0*.08,-1,1.06),textShadow:echo(ox*.1,oy*.1,r0*.08,-1,.25),filter:GR(0,1.4),easing:'ease-out'},
+      {offset:at(dl+d*.82),opacity:1,transform:tf(0,0,0,1,1.18),textShadow:echo(0,0,0,1,0),filter:GR(0,2.3)},
+      {offset:1,opacity:1,transform:tf(0,0,0,1,1),textShadow:echo(0,0,0,1,0),filter:GR(0,1)}];
+    el.style.position='relative';el.style.zIndex='2';
+    A(el,kf,{duration:T,fill:'backwards'});if(snd)W(dl+d*.82,snd);end=Math.max(end,T)});
+  cs.forEach((el,i)=>A(el,[{filter:'brightness(1)'},{filter:'brightness(2.4)',textShadow:'0 0 8px #fff,0 0 22px rgba(143,246,255,1)',offset:.35},{filter:'brightness(1)'}],{duration:340,delay:end+60+Math.round(i*sh)}));
+  const fin=()=>{ov.remove();cs.forEach((el,i)=>{el.style.position=ps[i][0];el.style.zIndex=ps[i][1]});if(box.__atm===me)box.__atm=null};
+  const me={a:AN,t:TM,r:fin};box.__atm=me;W(TEND+200,fin);
+  return end+60+Math.round(n*sh)+340}
 function wrIn(box,w,snd){const a=WRIN[w];if(!a||!box||wrLite())return 0;if(a.f){let r=0;try{r=a.f(box,snd)||0}catch(e){}box.setAttribute('data-win',w);return r}let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
   const st=Math.min(a.s,n>1?1500/(n-1):a.s);let ord=cs.map((_,i)=>i);
   if(a.o==='rnd')for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t}else if(a.o==='rev')ord=ord.reverse();else if(a.o==='pair')ord=ord.map(i=>i>>1);
