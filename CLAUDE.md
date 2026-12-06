@@ -432,6 +432,7 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   acostado con `.rot` si el celular está derecho); con `vitsolo=1` la tele no abre sala ni se conecta (`j_core.js`) ni guarda llave,
   y al cerrar avisa `{vit:'close'}` al celular. Ojo: la tele y el celular comparten `localStorage`; la llave de la tele ahora va en
   `bt-hkey` (antes las dos usaban `bt-key` y se pisaban; `NHKEY` en `nethost.js` la pasa sola).
+  Videos de las vitrinas: `papu.mp4`, `capri.mp4` y `lava.mp4` (`grabar.py capri`/`lava`, comprimidos con crf 28).
   **Propuestas** (muestras que no van en el juego): un archivo `fuente/rediseno/vitrina/prop_<set>.js` que agrega su set a
   `VIT.SETS` con pasos propios (`{tag:'A'|'B',cat,n,d,fn(st,api)}`; `api` presta escenas, el tablerito, la tarjeta del MVP…) y usa
   los ayudantes de efectos `__j.fxk` (j_fx.js) y `__j.fxp.capri.h`; se graban con `grabar.py <set> <archivo.js>`.
@@ -771,6 +772,7 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   sin errores ni nada que se salga. Arreglos: el nombre del título en las casillas del pase se encimaba en celulares chicos
   (ahora la casilla dice «🏷️ Título» y abajo la lista «Títulos del pase»), la caja de regalo ya no sale a media ronda
   (`gbBusy`), la llave de la tele y la del celular ya no se pisan (`bt-hkey`) y el rescate ya no cobra misiones solas (arriba).
+  Después de todo, la ronda completa (106 pruebas, con `tregalo`) salió **toda bien**; `tresc` (servidor) también.
 
 ## PLAN NUEVO (dic 2026) — orden anterior (ya casi todo hecho)
 Orden general del dueño: **primero todo lo técnico** (errores, mecánicas, sistemas), **después los diseños**
