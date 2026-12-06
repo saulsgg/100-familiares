@@ -1,0 +1,16 @@
+LOGO DE LA APP: texto para pedirlo en Gemini (dic 2026), por si ninguna de las muestras le gusta
+==========================================================================================
+Con la imagen que salga se calca a vector y se pasa a los iconos del juego (icons/icon-192.png, icon-512.png e
+icon-maskable.png). Adjuntar fuente/conductor/referencia_estilo.png si quieres que salgan los animalitos.
+
+Diseña el icono de una app de un juego familiar de concursos llamado «100 Familiares Dijeron» (como un programa de
+preguntas de la tele, donde se adivina lo que contestó la gente).
+Estilo: caricatura alegre y sencilla, para el icono de un celular: formas grandes y redondeadas, contorno grueso y
+parejo, colores planos con una sombra suave como máximo, nada de detalles finos ni texto chiquito.
+Colores: fondo morado oscuro (#1a0b24) con luces rosa mexicano (#ff2d8a) y turquesa (#1fd1c1); el número «100» en
+amarillo cempasúchil (#ffb627) con contorno oscuro.
+Que el «100» sea lo que más se vea y que se entienda aunque el icono se vea muy chiquito.
+Cuadrado, con el dibujo centrado y con espacio alrededor (que no toque las orillas), sin marco y sin más letras.
+Que no se parezca al logo de ningún programa ni marca que ya exista.
+(Si quieres animalitos: «Usa la imagen adjunta solo como referencia de estilo: agrega uno o dos animalitos como esos
+asomándose detrás del 100».)

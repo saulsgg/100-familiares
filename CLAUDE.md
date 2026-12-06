@@ -348,11 +348,19 @@ prendida de entrada; la voz se queda apagada porque no le gustó).
 ✅ **v87 (dic 2026, lo pidió el dueño)**: el podio de la temporada sale de la clasificatoria y quien juega desde la pantalla
 lleva rango (ver «Clasificatoria» abajo). **Por ahora sin voz ni sonidos de público** (lo decidió el dueño).
 ✅ **v88 (dic 2026, lo pidió el dueño)**: el vestidor ya no brinca al cambiar de aura y cada cosa trae vista previa 👁
-(ver «Vestidor 2» abajo). 📨 **Esperando al dueño**: la demo de la entrada nueva de las letras «Atemporal» (empiezan
-congeladas en gris y se descongelan al rebobinar; `fuente/rediseno/atm_letras/`: `wrAtmIn2` en `atm_letras.js` y el video
-`atm_letras.mp4`). Con su visto bueno: reemplazar `wrAtmIn` en `logros.js` por esa versión (y revisar `tcre`/`tatm`).
-📨 **Esperando al dueño**: el **logo nuevo de la app** (le pareció feo el de ahora; muestra con 3 opciones A «La burbuja»,
-B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html`, captura en `fuente/rediseno/logo/opciones.png`;
+(ver «Vestidor 2» abajo). 📨 **Esperando al dueño**: la entrada nueva de las letras «Atemporal». La 1.ª demo (congeladas en gris, `wrAtmIn2` en
+`fuente/rediseno/atm_letras/atm_letras.js`) **no le gustó**: pidió el mismo rebobinado pero algo más llamativo y trabajado.
+Demo 2 (`atm_letras2.js`, `wrAtmFx(box,snd,'A'|'B')`, video `atm_letras2.mp4`): A «El reloj que estalla» (reloj de bolsillo
+que se adelanta y estalla en letras, cristales y engranes; se congela en gris y todo se rebobina, el reloj se rearma) y
+B «La grieta del tiempo» (grieta de luz con carátula que gira; las letras salen disparadas, se congela y se rebobina
+mientras se cierra). Las dos ponen una capa `.atx` dentro de la caja de las letras (para el juego: que la caja de la tele
+y del celular deje que se salga, y quitar la capa al terminar). Con su visto bueno: `WRIN.creador` en `logros.js` con la
+que escoja (revisar `tcre`/`tatm`).
+📨 **Esperando al dueño**: el **logo nuevo de la app** (le pareció feo el de ahora; 1.ª muestra A «La burbuja»,
+B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html` y `logo/opciones.png`: **no le gustaron**;
+2.ª muestra con los animalitos: D «La familia del tablero», E «La placa del ajolote», F «El botón y sus fans» en
+`fuente/rediseno/logo/logo2.js` (`logo2(k)`, se arma con `AVM`) y `logo/opciones2.png`; si tampoco, el texto para Gemini en
+`logo/prompt_gemini.txt`;
 al escoger, cambiar `icons/icon-192.png`, `icon-512.png` e `icon-maskable.png` —la maskable con el dibujo dentro del 80 %
 del centro— y quizá el logo de letras de `index.html`/`#spl`), la **imagen del conductor** (los textos para Gemini y una
 imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **logros de pareja y de clasificatoria** quiere
