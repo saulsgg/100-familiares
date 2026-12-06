@@ -58,7 +58,7 @@ const SHOP=[
   {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja de kaiju',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: ¡llegó el kaiju!',ns:1,tp:1},
   /* letras de tus respuestas en la pantalla */
   /* set «Caprini» (regalo, dic 2026; DEMO en rojo): puro efecto de una IA rebelde que controla los campos electromagnéticos
-     (rayos rojos, pulso EMP, interferencia), sin personaje. */
+     (rayos rojos, «reinicio» de la pantalla, interferencia), sin personaje. */
   {id:'ce_capri',k:'ce',r:5,n:'Entrada: «Apagón»',ns:1,set:'capri'},{id:'au_capri',k:'au',r:5,n:'Aura «Campo magnético»',ns:1,set:'capri'},
   {id:'capri',k:'wr',r:4,n:'Letras hackeadas',ns:1,set:'capri'},
   {id:'bu_capri',k:'bu',r:4,n:'Burbuja «Interferencia»',ns:1,set:'capri'},{id:'ti_capri',k:'ti',r:4,n:'IA Rebelde',ns:1,set:'capri',c:' tit-capri'},
@@ -102,7 +102,7 @@ const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
   {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta, todo se pone verde, las fichas robadas proyectan sus fotogramas en línea recta hasta tu marcador y luego los siguen; al llegar, el tiempo regresa de golpe'},
-  {id:'capri_mv',m:'mv',fx:'capri',r:5,e:'🔴',n:'Pulso EMP',d:'Tu tarjeta junta un campo rojo, suelta rayos a toda la pantalla y revienta un pulso que la apaga un instante; luego todo reinicia y tú te quedas brillando'}];
+  {id:'capri_mv',m:'mv',fx:'capri',r:5,e:'🔄',n:'Reinicio',d:'La pantalla se apaga como tele vieja, una terminal roja «reinicia el sistema» y te encuentra como MVP; al prender, una mira se cierra sobre tu tarjeta y te quedas brillando en rojo'}];
 const PWMM={},PWRM={};PWM.forEach(x=>PWMM[x.k]=x);PWR.forEach(x=>PWRM[x.id]=x);
 /* lo que trae puesto, revisado (solo poderes que existen y en su casilla) */
 function pwClean(e){const o={};if(e&&typeof e==='object')PWM.forEach(m=>{const v=e[m.k];if(typeof v==='string'&&PWRM[v]&&PWRM[v].m===m.k)o[m.k]=v});return o}

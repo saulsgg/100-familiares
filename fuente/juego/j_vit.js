@@ -30,7 +30,7 @@ const VIT=(()=>{
         {k:'bu',id:'bu_capri',d:'Tus mensajes con interferencia roja',msg:['Ya hackeé el tablero','No me pueden apagar']},
         {k:'fo',id:'fo_capri',d:'Tu animalito en medio de una tormenta eléctrica'},
         {k:'hz',id:'capri',d:'Un corcel magnético que suelta rayos en la carrera'},
-        {k:'pw',id:'capri_mv',d:'MVP: tu tarjeta junta un campo rojo, suelta rayos y revienta un pulso EMP',slow:.5}]},
+        {k:'pw',id:'capri_mv',d:'MVP: la pantalla se apaga, la IA «reinicia el sistema» y te encuentra como MVP',slow:.5}]},
     /* el set del 1.er lugar de noviembre 2026 (se puede regalar: giftSets en tienda.js) */
     lava:{n:'Kaiju volcán',e:'🌋',c:'#ff6b1a',c2:'#ffd23f',bg:'#120605',bg2:'#3a120a',
       steps:[

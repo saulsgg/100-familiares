@@ -445,7 +445,8 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   **Propuestas** (muestras que no van en el juego): un archivo `fuente/rediseno/vitrina/prop_<set>.js` que agrega su set a
   `VIT.SETS` con pasos propios (`{tag:'A'|'B',cat,n,d,fn(st,api)}`; `api` presta escenas, el tablerito, la tarjeta del MVP…) y usa
   los ayudantes de efectos `__j.fxk` (j_fx.js) y `__j.fxp.capri.h`; se graban con `grabar.py <set> <archivo.js>`.
-  - 📨 **Caprini, poderes nuevos** (`prop_capri.js` → `capri_p.mp4`, esperando que escoja; hoy solo tiene «Pulso EMP» de MVP):
+  - ✅ **Caprini, poderes nuevos** (`prop_capri.js` → `capri_p.mp4`): escogió «Reinicio» («el reinicio es god») y pidió que
+    **reemplace al «Pulso EMP» como su poder de MVP**; con eso Caprini quedó completo (no quiere más poderes). Las demás ideas fueron:
     Robo grande A «Hackeo» / B «Imán» · Ganar sin que les roben A «Cortafuegos» / B «Bloqueo total» · Remontada A «Reinicio» /
     B «Sobrecarga» · Tablero perfecto A «Control total» / B «Escaneo». Lo que escoja se afina y pasa a `FXP.capri` (+ `PWR`).
   - 📨 **Atemporal, mini rework** (`prop_atm.js` → `atm_p.mp4`, esperando que escoja A, B o «se queda la de ahora» por pieza):
@@ -468,7 +469,12 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
 - 📨 **Set «Caprini»** (regalo, dic 2026; DEMO en **rojo**, sin personaje: una IA rebelde de campos electromagnéticos; ids `*_capri`,
   `set:'capri'`): aura `AU.capri` «Campo magnético», letras `capri` (`wrCapIn`), título «IA Rebelde» (`.tit-capri`), burbuja
   «Interferencia» (`.bu-capri`), fondo «Tormenta eléctrica» (`FOND.fo_capri`), caballo «Corcel magnético» (`HSKIN.capri`, rayos
-  `HCPZ`), entrada «Apagón» (`FXP.capri.ent`, `CARD.capri`) y poder `capri_mv` «Pulso EMP» (`FXP.capri.mv`, mini demo en `pdPlay`).
+  `HCPZ`), entrada «Apagón» (`FXP.capri.ent`, `CARD.capri`) y poder `capri_mv` **«Reinicio»** (dic 2026, antes «Pulso EMP», mismo id;
+  `FXP.capri.mv`, ~5.3 s según lo largo del nombre, cabe en `PWMAX`): su tarjeta falla y sale «> MVP DETECTADO», la pantalla se apaga como
+  tele vieja (dos mitades negras hasta una raya y un puntito), una terminal roja escribe «> REINICIANDO SISTEMA» con su barra y
+  porcentaje, «> ANALIZANDO PARTIDA…» y «> MVP: NOMBRE ✔», prende desde una raya con destello, interferencia y la imagen que brinca
+  (`#shw` en el final, `.vt-cam` en la vitrina), una mira roja se cierra sobre su tarjeta, onda y «¡SISTEMA REINICIADO!», y se queda
+  brillando con chispazos; en ligero solo calor, un parpadeo negro y el brillo. Mini demo en `pdPlay` (`vest2.js`) igual en chiquito.
   **Efecto especial del fondo** (solo Caprini por ahora; se prende o apaga en el vestidor, categoría Fondo, caja `#fgbox` de
   `vest2.js`; se guarda en `PF.eq.fg`): con él, el animalito usa `fo_caprig` (`foFx()` en `logros.js`) y `avGlitch()` en `tienda.js`
   lo teletransporta con los rayos (se carga, un rayo lo deshace en 6 franjas, unos instantes no está y otro rayo lo arma), al compás

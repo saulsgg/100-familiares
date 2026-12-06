@@ -496,64 +496,89 @@ FXP.capri=(()=>{
     /* el primer parpadeo de las luces también trae su interferencia */
     noise(F,6,ms*.02,ms*.12,reg)}
 
-  /* ===== PODER «MVP»: «Pulso EMP» — su tarjeta junta un campo rojo (líneas de fuerza que giran y se cierran, chispas que se le
-     pegan, rayitos que le brotan), suelta rayos con ramitas hacia las orillas de la pantalla y revienta el pulso: destello, la
-     pantalla se deforma con la onda, se APAGA y vuelve a prender como tele vieja (una raya en medio que se abre), con cortes de
-     interferencia; su tarjeta se queda brillando en rojo con chispazos en el borde. */
+  /* ===== PODER «MVP»: «Reinicio» (dic 2026, lo escogió el dueño de las propuestas: «el reinicio es god»; antes era «Pulso EMP»,
+     mismo id capri_mv para que nadie pierda nada). La IA rebelde «reinicia» la pantalla para coronar al MVP:
+     1) su tarjeta falla (cortes rojos y blancos que se corren de lado, interferencia) y sale «> MVP DETECTADO».
+     2) la pantalla se APAGA como tele vieja: se cierra de arriba y de abajo hasta una raya de luz, la raya se encoge a un
+        puntito que brilla y se apaga.
+     3) en lo negro, una terminal roja escribe «> REINICIANDO SISTEMA», se llena la barra (con su porcentaje), «> BUSCANDO AL
+        MEJOR JUGADOR…» y «> MVP: <su nombre> ✔».
+     4) la pantalla PRENDE: una raya de luz en medio que se abre, destello, interferencia y la pantalla brinca como tele vieja.
+     5) una mira roja se cierra sobre su tarjeta, revienta una onda y la tarjeta se queda brillando en rojo con chispazos en el
+        borde y «¡SISTEMA REINICIADO!». En modo ligero: su tarjeta se calienta, la pantalla parpadea y se queda brillando. */
   function mv(o){return new Promise(res=>{const lite=!!o.lite,pl=o.el,av=pl&&(pl.querySelector('.sh-av')||pl);if(!av){res();return}
-    const W=innerWidth,H=innerHeight,tgt=()=>{const r=fxRect(av);return[r.left+r.width/2,r.top+r.height/2,r.width]},T0=tgt(),shk=[$('#shw')].filter(Boolean);
-    const F=fxLay('pw-capri fx-top'),END=lite?1700:5000;setTimeout(()=>{fxDone(F);res()},END);
-    const glow=()=>{av.classList.add('fx-mvr')},heat=ms=>kA(av,[{filter:'none'},{filter:'brightness(1.4) sepia(.7) saturate(3) hue-rotate(-38deg)',offset:.7},{filter:'brightness(2.2) sepia(.9) saturate(4) hue-rotate(-38deg)'}],{duration:ms,fill:'none'});
-    if(lite){heat(700);setTimeout(()=>{if(!F.isConnected)return;glow();const r=T0[2]*1.6,f=kP(F,`left:${T0[0]-r}px;top:${T0[1]-r}px;width:${r*2}px;height:${r*2}px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,238,.9),rgba(255,40,60,.55) 40%,rgba(255,0,30,0) 70%)`);
-      kA(f,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(1.25)'}],{duration:900})},650);return}
-    const E=kFx(F),t0=kNow(),vg=kP(F,`width:${W}px;height:${H}px;background:radial-gradient(circle at ${T0[0]|0}px ${T0[1]|0}px,rgba(20,0,4,0) ${T0[2]*.75|0}px,rgba(20,0,4,.55) ${T0[2]*1.6|0}px,rgba(10,0,2,.78) ${W*.55|0}px)`);F.insertBefore(vg,F.firstChild);
-    kA(vg,[{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.36},{opacity:.4,offset:.46},{opacity:0}],{duration:END});
-    const Tm=(ms,f)=>setTimeout(()=>{if(F.isConnected)try{f()}catch(e){}},ms),CH=1600;
-    /* la onda que deforma la pantalla en el golpe (mapa de desplazamiento; sale solo un instante) */
-    let wf=null;try{wf=fxFilt('fxCapW','<svg><filter x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".012 .06" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>')}catch(e){}
-    /* 1) se carga: líneas de fuerza (elipses que giran y se cierran sobre ella), chispas rojas que se le pegan y rayitos que le brotan */
-    heat(CH);
-    E.d((x,t,dt)=>{const u=(t-t0)/CH;if(u>=1.08)return false;const q=tgt(),uu=Math.min(1,u),gi=kSpr('rglow');
-      x.globalCompositeOperation='lighter';
-      const rr=q[2]*(.55+1*uu*uu)*(1+.06*Math.sin(t*.06));x.globalAlpha=.35+.55*uu;x.drawImage(gi,q[0]-rr,q[1]-rr,rr*2,rr*2);
-      for(let i=0;i<5;i++){const ang=t*.0024*(i%2?-1:1)+i*Math.PI/5,sc=1-.55*uu,ax=q[2]*(2.8-.32*i)*sc+q[2]*.6,ay=ax*.3;
-        x.save();x.translate(q[0],q[1]);x.rotate(ang);x.lineWidth=2+uu*1.8;x.strokeStyle=`rgba(255,${50+i*22},${70+i*16},${(.25+.55*uu).toFixed(3)})`;x.setLineDash([22,12,5,12]);x.lineDashOffset=-t*.14*(i%2?-1:1);
-        x.beginPath();x.ellipse(0,0,ax,ay,0,0,Math.PI*2);x.stroke();x.restore()}
-      x.setLineDash([]);x.globalAlpha=1;
-      for(let n=Math.floor(dt*(50+260*uu*uu)+Math.random());n>0;n--){const a=kR(0,Math.PI*2),r2=q[2]*kR(1.3,3.4),x0=q[0]+Math.cos(a)*r2,y0=q[1]+Math.sin(a)*r2;
-        E.p({x0,y0,x:x0,y:y0,hm:()=>{const z=tgt();return[z[0],z[1]]},sw:kR(-.5,.5)*r2,life:kR(380,680),s:kR(2,4.5),a:1,fi:.2,fo:.3,tr:.04,col:'#ff6a78',spr:'rspark'})}
-      if(u>.45&&Math.random()<.2+.5*uu){const a=kR(0,6.28),d=q[2]*kR(.7,1.3),P=zig(q[0],q[1],q[0]+Math.cos(a)*d,q[1]+Math.sin(a)*d,.45,3);bolt(x,P,1.4,.9);branch(P,1,d*.5).forEach(B=>bolt(x,B,.9,.7))}
-      return true});
-    /* 2) suelta rayos con ramitas a las orillas de la pantalla (y chispas donde pegan) */
-    Tm(CH-280,()=>{const tb=kNow();let bt=-1e9,B=[];E.d((x,t)=>{const u=(t-tb)/700;if(u>=1)return false;const q=tgt();
-      if(t-bt>55){bt=t;B=[];for(let i=0;i<8;i++){const a=i/8*6.28+kR(-.3,.3)+t*.0005,L=Math.hypot(W,H),ex=q[0]+Math.cos(a)*L,ey=q[1]+Math.sin(a)*L,P=zig(q[0],q[1],ex,ey,.3,6);B.push([P,2.8]);branch(P,2,H*.18).forEach(b=>B.push([b,1.3]))}}
-      B.forEach(P=>bolt(x,P[0],P[1],1-u*.5));return true});kQuake(shk,7,700)});
-    /* 3) el PULSO EMP */
-    const TP=CH+420;
-    Tm(TP,()=>{glow();
-      const fl=kP(F,'width:100%;height:100%;background:radial-gradient(circle at '+(T0[0]|0)+'px '+(T0[1]|0)+'px,rgba(255,246,247,.98),rgba(255,40,60,.75) 40%,rgba(120,0,15,.65))');kA(fl,[{opacity:0},{opacity:1,offset:.25},{opacity:0}],{duration:280});
-      wave(F,T0[0],T0[1],Math.max(W,H)*2.4,0,900);ring(F,T0[0],T0[1],'#ff2a3a',0,950,0,0,5);ring(F,T0[0],T0[1],'#ffb3ba',90,850);
-      /* la pantalla se deforma con la onda */
-      if(wf){const dm=wf.querySelector('feDisplacementMap');shk.forEach(g=>g.style.filter='url(#fxCapW)');const d0=kNow();
-        E.d((x,t)=>{const u=(t-d0)/520;if(u>=1){dm.setAttribute('scale','0');shk.forEach(g=>{if(g.style.filter==='url("#fxCapW")'||g.style.filter==='url(#fxCapW)')g.style.filter=''});return false}dm.setAttribute('scale',(60*Math.sin(Math.PI*u)*(1-u*.4)).toFixed(1));return true})}
-      /* se apaga y prende como tele vieja: negro, una raya de luz en medio que se abre de arriba a abajo */
-      const bk=kP(F,'width:100%;height:100%;background:#050001');kA(bk,[{opacity:0},{opacity:0,offset:.3},{opacity:1,offset:.34},{opacity:1}],{duration:560,fill:'forwards'});
-      const half=(top)=>{const e=kP(F,`left:0;${top?'top':'bottom'}:0;width:100%;height:50.5%;background:#050001;transform-origin:50% ${top?'0':'100%'};opacity:0`);
-        kA(e,[{opacity:0,transform:'scaleY(1)'},{opacity:1,transform:'scaleY(1)',offset:.01},{opacity:1,transform:'scaleY(1)',offset:.2},{opacity:1,transform:'scaleY(.03)',offset:.75},{opacity:0,transform:'scaleY(0)'}],{duration:620,delay:560,easing:'cubic-bezier(.6,0,.3,1)',fill:'both'})};
-      Tm(560,()=>{bk.remove()});half(1);half(0);
-      const ln=kP(F,`left:0;top:${H/2-2}px;width:100%;height:4px;background:#fff0f2;box-shadow:0 0 18px #ff2a3a,0 0 40px #ff2a3a;opacity:0`);
-      kA(ln,[{opacity:0,transform:'scaleX(0)'},{opacity:1,transform:'scaleX(.05)',offset:.1},{opacity:1,transform:'scaleX(1)',offset:.35},{opacity:1,transform:'scaleX(1) scaleY(3)',offset:.55},{opacity:0,transform:'scaleX(1) scaleY(30)'}],{duration:700,delay:480,easing:'ease-out',fill:'both'});
-      const sl=kP(F,'width:100%;height:100%;background:repeating-linear-gradient(0deg,rgba(255,40,60,.18) 0 2px,rgba(0,0,0,0) 2px 6px);mix-blend-mode:screen');kA(sl,[{opacity:0},{opacity:0,offset:.4},{opacity:1,offset:.5},{opacity:.6,offset:.85},{opacity:0}],{duration:1600});
-      /* una barra de luz que baja una vez (la tele «reinicia») y los cortes en su tarjeta */
-      const rb=kP(F,`left:0;top:0;width:100%;height:${H*.09}px;background:linear-gradient(180deg,rgba(255,40,60,0),rgba(255,120,130,.28) 60%,rgba(255,236,238,.4) 92%,rgba(255,40,60,0));opacity:0`);
-      kA(rb,[{opacity:0,transform:'translateY(0)'},{opacity:1,transform:'translateY(0)',offset:.05},{opacity:1,transform:`translateY(${H}px)`,offset:.95},{opacity:0,transform:`translateY(${H}px)`}],{duration:900,delay:1150,easing:'linear',fill:'both'});
-      noise(F,16,560,1500);kQuake(shk,15,700,1.6);
-      Tm(1180,()=>{const r=fxRect(pl),M2=x=>Math.max(0,Math.min(.999,x));slices(F,pl,r,.02,.5,700,a=>a,M2,r.width*.12)});
-      shk.forEach(g=>kA(g,[{transform:'translateX(0)'},{transform:'translateX(-10px)',offset:.45},{transform:'translateX(8px)',offset:.6},{transform:'translateX(0)'}],{duration:520,delay:1180,fill:'none'}));
-      for(let n=0;n<110;n++){const a=kR(0,6.28),v=kR(250,950);E.p({x:T0[0],y:T0[1],vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:120,dr:1.6,life:kR(500,1300),s:kR(1.8,3.6),a:1,tr:.03,col:'#ff5a68',spr:'rspark'})}});
-    /* 4) su tarjeta se queda con chispazos rojos (con ramitas) en el borde */
-    Tm(TP+1200,()=>{const tb=kNow();let bt=-1e9,B=[];E.d((x,t,dt)=>{if(t-tb>END-TP-1400)return false;const r=fxRect(pl);
-      if(t-bt>75){bt=t;B=[];if(Math.random()<.75){const s=Math.random(),P=edge(r,s,s+kR(.05,.12),7);B.push([P,1.7]);branch(P,1,30).forEach(b=>B.push([b,1]))}}
+    const W=innerWidth,H=innerHeight,tgt=()=>{const r=fxRect(av);return[r.left+r.width/2,r.top+r.height/2,r.width]},T0=tgt();
+    const stg=[$('#shw')].filter(e=>e&&e.offsetWidth>0).concat(pl.closest?[pl.closest('.vt-cam')].filter(Boolean):[]);
+    const nm0=(o.p&&(o.p.n||o.p.name))||((pl.querySelector('b')||(pl.parentElement&&pl.parentElement.querySelector('.vt-nm'))||{}).textContent)||'';
+    const nm=String(nm0).trim().toUpperCase().slice(0,18);
+    /* los tiempos (el final depende de lo largo del nombre) */
+    const OFF=520,TX=OFF+620,B0=TX+600,BD=650,LT2='> ANALIZANDO PARTIDA…',T2=B0+BD+40,LM='> MVP: '+(nm||'ENCONTRADO')+' ✔',T3=T2+LT2.length*16+110,TON=T3+LM.length*24+320,AIM=TON+420;
+    const F=fxLay('pw-capri fx-top'),END=lite?1800:AIM+1550;setTimeout(()=>{fxDone(F);res()},END);
+    const Tm=(ms,f)=>setTimeout(()=>{if(F.isConnected)try{f()}catch(e){}},ms);
+    const glow=()=>{av.classList.add('fx-mvr')},rk=x=>`brightness(${x}) sepia(.8) saturate(3.5) hue-rotate(-38deg)`;
+    if(lite){kA(av,[{filter:'none'},{filter:rk(1.6),offset:.6},{filter:'none'}],{duration:900,fill:'none'});
+      const bk=kP(F,'width:100%;height:100%;background:#050001');kA(bk,[{opacity:0},{opacity:.85,offset:.3},{opacity:.85,offset:.6},{opacity:0}],{duration:700,delay:300,fill:'both'});Tm(900,glow);return}
+    const E=kFx(F),fs=Math.round(Math.max(16,Math.min(34,H*.042))),MONO='ui-monospace,Menlo,Consolas,"Courier New",monospace';
+    /* 1) su tarjeta falla y la IA lo detecta */
+    const r0=fxRect(pl);try{slices(F,pl,r0,0,.95,560,a=>a,x=>Math.max(0,Math.min(.999,x)),r0.width*.08)}catch(e){}
+    kA(av,[{filter:'none'},{filter:rk(1.5),offset:.3},{filter:'none',offset:.45},{filter:rk(1.8),offset:.7},{filter:'none'}],{duration:560,easing:'steps(1,end)',fill:'none'});
+    noise(F,8,0,500);
+    const tag=(x,y,txt,d,dur,big)=>{const e=kP(F,`left:${x}px;top:${y}px;transform:translate(-50%,-50%);padding:${big?'8px 18px':'5px 12px'};border-radius:8px;background:rgba(20,0,4,.88);border:2px solid #ff2a3a;color:#ffe6e9;font:800 ${big?fs*.8:fs*.62}px/1 ${MONO};letter-spacing:.08em;white-space:nowrap;box-shadow:0 0 16px #ff2a3a,inset 0 0 10px rgba(255,42,58,.35);opacity:0`,txt);
+      kA(e,[{opacity:0,transform:'translate(-50%,-50%) scale(.6)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.08},{opacity:.6,offset:.12},{opacity:1,offset:.16},{opacity:1,offset:.88},{opacity:0}],{duration:dur,delay:d,fill:'both'});return e};
+    tag(T0[0],Math.max(fs,r0.top-fs*1.1),'> MVP DETECTADO',60,600);
+    /* 2) se apaga como tele vieja: se cierra de arriba y de abajo hasta una raya; la raya se encoge a un puntito */
+    stg.forEach(g=>kA(g,[{filter:'none',transform:'none'},{filter:'brightness(2.2) contrast(1.4)',transform:'scaleY(.55)',offset:.6},{filter:'brightness(3)',transform:'scaleY(.2)'}],{duration:200,delay:OFF,fill:'none'}));
+    const half=(top,d,ms,open)=>{const e=kP(F,`left:0;${top?'top':'bottom'}:0;width:100%;height:50.5%;background:#050001;transform-origin:50% ${top?'0':'100%'}`);
+      kA(e,open?[{transform:'scaleY(1)'},{transform:'scaleY(0)'}]:[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:ms,delay:d,easing:open?'cubic-bezier(.6,0,.3,1)':'cubic-bezier(.7,0,.9,.6)',fill:'both'});return e};
+    const h1=half(1,OFF,190),h2=half(0,OFF,190);
+    const bk=kP(F,'width:100%;height:100%;background:#050001;opacity:0');kA(bk,[{opacity:0},{opacity:1}],{duration:10,delay:OFF+200,fill:'both'});
+    Tm(OFF+210,()=>{h1.remove();h2.remove()});
+    const ln=kP(F,`left:0;top:${H/2-2}px;width:100%;height:4px;background:#fff0f2;box-shadow:0 0 16px #ff2a3a,0 0 40px #ff2a3a;opacity:0`);
+    kA(ln,[{opacity:0,transform:'scaleX(1) scaleY(6)'},{opacity:1,transform:'scaleX(1) scaleY(1)',offset:.4},{opacity:1,transform:'scaleX(.004) scaleY(1)',offset:.85},{opacity:0,transform:'scaleX(.004) scaleY(1)'}],{duration:380,delay:OFF+80,easing:'cubic-bezier(.7,0,.3,1)',fill:'both'});
+    const dot=kP(F,`left:${W/2-9}px;top:${H/2-9}px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd0d5 35%,rgba(255,42,58,.8) 60%,rgba(255,42,58,0));box-shadow:0 0 24px #ff2a3a;opacity:0`);
+    kA(dot,[{opacity:0,transform:'scale(1)'},{opacity:1,transform:'scale(1.4)',offset:.15},{opacity:1,transform:'scale(1)',offset:.45},{opacity:0,transform:'scale(.2)'}],{duration:560,delay:OFF+400,easing:'ease-in',fill:'both'});
+    /* 3) en lo negro: rayitas de pantalla vieja y la terminal que reinicia */
+    const scl=kP(F,'width:100%;height:100%;background:repeating-linear-gradient(0deg,rgba(255,40,60,.07) 0 2px,rgba(0,0,0,0) 2px 5px),radial-gradient(ellipse at 50% 50%,rgba(255,40,60,.06),rgba(0,0,0,0) 70%);opacity:0');
+    kA(scl,[{opacity:0},{opacity:1}],{duration:200,delay:OFF+600,fill:'both'});
+    const tw=Math.min(W*.82,fs*24),tx=kP(F,`left:${W/2-tw/2}px;top:${H/2-fs*2.6}px;width:${tw}px;color:#ff5a68;font:800 ${fs}px/1.55 ${MONO};letter-spacing:.04em;text-shadow:0 0 10px rgba(255,42,58,.9);white-space:pre;opacity:0`);
+    kA(tx,[{opacity:0},{opacity:1}],{duration:60,delay:TX,fill:'both'});
+    const L1=document.createElement('div'),bar=document.createElement('div'),L2=document.createElement('div'),L3=document.createElement('div'),cur=document.createElement('span');
+    bar.style.cssText=`margin:${fs*.35}px 0 ${fs*.5}px;display:flex;align-items:center`;
+    bar.innerHTML=`<span style="flex:1;height:${fs*.7}px;border:2px solid #ff2a3a;border-radius:4px;position:relative;overflow:hidden;box-shadow:0 0 12px rgba(255,42,58,.6)"><b style="position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(90deg,#ff2a3a 0 ${fs*.55}px,#ff8a95 ${fs*.55}px ${fs*.62}px);box-shadow:0 0 14px #ff2a3a"></b></span><i style="width:${fs*3.2}px;text-align:right;font:800 ${fs*.8}px/1 ${MONO};color:#ffe6e9;font-style:normal">0%</i>`;
+    cur.textContent='█';cur.style.cssText='animation:none';L3.style.color='#ffe6e9';L3.style.textShadow='0 0 12px #ff2a3a,0 0 2px #fff';
+    tx.appendChild(L1);tx.appendChild(bar);tx.appendChild(L2);tx.appendChild(L3);
+    let cOn=1;const blink=setInterval(()=>{if(!F.isConnected){clearInterval(blink);return}cOn^=1;cur.style.opacity=cOn?'1':'0'},260);
+    const type=(el,txt,d,ms)=>{for(let i=0;i<=txt.length;i++)Tm(d+i*(ms||32),()=>{el.textContent=txt.slice(0,i);el.appendChild(cur)})};
+    type(L1,'> REINICIANDO SISTEMA',TX+20,24);
+    const bb=bar.querySelector('b'),bp=bar.querySelector('i');
+    kA(bb,[{width:'0%'},{width:'100%'}],{duration:BD,delay:B0,easing:'steps(11,end)',fill:'both'});
+    for(let k=0;k<=10;k++)Tm(B0+k*BD/10,()=>{bp.textContent=(k*10)+'%'});
+    type(L2,LT2,T2,16);
+    type(L3,LM,T3,24);
+    Tm(T3+LM.length*24,()=>{cur.remove();kA(L3,[{filter:'brightness(1)'},{filter:'brightness(2)'},{filter:'brightness(1)'}],{duration:260,iterations:2})});
+    /* 4) PRENDE: la raya de luz en medio que se abre de arriba a abajo, destello e interferencia, y la pantalla brinca */
+    Tm(TON,()=>{clearInterval(blink);tx.remove();scl.remove();bk.remove();
+      const t1=half(1,0,460,1),t2=half(0,0,460,1);Tm(480,()=>{t1.remove();t2.remove()});
+      const l2=kP(F,`left:0;top:${H/2-2}px;width:100%;height:4px;background:#fff0f2;box-shadow:0 0 18px #ff2a3a,0 0 46px #ff2a3a;opacity:0`);
+      kA(l2,[{opacity:0,transform:'scaleX(0)'},{opacity:1,transform:'scaleX(1)',offset:.3},{opacity:1,transform:'scaleX(1) scaleY(3)',offset:.55},{opacity:0,transform:'scaleX(1) scaleY(40)'}],{duration:620,easing:'ease-out',fill:'both'});
+      const fl=kP(F,'width:100%;height:100%;background:radial-gradient(circle at 50% 50%,rgba(255,246,247,.85),rgba(255,40,60,.45) 45%,rgba(120,0,15,.2))');kA(fl,[{opacity:0},{opacity:0,offset:.3},{opacity:1,offset:.45},{opacity:0}],{duration:620});
+      const sl=kP(F,'width:100%;height:100%;background:repeating-linear-gradient(0deg,rgba(255,40,60,.16) 0 2px,rgba(0,0,0,0) 2px 6px);mix-blend-mode:screen');kA(sl,[{opacity:0},{opacity:1,offset:.2},{opacity:.5,offset:.7},{opacity:0}],{duration:1300});
+      noise(F,18,80,900);
+      /* la imagen brinca como tele vieja (sube y baja de golpe, con doble imagen roja) */
+      stg.forEach(g=>kA(g,[{transform:'translateY(0)',filter:'none'},{transform:`translateY(${-H*.06}px)`,filter:'drop-shadow(-8px 0 0 rgba(255,42,58,.8)) drop-shadow(8px 0 0 rgba(31,209,193,.5))',offset:.2},{transform:`translateY(${H*.03}px)`,offset:.35},
+        {transform:'translateY(0)',filter:'drop-shadow(-4px 0 0 rgba(255,42,58,.6))',offset:.5},{transform:'translateX(-6px)',offset:.65},{transform:'translateX(4px)',offset:.8},{transform:'none',filter:'none'}],{duration:560,delay:200,easing:'steps(1,end)',fill:'none'}))});
+    /* 5) la mira se cierra sobre su tarjeta, revienta una onda y la tarjeta se queda brillando en rojo */
+    Tm(AIM,()=>{const q=tgt(),r=fxRect(pl),z=Math.max(14,Math.min(34,r.width*.14));
+      [[0,0],[1,0],[0,1],[1,1]].forEach(([x,y])=>{const e=kP(F,`left:${x?r.right-z:r.left}px;top:${y?r.bottom-z:r.top}px;width:${z}px;height:${z}px;border-${x?'right':'left'}:4px solid #ff2a3a;border-${y?'bottom':'top'}:4px solid #ff2a3a;filter:drop-shadow(0 0 6px #ff2a3a);opacity:0`);
+        const dx=(x?1:-1)*W*.22,dy=(y?1:-1)*H*.22;
+        kA(e,[{opacity:0,transform:`translate(${dx}px,${dy}px)`},{opacity:1,transform:`translate(${dx*.5}px,${dy*.5}px)`,offset:.15},{opacity:1,transform:'translate(0,0)',offset:.3},{opacity:1,transform:`translate(${x?6:-6}px,${y?6:-6}px)`,offset:.36},{opacity:1,transform:'translate(0,0)',offset:.42},{opacity:.9,offset:.85},{opacity:0}],{duration:1450,easing:'cubic-bezier(.3,.8,.3,1)',fill:'both'})});
+      Tm(450,()=>{glow();const q2=tgt();wave(F,q2[0],q2[1],Math.max(W,H)*1.8,0,900);ring(F,q2[0],q2[1],'#ff2a3a',0,850,0,0,4);ring(F,q2[0],q2[1],'#ffb3ba',100,760);
+        kA(av,[{filter:'brightness(2.6) saturate(0)'},{filter:rk(1.5),offset:.4},{filter:'none'}],{duration:700,fill:'none'});
+        for(let n=0;n<70;n++){const a=kR(0,6.28),v=kR(240,820);E.p({x:q2[0],y:q2[1],vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:140,dr:1.7,life:kR(450,1100),s:kR(1.6,3.4),a:1,tr:.03,col:'#ff5a68',spr:'rspark'})}
+        const r2=fxRect(pl);tag(q2[0],Math.max(fs,r2.top-fs*1.2),'¡SISTEMA REINICIADO!',120,END-AIM-620,1)})});
+    /* chispazos rojos (con ramitas) en el borde de su tarjeta hasta el final */
+    Tm(AIM+500,()=>{const tb=kNow();let bt=-1e9,B=[];E.d((x,t,dt)=>{if(t-tb>END-AIM-600)return false;const r=fxRect(pl);
+      if(t-bt>75){bt=t;B=[];if(Math.random()<.8){const s=Math.random(),P=edge(r,s,s+kR(.05,.12),7);B.push([P,1.7]);branch(P,1,30).forEach(b=>B.push([b,1]))}}
       B.forEach(P=>bolt(x,P[0],P[1],.95));for(let n=Math.floor(dt*20+Math.random()*.5);n>0;n--){const p=per(r,Math.random());E.p({x:p[0],y:p[1],vx:kR(-60,60),vy:kR(-90,10),g:200,life:kR(300,600),s:kR(1.4,2.4),a:1,spr:'rspark'})}return true})})})}
   return{ce:'ce_capri',entMs:2900,ent,mv,h:{zig,branch,line,bolt,per,edge,ring,wave,noise,slices}}})();
 Object.keys(FXP).forEach(k=>{const P=FXP[k];if(!P||!P.ent||!P.ce||!window.ENT||!ENT.X)return;const f=(F,el,ms,o,lite)=>P.ent(F,el,ms,o||{},lite);f.ms=P.entMs||3600;ENT.X[P.ce.replace(/^ce_/,'')]=f});
