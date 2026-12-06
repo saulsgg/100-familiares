@@ -362,8 +362,10 @@ B «La grieta del tiempo», video `atm_letras2.mp4`) escogió la A sin reloj. Vi
 📨 **Esperando al dueño**: el **logo nuevo de la app** (le pareció feo el de ahora; 1.ª muestra A «La burbuja»,
 B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html` y `logo/opciones.png`: **no le gustaron**;
 2.ª muestra con los animalitos: D «La familia del tablero», E «La placa del ajolote», F «El botón y sus fans» en
-`fuente/rediseno/logo/logo2.js` (`logo2(k)`, se arma con `AVM`) y `logo/opciones2.png`: **tampoco le gustaron** (dic 2026). Ya no hacer más rondas a
-ciegas: que diga qué quiere (colores, estilo, iconos que le gusten) o que lo haga en Gemini con
+`fuente/rediseno/logo/logo2.js` (`logo2(k)`, se arma con `AVM`) y `logo/opciones2.png`: **tampoco le gustaron** (dic 2026). Él pidió una 3.ª ronda: G «El letrero de neón», H «Papel
+picado», I «La carta de lotería» (el ajolote) y J «Las letras del juego» (el mismo logo de letras de la app) en
+`fuente/rediseno/logo/logo3.js` (`logo3(k)`, se arma con `AVM`) y `logo/opciones3.png`, esperando cuál escoge. Si tampoco:
+que diga qué quiere (colores, estilo, iconos que le gusten) o que lo haga en Gemini con
 `logo/prompt_gemini.txt` y se calca;
 al escoger, cambiar `icons/icon-192.png`, `icon-512.png` e `icon-maskable.png` —la maskable con el dibujo dentro del 80 %
 del centro— y quizá el logo de letras de `index.html`/`#spl`), la **imagen del conductor** (los textos para Gemini y una
