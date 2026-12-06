@@ -1817,6 +1817,10 @@ body.vit-on #toast,body.vit-on .toast,body.vit-on .unl,body.vit-on .lite-note{di
 .vit .vt-mvp .vt-big{width:260px;height:260px}
 .vit .vt-mvc .vt-nm{margin-top:16px;font-size:44px}
 .vit .vt-mvc small{margin-top:8px;font:700 20px Rubik,sans-serif;color:rgba(255,245,248,.7)}
+/* la fila de la vitrina es la base de los efectos que van dentro de ella (p. ej. el borde de lava de la entrada del kaiju) */
+.vit .j-pl li{position:relative}
+/* la vitrina que abre el celular ya trae su ✕ afuera (#gvit .gv-x) */
+.vitsolo .vt-x{display:none}
 
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
@@ -4444,7 +4448,7 @@ const SHOP=[
   /* pase de temporada (plan grande): títulos de los niveles 10, 20 y 30 */
   {id:'ti_pase1',k:'ti',r:2,n:'Pasajero Frecuente',ns:1,ps:10},{id:'ti_pase2',k:'ti',r:3,n:'Coleccionista de Estrellas',ns:1,ps:20},{id:'ti_pase3',k:'ti',r:4,n:'Leyenda del Pase',ns:1,ps:30},
   /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
-  {id:'au_kaiju',k:'au',r:5,n:'Aura de kaiju volcán',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras de kaiju (rayo)',ns:1,tp:1},
+  {id:'au_kaiju',k:'au',r:5,n:'Aura de kaiju volcán',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras de lava',ns:1,tp:1},
   {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja de kaiju',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: ¡llegó el kaiju!',ns:1,tp:1},
   /* letras de tus respuestas en la pantalla */
   /* set «Caprini» (regalo, dic 2026; DEMO en rojo): puro efecto de una IA rebelde que controla los campos electromagnéticos
@@ -4502,16 +4506,28 @@ function pwGot(p,key){if(typeof key!=='string'||key.slice(0,3)!=='pw:')return;co
 /* SETS DE REGALO (dic 2026, lo pidió el dueño: son regalo para 2 personas, sin misiones ni compra): el creador los regala por
    nombre desde su panel (le llega como «logro» set<id> por /cuenta/darlogros y regalos() en app.js le da todas las piezas).
    Piezas = lo de SHOP con set:<id> + sus poderes (PWR con fx:<id>) + lo de x. */
-const SETG={papu:{n:'Papupistan',e:'🟢',x:['wr:glitch']},capri:{n:'Caprini',e:'🔴',x:[]}};
+const SETG={papu:{n:'Papupistan',e:'🟢',x:['wr:glitch'],vit:'papu'},capri:{n:'Caprini',e:'🔴',x:[],vit:'capri'}};
 function setGItems(k){const S=SETG[k];if(!S)return[];return SHOP.filter(z=>z.set===k).map(z=>z.k+':'+z.id).concat(PWR.filter(z=>z.fx===k).map(z=>'pw:'+z.id),S.x)}
 function setGOf(key){for(const k in SETG)if(setGItems(k).includes(key))return k;return ''}
-function setGive(p,k){const got=[];p.own=p.own&&typeof p.own==='object'?p.own:{};setGItems(k).forEach(key=>{if(p.own[key])return;p.own[key]=1;got.push(key);try{pwGot(p,key)}catch(e){}});return got}
+/* todos los sets que el creador puede regalar (dic 2026, lista automática): los de regalo (SETG) y los de temporada, también
+   de edición limitada (TPSETS: el set completo del 1.er lugar; su id es «tp» + año y mes, p. ej. tp202611). vit = su vitrina
+   (j_vit.js en la tele). El set «Atemporal» no está: es del creador (PF.cre). */
+function giftSets(){const L=[];for(const k in SETG)L.push({k,n:SETG[k].n,e:SETG[k].e,vit:SETG[k].vit||'',items:setGItems(k)});
+  Object.keys(TPSETS).sort().forEach(m=>{const S=TPSETS[m];if(Array.isArray(S[1])&&S[1].length)L.push({k:'tp'+m.replace('-',''),n:S.n,e:S.e||'🏆',vit:S.vit||'',tp:m,items:S[1].slice()})});return L}
+function giftSet(k){return giftSets().find(x=>x.k===k)||null}
+function setGive(p,k){const S=giftSet(k),got=[];if(!S)return got;p.own=p.own&&typeof p.own==='object'?p.own:{};S.items.forEach(key=>{if(p.own[key])return;p.own[key]=1;got.push(key);try{pwGot(p,key)}catch(e){}});return got}
+/* nombre e icono de una pieza («au:au_papu», «pw:papu_st», «av:lava»…) para la caja de regalo y la vitrina */
+const GKIC={au:'💫',wr:'🔤',bu:'💬',ce:'🚪',ti:'🏷️',fo:'🖼️',hz:'🐎',av:'🐾',pw:'⚡',sk:'🎨',ac:'🎀'},GKCAT={au:'Aura',wr:'Letras',bu:'Burbuja',ce:'Entrada',ti:'Título',fo:'Fondo',hz:'Caballo',av:'Animalito',pw:'Poder',sk:'Piel',ac:'Accesorio'};
+function giftPiece(key){const i=String(key).indexOf(':'),k=String(key).slice(0,i),id=String(key).slice(i+1);let n=id;
+  try{if(k==='pw'){const x=PWRM[id];if(x)n=x.n}else if(k==='av'){const x=(typeof AVM!=='undefined'&&AVM[id])||(typeof AVSHOP!=='undefined'&&AVSHOP.find&&AVSHOP.find(z=>z.id===id));if(x&&x.n)n=x.n}
+    else if(k==='wr'&&typeof WRITES!=='undefined'&&WRITES.find(z=>z.id===id)&&!SHOPM[key])n=WRITES.find(z=>z.id===id).n;else if(SHOPM[key])n=String(SHOPM[key].n).replace(/^(Entrada|Aura|Burbuja|Fondo|Letras)(:\s*|\s+)(?!de\b)/,'').replace(/^«|»$/g,'')}catch(e){}
+  return{k,id,n,ic:GKIC[k]||'✨',cat:GKCAT[k]||''}}
 /* premios de temporada: un set por mes (tema kaiju: noviembre 2026 a enero 2027). Cada mes le toca el set que esté
    en TPSETS con esa fecha o la anterior más cercana (antes del primero, el primero). 1, 2 y 3 = lo que se lleva cada lugar.
    «fx» = su paquete de efectos (FXP en j_fxp.js); sus poderes («pw:…») van en la lista del lugar que los gana.
    Si a un mes se le agregan piezas después, a quien ya lo ganó se le dan solas (tpFix; los poderes se ponen solos si su
    casilla está vacía). */
-const TPSETS={'2026-11':{n:'Kaiju volcán',fx:'lava',1:['av:lava','au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju','pw:lava_st','pw:lava_mv','pw:lava_cl'],2:[],3:['bu:bu_kaiju']}};
+const TPSETS={'2026-11':{n:'Kaiju volcán',e:'🌋',vit:'lava',fx:'lava',1:['av:lava','au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju','pw:lava_st','pw:lava_mv','pw:lava_cl'],2:[],3:['bu:bu_kaiju']}};
 const TPM=Object.keys(TPSETS).sort();
 function tpSetOf(m){m=typeof m==='string'?m:'';let k=TPM[0];TPM.forEach(x=>{if(x<=m)k=x});return TPSETS[k]}
 const TPSET=TPSETS[TPM[TPM.length-1]];
@@ -5299,7 +5315,11 @@ function nhOpen(){const code=LSN.get('bt-code',null)||nhCode();NH.code=code;NH.o
 function nhUp(){if(NH.net)NH.net.pub(NHtp('up'),{t:'up',at:Date.now()},1,true);nhState()}
 /* el QR lleva a la app de botones (index), con el código y el servidor */
 /* clave secreta de la sala: solo viaja dentro del QR/enlace (nunca por el servidor); sirve para cifrar la foto de los ganadores */
-const NHKEY=(()=>{let k=LSN.get('bt-key',null);if(!/^[a-z0-9]{12,24}$/.test(k||'')){const a=new Uint8Array(12);crypto.getRandomValues(a);k=[...a].map(x=>(x%36).toString(36)).join('');LSN.set('bt-key',k)}return k})();
+/* la llave de la pantalla (va en el QR): desde dic 2026 en «bt-hkey». Antes iba en «bt-key», que el celular también usa (ahí
+   guarda {code,k} de la pantalla a la que se unió): si los dos se abrían en el mismo navegador, uno le borraba la llave al
+   otro. Se pasa la de antes si era de la pantalla; en la vitrina sola (vitsolo, la que abre el celular) no se guarda nada. */
+const NHKEY=(()=>{const ok=k=>typeof k==='string'&&/^[a-z0-9]{12,24}$/.test(k),solo=/[?&]vitsolo=1/.test(location.search);let k=LSN.get('bt-hkey',null);if(ok(k))return k;
+  k=LSN.get('bt-key',null);if(!ok(k)){const a=new Uint8Array(12);crypto.getRandomValues(a);k=[...a].map(x=>(x%36).toString(36)).join('')}if(!solo)LSN.set('bt-hkey',k);return k})();
 const nhURL=()=>location.origin+location.pathname.replace(/[^/]*$/,'')+'#j='+NH.code+'-'+NH.bi+'-'+NHKEY;
 const nhPlayers=()=>[...NH.P.values()];
 const nhCount=t=>nhPlayers().filter(p=>p.team===t).length;
@@ -5864,7 +5884,8 @@ NH.av=AV.slice();NH.foul=FOUL;
 wInit();ckBuild();ckReset();drawTeamAvs();scoreShow();[0,1].forEach(t=>{$('#ts'+t).dataset.v=G.sc[t];$('#ts'+t).textContent=G.sc[t]});drawBoard();qReset0();ctl('idle');stInit();
 try{document.fonts.load('40px "Lilita One"')}catch(e){}
 note('Escaneen el QR con los celulares para tener un botón cada quien, o jueguen con los botones de esta pantalla.');
-nhOpen();openLobby();
+/* la vitrina sola (vitsolo=1: la abre el celular para ver un set) no abre sala ni se conecta */
+if(!/[?&]vitsolo=1/.test(location.search)){nhOpen();openLobby()}
 window.__j={G,F,NH,BZ,CK,WH,CFG,get R(){return R},vm:()=>viewMsg()};
 
 /* ===================== DESEMPATE: MUERTE SÚBITA =====================
@@ -7133,22 +7154,27 @@ FXP.lava=(()=>{
     g.innerHTML=d.map(p=>`<path d="${p}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" class="o"/><path d="${p}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" class="i"/>`).join('');return g}
 
   /* ===== PODER «ROBO GRANDE»: las fichas robadas se incendian y se derriten; los puntos vuelan con fuego a su marcador ===== */
-  function st(o){return new Promise(res=>{const t=o.t===1?1:0,bd=$('#board'),sc=$('#ts'+t),tm=$('#tm'+t);
-    const tiles=R&&bd?R.rev.slice(0,R.n).map((v,i)=>v?tile(i):null).filter(e=>e&&e.offsetWidth>0):[];
+  function st(o){return new Promise(res=>{const t=o.t===1?1:0,bd=o.bd||$('#board'),sc=o.sc||$('#ts'+t),tm=o.sc?(o.sc.closest&&o.sc.closest('.vt-tm'))||o.sc:$('#tm'+t),gm=()=>o.gm||GM();
+    /* o.bd/o.sc/o.tiles/o.gm/o.vit/o.onBack: para la vitrina del set (j_vit.js), que trae su propio tablerito */
+    const tiles=o.tiles?o.tiles.slice(0,6):R&&bd?R.rev.slice(0,R.n).map((v,i)=>v?tile(i):null).filter(e=>e&&e.offsetWidth>0):[];
     if(o.lite||!bd){const F=fxLay('pw-lava'),v=kP(F,'width:100%;height:100%;background:radial-gradient(circle at 50% 55%,rgba(255,150,60,.35),rgba(255,70,10,.2) 55%,rgba(120,20,0,.05))');
-      kA(v,[{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1700});kSnd('lava:explosion',0,.8);fxHoldCinta(0,'fx-fire fx-lava');
+      kA(v,[{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1700});kSnd('lava:explosion',0,.8);if(!o.vit)fxHoldCinta(0,'fx-fire fx-lava');
       tiles.forEach(e=>kA(e,[{filter:'none'},{filter:'sepia(1) saturate(5) hue-rotate(-25deg) brightness(1.3)',offset:.25},{filter:'sepia(1) saturate(5) hue-rotate(-25deg) brightness(1.3)',offset:.6},{filter:'none'}],{duration:1700,fill:'none'}));
       setTimeout(()=>{fxDone(F);res()},1800);return}
     const F=fxLay('pw-lava'),E=kFx(F),END=4500,t0=kNow(),br=fxRect(bd),bc=[br.left+br.width/2,br.top+br.height/2],sid=(Date.now()%1e6).toString(36);
     kSnd('lava:explosion',0,1.1);kSnd('lava:aliento',300,.75);
-    E.flash(bc[0],bc[1],.95,700);setTimeout(()=>{if(F.isConnected)kQuake([F].concat(GM()),14,1050,1.7,.85,GM())},220);
+    E.flash(bc[0],bc[1],.95,700);setTimeout(()=>{if(F.isConnected)kQuake([F].concat(gm()),14,1050,1.7,.85,gm())},220);
     /* cada ficha: su filtro (derretir + al rojo + brillo) y sus grietas */
     const T=tiles.map((el,i)=>{const w=el.offsetWidth,h=el.offsetHeight,K=2.1,M=meltMap(w,h,K),f=meltFilt('fxm'+sid+i,w,h,M,K),ov=cracks(w,h);el.appendChild(ov);el.style.filter=`url(#fxm${sid}${i})`;el.style.zIndex='6';
       return{el,w,h,f,M,ov,dp:f.querySelector('feDisplacementMap'),ca:f.querySelector('[result=a]'),cb:f.querySelector('[result=b]'),co:f.querySelector('feComposite:not([result])'),P:[...ov.querySelectorAll('path')],dt:kR(0,140)}});
     const undo=fxUndo(()=>T.forEach(z=>{z.el.style.filter='';z.el.style.zIndex='';z.ov.remove();z.f.remove()}));
     /* los puntos: esperan a que la ficha ya esté ardiendo y vuelan con estela de fuego */
-    let chip=null,lp=null,landed=0;fxHoldFly(1350,el=>{chip=el;if(el)el.classList.add('fx-fire')});fxHoldCinta(3600,'fx-fire fx-lava');
+    let chip=null,lp=null,landed=0;if(!o.vit){fxHoldFly(1350,el=>{chip=el;if(el)el.classList.add('fx-fire')});fxHoldCinta(3600,'fx-fire fx-lava')}
+    const land=()=>{const r=fxRect(sc||tm),cx=r.left+r.width/2,cy=r.top+r.height/2;E.flash(cx,cy,.7,600);kSnd('lava:pisoton',0,.9);
+      for(let k=0;k<36;k++)spark(E,cx,cy,520);for(let k=0;k<14;k++)flame(E,cx+kR(-30,30),cy,1.6,1.3);if(tm)kA(tm,[{boxShadow:'0 0 0 0 rgba(255,120,30,0)'},{boxShadow:'0 0 0 6px rgba(255,170,60,.9),0 0 60px 20px rgba(255,100,20,.7)',offset:.2},{boxShadow:'0 0 0 0 rgba(255,120,30,0)'}],{duration:1100,fill:'none'});
+      kQuake(gm(),6,380)};
     E.d((x,tt,dt)=>{const a=tt-t0;if(a>END){undo();return false}
+      if(o.vit&&!landed&&a>1500){landed=1;land();try{o.onBack&&o.onBack()}catch(e){}}
       const heat=sm(kC(a/650,0,1))*(1-sm(kC((a-2500)/1100,0,1))),chr=.8*sm(kC((a-2300)/500,0,1))*(1-sm(kC((a-3200)/1000,0,1))),
         melt=ezio(kC((a-450)/1500,0,1))*(1-ezio(kC((a-2350)/1150,0,1))),crk=kC((a-100)/600,0,1),cool=kC((a-2400)/1200,0,1),gone=kC((a-3500)/600,0,1),
         fire=kC(a/250,0,1)*(1-kC((a-2300)/700,0,1));
@@ -7169,9 +7195,7 @@ FXP.lava=(()=>{
       if(chip){if(chip.isConnected){const r=fxRect(chip),cx=r.left+r.width/2,cy=r.top+r.height/2;if(lp&&dt>0){const vx=(cx-lp[0])/dt,vy=(cy-lp[1])/dt;
           for(let n=Math.floor(dt*120+Math.random());n>0;n--){const u=Math.random();E.p({x:cx-vx*dt*u+kR(-8,8),y:cy-vy*dt*u+kR(-8,8),vx:-vx*.08+kR(-30,30),vy:-vy*.08-kR(20,80),life:kR(300,600),s:kR(10,20),s1:3,a:.95,fl:1,spr:'flame'})}
           if(Math.random()<dt*20)spark(E,cx,cy,200)}lp=[cx,cy]}
-        else if(!landed){landed=1;const r=fxRect(sc||tm),cx=r.left+r.width/2,cy=r.top+r.height/2;E.flash(cx,cy,.7,600);kSnd('lava:pisoton',0,.9);
-          for(let k=0;k<36;k++)spark(E,cx,cy,520);for(let k=0;k<14;k++)flame(E,cx+kR(-30,30),cy,1.6,1.3);if(tm)kA(tm,[{boxShadow:'0 0 0 0 rgba(255,120,30,0)'},{boxShadow:'0 0 0 6px rgba(255,170,60,.9),0 0 60px 20px rgba(255,100,20,.7)',offset:.2},{boxShadow:'0 0 0 0 rgba(255,120,30,0)'}],{duration:1100,fill:'none'});
-          kQuake(GM(),6,380)}}
+        else if(!landed){landed=1;land()}}
       return true});
     setTimeout(()=>{undo();fxDone(F);res()},END+80)})}
 
@@ -7648,13 +7672,34 @@ const VIT=(()=>{
         {k:'bu',id:'bu_papu',d:'Tus mensajes en una pantalla verde que se descompone',msg:['¡Ese robo estuvo épico!','Ya ni nos vieron venir']},
         {k:'fo',id:'fo_papu',d:'Tu animalito en una ciudad de noche bajo la lluvia'},
         {k:'hz',id:'papu',d:'En la carrera deja 8 ecos de colores, como en cámara lenta'},
-        {k:'pw',id:'papu_st',d:'Robo grande: las fichas robadas proyectan sus fotogramas hacia tu marcador',slow:.42}]}
+        {k:'pw',id:'papu_st',d:'Robo grande: las fichas robadas proyectan sus fotogramas hacia tu marcador',slow:.42}]},
+    capri:{n:'Caprini',e:'🔴',c:'#ff2a3a',c2:'#ff8a95',bg:'#14030a',bg2:'#3a0812',
+      steps:[
+        {k:'ce',id:'ce_capri',d:'Apagón: la sala se va a negro entre rayos rojos y apareces en la interferencia',slow:.5},
+        {k:'au',id:'au_capri',d:'Un campo magnético rojo con rayos que le dan vueltas a tu animalito'},
+        {k:'wr',id:'capri',d:'Tus respuestas llegan hackeadas: se descomponen en rojo y se arman',words:['Tortuga','Mi abuelita'],slow:.5},
+        {k:'ti',id:'ti_capri',d:'«IA Rebelde» en letras rojas que fallan como pantalla'},
+        {k:'bu',id:'bu_capri',d:'Tus mensajes con interferencia roja',msg:['Ya hackeé el tablero','No me pueden apagar']},
+        {k:'fo',id:'fo_capri',d:'Tu animalito en medio de una tormenta eléctrica'},
+        {k:'hz',id:'capri',d:'Un corcel magnético que suelta rayos en la carrera'},
+        {k:'pw',id:'capri_mv',d:'MVP: tu tarjeta junta un campo rojo, suelta rayos y revienta un pulso EMP',slow:.5}]},
+    /* el set del 1.er lugar de noviembre 2026 (se puede regalar: giftSets en tienda.js) */
+    lava:{n:'Kaiju volcán',e:'🌋',c:'#ff6b1a',c2:'#ffd23f',bg:'#120605',bg2:'#3a120a',
+      steps:[
+        {k:'av',id:'lava',n:'Kaiju «Lava»',d:'El kaiju como tu animalito: respira, le laten los ojos, echa vapor y ruge'},
+        {k:'ce',id:'ce_kaiju',d:'El borde de tu fila se calienta, da un destello y se vuelve lava que corre',slow:.5},
+        {k:'au',id:'au_kaiju',n:'Anillo de magma',d:'Un anillo de magma con rayos morados y cristales de ámbar'},
+        {k:'wr',id:'kaiju',n:'Lava viva',d:'Tus respuestas brotan al rojo blanco, rebotan y se enfrían como lava',words:['Tortuga','Mi abuelita']},
+        {k:'bu',id:'bu_kaiju',d:'Tus mensajes con la cabeza del kaiju y vetas de lava',msg:['¡Ese robo quemó!','Agárrense que viene la lava']},
+        {k:'pw',id:'lava_st',d:'Robo grande: las fichas robadas se derriten y los puntos vuelan con fuego a tu marcador',slow:.45},
+        {k:'pw',id:'lava_mv',d:'MVP: un aliento de lava sale de tu tarjeta hacia el cielo',slow:.5},
+        {k:'pw',id:'lava_cl',d:'Ganar sin que les roben: destello, temblor y lluvia de brasas'}]}
   };
   const $v=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const LITE=()=>{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
-  const CAT={ce:'Entrada',au:'Aura',wr:'Letras',ti:'Título',bu:'Burbuja',fo:'Fondo',hz:'Caballo',pw:'Poder'};
+  const CAT={av:'Animalito',ce:'Entrada',au:'Aura',wr:'Letras',ti:'Título',bu:'Burbuja',fo:'Fondo',hz:'Caballo',pw:'Poder'};
   const pieceName=st=>{if(st.n)return st.n;if(st.k==='pw'){const p=typeof PWRM!=='undefined'&&PWRM[st.id];return p?p.n:st.id}
-    const x=typeof SHOPM!=='undefined'&&SHOPM[st.k+':'+st.id];return x?String(x.n).replace(/^(Entrada|Aura|Burbuja|Fondo|Letras)[:]?\s*/,'').replace(/^«|»$/g,''):st.id};
+    const x=typeof SHOPM!=='undefined'&&SHOPM[st.k+':'+st.id];return x?String(x.n).replace(/^(Entrada|Aura|Burbuja|Fondo|Letras)(:\s*|\s+)(?!de\b)/,'').replace(/^«|»$/g,''):st.id};
 
   /* ===== cámara lenta de toda la página ===== */
   const TS=(()=>{let on=false,rate=1,b0=0,v0=0,nid=1,raf=0;const T=new Map(),pn=performance.now.bind(performance),st0=window.setTimeout,ct0=window.clearTimeout,si0=window.setInterval,ci0=window.clearInterval,rf0=window.requestAnimationFrame,an0=Element.prototype.animate;
@@ -7726,8 +7771,9 @@ const VIT=(()=>{
       const go=async()=>{const el=li();if(!el)return;await ENT.fx(st.id,el,{room,snd:(n,v)=>{try{sfr(n,v)}catch(e){}},p:{n:PL.n,t:ti?ti.t:'',tc:ti?ti.c.trim():'',av:PL.av,au:q.a}})};
       li().style.opacity='0';await wait(600);li().style.opacity='';await go();await wait(400);
       if(st.slow&&!LITE()){await zoom(li(),1.22,650,330);await slowOn(st.slow);await go();slowOff();await wait(300);await unzoom()}await wait(400)},
+    async av(st){await scene(`<div class="vt-au"><span class="j-pav vt-big">${avSVG(st.id)}</span><div class="vt-small"><small>Así se ve en la sala</small><ul class="j-pl">${row(PL,1)}</ul></div></div>`,'vs-au');await wait(4600)},
     async au(st){await scene(`<div class="vt-au"><span class="j-pav vt-big${auraCls(st.id)}">${avOf()}</span><div class="vt-small"><small>Así se ve en la sala</small><ul class="j-pl">${row(PL,1)}</ul></div></div>`,'vs-au');await wait(5000)},
-    async wr(st){const sc=await scene(`<div class="vt-wr w-${E(st.id)}"><div class="vt-who"><span class="j-pav${auraCls(eq().a)}">${avOf()}</span><b>${E(PL.n)}</b><small>contestó:</small></div><div class="l3-qb j-saytx"></div></div>`,'vs-wr'),box=sc.querySelector('.j-saytx');
+    async wr(st){const sc=await scene(`<div class="vt-wr wrp w-${E(st.id)}"><div class="vt-who"><span class="j-pav${auraCls(eq().a)}">${avOf()}</span><b>${E(PL.n)}</b><small>contestó:</small></div><div class="l3-qb j-saytx"></div></div>`,'vs-wr'),box=sc.querySelector('.j-saytx');
       const say=async w=>{box.removeAttribute('data-win');box.innerHTML=cellsHTML(w);const ms=wrIn(box,st.id)||0;await wait(Math.max(1400,ms)+900)};
       await wait(500);for(const w of st.words||['Tortuga'])await say(w);
       if(st.slow&&!LITE()){box.innerHTML=cellsHTML(' ');await zoom(box,1.25);await slowOn(st.slow);await say((st.words||['Tortuga'])[0]);slowOff();await unzoom()}},
@@ -7758,15 +7804,19 @@ const VIT=(()=>{
       V.cap.querySelector('b').innerHTML=`${E(S.e)} Set «${E(S.n)}» completo`;V.cap.querySelector('span').textContent=`${S.steps.length} piezas`;V.cap.hidden=false;await wait(4200)}
   };
   async function play(id,o){o=o||{};const S=typeof id==='object'?id:SETS[id];if(!S)return;build(S);const me=++RUNID;
+    /* si el set trae animalito (el kaiju), sale con él en todas sus escenas */
+    const av0=PL.av,sa=S.steps.find(x=>x.k==='av');if(sa)PL.av=sa.id;
     try{for(let i=0;i<S.steps.length;i++){if(me!==RUNID)return;const st=S.steps[i];dot(i);cap(st);if(o.only&&o.only.indexOf(st.k)<0)continue;const f=st.fn||SC[st.k];if(f)await f(st,api)}
       if(me!==RUNID)return;dot(S.steps.length);await (S.end||SC.end)(S,api)}catch(e){console.warn('vitrina',e)}
-    if(me===RUNID&&!o.keep)close()}
+    PL.av=av0;if(me===RUNID&&!o.keep)close()}
   /* para las propuestas: otros sets se agregan aquí (SETS[id] = {...}) */
   const api={play,close,SETS,TS,SC,cap:s=>V&&cap(s),scene:(h,c)=>V&&scene(h,c),wait,zoom,unzoom,slowOn,slowOff,build:id=>build(SETS[id]),get V(){return V},
     boardHTML,boardEls,roll,mvpHTML,sala,row,avOf,PL,PALS,LITE,E,eq,titOf,
     /* para las propuestas: un fondo de muestra (formato de FOND, id «fo_» + letras) en el animalito */
     fond:(id,F)=>{FOND[id]=F;return avComp(avJoin(PL.av,'','',id))}};
-  try{const q=new URLSearchParams(location.search).get('vit');if(q&&SETS[q]&&!/[?&]vitjs=/.test(location.search))addEventListener('load',()=>setTimeout(()=>{window.__vitDone=0;play(q,{keep:1}).then(()=>{window.__vitDone=1})},600))}catch(e){}
+  try{const q=new URLSearchParams(location.search).get('vit');if(q&&SETS[q]&&!/[?&]vitjs=/.test(location.search))addEventListener('load',()=>setTimeout(()=>{window.__vitDone=0;play(q,{keep:1}).then(()=>{window.__vitDone=1})},600));
+    /* la que abre el celular (vitsolo): al cerrarla con ✕ le avisa para que quite la ventanita */
+    if(/[?&]vitsolo=1/.test(location.search)){document.documentElement.classList.add('vitsolo');window.__vitClosed=()=>{try{parent.postMessage({vit:'close'},location.origin)}catch(e){}}}}catch(e){}
   return api})();
 window.__j.vit=VIT;
 

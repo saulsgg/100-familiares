@@ -1748,6 +1748,10 @@ body.vit-on #toast,body.vit-on .toast,body.vit-on .unl,body.vit-on .lite-note{di
 .vit .vt-mvp .vt-big{width:260px;height:260px}
 .vit .vt-mvc .vt-nm{margin-top:16px;font-size:44px}
 .vit .vt-mvc small{margin-top:8px;font:700 20px Rubik,sans-serif;color:rgba(255,245,248,.7)}
+/* la fila de la vitrina es la base de los efectos que van dentro de ella (p. ej. el borde de lava de la entrada del kaiju) */
+.vit .j-pl li{position:relative}
+/* la vitrina que abre el celular ya trae su ✕ afuera (#gvit .gv-x) */
+.vitsolo .vt-x{display:none}
 
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
@@ -4355,7 +4359,7 @@ const SHOP=[
   /* pase de temporada (plan grande): títulos de los niveles 10, 20 y 30 */
   {id:'ti_pase1',k:'ti',r:2,n:'Pasajero Frecuente',ns:1,ps:10},{id:'ti_pase2',k:'ti',r:3,n:'Coleccionista de Estrellas',ns:1,ps:20},{id:'ti_pase3',k:'ti',r:4,n:'Leyenda del Pase',ns:1,ps:30},
   /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
-  {id:'au_kaiju',k:'au',r:5,n:'Aura de kaiju volcán',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras de kaiju (rayo)',ns:1,tp:1},
+  {id:'au_kaiju',k:'au',r:5,n:'Aura de kaiju volcán',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras de lava',ns:1,tp:1},
   {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja de kaiju',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: ¡llegó el kaiju!',ns:1,tp:1},
   /* letras de tus respuestas en la pantalla */
   /* set «Caprini» (regalo, dic 2026; DEMO en rojo): puro efecto de una IA rebelde que controla los campos electromagnéticos
@@ -4413,16 +4417,28 @@ function pwGot(p,key){if(typeof key!=='string'||key.slice(0,3)!=='pw:')return;co
 /* SETS DE REGALO (dic 2026, lo pidió el dueño: son regalo para 2 personas, sin misiones ni compra): el creador los regala por
    nombre desde su panel (le llega como «logro» set<id> por /cuenta/darlogros y regalos() en app.js le da todas las piezas).
    Piezas = lo de SHOP con set:<id> + sus poderes (PWR con fx:<id>) + lo de x. */
-const SETG={papu:{n:'Papupistan',e:'🟢',x:['wr:glitch']},capri:{n:'Caprini',e:'🔴',x:[]}};
+const SETG={papu:{n:'Papupistan',e:'🟢',x:['wr:glitch'],vit:'papu'},capri:{n:'Caprini',e:'🔴',x:[],vit:'capri'}};
 function setGItems(k){const S=SETG[k];if(!S)return[];return SHOP.filter(z=>z.set===k).map(z=>z.k+':'+z.id).concat(PWR.filter(z=>z.fx===k).map(z=>'pw:'+z.id),S.x)}
 function setGOf(key){for(const k in SETG)if(setGItems(k).includes(key))return k;return ''}
-function setGive(p,k){const got=[];p.own=p.own&&typeof p.own==='object'?p.own:{};setGItems(k).forEach(key=>{if(p.own[key])return;p.own[key]=1;got.push(key);try{pwGot(p,key)}catch(e){}});return got}
+/* todos los sets que el creador puede regalar (dic 2026, lista automática): los de regalo (SETG) y los de temporada, también
+   de edición limitada (TPSETS: el set completo del 1.er lugar; su id es «tp» + año y mes, p. ej. tp202611). vit = su vitrina
+   (j_vit.js en la tele). El set «Atemporal» no está: es del creador (PF.cre). */
+function giftSets(){const L=[];for(const k in SETG)L.push({k,n:SETG[k].n,e:SETG[k].e,vit:SETG[k].vit||'',items:setGItems(k)});
+  Object.keys(TPSETS).sort().forEach(m=>{const S=TPSETS[m];if(Array.isArray(S[1])&&S[1].length)L.push({k:'tp'+m.replace('-',''),n:S.n,e:S.e||'🏆',vit:S.vit||'',tp:m,items:S[1].slice()})});return L}
+function giftSet(k){return giftSets().find(x=>x.k===k)||null}
+function setGive(p,k){const S=giftSet(k),got=[];if(!S)return got;p.own=p.own&&typeof p.own==='object'?p.own:{};S.items.forEach(key=>{if(p.own[key])return;p.own[key]=1;got.push(key);try{pwGot(p,key)}catch(e){}});return got}
+/* nombre e icono de una pieza («au:au_papu», «pw:papu_st», «av:lava»…) para la caja de regalo y la vitrina */
+const GKIC={au:'💫',wr:'🔤',bu:'💬',ce:'🚪',ti:'🏷️',fo:'🖼️',hz:'🐎',av:'🐾',pw:'⚡',sk:'🎨',ac:'🎀'},GKCAT={au:'Aura',wr:'Letras',bu:'Burbuja',ce:'Entrada',ti:'Título',fo:'Fondo',hz:'Caballo',av:'Animalito',pw:'Poder',sk:'Piel',ac:'Accesorio'};
+function giftPiece(key){const i=String(key).indexOf(':'),k=String(key).slice(0,i),id=String(key).slice(i+1);let n=id;
+  try{if(k==='pw'){const x=PWRM[id];if(x)n=x.n}else if(k==='av'){const x=(typeof AVM!=='undefined'&&AVM[id])||(typeof AVSHOP!=='undefined'&&AVSHOP.find&&AVSHOP.find(z=>z.id===id));if(x&&x.n)n=x.n}
+    else if(k==='wr'&&typeof WRITES!=='undefined'&&WRITES.find(z=>z.id===id)&&!SHOPM[key])n=WRITES.find(z=>z.id===id).n;else if(SHOPM[key])n=String(SHOPM[key].n).replace(/^(Entrada|Aura|Burbuja|Fondo|Letras)(:\s*|\s+)(?!de\b)/,'').replace(/^«|»$/g,'')}catch(e){}
+  return{k,id,n,ic:GKIC[k]||'✨',cat:GKCAT[k]||''}}
 /* premios de temporada: un set por mes (tema kaiju: noviembre 2026 a enero 2027). Cada mes le toca el set que esté
    en TPSETS con esa fecha o la anterior más cercana (antes del primero, el primero). 1, 2 y 3 = lo que se lleva cada lugar.
    «fx» = su paquete de efectos (FXP en j_fxp.js); sus poderes («pw:…») van en la lista del lugar que los gana.
    Si a un mes se le agregan piezas después, a quien ya lo ganó se le dan solas (tpFix; los poderes se ponen solos si su
    casilla está vacía). */
-const TPSETS={'2026-11':{n:'Kaiju volcán',fx:'lava',1:['av:lava','au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju','pw:lava_st','pw:lava_mv','pw:lava_cl'],2:[],3:['bu:bu_kaiju']}};
+const TPSETS={'2026-11':{n:'Kaiju volcán',e:'🌋',vit:'lava',fx:'lava',1:['av:lava','au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju','pw:lava_st','pw:lava_mv','pw:lava_cl'],2:[],3:['bu:bu_kaiju']}};
 const TPM=Object.keys(TPSETS).sort();
 function tpSetOf(m){m=typeof m==='string'?m:'';let k=TPM[0];TPM.forEach(x=>{if(x<=m)k=x});return TPSETS[k]}
 const TPSET=TPSETS[TPM[TPM.length-1]];

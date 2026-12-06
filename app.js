@@ -1285,8 +1285,9 @@ $('#nmform').addEventListener('submit',async e=>{e.preventDefault();const v=nmCh
   if(pay){PF.coin-=pay;coinDraw()}nmSet(v[1]);$('#nmform').hidden=true;$('#nmchg').hidden=false;sf('rec',.7);toast(`¡Listo! Ahora te llamas «${v[1]}»`)});
 
 /* ===================== el mismo perfil en varios aparatos (nube.js) ===================== */
+let RESCT=0;/* cuándo fue el último rescate: lo que llegue de la nube en esos 2 min no cobra misiones ni pase (__diaRebase) */
 const PSHOOK={get:()=>PF,av:()=>P.av,put:(p,av)=>{try{tpFix(PF)}catch(e){}LS.set('bt-prof',PF);av=avFix(av);if(av&&AVM[av]&&av!==P.av){P.av=av;LS.set('bt-myav',av)}},
-  changed:()=>{P.name=PF.nm;try{const a=LS.get('bt-acct',null);if(a&&a.k)ACC.k=a.k;P.uid=LS.get('bt-uid',P.uid)}catch(e){}coinDraw();nmDraw();try{drawMe()}catch(e){}if(!$('#prof').hidden)profDraw();if(MODE==='play')meSend()}};
+  changed:()=>{if(Date.now()-RESCT<12e4)try{window.__diaRebase&&window.__diaRebase()}catch(e){}P.name=PF.nm;try{const a=LS.get('bt-acct',null);if(a&&a.k)ACC.k=a.k;P.uid=LS.get('bt-uid',P.uid)}catch(e){}coinDraw();nmDraw();try{drawMe()}catch(e){}if(!$('#prof').hidden)profDraw();if(MODE==='play')meSend()}};
 psStart(PSHOOK);
 function psBox(html){const b=$('#psbox');b.hidden=false;b.innerHTML=html}
 $('#psmk').addEventListener('click',()=>{if(!PSY){psNew(nubeCode(),PF,P.av,true);psStart(PSHOOK)}const n=Object.keys(PSY.oth||{}).length;
@@ -1381,7 +1382,7 @@ function rescWait(r){const b=$('#rescbox');b.hidden=false;b.innerHTML='<p>🛟 L
 function rescApply(q){LS.set('bt-uid',q.uid);P.uid=q.uid;ACC.k=q.k;ACC.nm=q.n;LS.set('bt-acct',ACC);LS.set('bt-nubeok','');LS.set('bt-akt',Date.now());/* esta llave es la buena (la cuenta la cambió al aprobar) */
   /* sin copia en la nube: vuelven los logros y las partidas que sabe el conteo (con copia, vuelve todo de la nube) */
   if(!q.m){(Array.isArray(q.a)?q.a:[]).forEach(id=>{if(LGM[id]&&!PF.ach[id])PF.ach[id]=Date.now()});if(q.g>0){PF.c.games=Math.max(PF.c.games||0,q.g|0);PF.comp.r1=1/* esa compensación vieja ya se la habían dado */}}
-  PF.nm=q.n;P.name=q.n;LS.set('bt-name',q.n);pfSave();nmDraw();if(q.f>0)coinAdd(q.f);
+  PF.nm=q.n;P.name=q.n;LS.set('bt-name',q.n);RESCT=Date.now();try{window.__diaRebase&&window.__diaRebase()}catch(e){}pfSave();nmDraw();if(q.f>0)coinAdd(q.f);
   if(q.m)try{psLink(q.m)}catch(e){}
   later(1500,()=>{try{pfRar()}catch(e){}pfCheck();nubeAuto();regalos()});
   UNQ.push({id:'resc',r:4,ic:'🛟',lab:'¡Rescate!',n:'Recuperaste tu perfil',d:q.m?'Se trajo todo lo que tenías guardado en la nube.':'Se trajeron tus logros y tus partidas.',x:q.f>0?`+${q.f} 🪙 que te devolvió el creador`:'¡Bienvenido de vuelta!'});unlNext();
@@ -1424,17 +1425,20 @@ function regGive(G){PF.reg=PF.reg&&typeof PF.reg==='object'?PF.reg:{};let n=0;co
   G.forEach(x=>{if(!x||typeof x.id!=='string'||PF.reg[x.id])return;PF.reg[x.id]=1;if(x.f>0)n+=Math.min(5000,Math.floor(x.f));
     /* logros que te da el creador (por ejemplo, los de un perfil que se perdió): sin fichas, como si ya los tuvieras;
        y los sets de regalo (dic 2026): llegan como «set<id>» y dan todas sus piezas (SETG en tienda.js) */
-    (Array.isArray(x.a)?x.a:[]).forEach(id=>{const m=/^set([a-z]+)$/.exec(id);if(m&&typeof SETG!=='undefined'&&SETG[m[1]]){const got=setGive(PF,m[1]);if(got.length)sets.push([m[1],got.length]);return}
+    (Array.isArray(x.a)?x.a:[]).forEach(id=>{const m=/^set([a-z0-9]+)$/.exec(id);if(m&&typeof giftSet==='function'&&giftSet(m[1])){const got=setGive(PF,m[1]);if(got.length)sets.push([m[1],got,typeof x.m==='string'?x.m.slice(0,160):'']);return}
       if(LGM[id]&&!PF.ach[id]){PF.ach[id]=Date.now();PF.achr=PF.achr||{};PF.achr[id]=lgR(id);lg.push(id)}})});
-  sets.forEach(([k,c])=>{PF.eq=eqClean(PF.eq);pfSave();UNQ.push({id:'regset',r:5,ic:SETG[k].e,lab:'¡Regalo especial!',n:`Set «${SETG[k].n}»`,d:`El creador te regaló el set completo (${c} piezas).`,x:'Ya es tuyo: póntelo en tu vestidor'});unlNext();try{meSend()}catch(e){}if(!$('#prof').hidden)profDraw()});
+  /* los sets llegan en una caja de regalo con el mensaje del creador (gbShow, abajo) */
+  sets.forEach(([k,got,msg])=>{PF.eq=eqClean(PF.eq);pfSave();gbQ.push({k,got,m:msg});try{meSend()}catch(e){}if(!$('#prof').hidden)profDraw()});if(sets.length)later(0,gbNext);
   if(lg.length){pfSave();UNQ.push({id:'reglg',r:Math.max(...lg.map(lgR)),ic:'🏅',lab:'¡Regalo!',n:lg.length===1?'Un logro del creador':`${lg.length} logros del creador`,d:lg.map(id=>'«'+LGM[id].n+'»').join(', '),x:'Ya son tuyos, con todo lo que dan'});unlNext();if(!$('#prof').hidden)profDraw()}
   if(n>0){coinAdd(n);UNQ.push({id:'reg',r:4,ic:'🎁',lab:'¡Regalo!',n:'Regalo del creador',d:'El creador del juego te mandó fichas.',x:`+${n} 🪙`});unlNext()}else pfSave()}
 later(7000,regalos);setInterval(regalos,5*60000);
-$('#csetf').addEventListener('submit',async e=>{e.preventDefault();const t=LS.get('cre-t',''),n=$('#csetn').value.trim(),k=$('#csets').value,b=$('#csetb'),S=typeof SETG!=='undefined'&&SETG[k];
+/* la lista de sets se arma sola (giftSets en tienda.js: los de regalo y los de temporada) */
+{const sel=$('#csets');if(sel&&typeof giftSets==='function')sel.innerHTML=giftSets().map(x=>`<option value="${x.k}">${x.e} ${esc(x.n)}${x.tp?' · temporada '+x.tp:''}</option>`).join('')}
+$('#csetf').addEventListener('submit',async e=>{e.preventDefault();const t=LS.get('cre-t',''),n=$('#csetn').value.trim(),k=$('#csets').value,b=$('#csetb'),S=typeof giftSet==='function'&&giftSet(k),msg=($('#csetm')?$('#csetm').value:'').replace(/\s+/g,' ').trim().slice(0,160);
   if(!admKeyFmt(t)){toast('Primero pon tu código del creador arriba.');return}if(n.length<2||!S){toast('Escribe el nombre del jugador.');return}
   if(b.dataset.sure!==n+'|'+k){b.dataset.sure=n+'|'+k;b.classList.add('sure');b.textContent=`¿Regalar «${S.n}» a ${n}? Toca otra vez`;return}
-  b.disabled=true;const r=await admPost('darlogros',{t,n,a:['set'+k]});b.disabled=false;b.dataset.sure='';b.classList.remove('sure');b.textContent='Regalar';
-  if(r.ok){toast(`🎁 Listo: el set «${S.n}» para ${r.n}. Le llega la próxima vez que abra el juego.`);$('#csetn').value=''}
+  b.disabled=true;const r=await admPost('darlogros',msg?{t,n,a:['set'+k],m:msg}:{t,n,a:['set'+k]});b.disabled=false;b.dataset.sure='';b.classList.remove('sure');b.textContent='Regalar';
+  if(r.ok){toast(`🎁 Listo: el set «${S.n}» para ${r.n}. Le llega en su caja de regalo la próxima vez que abra el juego.`);$('#csetn').value='';if($('#csetm'))$('#csetm').value=''}
   else toast(r.e==='nadie'?'No hay nadie con ese nombre.':r.e==='auth'?'Tu código del creador ya no sirve: vuelve a ponerlo.':'No se pudo regalar. Revisa tu internet.')});
 $('#cregf').addEventListener('submit',async e=>{e.preventDefault();const t=LS.get('cre-t',''),n=$('#cregn').value.trim(),f=Math.floor(+$('#cregc').value||0),b=$('#cregb');
   if(!admKeyFmt(t)){toast('Primero pon tu código del creador arriba.');return}if(n.length<2||!(f>=1&&f<=5000)){toast('Escribe el nombre y de 1 a 5000 fichas.');return}
@@ -1510,5 +1514,43 @@ $('#scanb').addEventListener('click',()=>{ac();scanOpen()});$('#scanx').addEvent
 if(!$('#v-home').hidden)document.body.dataset.v='home';
 navSync();codeDraw();if(HTAB==='inicio')later(0,()=>{hiDraw();bulbsFit()});
 window.__resc={nubeAuto,creRes,esIncognito,regalos,get PSY(){return PSY}};
-window.__bt={H,P,WP,UPD,updCheck,AD,meSend,regGive,hello,PF,LS,pfSave,coinAdd,coinDraw,toast,accPost,own,colCheck,profOpen,shopOpen,profDraw,UNQ,unlNext,psend,myAvF,shopPrev,wrPrev,myAvSet,drawMe,RM,get VOWN(){return VOWN},get VCAT(){return VCAT}};
+/* ===================== CAJA DE REGALO (dic 2026, lo pidió el dueño) =====================
+   Los sets que regala el creador llegan en una caja: se mueve, al tocarla se abre, salen las piezas y su mensaje, y trae
+   «🎬 Ver el set» (la vitrina del set, abajo) y «✨ Ponérmelo todo». Si llegan varios, salen uno tras otro. Dibujo
+   provisional (CSS); en modo ligero sin animaciones. */
+const gbQ=[];let gbOn=false;
+/* espera a que no haya aviso de logro ni ronda en juego (ni esté escribiendo en la partida) */
+function gbBusy(){const u=$('#unl');if(u&&!u.hidden)return true;if(document.body.dataset.v!=='play')return false;if(P.phase&&P.phase!=='idle')return true;const a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))}
+function gbNext(){if(gbOn||!gbQ.length)return;if(gbBusy()){later(1200,gbNext);return}gbOn=true;gbShow(gbQ.shift())}
+function gbLite(){return document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
+function gbShow(o){const S=typeof giftSet==='function'&&giftSet(o.k);if(!S){gbOn=false;gbNext();return}const L=S.items.map(giftPiece),lite=gbLite();
+  const d=document.createElement('section');d.id='gbox';d.className='gbox'+(lite?' gb-lite':'');d.setAttribute('role','dialog');d.setAttribute('aria-label','Regalo: set '+S.n);
+  d.innerHTML=`<div class="gb-bg"></div><div class="gb-in"><p class="gb-t">🎁 ¡Tienes un regalo!</p>
+    <button type="button" class="gb-box" aria-label="Abrir el regalo"><i class="gb-glow"></i><i class="gb-body"></i><i class="gb-lid"></i><i class="gb-rib"></i></button><p class="gb-s">Tócalo para abrirlo</p>
+    <div class="gb-open" hidden><b class="gb-e">${esc(S.e)}</b><small class="gb-k">El creador te regaló</small><h3>Set «${esc(S.n)}»</h3>
+      ${o.m?`<blockquote class="gb-msg"><small>💌 Su mensaje</small>${esc(o.m)}</blockquote>`:''}
+      <ul class="gb-list">${L.map((x,i)=>`<li style="--i:${i}"><i>${x.ic}</i><span><small>${esc(x.cat)}</small>${esc(x.n)}</span></li>`).join('')}</ul>
+      <div class="gb-btns">${S.vit?'<button type="button" class="big" data-gb="vit">🎬 Ver el set</button>':''}<button type="button" class="big ghost" data-gb="wear">✨ Ponérmelo todo</button><button type="button" class="ghost sm" data-gb="x">Cerrar</button></div></div></div>`;
+  document.body.appendChild(d);
+  const open=()=>{if(d.classList.contains('op'))return;d.classList.add('op');d.querySelector('.gb-s').hidden=true;
+    later(lite?0:700,()=>{if(!d.isConnected)return;d.querySelector('.gb-box').hidden=true;d.querySelector('.gb-t').hidden=true;d.querySelector('.gb-open').hidden=false})};
+  d.querySelector('.gb-box').addEventListener('click',open);
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-gb]');if(!b)return;const k=b.dataset.gb;
+    if(k==='x'){d.remove();gbOn=false;later(300,gbNext)}
+    else if(k==='wear'){gbWear(S.items);b.textContent='✅ ¡Ya lo traes puesto!';b.disabled=true}
+    else if(k==='vit')vitOpen(S.vit)})}
+/* «Ponérmelo todo»: cada pieza en su casilla (los poderes en la suya; el animalito, si viene, también) */
+const GBEQ={wr:'w',bu:'bu',fo:'fo',sk:'sk',ac:'ac',ce:'ce',ti:'t',hz:'h',au:'a'};
+function gbWear(items){PF.eq=PF.eq&&typeof PF.eq==='object'?PF.eq:{};let av='';
+  items.forEach(key=>{if(!PF.own||!PF.own[key])return;const i=key.indexOf(':'),k=key.slice(0,i),id=key.slice(i+1);
+    if(GBEQ[k])PF.eq[GBEQ[k]]=id;else if(k==='pw'){const x=PWRM[id];if(x){PF.eq.pw=PF.eq.pw&&typeof PF.eq.pw==='object'?PF.eq.pw:{};PF.eq.pw[x.m]=id}}else if(k==='av')av=id});
+  PF.eq=eqClean(PF.eq);pfSave();if(av)try{myAvSet(av)}catch(e){}try{drawMe()}catch(e){}try{meSend()}catch(e){}if(!$('#prof').hidden)profDraw()}
+/* ===== VITRINA DEL SET en el celular: la de la tele (j_vit.js) en una ventanita, sin sala ni conexión (vitsolo=1). Con el
+   celular derecho se ve acostada (gíralo); ✕ la cierra ===== */
+function vitOpen(id){let d=$('#gvit');if(d)d.remove();d=document.createElement('section');d.id='gvit';d.className='gvit';d.setAttribute('role','dialog');d.setAttribute('aria-label','Vitrina del set');
+  d.innerHTML=`<iframe title="Vitrina del set" src="juego.html?vit=${encodeURIComponent(id)}&vitsolo=1"></iframe><button type="button" class="gv-x" aria-label="Cerrar la vitrina">✕</button><p class="gv-h">📱↻ Gira tu celular</p>`;
+  document.body.appendChild(d);const fit=()=>d.classList.toggle('rot',innerHeight>innerWidth*1.1);fit();addEventListener('resize',fit);
+  const onm=e=>{if(e.origin===location.origin&&e.data&&e.data.vit==='close')bye()},bye=()=>{removeEventListener('resize',fit);removeEventListener('message',onm);d.remove()};
+  addEventListener('message',onm);d.querySelector('.gv-x').addEventListener('click',bye)}
+window.__bt={H,P,WP,UPD,updCheck,AD,meSend,regGive,gbNext,gbWear,vitOpen,hello,PF,LS,pfSave,coinAdd,coinDraw,toast,accPost,own,colCheck,profOpen,shopOpen,profDraw,UNQ,unlNext,psend,myAvF,shopPrev,wrPrev,myAvSet,drawMe,RM,get VOWN(){return VOWN},get VCAT(){return VCAT}};
 }

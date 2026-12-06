@@ -12,7 +12,11 @@ function nhOpen(){const code=LSN.get('bt-code',null)||nhCode();NH.code=code;NH.o
 function nhUp(){if(NH.net)NH.net.pub(NHtp('up'),{t:'up',at:Date.now()},1,true);nhState()}
 /* el QR lleva a la app de botones (index), con el código y el servidor */
 /* clave secreta de la sala: solo viaja dentro del QR/enlace (nunca por el servidor); sirve para cifrar la foto de los ganadores */
-const NHKEY=(()=>{let k=LSN.get('bt-key',null);if(!/^[a-z0-9]{12,24}$/.test(k||'')){const a=new Uint8Array(12);crypto.getRandomValues(a);k=[...a].map(x=>(x%36).toString(36)).join('');LSN.set('bt-key',k)}return k})();
+/* la llave de la pantalla (va en el QR): desde dic 2026 en «bt-hkey». Antes iba en «bt-key», que el celular también usa (ahí
+   guarda {code,k} de la pantalla a la que se unió): si los dos se abrían en el mismo navegador, uno le borraba la llave al
+   otro. Se pasa la de antes si era de la pantalla; en la vitrina sola (vitsolo, la que abre el celular) no se guarda nada. */
+const NHKEY=(()=>{const ok=k=>typeof k==='string'&&/^[a-z0-9]{12,24}$/.test(k),solo=/[?&]vitsolo=1/.test(location.search);let k=LSN.get('bt-hkey',null);if(ok(k))return k;
+  k=LSN.get('bt-key',null);if(!ok(k)){const a=new Uint8Array(12);crypto.getRandomValues(a);k=[...a].map(x=>(x%36).toString(36)).join('')}if(!solo)LSN.set('bt-hkey',k);return k})();
 const nhURL=()=>location.origin+location.pathname.replace(/[^/]*$/,'')+'#j='+NH.code+'-'+NH.bi+'-'+NHKEY;
 const nhPlayers=()=>[...NH.P.values()];
 const nhCount=t=>nhPlayers().filter(p=>p.team===t).length;

@@ -147,6 +147,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   aparato nuevo recibe la cuenta con llave nueva y su copia de la nube (o, si no tenía, sus logros y partidas del
   conteo). Avisos (`avisos()` en `app.js`): modo incógnito y, en iPhone sin la app instalada, agregar a inicio.
   Tras un rescate, la llave buena de la cuenta es la más nueva (`akt` en las partes del perfil, `psMerge` en `nube.js`).
+  Dic 2026: tras un rescate, las misiones y el pase cuentan desde ese momento (`__diaRebase()` en `diario.js`, lo llaman
+  `rescApply` y, 2 min después, lo que llegue de la nube en `PSHOOK.changed`; `RESCT`): antes, los contadores viejos que
+  llegaban de golpe cobraban solas las misiones del día, de la semana y niveles del pase (lo encontró `tresc`).
 - **Regalar fichas** (v61): en el panel del creador, por nombre (`/cuenta/regalo`); el celular las cobra al abrir el
   juego y cada 5 min (`regalos()` en `app.js`, `/cuenta/regalos`; se borran al cobrarlas).
 - **Dar logros a mano** (v62): en el panel del creador, «Ver qué tiene» (`/cuenta/jugador`: logros y partidas que sabe
@@ -424,7 +427,11 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   `o.onBack`). Lo mejor se repite en **cámara lenta con zoom**: `TS` frena de verdad toda la página (performance.now, esperas,
   cuadros y animaciones) mientras la vitrina está abierta. Sets en `VIT.SETS` (`{n,e,c,c2,bg,bg2,steps:[{k,id,d,slow}]}`).
   Se abre con `VIT.play('papu')` o `juego.html?vit=papu`; el video: `python3 fuente/rediseno/vitrina/grabar.py papu` →
-  `fuente/rediseno/vitrina/papu.mp4`. Falta: botón en el celular (para quien tenga el set) y abrirla al recibir un regalo.
+  `fuente/rediseno/vitrina/papu.mp4`. Sets con vitrina: `papu`, `capri` y `lava` (el set del 1.er lugar de noviembre, con su
+  animalito: paso `av`). **En el celular** (`vitOpen(id)` en `app.js`): `juego.html?vit=<id>&vitsolo=1` en un `iframe` (`#gvit`,
+  acostado con `.rot` si el celular está derecho); con `vitsolo=1` la tele no abre sala ni se conecta (`j_core.js`) ni guarda llave,
+  y al cerrar avisa `{vit:'close'}` al celular. Ojo: la tele y el celular comparten `localStorage`; la llave de la tele ahora va en
+  `bt-hkey` (antes las dos usaban `bt-key` y se pisaban; `NHKEY` en `nethost.js` la pasa sola).
   **Propuestas** (muestras que no van en el juego): un archivo `fuente/rediseno/vitrina/prop_<set>.js` que agrega su set a
   `VIT.SETS` con pasos propios (`{tag:'A'|'B',cat,n,d,fn(st,api)}`; `api` presta escenas, el tablerito, la tarjeta del MVP…) y usa
   los ayudantes de efectos `__j.fxk` (j_fx.js) y `__j.fxp.capri.h`; se graban con `grabar.py <set> <archivo.js>`.
@@ -463,6 +470,14 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   («🎁 Regalar set», `#csetf`): va por `/cuenta/darlogros` como el «logro» `set<id>` (el servidor ya acepta cualquier id de letras
   y números, no hubo que cambiarlo) y `regGive()` en `app.js` (lo que cobra `regalos()`) le da todas las piezas, pone el poder solo
   y avisa «¡Regalo especial!». Cada pieza dice «🎁 Regalo especial · set «…»» (`setTxt`/`cosOrigin`). Prueba: `tpapu`.
+  ✅ **Regalos con mensaje y caja de regalo** (dic 2026, en la rama): la lista del panel se arma sola con `giftSets()` (`tienda.js`:
+  los de `SETG` y los sets del 1.er lugar de cada mes de `TPSETS`, id `tp<AAAAMM>`, p. ej. `tp202611` = «Kaiju volcán»; `giftSet`,
+  `giftPiece` = nombre, icono y categoría de cada pieza). El creador puede escribir un mensaje (`#csetm`, hasta 160 letras; el
+  servidor lo limpia y lo guarda en `m` del regalo en `/cuenta/darlogros`). Al cobrarlo, el celular enseña la **caja de regalo**
+  (`gbShow`/`gbNext`, cola `gbQ`; espera a que no haya aviso de logro ni botón en juego): se abre al tocarla, dice el mensaje y las
+  piezas, y trae «🎬 Ver el set» (vitrina), «✨ Ponérmelo todo» (`gbWear`: cada pieza en su casilla, los poderes y el animalito) y
+  «Cerrar». En el vestidor, «Mis sets» (`#vtools`, `vest2.js`) tiene el botón de la vitrina de cada set completo que tienes. Dibujo
+  de la caja: provisional (CSS, `.gbox`/`.gb-*` al final de `app.css`). Prueba: `tregalo`.
 📨 **Esperando al dueño** (el logo ya quedó): el **logo nuevo de la app** (le pareció feo el de ahora; 1.ª muestra A «La burbuja»,
 B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html` y `logo/opciones.png`: **no le gustaron**;
 2.ª muestra con los animalitos: D «La familia del tablero», E «La placa del ajolote», F «El botón y sus fans» en
@@ -751,6 +766,11 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   (estampas y logros); falta revisarla.
 - Ronda de la v88 (100 pruebas): solo `tdia` falló, y era la prueba: las misiones del día salen al azar y le tocó «Contesta la
   pregunta del día», que ya se había cobrado al contestarla. Ahora usa la primera misión que no esté hecha.
+- **Revisión general (noche del 6 dic 2026)**: recorrido automático por todas las pantallas del celular (320 y 412 de ancho:
+  inicio, jugar, tienda, perfil, las 12 casillas del vestidor y «Hoy») y la sala de la tele (1280, 1920 y 1024 en modo ligero):
+  sin errores ni nada que se salga. Arreglos: el nombre del título en las casillas del pase se encimaba en celulares chicos
+  (ahora la casilla dice «🏷️ Título» y abajo la lista «Títulos del pase»), la caja de regalo ya no sale a media ronda
+  (`gbBusy`), la llave de la tele y la del celular ya no se pisan (`bt-hkey`) y el rescate ya no cobra misiones solas (arriba).
 
 ## PLAN NUEVO (dic 2026) — orden anterior (ya casi todo hecho)
 Orden general del dueño: **primero todo lo técnico** (errores, mecánicas, sistemas), **después los diseños**

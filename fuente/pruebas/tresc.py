@@ -78,6 +78,7 @@ async def main():
         await C.wait_for_timeout(1500)
         await C.wait_for_timeout(1500); await B.evaluate('__resc.regalos()'); await until(B,'__pf.PF.coin===950',10000)
         ok(True,'el creador le regaló 300 fichas desde su panel y le llegaron (950)')
+        ok(await B.evaluate("!Object.keys(__pf.PF.rw||{}).some(k=>/^(md|mw|me|ps):/.test(k))"),'con el rescate no se cobraron solas las misiones ni el pase (cuentan desde que lo recuperó)')
         await B.evaluate('__resc.regalos()'); await B.wait_for_timeout(1500); ok(await B.evaluate('__pf.PF.coin')==950,'el regalo se cobra una sola vez')
         # ---- el creador revisa qué tiene guardado alguien y le da logros a mano (dos toques)
         await C.fill('#creln',nm); await C.click('#crelv'); await until(C,"document.querySelector('#crelinfo').textContent.length>10",8000)
@@ -104,6 +105,18 @@ async def main():
         r1=post('regalos',vj2); r2=post('regalos',dict(vj2,lg=1))
         ok([x.get('f') for x in r1['g']]==[50] and [x.get('a') for x in r2['g']]==[['piedad']],'un celular viejo cobra sus fichas pero los logros se le guardan hasta que tenga la versión nueva')
         await C.screenshot(path='resc_darlogros.png')
+        # ---- regalar un set con mensaje (dic 2026): el creador lo manda desde su panel y al otro le llega la caja con el mensaje
+        nmB=await B.evaluate('__pf.PF.nm')
+        await C.evaluate("document.querySelector('#csets').value='tp202611'"); await C.fill('#csetn',nmB); await C.fill('#csetm','¡Felicidades <b>campeona</b>!   Te lo ganaste')
+        await C.click('#csetb'); await C.wait_for_timeout(200); await C.click('#csetb'); await C.wait_for_timeout(1500)
+        r=post('darlogros',{'t':tc,'n':nm3,'a':['setpapu'],'m':'Hola\u0000 <script>x</script> '+'a'*300}); r3=post('regalos',dict(vj2,lg=1))
+        m3=[x.get('m','') for x in r3['g'] if x.get('a')==['setpapu']]
+        ok(r.get('ok') and m3 and '<' not in m3[0] and '\u0000' not in m3[0] and len(m3[0])<=160,'el servidor guarda el mensaje del regalo limpio y cortito: %s'%(m3[:1],))
+        await B.evaluate('__resc.regalos()'); await until(B,"!!document.querySelector('#gbox')",10000)
+        await B.click('#gbox .gb-box'); await until(B,"!document.querySelector('#gbox .gb-open').hidden",4000)
+        t=await B.text_content('#gbox .gb-msg')
+        ok('Kaiju volcán' in await B.text_content('#gbox h3') and 'campeona' in t and '<' not in t and 'Te lo ganaste' in t,'le llega la caja de regalo con el set y el mensaje del creador: '+t[:60])
+        ok(await B.evaluate("giftSet('tp202611').items.every(k=>__pf.PF.own[k])"),'y ya tiene todas las piezas del set')
         # ---- avisos
         ios='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
         cI,I=await cel("localStorage.setItem('aviso-prueba','true');",user_agent=ios)

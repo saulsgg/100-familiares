@@ -1037,7 +1037,7 @@ details.prof-rg[open]{padding:0 8px 4px}details.prof-rg[open]>summary{padding:10
 .dia-pl{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dia-pl b{font:800 24px 'Lilita One',Rubik,sans-serif;color:#ffb627}.dia-pl span{font-size:13px;opacity:.8}
 .dia-pass{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .dia-pass li{position:relative;background:var(--card2,#35184a);border-radius:12px;padding:6px 4px;text-align:center;font-size:11px;min-height:58px}
-.dia-pass li b{display:block;font-size:15px;color:#fff5f8}.dia-pass li span{display:block;line-height:1.2}.dia-pass li small{display:block;opacity:.7}
+.dia-pass li b{display:block;font-size:15px;color:#fff5f8}.dia-pass li span{display:block;line-height:1.2;overflow-wrap:break-word;word-wrap:break-word}.dia-pass li{min-width:0}.dia-pst{margin-top:8px}.dia-pass li small{display:block;opacity:.7}
 .dia-pass li.big{box-shadow:0 0 0 2px #ffb627 inset}.dia-pass li.lk{opacity:.55}.dia-pass li.ok{background:#1b5a55}
 .dia-pass li i{position:absolute;top:2px;right:4px;font-style:normal;font-size:11px}
 .dia-tokr{display:flex;gap:14px;align-items:center}.dia-tokr .prof-av{flex:0 0 auto;width:76px;height:76px;margin:16px}
@@ -1256,3 +1256,45 @@ html.lite .pd-f.pd-hot{animation:none}
 
 /* DEMO: efecto especial del fondo «Tormenta eléctrica» (vest2.js fgBox) */
 .fg-row{display:flex;gap:12px;align-items:center;margin:6px 0}.fg-row .vt-av{flex:0 0 76px;width:76px;height:76px}.fg-row p{margin:0;font-size:.85em;line-height:1.35}
+/* ===== CAJA DE REGALO de los sets (dic 2026; dibujo provisional) y vitrina del set en el celular ===== */
+.gbox{position:fixed;top:0;right:0;bottom:0;left:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.gb-bg{position:fixed;top:0;right:0;bottom:0;left:0;background:#160920;background:radial-gradient(circle at 50% 42%,rgba(255,45,138,.3),rgba(255,45,138,0) 60%),rgba(22,9,32,.96);animation:gbF .25s ease both}
+.gb-in{position:relative;width:100%;max-width:420px;max-height:100%;text-align:center;color:#fff5f8}
+.gb-t{font:400 30px/1.1 var(--disp,'Lilita One',sans-serif);margin:0 0 18px;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.gb-s{margin:16px 0 0;font-weight:700;opacity:.8;animation:gbB 1.4s ease-in-out infinite}
+.gb-box{position:relative;display:block;width:170px;height:170px;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;animation:gbW 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.gb-box i{position:absolute;display:block;font-style:normal}
+.gb-glow{left:-40px;right:-40px;top:-40px;bottom:-40px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,90,.55),rgba(255,182,39,0));opacity:.5}
+.gb-body{left:18px;right:18px;bottom:0;height:60%;border-radius:12px;background:linear-gradient(90deg,#d81b6f,#ff2d8a 30%,#ff2d8a 70%,#c0145f);box-shadow:inset 0 -8px 0 rgba(0,0,0,.18)}
+.gb-lid{left:8px;right:8px;top:30%;height:17%;border-radius:10px;background:linear-gradient(#ff5aa5,#ff2d8a);box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.gb-rib{left:50%;width:26px;margin-left:-13px;top:30%;bottom:0;background:linear-gradient(90deg,#14a89b,#1fd1c1 40%,#14a89b)}
+.gb-rib::before,.gb-rib::after{content:'';position:absolute;bottom:100%;width:38px;height:30px;border:9px solid #1fd1c1;border-radius:50% 50% 8px 50%;box-sizing:border-box}
+.gb-rib::before{right:50%;transform:rotate(-20deg);transform-origin:100% 100%}.gb-rib::after{left:50%;transform:scaleX(-1) rotate(-20deg);transform-origin:0 100%}
+.gbox.op .gb-box{animation:gbO .7s ease-in both}.gbox.op .gb-lid,.gbox.op .gb-rib::before,.gbox.op .gb-rib::after{animation:gbL .6s cubic-bezier(.3,.6,.4,1) both}
+.gbox.op .gb-glow{animation:gbG .7s ease-out both}
+.gb-open{animation:gbF .4s ease both}
+.gb-e{display:block;font-size:64px;line-height:1;animation:gbP .6s cubic-bezier(.2,.9,.3,1.4) both}
+.gb-k{display:block;margin-top:8px;font-weight:700;opacity:.75}
+.gb-open h3{margin:2px 0 12px;font:400 30px/1.1 var(--disp,'Lilita One',sans-serif);color:#ffb627}
+.gb-msg{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#2a1238;border-left:5px solid #ff2d8a;text-align:left;font-size:17px;font-weight:600;line-height:1.35;word-wrap:break-word}
+.gb-msg small{display:block;margin-bottom:4px;font-size:12px;color:#1fd1c1;font-weight:800}
+.gb-list{display:grid;grid-template-columns:1fr 1fr;grid-gap:8px;margin:0 0 16px;padding:0;list-style:none;text-align:left}
+.gb-list li{display:flex;align-items:center;padding:8px 10px;border-radius:12px;background:#35184a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);animation:gbP .45s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(.25s + var(--i) * 90ms)}
+.gb-list i{flex:none;font-size:22px;font-style:normal;margin-right:8px}
+.gb-list span{min-width:0;font-weight:700;font-size:14px;line-height:1.2}.gb-list small{display:block;font-size:11px;opacity:.65;font-weight:700}
+.gb-btns{display:flex;flex-direction:column;align-items:stretch}.gb-btns>*+*{margin-top:8px}
+.gb-lite .gb-box,.gb-lite .gb-s,.gb-lite .gb-list li,.gb-lite .gb-e,.gb-lite .gb-bg,.gb-lite .gb-open{animation:none!important}
+@keyframes gbF{from{opacity:0}to{opacity:1}}
+@keyframes gbB{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes gbW{0%,40%,100%{transform:rotate(0)}8%{transform:rotate(-7deg) scale(1.03)}16%{transform:rotate(6deg) scale(1.03)}24%{transform:rotate(-4deg)}32%{transform:rotate(2deg)}}
+@keyframes gbO{0%{transform:scale(1)}30%{transform:scale(1.12,.9)}100%{transform:scale(.6);opacity:0}}
+@keyframes gbL{to{transform:translateY(-140px) rotate(-30deg);opacity:0}}
+@keyframes gbG{0%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(2.2)}100%{opacity:0;transform:scale(3)}}
+@keyframes gbP{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.gvit{position:fixed;top:0;right:0;bottom:0;left:0;z-index:420;background:#000;overflow:hidden}
+.gvit iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#000}
+.gvit.rot iframe{left:100%;width:100vh;height:100vw;transform:rotate(90deg);transform-origin:0 0}
+.gv-x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-weight:800}
+.gv-h{display:none;position:absolute;left:0;right:0;bottom:16px;z-index:2;margin:0;text-align:center;font-weight:800;color:#fff;text-shadow:0 2px 4px #000;animation:gbH 3.5s ease both;pointer-events:none}
+.gvit.rot .gv-h{display:block}
+@keyframes gbH{0%,70%{opacity:1}100%{opacity:0}}

@@ -172,11 +172,13 @@ function setSave(i){const L=SETS(),inp=$('#vsetn');const n=(inp&&inp.value||'').
 function setUse(i){const x=SETS()[i];if(!x)return;UNDO=cur();wear(x.e);tools();B.toast('👗 Te pusiste «'+x.n+'»')}
 function tools(){const p=$('#ptab-v'),sl=$('#vslots');if(!p||!sl)return;let t=$('#vtools');if(!t){t=document.createElement('div');t.id='vtools';t.className='vtools';sl.after(t)}
   t.hidden=sl.hidden;if(t.hidden)return;const L=SETS();
-  t.innerHTML=`<div class="vt-bar"><button type="button" class="ghost sm" data-vt="seen">👀 Así me ven</button><button type="button" class="ghost sm" data-vt="sur">🎲 Sorpréndeme</button>${UNDO?'<button type="button" class="ghost sm" data-vt="undo">↩️ Deshacer</button>':''}</div>
+  /* sets completos que tienes y que traen su vitrina (dic 2026): un botón para verla */
+  const VS=typeof giftSets==='function'?giftSets().filter(x=>x.vit&&x.items.length&&x.items.every(k=>PF.own&&PF.own[k])):[];
+  t.innerHTML=`${VS.length?`<p class="vsl-lab">Mis sets <b>Velos en su vitrina</b></p><div class="vt-bar">${VS.map(x=>`<button type="button" class="ghost sm" data-vt="vit" data-v="${esc(x.vit)}">🎬 ${esc(x.e)} ${esc(x.n)}</button>`).join('')}</div>`:''}<div class="vt-bar"><button type="button" class="ghost sm" data-vt="seen">👀 Así me ven</button><button type="button" class="ghost sm" data-vt="sur">🎲 Sorpréndeme</button>${UNDO?'<button type="button" class="ghost sm" data-vt="undo">↩️ Deshacer</button>':''}</div>
     <p class="vsl-lab">Mis conjuntos <b>Hasta 3, con nombre</b></p><div class="vt-sets">${[0,1,2].map(i=>{const x=L[i];return x?`<div class="vt-set"><button type="button" class="vt-su" data-vt="use" data-i="${i}"><i class="vt-av sm${auraCls(x.e.a)}">${avSVG(avOf(x.e))}</i><b>${esc(x.n)}</b></button><button type="button" class="vt-sd" data-vt="del" data-i="${i}" aria-label="Borrar ${esc(x.n)}">✕</button></div>`:`<button type="button" class="vt-set empty" data-vt="new" data-i="${i}">＋ Guardar lo que traigo</button>`}).join('')}</div>`}
 document.addEventListener('click',ev=>{const b=ev.target.closest('#vtools [data-vt]');if(!b)return;const k=b.dataset.vt,i=+b.dataset.i;
   if(k==='seen')seen();else if(k==='sur')surprise();else if(k==='undo'){if(UNDO){wear(UNDO);UNDO=null;tools()}}
-  else if(k==='use')setUse(i);
+  else if(k==='use')setUse(i);else if(k==='vit'){if(B.vitOpen)B.vitOpen(b.dataset.v)}
   else if(k==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='¿Borrar?';return}SETS().splice(i,1);B.pfSave();tools()}
   else if(k==='new'){sheet('vsetq',`<h3>👗 Guardar conjunto</h3><p class="vt-s">Ponle nombre a lo que traes puesto.</p><div class="vt-big"><i class="vt-av lg${auraCls(PF.eq.a)}">${avSVG(avOf(cur()))}</i></div><form class="dia-f" id="vsetf"><input id="vsetn" maxlength="16" placeholder="Por ejemplo: Navideño" autocomplete="off"><button type="submit" class="big">Guardar</button></form>`);
     $('#vsetf').addEventListener('submit',e=>{e.preventDefault();setSave(i);const q=$('#vsetq');if(q)q.remove()})}});

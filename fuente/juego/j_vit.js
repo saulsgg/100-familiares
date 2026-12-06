@@ -20,13 +20,34 @@ const VIT=(()=>{
         {k:'bu',id:'bu_papu',d:'Tus mensajes en una pantalla verde que se descompone',msg:['¡Ese robo estuvo épico!','Ya ni nos vieron venir']},
         {k:'fo',id:'fo_papu',d:'Tu animalito en una ciudad de noche bajo la lluvia'},
         {k:'hz',id:'papu',d:'En la carrera deja 8 ecos de colores, como en cámara lenta'},
-        {k:'pw',id:'papu_st',d:'Robo grande: las fichas robadas proyectan sus fotogramas hacia tu marcador',slow:.42}]}
+        {k:'pw',id:'papu_st',d:'Robo grande: las fichas robadas proyectan sus fotogramas hacia tu marcador',slow:.42}]},
+    capri:{n:'Caprini',e:'🔴',c:'#ff2a3a',c2:'#ff8a95',bg:'#14030a',bg2:'#3a0812',
+      steps:[
+        {k:'ce',id:'ce_capri',d:'Apagón: la sala se va a negro entre rayos rojos y apareces en la interferencia',slow:.5},
+        {k:'au',id:'au_capri',d:'Un campo magnético rojo con rayos que le dan vueltas a tu animalito'},
+        {k:'wr',id:'capri',d:'Tus respuestas llegan hackeadas: se descomponen en rojo y se arman',words:['Tortuga','Mi abuelita'],slow:.5},
+        {k:'ti',id:'ti_capri',d:'«IA Rebelde» en letras rojas que fallan como pantalla'},
+        {k:'bu',id:'bu_capri',d:'Tus mensajes con interferencia roja',msg:['Ya hackeé el tablero','No me pueden apagar']},
+        {k:'fo',id:'fo_capri',d:'Tu animalito en medio de una tormenta eléctrica'},
+        {k:'hz',id:'capri',d:'Un corcel magnético que suelta rayos en la carrera'},
+        {k:'pw',id:'capri_mv',d:'MVP: tu tarjeta junta un campo rojo, suelta rayos y revienta un pulso EMP',slow:.5}]},
+    /* el set del 1.er lugar de noviembre 2026 (se puede regalar: giftSets en tienda.js) */
+    lava:{n:'Kaiju volcán',e:'🌋',c:'#ff6b1a',c2:'#ffd23f',bg:'#120605',bg2:'#3a120a',
+      steps:[
+        {k:'av',id:'lava',n:'Kaiju «Lava»',d:'El kaiju como tu animalito: respira, le laten los ojos, echa vapor y ruge'},
+        {k:'ce',id:'ce_kaiju',d:'El borde de tu fila se calienta, da un destello y se vuelve lava que corre',slow:.5},
+        {k:'au',id:'au_kaiju',n:'Anillo de magma',d:'Un anillo de magma con rayos morados y cristales de ámbar'},
+        {k:'wr',id:'kaiju',n:'Lava viva',d:'Tus respuestas brotan al rojo blanco, rebotan y se enfrían como lava',words:['Tortuga','Mi abuelita']},
+        {k:'bu',id:'bu_kaiju',d:'Tus mensajes con la cabeza del kaiju y vetas de lava',msg:['¡Ese robo quemó!','Agárrense que viene la lava']},
+        {k:'pw',id:'lava_st',d:'Robo grande: las fichas robadas se derriten y los puntos vuelan con fuego a tu marcador',slow:.45},
+        {k:'pw',id:'lava_mv',d:'MVP: un aliento de lava sale de tu tarjeta hacia el cielo',slow:.5},
+        {k:'pw',id:'lava_cl',d:'Ganar sin que les roben: destello, temblor y lluvia de brasas'}]}
   };
   const $v=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const LITE=()=>{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
-  const CAT={ce:'Entrada',au:'Aura',wr:'Letras',ti:'Título',bu:'Burbuja',fo:'Fondo',hz:'Caballo',pw:'Poder'};
+  const CAT={av:'Animalito',ce:'Entrada',au:'Aura',wr:'Letras',ti:'Título',bu:'Burbuja',fo:'Fondo',hz:'Caballo',pw:'Poder'};
   const pieceName=st=>{if(st.n)return st.n;if(st.k==='pw'){const p=typeof PWRM!=='undefined'&&PWRM[st.id];return p?p.n:st.id}
-    const x=typeof SHOPM!=='undefined'&&SHOPM[st.k+':'+st.id];return x?String(x.n).replace(/^(Entrada|Aura|Burbuja|Fondo|Letras)[:]?\s*/,'').replace(/^«|»$/g,''):st.id};
+    const x=typeof SHOPM!=='undefined'&&SHOPM[st.k+':'+st.id];return x?String(x.n).replace(/^(Entrada|Aura|Burbuja|Fondo|Letras)(:\s*|\s+)(?!de\b)/,'').replace(/^«|»$/g,''):st.id};
 
   /* ===== cámara lenta de toda la página ===== */
   const TS=(()=>{let on=false,rate=1,b0=0,v0=0,nid=1,raf=0;const T=new Map(),pn=performance.now.bind(performance),st0=window.setTimeout,ct0=window.clearTimeout,si0=window.setInterval,ci0=window.clearInterval,rf0=window.requestAnimationFrame,an0=Element.prototype.animate;
@@ -98,8 +119,9 @@ const VIT=(()=>{
       const go=async()=>{const el=li();if(!el)return;await ENT.fx(st.id,el,{room,snd:(n,v)=>{try{sfr(n,v)}catch(e){}},p:{n:PL.n,t:ti?ti.t:'',tc:ti?ti.c.trim():'',av:PL.av,au:q.a}})};
       li().style.opacity='0';await wait(600);li().style.opacity='';await go();await wait(400);
       if(st.slow&&!LITE()){await zoom(li(),1.22,650,330);await slowOn(st.slow);await go();slowOff();await wait(300);await unzoom()}await wait(400)},
+    async av(st){await scene(`<div class="vt-au"><span class="j-pav vt-big">${avSVG(st.id)}</span><div class="vt-small"><small>Así se ve en la sala</small><ul class="j-pl">${row(PL,1)}</ul></div></div>`,'vs-au');await wait(4600)},
     async au(st){await scene(`<div class="vt-au"><span class="j-pav vt-big${auraCls(st.id)}">${avOf()}</span><div class="vt-small"><small>Así se ve en la sala</small><ul class="j-pl">${row(PL,1)}</ul></div></div>`,'vs-au');await wait(5000)},
-    async wr(st){const sc=await scene(`<div class="vt-wr w-${E(st.id)}"><div class="vt-who"><span class="j-pav${auraCls(eq().a)}">${avOf()}</span><b>${E(PL.n)}</b><small>contestó:</small></div><div class="l3-qb j-saytx"></div></div>`,'vs-wr'),box=sc.querySelector('.j-saytx');
+    async wr(st){const sc=await scene(`<div class="vt-wr wrp w-${E(st.id)}"><div class="vt-who"><span class="j-pav${auraCls(eq().a)}">${avOf()}</span><b>${E(PL.n)}</b><small>contestó:</small></div><div class="l3-qb j-saytx"></div></div>`,'vs-wr'),box=sc.querySelector('.j-saytx');
       const say=async w=>{box.removeAttribute('data-win');box.innerHTML=cellsHTML(w);const ms=wrIn(box,st.id)||0;await wait(Math.max(1400,ms)+900)};
       await wait(500);for(const w of st.words||['Tortuga'])await say(w);
       if(st.slow&&!LITE()){box.innerHTML=cellsHTML(' ');await zoom(box,1.25);await slowOn(st.slow);await say((st.words||['Tortuga'])[0]);slowOff();await unzoom()}},
@@ -130,14 +152,18 @@ const VIT=(()=>{
       V.cap.querySelector('b').innerHTML=`${E(S.e)} Set «${E(S.n)}» completo`;V.cap.querySelector('span').textContent=`${S.steps.length} piezas`;V.cap.hidden=false;await wait(4200)}
   };
   async function play(id,o){o=o||{};const S=typeof id==='object'?id:SETS[id];if(!S)return;build(S);const me=++RUNID;
+    /* si el set trae animalito (el kaiju), sale con él en todas sus escenas */
+    const av0=PL.av,sa=S.steps.find(x=>x.k==='av');if(sa)PL.av=sa.id;
     try{for(let i=0;i<S.steps.length;i++){if(me!==RUNID)return;const st=S.steps[i];dot(i);cap(st);if(o.only&&o.only.indexOf(st.k)<0)continue;const f=st.fn||SC[st.k];if(f)await f(st,api)}
       if(me!==RUNID)return;dot(S.steps.length);await (S.end||SC.end)(S,api)}catch(e){console.warn('vitrina',e)}
-    if(me===RUNID&&!o.keep)close()}
+    PL.av=av0;if(me===RUNID&&!o.keep)close()}
   /* para las propuestas: otros sets se agregan aquí (SETS[id] = {...}) */
   const api={play,close,SETS,TS,SC,cap:s=>V&&cap(s),scene:(h,c)=>V&&scene(h,c),wait,zoom,unzoom,slowOn,slowOff,build:id=>build(SETS[id]),get V(){return V},
     boardHTML,boardEls,roll,mvpHTML,sala,row,avOf,PL,PALS,LITE,E,eq,titOf,
     /* para las propuestas: un fondo de muestra (formato de FOND, id «fo_» + letras) en el animalito */
     fond:(id,F)=>{FOND[id]=F;return avComp(avJoin(PL.av,'','',id))}};
-  try{const q=new URLSearchParams(location.search).get('vit');if(q&&SETS[q]&&!/[?&]vitjs=/.test(location.search))addEventListener('load',()=>setTimeout(()=>{window.__vitDone=0;play(q,{keep:1}).then(()=>{window.__vitDone=1})},600))}catch(e){}
+  try{const q=new URLSearchParams(location.search).get('vit');if(q&&SETS[q]&&!/[?&]vitjs=/.test(location.search))addEventListener('load',()=>setTimeout(()=>{window.__vitDone=0;play(q,{keep:1}).then(()=>{window.__vitDone=1})},600));
+    /* la que abre el celular (vitsolo): al cerrarla con ✕ le avisa para que quite la ventanita */
+    if(/[?&]vitsolo=1/.test(location.search)){document.documentElement.classList.add('vitsolo');window.__vitClosed=()=>{try{parent.postMessage({vit:'close'},location.origin)}catch(e){}}}}catch(e){}
   return api})();
 window.__j.vit=VIT;

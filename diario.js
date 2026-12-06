@@ -88,6 +88,12 @@ function chHTML(){let h='';for(const id in SETCH){const S=SETCH[id];if(!chOn(S))
 const PXL=120,PMAX=30;
 const PASS=(()=>{const L=[];for(let l=1;l<=PMAX;l++){let r={l,c:l*5+40};if(l%5===0)r={l,est:1,c:60};if(l===10)r={l,it:'ti:ti_pase1',c:100};if(l===20)r={l,it:'ti:ti_pase2',c:150};if(l===30)r={l,it:'ti:ti_pase3',c:500};L.push(r)}return L})();
 const pxp=()=>Math.max(0,(+PF.c.pxp||0)-(+PF.mi.pb||0)),plv=()=>Math.min(PMAX,Math.floor(pxp()/PXL));
+/* después de un rescate de perfil sus contadores viejos llegan de golpe: las misiones y el pase cuentan desde ahora (lo ya
+   cobrado se respeta: el pase se queda en el nivel más alto que ya cobró este mes) para que no se cobren solos (dic 2026) */
+function rebase(){roll();const mi=PF.mi,s=snap(),mx=o=>{const r=Object.assign({},s);if(o&&typeof o==='object')for(const k in r)r[k]=Math.max(r[k],+o[k]||0);return r};
+  mi.bd=mx(mi.bd);mi.bw=mx(mi.bw);if(mi.ek)mi.be=mx(mi.be);
+  let top=0;PASS.forEach(r=>{if(PF.rw['ps:'+mi.pm+':'+r.l])top=Math.max(top,r.l)});mi.pb=Math.max(+mi.pb||0,(+PF.c.pxp||0)-top*PXL);save()}
+window.__diaRebase=rebase;
 function passCheck(){roll();const m=PF.mi.pm,lv=plv();let n=0;
   PASS.forEach(r=>{if(r.l>lv)return;const id='ps:'+m+':'+r.l;if(PF.rw[id])return;PF.rw[id]=Date.now();n++;let x=`+${r.c} 🪙`;B.coinAdd(r.c);
     if(r.it){if(!PF.own[r.it]){PF.own[r.it]=1;const it=itemOf(r.it);if(it)x+=` · ${it.n}`}else{B.coinAdd(150);x+=' · +150 🪙 (ya tenías el título)'}}
@@ -237,7 +243,7 @@ function tabSem(){const L=missions().filter(x=>x.g==='mw');return `<section clas
 function tabPase(){const xp=pxp(),lv=plv(),m=PF.mi.pm,in1=xp-lv*PXL;
   return `<section class="dia-card dia-ps"><h3>🎫 ${mesTxt(m)} <small>gratis · se reinicia cada mes</small></h3><div class="dia-pl"><b>Nivel ${lv}</b><span>${lv>=PMAX?'¡Completaste el pase!':in1+' de '+PXL+' ⭐ para el nivel '+(lv+1)}</span></div>${bar(lv>=PMAX?1:in1,lv>=PMAX?1:PXL)}
     <p class="dia-s">⭐ salen de jugar (25, +15 si ganas), las misiones (40 del día, 150 de la semana) y la pregunta del día (20).</p>
-    <ol class="dia-pass">${PASS.map(r=>{const got=!!PF.rw['ps:'+m+':'+r.l],it=r.it&&itemOf(r.it);return `<li class="${got?'ok':r.l<=lv?'':'lk'}${r.it?' big':''}"><b>${r.l}</b><span>${it?'🏷️ '+esc(it.n):r.est?'🧩 Estampa':'🪙'} <small>+${r.c} 🪙</small></span>${got?'<i>✅</i>':''}</li>`}).join('')}</ol></section>`}
+    <ol class="dia-pass">${PASS.map(r=>{const got=!!PF.rw['ps:'+m+':'+r.l],it=r.it&&itemOf(r.it);return `<li class="${got?'ok':r.l<=lv?'':'lk'}${r.it?' big':''}"><b>${r.l}</b><span>${it?'🏷️ Título':r.est?'🧩 Estampa':'🪙'} <small>+${r.c} 🪙</small></span>${got?'<i>✅</i>':''}</li>`}).join('')}</ol>${(()=>{const T=PASS.filter(r=>r.it&&itemOf(r.it));return T.length?`<p class="dia-s dia-pst">🏷️ Títulos del pase: ${T.map(r=>`nivel ${r.l} «${esc(itemOf(r.it).n)}»`).join(' · ')}</p>`:''})()}</section>`}
 function tabEv(){const e=evNow();if(!e)return '<p class="dia-s">Ahorita no hay evento.</p>';const left=evLeft(e);
   if(!e.big)return `<section class="dia-card"><h3>${e.e} ${esc(e.n)}</h3><p class="dia-s">Entra cada día del evento y llévate un regalo.${left?` Quedan ${left} ${left===1?'día':'días'}.`:' ¡Hoy es el último día!'}</p></section>`;
   const L=missions().filter(x=>x.g==='me'),n=evStreakN(),k=evKey(e),tok=!!PF.own[e.item],egg=!!PF.rw['egg:'+k];

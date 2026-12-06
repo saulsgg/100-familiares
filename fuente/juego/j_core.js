@@ -199,7 +199,8 @@ NH.av=AV.slice();NH.foul=FOUL;
 wInit();ckBuild();ckReset();drawTeamAvs();scoreShow();[0,1].forEach(t=>{$('#ts'+t).dataset.v=G.sc[t];$('#ts'+t).textContent=G.sc[t]});drawBoard();qReset0();ctl('idle');stInit();
 try{document.fonts.load('40px "Lilita One"')}catch(e){}
 note('Escaneen el QR con los celulares para tener un botón cada quien, o jueguen con los botones de esta pantalla.');
-nhOpen();openLobby();
+/* la vitrina sola (vitsolo=1: la abre el celular para ver un set) no abre sala ni se conecta */
+if(!/[?&]vitsolo=1/.test(location.search)){nhOpen();openLobby()}
 window.__j={G,F,NH,BZ,CK,WH,CFG,get R(){return R},vm:()=>viewMsg()};
 
 /* ===================== DESEMPATE: MUERTE SÚBITA =====================

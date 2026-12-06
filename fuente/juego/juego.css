@@ -854,3 +854,7 @@ body.vit-on #toast,body.vit-on .toast,body.vit-on .unl,body.vit-on .lite-note{di
 .vit .vt-mvp .vt-big{width:260px;height:260px}
 .vit .vt-mvc .vt-nm{margin-top:16px;font-size:44px}
 .vit .vt-mvc small{margin-top:8px;font:700 20px Rubik,sans-serif;color:rgba(255,245,248,.7)}
+/* la fila de la vitrina es la base de los efectos que van dentro de ella (p. ej. el borde de lava de la entrada del kaiju) */
+.vit .j-pl li{position:relative}
+/* la vitrina que abre el celular ya trae su ✕ afuera (#gvit .gv-x) */
+.vitsolo .vt-x{display:none}

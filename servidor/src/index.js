@@ -232,7 +232,9 @@ export class Cuentas extends DurableObject {
       }
       const ids = Array.isArray(b.a) ? [...new Set(b.a.filter(x => typeof x === 'string' && /^[a-z0-9]{2,16}$/.test(x)))].slice(0, 80) : [];
       if (!ids.length) return json({ e: 'datos' }, 400);
-      const L = (await S.get('g:' + uid)) || []; L.push({ id: rid(), f: 0, a: ids, t: Date.now() }); await S.put('g:' + uid, L.slice(-20));
+      /* con un mensaje del creador (dic 2026: los sets de regalo llegan en una caja con su mensaje); solo texto, corto */
+      const m = typeof b.m === 'string' ? b.m.replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160) : '';
+      const L = (await S.get('g:' + uid)) || []; L.push(Object.assign({ id: rid(), f: 0, a: ids, t: Date.now() }, m ? { m } : {})); await S.put('g:' + uid, L.slice(-20));
       return json({ ok: 1, n: acc.n || String(b.n).slice(0, 14), a: ids.length });
     }
     /* pregunta del día (plan grande, dic 2026): cada quien manda su respuesta con la llave de su grupo (la da la tele;
