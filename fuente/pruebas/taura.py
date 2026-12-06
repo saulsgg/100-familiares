@@ -49,21 +49,21 @@ async def main():
         ok((pv['a'].count('url(')==1),'en la sala (chiquito) va sin el emoji')
         old=await g.evaluate("getComputedStyle(document.querySelector('.j-pav.aul-rayo')).boxShadow")
         ok(old!='none','el aura de antes conserva su anillo: '+old[:40])
-        await g.evaluate("document.querySelector('.j-pav.auv').scrollIntoView({block:'center'})"); await g.wait_for_timeout(400); await g.screenshot(path='aura_sala.png')
+        await g.evaluate("document.querySelector('.j-pav.auv').scrollIntoView({block:'center'})"); await g.wait_for_timeout(400); await g.screenshot(path=os.path.join(HERE,'aura_sala.png'))
         # modo ligero: la versión quieta
         s0=await g.evaluate("window.__s0=getComputedStyle(document.querySelector('.j-pav.aul-mente'),'::before').backgroundImage")
         await g.evaluate("document.documentElement.classList.add('lite')")
         await _u(g,"getComputedStyle(document.querySelector('.j-pav.aul-mente'),'::before').backgroundImage!==window.__s0",3000)   # con la máquina ocupada tarda un poco
         s1=await g.evaluate("getComputedStyle(document.querySelector('.j-pav.aul-mente'),'::before').backgroundImage")
         ok(s0!=s1 and 'blob:' in s1,'en modo ligero cambia a la imagen quieta')
-        await g.screenshot(path='aura_sala_lite.png'); await g.evaluate("document.documentElement.classList.remove('lite')")
+        await g.screenshot(path=os.path.join(HERE,'aura_sala_lite.png')); await g.evaluate("document.documentElement.classList.remove('lite')")
         # celular: perfil grande con emoji, puntitos del vestidor con el centro oscuro, chat chiquito sin emoji
         await A.evaluate("document.querySelectorAll('.unl').forEach(x=>x.hidden=true);document.querySelector('#unl').hidden=true")
         await A.evaluate("__bt&&0"); await A.evaluate("document.querySelector('#prof').hidden=false;__pf.pfCheck&&0")
         await A.evaluate("document.querySelector('#v-home [data-prof]')&&document.querySelector('#v-home [data-prof]').click()"); await A.wait_for_timeout(500)
         pa=await A.evaluate("(()=>{const e=document.querySelector('#profav');return{c:e.className,a:getComputedStyle(e,'::after').backgroundImage}})()")
         ok('auv' in pa['c'] and pa['a'].count('url(')==2,'en tu perfil (grande) va la capa de enfrente con el emoji: '+pa['c'])
-        await A.screenshot(path='aura_perfil.png')
+        await A.screenshot(path=os.path.join(HERE,'aura_perfil.png'))
         # el aura (160 % del animalito) no tapa el nombre en tu perfil ni en el vestidor, ni se sale de la tarjeta
         OVL='''(([a,b,box])=>{const r=document.querySelector(a).getBoundingClientRect(),n=document.querySelector(b).getBoundingClientRect(),k=document.querySelector(box).getBoundingClientRect(),e=r.width*.3,o={l:r.left-e,t:r.top-e,r:r.right+e,b:r.bottom+e};
           const hit=!(n.right<=o.l||n.left>=o.r||n.bottom<=o.t||n.top>=o.b);return {hit,out:o.l<k.left-1||o.r>k.right+1||o.t<k.top-1||o.b>k.bottom+1}})'''
@@ -81,7 +81,7 @@ async def main():
         ok('radial-gradient' in dot,'en los puntitos del vestidor el centro queda oscuro')
         ch=await A.evaluate("(()=>{const d=document.createElement('div');d.className='chat-m';d.innerHTML='<div class=\"bub\"><i class=\"aura aul-rompe auv\"></i></div>';document.body.appendChild(d);const v=getComputedStyle(d.querySelector('i'),'::after').backgroundImage;d.remove();return v})()")
         ok(ch.count('url(')==1,'en el chat (chiquito) va sin el emoji')
-        await A.evaluate("document.querySelector('#vslots [data-vcat=a]').click()"); await A.wait_for_timeout(200); await A.evaluate("document.querySelector('#profeq [data-cat=a]').scrollIntoView()"); await A.wait_for_timeout(300); await A.screenshot(path='aura_vestidor.png')
+        await A.evaluate("document.querySelector('#vslots [data-vcat=a]').click()"); await A.wait_for_timeout(200); await A.evaluate("document.querySelector('#profeq [data-cat=a]').scrollIntoView()"); await A.wait_for_timeout(300); await A.screenshot(path=os.path.join(HERE,'aura_vestidor.png'))
         print('errores',errs); await b.close()
     if bad: print('NO PASÓ:',bad)
 asyncio.run(main())
