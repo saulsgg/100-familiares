@@ -437,6 +437,11 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     Caballo A «Corcel de relojería» / B «Galope congelado» · Entrada A «Las manecillas» / B «Grieta en el tiempo». Al ponerlas en
     el juego van con los ids de siempre (`AU.creador`, `WRIN.creador`, `.tit-atm`, `bu_creador`, `fo_creador`, `HSKIN.creador`,
     `ENT.atm`).
+  - 📨 **Kaiju volcán (Lava), mejoras** (`prop_lava.js` → `lava_p.mp4`, esperando que escoja A, B o «se queda la de ahora»):
+    Aura A «Volcán despierto» / B «Corona de llamas» · Letras A «Forja» / B «Erupción» · Burbuja A «Basalto» / B «Lava que
+    gotea» · Entrada A «Erupción» (géiser) / B «Meteoro» · Robo grande A «Río de lava» / B «Bombas de lava» · MVP A «Erupción»
+    / B «Corona de magma» · Ganar sin que les roben A «Muralla de obsidiana» / B «Fuegos de lava». El icono no se toca. Ids de
+    siempre al ponerlas (`AU.kaiju`, `WRIN.kaiju`, `bu_kaiju`, `ce_kaiju`/`ENT.X.kaiju`, `FXP.lava.st/mv/cl`).
 - 📨 **Después de Papupistan y Caprini (lo pidió el dueño, dic 2026)**: (1) **regalar cualquier set** (también de edición limitada; lista
   automática de sets) con **mensaje** del creador; al abrir el juego, animación de **caja de regalo** con el mensaje y las piezas que
   salen, y botones «🎬 Ver el set» y «Ponérmelo todo»; (2) **vitrina del set** (showcase): escenario aparte sin tablero donde cada pieza
