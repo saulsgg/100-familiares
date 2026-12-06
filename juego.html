@@ -1810,6 +1810,13 @@ body.vit-on #toast,body.vit-on .toast,body.vit-on .unl,body.vit-on .lite-note{di
 .vit .vt-end em.j-ptit{display:block;margin:10px 0 0;font-size:34px}
 .vit .vt-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;margin:24px 0 0;padding:0;list-style:none;font:800 21px/1.2 Rubik,sans-serif}
 .vit .vt-list small{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--vc)}
+.vit .vt-cap b em.vt-tag{display:inline-block;min-width:38px;margin-right:8px;padding:2px 10px;border-radius:9px;background:var(--vc);color:#000;font-style:normal;font-size:24px;vertical-align:3px}
+.vit .vt-mvc{display:flex;flex-direction:column;align-items:center}
+.vit .vt-mvt{font:900 34px/1 Rubik,sans-serif;color:#ffd36a;letter-spacing:.12em;margin-bottom:18px;text-shadow:0 0 14px rgba(255,182,39,.7)}
+.vit .vt-mvp{display:block;padding:14px;border-radius:50%}
+.vit .vt-mvp .vt-big{width:260px;height:260px}
+.vit .vt-mvc .vt-nm{margin-top:16px;font-size:44px}
+.vit .vt-mvc small{margin-top:8px;font:700 20px Rubik,sans-serif;color:rgba(255,245,248,.7)}
 
 /* ===== foto finish: carrera de caballos (galope, polvo, cerca y meta) ===== */
 .hr{--hw:46px;position:relative;display:grid;gap:3px;margin:4px 0;padding:17px 8px 7px;border-radius:14px;overflow:hidden;text-align:left;color:#fff;
@@ -7070,6 +7077,8 @@ function fxClone(el,r){const c=el.cloneNode(true);c.removeAttribute('id');c.quer
 const fxRect=el=>{try{return el.getBoundingClientRect()}catch(e){return{left:0,top:0,width:0,height:0,right:0,bottom:0}}};
 /* ¿modo ligero? */
 const fxLite=()=>{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
+/* para las propuestas que se graban en la vitrina (fuente/rediseno/vitrina/prop_*.js), que van fuera del juego */
+window.__j.fxk={kR,kP,kA,kQuake,kNow,kSpr,kFx,kRing,kEmbers,kBoom,kTm,fxLay,fxDone,fxFilt,fxClone,fxRect,fxLite};
 window.__j.efx={cinta:function(){return cinta.apply(window,arguments)},holdC:fxHoldCinta,snd:kSnd,sndLoad:fxSndLoad,sndBuf:KBUF,sndLog:KSN,fx:kFx,beam:kBeam,quake:kQuake,lay:fxLay,stop:fxStop,files:FXSND,fly:(t,pts)=>flyChip($('#bv'),$('#ts'+t),'+'+pts,t?'gold':'teal',800,()=>{})};
 
 /* ===================== PAQUETES DE EFECTOS POR SET (dic 2026) =====================
@@ -7613,7 +7622,7 @@ FXP.capri=(()=>{
     Tm(TP+1200,()=>{const tb=kNow();let bt=-1e9,B=[];E.d((x,t,dt)=>{if(t-tb>END-TP-1400)return false;const r=fxRect(pl);
       if(t-bt>75){bt=t;B=[];if(Math.random()<.75){const s=Math.random(),P=edge(r,s,s+kR(.05,.12),7);B.push([P,1.7]);branch(P,1,30).forEach(b=>B.push([b,1]))}}
       B.forEach(P=>bolt(x,P[0],P[1],.95));for(let n=Math.floor(dt*20+Math.random()*.5);n>0;n--){const p=per(r,Math.random());E.p({x:p[0],y:p[1],vx:kR(-60,60),vy:kR(-90,10),g:200,life:kR(300,600),s:kR(1.4,2.4),a:1,spr:'rspark'})}return true})})})}
-  return{ce:'ce_capri',entMs:2900,ent,mv}})();
+  return{ce:'ce_capri',entMs:2900,ent,mv,h:{zig,branch,line,bolt,per,edge,ring,wave,noise,slices}}})();
 Object.keys(FXP).forEach(k=>{const P=FXP[k];if(!P||!P.ent||!P.ce||!window.ENT||!ENT.X)return;const f=(F,el,ms,o,lite)=>P.ent(F,el,ms,o||{},lite);f.ms=P.entMs||3600;ENT.X[P.ce.replace(/^ce_/,'')]=f});
 window.__j.fxp=FXP;
 
@@ -7681,7 +7690,7 @@ const VIT=(()=>{
     document.body.classList.add('vit-on');d.querySelector('.vt-x').addEventListener('click',()=>close());addEventListener('resize',fit);fit();if(!LITE())TS.install();return V}
   function close(quiet){RUNID++;if(!V)return;try{if(typeof fxStop==='function')fxStop()}catch(e){}try{ENT.stop()}catch(e){}TS.uninstall();removeEventListener('resize',fit);V.d.remove();document.body.classList.remove('vit-on');V=null;if(!quiet)try{window.__vitClosed&&window.__vitClosed()}catch(e){}}
   /* letrero de abajo: «Entrada · Modo Papupistan» y qué hace */
-  function cap(st){const c=V.cap;if(!st){c.hidden=true;return}c.querySelector('b').innerHTML=`${E(CAT[st.k]||'')} <i>·</i> ${E(pieceName(st))}`;c.querySelector('span').textContent=st.d||'';c.hidden=false;
+  function cap(st){const c=V.cap;if(!st){c.hidden=true;return}c.querySelector('b').innerHTML=`${st.tag?`<em class="vt-tag">${E(st.tag)}</em> `:''}${E(st.cat||CAT[st.k]||'')} <i>·</i> ${E(pieceName(st))}`;c.querySelector('span').textContent=st.d||'';c.hidden=false;
     c.animate([{opacity:0,transform:'translate(-50%,16px)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'})}
   function dot(i){V.d.querySelectorAll('.vt-dots li').forEach((l,j)=>{l.classList.toggle('on',j===i);l.classList.toggle('done',j<i)})}
   /* cambio de escena: lo de antes se va, lo nuevo entra con un empujoncito de cámara */
@@ -7701,6 +7710,16 @@ const VIT=(()=>{
   const row=(p,me)=>{const q=me?eq():{},ti=me?titOf():null;return `<li class="${me?'vt-me':''}" data-uid="${me?'vt-me':E(p.n)}"><span class="j-pav${me?auraCls(q.a):''}">${avSVG(p.av)}</span><span class="j-pn"><span>${E(p.n)}${ti?` <em class="j-ptit${ti.c}">«${E(ti.t)}»</em>`:''}</span><small class="good">Listo</small></span></li>`};
   const sala=(me)=>`<div class="vt-sala"><div class="j-team" style="--tc:#1fd1c1"><header><span class="tav">${avSVG('xolo')}</span><div class="j-tnw"><b class="vt-tn">Los Dorados</b><small>3 jugadores</small></div></header><ul class="j-pl">${PALS.map(p=>row(p)).join('')}${me?row(PL,1):''}</ul></div></div>`;
 
+  /* el tablerito del poder: 4 fichas destapadas (A) y 4 tapadas; marcadores de los dos equipos */
+  const BA=[['Perro',38],['Gato',24],['Pájaro',14],['Pez',9]];
+  const boardHTML=A=>{A=A||BA;const H=[];for(let i=A.length+1;i<=8;i++)H.push(String(i));return `<div class="vt-gm"><div class="vt-tms"><div class="vt-tm t0" style="--tc:#1fd1c1"><span class="tav">${avSVG('xolo')}</span><b>Los Dorados</b><i class="vt-pt">120</i></div>
+        <div class="vt-tm t1" style="--tc:#ffb627"><span class="tav">${avSVG(PL.av)}</span><b>Los Veloces</b><i class="vt-pt">40</i></div></div>
+        <div class="vt-bd">${A.map((a,i)=>`<div class="vt-tile on"><i>${i+1}</i><b>${E(a[0])}</b><em>${a[1]}</em></div>`).join('')}${H.map(n=>`<div class="vt-tile"><i>${n}</i></div>`).join('')}</div></div>`};
+  const roll=(pt,a,b,tm,ms)=>{const t0=performance.now(),f=()=>{const u=Math.min(1,(performance.now()-t0)/(ms||700));pt.textContent=Math.round(a+(b-a)*u);if(u<1&&pt.isConnected)requestAnimationFrame(f)};f();
+    if(tm)tm.animate([{transform:'scale(1)'},{transform:'scale(1.12)',offset:.3},{transform:'scale(1)'}],{duration:600})};
+  const boardEls=()=>{const sc=V.sc;return{sc,gm:sc.querySelector('.vt-gm'),bd:sc.querySelector('.vt-bd'),tm:[...sc.querySelectorAll('.vt-tm')],pt:[...sc.querySelectorAll('.vt-pt')],tiles:[...sc.querySelectorAll('.vt-tile.on')],all:[...sc.querySelectorAll('.vt-tile')]}};
+  /* la tarjeta del MVP del final, en grande */
+  const mvpHTML=()=>`<div class="vt-mvc"><b class="vt-mvt">⭐ MVP</b><div class="vt-mvp"><span class="sh-av j-pav vt-big${auraCls(eq().a)}">${avOf()}</span></div><b class="vt-nm">${E(PL.n)}</b><small>Se robó 85 puntos</small></div>`;
   /* ===== las escenas ===== */
   const SC={
     async ce(st){const sc=await scene(sala(1),'vs-ce'),li=()=>sc.querySelector('.vt-me'),room=sc.querySelector('.vt-sala'),q=eq(),ti=titOf();
@@ -7723,28 +7742,29 @@ const VIT=(()=>{
       const sc=await scene(`<div class="vt-hz"></div>`,'vs-hz'),box=sc.querySelector('.vt-hz');
       box.innerHTML=raceHTML(L,[PL.av,PALS[0].av],['#ff2d8a','#1fd1c1']);await wait(500);try{raceRun(box,L,!LITE())}catch(e){}await wait(3600)},
     async pw(st){const pw=typeof PWRM!=='undefined'&&PWRM[st.id];if(!pw||!FXP[pw.fx]||!FXP[pw.fx][pw.m])return wait(400);
-      const A=[['Perro',38],['Gato',24],['Pájaro',14],['Pez',9]],H=['5','6','7','8'];
-      const brd=()=>`<div class="vt-gm"><div class="vt-tms"><div class="vt-tm t0" style="--tc:#1fd1c1"><span class="tav">${avSVG('xolo')}</span><b>Los Dorados</b><i class="vt-pt">120</i></div>
-        <div class="vt-tm t1" style="--tc:#ffb627"><span class="tav">${avSVG(PL.av)}</span><b>Los Veloces</b><i class="vt-pt">40</i></div></div>
-        <div class="vt-bd">${A.map((a,i)=>`<div class="vt-tile on"><i>${i+1}</i><b>${E(a[0])}</b><em>${a[1]}</em></div>`).join('')}${H.map(n=>`<div class="vt-tile"><i>${n}</i></div>`).join('')}</div></div>`;
+      if(pw.m==='mv')return SC.mv(st,FXP[pw.fx].mv);
+      const A=BA,brd=boardHTML;
       const run=async()=>{const sc=V.sc,bd=sc.querySelector('.vt-bd'),tm=sc.querySelector('.vt-tm.t1'),pt=tm.querySelector('.vt-pt'),tiles=[...sc.querySelectorAll('.vt-tile.on')],tot=A.reduce((s,a)=>s+a[1],0);
-        pt.textContent='40';const back=()=>{const t0=performance.now(),a=40,b=40+tot;const f=()=>{const u=Math.min(1,(performance.now()-t0)/700);pt.textContent=Math.round(a+(b-a)*u);if(u<1&&pt.isConnected)requestAnimationFrame(f)};f();
-          tm.animate([{transform:'scale(1)'},{transform:'scale(1.12)',offset:.3},{transform:'scale(1)'}],{duration:600})};
+        pt.textContent='40';const back=()=>roll(pt,40,40+tot,tm);
         await FXP[pw.fx][pw.m]({t:1,pts:tot,bd,sc:pt,tiles,gm:[sc.querySelector('.vt-gm')],vit:1,lite:LITE(),onBack:back,el:sc.querySelector('.vt-tm.t1 .tav')})};
       await scene(brd(),'vs-pw');await wait(900);await run();await wait(700);
       if(st.slow&&!LITE()){await scene(brd(),'vs-pw');await wait(500);await zoom(V.sc.querySelector('.vt-gm'),1.12);await slowOn(st.slow);await run();slowOff();await wait(300);await unzoom()}},
+    /* MVP: su tarjeta del final, en grande */
+    async mv(st,f){await scene(mvpHTML(),'vs-mv');await wait(700);const el=V.sc.querySelector('.vt-mvp');try{await f({el,lite:LITE(),vit:1})}catch(e){}await wait(600);
+      if(st.slow&&!LITE()){await scene(mvpHTML(),'vs-mv');await wait(400);await zoom(V.sc.querySelector('.vt-mvp'),1.15);await slowOn(st.slow);try{await f({el:V.sc.querySelector('.vt-mvp'),lite:false,vit:1})}catch(e){}slowOff();await wait(300);await unzoom()}},
     /* final: todo junto */
     async end(){const q=eq(),ti=titOf(),S=V.S;await scene(`<div class="vt-end"><span class="j-pav vt-big${auraCls(q.a)}">${avOf(q.fo)}</span><div><b class="vt-nm">${E(PL.n)}</b>${ti?`<em class="j-ptit${ti.c}">«${E(ti.t)}»</em>`:''}
       <ul class="vt-list">${S.steps.map(s=>`<li><small>${E(CAT[s.k])}</small>${E(pieceName(s))}</li>`).join('')}</ul></div></div>`,'vs-end');
       V.cap.querySelector('b').innerHTML=`${E(S.e)} Set «${E(S.n)}» completo`;V.cap.querySelector('span').textContent=`${S.steps.length} piezas`;V.cap.hidden=false;await wait(4200)}
   };
-  async function play(id,o){o=o||{};const S=SETS[id];if(!S)return;build(S);const me=++RUNID;
-    try{for(let i=0;i<S.steps.length;i++){if(me!==RUNID)return;const st=S.steps[i];dot(i);cap(st);if(o.only&&o.only.indexOf(st.k)<0)continue;await SC[st.k](st)}
-      if(me!==RUNID)return;dot(S.steps.length);await SC.end()}catch(e){console.warn('vitrina',e)}
+  async function play(id,o){o=o||{};const S=typeof id==='object'?id:SETS[id];if(!S)return;build(S);const me=++RUNID;
+    try{for(let i=0;i<S.steps.length;i++){if(me!==RUNID)return;const st=S.steps[i];dot(i);cap(st);if(o.only&&o.only.indexOf(st.k)<0)continue;const f=st.fn||SC[st.k];if(f)await f(st,api)}
+      if(me!==RUNID)return;dot(S.steps.length);await (S.end||SC.end)(S,api)}catch(e){console.warn('vitrina',e)}
     if(me===RUNID&&!o.keep)close()}
   /* para las propuestas: otros sets se agregan aquí (SETS[id] = {...}) */
-  const api={play,close,SETS,TS,SC,cap:s=>V&&cap(s),scene:(h,c)=>V&&scene(h,c),wait,zoom,unzoom,slowOn,slowOff,build:id=>build(SETS[id]),get V(){return V}};
-  try{const q=new URLSearchParams(location.search).get('vit');if(q&&SETS[q])addEventListener('load',()=>setTimeout(()=>{window.__vitDone=0;play(q,{keep:1}).then(()=>{window.__vitDone=1})},600))}catch(e){}
+  const api={play,close,SETS,TS,SC,cap:s=>V&&cap(s),scene:(h,c)=>V&&scene(h,c),wait,zoom,unzoom,slowOn,slowOff,build:id=>build(SETS[id]),get V(){return V},
+    boardHTML,boardEls,roll,mvpHTML,sala,row,avOf,PL,PALS,LITE,E,eq,titOf};
+  try{const q=new URLSearchParams(location.search).get('vit');if(q&&SETS[q]&&!/[?&]vitjs=/.test(location.search))addEventListener('load',()=>setTimeout(()=>{window.__vitDone=0;play(q,{keep:1}).then(()=>{window.__vitDone=1})},600))}catch(e){}
   return api})();
 window.__j.vit=VIT;
 

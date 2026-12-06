@@ -425,6 +425,12 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   cuadros y animaciones) mientras la vitrina está abierta. Sets en `VIT.SETS` (`{n,e,c,c2,bg,bg2,steps:[{k,id,d,slow}]}`).
   Se abre con `VIT.play('papu')` o `juego.html?vit=papu`; el video: `python3 fuente/rediseno/vitrina/grabar.py papu` →
   `fuente/rediseno/vitrina/papu.mp4`. Falta: botón en el celular (para quien tenga el set) y abrirla al recibir un regalo.
+  **Propuestas** (muestras que no van en el juego): un archivo `fuente/rediseno/vitrina/prop_<set>.js` que agrega su set a
+  `VIT.SETS` con pasos propios (`{tag:'A'|'B',cat,n,d,fn(st,api)}`; `api` presta escenas, el tablerito, la tarjeta del MVP…) y usa
+  los ayudantes de efectos `__j.fxk` (j_fx.js) y `__j.fxp.capri.h`; se graban con `grabar.py <set> <archivo.js>`.
+  - 📨 **Caprini, poderes nuevos** (`prop_capri.js` → `capri_p.mp4`, esperando que escoja; hoy solo tiene «Pulso EMP» de MVP):
+    Robo grande A «Hackeo» / B «Imán» · Ganar sin que les roben A «Cortafuegos» / B «Bloqueo total» · Remontada A «Reinicio» /
+    B «Sobrecarga» · Tablero perfecto A «Control total» / B «Escaneo». Lo que escoja se afina y pasa a `FXP.capri` (+ `PWR`).
 - 📨 **Después de Papupistan y Caprini (lo pidió el dueño, dic 2026)**: (1) **regalar cualquier set** (también de edición limitada; lista
   automática de sets) con **mensaje** del creador; al abrir el juego, animación de **caja de regalo** con el mensaje y las piezas que
   salen, y botones «🎬 Ver el set» y «Ponérmelo todo»; (2) **vitrina del set** (showcase): escenario aparte sin tablero donde cada pieza
