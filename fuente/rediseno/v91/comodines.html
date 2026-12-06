@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Demo v91: escoger comodines antes de la presentación</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../../../fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:'Rubik';src:url(../../../fonts/rubik-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Rubik';src:url(../../../fonts/rubik-700.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Rubik';src:url(../../../fonts/rubik-800.woff2) format('woff2');font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#fff5f8;--mute:#c8a8d6;--pink:#ff2d8a;--tq:#1fd1c1;--oro:#ffb627;--disp:'Lilita One',Rubik,sans-serif}
+body{background:#0b0410;font-family:Rubik,sans-serif;color:var(--ink);width:1640px;height:760px;overflow:hidden;display:flex;gap:20px;padding:20px}
+#tv{position:relative;width:1280px;height:720px;overflow:hidden;border-radius:10px;background:radial-gradient(700px 420px at 8% 0,rgba(255,45,138,.28),transparent 70%),radial-gradient(700px 420px at 100% 100%,rgba(31,209,193,.18),transparent 70%),#140820}
+#tv::before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.035) 0 6deg,transparent 6deg 15deg);animation:rot 40s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ban{position:absolute;left:0;right:0;top:26px;text-align:center}
+.ban b{display:inline-block;font:400 58px/1 var(--disp);background:linear-gradient(#fff3b0,#ffc42e 55%,#ff9a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #6b3f00) drop-shadow(0 0 24px rgba(255,182,39,.45))}
+.ban small{display:block;font:700 20px Rubik;color:#ffe9f3;margin-top:8px}
+.cols{position:absolute;left:40px;right:40px;top:150px;display:flex;justify-content:space-between}
+.col{width:500px}
+.th{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.th .dot{width:16px;height:16px;border-radius:50%}
+.th b{font:400 30px var(--disp)}.th span{margin-left:auto;font:800 15px Rubik;color:var(--mute)}
+.c0 .th b{color:#3fe0cc}.c0 .dot{background:#1fd1c1;box-shadow:0 0 12px #1fd1c1}.c1 .th b{color:#ffc42e}.c1 .dot{background:#ffb627;box-shadow:0 0 12px #ffb627}
+.cards{display:flex;gap:14px}
+.cd{position:relative;flex:1;height:250px;border-radius:22px;background:linear-gradient(170deg,#3a1650,#25102f);box-shadow:inset 0 0 0 2px rgba(255,255,255,.1),0 10px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;padding:16px 10px 12px;text-align:center;transition:transform .25s,box-shadow .25s,opacity .3s,filter .3s}
+.cd i{font-size:60px;font-style:normal;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.cd b{font:400 22px/1.05 var(--disp);margin:10px 0 6px}
+.cd small{font:600 12.5px/1.3 Rubik;color:#dcc6e8}
+.cd .vt{position:absolute;left:0;right:0;bottom:-18px;display:flex;justify-content:center;gap:4px}
+.cd .vt u{width:34px;height:34px;border-radius:50%;background:#1a0b24;box-shadow:0 0 0 3px #1a0b24;overflow:hidden;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.cd .vt u svg{width:100%;height:100%}
+@keyframes pop{from{transform:scale(0)}}
+.c0 .cd.pk{box-shadow:inset 0 0 0 3px #1fd1c1,0 0 26px rgba(31,209,193,.55);transform:translateY(-8px)}
+.c1 .cd.pk{box-shadow:inset 0 0 0 3px #ffb627,0 0 26px rgba(255,182,39,.55);transform:translateY(-8px)}
+.cd.out{opacity:.28;filter:grayscale(.8);transform:scale(.92)}
+.cd.hl{box-shadow:inset 0 0 0 4px #fff,0 0 34px rgba(255,255,255,.7);transform:translateY(-12px) scale(1.04)}
+.cd .ok{position:absolute;top:-14px;right:-10px;width:40px;height:40px;border-radius:50%;background:#1fd1c1;color:#06302b;font:800 24px/40px Rubik;box-shadow:0 0 0 4px #140820;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.c1 .cd .ok{background:#ffb627;color:#3a1800}
+.msg{height:52px;margin-top:34px;text-align:center;font:400 26px var(--disp)}
+.msg em{font-style:normal;color:#ffd23f}
+.stamp{display:inline-block;padding:6px 18px;border-radius:14px;background:#1fd1c1;color:#06302b;transform:rotate(-3deg);animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.c1 .stamp{background:#ffb627;color:#3a1800}
+.ring{position:absolute;left:50%;top:478px;width:130px;height:130px;margin-left:-65px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:400 64px var(--disp)}
+.ring small{position:absolute;left:-40px;right:-40px;top:-26px;text-align:center;font:800 14px Rubik;color:var(--mute)}
+.fin{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,8,32,.75);opacity:0;transition:opacity .4s}
+.fin b{font:400 64px var(--disp);color:#fff;text-shadow:0 0 30px var(--pink)}
+.cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 16px Rubik;color:#e9dbf0}
+.cap span{background:rgba(0,0,0,.55);padding:6px 14px;border-radius:12px}
+/* celular */
+#ph{position:relative;width:310px;height:672px;border-radius:30px;overflow:hidden;background:radial-gradient(300px 200px at 0 0,rgba(255,45,138,.25),transparent 70%),#1a0b24;box-shadow:0 0 0 7px #1d1024,0 0 0 8px #3a2148;padding:16px 14px}
+#ph h3{font:400 26px/1.05 var(--disp);text-align:center;margin-top:8px}
+#ph p{font:600 13px Rubik;color:var(--mute);text-align:center;margin:6px 0 12px}
+.pcs{display:grid;gap:10px}
+.pc{display:flex;gap:10px;align-items:center;border-radius:18px;padding:12px;background:#2a1238;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);transition:all .25s}
+.pc i{font-size:34px;font-style:normal}.pc b{font:400 18px var(--disp);display:block}.pc small{font:600 11.5px/1.25 Rubik;color:#dcc6e8}
+.pc.sel{background:#0f3a37;box-shadow:inset 0 0 0 3px #1fd1c1}.pc.sel::after{content:'✓';margin-left:auto;width:28px;height:28px;flex:none;border-radius:50%;background:#1fd1c1;color:#06302b;font:800 17px/28px Rubik;text-align:center}
+.pbar{margin-top:14px;height:10px;border-radius:5px;background:#12061a;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),#ffb627);width:100%}
+.pst{margin-top:12px;text-align:center;font:700 14px Rubik;min-height:60px}
+.pst em{display:block;font:400 20px var(--disp);color:#1fd1c1;font-style:normal}
+.tap{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 0 0 3px rgba(255,255,255,.6);pointer-events:none;opacity:0;transition:opacity .15s}
+</style></head><body>
+<div id="tv"><div class="ban"><b>¡Escojan sus comodines!</b><small>Cada quien vota 2 en su celular · si no se ponen de acuerdo, decide la ruleta</small></div>
+<div class="cols"><div class="col c0" id="t0"></div><div class="col c1" id="t1"></div></div>
+<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(0,0,0,.35)" stroke="#2a1238" stroke-width="9"/><circle id="rg" cx="50" cy="50" r="44" fill="none" stroke="#ff2d8a" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="rn">15</b><small id="rs">segundos para votar</small></div>
+<div class="fin" id="fin"><b>¡Ahora sí: los equipos!</b></div>
+<div class="cap"><span id="cap">La tele anuncia la elección (15 s) y salen los 3 comodines de cada equipo</span></div></div>
+<div id="ph"><h3>🃏 Escoge 2 comodines</h3><p>Turquesas · tu equipo vota junto. Faltan <b id="pn">15</b> s</p><div class="pcs" id="pcs"></div><div class="pbar"><i id="pb"></i></div><div class="pst" id="pst"></div><span class="tap" id="tap"></span></div>
+<script src="../../../avatars.js"></script><script src="../../../logros.js"></script><script src="../../../auras.js"></script><script src="../../../tienda.js"></script>
+<script>
+const C={ca:['🔒','Candado','Si les roban, el otro equipo solo se lleva la mitad.'],rd:['💰','Robo doble','Si roban y les sale, el robo vale el doble.'],pa:['🤝','Pasar al compañero','Le pasas el turno a alguien de tu equipo con +5 s.'],
+ rr:['⏩','Reloj rápido','El otro equipo tiene 5 s menos en su siguiente respuesta.'],se:['🛟','Seguro','Si les roban, se quedan con el 20 %.'],es:['🪞','Espejo','Devuelve lo que les usen en contra.']};
+const T=[{n:'Turquesas',d:['ca','rd','pa'],u:['ajolote','jaguar','xolo']},{n:'Dorados',d:['rr','se','es'],u:['zorro','panda','pinguino']}];
+/* votos: [segundo, equipo, jugador, comodín] */
+const V=[[2.2,0,0,'ca'],[2.5,0,0,'rd'],[3.4,1,0,'rr'],[3.8,1,0,'se'],[4.6,0,1,'rd'],[5.0,0,1,'ca'],[5.9,1,1,'rr'],[6.2,1,1,'es'],[7.3,0,2,'ca'],[7.6,0,2,'rd'],[8.8,1,2,'se'],[9.1,1,2,'rr']];
+const $=s=>document.querySelector(s);
+function card(t,k){const c=C[k];return `<div class="cd" data-k="${k}"><i>${c[0]}</i><b>${c[1]}</b><small>${c[2]}</small><span class="vt"></span></div>`}
+T.forEach((x,t)=>{$('#t'+t).innerHTML=`<div class="th"><span class="dot"></span><b>${x.n}</b><span id="vc${t}">0 de 3 votaron</span></div><div class="cards">${x.d.map(k=>card(t,k)).join('')}</div><div class="msg" id="m${t}"></div>`});
+$('#pcs').innerHTML=T[0].d.map(k=>`<div class="pc" data-k="${k}"><i>${C[k][0]}</i><span><b>${C[k][1]}</b><small>${C[k][2]}</small></span></div>`).join('');
+const done=new Set(),cap=s=>$('#cap').textContent=s;
+function at(s,f){const id='a'+s+f.toString().length;if(done.has(s+'|'+f))return;done.add(s+'|'+f);f()}
+let t0=performance.now();const q=new URLSearchParams(location.search),FIX=q.has('t')?+q.get('t'):null;
+function tapAt(el){const r=el.getBoundingClientRect(),p=$('#ph').getBoundingClientRect(),d=$('#tap');d.style.left=(r.left-p.left+r.width-60)+'px';d.style.top=(r.top-p.top+r.height/2-22)+'px';d.style.opacity=1;setTimeout(()=>d.style.opacity=0,250)}
+const ev=[];const E=(s,f)=>ev.push([s,f]);
+V.forEach(([s,t,u,k])=>E(s,()=>{const el=document.querySelector(`#t${t} [data-k=${k}] .vt`);el.insertAdjacentHTML('beforeend',`<u>${avSVG(T[t].u[u])}</u>`);
+  const n=new Set(V.filter(v=>v[1]===t&&v[0]<=s).map(v=>v[2])).size;$('#vc'+t).textContent=n+' de 3 votaron';
+  if(t===0&&u===0){const pc=document.querySelector(`#pcs [data-k=${k}]`);pc.classList.add('sel');tapAt(pc)}
+  if(t===0&&u===0&&k==='rd')$('#pst').innerHTML='<em>¡Listo, votaste!</em>Esperando a tu equipo…'}));
+E(1.2,()=>cap('Cada quien toca 2 comodines en su celular; en la tele salen sus caritas abajo de cada uno'));
+E(7.8,()=>{['ca','rd'].forEach(k=>{const c=document.querySelector(`#t0 [data-k=${k}]`);c.classList.add('pk');c.insertAdjacentHTML('beforeend','<span class="ok">✓</span>')});document.querySelector('#t0 [data-k=pa]').classList.add('out');
+  $('#m0').innerHTML='<span class="stamp">¡Se pusieron de acuerdo!</span>';$('#pst').innerHTML='<em>¡Todos de acuerdo!</em>🔒 Candado y 💰 Robo doble';cap('Turquesas votaron igual: se quedan esos dos')});
+E(9.4,()=>cap('Dorados no se pusieron de acuerdo: ⏩ lo votaron todos y se queda; para el otro lugar, ruleta entre 🛟 y 🪞'));
+E(9.6,()=>{const c=document.querySelector('#t1 [data-k=rr]');c.classList.add('pk');c.insertAdjacentHTML('beforeend','<span class="ok">✓</span>');$('#m1').innerHTML='¡Ruleta entre <em>🛟</em> y <em>🪞</em>!'});
+/* la ruleta: la luz brinca entre las votadas, cada vez más lento (🛟 tiene 2 votos: más espacio) */
+(()=>{let s=10.2,g=.09,seq=['se','es','se','es','se','es','se','es','se','es','se','es','se','es','se'];seq.forEach((k,i)=>{E(s,()=>{document.querySelectorAll('#t1 .cd.hl').forEach(x=>x.classList.remove('hl'));document.querySelector(`#t1 [data-k=${k}]`).classList.add('hl')});s+=g;g*=1.22});
+  E(s+.3,()=>{const c=document.querySelector('#t1 [data-k=se]');c.classList.remove('hl');c.classList.add('pk');c.insertAdjacentHTML('beforeend','<span class="ok">✓</span>');document.querySelector('#t1 [data-k=es]').classList.add('out');$('#m1').innerHTML='<span class="stamp">¡La ruleta escogió 🛟 Seguro!</span>';cap('Dorados se quedan con ⏩ Reloj rápido y 🛟 Seguro')});
+  E(s+2.6,()=>{$('#fin').style.opacity=1;cap('…y sigue la presentación de los equipos')})})();
+function tick(){const t=FIX!=null?FIX:(performance.now()-t0)/1000;ev.forEach(([s,f],i)=>{if(t>=s&&!f.d){f.d=1;f()}});
+  const left=Math.max(0,15-t*(15/9.4));$('#rn').textContent=Math.ceil(left);$('#pn').textContent=Math.ceil(left);$('#rg').setAttribute('stroke-dashoffset',(276.5*(1-left/15)).toFixed(1));$('#pb').style.width=(100*left/15)+'%';
+  if(left<=0)$('#rs').textContent='¡se acabó el tiempo!';if(FIX==null)requestAnimationFrame(tick)}
+tick();
+</script></body></html>

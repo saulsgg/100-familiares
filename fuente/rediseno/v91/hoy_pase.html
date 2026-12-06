@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Demo v91: «Hoy» en la barra y el pase nuevo</title>
+<link rel="stylesheet" href="../../../cmd.css">
+<style>
+@font-face{font-family:'Lilita One';src:url(../../../fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:'Rubik';src:url(../../../fonts/rubik-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Rubik';src:url(../../../fonts/rubik-700.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Rubik';src:url(../../../fonts/rubik-800.woff2) format('woff2');font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#1a0b24;--card:#2a1238;--card2:#35184a;--ink:#fff5f8;--mute:#c8a8d6;--pink:#ff2d8a;--tq:#1fd1c1;--oro:#ffb627;--line:rgba(255,255,255,.08);--disp:'Lilita One',Rubik,sans-serif}
+body{background:#0b0410;font-family:Rubik,sans-serif;color:var(--ink);width:1660px;padding:22px}
+h1{font:400 34px var(--disp);margin:0 0 4px}h1 em{color:var(--pink);font-style:normal}
+.lead{color:var(--mute);font:600 15px Rubik;margin-bottom:18px}
+.row{display:flex;gap:22px;align-items:flex-start}
+.cap{width:390px;font:700 15px Rubik;color:#fff5f8;margin-top:10px;line-height:1.3}.cap small{display:block;font:500 13px Rubik;color:var(--mute);margin-top:3px}
+.ph{position:relative;width:390px;height:844px;border-radius:34px;overflow:hidden;background:radial-gradient(420px 300px at 0 0,rgba(255,45,138,.22),transparent 70%),radial-gradient(420px 300px at 100% 100%,rgba(31,209,193,.14),transparent 70%),var(--bg);box-shadow:0 0 0 8px #1d1024,0 0 0 9px #3a2148}
+.scr{position:absolute;inset:0 0 82px 0;overflow:hidden;padding:14px 14px 0}
+/* moneda dibujada (la misma en todos los aparatos) */
+.coin{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b86e00'/%3E%3Ccircle cx='16' cy='15' r='14' fill='%23ffc42e'/%3E%3Ccircle cx='16' cy='15' r='10.5' fill='none' stroke='%23d98a00' stroke-width='2'/%3E%3Cpath d='M16 8.6l1.9 4 4.3.5-3.2 2.9.9 4.3-3.9-2.2-3.9 2.2.9-4.3-3.2-2.9 4.3-.5z' fill='%23fff3b0' stroke='%23d98a00' stroke-width='.8'/%3E%3Cpath d='M7 9.5a11 11 0 0 1 6-4' stroke='%23fff' stroke-width='2' stroke-linecap='round' fill='none' opacity='.7'/%3E%3C/svg%3E") center/contain no-repeat}
+/* barra de abajo con «Hoy» al centro */
+.tb{position:absolute;left:0;right:0;bottom:0;height:82px;display:flex;justify-content:center;align-items:flex-end;padding:0 8px 12px;background:rgba(22,9,32,.97);box-shadow:0 -1px 0 var(--line),0 -10px 24px rgba(0,0,0,.35)}
+.tb b{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:#9a7aad;font:700 11.5px Rubik}
+.tb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tb .on{color:var(--pink)}.tb .on::before{content:'';position:absolute;top:-12px;width:34px;height:4px;border-radius:0 0 4px 4px;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.tb .hoy{margin-top:-30px}
+.tb .hoy .bub{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#ff5aa8,#ff2d8a 55%,#c4106a);box-shadow:0 0 0 5px #1a0b24,0 6px 18px rgba(255,45,138,.55);color:#fff;position:relative}
+.tb .hoy .bub svg{width:32px;height:32px;stroke:#fff}
+.tb .hoy .bub i{position:absolute;top:2px;right:0;min-width:22px;height:22px;border-radius:11px;background:#ffb627;color:#3a1800;font:800 13px/22px Rubik;font-style:normal;text-align:center;box-shadow:0 0 0 3px #1a0b24;animation:dot 1.6s ease-in-out infinite}
+@keyframes dot{50%{transform:scale(1.15)}}
+.tb .hoy.on .bub{box-shadow:0 0 0 5px #1a0b24,0 0 0 8px var(--pink),0 6px 22px rgba(255,45,138,.7)}
+.tb .hoy.on::before{display:none}.tb .hoy em{color:#fff;font-style:normal}
+.tb em{font-style:normal}
+/* inicio */
+.hi-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.hi-top .av{width:52px;height:52px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px var(--pink)}.hi-top .av svg{width:100%;height:100%}
+.hi-top b{font:400 22px var(--disp)}.hi-top small{display:block;color:var(--tq);font-weight:700;font-size:13px}
+.cbox{margin-left:auto;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#2a1406;box-shadow:0 0 0 2px #ffb627 inset;font:400 20px var(--disp);color:#ffd36b}
+.logo{font:400 46px var(--disp);color:#ffc42e;margin:0 0 8px;display:flex;align-items:center;gap:10px}.logo span{display:grid;line-height:.9}.logo b{font:400 25px var(--disp);color:#fff5f8}.logo i{font:400 19px var(--disp);color:var(--pink);font-style:normal}
+.hc{border-radius:22px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.hc h3{font:400 28px/1 var(--disp)}.hc p{font:600 13px Rubik;margin-top:6px;max-width:220px}
+.hc.c1{background:linear-gradient(160deg,#ff5aa8,#ff2d8a);height:150px}.hc.c2{background:linear-gradient(160deg,#2ee0cf,#16a89b);height:120px}
+.hc .btn{display:inline-block;margin-top:10px;background:#fff;color:#2a0f3a;border-radius:14px;padding:8px 14px;font:800 14px Rubik}
+.qdmini{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:inset 0 0 0 2px rgba(255,182,39,.55)}
+.qdmini b{font:400 18px var(--disp)}.qdmini small{display:block;color:var(--mute);font-weight:600;font-size:12.5px}.qdmini .cal{font-size:30px}
+.qdmini em{margin-left:auto;background:var(--pink);color:#fff;border-radius:12px;padding:7px 10px;font:800 13px Rubik;font-style:normal;white-space:nowrap}
+/* página «Hoy» */
+.dh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.dh .ic{font-size:30px}.dh b{font:400 30px var(--disp)}.dh small{display:block;color:#ffd23f;font:700 13px Rubik}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs span{padding:7px 13px;border-radius:999px;background:var(--card);font:800 13.5px Rubik;color:#e3cdee}.tabs .on{background:var(--pink);color:#fff}
+.tabs span i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffb627;margin-left:5px;vertical-align:1px;font-style:normal}
+.card{background:var(--card);border-radius:20px;padding:14px;margin-bottom:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.card h3{font:400 19px var(--disp);display:flex;align-items:center;gap:6px}.card h3 small{margin-left:auto;font:700 11.5px Rubik;color:var(--mute)}
+.qd .q{font:700 17px/1.25 Rubik;margin:8px 0 10px}
+.qd form{display:flex;gap:8px}.qd input{flex:1;border-radius:14px;border:0;padding:12px;background:#1a0b24;color:#fff;font:600 15px Rubik;box-shadow:inset 0 0 0 2px #4a2a5c}
+.qd button{border:0;border-radius:14px;background:var(--pink);color:#fff;font:800 15px Rubik;padding:0 14px}
+.grp{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.grp span{display:flex;align-items:center;gap:6px;background:#1f0c2e;border-radius:999px;padding:3px 10px 3px 3px;font:600 12.5px Rubik}.grp span i{width:24px;height:24px;border-radius:50%;overflow:hidden;display:block}.grp span i svg{width:100%;height:100%}
+.grp span.lk{filter:blur(3.5px);opacity:.75}
+.rch{margin-top:10px;font:600 12.5px Rubik;color:var(--mute)}.rch b{color:#ffb627}
+.ms{list-style:none;display:grid;gap:8px;margin-top:8px}.ms li{display:flex;gap:10px;align-items:center;background:#1f0c2e;border-radius:14px;padding:9px 10px}.ms li>i{font-size:22px;font-style:normal}.ms li span{flex:1;font:700 13.5px Rubik}
+.bar{display:block;height:7px;border-radius:4px;background:#12061a;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--tq),#7ff3e6)}
+.ms li em{font:800 13px Rubik;color:#ffd36b;font-style:normal;white-space:nowrap}
+.psmini{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#0f5a37,#7a1424);box-shadow:inset 0 0 0 2px #ffd23f}
+.psmini .lv{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#fff3b0,#ffc42e 60%,#d98a00);color:#4a2600;font:400 26px var(--disp);box-shadow:0 0 0 3px #fff3}
+.psmini b{font:400 18px var(--disp)}.psmini small{display:block;font:600 12px Rubik;color:#ffe9b0}
+/* pase */
+.pban{position:relative;border-radius:24px;padding:14px 14px 12px;overflow:hidden;background:radial-gradient(220px 140px at 85% 10%,rgba(255,210,63,.35),transparent 70%),linear-gradient(160deg,#165a38 0%,#0d3b25 45%,#7a1424 100%);box-shadow:inset 0 0 0 2px #ffd23f,0 10px 26px rgba(0,0,0,.4)}
+.pban::before{content:'';position:absolute;inset:0;background:radial-gradient(circle,#fff 1.2px,transparent 1.6px) 0 0/34px 34px,radial-gradient(circle,#fff 1px,transparent 1.4px) 17px 12px/46px 46px;opacity:.35;animation:sn 9s linear infinite}
+@keyframes sn{to{background-position:0 34px,17px 58px}}
+.pban .garl{position:absolute;left:-10px;right:-10px;top:-6px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26'%3E%3Cpath d='M0 4Q30 22 60 4T120 4' fill='none' stroke='%231f5a34' stroke-width='3'/%3E%3Cellipse cx='20' cy='14' rx='4' ry='6' fill='%23ff3b5c'/%3E%3Cellipse cx='60' cy='9' rx='4' ry='6' fill='%23ffd23f'/%3E%3Cellipse cx='100' cy='14' rx='4' ry='6' fill='%233fa9ff'/%3E%3C/svg%3E") repeat-x 0 0/120px 26px}
+.pban h2{position:relative;font:400 31px/1 var(--disp);margin-top:16px;text-shadow:0 3px 0 #0a2416}.pban h2 em{color:#ffd23f;font-style:normal}
+.pban p{position:relative;font:700 12.5px Rubik;color:#ffe9b0;margin-top:3px}
+.plv{position:relative;display:flex;align-items:center;gap:12px;margin-top:12px}
+.orn{position:relative;width:84px;height:92px;flex:none}
+.orn svg{width:100%;height:100%;overflow:visible}
+.orn b{position:absolute;left:0;right:0;top:34px;text-align:center;font:400 34px/1 var(--disp);color:#fff;text-shadow:0 2px 0 #7a1022,0 0 8px rgba(0,0,0,.4)}
+.orn small{position:absolute;left:0;right:0;top:20px;text-align:center;font:800 9.5px Rubik;letter-spacing:.08em;color:#ffe0e6}
+.plv .r{flex:1}.plv .r b{font:400 18px var(--disp)}.plv .r small{display:block;font:600 12px Rubik;color:#ffe9b0;margin-top:2px}
+.cane{height:16px;border-radius:9px;margin-top:6px;background:#2b0d14;box-shadow:inset 0 0 0 2px #fff4;overflow:hidden}
+.cane i{display:block;height:100%;width:62%;border-radius:9px;background:repeating-linear-gradient(-45deg,#fff 0 8px,#ff3b5c 8px 16px);box-shadow:0 0 10px #ff8fa8;animation:cn 1.2s linear infinite}
+@keyframes cn{to{background-position:22.6px 0}}
+.next{display:flex;gap:12px;align-items:center;margin:10px 0;padding:12px;border-radius:20px;background:linear-gradient(120deg,#3a1650,#2a1238);box-shadow:inset 0 0 0 2px #ff2d8a88}
+.next .pv{width:92px;height:92px;flex:none;display:grid;place-items:center;overflow:hidden}
+.next small{font:800 11px Rubik;letter-spacing:.06em;color:var(--pink);text-transform:uppercase}.next b{display:block;font:400 21px/1.05 var(--disp);margin:2px 0}.next span{font:600 12.5px Rubik;color:var(--mute)}
+.trk{display:flex;gap:10px;overflow:hidden;padding:24px 2px 8px;position:relative}
+.trk::before{content:'';position:absolute;left:0;right:0;top:12px;height:5px;border-radius:3px;background:linear-gradient(90deg,#ffb627 0 47%,#3a2148 47%)}
+.rw{position:relative;flex:none;width:104px;height:150px;border-radius:16px;background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 6px;text-align:center;box-shadow:inset 0 0 0 2px #ffffff14}
+.rw .n{position:absolute;top:-19px;left:50%;transform:translateX(-50%);min-width:30px;height:22px;border-radius:11px;background:#3a2148;color:#e3cdee;font:800 12.5px/22px Rubik;padding:0 7px}
+.rw.ok .n{background:#ffb627;color:#3a1800}.rw.now .n{background:var(--pink);color:#fff;box-shadow:0 0 12px var(--pink)}
+.rw .pv{flex:1;display:grid;place-items:center;width:100%}
+.rw b{font:800 11.5px/1.15 Rubik;min-height:27px;display:flex;align-items:center}.rw small{font:700 10px Rubik;color:var(--mute);margin-top:2px}
+.rw.ok{background:#2c1a10;box-shadow:inset 0 0 0 2px #ffb62788}.rw.ok::after{content:'✓';position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:50%;background:#1fd1c1;color:#06302b;font:800 13px/20px Rubik}
+.rw.big{background:linear-gradient(160deg,#4a1a66,#2a0f3a);box-shadow:inset 0 0 0 2px #ffd23f,0 0 18px rgba(255,210,63,.25)}
+.rw.ex{background:linear-gradient(160deg,#7a1424,#165a38);box-shadow:inset 0 0 0 3px #ffd23f,0 0 24px rgba(255,210,63,.45)}
+.rw .tag{position:absolute;top:6px;left:6px;font:800 8.5px Rubik;letter-spacing:.05em;background:#ffd23f;color:#3a1800;border-radius:6px;padding:2px 5px}
+.pva{width:70px;height:70px;position:relative}.pva i{display:block;width:70px;height:70px;border-radius:50%}.pva svg{width:100%;height:100%}
+.bigc{font-size:30px}
+.tit{font:400 13px/1.1 var(--disp);padding:5px 7px;border-radius:9px;background:#1a0b24;box-shadow:inset 0 0 0 2px #ff3b5c;color:#ffd23f;text-shadow:0 0 6px rgba(255,210,63,.5)}
+.wrs{font:400 22px var(--disp);background:repeating-linear-gradient(-45deg,#fff 0 4px,#ff3b5c 4px 8px);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #7a1022}
+.bub{font:700 11.5px Rubik;padding:7px 10px;border-radius:14px 14px 14px 4px;background:linear-gradient(#c8102e,#8a0b20);box-shadow:inset 0 0 0 2px #ffd23f;color:#fff}
+.sil{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffd23f55,transparent 60%),#1a0b24;display:grid;place-items:center;font:400 38px var(--disp);color:#ffd23f;box-shadow:inset 0 0 0 2px #ffd23f}
+.mths{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:820px}
+.mths span{border-radius:14px;padding:8px 10px;font:700 12.5px/1.2 Rubik;color:#fff;min-height:58px}
+.mths span b{display:block;font:400 16px var(--disp)}
+.note{width:820px;background:#1d0f27;border-radius:18px;padding:14px 16px;font:600 14px/1.45 Rubik;color:#e9dbf0;margin-top:12px}
+.note b{color:#ffd23f}.note li{margin-left:18px}
+</style></head><body>
+<h1>Demo rápida: <em>«Hoy»</em> en la barra y el <em>pase nuevo</em></h1>
+<p class="lead">Sin pulir: solo para ver si se entendió la idea. La moneda ya es la dibujada (se ve igual en todos los celulares).</p>
+<div class="row">
+ <div><div class="ph"><div class="scr" id="s1"></div><div class="tb" id="tb1"></div></div>
+  <p class="cap">1. Inicio: «Hoy» va en medio de la barra<small>Botón grande con el número de pendientes (pregunta del día sin contestar, misiones a punto, premio del pase). Arriba, un recordatorio de la pregunta del día.</small></p></div>
+ <div><div class="ph"><div class="scr" id="s2"></div><div class="tb" id="tb2"></div></div>
+  <p class="cap">2. La pestaña «Hoy»<small>Todo en una sola pantalla: la pregunta del día (y lo que dijo tu grupo, borroso hasta que contestas), tu pase y las misiones. Las pestañas con puntito tienen algo nuevo.</small></p></div>
+ <div><div class="ph"><div class="scr" id="s3"></div><div class="tb" id="tb3"></div></div>
+  <p class="cap">3. Pase de Navidad (diciembre)<small>Cada mes con el tema de su evento desde el día 1. Nivel en una esfera, barra de bastón de caramelo, el siguiente premio en grande y la fila de premios que se desliza.</small></p></div>
+</div>
+<div class="row" style="margin-top:22px">
+ <div><div class="ph"><div class="scr" id="s4"></div><div class="tb" id="tb4"></div></div>
+  <p class="cap">4. Los premios grandes del pase<small>Solo se consiguen en el pase de ese mes: aura, letras, burbuja, fondo, entrada, título y, en el nivel 30, un animalito exclusivo.</small></p></div>
+ <div style="width:840px">
+  <p class="cap" style="width:auto;margin:0 0 8px">Cada mes con su tema (desde el día 1 del mes)</p>
+  <div class="mths" id="mths"></div>
+  <div class="note"><b>Premios propuestos del pase de Navidad</b> (30 niveles, gratis):<ul>
+   <li>Fichas en todos los niveles (de 60 a 200; antes de 45 a 185) y una estampa cada 5.</li>
+   <li><b>Nivel 4</b> burbuja «Esfera navideña» · <b>8</b> letras «Bastón de caramelo» · <b>12</b> título «Duende del Tablero» · <b>16</b> fondo «Noche de posada» · <b>20</b> aura «Luces de posada» · <b>24</b> entrada «Nevada» · <b>27</b> caballo «Reno» · <b>30</b> animalito exclusivo + título «Leyenda del Pase de Navidad».</li>
+   <li>Todo es <b>exclusivo del pase de ese mes</b>: no se vende. Si no lo terminas, ese premio ya no vuelve.</li>
+   <li>El <b>animalito del nivel 30</b> necesita tu imagen de Gemini (regla de las ilustraciones): aquí va como silueta. Te paso el texto para pedirlo cuando me digas.</li>
+   <li>Lo demás (aura de foquitos, letras, burbuja, fondo, entrada) son efectos sencillos que sí puedo hacer yo, en el estilo de los que ya hay.</li>
+  </ul></div>
+ </div>
+</div>
+<script src="../../../avatars.js"></script><script src="../../../logros.js"></script><script src="../../../auras.js"></script><script src="../../../tienda.js"></script>
+<script>
+const C='<i class="coin"></i>';
+const IC={inicio:'<path d="M3.5 11 12 4l8.5 7v8.5a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5a1.5 1.5 0 0 1-1.5-1.5z"/>',
+ jugar:'<ellipse cx="12" cy="17.5" rx="9" ry="3.5"/><path d="M3 17.5v-2.2M21 17.5v-2.2"/><path d="M6.5 15.2V12c0-1.6 2.5-2.8 5.5-2.8s5.5 1.2 5.5 2.8v3.2"/><path d="M6.5 12c0 1.6 2.5 2.8 5.5 2.8s5.5-1.2 5.5-2.8"/>',
+ hoy:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9.5 14.5l2 2 3.5-4"/>',
+ tienda:'<path d="M4 9.5 5.6 4h12.8L20 9.5"/><path d="M4 9.5h16v1.2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0 2.7 2.7 0 0 1-5.3 0z"/><path d="M5.2 13.3V20h13.6v-6.7"/>',
+ perfil:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.9-4.2 4-6.3 7.5-6.3s6.6 2.1 7.5 6.3"/>'};
+const tb=on=>['inicio','jugar','hoy','tienda','perfil'].map(k=>k==='hoy'?`<b class="hoy${on==='hoy'?' on':''}"><span class="bub"><svg viewBox="0 0 24 24">${IC.hoy}</svg><i>2</i></span><em>Hoy</em></b>`:`<b class="${on===k?'on':''}"><svg viewBox="0 0 24 24">${IC[k]}</svg><em>${k[0].toUpperCase()+k.slice(1)}</em></b>`).join('');
+['tb1','tb2','tb3','tb4'].forEach((id,i)=>document.getElementById(id).innerHTML=tb(i?'hoy':'inicio'));
+const A=(id,cls)=>`<i class="${cls||''}">${avComp(id)}</i>`;
+document.getElementById('s1').innerHTML=`<div class="hi-top"><span class="av">${avSVG('ajolote')}</span><div><b>¡Hola, Lía!</b><small>Lista para jugar</small></div><span class="cbox">${C} 1,240</span></div>
+<div class="logo">100<span><b>Familiares</b><i>dijeron</i></span></div>
+<div class="qdmini"><span class="cal">📅</span><div><b>Pregunta del día</b><small>«Algo que no falta en una posada»</small></div><em>Contestar</em></div>
+<div style="height:12px"></div>
+<div class="hc c1"><h3>Crear<br>partida</h3><p>Tú diriges el juego: ruleta, preguntas y puntos.</p><span class="btn">Empezar ›</span></div>
+<div class="hc c2"><h3>Unirme a<br>una partida</h3><p>Escanea el QR o escribe el código.</p></div>`;
+const grp=[['jaguar','Beto','Los tamales'],['xolo','Ana','Las piñatas'],['zorro','Tío Memo','El ponche']];
+document.getElementById('s2').innerHTML=`<div class="dh"><span class="ic">📅</span><div><b>Hoy</b><small>🎄 Navidad a Reyes · quedan 31 días</small></div><span class="cbox" style="font-size:17px">${C} 1,240</span></div>
+<div class="tabs"><span class="on">Hoy</span><span>Pase<i></i></span><span>Evento<i></i></span><span>Álbum</span></div>
+<div class="card qd"><h3>📅 Pregunta del día <small>+20 ${C} · +20 ⭐</small></h3><p class="q">Algo que no falta en una posada</p><form><input placeholder="Tu respuesta…"><button type="button">Contestar</button></form>
+<div class="grp">${grp.map(g=>`<span class="lk"><i>${avSVG(g[0])}</i><b>${g[1]}</b> ${g[2]}</span>`).join('')}</div>
+<p class="rch">🔒 Contesta para ver qué dijo tu grupo · 🔥 Racha: <b>4 días</b> (faltan 3 para +200 ${C})</p></div>
+<div class="card psmini"><span class="lv">7</span><div><b>Pase de Navidad</b><small>62 de 120 ⭐ para el nivel 8 · ¡ahí te toca las letras «Bastón de caramelo»!</small></div></div>
+<div class="card"><h3>✅ Misiones de hoy <small>cambian a medianoche</small></h3><ul class="ms">
+<li><i>🎮</i><span>Juega 2 partidas<span class="bar"><i style="width:50%"></i></span></span><em>+40 ${C}</em></li>
+<li><i>🎯</i><span>Atina 6 respuestas<span class="bar"><i style="width:83%"></i></span></span><em>+40 ${C}</em></li>
+<li><i>🔘</i><span>Gana el botón 3 veces<span class="bar"><i style="width:0%"></i></span></span><em>+40 ${C}</em></li></ul>
+<p class="rch" style="margin-top:8px">📆 Semana: 1 de 3 misiones · toca para verlas</p></div>`;
+const orn=`<svg viewBox="0 0 84 92"><path d="M34 6h16v9H34z" fill="#c9a23a" stroke="#6b4a10" stroke-width="2"/><path d="M42 0a5 5 0 1 1 0 .1" fill="none" stroke="#c9a23a" stroke-width="2.5"/><circle cx="42" cy="54" r="37" fill="#d81b3c" stroke="#7a1022" stroke-width="3"/><path d="M8 48q34 14 68 0" stroke="#ffd23f" stroke-width="5" fill="none"/><path d="M8 62q34 14 68 0" stroke="#ffd23f" stroke-width="3" fill="none" opacity=".7"/><ellipse cx="28" cy="38" rx="9" ry="6" fill="#fff" opacity=".45" transform="rotate(-30 28 38)"/></svg>`;
+const RW=[[4,'Burbuja «Esfera navideña»','<span class="bub">¡Feliz Navidad!</span>','ok big','exclusivo'],[5,'Estampa','<span class="bigc">🧩</span>','ok',''],[6,'',`<span class="bigc">${C}</span>`,'ok','+110'],[7,'',`<span class="bigc">${C}</span>`,'now','+120'],
+ [8,'Letras «Bastón de caramelo»','<span class="wrs">Ponche</span>','big','exclusivo'],[9,'',`<span class="bigc">${C}</span>`,'','+130'],[10,'Estampa','<span class="bigc">🧩</span>','','']];
+const rw=r=>`<div class="rw ${r[3]}">${r[4]==='exclusivo'?'<span class="tag">SOLO PASE</span>':''}<span class="n">${r[0]}</span><span class="pv">${r[2]}</span><b>${r[1]||'Fichas'}</b><small>${r[4]&&r[4]!=='exclusivo'?r[4]+' fichas':r[4]==='exclusivo'?'diciembre':''}</small></div>`;
+document.getElementById('s3').innerHTML=`<div class="pban"><span class="garl"></span><h2>Pase de <em>Navidad</em></h2><p>🎄 Diciembre · gratis · 30 niveles · todo es exclusivo</p>
+<div class="plv"><span class="orn">${orn}<small>NIVEL</small><b>7</b></span><div class="r"><b>¡Vas muy bien!</b><small>62 de 120 ⭐ para el nivel 8</small><div class="cane"><i></i></div><small>Termina el 31 de diciembre · quedan 25 días</small></div></div></div>
+<div class="next"><span class="pv"><span class="wrs" style="font-size:27px">Ponche</span></span><div><small>Siguiente premio grande · nivel 8</small><b>Letras «Bastón de caramelo»</b><span>Así se ven tus respuestas en la tele. Solo en el pase de diciembre.</span></div></div>
+<div class="trk">${RW.map(rw).join('')}</div>
+<p class="rch" style="text-align:center">⭐ Juega (25, +15 si ganas), cumple misiones (40 del día, 150 de la semana) y contesta la pregunta del día (20).</p>`;
+const RW2=[[12,'Título «Duende del Tablero»','<span class="tit">Duende del Tablero</span>','big','exclusivo'],[16,'Fondo «Noche de posada»',`<span class="pva">${A('ajolote~~~fo_noche')}</span>`,'big','exclusivo'],[20,'Aura «Luces de posada»',`<span class="pva">${A('ajolote','prof-av aura aus-oro')}</span>`,'big','exclusivo'],
+ [24,'Entrada «Nevada»','<span class="bigc">❄️</span>','big','exclusivo'],[27,'Caballo «Reno»','<span class="bigc">🦌</span>','big','exclusivo'],[30,'Animalito exclusivo','<span class="sil">?</span>','ex','exclusivo']];
+document.getElementById('s4').innerHTML=`<div class="dh"><span class="ic">🎫</span><div><b>Pase de Navidad</b><small>Los premios grandes</small></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px 10px;padding-top:20px">${RW2.map(rw).join('')}</div>
+<div class="next" style="margin-top:16px"><span class="pv"><span class="sil" style="width:86px;height:86px">?</span></span><div><small>Nivel 30</small><b>Animalito exclusivo de Navidad</b><span>Se dibuja con tu imagen de Gemini (por ejemplo, un renito o un pingüino con bufanda). Solo para quien termine el pase.</span></div></div>
+<p class="rch">Los dibujos de aquí son provisionales: el aura, el fondo, la entrada y el caballo se hacen en el estilo del juego cuando digas que sí.</p>`;
+const M=[['Enero','👑 Reyes y Año Nuevo','#3a2a7a,#c9a23a'],['Febrero','💘 Amor y Amistad','#c4106a,#ff7ab8'],['Marzo','🌸 Primavera','#2e8a50,#ff9ec7'],['Abril','🧸 Día del Niño','#ff8a1a,#ffd23f'],['Mayo','🌷 Día de las Mamás','#c2185b,#ffb3c7'],['Junio','⚽ Verano futbolero','#0d6b3a,#1fd1c1'],
+ ['Julio','🏖️ Vacaciones','#1f7ad1,#ffd23f'],['Agosto','🎒 Regreso a clases','#5a2a8a,#1fd1c1'],['Septiembre','🇲🇽 Fiestas Patrias','#0d6b3a,#c8102e'],['Octubre','🎃 Halloween','#2a0f3a,#ff7a00'],['Noviembre','💀 Día de Muertos','#4a1a66,#ff8a1a'],['Diciembre','🎄 Navidad','#165a38,#7a1424']];
+document.getElementById('mths').innerHTML=M.map(m=>`<span style="background:linear-gradient(140deg,${m[2]})"><b>${m[0]}</b>${m[1]}</span>`).join('');
+</script></body></html>

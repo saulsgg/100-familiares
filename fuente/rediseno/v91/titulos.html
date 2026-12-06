@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Demo v91: títulos con efecto propio</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../../../fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:'Rubik';src:url(../../../fonts/rubik-700.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Rubik';src:url(../../../fonts/rubik-800.woff2) format('woff2');font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--disp:'Lilita One',Rubik,sans-serif}
+body{background:#0b0410;font-family:Rubik,sans-serif;color:#fff5f8;width:1640px;padding:22px 26px}
+h1{font:400 34px var(--disp)}h1 em{color:#ff2d8a;font-style:normal}
+.lead{color:#c8a8d6;font:700 15px Rubik;margin:2px 0 14px}
+.sec{display:flex;align-items:center;gap:12px;margin:10px 0 8px;font:400 22px var(--disp)}
+.sec small{font:700 13.5px Rubik;color:#c8a8d6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cell{background:#1d0f27;border-radius:18px;padding:14px 14px 12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);min-height:150px;display:flex;flex-direction:column}
+.cell .big{display:flex;align-items:center;justify-content:center;height:62px}
+.cell .big .t{font:400 30px var(--disp)}
+.cell .sm{display:flex;align-items:center;gap:8px;background:#2a1238;border-radius:12px;padding:6px 10px;margin-top:6px}
+.cell .sm i{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none}.cell .sm i svg{width:100%;height:100%}
+.cell .sm b{font:800 14px Rubik;display:block}.cell .sm .t{font:400 13.5px var(--disp)}
+.cell p{font:700 12px/1.3 Rubik;color:#c8a8d6;margin-top:8px}
+.cell p b{color:#ffd36b}
+/* ====== base de cada título: texto con relleno + capas con la misma palabra (data-t) ====== */
+.t{position:relative;display:inline-block;white-space:nowrap}
+.t::before,.t::after{content:attr(data-t);position:absolute;left:0;top:0;pointer-events:none}
+/* ---------- LEGENDARIOS: un tema y un movimiento sencillo ---------- */
+/* Rayo: amarillo eléctrico, cada 2.5 s un fogonazo blanco que cruza */
+.tt-rayo{color:#ffe14a;text-shadow:0 0 6px rgba(255,225,74,.6)}
+.tt-rayo::after{color:transparent;background:linear-gradient(100deg,transparent 40%,#fff 50%,transparent 60%) no-repeat;background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:rySw 2.5s ease-in infinite}
+@keyframes rySw{0%,70%{background-position:150% 0}85%,100%{background-position:-60% 0}}
+.tt-rayo::before{content:'⚡';left:auto;right:-.85em;top:-.1em;font-size:.75em;animation:ryBl 2.5s steps(1) infinite}
+@keyframes ryBl{0%,72%{opacity:0}74%,78%{opacity:1}80%,82%{opacity:0}84%,92%{opacity:1}94%{opacity:0}}
+/* Imparable (aura «Racha de fuego»): letras de brasa con lumbre que tiembla */
+.tt-imparable{background:linear-gradient(0deg,#ff3d00,#ff9a1a 55%,#ffe27a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:imFl 1.1s ease-in-out infinite alternate}
+@keyframes imFl{0%{filter:drop-shadow(0 0 3px #ff5a00) drop-shadow(0 -2px 2px rgba(255,140,0,.5))}50%{filter:drop-shadow(0 0 6px #ff7a00) drop-shadow(0 -4px 3px rgba(255,180,0,.6))}100%{filter:drop-shadow(0 0 2px #ff3d00) drop-shadow(0 -1px 2px rgba(255,120,0,.4))}}
+/* Mata gigantes (aura «Corona que cae»): dorado y una coronita que se cae de la primera letra */
+.tt-gigantes{color:#ffd36b;text-shadow:0 2px 0 #6b3f00}
+.tt-gigantes::before{content:'👑';font-size:.62em;left:-.1em;top:-.62em;animation:gnCr 3.2s ease-in infinite;transform-origin:50% 100%}
+@keyframes gnCr{0%,55%{transform:none;opacity:1}62%{transform:rotate(-25deg)}75%{transform:translate(-.6em,1.4em) rotate(-120deg);opacity:1}80%{opacity:0}90%{transform:translate(0,-.6em);opacity:0}100%{transform:none;opacity:1}}
+/* ---------- MÍTICOS: más vistosos (dos capas y partículas) ---------- */
+/* Velocidad luz: blanco-azul con estelas que pasan rápido y destellos */
+.tt-luz{color:#eaffff;text-shadow:0 0 5px #7ff3ff,0 0 12px #3fbfff}
+.tt-luz::after{color:transparent;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.95) 18px 30px,transparent 30px 70px);background-size:140px 100%;-webkit-background-clip:text;background-clip:text;animation:lzRun .45s linear infinite}
+@keyframes lzRun{to{background-position:140px 0}}
+.tt-luz::before{content:'';left:-.4em;right:-.4em;top:50%;height:2px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:lzFl 1.4s ease-out infinite;opacity:0}
+@keyframes lzFl{0%{transform:scaleX(.1) translateX(-200%);opacity:0}12%{opacity:1}30%{transform:scaleX(1.2) translateX(60%);opacity:0}100%{opacity:0}}
+/* Rompe ruletas (aura «Ruleta que truena»): se cuartea, tiembla y truena con chispas */
+.tt-rompe{color:#ffcf4a;text-shadow:0 2px 0 #7a1022}
+.tt-rompe::after{color:transparent;background:linear-gradient(118deg,transparent 46%,#2a0f3a 46.5% 48.5%,transparent 49%) ,linear-gradient(62deg,transparent 70%,#2a0f3a 70.5% 72%,transparent 72.5%);-webkit-background-clip:text;background-clip:text;animation:rpCr 2.6s steps(1) infinite}
+@keyframes rpCr{0%,60%{opacity:0}61%,100%{opacity:1}}
+.tt-rompe{animation:rpSh 2.6s linear infinite}
+@keyframes rpSh{0%,58%,72%,100%{transform:none}60%{transform:translate(-2px,1px) rotate(-2deg)}62%{transform:translate(2px,-1px) rotate(2deg)}64%{transform:translate(-1px,0) rotate(-1deg)}66%{transform:translate(1px,1px)}}
+.tt-rompe::before{content:'✦ ✧ ✦';font-size:.5em;left:30%;top:-.2em;color:#fff6c0;animation:rpSp 2.6s ease-out infinite;opacity:0}
+@keyframes rpSp{0%,60%{opacity:0;transform:none}62%{opacity:1}80%{opacity:0;transform:translateY(-1.6em) scale(1.6)}100%{opacity:0}}
+/* Invicto (aura «Escudo de racha»): plata con brillo de escudo y contorno que late */
+.tt-invicto{background:linear-gradient(100deg,#9fb6d8,#f2f7ff 30%,#7f95c8 50%,#f2f7ff 70%,#9fb6d8);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ivSh 2.4s linear infinite,ivPu 1.6s ease-in-out infinite}
+@keyframes ivSh{to{background-position:-300% 0}}
+@keyframes ivPu{50%{filter:drop-shadow(0 0 1px #3fa9ff) drop-shadow(0 0 6px #3fa9ff)}0%,100%{filter:drop-shadow(0 0 1px #3fa9ff)}}
+/* ---------- SECRETOS: lo mejor (varias capas, una pequeña historia) ---------- */
+/* Tres tristes tigres: rayas de tigre y tres zarpazos a 0.333 s */
+.tt-tigres{background:linear-gradient(180deg,#ffd27a,#ff9a1a 60%,#e86a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #5a2200);animation:tgGl 3s ease-in-out infinite}
+.tt-tigres::after{color:transparent;background:repeating-linear-gradient(110deg,transparent 0 .55em,rgba(40,8,0,.75) .55em .66em,transparent .66em 1.2em);-webkit-background-clip:text;background-clip:text}
+@keyframes tgGl{0%,40%,100%{filter:drop-shadow(0 0 1px #ffd27a)}50%{filter:drop-shadow(0 0 6px #ff7a00) drop-shadow(0 0 2px #fff)}}
+.tt-tigres::before{content:'';left:-6%;right:-6%;top:-25%;bottom:-25%;background:linear-gradient(115deg,transparent 22%,#fff 23% 25%,transparent 26%),linear-gradient(115deg,transparent 47%,#fff 48% 50%,transparent 51%),linear-gradient(115deg,transparent 72%,#fff 73% 75%,transparent 76%);background-size:100% 100%;opacity:0;filter:drop-shadow(0 0 3px #ff4d00);animation:tgCl 3s linear infinite}
+@keyframes tgCl{0%{opacity:0;clip-path:inset(0 100% 0 0)}4%{opacity:1;clip-path:inset(0 66% 0 0)}11%{clip-path:inset(0 33% 0 0)}18%{clip-path:inset(0 0 0 0);opacity:1}35%{opacity:0}100%{opacity:0}}
+/* Gemelos (aura «Espejo»): dos copias (rosa y turquesa) que se separan y se juntan en el mismo milisegundo */
+.tt-gemelos{color:#fff;isolation:isolate}
+.tt-gemelos::before{color:#ff2d8a;mix-blend-mode:screen;animation:gmA 2.2s ease-in-out infinite;z-index:-1}
+.tt-gemelos::after{color:#1fd1c1;mix-blend-mode:screen;animation:gmB 2.2s ease-in-out infinite;z-index:-1}
+@keyframes gmA{0%,100%{transform:translate(-.18em,-.06em)}45%,55%{transform:none}}
+@keyframes gmB{0%,100%{transform:translate(.18em,.06em)}45%,55%{transform:none}}
+.tt-gemelos{animation:gmF 2.2s ease-in-out infinite}
+@keyframes gmF{0%,44%,56%,100%{text-shadow:none}50%{text-shadow:0 0 10px #fff,0 0 20px #ff9bd0}}
+/* Mente de cien (aura «Cien dijeron»): letras que se prenden una a una como foquitos y un #1 que sale disparado */
+.tt-mente{color:#ffe9a8;text-shadow:0 0 4px #ffb627}
+.tt-mente::after{color:transparent;background:linear-gradient(90deg,#fff 0 30%,transparent 30%) no-repeat;background-size:0 100%;-webkit-background-clip:text;background-clip:text;animation:mnLt 2.8s steps(10) infinite}
+@keyframes mnLt{0%{background-size:0 100%}60%,100%{background-size:340% 100%}}
+.tt-mente::before{content:'#1';left:auto;right:-1.1em;top:-.35em;font-size:.55em;color:#3a1800;background:#ffb627;border-radius:.5em;padding:0 .3em;animation:mnOne 2.8s ease-out infinite}
+@keyframes mnOne{0%,58%{transform:scale(0)}64%{transform:scale(1.4)}70%,92%{transform:scale(1)}100%{transform:translate(.4em,-1em) scale(0)}}
+/* ---------- ATEMPORAL (set del creador): dorado; el brillo avanza como manecilla, se detiene en gris y se rebobina ---------- */
+.tt-atm{background:linear-gradient(100deg,#c99a2e,#ffe9a8 45%,#fff 50%,#ffe9a8 55%,#c99a2e);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:atRun 5s linear infinite}
+@keyframes atRun{0%{background-position:100% 0;filter:none}40%{background-position:0 0;filter:none}44%,58%{background-position:0 0;filter:grayscale(1) brightness(.85)}62%{background-position:0 0;filter:none}82%,100%{background-position:100% 0;filter:none}}
+.tt-atm::before{content:'';left:auto;right:-.95em;top:.05em;width:.72em;height:.72em;border-radius:50%;box-shadow:inset 0 0 0 .07em #ffd36b;background:conic-gradient(from 0deg,transparent 0 0)}
+.tt-atm::after{content:'';left:auto;right:-.62em;top:.15em;width:.06em;height:.28em;background:#ffd36b;transform-origin:50% 100%;animation:atHd 5s linear infinite;border-radius:.03em}
+@keyframes atHd{0%{transform:rotate(0)}40%{transform:rotate(300deg)}44%,58%{transform:rotate(300deg)}82%,100%{transform:rotate(0)}}
+/* lo que tenían antes (por rareza) para comparar */
+.old-leg{background:linear-gradient(100deg,#ffb020 0%,#ffc94a 40%,#fff6d0 50%,#ffc94a 60%,#ffb020 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.old-mit{background:linear-gradient(90deg,#ff5ce1,#ffd23f,#3fe0cc,#8b5cf6,#ff5ce1);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.old-sec{background:linear-gradient(90deg,#ff2b4d,#ffd0d8 25%,#b3122e 50%,#ff4d6d 75%,#ff2b4d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cmp{display:flex;gap:30px;align-items:center;background:#1d0f27;border-radius:16px;padding:10px 16px;margin-bottom:8px;font:700 13px Rubik;color:#c8a8d6}
+.cmp .t{font:400 22px var(--disp)}
+</style></head><body>
+<h1>Demo rápida: <em>cada título con su propio efecto</em></h1>
+<p class="lead">Arriba, grande (como en el vestidor); abajo, chiquito junto al nombre (como en la sala y el tablero). Legendario sencillo · mítico más vistoso · secreto lo mejor.</p>
+<div class="cmp">Antes (solo por rareza): <span class="t old-leg">Rayo</span><span class="t old-mit">Velocidad luz</span><span class="t old-sec">Tres tristes tigres</span></div>
+<div id="out"></div>
+<script src="../../../avatars.js"></script><script src="../../../logros.js"></script><script src="../../../auras.js"></script><script src="../../../tienda.js"></script>
+<script>
+const G=[['🟡 Legendarios','un tema y un movimiento sencillo',[
+  ['rayo','Rayo','Gana el botón en menos de 0.18 s','fogonazo blanco que cruza y un ⚡ que parpadea','jaguar'],
+  ['imparable','Imparable','Aura «Racha de fuego»','letras de brasa con lumbre que tiembla','coyote'],
+  ['gigantes','Mata gigantes','Aura «Corona que cae»','la coronita se cae de la primera letra y regresa','tlacuache']]],
+ ['🌈 Míticos','dos capas y partículas',[
+  ['luz','Velocidad luz','Aura «Estela de luz»','estelas que pasan rapidísimo y destellos','colibri'],
+  ['rompe','Rompe ruletas','Aura «Ruleta que truena»','se cuartea, tiembla y truena con chispas','armadillo'],
+  ['invicto','Invicto','Aura «Escudo de racha»','plata con brillo de escudo y contorno que late','venado']]],
+ ['🔴 Secretos','lo mejor: una pequeña historia en cada uno',[
+  ['tigres','Tres tristes tigres','Aura «Zarpazo» (0.333 s)','rayas de tigre y tres zarpazos seguidos, como el botón a 0.333 s','jaguar'],
+  ['gemelos','Gemelos','Aura «Espejo»','dos copias rosa y turquesa que se juntan en el mismo instante','ajolote'],
+  ['mente','Mente de cien','Aura «Cien dijeron»','las letras se prenden como foquitos y sale el #1','quetzal']]],
+ ['🕰️ Tu set','sencillo pero bonito, como el resto de «Atemporal»',[
+  ['atm','Atemporal','Set del creador','el brillo avanza como manecilla, todo se detiene en gris un instante y se rebobina; relojito al lado','xolo']]]];
+document.getElementById('out').innerHTML=G.map(([h,s,L])=>`<div class="sec">${h}<small>${s}</small></div><div class="grid">${L.map(([k,n,o,d,av])=>`<div class="cell"><div class="big"><span class="t tt-${k}" data-t="${n}">${n}</span></div><div class="sm"><i>${avSVG(av)}</i><span><b>Lía</b><span class="t tt-${k}" data-t="${n}">${n}</span></span></div><p><b>${o}</b> · ${d}</p></div>`).join('')}</div>`).join('');
+</script></body></html>
