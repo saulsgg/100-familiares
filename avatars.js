@@ -409,7 +409,7 @@ const HSKIN={fuego:['#c2410c','#ffb020'],uni:['#fbf8ff','url(#hrRain)'],fant:['r
   /* del logro «Daitaku Helios»: café oscuro con crin café y azul rey */helios:['#7a4426','url(#hrHel)'],
   /* del logro «Jinete»: blanco con manchas cafés (HPIN) y crin café */pinto:['#f6f0e4','#5a3418'],
   /* del logro «Bicampeón»: dorado con crin morada, corona con piedras y destellos */corona:['#f5c518','#7b2cbf'],
-  /* del set «Papupistan»: cromado oscuro con crin verde; papueco = sus ecos verdes en la carrera */papu:['#2c3440','#3dff8a'],papueco:['#3dff8a','#efff7a'],
+  /* del set «Papupistan»: cromado oscuro con crin verde; papueco = sus ecos en la carrera (v8: rosa-morado; al irse quedando atrás pasan a cian, hrPe en cmd.css) */papu:['#2c3440','#3dff8a'],papueco:['#f33ff3','#f896f8'],
   /* del set «Caprini»: casi negro con crin roja; en la carrera lo rodea su campo magnético con rayos (HCPZ) */capri:['#24121a','#ff2a3a']};
 /* oscurece un color #rrggbb (contornos y patas de atrás); si no es un color simple, usa el de repuesto */
 const hxDk=(c,f,d)=>{const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return d;const n=parseInt(m[1],16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*f).toString(16).padStart(2,'0')).join('')};

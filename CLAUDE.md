@@ -444,6 +444,15 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   (`entMs` 3600): una copia de la fila corre ENCIMA de sus ecos (la de verdad no se ve hasta que el tiempo regresa).
   **Robo**: cada ficha (copia verde) viaja a la orilla del marcador dejando sus ecos, ahí brilla mientras la alcanzan y al
   regresar el tiempo se mete al marcador. Igual en chiquito: `CARD.papu` (`tienda.js`) y la mini demo `pdPlay` (`vest2.js`).
+  🔁 **v8 (dic 2026; al dueño los ecos se le veían «extraños» y el robo «desposicionado, muy afuera del marcador»)**: lo raro era que
+  cada eco era una copia entera con letras, medio transparente y casi encimada (cada ~5 % del ancho): se apilaban como baraja y las
+  letras se revolvían; además se amontonaban donde frenaba y al alcanzarla iban como banda de velocidad pareja. Ahora los ecos son
+  **siluetas planas** de un solo color según qué tan lejos quedaron (rosa-morado junto al original → morado → azul → cian claro), sin
+  letras, **a la misma distancia uno de otro** (no se amontonan al frenar), el más nuevo encima y al alcanzarla **aceleran** (el más
+  cercano primero). Un solo armador para todos: `ppGhosts(o)` en `tienda.js` (da los cuadros de cada eco; lo usan `FXP.papu.st/ent`,
+  `CARD.papu` y `pdPlay`). **Robo**: las fichas ya llegan **al centro del marcador** y se meten encogiéndose. Caballo: los ecos cambian
+  de color (rosa → cian) con `hue-rotate` dentro de `hrPe` (`cmd.css`; `horseSVG(i,'papueco',0)`). Letras: sellos con brillo suave del
+  color del eco, más separados, y al alcanzarlas aceleran. Video: `grabar.py papu` → `fuente/rediseno/vitrina/papu.mp4`.
 - 🎬 **Vitrina del set** (dic 2026, lo pidió el dueño: «un área especial para el showcase, sin tablero, que se aprecie todo»;
   **desde ahora los videos de demos se graban aquí**): `fuente/juego/j_vit.js` (estilos `.vit`/`.vt-…` al final de `juego.css`).
   Escenario oscuro de 1280×720 escalado a la pantalla con el color del set, y por pieza una escena corta con su letrero «Pieza ·
@@ -478,6 +487,15 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     se cierra) y B «Salto en el tiempo» (inspirado en un peleador que se salta fracciones de segundo: aura morada, imágenes que
     brincan de lugar sin pasar por en medio, ondas). Sin relojes. Piezas: aura, letras, título, burbuja, fondo, entrada y 2 poderes
     nuevos (robo grande y MVP); el caballo «Galope congelado» se queda (pulido).
+  - 📨 **Atemporal, 3.ª ronda** (dic 2026; de la 2.ª dijo: le encanta el tiempo detenido, pero todo era muy largo y muy vistoso; la
+    entrada se veía rara porque el tiempo se paraba y luego su tarjeta se deslizaba —mejor que se detenga y aparezca—; no le gustaron
+    el halo del MVP ni el robo; del «salto» le gustó la idea pero no los efectos y pidió cambiarlo por el poder de borrar el tiempo del
+    otro villano de la misma serie): `prop_atm3.js` (set `atm3`) → `atm3.mp4`. A «Mundo detenido» (dorado: esfera que invierte, todo
+    gris y quieto, y EN ESE INSTANTE aparece lo nuevo; al regresar el tiempo ya está hecho) / B «Tiempo borrado» (carmesí: todo se
+    vuelve un hueco rojo de un solo tono, lo que pasa solo se ve como siluetas huecas que parpadean, y de golpe —un corte con destello
+    y raya— ya está el resultado). Todo corto: letras ~1 s, entrada ~1.1-1.4 s, robo ~1.5 s, MVP ~1.5-1.8 s. Sin frases, nombres ni
+    personajes de la serie, sin relojes. Piezas: aura, letras, título, burbuja, fondo, entrada, robo grande y MVP; el caballo
+    «Galope congelado» se queda.
   - 📨 **Kaiju volcán (Lava), 2.ª ronda** (dic 2026; el dueño pidió rehacerlo todo con el nivel de Papupistan/Caprini, menos el robo
     que derrite, y que las letras salgan de un «rayo atómico de lava»): `prop_lava2.js` → `lava2.mp4`. A «Aliento atómico» (cristales de
     ámbar que se encienden uno por uno y el rayo de lava) / B «Corazón del volcán» (costra que se rompe, pisadas que agrietan, erupción,

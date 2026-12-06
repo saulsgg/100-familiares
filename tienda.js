@@ -113,6 +113,30 @@ function pwGot(p,key){if(typeof key!=='string'||key.slice(0,3)!=='pw:')return;co
    nombre desde su panel (le llega como «logro» set<id> por /cuenta/darlogros y regalos() en app.js le da todas las piezas).
    Piezas = lo de SHOP con set:<id> + sus poderes (PWR con fx:<id>) + lo de x. */
 const SETG={papu:{n:'Papupistan',e:'🟢',x:['wr:glitch'],vit:'papu'},capri:{n:'Caprini',e:'🔴',x:[],vit:'capri'}};
+/* los ecos «Papupistan» (v8, dic 2026; el dueño: «se ve extraño el eco»): cada eco es una silueta lisa del color de su edad
+   (ppSV de logros.js: rosa-morado junto al original → cian claro el más lejano), van a la misma distancia entre sí (no se
+   amontonan cuando el original frena) y, ya que llegó el original, se le juntan ACELERANDO, el más cercano primero. Arma los
+   cuadros de cada eco; los usan la entrada y el robo de la tele (j_fxp.js), la entrada en chiquito (CARD.papu) y la mini demo
+   del vestidor (vest2.js). o: {D duración total, t0 sale, TR tarda en llegar, ez su frenado, hold espera al llegar, CT lo que
+   tarda el más lejano, len largo del camino (px), step distancia entre ecos (px), pos(p) → transform, FAR, a1 (opacidad del más
+   lejano), glow}. Regresa [{p,tm,K}] (tm: cuándo se junta). */
+function ppGhosts(o){const{D,t0,TR,ez,CT,len,step,pos}=o,tL=t0+TR,tC=tL+(o.hold||0),FAR=o.FAR||.6,A1=o.a1==null?.5:o.a1,gw=o.glow==null?14:o.glow,out=[];
+  const inv=p=>{let a=0,b=1;for(let k=0;k<24;k++){const m=(a+b)/2;if(ez(m)<p)a=m;else b=m}return(a+b)/2};
+  const lead=t=>t<=t0?0:t>=tL?1:ez((t-t0)/TR),P=[];
+  for(let d=step;d<len-step*.75;d+=step)P.push(d/len);
+  if(!P.length)return out;
+  const acc=2*(1-P[0])/(CT*CT),fo=t=>+Math.max(0,Math.min(1,t/D)).toFixed(5);
+  P.forEach(p=>{const tk=t0+TR*inv(p),tm=tC+Math.sqrt(2*(1-p)/acc),pe=t=>t<tC?p:Math.min(1,p+.5*acc*(t-tC)*(t-tC));
+    const S=(t,ov)=>{const q=pe(t),u=Math.min(1,Math.max(0,(lead(t)-q)/FAR));
+      return Object.assign({_t:t,transform:pos(q),opacity:+(.95-(.95-A1)*u).toFixed(3),backgroundColor:ppSV(u,.9),boxShadow:`0 0 0 2px ${ppSV(u,null,20)},0 0 ${gw}px ${ppSV(u,.6)},inset 0 2px 0 rgba(255,255,255,.3)`},ov||{})};
+    const L=[S(tk,{opacity:0}),S(tk+30,{opacity:1,backgroundColor:ppSV(0,.95,16)})];
+    for(let t=tk+90;t<tC;t+=80)L.push(S(t));L.push(S(tC));
+    for(let t=tC+40;t<tm-20;t+=40)L.push(S(t));
+    L.push(S(tm-14,{opacity:1,backgroundColor:ppSV(0,.95,20)}),S(tm,{opacity:0}));
+    let pt=-1;const K=[];L.forEach(k=>{const f=fo(k._t);if(f<=pt)return;pt=f;delete k._t;k.offset=f;K.push(k)});
+    K.unshift(Object.assign({},K[0],{offset:0,opacity:0}));K.push(Object.assign({},K[K.length-1],{offset:1,opacity:0}));
+    out.push({p,tm,K})});
+  return out}
 function setGItems(k){const S=SETG[k];if(!S)return[];return SHOP.filter(z=>z.set===k).map(z=>z.k+':'+z.id).concat(PWR.filter(z=>z.fx===k).map(z=>'pw:'+z.id),S.x)}
 function setGOf(key){for(const k in SETG)if(setGItems(k).includes(key))return k;return ''}
 /* todos los sets que el creador puede regalar (dic 2026, lista automática): los de regalo (SETG) y los de temporada, también
@@ -407,19 +431,15 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     arcoiris(el,c,ms){flash(el,'#ffffff',ms);bounce(el,ms);const{w,h}=c,B=['#ff3b5c','#ff9a2e','#ffe14d','#3ee07a','#2fb6ff','#9a5cff'];
       const s=mk(c.fx,`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${B.map((b,i)=>`<path d="M ${-10+i*8} ${h+10} A ${w/2+10-i*8} ${h*.9-i*6} 0 0 1 ${w+10-i*8} ${h+10}" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>`).join('')}</svg>`);
       s.querySelectorAll('path').forEach((e,i)=>an(e,[{strokeDashoffset:100},{strokeDashoffset:0,offset:.5},{strokeDashoffset:0,offset:.8},{strokeDashoffset:-100}],{duration:ms,delay:i*30,easing:'ease-in-out'}))},
-    /* «Modo Papupistan» en chiquito (vista previa y respaldo; v7 dic 2026, como la grande, estilo Sandevistan): su animalito
-       llega desde la izquierda dejando sus ecos congelados en el camino (rosa-morado junto a él → cian claro el más lejano) y,
-       ya que llegó, sus ecos terminan el recorrido y se le juntan; al final el tiempo regresa (destello y rayita) */
+    /* «Modo Papupistan» en chiquito (vista previa y respaldo; v8 dic 2026, como la grande): su animalito llega desde la izquierda
+       dejando sus ecos (siluetas lisas, a la misma distancia, rosa-morado junto a él → cian claro el más lejano) y, ya que llegó,
+       sus ecos se le juntan acelerando; al final el tiempo regresa (destello y rayita) */
     papu(el,c,ms){const{w,h}=c,v=avOf(el),D=Math.min(w*.75,160),EZ=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),2.6),X=p=>-D*(1-p),M=x=>Math.max(0,Math.min(.999,x));
-      const t0=ms*.06,TR=ms*.42,CT=ms*.2,tL=t0+TR,TB=tL+CT+ms*.02,B1=TB/ms,lead=t=>t<=t0?0:t>=tL?1:EZ((t-t0)/TR);
+      const t0=ms*.06,TR=ms*.42,HOLD=ms*.03,CT=ms*.17,tL=t0+TR,TB=tL+HOLD+CT+ms*.02,B1=TB/ms;
       const tn=mk(c.fx,'',`width:${w}px;height:${h}px;background:radial-gradient(circle,rgba(61,255,138,.05),rgba(4,40,22,.4))`);an(tn,[{opacity:0},{opacity:1,offset:.06},{opacity:1,offset:M(B1)},{opacity:0,offset:M(B1+.12)},{opacity:0}],{duration:ms,easing:'linear'});
       let vr=null;if(v&&c.fx.getBoundingClientRect){const a=v.getBoundingClientRect(),b=c.fx.getBoundingClientRect();if(a.width)vr=[a.left-b.left,a.top-b.top,a.width,a.height]}
-      if(vr){let lp=-1;for(let t=t0+45;t<tL-20;t+=45){const p=lead(t);if(p-lp<.07)continue;lp=p;const tm=tL+Math.max(.04,1-p)*CT,pe=x=>x<tL?p:Math.min(1,p+(x-tL)/CT);
-          const S=(x,ov)=>{const u=Math.min(1,Math.max(0,(lead(x)-pe(x))/.55));return Object.assign({_t:x,transform:`translateX(${X(pe(x)).toFixed(1)}px)`,opacity:+(.95-.5*u).toFixed(3),filter:`hue-rotate(${(-112*u).toFixed(1)}deg) brightness(${(1+.25*u).toFixed(2)})`},ov||{})};
-          const L=[S(t,{opacity:0}),S(t+30,{opacity:1})];for(let x=t+110;x<tL;x+=90)L.push(S(x));L.push(S(tL));for(let x=tL+50;x<tm-20;x+=50)L.push(S(x));L.push(S(tm-20,{opacity:1}),S(tm,{opacity:0}));
-          let pt=-1;const K=[];L.forEach(k=>{if(k._t<pt)return;pt=k._t;k.offset=M(k._t/ms);delete k._t;K.push(k)});K.unshift(Object.assign({},K[0],{offset:0,opacity:0}));K.push(Object.assign({},K[K.length-1],{offset:1,opacity:0}));
-          const e=mk(c.fx,'',`left:${vr[0]}px;top:${vr[1]}px;width:${vr[2]}px;height:${vr[3]}px;border-radius:50%;border:2px solid hsl(300,88%,82%);background:hsla(300,88%,60%,.3);box-shadow:0 0 8px hsla(300,88%,60%,.7);opacity:0`);
-          an(e,K,{duration:ms,easing:'linear'})}}
+      if(vr)ppGhosts({D:ms,t0,TR,ez:EZ,hold:HOLD,CT,len:D,step:Math.max(8,vr[2]*.3),pos:p=>`translateX(${X(p).toFixed(1)}px)`,FAR:.6,glow:8}).forEach(g=>{
+        const e=mk(c.fx,'',`left:${vr[0]}px;top:${vr[1]}px;width:${vr[2]}px;height:${vr[3]}px;border-radius:50%;opacity:0`);an(e,g.K,{duration:ms,easing:'linear'})});
       if(v){const K=[{transform:`translateX(${-D}px) skewX(-12deg)`,opacity:0},{transform:`translateX(${-D}px) skewX(-12deg)`,opacity:0,offset:M(t0/ms)}];
         for(let k=1;k<=24;k++){const s2=k/24,vv=Math.pow(1-s2,1.6);K.push({transform:`translateX(${X(EZ(s2)).toFixed(1)}px) skewX(${(-12*vv).toFixed(1)}deg)`,opacity:1,offset:M((t0+TR*s2)/ms)})}
         K.push({transform:'none',opacity:1,offset:M(B1)},{transform:'translateX(3px)',opacity:1,offset:M(B1+.03)},{transform:'none',opacity:1});elAn(v,K,{duration:ms,easing:'linear'})}

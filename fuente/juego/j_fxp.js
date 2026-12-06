@@ -332,69 +332,44 @@ FXP.papu=(()=>{
   /* corchetes de mira en las esquinas */
   const hud=(F,T,reg)=>{const z=Math.max(26,Math.min(60,innerHeight*.07));[[0,0],[1,0],[0,1],[1,1]].forEach(([x,y])=>{const e=kP(F,`${x?'right':'left'}:${16}px;${y?'bottom':'top'}:16px;left:${x?'auto':'16px'};top:${y?'auto':'16px'};width:${z}px;height:${z}px;border-${x?'right':'left'}:4px solid #3dff8a;border-${y?'bottom':'top'}:4px solid #3dff8a;filter:drop-shadow(0 0 6px #3dff8a);opacity:0`);
     const a=kA(e,[{opacity:0,transform:`translate(${x?14:-14}px,${y?14:-14}px)`},{opacity:1,transform:'translate(0,0)',offset:T[0]},{opacity:1,transform:'translate(0,0)',offset:T[1]},{opacity:0,transform:`translate(${x?-4:4}px,${y?-4:4}px)`,offset:T[2]},{opacity:0}],{duration:T[3],easing:'ease-out'});if(reg)reg(a)})};
-  /* rayitas de velocidad que cruzan la pantalla mientras el tiempo va lento */
-  const streaks=(F,n,d0,d1,reg)=>{for(let k=0;k<n;k++){const y=kR(.06,.94)*innerHeight,w=kR(.12,.3)*innerWidth,e=kP(F,`top:${y}px;width:${w}px;height:${k%3?2:3}px;background:linear-gradient(90deg,rgba(61,255,138,0),rgba(168,255,62,.7),rgba(239,255,244,.9));opacity:0`);
-    const a=kA(e,[{transform:`translateX(${-w}px)`,opacity:0},{transform:`translateX(${innerWidth*.2}px)`,opacity:.85,offset:.2},{transform:`translateX(${innerWidth+w*.2}px)`,opacity:0}],{duration:kR(700,1100),delay:kR(d0,d1),easing:'linear',fill:'both'});if(reg)reg(a)}};
-
-  /* los colores de los ecos, como en el poder de verdad: van recorriendo el arcoíris del aguamarina al amarillo (u de 0 a 1) */
-  const HUE=u=>Math.round(132-118*u),EC=u=>`hsl(${Math.round(168-112*u)},100%,${Math.round(58+12*u)}%)`;
-  const GLW=u=>`sepia(1) saturate(5) hue-rotate(${HUE(u)}deg) brightness(1.18)`,ECa=(u,a)=>`hsla(${Math.round(168-112*u)},100%,${Math.round(58+12*u)}%,${a})`;
-  /* un eco «de luz»: la copia se queda solo con su contorno de color, sus letras y sus dibujos teñidos (sin rellenos: así muchos
-     ecos encimados se leen como fotogramas y no como un bloque) */
-  const wire=(c,u)=>{const col=EC(u),hf=`sepia(1) saturate(4) hue-rotate(${HUE(u)}deg) brightness(1.15)`;
-    [c,...c.querySelectorAll('*')].forEach(z=>{const s=z.style;if(!s)return;if(/url\(/.test(s.backgroundImage||'')&&z!==c){s.filter=hf;s.opacity='.55'}else{s.backgroundColor='transparent';s.backgroundImage='none'}
-      s.boxShadow='none';s.textShadow=`0 0 8px ${col}`;s.color=col;s.webkitTextFillColor=col;s.borderColor=ECa(u,.5);s.outline='none'});
-    if(c.tagName==='IMG'||c.tagName==='svg')c.style.filter=hf;
-    c.style.background=ECa(u,.07);c.style.boxShadow=`0 0 0 2px ${col},0 0 16px ${ECa(u,.85)},inset 0 0 16px ${ECa(u,.45)}`;c.style.filter='none';return c};
   /* la paleta de los ecos como en el poder de verdad (dic 2026, el dueño mandó la imagen): u=0 el más nuevo (junto al original)
      rosa-morado → morado → azul → u=1 el más viejo, cian claro */
   const SVC=[[300,88,60],[274,86,64],[240,90,66],[208,92,66],[188,90,76]];
   const SV=(u,a,dl)=>{u=Math.max(0,Math.min(1,u));const f=u*(SVC.length-1),i=Math.min(SVC.length-2,Math.floor(f)),t=f-i,A=SVC[i],B=SVC[i+1];
     const h=Math.round(A[0]+(B[0]-A[0])*t),s=Math.round(A[1]+(B[1]-A[1])*t),l=Math.min(96,Math.round(A[2]+(B[2]-A[2])*t)+(dl||0));return a==null?`hsl(${h},${s}%,${l}%)`:`hsla(${h},${s}%,${l}%,${a})`};
-  /* un eco «silueta»: la copia teñida de su color (relleno de color medio transparente, contorno claro, letras claras): muchos
-     encimados se ven como la fila de fotogramas del poder */
-  const sil=(c,u,fa)=>{const col=SV(u),lt=SV(u,null,24),h=Math.round(SVC[0][0]+(SVC[4][0]-SVC[0][0])*Math.max(0,Math.min(1,u))),hf=`sepia(1) saturate(5) hue-rotate(${h-38}deg) brightness(1.05)`;
-    [c,...c.querySelectorAll('*')].forEach(z=>{const s=z.style;if(!s)return;if(/url\(/.test(s.backgroundImage||'')&&z!==c){s.filter=hf;s.opacity='.7'}else{s.backgroundColor='transparent';s.backgroundImage='none'}
-      s.boxShadow='none';s.textShadow='none';s.color=lt;s.webkitTextFillColor=lt;s.borderColor=SV(u,.6,10);s.outline='none'});
-    if(c.tagName==='IMG'||c.tagName==='svg')c.style.filter=hf;
-    c.style.background=SV(u,fa==null?.42:fa);c.style.boxShadow=`0 0 0 2px ${lt},0 0 10px ${SV(u,.55)}`;c.style.filter='none';return c};
   /* el letrero de los puntos llega «corriendo» y deja 7 ecos de sí mismo (copias con solo su contorno, cada una un poco más
      atrasada y de otro color) */
   const ribEcho=r=>{if(!r||fxLite())return;const ban=r.parentElement;if(!ban)return;ban.classList.add('pp-ban');const E=[];
     ['e1','e2','e3','e4','e5','e6','e7'].forEach(k=>{const c=r.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(z=>z.removeAttribute('id'));c.classList.add('rib-pe',k);c.setAttribute('aria-hidden','true');ban.insertBefore(c,r);E.push(c)});
     setTimeout(()=>{E.forEach(c=>c.remove());ban.classList.remove('pp-ban')},2600)};
-  /* ===== EL RASTRO «SANDEVISTAN» (v7, dic 2026, lo pidió el dueño: «primero llega dejando sus ecos y ya que llega, sus ecos
-     llegan después; fluido») — el mismo modelo de las letras (wrPapuIn), que le gustaron:
-     el original hace su recorrido (arranca rápido y frena suave) y va soltando un eco cada EI ms que se queda CONGELADO donde
-     pasó. El color de cada eco va por su edad, como en la imagen que mandó: rosa-morado el que va junto al original → morado →
-     azul → cian claro el más lejano (se le pinta rosa-morado con sil(..,0) y se va corriendo el tono con hue-rotate). Cuando el
-     original llega, el tiempo sigue lento y sus ecos TERMINAN EL RECORRIDO a la misma velocidad y se le juntan uno por uno (el
-     más cercano primero, el más lejano al final). Cuadros clave cada 60-90 ms para que se vea fluido.
-     o: {D duración total (todo va con offsets sobre D), t0 sale, TR tarda en llegar, CT lo que tarda el eco más lejano en
-     alcanzarlo, EI, gap (mínimo avance entre ecos, en p), FAR (en p: desde qué distancia el eco ya es cian), pos(p) → transform,
-     mkE() → eco nuevo (ya teñido y en su capa, opacity 0), an(el,cuadros), ez}. Regresa [{e,p,tm}] (tm: cuándo se junta). */
-  const trail=o=>{const{D,t0,TR,CT,EI,gap,FAR,pos,mkE,an,ez}=o,tL=t0+TR,out=[];let lp=-1;
-    const lead=t=>t<=t0?0:t>=tL?1:ez((t-t0)/TR);
-    for(let t=t0+EI;t<tL-EI*.5;t+=EI){const p=lead(t);if(p-lp<gap)continue;lp=p;
-      const tm=tL+Math.max(.04,1-p)*CT,e=mkE();out.push({e,p,tm});
-      const pe=x=>x<tL?p:Math.min(1,p+(x-tL)/CT);
-      const S=(x,ov)=>{const u=Math.min(1,Math.max(0,(lead(x)-pe(x))/FAR));return Object.assign({_t:x,transform:pos(pe(x)),opacity:+(.95-.5*u).toFixed(3),filter:`hue-rotate(${(-112*u).toFixed(1)}deg) brightness(${(1+.25*u).toFixed(3)})`},ov||{})};
-      const L=[S(t,{opacity:0}),S(t+35,{opacity:1,filter:'hue-rotate(0deg) brightness(1.7)'})];
-      for(let x=t+110;x<tL;x+=90)L.push(S(x));L.push(S(tL));
-      for(let x=tL+60;x<tm-25;x+=60)L.push(S(x));
-      L.push(S(tm-25,{opacity:1,filter:'hue-rotate(0deg) brightness(1.6)'}),S(tm,{opacity:0}));
-      let pt=-1;const K=[];L.forEach(k=>{if(k._t<pt)return;pt=k._t;const f=Math.max(0,Math.min(1,k._t/D));delete k._t;k.offset=+f.toFixed(5);K.push(k)});
-      K.unshift(Object.assign({},K[0],{offset:0,opacity:0}));K.push(Object.assign({},K[K.length-1],{offset:1,opacity:0}));
-      an(e,K)}
-    return out};
+  /* ===== LOS ECOS (v8, dic 2026; el dueño: «se ve extraño el eco») =====
+     Antes cada eco era una copia de la fila o de la ficha con sus letras, medio transparente y muy pegada a la anterior: se
+     amontonaban como un mazo de cartas y las letras se revolvían. Ahora (mismo modelo: el original llega dejando sus ecos y,
+     ya que llegó, sus ecos se le juntan):
+     - cada eco es una SILUETA lisa del color de su edad (rosa-morado junto al original → morado → azul → cian claro el más
+       lejano), con su orilla clara y un brillito arriba; el más nuevo encima: se leen como franjas de colores, como en el poder;
+     - van a la MISMA distancia entre sí (antes se amontonaban cuando el original frenaba);
+     - cuando el original llega, se le juntan ACELERANDO (como si los jalara), el más cercano primero; mientras se acercan
+       regresan al rosa-morado y cada uno que entra le da un destellito.
+     Los cuadros los arma ppGhosts (tienda.js, lo comparten la tele y el celular); aquí además: F capa, r rectángulo de inicio, rad
+     esquinas y an(e,K). Regresa [{e,p,tm}] (tm: cuándo se junta). */
+  const invE=(f,p)=>{let a=0,b=1;for(let k=0;k<24;k++){const m=(a+b)/2;if(f(m)<p)a=m;else b=m}return(a+b)/2};
+  const ghosts=o=>ppGhosts(o).map(g=>{const{F,r,rad}=o,e=document.createElement('i');e.className='kai-p';
+    e.style.cssText+=`left:${r.left.toFixed(1)}px;top:${r.top.toFixed(1)}px;width:${r.width.toFixed(1)}px;height:${r.height.toFixed(1)}px;border-radius:${rad};transform-origin:50% 50%;opacity:0`;F.appendChild(e);o.an(e,g.K);return{e,p:g.p,tm:g.tm}});
   const ez7=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),2.6);
+  /* el color de fondo que de verdad se ve (su fondo encima de los de sus papás): la copia que corre lo lleva lleno, así los ecos
+     de abajo no se le transparentan */
+  const opq=el=>{const L=[];let e=el;while(e&&e.nodeType===1){const m=/rgba?\(([^)]+)\)/.exec(getComputedStyle(e).backgroundColor||'');
+      if(m){const v=m[1].split(',').map(parseFloat),a=v.length>3?v[3]:1;if(a>0)L.push([v[0],v[1],v[2],a]);if(a>=.99)break}e=e.parentElement}
+    let C=[14,10,26];for(let i=L.length-1;i>=0;i--){const[r,g,b,a]=L[i];C=[C[0]*(1-a)+r*a,C[1]*(1-a)+g*a,C[2]*(1-a)+b*a]}return `rgb(${C.map(Math.round).join(',')})`};
+  const radOf=(el,k)=>((parseFloat(getComputedStyle(el).borderTopLeftRadius)||6)*(k||1)).toFixed(1)+'px';
 
-  /* ===== ROBO GRANDE «Robo en cámara lenta» (v7) =====
+  /* ===== ROBO GRANDE «Robo en cámara lenta» (v8) =====
      1) se activa: todo va lento y se pone verde.
-     2) cada ficha robada se despega (una copia verde) y viaja en línea recta hasta el marcador de quien robó, dejando sus ecos
-        congelados en el camino (rosa-morado junto a ella → cian claro el más lejano); en el tablero queda apagadita.
-     3) llega y se queda brillando en la orilla del marcador; entonces sus ecos terminan el recorrido y se le juntan uno por uno.
-     4) el tiempo regresa de golpe: la ficha se mete al marcador y salen los puntos con su estela. */
+     2) cada ficha robada se despega (una copia verde) y viaja en línea recta HASTA DENTRO del marcador de quien robó, cada vez
+        más chica para caber, dejando sus ecos (siluetas de colores) en el camino; en el tablero queda apagadita.
+     3) ya adentro del marcador brilla y sus ecos se le juntan acelerando, uno por uno.
+     4) el tiempo regresa de golpe: la ficha se funde en el marcador y salen los puntos con su estela. */
   /* o.bd/o.sc/o.tiles/o.gm: para la vitrina del set (j_vit.js), que trae su propio tablerito; o.vit: sin los puntos que vuelan
      ni el letrero del juego; o.onBack: se llama cuando el tiempo regresa */
   function st(o){return new Promise(res=>{const t=o.t===1?1:0,bd=o.bd||$('#board'),sc=o.sc||$('#ts'+t)||$('#tm'+t),GM=()=>o.gm||GM0();
@@ -404,23 +379,24 @@ FXP.papu=(()=>{
       tiles.forEach(e=>kA(e,[{filter:'none'},{filter:'sepia(1) saturate(4) hue-rotate(70deg) brightness(1.2)',offset:.25},{filter:'sepia(1) saturate(4) hue-rotate(70deg) brightness(1.2)',offset:.6},{filter:'none'}],{duration:1600,fill:'none'}));
       setTimeout(()=>{fxDone(F);res()},1700);return}
     const F=fxLay('pw-papu'),br=fxRect(bd),bc=[br.left+br.width/2,br.top+br.height/2],S=fxRect(sc),sx=S.left+S.width/2,sy=S.top+S.height/2;
-    /* tiempos: T0 se activa; cada ficha sale GAP después de la anterior; TR lo que tarda en llegar; CT lo que tarda su eco más lejano en alcanzarla */
-    const T0=420,GAP=200,TR=1500,CT=820,n=tiles.length;
+    /* tiempos: T0 se activa; cada ficha sale GAP después de la anterior; TR lo que tarda en llegar; HOLD lo que espera ya adentro
+       del marcador; CT lo que tarda su eco más lejano en alcanzarla */
+    const T0=420,GAP=330,TR=1200,HOLD=110,CT=520;
     /* la copia lleva su estilo calculado ya puesto (fuera de #board pierde sus reglas: las palabras se juntaban) */
     const inl=(a,b)=>{const cs=getComputedStyle(a);let t='';for(let i=0;i<cs.length;i++){const p=cs[i];if(/^(transition|animation)/.test(p))continue;t+=p+':'+cs.getPropertyValue(p)+';'}
       b.style.cssText=t+'transition:none;animation:none';for(let i=0;i<a.children.length&&i<b.children.length;i++)inl(a.children[i],b.children[i])};
     /* si la ficha se ve más grande o más chica que su tamaño de verdad (la vitrina con zoom, una pantalla escalada), la copia va
        en una cajita de su tamaño en pantalla y adentro escalada, para que sus letras no se descuadren */
-    const twin=(el,r,base)=>{let c;if(base)c=base.cloneNode(true);else{c=el.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(z=>z.removeAttribute('id'));inl(el,c);
+    const twin=(el,r,base,par)=>{let c;if(base)c=base.cloneNode(true);else{c=el.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(z=>z.removeAttribute('id'));inl(el,c);
         const w0=el.offsetWidth||r.width,k=w0?r.width/w0:1;if(Math.abs(k-1)>.01){const h0=el.offsetHeight||r.height,wr=document.createElement('div');
           c.style.position='absolute';c.style.left='0';c.style.top='0';c.style.width=w0+'px';c.style.height=h0+'px';c.style.margin='0';c.style.transformOrigin='0 0';c.style.transform=`scale(${k.toFixed(4)})`;wr.appendChild(c);c=wr}}
       c.style.position='absolute';c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';c.style.height=r.height+'px';c.style.margin='0';c.style.transformOrigin='50% 50%';c.style.pointerEvents='none';c.style.filter='';c.style.boxShadow='';c.style.opacity='';
-      F.appendChild(c);return c};
-    /* primero se calcula el recorrido de cada ficha para saber cuándo regresa el tiempo */
+      (par||F).appendChild(c);return c};
+    /* primero se calcula el recorrido de cada ficha para saber cuándo regresa el tiempo: llega al CENTRO del marcador, ya
+       chiquita para caber adentro */
     const P=tiles.map((el,i)=>{const r=fxRect(el),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=sx-cx,dy=sy-cy,dist=Math.hypot(dx,dy)||1;
-      /* hasta dónde llega (a la orilla del marcador, sin meterse) y qué tan chica queda al final */
-      const sF=Math.max(.32,Math.min(.7,(S.height*1.6)/(r.height||1))),U1=Math.max(.6,1-(Math.min(S.width,S.height)*.35+r.height*sF*.5)/dist);
-      const t0=T0+i*GAP+220;return{el,r,cx,cy,dx,dy,dist,sF,U1,t0,A:t0+TR,Z:t0+TR+CT}});
+      const sF=Math.max(.16,Math.min(.85,S.width*.7/(r.width||1),S.height*.78/(r.height||1)));
+      const t0=T0+220+i*GAP;return{el,r,cx,cy,dx,dy,dist,sF,t0,A:t0+TR,Z:t0+TR+HOLD+CT}});
     const LAST=P.reduce((m,p)=>Math.max(m,p.Z),T0+900),TB=LAST+140,END=TB+800,fu=x=>Math.max(0,Math.min(.999,x/END));
     /* 1) se activa: el tiempo va lento */
     const tint=kP(F,'width:100%;height:100%;background:radial-gradient(circle at 50% 50%,rgba(61,255,138,.05),rgba(4,40,22,.4) 72%,rgba(2,24,12,.62))');
@@ -429,31 +405,33 @@ FXP.papu=(()=>{
     ring(F,bc[0],bc[1],'#3dff8a',0,700);scan(F,60,520);hud(F,[fu(260),fu(TB),fu(TB+300),END],null);
     function Tm0(ms,f){setTimeout(()=>{if(F.isConnected)try{f()}catch(e){}},ms)}
     const GL='sepia(1) saturate(4) hue-rotate(72deg) brightness(1.3) drop-shadow(0 0 10px #3dff8a)',DIM='grayscale(1) brightness(.45)';
-    P.forEach(p=>{const{el,r,dx,dy,dist,sF,U1,t0}=p;
-      /* en línea recta: q=0 la ficha y q=1 la orilla del marcador (U1 del camino), cada vez más chica */
-      const at=q=>`translate(${(dx*U1*q).toFixed(1)}px,${(dy*U1*q).toFixed(1)}px) scale(${(1-(1-sF)*q).toFixed(3)})`;
+    /* dos capas: abajo todos los ecos y encima todas las fichas (así el rastro de una ficha no tapa a la que ya llegó) */
+    const LE=kP(F,''),LL=kP(F,'');
+    P.forEach(p=>{const{el,r,dx,dy,dist,sF,t0}=p;
+      /* en línea recta: q=0 la ficha y q=1 el centro del marcador, cada vez más chica */
+      const at=q=>`translate(${(dx*q).toFixed(1)}px,${(dy*q).toFixed(1)}px) scale(${(1-(1-sF)*q).toFixed(3)})`;
       /* la ficha del tablero: brilla en verde al activarse; cuando se despega se queda apagadita y al regresar el tiempo vuelve */
       kA(el,[{filter:'none',opacity:1},{filter:GL,opacity:1,offset:fu(t0-160)},{filter:GL,opacity:1,offset:fu(t0)},{filter:DIM,opacity:.55,offset:fu(t0+120)},{filter:DIM,opacity:.55,offset:fu(TB)},{filter:'none',opacity:1,offset:fu(TB+200)},{filter:'none',opacity:1}],{duration:END,easing:'linear',fill:'none'});
       const base=twin(el,r);base.remove();
-      /* 2) el rastro: la ficha viaja y suelta sus ecos; 3) al llegar, los ecos terminan el recorrido y se le juntan */
-      const E=trail({D:END,t0,TR,CT,EI:40,gap:Math.max(8,r.height*.22)/(dist*U1),FAR:.55,pos:at,ez:ez7,
-        mkE:()=>{const e=twin(el,r,base);sil(e,0,.26);e.style.opacity='0';return e},an:(e,K)=>kA(e,K,{duration:END,easing:'linear',fill:'both'})});
-      /* la ficha de verdad (una copia en verde) encima de sus ecos: sale, frena suave en la orilla del marcador, ahí brilla
-         mientras le llegan sus ecos y cuando el tiempo regresa se mete al marcador */
-      const g=twin(el,r,base);g.style.filter=GL;g.style.opacity='0';
+      /* 2) el rastro: sus ecos lisos a la misma distancia; 3) ya adentro, se le juntan acelerando */
+      const E=ghosts({F:LE,D:END,t0,TR,ez:ez7,hold:HOLD,CT,len:dist,step:Math.max(12,Math.min(44,r.height*1.05)),r,rad:radOf(el,el.offsetWidth?r.width/el.offsetWidth:1),pos:at,FAR:.55,a1:.38,
+        an:(e,K)=>kA(e,K,{duration:END,easing:'linear',fill:'both'})});
+      /* la ficha (una copia en verde) encima de sus ecos: sale rápido, frena suave dentro del marcador, ahí brilla con cada eco que
+         le entra y cuando el tiempo regresa se funde en el marcador */
+      const g=twin(el,r,base,LL);g.style.filter=GL;g.style.opacity='0';
       const K=[{transform:at(0),opacity:0,offset:0},{transform:at(0),opacity:0,offset:fu(t0-1)}];
       for(let k=0;k<=40;k++){const s2=k/40,v=Math.pow(1-s2,1.6);K.push({transform:at(ez7(s2)),opacity:1,filter:`${GL} brightness(${(1+.6*v).toFixed(2)})`,offset:fu(t0+TR*s2)})}
-      E.forEach(q=>K.push({transform:at(1)+' scale(1.08)',opacity:1,filter:`${GL} brightness(1.7)`,offset:fu(q.tm)},{transform:at(1),opacity:1,filter:GL,offset:fu(q.tm+40)}));
+      E.forEach(q=>K.push({transform:at(1)+' scale(1.1)',opacity:1,filter:`${GL} brightness(1.8)`,offset:fu(q.tm)},{transform:at(1),opacity:1,filter:GL,offset:fu(q.tm+45)}));
       K.sort((a,b)=>a.offset-b.offset);
-      K.push({transform:at(1),opacity:1,filter:GL,offset:fu(TB)},{transform:`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${(sF*.45).toFixed(3)})`,opacity:0,filter:`${GL} brightness(2)`,offset:fu(TB+260)},{transform:at(1),opacity:0,offset:1});
+      K.push({transform:at(1),opacity:1,filter:GL,offset:fu(TB)},{transform:at(1)+' scale(.08)',opacity:0,filter:`${GL} brightness(2.2)`,offset:fu(TB+240)},{transform:at(1)+' scale(.08)',opacity:0,offset:1});
       kA(g,K,{duration:END,easing:'linear',fill:'both'});
-      /* un destellito en la ficha cuando se despega, y en el marcador cuando llega */
+      /* un destellito en la ficha cuando se despega, y en el marcador cuando entra */
       Tm0(t0,()=>ring(F,p.cx,p.cy,SV(.2),0,420,Math.max(r.width,r.height)*1.4));
-      Tm0(p.A,()=>{kA(sc,[{transform:'scale(1)',filter:'none'},{transform:'scale(1.18)',filter:'drop-shadow(0 0 14px #3dff8a) brightness(1.35)',offset:.3},{transform:'scale(1)',filter:'none'}],{duration:480,fill:'none'});
-        ring(F,sx,sy,SV(0),0,520,Math.max(S.width,S.height)*2.6)})});
+      Tm0(p.A,()=>{kA(sc,[{transform:'scale(1)',filter:'none'},{transform:'scale(1.12)',filter:'drop-shadow(0 0 14px #3dff8a) brightness(1.35)',offset:.3},{transform:'scale(1)',filter:'none'}],{duration:480,fill:'none'});
+        ring(F,sx,sy,SV(0),0,520,Math.max(S.width,S.height)*2.2)})});
     /* 4) el tiempo regresa de golpe: aro lima, destello y un jalón de color en el juego */
     Tm0(TB,()=>{ring(F,bc[0],bc[1],'#a8ff3e',0,600);ring(F,sx,sy,'#a8ff3e',0,600,Math.max(S.width,S.height)*4);const fl=kP(F,'width:100%;height:100%;background:rgba(214,255,226,.35)');kA(fl,[{opacity:0},{opacity:1,offset:.15},{opacity:0}],{duration:420});
-      kA(sc,[{transform:'scale(1)',filter:'none'},{transform:'scale(1.3)',filter:'drop-shadow(0 0 18px #a8ff3e) brightness(1.5)',offset:.3},{transform:'scale(1)',filter:'none'}],{duration:560,delay:200,fill:'none'});
+      kA(sc,[{transform:'scale(1)',filter:'none'},{transform:'scale(1.3)',filter:'drop-shadow(0 0 18px #a8ff3e) brightness(1.5)',offset:.3},{transform:'scale(1)',filter:'none'}],{duration:560,delay:120,fill:'none'});
       GM().forEach(g=>kA(g,[{transform:'translateX(0)'},{transform:'translateX(-8px)',offset:.2},{transform:'translateX(6px)',offset:.45},{transform:'translateX(-2px)',offset:.7},{transform:'translateX(0)'}],{duration:320,fill:'none'}))});
     /* los puntos: salen cuando el tiempo regresó, con su estela de ecos de colores */
     if(o.onBack)Tm0(TB+200,o.onBack);
@@ -463,17 +441,16 @@ FXP.papu=(()=>{
     if(!o.vit)fxHoldCinta(TB,'fx-papu',ribEcho);
     setTimeout(()=>{fxDone(F);res()},END+300)})}
 
-  /* ===== ENTRADA «Modo Papupistan» (mítica, 3.6 s; v7 dic 2026, lo pidió el dueño: primero llega su fila dejando sus ecos y,
-     ya que llegó, sus ecos terminan el recorrido y se le juntan) =====
+  /* ===== ENTRADA «Modo Papupistan» (mítica, 3.6 s; v8 dic 2026) =====
      la sala se pone en cámara lenta (verde, rayita que barre, corchetes de mira); su fila entra desde la izquierda, rápido al
-     principio y frenando suave, soltando un eco cada 40 ms que se queda congelado donde pasó (rosa-morado junto a ella → cian
-     claro el más lejano). Al llegar se queda brillando y sus ecos la alcanzan uno por uno; el tiempo regresa de golpe (aro lima)
-     con una doble imagen de colores. */
+     principio y frenando suave, dejando sus ecos (siluetas lisas de colores, a la misma distancia, rosa-morado junto a ella → cian
+     claro el más lejano). Al llegar se queda brillando y sus ecos se le juntan acelerando, uno por uno; el tiempo regresa de golpe
+     (aro lima) con una doble imagen de colores. */
   function ent(F,el,ms,o,lite){F.classList.add('kai-ent');const Tm=kTm(F);
     const reg=a=>{try{if(a&&window.ENT&&ENT.reg)ENT.reg(a)}catch(e){}return a},M=x=>Math.max(0,Math.min(.999,x));
     try{o.reveal&&o.reveal()}catch(e){}
     reg(kA(kP(F,'width:1px;height:1px;opacity:0'),[{opacity:0},{opacity:0}],{duration:ms,easing:'linear'}));
-    const t0=ms*.06,TR=ms*.42,CT=ms*.2,tL=t0+TR,TB=tL+CT+ms*.02,B1=TB/ms;
+    const t0=ms*.06,TR=ms*.4,HOLD=ms*.03,CT=ms*.16,tL=t0+TR,TB=tL+HOLD+CT+ms*.03,B1=TB/ms;
     const tint=kP(F,'width:100%;height:100%;background:radial-gradient(circle at 50% 50%,rgba(61,255,138,.04),rgba(4,40,22,.38) 72%,rgba(2,24,12,.55))');
     reg(kA(tint,[{opacity:0},{opacity:1,offset:M(.06)},{opacity:1,offset:M(B1)},{opacity:0,offset:M(B1+.12)},{opacity:0}],{duration:ms,easing:'linear'}));
     /* su fila: brilla desde que llega, más fuerte cada vez que se le junta un eco, y se calma cuando el tiempo regresa */
@@ -481,10 +458,10 @@ FXP.papu=(()=>{
     if(lite)return;
     const R0=fxRect(el);scan(F,0,ms*.14,reg);hud(F,[M(.06),M(B1),M(B1+.1),ms],reg);
     ring(F,R0.left+R0.width/2,R0.top+R0.height/2,'#3dff8a',0,ms*.22,0,reg);
-    /* el camino: desde la izquierda hasta su lugar (p de 0 a 1 ya con su frenado) */
-    const Dx=Math.min(R0.left+R0.width*.9,Math.max(320,R0.width*1.7)),X=p=>-Dx*(1-p);
+    /* el camino: desde la izquierda hasta su lugar (p de 0 a 1 ya con su frenado); va ladeada mientras va rápido */
+    const Dx=Math.min(R0.left+R0.width+30,Math.max(360,R0.width*1.9)),X=p=>-Dx*(1-p),SK=p=>-12*Math.pow(1-invE(ez7,p),1.6);
     let base=null;try{base=fxClone(el,R0)}catch(e){}
-    const k0=base&&base.__k||1,sc=k0!==1?` scale(${k0.toFixed(4)})`:'',pos=p=>`translateX(${X(p).toFixed(1)}px)`+sc;
+    const k0=base&&base.__k||1,sc=k0!==1?` scale(${k0.toFixed(4)})`:'';
     /* el recorrido de la fila: sale de la izquierda (ladeada por la velocidad, con brillo) y frena suave en su lugar */
     const K=[{transform:`translateX(${-Dx}px) skewX(-12deg)`+sc,opacity:0},{transform:`translateX(${-Dx}px) skewX(-12deg)`+sc,opacity:0,offset:M(t0/ms-.001)}];
     for(let k=0;k<=40;k++){const s2=k/40,v=Math.pow(1-s2,1.6);K.push({transform:`translateX(${X(ez7(s2)).toFixed(1)}px) skewX(${(-12*v).toFixed(2)}deg)`+sc,filter:`brightness(${(1+.7*v).toFixed(2)})`,opacity:1,offset:M((t0+TR*s2)/ms)})}
@@ -493,21 +470,19 @@ FXP.papu=(()=>{
     const SET=[{transform:'none',opacity:0},{transform:'none',opacity:0,offset:M(B1-.001)},{transform:'translateX(4px)',filter:'brightness(1.4)',opacity:1,offset:M(B1+.02)},{transform:'none',filter:'brightness(1)',opacity:1,offset:M(B1+.05)},{transform:'none',opacity:1}];
     if(!base){K.forEach(k=>{k.transform=k.transform.replace(sc,'')});K.push(...SET.slice(1).map(k=>Object.assign({},k,{opacity:1})));reg(kA(el,K,{duration:ms,easing:'linear',fill:'none'}))}
     if(base){reg(kA(el,SET,{duration:ms,easing:'linear',fill:'none'}));
-      /* el rastro: sus ecos congelados en el camino y, ya que llegó, terminan el recorrido y se le juntan */
-      const E=trail({D:ms,t0,TR,CT,EI:40,gap:Math.max(12,R0.width*.055)/Dx,FAR:.55,pos,ez:ez7,
-        mkE:()=>{const g=base.cloneNode(true);sil(g,0,.1);g.style.opacity="0";F.appendChild(g);return g},
-        an:(g,K2)=>reg(kA(g,K2,{duration:ms,easing:'linear',fill:'both'}))});
-      /* la copia que corre, encima de sus ecos: llega, brilla cada vez que se le junta uno y al regresar el tiempo se vuelve la
-         fila de verdad */
-      const ld=base.cloneNode(true);ld.style.opacity='0';F.appendChild(ld);
+      /* dos capas: los ecos abajo y la copia que corre encima */
+      const LE=kP(F,''),LL=kP(F,'');
+      const E=ghosts({F:LE,D:ms,t0,TR,ez:ez7,hold:HOLD,CT,len:Dx,step:Math.max(14,Math.min(64,R0.width*.1)),r:R0,rad:radOf(el,k0),FAR:.6,
+        pos:p=>`translateX(${X(p).toFixed(1)}px) skewX(${SK(p).toFixed(2)}deg)`,an:(g,K2)=>reg(kA(g,K2,{duration:ms,easing:'linear',fill:'both'}))});
+      /* la copia que corre, con su fondo lleno (que no se le transparenten los ecos): llega, brilla cada vez que se le junta uno y
+         al regresar el tiempo se vuelve la fila de verdad */
+      const ld=base.cloneNode(true);ld.style.backgroundColor=opq(el);ld.style.opacity='0';LL.appendChild(ld);
       E.forEach(q=>K.push({transform:'translateX(0px)'+sc,filter:'brightness(1.45)',opacity:1,offset:M(q.tm/ms)},{transform:'translateX(0px)'+sc,filter:'brightness(1.05)',opacity:1,offset:M((q.tm+50)/ms)}));
       K.sort((x,y)=>(x.offset||0)-(y.offset||0));
       K.push({transform:'translateX(0px)'+sc,filter:'brightness(1.2)',opacity:1,offset:M(B1)},{transform:'translateX(0px)'+sc,opacity:0,offset:M(B1+.005)},{transform:'translateX(0px)'+sc,opacity:0});
       reg(kA(ld,K,{duration:ms,easing:'linear',fill:'both'}));
-      /* cada eco que se le junta da un destellito en la orilla de su fila */
-      E.forEach((q,i)=>{if(i%3)return;Tm(q.tm,()=>ring(F,R0.left+12,R0.top+R0.height/2,SV(Math.min(1,(1-q.p)*1.6)),0,ms*.08,R0.height*1.6,reg))});
       /* al regresar el tiempo: doble imagen de colores (rosa y aguamarina) que se le junta */
-      [['-14px','hue-rotate(-95deg)'],['14px','hue-rotate(60deg)']].forEach(([d,h])=>{const g=base.cloneNode(true);g.style.transform=`translateX(${d})`+sc;g.style.filter=`sepia(1) saturate(6) ${h} brightness(1.3)`;g.style.mixBlendMode='screen';g.style.opacity='0';F.appendChild(g);
+      [['-14px','hue-rotate(-95deg)'],['14px','hue-rotate(60deg)']].forEach(([d,h])=>{const g=base.cloneNode(true);g.style.transform=`translateX(${d})`+sc;g.style.filter=`sepia(1) saturate(6) ${h} brightness(1.3)`;g.style.mixBlendMode='screen';g.style.opacity='0';LL.appendChild(g);
         reg(kA(g,[{opacity:0,transform:`translateX(${d})`+sc},{opacity:0,transform:`translateX(${d})`+sc,offset:M(B1)},{opacity:.8,transform:`translateX(${d})`+sc,offset:M(B1+.01)},{opacity:0,transform:'translateX(0px)'+sc,offset:M(B1+.09)},{opacity:0}],{duration:ms,easing:'linear'}))})}
     /* el tiempo regresa de golpe */
     Tm(TB,()=>{ring(F,R0.left+R0.width/2,R0.top+R0.height/2,'#a8ff3e',0,ms*.22,0,reg);const fl=kP(F,'width:100%;height:100%;background:rgba(214,255,226,.3)');reg(kA(fl,[{opacity:0},{opacity:1,offset:.15},{opacity:0}],{duration:360}))})}

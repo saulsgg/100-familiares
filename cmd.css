@@ -359,19 +359,17 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .chat-m .bub.bu-papu p b,.shop-bu.bu-papu p b{color:#a8ff3e}
 /* caballo «Corcel cromado» (v2): 8 ecos que salen uno cada 90 ms y se quedan atrás (se mueven hacia atrás igual de rápido que
    corre); el ciclo dura 2 galopes, así cada eco siempre sale en el mismo paso y se queda congelado en él (p1 f1, p2 f4, p3 f3,
-   p4 f2…) y se va hacia atrás casi igual de rápido que corre (cada eco queda a 3/4 de caballo del otro); cada uno de otro color, del amarillo (el más nuevo) al aguamarina */
+   p4 f2…) y se va hacia atrás casi igual de rápido que corre (cada eco queda a 3/4 de caballo del otro); cada uno
+   (v8) sale rosa-morado y, mientras se queda atrás, pasa a cian claro (la paleta del poder) */
 .hr-echo.hr-pe svg{filter:drop-shadow(0 0 4px currentColor)}
 .hr-echo.hr-pe .hr-f{opacity:0}
 .hr-echo.p1 .hr-f.f1,.hr-echo.p5 .hr-f.f1,.hr-echo.p2 .hr-f.f4,.hr-echo.p6 .hr-f.f4,.hr-echo.p3 .hr-f.f3,.hr-echo.p7 .hr-f.f3,.hr-echo.p4 .hr-f.f2,.hr-echo.p8 .hr-f.f2{opacity:1!important}
-.hr-echo.p1{--o:.7;color:#efff7a}.hr-echo.p2{--o:.62;color:#c6ff4e}.hr-echo.p3{--o:.55;color:#a8ff3e}.hr-echo.p4{--o:.48;color:#7dff4a}
-.hr-echo.p5{--o:.4;color:#3dff8a}.hr-echo.p6{--o:.33;color:#2dffa8}.hr-echo.p7{--o:.26;color:#21ffcf}.hr-echo.p8{--o:.2;color:#46e8ff}
-.hr-echo.p1 svg{filter:hue-rotate(-40deg) drop-shadow(0 0 4px currentColor)}.hr-echo.p2 svg{filter:hue-rotate(-26deg) drop-shadow(0 0 4px currentColor)}
-.hr-echo.p3 svg{filter:hue-rotate(-14deg) drop-shadow(0 0 4px currentColor)}.hr-echo.p5 svg{filter:hue-rotate(14deg) drop-shadow(0 0 4px currentColor)}
-.hr-echo.p6 svg{filter:hue-rotate(28deg) drop-shadow(0 0 4px currentColor)}.hr-echo.p7 svg{filter:hue-rotate(42deg) drop-shadow(0 0 4px currentColor)}.hr-echo.p8 svg{filter:hue-rotate(58deg) drop-shadow(0 0 4px currentColor)}
+.hr-echo.hr-pe{color:#f33ff3}
 .hr.run .hr-lane:not(.fin) .hr-echo.hr-pe{animation:hrPe .72s linear infinite}
 .hr.run .hr-lane:not(.fin) .hr-echo.p2{animation-delay:-.09s}.hr.run .hr-lane:not(.fin) .hr-echo.p3{animation-delay:-.18s}.hr.run .hr-lane:not(.fin) .hr-echo.p4{animation-delay:-.27s}
 .hr.run .hr-lane:not(.fin) .hr-echo.p5{animation-delay:-.36s}.hr.run .hr-lane:not(.fin) .hr-echo.p6{animation-delay:-.45s}.hr.run .hr-lane:not(.fin) .hr-echo.p7{animation-delay:-.54s}.hr.run .hr-lane:not(.fin) .hr-echo.p8{animation-delay:-.63s}
-@keyframes hrPe{0%{transform:translateX(0);opacity:0}2%{opacity:var(--o)}50%{opacity:calc(var(--o)*.75)}100%{transform:translateX(-560%);opacity:0}}
+/* v8: cada eco sale rosa-morado junto al caballo y, mientras se queda atrás, pasa a morado, azul y cian claro y se apaga */
+@keyframes hrPe{0%{transform:translateX(0);opacity:0;filter:hue-rotate(0deg)}3%{opacity:.9;filter:hue-rotate(0deg)}85%{opacity:.3}100%{transform:translateX(-560%);opacity:0;filter:hue-rotate(-112deg)}}
 .hr.run .hr-lane:not(.fin) .hr-echo.hr-pe .hr-f{animation:none!important}
 /* los ecos no se salen por detrás de la salida (al arrancar ya hay ecos atrás del caballo) */
 .hr-lane.hz-pp .hr-go{clip-path:inset(-300% -300% -300% 0)}

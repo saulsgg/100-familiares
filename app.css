@@ -1210,7 +1210,6 @@ html.lite .vt-lane,html.lite .vt-hz,html.lite .vt-hz .hr-f{animation:none!import
 .pd-tint{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:0;mix-blend-mode:screen;z-index:3}
 .pd-b{position:absolute;pointer-events:none;z-index:4}
 .pd-em{width:5px;height:5px;border-radius:50%;background:#ffd23f;box-shadow:0 0 6px #ff7a1a}
-.pd-pg{border:2px solid;border-radius:8px;background:rgba(61,255,138,.12);box-shadow:0 0 10px currentColor,inset 0 0 8px currentColor}
 .pd-psc{width:5px;background:linear-gradient(90deg,rgba(61,255,138,0),#efffd8 45%,#3dff8a 60%,rgba(61,255,138,0));box-shadow:0 0 18px #3dff8a}
 .pd-drop{width:5px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ff7a1a;box-shadow:0 0 6px #ff5a1a}
 .pd-smk{width:14px;height:14px;border-radius:50%;background:rgba(80,70,80,.8)}

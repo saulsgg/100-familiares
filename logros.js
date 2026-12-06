@@ -462,7 +462,7 @@ function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'))
      que tardan sus ecos en terminar el recorrido */
   const TA=230,D=1300,CT=620,ST=Math.min(38,n>1?300/(n-1):38),LAND=TA+Math.round((n-1)*ST)+D,TB=LAND+CT+60,END=TB+260,EI=28,NC=10;
   /* el recorrido: todas desde la misma distancia a la izquierda; arrancan rápido y frenan suave hasta su lugar (sin pasarse) */
-  const L=Math.max(fs*5,Math.min(bw*.8,fs*9)),ease=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),2.6),X=u=>-L*(1-ease(u)),VC=L/CT;
+  const L=Math.max(fs*5,Math.min(bw*.8,fs*9)),ease=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),2.6),X=u=>-L*(1-ease(u)),AC=2*L/(CT*CT);
   const ov=document.createElement('span');ov.className='ppx';ov.style.cssText=`position:absolute;left:0;top:0;width:${bw}px;height:${bh}px;pointer-events:none;z-index:1;overflow:visible`;
   box.insertBefore(ov,box.firstChild);
   const mk=(html,css)=>{const e=document.createElement('span');e.style.cssText='position:absolute;display:block;'+css;e.innerHTML=html||'';ov.appendChild(e);return e};
@@ -486,7 +486,7 @@ function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'))
     /* al llegar se queda brillando; cuando le entra el último eco da un destello; luego, hasta que el tiempo regresa */
     A(el,[{filter:'brightness(1.5)',textShadow:'0 0 .12em #ff7af0,0 0 .04em #fff'},{filter:'brightness(1.25)',textShadow:'0 0 .16em #b77bff',offset:.7},{filter:'brightness(2.1)',textShadow:'0 0 .3em #7fe8ff,0 0 .06em #fff',offset:.9},{filter:'brightness(1)',textShadow:'0 0 0 rgba(61,255,138,0)'}],{duration:Math.max(200,TB-tl)+220,delay:tl,easing:'linear'});
     /* los ecos que suelta: uno cada EI ms (si casi no se movió, no suelta otro para que no se amontonen al frenar) */
-    const P=[];let lx=-1e9;for(let t=EI;t<D;t+=EI){const x=X(t/D);if(x-lx<fs*.14)continue;lx=x;P.push([dl+t,x])}
+    const P=[];let lx=-1e9;for(let t=EI;t<D;t+=EI){const x=X(t/D);if(x-lx<fs*.3||x>-fs*.25)continue;lx=x;P.push([dl+t,x])}
     return{cx:q[0]+q[2]/2,cy:q[1]+q[3]/2,ch:tu((el.textContent||'').trim()),P,dl,tl}});
   if(snd)W(TA+D,snd);
   /* el lienzo de los ecos: cubre la caja y lo de su izquierda (de donde llegan) */
@@ -499,16 +499,18 @@ function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'))
     const SP={},sw=Math.ceil(fs*1.9),shh=Math.ceil(fs*1.7);
     const stamp=(c,ci)=>{const key=c+'|'+ci;if(SP[key])return SP[key];const s=document.createElement('canvas');s.width=Math.ceil(sw*dpr);s.height=Math.ceil(shh*dpr);
       const z=s.getContext('2d');z.scale(dpr,dpr);z.font=font;z.textAlign='center';z.textBaseline='middle';z.lineJoin='round';const u=ci/(NC-1),mx=sw/2,my=shh/2+fs*.04;
-      z.globalAlpha=.25;z.strokeStyle=ppSV(u);z.lineWidth=fs*.16;z.strokeText(c,mx,my);
-      z.globalAlpha=.62;z.fillStyle=ppSV(u);z.fillText(c,mx,my);
-      z.globalAlpha=1;z.strokeStyle=ppSV(u,null,22);z.lineWidth=Math.max(1,fs*.045);z.strokeText(c,mx,my);return SP[key]=s};
+      /* v8: silueta lisa de su color con un brillo suave (sin contorno claro: así los ecos encimados se leen como franjas de
+         colores y no como letras revueltas) */
+      z.shadowColor=ppSV(u,.8);z.shadowBlur=fs*.18;z.fillStyle=ppSV(u);z.fillText(c,mx,my);z.shadowBlur=0;
+      z.globalAlpha=.35;z.fillStyle=ppSV(u,null,24);z.fillText(c,mx,my-fs*.03);return SP[key]=s};
     const put=(c,k,px,py,a)=>{if(a<=.01||!c)return;const s=stamp(c,k);x.globalAlpha=Math.min(1,a);x.setTransform(dpr,0,0,dpr,(px+PL)*dpr,(py+PT)*dpr);x.drawImage(s,-sw/2,-shh/2,sw,shh)};
     const t0=performance.now(),FAR=L*.8;
     const fr=()=>{if(dead)return;const t=performance.now()-t0;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);
       for(const l of L1){const lx=t>=l.tl?0:X((t-l.dl)/D),cat=Math.max(0,t-l.tl);
         /* del más viejo (el más lejos) al más nuevo, para que los nuevos queden encima */
-        for(const p of l.P){if(t<p[0])break;const px=cat?Math.min(0,p[1]+VC*cat):p[1];if(cat&&px>=-.5)continue;
-          const u=Math.min(1,(lx-px)/FAR),a=(.95-.5*u)*Math.min(1,(t-p[0])/50);put(l.ch,Math.round(u*(NC-1)),l.cx+px,l.cy,a)}}
+        /* ya que llegó la letra, sus ecos se le juntan ACELERANDO (como si los jalara), el más cercano primero */
+        for(const p of l.P){if(t<p[0])break;const px=cat?Math.min(0,p[1]+.5*AC*cat*cat):p[1];if(cat&&px>=-.5)continue;
+          const u=Math.min(1,(lx-px)/FAR),a=(.92-.5*u)*Math.min(1,(t-p[0])/50);put(l.ch,Math.round(u*(NC-1)),l.cx+px,l.cy,a)}}
       x.globalAlpha=1;
       if(t<END)raf=requestAnimationFrame(fr);else{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height)}};
     raf=requestAnimationFrame(fr)}
