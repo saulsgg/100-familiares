@@ -4409,7 +4409,7 @@ const PWM=[{k:'st',e:'💰',n:'Robo grande',d:'Sale cuando tú haces un robo gra
 const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'Las fichas robadas se ponen al rojo vivo, se derriten y gotean; los puntos vuelan con fuego a tu marcador y la pantalla tiembla'},
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
-  {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta, todo se pone verde, las fichas robadas proyectan sus fotogramas en línea recta hasta tu marcador y luego los siguen; al llegar, el tiempo regresa de golpe'},
+  {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta y todo se pone verde; las fichas robadas viajan a tu marcador dejando sus ecos de colores y, al llegar, sus ecos las alcanzan; luego el tiempo regresa de golpe'},
   {id:'capri_st',m:'st',fx:'capri',r:5,e:'🔄',n:'Reinicio',d:'Al robar, la pantalla se apaga como tele vieja, una terminal roja «reinicia el sistema» y pasa los puntos a tu equipo; al prender, una mira se cierra sobre tu marcador y se queda brillando en rojo'}];
 const PWMM={},PWRM={};PWM.forEach(x=>PWMM[x.k]=x);PWR.forEach(x=>PWRM[x.id]=x);
 /* lo que trae puesto, revisado (solo poderes que existen y en su casilla) */
@@ -4715,19 +4715,23 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     arcoiris(el,c,ms){flash(el,'#ffffff',ms);bounce(el,ms);const{w,h}=c,B=['#ff3b5c','#ff9a2e','#ffe14d','#3ee07a','#2fb6ff','#9a5cff'];
       const s=mk(c.fx,`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${B.map((b,i)=>`<path d="M ${-10+i*8} ${h+10} A ${w/2+10-i*8} ${h*.9-i*6} 0 0 1 ${w+10-i*8} ${h+10}" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>`).join('')}</svg>`);
       s.querySelectorAll('path').forEach((e,i)=>an(e,[{strokeDashoffset:100},{strokeDashoffset:0,offset:.5},{strokeDashoffset:0,offset:.8},{strokeDashoffset:-100}],{duration:ms,delay:i*30,easing:'ease-in-out'}))},
-    /* «Modo Papupistan» en chiquito (vista previa y respaldo; v2 dic 2026, como la grande): de golpe, 8 ecos de luz de la tarjeta
-       (del aguamarina al amarillo) dibujan el camino desde la izquierda; luego su animalito los sigue en cámara lenta y cada eco
-       que alcanza brilla y se apaga; al final se clava y la rayita barre */
-    papu(el,c,ms){const{w,h}=c,v=avOf(el),N=8,D=Math.min(w*.75,160),ez=u=>u<.5?2*u*u:1-2*(1-u)*(1-u),X=u=>-D*(1-ez(u)),
-      EC=(u,a)=>`hsla(${Math.round(168-112*u)},100%,${Math.round(58+12*u)}%,${a})`,A0=.06,DA=.14,B0=.28,B1=.7,M=x=>Math.max(0,Math.min(.999,x));
-      const tn=mk(c.fx,'',`width:${w}px;height:${h}px;background:radial-gradient(circle,rgba(61,255,138,.05),rgba(4,40,22,.4))`);an(tn,[{opacity:0},{opacity:1,offset:.08},{opacity:1,offset:B1},{opacity:0,offset:M(B1+.12)},{opacity:0}],{duration:ms,easing:'linear'});
-      if(v){const K=[{transform:`translateX(${-D}px) skewX(-12deg)`,opacity:0},{transform:`translateX(${-D}px) skewX(-12deg)`,opacity:0,offset:B0}];
-        for(let k=1;k<=8;k++){const u=k/8;K.push({transform:`translateX(${X(u).toFixed(1)}px) skewX(${(-12*(1-u)).toFixed(1)}deg)`,opacity:1,offset:M(B0+(B1-B0)*u)})}
-        K.push({transform:'translateX(3px) skewX(2deg)',opacity:1,offset:M(B1+.04)},{transform:'none',opacity:1});elAn(v,K,{duration:ms,easing:'linear'})}
-      for(let k=0;k<N;k++){const u=(k+1)/(N+1),tA=A0+DA*u,tP=B0+(B1-B0)*u,x=X(u).toFixed(1),col=EC(u,1),
-        e=mk(c.fx,'',`width:${w}px;height:${h}px;border-radius:12px;border:2px solid ${col};box-shadow:0 0 10px ${EC(u,.8)},inset 0 0 10px ${EC(u,.4)};background:${EC(u,.06)};opacity:0`);
-        const T=`translateX(${x}px)`;an(e,[{transform:T,opacity:0},{transform:T,opacity:0,offset:M(tA)},{transform:T,opacity:1,offset:M(tA+.015)},{transform:T,opacity:.6,offset:M(tA+.1)},{transform:T,opacity:.55,offset:M(tP-.03)},{transform:T,opacity:1,offset:M(tP-.01)},{transform:T,opacity:0,offset:M(tP+.04)},{transform:T,opacity:0}],{duration:ms,easing:'linear'})}
-      tset(()=>flash(el,'#a8ff3e',ms*.3),ms*B1);
+    /* «Modo Papupistan» en chiquito (vista previa y respaldo; v7 dic 2026, como la grande, estilo Sandevistan): su animalito
+       llega desde la izquierda dejando sus ecos congelados en el camino (rosa-morado junto a él → cian claro el más lejano) y,
+       ya que llegó, sus ecos terminan el recorrido y se le juntan; al final el tiempo regresa (destello y rayita) */
+    papu(el,c,ms){const{w,h}=c,v=avOf(el),D=Math.min(w*.75,160),EZ=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),2.6),X=p=>-D*(1-p),M=x=>Math.max(0,Math.min(.999,x));
+      const t0=ms*.06,TR=ms*.42,CT=ms*.2,tL=t0+TR,TB=tL+CT+ms*.02,B1=TB/ms,lead=t=>t<=t0?0:t>=tL?1:EZ((t-t0)/TR);
+      const tn=mk(c.fx,'',`width:${w}px;height:${h}px;background:radial-gradient(circle,rgba(61,255,138,.05),rgba(4,40,22,.4))`);an(tn,[{opacity:0},{opacity:1,offset:.06},{opacity:1,offset:M(B1)},{opacity:0,offset:M(B1+.12)},{opacity:0}],{duration:ms,easing:'linear'});
+      let vr=null;if(v&&c.fx.getBoundingClientRect){const a=v.getBoundingClientRect(),b=c.fx.getBoundingClientRect();if(a.width)vr=[a.left-b.left,a.top-b.top,a.width,a.height]}
+      if(vr){let lp=-1;for(let t=t0+45;t<tL-20;t+=45){const p=lead(t);if(p-lp<.07)continue;lp=p;const tm=tL+Math.max(.04,1-p)*CT,pe=x=>x<tL?p:Math.min(1,p+(x-tL)/CT);
+          const S=(x,ov)=>{const u=Math.min(1,Math.max(0,(lead(x)-pe(x))/.55));return Object.assign({_t:x,transform:`translateX(${X(pe(x)).toFixed(1)}px)`,opacity:+(.95-.5*u).toFixed(3),filter:`hue-rotate(${(-112*u).toFixed(1)}deg) brightness(${(1+.25*u).toFixed(2)})`},ov||{})};
+          const L=[S(t,{opacity:0}),S(t+30,{opacity:1})];for(let x=t+110;x<tL;x+=90)L.push(S(x));L.push(S(tL));for(let x=tL+50;x<tm-20;x+=50)L.push(S(x));L.push(S(tm-20,{opacity:1}),S(tm,{opacity:0}));
+          let pt=-1;const K=[];L.forEach(k=>{if(k._t<pt)return;pt=k._t;k.offset=M(k._t/ms);delete k._t;K.push(k)});K.unshift(Object.assign({},K[0],{offset:0,opacity:0}));K.push(Object.assign({},K[K.length-1],{offset:1,opacity:0}));
+          const e=mk(c.fx,'',`left:${vr[0]}px;top:${vr[1]}px;width:${vr[2]}px;height:${vr[3]}px;border-radius:50%;border:2px solid hsl(300,88%,82%);background:hsla(300,88%,60%,.3);box-shadow:0 0 8px hsla(300,88%,60%,.7);opacity:0`);
+          an(e,K,{duration:ms,easing:'linear'})}}
+      if(v){const K=[{transform:`translateX(${-D}px) skewX(-12deg)`,opacity:0},{transform:`translateX(${-D}px) skewX(-12deg)`,opacity:0,offset:M(t0/ms)}];
+        for(let k=1;k<=24;k++){const s2=k/24,vv=Math.pow(1-s2,1.6);K.push({transform:`translateX(${X(EZ(s2)).toFixed(1)}px) skewX(${(-12*vv).toFixed(1)}deg)`,opacity:1,offset:M((t0+TR*s2)/ms)})}
+        K.push({transform:'none',opacity:1,offset:M(B1)},{transform:'translateX(3px)',opacity:1,offset:M(B1+.03)},{transform:'none',opacity:1});elAn(v,K,{duration:ms,easing:'linear'})}
+      tset(()=>flash(el,'#a8ff3e',ms*.3),TB);
       const s=mk(c.fx,'',`width:4px;height:${h}px;background:#efffd8;box-shadow:0 0 14px #3dff8a`);an(s,[{transform:'translateX(0)',opacity:0},{transform:'translateX(0)',opacity:0,offset:M(B1)},{transform:'translateX(0)',opacity:1,offset:M(B1+.02)},{transform:`translateX(${w}px)`,opacity:1,offset:M(B1+.2)},{transform:`translateX(${w}px)`,opacity:0}],{duration:ms,easing:'linear'})},
     /* «Apagón» en chiquito: la caja parpadea, rayitos rojos cruzan y prende con su borde rojo */
     capri(el,c,ms){flash(el,'#ff2a3a',ms);const{w,h}=c,v=avOf(el);

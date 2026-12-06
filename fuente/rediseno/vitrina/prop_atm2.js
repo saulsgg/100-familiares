@@ -23,16 +23,23 @@
   /* ===== A: «el mundo se detiene». Desde (x,y) se abre una esfera que invierte los colores; detrás de ella todo se queda gris y
      QUIETO (se pausan las animaciones de la página que no son del efecto). box = solo ese rectángulo (si no, toda la pantalla).
      back() cierra la esfera hacia (x,y), regresa el color y suelta las animaciones. ===== */
-  const stopWorld=(F,x,y,o)=>{o=o||{};const W=innerWidth,H=innerHeight,b=o.box,S=b?Math.hypot(b.width,b.height)*1.25:Math.hypot(Math.max(x,W-x),Math.max(y,H-y))*2.1,D=o.ms||520;
-    const gray=kP(F,(b?`left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px;border-radius:${o.rad||14}px;`:'width:100%;height:100%;')+`backdrop-filter:${GRAY};-webkit-backdrop-filter:${GRAY};background:rgba(40,48,18,.1);opacity:0`);
-    const dm=()=>kP(F,`left:${x-S/2}px;top:${y-S/2}px;width:${S}px;height:${S}px;border-radius:50%;backdrop-filter:${INV};-webkit-backdrop-filter:${INV};box-shadow:0 0 0 3px rgba(255,243,196,.85),0 0 46px ${G};opacity:0`);
-    const d1=dm();kA(d1,[{transform:'scale(0)',opacity:1},{transform:'scale(1)',opacity:1,offset:.72},{transform:'scale(1.02)',opacity:0}],{duration:D+240,easing:'cubic-bezier(.25,.6,.35,1)'});
-    kA(gray,[{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration:D+240});
-    ring(F,x,y,GW,S*.3,500,D*.7,2);
-    let paused=[];later(F,D*.72,()=>{try{paused=document.getAnimations().filter(a=>{const t=a.effect&&a.effect.target;return t&&t.nodeType===1&&!F.contains(t)&&a.playState==='running'&&!(o.keep||[]).some(k=>k&&(k===t||k.contains(t)))});paused.forEach(a=>a.pause())}catch(e){}});
-    return{gray,back(ms){ms=ms||460;const d2=dm();kA(d2,[{transform:'scale(1)',opacity:0},{transform:'scale(1)',opacity:1,offset:.08},{transform:'scale(0)',opacity:1}],{duration:ms,easing:'cubic-bezier(.65,0,.75,.4)'});
-      kA(gray,[{opacity:1},{opacity:1,offset:.5},{opacity:0}],{duration:ms});later(F,ms*.55,()=>paused.forEach(a=>{try{a.play()}catch(e){}}));
-      later(F,ms,()=>{ring(F,x,y,G,Math.min(S,900),620,0,4);const fl=kP(F,`left:${x-160}px;top:${y-160}px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,216,.9),rgba(255,211,106,.35) 40%,rgba(255,211,106,0) 70%)`);
+  /* la esfera es un cascarón: solo su orilla (ancha) invierte los colores; detrás de ella todo queda gris (se ve crecer con ella) */
+  const SHELL='radial-gradient(circle closest-side,transparent 70%,#000 80%,#000 95%,transparent 100%)';
+  const stopWorld=(F,x,y,o)=>{o=o||{};const W=innerWidth,H=innerHeight,b=o.box,D=o.ms||520,ox=b?b.left:0,oy=b?b.top:0,bw=b?b.width:W,bh=b?b.height:H;
+    const far=Math.hypot(Math.max(x-ox,ox+bw-x),Math.max(y-oy,oy+bh-y)),S=far*2.7;
+    const FE=o.feather?'linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 22%,#000 78%,transparent)':'';
+    const P=b?kP(F,`left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px;overflow:hidden;`+(FE?`-webkit-mask-image:${FE};mask-image:${FE};-webkit-mask-composite:source-in;mask-composite:intersect`:`border-radius:${o.rad||14}px`)):F;
+    const gray=kP(P,`width:100%;height:100%;backdrop-filter:${GRAY};-webkit-backdrop-filter:${GRAY};background:rgba(40,48,18,.1);opacity:0`);
+    const disc=(s,c)=>kP(P,`left:${x-ox-s/2}px;top:${y-oy-s/2}px;width:${s}px;height:${s}px;border-radius:50%;transform:scale(0);`+c);
+    const GD2=`backdrop-filter:${GRAY};-webkit-backdrop-filter:${GRAY};background:rgba(40,48,18,.1)`,SH=`backdrop-filter:${INV};-webkit-backdrop-filter:${INV};-webkit-mask-image:${SHELL};mask-image:${SHELL}`,
+      RIM=`box-shadow:0 0 0 2px rgba(255,243,196,.9),0 0 34px ${G},inset 0 0 26px rgba(255,211,106,.45)`;
+    const sweep=(inw,ms,ez)=>{const gc=disc(S*.76,GD2),sh=disc(S,SH),rm=disc(S,RIM),kf=inw?[{transform:'scale(1)'},{transform:'scale(0)'}]:[{transform:'scale(0)'},{transform:'scale(1)'}];
+      [gc,sh,rm].forEach(e=>kA(e,kf,{duration:ms,easing:ez,fill:'forwards'}));later(F,ms+30,()=>[gc,sh,rm].forEach(e=>e.remove()));return gc};
+    sweep(0,D,'cubic-bezier(.3,.55,.5,1)');ring(F,x,y,GW,Math.min(S*.3,260),500,0,2);
+    later(F,D,()=>{gray.style.opacity='1'});
+    let paused=[];later(F,D,()=>{try{paused=document.getAnimations().filter(a=>{const t=a.effect&&a.effect.target;return t&&t.nodeType===1&&!F.contains(t)&&a.playState==='running'&&!(o.keep||[]).some(k=>k&&(k===t||k.contains(t)))});paused.forEach(a=>a.pause())}catch(e){}});
+    return{gray,back(ms){ms=ms||460;gray.style.opacity='0';sweep(1,ms,'cubic-bezier(.55,0,.75,.5)');later(F,ms*.3,()=>paused.forEach(a=>{try{a.play()}catch(e){}}));
+      later(F,ms,()=>{ring(F,x,y,G,Math.min(S*.4,900),620,0,4);const fl=kP(F,`left:${x-160}px;top:${y-160}px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,216,.9),rgba(255,211,106,.35) 40%,rgba(255,211,106,0) 70%)`);
         kA(fl,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)',offset:.25},{opacity:0,transform:'scale(1.5)'}],{duration:620})})}}};
   /* B: un «salto»: n copias moradas de el (o de su copia) en los puntos P, una tras otra muy rápido (sin pasar por en medio) */
   const skipGhosts=(F,el,r,P,o)=>{o=o||{};const base=fxClone(el,r),k=base.__k||1,sc=k!==1?` scale(${k.toFixed(4)})`:'';
@@ -51,28 +58,33 @@
   /* A «Mundo detenido»: un aro de oro con destellos; cada 6 s se abre desde el animalito una esfera que invierte los colores,
      todo se pone gris y los destellos de oro que salían disparados se quedan quietos en el aire; luego la esfera se cierra, el
      color regresa y los destellos siguen su camino */
-  function auraA(){const T=6,KT='0;.36;.4;.46;.74;.8;1';let sh='';
+  function auraA(){const T=6,KT='0;.36;.44;.72;.8;1';let sh='';
     for(let i=0;i<14;i++){const a=i/14*Math.PI*2+.2,r0=96,r1=150,x=u=>f2(100+Math.cos(a)*(r0+(r1-r0)*u)),y=u=>f2(100+Math.sin(a)*(r0+(r1-r0)*u)),
-        P=[0,.3,.34,.4,.4,.62,1],tr=P.map(u=>`${x(u)} ${y(u)}`).join(';');
-      sh+=`<g><path d="M0 -6 L3 0 L0 6 L-3 0 Z" fill="${G}" stroke="${GW}" stroke-width=".8">${AN('fill',`${G};${G};${G};#bbb;#bbb;${G};${G}`,KT,T)}</path>`+
-        `<animateTransform attributeName="transform" type="translate" values="${tr}" keyTimes="${KT}" dur="${T}s" repeatCount="indefinite"/>${AN('opacity','0;1;1;1;1;1;0',KT,T)}</g>`}
-    const back=`<circle cx="100" cy="100" r="122" fill="none" stroke="${G}" stroke-opacity=".25" stroke-width="10">${AN('stroke',`${G};${G};${GW};#999;#999;${G};${G}`,KT,T)}</circle>${sh}`;
-    const inv=`<circle cx="100" cy="100" r="0" fill="#fff">${AN('r','0;0;0;175;175;0;0',KT,T)}${AN('opacity','0;0;1;1;1;1;0',KT,T,' calcMode="discrete"')}</circle>`;
-    const sat=`<circle cx="100" cy="100" r="160" fill="#888">${AN('opacity','0;0;0;1;1;0;0',KT,T)}</circle>`;
+        P=[0,.3,.36,.36,.42,1],tr=P.map(u=>`${x(u)} ${y(u)}`).join(';');
+      sh+=`<g><path d="M0 -6 L3 0 L0 6 L-3 0 Z" fill="${G}" stroke="${GW}" stroke-width=".8">${AN('fill',`${G};${G};#aaa;#aaa;${G};${G}`,KT,T)}${AN('stroke',`${GW};${GW};#ddd;#ddd;${GW};${GW}`,KT,T)}</path>`+
+        `<animateTransform attributeName="transform" type="translate" values="${tr}" keyTimes="${KT}" dur="${T}s" repeatCount="indefinite"/>${AN('opacity','0;1;1;1;1;0',KT,T)}</g>`}
+    const back=`<circle cx="100" cy="100" r="122" fill="none" stroke="${G}" stroke-opacity=".25" stroke-width="10">${AN('stroke',`${G};${G};#999;#999;${G};${G}`,KT,T)}</circle>${sh}`;
+    /* el cascarón que invierte (crece y luego se cierra) y lo gris detrás de él */
+    const inv=`<defs><clipPath id="aa-c"><circle cx="100" cy="100" r="112"/></clipPath></defs><g clip-path="url(#aa-c)"><circle cx="100" cy="100" r="0" fill="none" stroke="#fff" stroke-width="30">${AN('r','0;0;128;128;0;0',KT,T)}${AN('opacity','0;1;0;1;0;0',KT,T,' calcMode="discrete"')}</circle></g>`;
+    const sat=`<circle cx="100" cy="100" r="0" fill="#888">${AN('r','0;0;113;113;0;0',KT,T)}${AN('opacity','0;1;1;1;0;0',KT,T,' calcMode="discrete"')}</circle>`;
     let st='';for(let i=0;i<8;i++){const a=i/8*Math.PI*2;st+=`<path transform="translate(${f2(100+Math.cos(a)*108)} ${f2(100+Math.sin(a)*108)}) rotate(${f2(a*57.3+90)})" d="M0 -7 L4 0 L0 7 L-4 0 Z" fill="${GW}"/>`}
-    const front=`<g><circle cx="100" cy="100" r="108" fill="none" stroke="${G}" stroke-width="4"/>${st}${AN('opacity','1;1;1;.75;.75;1;1',KT,T)}</g>
-      <circle cx="100" cy="100" r="108" fill="none" stroke="${GW}" stroke-width="3">${AN('r','108;108;108;160;160;108;108',KT,T)}${AN('opacity','0;0;1;0;0;1;0',KT,T)}</circle>`;
+    const front=`<circle cx="100" cy="100" r="108" fill="none" stroke="${G}" stroke-width="4"/>${st}
+      <circle cx="100" cy="100" r="0" fill="none" stroke="${GW}" stroke-width="2.5">${AN('r','0;0;195;195;0;0',KT,T)}${AN('opacity','0;1;0;1;0;0',KT,T,' calcMode="discrete"')}</circle>`;
     return lay(back,front,inv,sat)}
-  /* B «Salto»: llamitas moradas alrededor; cada 4 s el aro se «salta»: desaparece, brinca a 3 lugares sin pasar por en medio
-     (cada uno deja su eco) y vuelve girado, con una onda */
-  function auraB(){const T=4,KT='0;.5;.52;.56;.6;.64;.68;1';let fl='';
-    for(let i=0;i<12;i++){const a=i/12*Math.PI*2;fl+=`<g transform="translate(${f2(100+Math.cos(a)*112)} ${f2(100+Math.sin(a)*112)}) rotate(${f2(a*57.3+90)})"><path d="M0 8 C-7 0 -4 -10 0 -20 C4 -10 7 0 0 8 Z" fill="${V}" opacity=".75">`+
-      `<animateTransform attributeName="transform" type="scale" values="1 1;1 1.35;.9 .8;1 1" dur="${f2(.8+(i%3)*.15)}s" repeatCount="indefinite"/></path></g>`}
-    const back=`<circle cx="100" cy="100" r="128" fill="url(#ab-g)"/><defs><radialGradient id="ab-g"><stop offset=".62" stop-color="${V}" stop-opacity="0"/><stop offset=".8" stop-color="${V}" stop-opacity=".45"/><stop offset="1" stop-color="${V}" stop-opacity="0"/></radialGradient></defs>${fl}`;
-    const R=(rot,dx,dy,vis)=>`<g transform="translate(${dx} ${dy}) rotate(${rot} 100 100)"><circle cx="100" cy="100" r="108" fill="none" stroke="${VL}" stroke-width="3" stroke-dasharray="40 14"/>${AN('opacity',vis,KT,T,' calcMode="discrete"')}</g>`;
-    const front=R(0,0,0,'1;0;0;0;0;0;1;1')+R(30,-18,6,'0;0;.8;0;0;0;0;0')+R(60,14,-12,'0;0;0;.8;0;0;0;0')+R(90,-6,-16,'0;0;0;0;.8;0;0;0')+
-      `<circle cx="100" cy="100" r="100" fill="none" stroke="${V}" stroke-width="3">${AN('r','100;100;100;100;100;100;100;170',KT,T)}${AN('opacity','0;0;0;0;0;0;1;0',KT,T)}</circle>`+
-      [[30,40],[170,60],[150,170],[40,160]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3" fill="${CY}">${AN('opacity','0;0;0;0;0;0;1;0',KT,T)}</circle>`).join('');
+  /* B «Salto»: llamas moradas que suben alrededor; cada 4 s el animalito «se salta» un instante: las llamas se apagan, aparecen
+     3 imágenes moradas de él en otros lugares, una tras otra (sin pasar por en medio), y regresa con una onda */
+  function auraB(){const T=4,KT='0;.6;.62;.64;.66;.68;.7;1';let fl='';
+    for(let i=0;i<18;i++){const a=i/18*Math.PI*2,x=f2(100+Math.cos(a)*104),y=f2(100+Math.sin(a)*104),h=24+(i*7)%16,d=f2(.55+(i%4)*.13);
+      fl+=`<g transform="translate(${x} ${y})"><path d="M0 4 C-9 -2 -6 -${h*.55} 0 -${h} C6 -${h*.55} 9 -2 0 4 Z" fill="url(#ab-f)">`+
+        `<animateTransform attributeName="transform" type="scale" values="1 1;.85 1.3;1.1 .85;1 1" dur="${d}s" repeatCount="indefinite"/>${AN('opacity','.95;.6;.95',`0;.5;1`,d)}</path></g>`}
+    const back=`<defs><linearGradient id="ab-f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${V}"/><stop offset=".6" stop-color="#7d3cff"/><stop offset="1" stop-color="${VL}" stop-opacity="0"/></linearGradient>
+      <radialGradient id="ab-g"><stop offset=".6" stop-color="${V}" stop-opacity="0"/><stop offset=".78" stop-color="${V}" stop-opacity=".5"/><stop offset="1" stop-color="${V}" stop-opacity="0"/></radialGradient></defs>
+      <g><circle cx="100" cy="100" r="135" fill="url(#ab-g)"/>${fl}${AN('opacity','1;0;0;0;1;1;1;1',KT,T,' calcMode="discrete"')}</g>`;
+    const gh=(dx,dy,v)=>`<g transform="translate(${dx} ${dy})"><circle cx="100" cy="100" r="100" fill="${V}" fill-opacity=".32" stroke="${VL}" stroke-width="3"/><circle cx="100" cy="100" r="112" fill="none" stroke="${V}" stroke-width="6" stroke-opacity=".6"/>${AN('opacity',v,KT,T,' calcMode="discrete"')}</g>`;
+    const front=`<g><circle cx="100" cy="100" r="108" fill="none" stroke="${VL}" stroke-width="3" stroke-dasharray="40 14"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="9s" repeatCount="indefinite"/></circle>${AN('opacity','1;0;0;0;1;1;1;1',KT,T,' calcMode="discrete"')}</g>`+
+      gh(-52,10,'0;.9;.35;.12;0;0;0;0')+gh(46,-18,'0;0;.9;.35;0;0;0;0')+gh(-10,-48,'0;0;0;.9;.35;0;0;0')+
+      `<circle cx="100" cy="100" r="100" fill="none" stroke="${VL}" stroke-width="4">${AN('r','100;100;100;178;178',`0;.659;.66;.8;1`,T)}${AN('opacity','0;0;1;0;0',`0;.659;.66;.8;1`,T)}</circle>`+
+      `<circle cx="100" cy="100" r="100" fill="none" stroke="${V}" stroke-width="3">${AN('r','100;100;100;150;150',`0;.689;.69;.82;1`,T)}${AN('opacity','0;0;1;0;0',`0;.689;.69;.82;1`,T)}</circle>`;
     return lay(back,front)}
 
   /* ================= LETRAS ================= */
@@ -90,7 +102,7 @@
       kA(L,[{transform:`translate(${x}px,${y}px) rotate(${ro}deg)`,opacity:0},{transform:`translate(${x*(1-u*.4)}px,${y*(1-u*.4)}px) rotate(${ro*(1-u*.4)}deg)`,opacity:1,offset:.25},{transform:`translate(${x*(1-u)}px,${y*(1-u)}px) rotate(${ro*(1-u)}deg)`,opacity:1}],{duration:TM+520,easing:'cubic-bezier(.3,.6,.5,1)'});
       later(F,TB,()=>{kA(L,[{transform:`translate(${x*(1-u)}px,${y*(1-u)}px) rotate(${ro*(1-u)}deg)`,opacity:1},{transform:'translate(0,0) scale(1.25)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:200+i*25,easing:'cubic-bezier(.7,0,.9,.5)'});
         kA(c,[{boxShadow:`0 0 0 2px ${GW},0 0 18px ${G}`},{boxShadow:'0 2px 0 rgba(0,0,0,.5)'}],{duration:500,delay:200+i*25,fill:'none'})})});
-    let W=null;later(F,TM,()=>{W=stopWorld(F,cx,cy,{box:{left:R.left-40,top:R.top-30,width:R.width+80,height:R.height+60},ms:420,keep:C})});
+    let W=null;later(F,TM,()=>{W=stopWorld(F,cx,cy,{box:{left:R.left-300,top:R.top-230,width:R.width+600,height:R.height+460},ms:420,keep:C,feather:1})});
     later(F,TM+520,()=>{C.forEach(c=>kA(c,[{filter:'none'},{filter:GRAY}],{duration:200}))});
     later(F,TB-300,()=>{W&&W.back(300);C.forEach(c=>kA(c,[{filter:GRAY},{filter:'none'}],{duration:300,fill:'forwards'}))});
     return END}
@@ -120,7 +132,7 @@
   /* A: al mandarlo, desde tu lado se abre la esfera que invierte, el mensaje se queda gris y quieto un instante con destellos de oro
      detenidos alrededor, y el color regresa con un aro dorado */
   function buA(p){const F=fxLay('pa2'),r=fxRect(p),x=r.left+12,y=r.top+r.height/2;later(F,1900,()=>fxDone(F));
-    const W=stopWorld(F,x,y,{box:{left:r.left-14,top:r.top-14,width:r.width+28,height:r.height+28},ms:360,rad:22});
+    const W=stopWorld(F,x,y,{box:{left:r.left-90,top:r.top-70,width:r.width+180,height:r.height+140},ms:360,feather:1});
     const D=dust(F,r.left+r.width/2,y,10,Math.max(r.width,r.height)*.7);D.forEach((e,i)=>kA(e,[{opacity:0},{opacity:0,offset:.25},{opacity:1,offset:.3},{opacity:1,offset:.8},{opacity:0}],{duration:1500}));
     later(F,950,()=>W.back(380))}
   /* B: llega «saltando»: aparece en 3 lugares antes del suyo (ecos morados) y cae en su lugar con una onda */
@@ -131,14 +143,14 @@
   /* ================= FONDO (formato de FOND: [defs, relleno, adentro]; 120×120) ================= */
   /* A: la ciudad de noche; cada 7 s una esfera que invierte los colores crece desde el centro, todo se pone gris (los destellos de
      oro se quedan quietos) y la esfera se cierra */
-  const fondoA=()=>{const T=7,KT='0;.3;.36;.4;.7;.76;1';let bl='',sp='';
-    [[0,86,14,34],[14,72,12,48],[26,80,10,40],[36,64,14,56],[50,76,10,44],[60,58,16,62],[76,70,12,50],[88,78,10,42],[98,66,14,54],[112,82,8,38]].forEach(([x,y,w,h])=>{bl+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#1a1d10"/>`;for(let k=0;k<3;k++)bl+=`<rect x="${x+2+(k%2)*5}" y="${y+5+k*8}" width="2.4" height="2.4" fill="${G}" opacity=".6"/>`});
-    for(let i=0;i<10;i++){const x0=(i*29)%110+5,y0=(i*41)%60+8,dx=i%2?14:-14;sp+=`<path d="M0 -3 L1.6 0 L0 3 L-1.6 0 Z" fill="${G}"><animateTransform attributeName="transform" type="translate" values="${x0} ${y0};${x0+dx*.5} ${y0-6};${x0+dx*.6} ${y0-7};${x0+dx*.6} ${y0-7};${x0+dx*.6} ${y0-7};${x0+dx*.8} ${y0-9};${x0+dx} ${y0-12}" keyTimes="${KT}" dur="${T}s" repeatCount="indefinite"/></path>`}
-    return ['<linearGradient id="fg-atm2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a1a"/><stop offset=".6" stop-color="#4a5a22"/><stop offset="1" stop-color="#1a1d10"/></linearGradient>','url(#fg-atm2a)',
-      `<circle cx="92" cy="22" r="10" fill="${GW}" opacity=".85"/>${bl}<g>${sp}</g>`+
-      `<circle cx="60" cy="60" r="0" fill="#fff" style="mix-blend-mode:difference">${AN('r','0;0;0;95;95;0;0',KT,T)}${AN('opacity','0;0;1;1;1;1;0',KT,T,' calcMode="discrete"')}</circle>`+
-      `<rect width="120" height="120" fill="#808080" style="mix-blend-mode:saturation" opacity="0">${AN('opacity','0;0;0;1;1;0;0',KT,T)}</rect>`+
-      `<circle cx="60" cy="60" r="10" fill="none" stroke="${GW}" stroke-width="1.5" opacity="0">${AN('r','10;10;10;70;70;10;10',KT,T)}${AN('opacity','0;0;1;0;0;1;0',KT,T)}</circle>`]};
+  const fondoA=()=>{const T=7,KT='0;.3;.38;.7;.78;1';let bl='',sp='';
+    [[0,86,14,34],[14,72,12,48],[26,80,10,40],[36,64,14,56],[50,76,10,44],[60,58,16,62],[76,70,12,50],[88,78,10,42],[98,66,14,54],[112,82,8,38]].forEach(([x,y,w,h])=>{bl+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#1c1226"/>`;for(let k=0;k<3;k++)bl+=`<rect x="${x+2+(k%2)*5}" y="${y+5+k*8}" width="2.4" height="2.4" fill="${G}" opacity=".7"/>`});
+    for(let i=0;i<10;i++){const x0=(i*29)%110+5,y0=(i*41)%50+8,dx=i%2?14:-14,U=[0,.4,.5,.5,.6,1];sp+=`<path d="M0 -3 L1.6 0 L0 3 L-1.6 0 Z" fill="${GW}"><animateTransform attributeName="transform" type="translate" values="${U.map(u=>`${f2(x0+dx*u)} ${f2(y0-12*u)}`).join(';')}" keyTimes="${KT}" dur="${T}s" repeatCount="indefinite"/></path>`}
+    return ['<linearGradient id="fg-atm2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a4a"/><stop offset=".5" stop-color="#9a4a46"/><stop offset=".78" stop-color="#f0a040"/><stop offset="1" stop-color="#1c1226"/></linearGradient>','url(#fg-atm2a)',
+      `<circle cx="88" cy="58" r="13" fill="#ffe3a0" opacity=".9"/>${bl}<g>${sp}</g>`+
+      `<circle cx="60" cy="60" r="0" fill="#808080" style="mix-blend-mode:saturation">${AN('r','0;0;92;92;0;0',KT,T)}${AN('opacity','0;1;1;1;0;0',KT,T,' calcMode="discrete"')}</circle>`+
+      `<circle cx="60" cy="60" r="0" fill="none" stroke="#fff" stroke-width="22" style="mix-blend-mode:difference">${AN('r','0;0;100;100;0;0',KT,T)}${AN('opacity','0;1;0;1;0;0',KT,T,' calcMode="discrete"')}</circle>`+
+      `<circle cx="60" cy="60" r="0" fill="none" stroke="${GW}" stroke-width="1.5">${AN('r','0;0;111;111;0;0',KT,T)}${AN('opacity','0;1;0;1;0;0',KT,T,' calcMode="discrete"')}</circle>`]};
   /* B: espacio morado con ondas que salen del centro, una jaula de luz que gira despacio y estrellitas que brincan de lugar */
   const fondoB=()=>{let st='';for(let i=0;i<14;i++){const x=(i*37)%116+2,y=(i*53)%116+2;st+=`<circle r="${.7+(i%3)*.4}" fill="#fff"><animate attributeName="cx" values="${x};${(x+23)%118};${(x+51)%118}" dur="${2.4+(i%4)*.5}s" calcMode="discrete" repeatCount="indefinite"/><animate attributeName="cy" values="${y};${(y+31)%118};${(y+13)%118}" dur="${2.4+(i%4)*.5}s" calcMode="discrete" repeatCount="indefinite"/></circle>`}
     let rp='';for(let i=0;i<3;i++)rp+=`<circle cx="60" cy="60" r="8" fill="none" stroke="${VL}" stroke-width="1"><animate attributeName="r" values="8;80" dur="3s" begin="${i}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="3s" begin="${i}s" repeatCount="indefinite"/></circle>`;
@@ -269,7 +281,7 @@
       S('B','Título','Salto','Morado; a ratos brinca de lugar dejando sus ecos',sTi('pa2-tiB')),
       S('A','Burbuja','Instante detenido','Al mandarla, la esfera la invierte, se queda gris un instante con destellos quietos y regresa el color',sBu('pa2-buA',buA)),
       S('B','Burbuja','Salto','Llega «saltando»: 3 ecos morados antes de caer en su lugar con una onda',sBu('pa2-buB',buB)),
-      S('A','Fondo','Ciudad detenida','Ciudad al atardecer: la esfera invierte los colores, todo gris y quieto, y vuelve',sFo('fo_atm2a',fondoA)),
+      S('A','Fondo','Ciudad detenida','Ciudad al atardecer: pasa la esfera que invierte los colores, todo se queda gris y quieto, y vuelve',sFo('fo_atm2a',fondoA)),
       S('B','Fondo','Dimensión morada','Espacio morado con ondas, una jaula de luz que gira y estrellas que brincan',sFo('fo_atm2b',fondoB)),
       S('★','Caballo','Galope congelado (se queda)','El que te gustó, pulido: se congela, su eco dorado se adelanta y él se teletransporta',sHz(hz)),
       S('A','Entrada','El mundo se detiene','La esfera invierte, la sala se queda gris y quieta y solo tu fila entra caminando; luego vuelve el color',sEnt(entA),.5),

@@ -103,7 +103,7 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   recortada y contorno), `body` (cuerpecito). Prueba: `tani`.
 - **Auras nuevas** (v71, `auras.js`): las 18 aprobadas (rareza mítica y secreta, los 9 míticos, los 5 secretos, «Imparable»
   y «Mata gigantes») se arman al cargar como imágenes SVG animadas (solo SMIL) en dos capas: `::before` atrás del
-  animalito y `::after` enfrente con el emoji en su circulito (160 % del animalito). Usan variables CSS (`--auB`,
+  animalito y `::after` enfrente (160 % del animalito; dic 2026: **ya sin el circulito con el emoji**, el «mini icono», lo pidió el dueño: `--auE` ya no se pone, ni el `::after` de `LGAU` ni el de las auras de la tienda). Usan variables CSS (`--auB`,
   `--auF`, `--auE` y las quietas `--auBs`/`--auFs` para `.lite`, hechas quitando las animaciones). `auraCls()` les pone
   la clase `auv` (si `window.AUV` las trae); en chiquito (chat, sala, `#me`) van sin emoji y en los puntitos del
   vestidor solo la capa de atrás con el centro oscuro. Las demás auras (otras rarezas, legendarias, tienda) siguen con
@@ -436,6 +436,14 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   principio, rosa-morado junto a su lugar) dibujan el camino uno tras otro y luego la fila los sigue; sin rayita de luz ni rayitas de
   velocidad. **Robo**: más lento (los fotogramas salen uno cada 60 ms, 8 a 16 por ficha, la ficha tarda 1.4 s en seguirlos) y con la
   misma paleta (cian junto a la ficha, rosa-morado junto al marcador). Mini demo del vestidor igual (más lenta, con la paleta).
+  🔁 **v7 (dic 2026, lo pidió el dueño: «primero llega dejando sus ecos y ya cuando llega sus ecos llegan después; fluido; como el
+  Sandevistan»)**: la entrada y el robo usan el mismo modelo que las letras (las que le gustaron): `trail(o)` en `FXP.papu`. El
+  original hace su recorrido (arranca rápido y frena suave, `ez7`) y suelta un eco cada 40 ms que se queda congelado donde pasó
+  (copia `sil(..,0)` rosa-morado y su tono se corre con `hue-rotate` según qué tan lejos quedó: cian claro el más lejano); cuando
+  llega, sus ecos terminan el recorrido a la misma velocidad y se le juntan uno por uno (el más cercano primero). **Entrada**
+  (`entMs` 3600): una copia de la fila corre ENCIMA de sus ecos (la de verdad no se ve hasta que el tiempo regresa).
+  **Robo**: cada ficha (copia verde) viaja a la orilla del marcador dejando sus ecos, ahí brilla mientras la alcanzan y al
+  regresar el tiempo se mete al marcador. Igual en chiquito: `CARD.papu` (`tienda.js`) y la mini demo `pdPlay` (`vest2.js`).
 - 🎬 **Vitrina del set** (dic 2026, lo pidió el dueño: «un área especial para el showcase, sin tablero, que se aprecie todo»;
   **desde ahora los videos de demos se graban aquí**): `fuente/juego/j_vit.js` (estilos `.vit`/`.vt-…` al final de `juego.css`).
   Escenario oscuro de 1280×720 escalado a la pantalla con el color del set, y por pieza una escena corta con su letrero «Pieza ·
@@ -464,6 +472,12 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     Caballo A «Corcel de relojería» / B «Galope congelado» · Entrada A «Las manecillas» / B «Grieta en el tiempo». Al ponerlas en
     el juego van con los ids de siempre (`AU.creador`, `WRIN.creador`, `.tit-atm`, `bu_creador`, `fo_creador`, `HSKIN.creador`,
     `ENT.atm`).
+  - 📨 **Atemporal, 2.ª ronda** (dic 2026, el dueño pidió rehacerlo todo menos el caballo que se teletransporta): `prop_atm2.js` →
+    `atm2.mp4`. A «El mundo se detiene» (inspirado en el tiempo detenido de cierto villano de anime: una esfera que invierte los
+    colores pasa como cascarón y detrás todo queda gris y QUIETO —`stopWorld()` pausa las animaciones de la página— y al regresar
+    se cierra) y B «Salto en el tiempo» (inspirado en un peleador que se salta fracciones de segundo: aura morada, imágenes que
+    brincan de lugar sin pasar por en medio, ondas). Sin relojes. Piezas: aura, letras, título, burbuja, fondo, entrada y 2 poderes
+    nuevos (robo grande y MVP); el caballo «Galope congelado» se queda (pulido).
   - 📨 **Kaiju volcán (Lava), mejoras** (`prop_lava.js` → `lava_p.mp4`, esperando que escoja A, B o «se queda la de ahora»):
     Aura A «Volcán despierto» / B «Corona de llamas» · Letras A «Forja» / B «Erupción» · Burbuja A «Basalto» / B «Lava que
     gotea» · Entrada A «Erupción» (géiser) / B «Meteoro» · Robo grande A «Río de lava» / B «Bombas de lava» · MVP A «Erupción»

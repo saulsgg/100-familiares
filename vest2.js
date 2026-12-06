@@ -65,27 +65,30 @@ function pdPlay(tv){if(!tv||!tv.isConnected)return;const m=tv.dataset.m,fx=tv.cl
   if(lite()){if(m==='st')tv.querySelectorAll('.pd-f[data-i="0"],.pd-f[data-i="1"]').forEach(f=>f.classList.add('pd-hot'));if(m==='mv')tv.querySelector('.pd-card').classList.add('pd-mvl');pdTint(tv,'#ff7a1a',.3,900);return}
   const at=(el,dx,dy)=>{const r=el.getBoundingClientRect();return[r.left-R.left+r.width*(dx==null?.5:dx),r.top-R.top+r.height*(dy==null?.5:dy)]};
   /* «Robo en cámara lenta» (set «Papupistan»): todo se pone verde, las fichas proyectan sus fotogramas al marcador y el tiempo regresa de golpe */
-  if(fx==='papu'){const F=[...tv.querySelectorAll('.pd-f[data-i="0"],.pd-f[data-i="1"]')],sc=tv.querySelector('.t0 b'),PC=['#21ffcf','#2dffa8','#3dff8a','#7dff4a','#c6ff4e'],GF='saturate(.4) sepia(.3) hue-rotate(65deg)',T=m==='st'?3000:2500;
+  if(fx==='papu'){const F=[...tv.querySelectorAll('.pd-f[data-i="0"],.pd-f[data-i="1"]')],sc=tv.querySelector('.t0 b'),PC=['#21ffcf','#2dffa8','#3dff8a','#7dff4a','#c6ff4e'],GF='saturate(.4) sepia(.3) hue-rotate(65deg)',T=m==='st'?2750:2500;
     tv.animate([{filter:'none'},{filter:GF,offset:.06},{filter:GF,offset:.8},{filter:'none'}],{duration:T+300});pdTint(tv,'#0a3a1c',.5,T);
     pdBit(tv,'pd-psc',`left:0;top:0;height:${H}px`,[{transform:'translateX(0)',opacity:1},{transform:`translateX(${W}px)`,opacity:.7}],{duration:500});
     if(m==='st'&&sc){const[x1,y1]=at(sc);
-      /* v4 (como el de la tele): primero cada ficha PROYECTA sus fotogramas en línea recta hasta el marcador (uno tras otro, muy
-         rápido) y luego una copia verde de la ficha los sigue por la misma línea: cada fotograma que alcanza se enciende y se
-         queda atrás como su eco; en el tablero la ficha se queda apagadita hasta que el tiempo regresa */
-      /* v5 (dic 2026): más lento y con la paleta del poder de verdad (rosa-morado junto al marcador → morado → azul → cian claro junto a la ficha) */
-      const EZ=u=>u<.5?2*u*u:1-2*(1-u)*(1-u),SVC=[[300,88,60],[274,86,64],[240,90,66],[208,92,66],[188,90,76]],EC=(u,a,dl)=>{u=Math.max(0,Math.min(1,u));const f=u*4,i=Math.min(3,Math.floor(f)),t=f-i,A=SVC[i],B=SVC[i+1],c=n=>Math.round(A[n]+(B[n]-A[n])*t);return `hsla(${c(0)},${c(1)}%,${Math.min(96,c(2)+(dl||0))}%,${a==null?1:a})`},GL='sepia(1) saturate(4) hue-rotate(72deg) brightness(1.3)';
-      const sOf=u=>{let lo=0,hi=1;for(let k=0;k<16;k++){const q=(lo+hi)/2;if(EZ(q)<u)lo=q;else hi=q}return (lo+hi)/2};
-      F.forEach((f,j)=>{const r=f.getBoundingClientRect(),x0=r.left-R.left,y0=r.top-R.top,w=r.width,h=r.height,dx=(x1-(x0+w/2))*.9,dy=(y1-(y0+h/2))*.9,d0=250+j*200,NF=12,FI=45,M0=d0+NF*FI+250,TR=1000;
-        const P=u=>`translate(${(dx*u).toFixed(1)}px,${(dy*u).toFixed(1)}px) scale(${(1-.55*u).toFixed(2)})`,css=u=>`left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;border-color:${EC(u,null,18)};color:${EC(u)};background:${EC(u,.26)}`;
-        const tot=T-d0+200,o=x=>Math.max(0,Math.min(1,(x-d0)/tot));
-        f.animate([{filter:'none',opacity:1},{filter:GL,opacity:1,offset:o(d0+80)},{filter:GL,opacity:1,offset:o(M0)},{filter:'grayscale(1) brightness(.45)',opacity:.55,offset:o(M0+100)},{filter:'grayscale(1) brightness(.45)',opacity:.55,offset:o(T)},{filter:'none',opacity:1}],{duration:tot,delay:d0});
-        for(let k=1;k<=NF;k++){const u=k/NF,tA=d0+k*FI,tR=M0+TR*sOf(u),L=tR+450-tA,q=x=>Math.max(0,Math.min(1,(x-tA)/L));
-          pdBit(tv,'pd-pg',css(1-u),[{transform:P(u)+' scale(1.12)',opacity:0},{transform:P(u),opacity:.95,offset:q(tA+40)},{transform:P(u),opacity:.6,offset:q(tA+130)},{transform:P(u),opacity:.68,offset:q(tR-20)},
-            {transform:P(u),opacity:1,offset:q(tR+30)},{transform:P(u),opacity:.4,offset:q(tR+160)},{transform:P(u),opacity:0}],{duration:L,delay:tA,easing:'linear',fill:'both'})}
+      /* v7 (dic 2026, como el de la tele, estilo Sandevistan): cada ficha viaja al marcador dejando sus ecos congelados en el
+         camino (rosa-morado junto a ella → morado → azul → cian claro el más lejano) y, ya que llegó, sus ecos terminan el
+         recorrido y la alcanzan uno por uno; en el tablero la ficha se queda apagadita hasta que el tiempo regresa */
+      const EZ=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),2.6),GL='sepia(1) saturate(4) hue-rotate(72deg) brightness(1.3)',TT=T+300;
+      F.forEach((f,j)=>{const r=f.getBoundingClientRect(),x0=r.left-R.left,y0=r.top-R.top,w=r.width,h=r.height,dx=(x1-(x0+w/2))*.9,dy=(y1-(y0+h/2))*.9,t0=320+j*220,TR=1100,CT=620,tL=t0+TR;
+        const P=q=>`translate(${(dx*q).toFixed(1)}px,${(dy*q).toFixed(1)}px) scale(${(1-.55*q).toFixed(3)})`,lead=t=>t<=t0?0:t>=tL?1:EZ((t-t0)/TR),o=x=>+Math.max(0,Math.min(1,x/TT)).toFixed(4);
+        f.animate([{filter:'none',opacity:1},{filter:GL,opacity:1,offset:o(t0-150)},{filter:GL,opacity:1,offset:o(t0)},{filter:'grayscale(1) brightness(.45)',opacity:.55,offset:o(t0+100)},{filter:'grayscale(1) brightness(.45)',opacity:.55,offset:o(T)},{filter:'none',opacity:1}],{duration:TT});
+        const css=`left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;border-color:hsl(300,88%,82%);color:hsl(300,88%,82%);background:hsla(300,88%,60%,.26)`;let lp=-1;const ME=[];
+        for(let t=t0+40;t<tL-20;t+=40){const p=lead(t);if(p-lp<.07)continue;lp=p;const tm=tL+Math.max(.04,1-p)*CT,pe=x=>x<tL?p:Math.min(1,p+(x-tL)/CT);ME.push(tm);
+          const S=(x,ov)=>{const u=Math.min(1,Math.max(0,(lead(x)-pe(x))/.55));return Object.assign({_t:x,transform:P(pe(x)),opacity:+(.95-.5*u).toFixed(3),filter:`hue-rotate(${(-112*u).toFixed(1)}deg) brightness(${(1+.25*u).toFixed(2)})`},ov||{})};
+          const L=[S(t,{opacity:0}),S(t+30,{opacity:1})];for(let x=t+110;x<tL;x+=90)L.push(S(x));L.push(S(tL));for(let x=tL+50;x<tm-20;x+=50)L.push(S(x));L.push(S(tm-20,{opacity:1}),S(tm,{opacity:0}));
+          let pt=-1;const K=[];L.forEach(k=>{if(k._t<pt)return;pt=k._t;k.offset=o(k._t);delete k._t;K.push(k)});K.unshift(Object.assign({},K[0],{offset:0,opacity:0}));K.push(Object.assign({},K[K.length-1],{offset:1,opacity:0}));
+          pdBit(tv,'pd-pg',css,K,{duration:TT,easing:'linear',fill:'both'})}
+        /* la ficha (una copia verde) encima de sus ecos: viaja, frena en el marcador y brilla cada vez que la alcanza uno */
         const g=f.cloneNode(true);g.classList.add('pd-b');g.style.cssText=`position:absolute;left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;margin:0;filter:${GL} drop-shadow(0 0 8px #3dff8a);pointer-events:none;opacity:0;z-index:2`;tv.appendChild(g);
-        const K=[];for(let k=0;k<=14;k++){const s2=k/14;K.push({transform:P(EZ(s2)),opacity:k?1:0,offset:+(s2*.86).toFixed(3)})}K.push({transform:P(1)+' scale(1.1)',opacity:1,offset:.9},{transform:P(1.05)+' scale(.4)',opacity:0});
-        const an=g.animate(K,{duration:Math.round(TR/.86),delay:M0,easing:'linear',fill:'both'});an.onfinish=()=>g.remove();
-        setTimeout(()=>{if(tv.isConnected)sc.animate([{transform:'scale(1)'},{transform:'scale(1.4)',color:'#3dff8a',offset:.3},{transform:'scale(1)'}],{duration:420})},M0+TR)})}
+        const K=[{transform:P(0),opacity:0,offset:0},{transform:P(0),opacity:0,offset:o(t0-1)}];for(let k=0;k<=24;k++){const s2=k/24;K.push({transform:P(EZ(s2)),opacity:1,offset:o(t0+TR*s2)})}
+        ME.forEach(tm=>K.push({transform:P(1)+' scale(1.1)',opacity:1,offset:o(tm)},{transform:P(1),opacity:1,offset:o(tm+40)}));K.sort((x,y)=>x.offset-y.offset);
+        K.push({transform:P(1),opacity:1,offset:o(T)},{transform:P(1.08)+' scale(.4)',opacity:0,offset:o(T+200)},{transform:P(1),opacity:0,offset:1});
+        const an=g.animate(K,{duration:TT,easing:'linear',fill:'both'});an.onfinish=()=>g.remove();
+        setTimeout(()=>{if(tv.isConnected)sc.animate([{transform:'scale(1)'},{transform:'scale(1.4)',color:'#3dff8a',offset:.3},{transform:'scale(1)'}],{duration:420})},tL)})}
     setTimeout(()=>{if(!tv.isConnected)return;pdTint(tv,'#d6ffe2',.55,450);tv.animate([{transform:'none'},{transform:'translateX(-6px)',offset:.25},{transform:'translateX(4px)',offset:.5},{transform:'none'}],{duration:320});
       if(m==='st'&&sc){sc.textContent='177';sc.animate([{transform:'scale(1.6)',color:'#3dff8a'},{transform:'none'}],{duration:500})}},T);return}
   /* «Reinicio» (set «Caprini», robo grande, como el de la tele): las fichas robadas fallan, la mini tele se apaga como tele vieja
