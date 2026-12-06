@@ -649,7 +649,9 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   océano dijera «tiendita», pero desde dic 2026 las piezas de las colecciones son estampas (`x.est`) y ya no se venden.
   Lo que sí se arregló en el juego: el texto de la estampa (`cosOrigin()` en `logros.js`) ya no decía de qué colección es;
   ahora dice «🧩 Estampa de la colección «Pirata» 🏴‍☠️: sale en…». Con el servidor limpio pasan `trar`, `tacc` y
-  `tresc` (y también `tvest`, `tdia` y `tcos`).
+  `tresc` (y también `tvest`, `tdia` y `tcos`). ⏳ **Sin publicar** (el dueño no quiso la ronda completa solo por
+  esto): va **con la próxima versión que se publique** (commit «Prueba trar al día y la estampa dice de qué colección es»
+  en la rama `claude/brave-allen-jgmjzm`; si la versión se arma en otra rama, traerlo con `cherry-pick`).
 
 ## PLAN NUEVO (dic 2026) — orden anterior (ya casi todo hecho)
 Orden general del dueño: **primero todo lo técnico** (errores, mecánicas, sistemas), **después los diseños**
