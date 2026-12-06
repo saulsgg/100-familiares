@@ -501,6 +501,19 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     ámbar que se encienden uno por uno y el rayo de lava) / B «Corazón del volcán» (costra que se rompe, pisadas que agrietan, erupción,
     bombas de lava) en aura, letras, burbuja, entrada, MVP y ganar sin que les roben. Sin modelos ni azules. Los ayudantes del motor que
     usan las propuestas salen en `__j.fxk` (ahora también `kBeam`, `kDustTop`, `kMix`, `kSnd`, `kC`).
+    📨 **Kaiju volcán (Lava), 3.ª ronda** (dic 2026; de la 2.ª solo le medio gustaron las letras y la entrada; el rayo se veía «entre
+    dibujo y 3D»; pidió un aliento atómico épico como el del monstruo clásico pero de lava, en un solo estilo, letras que se forjen
+    mientras pasa el rayo y una entrada que salga del rayo, no «cortina de humo»): `prop_lava3.js` (set `lava3`) → `lava3.mp4`. Rayo
+    nuevo `beam3(E,o)`: todo de luz (sin piezas dibujadas), en capas (halo naranja, cuerpo de lava con dos texturas que corren —vetas
+    claras `TXB` y costra oscura en las orillas `TXD`—, centro blanco), espiral suave de energía, pulsos que viajan, boca que se ensancha
+    y punta redonda; `boom3` (estallido), `charge` (carga), `drip`/`steam`. ★ fijos (los tres le dan forma al set): el rayo, letras
+    «Forjadas por el rayo» (la punta recorre la palabra y cada letra se llena de lava al rojo blanco de abajo arriba y se enfría
+    escurriendo) y entrada «Nace del rayo» (el rayo cruza la sala a la altura de tu fila, se recoge hasta tu lugar y lo que queda del rayo
+    se vuelve tu fila, que se enfría). A/B: aura «Magma vivo» / «Órbita atómica» · burbuja «Borde de lava» / «Soldada por el rayo» ·
+    MVP «Rugido al cielo» (barre el cielo con el aliento; la orilla de arriba estalla por donde pasa) / «Círculo de fuego» (la punta le
+    da la vuelta a tu tarjeta por el piso y el anillo estalla) · robo grande «Fundición» (el rayo entra por el lado de tu equipo, cada
+    ficha robada suelta una bola de lava con sus puntos) / «Río de lava» (tu marcador dispara contra las fichas y la lava regresa como
+    río). Sin cristales ni modelos.
     ✅ **Robo grande mejorado, ya en el juego** (`FXP.lava.st`, dic 2026): primero se calientan las orillas de la ficha (sombra de adentro)
     y salen sus grietas; luego toda al rojo y se escurre; sus gotas caen pesadas a **un charco de lava por columna** (debajo de la ficha de
     más abajo, porque las fichas van pegadas) con burbujas que revientan y ondas; la ficha regresa ya como costra quemada, el charco se
