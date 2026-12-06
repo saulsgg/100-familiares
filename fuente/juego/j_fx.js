@@ -194,5 +194,5 @@ const fxRect=el=>{try{return el.getBoundingClientRect()}catch(e){return{left:0,t
 /* ¿modo ligero? */
 const fxLite=()=>{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
 /* para las propuestas que se graban en la vitrina (fuente/rediseno/vitrina/prop_*.js), que van fuera del juego */
-window.__j.fxk={kR,kP,kA,kQuake,kNow,kSpr,kFx,kRing,kEmbers,kBoom,kTm,fxLay,fxDone,fxFilt,fxClone,fxRect,fxLite};
+window.__j.fxk={kR,kC,kP,kA,kQuake,kNow,kSpr,kFx,kRing,kEmbers,kBoom,kBeam,kBeamLite,kDustTop,kMix,kSnd,kTm,fxLay,fxDone,fxFilt,fxClone,fxRect,fxLite};
 window.__j.efx={cinta:function(){return cinta.apply(window,arguments)},holdC:fxHoldCinta,snd:kSnd,sndLoad:fxSndLoad,sndBuf:KBUF,sndLog:KSN,fx:kFx,beam:kBeam,quake:kQuake,lay:fxLay,stop:fxStop,files:FXSND,fly:(t,pts)=>flyChip($('#bv'),$('#ts'+t),'+'+pts,t?'gold':'teal',800,()=>{})};

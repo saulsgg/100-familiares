@@ -1497,7 +1497,7 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .lite .kai-bm2{animation:none}
 /* Lava: grietas que brillan dentro de la ficha que se derrite (se derriten con ella), los puntos con fuego y la tarjeta
    del MVP que se queda brillando */
-#board .tile .fx-crk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible;mix-blend-mode:screen}
+#board .tile .fx-crk,.vit .vt-tile .fx-crk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible;mix-blend-mode:screen}
 .fx-crk path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .fx-crk .o{stroke:rgba(255,120,30,.6);stroke-width:5}
 .fx-crk .i{stroke:#fff0c0;stroke-width:1.8}
@@ -4495,7 +4495,7 @@ const PWM=[{k:'st',e:'💰',n:'Robo grande',d:'Sale cuando tú haces un robo gra
   {k:'rm',e:'🚀',n:'Remontada',d:'Sale cuando tu equipo gana después de ir perdiendo por 100 puntos o más'},
   {k:'br',e:'💥',n:'Rompe ruletas',d:'Sale cuando tú rompes la ruleta al aventarla'},
   {k:'pn',e:'🏇',n:'Por una nariz',d:'Sale cuando ganas el botón en una foto final (por menos de 0.025 s)'}];
-const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'Las fichas robadas se ponen al rojo vivo, se derriten y gotean; los puntos vuelan con fuego a tu marcador y la pantalla tiembla'},
+const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'Las fichas robadas se calientan, se derriten y gotean en un charco de lava; se enfrían como costra y se rompen en pedazos, y los puntos vuelan con fuego a tu marcador'},
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
   {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta y todo se pone verde; las fichas robadas viajan a tu marcador dejando sus ecos de colores y, al llegar, sus ecos las alcanzan; luego el tiempo regresa de golpe'},
@@ -7106,7 +7106,7 @@ const fxRect=el=>{try{return el.getBoundingClientRect()}catch(e){return{left:0,t
 /* ¿modo ligero? */
 const fxLite=()=>{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
 /* para las propuestas que se graban en la vitrina (fuente/rediseno/vitrina/prop_*.js), que van fuera del juego */
-window.__j.fxk={kR,kP,kA,kQuake,kNow,kSpr,kFx,kRing,kEmbers,kBoom,kTm,fxLay,fxDone,fxFilt,fxClone,fxRect,fxLite};
+window.__j.fxk={kR,kC,kP,kA,kQuake,kNow,kSpr,kFx,kRing,kEmbers,kBoom,kBeam,kBeamLite,kDustTop,kMix,kSnd,kTm,fxLay,fxDone,fxFilt,fxClone,fxRect,fxLite};
 window.__j.efx={cinta:function(){return cinta.apply(window,arguments)},holdC:fxHoldCinta,snd:kSnd,sndLoad:fxSndLoad,sndBuf:KBUF,sndLog:KSN,fx:kFx,beam:kBeam,quake:kQuake,lay:fxLay,stop:fxStop,files:FXSND,fly:(t,pts)=>flyChip($('#bv'),$('#ts'+t),'+'+pts,t?'gold':'teal',800,()=>{})};
 
 /* ===================== PAQUETES DE EFECTOS POR SET (dic 2026) =====================
@@ -7160,7 +7160,18 @@ FXP.lava=(()=>{
     const g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.setAttribute('class','fx-crk');g.setAttribute('viewBox',`0 0 ${w|0} ${h|0}`);g.setAttribute('preserveAspectRatio','none');
     g.innerHTML=d.map(p=>`<path d="${p}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" class="o"/><path d="${p}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" class="i"/>`).join('');return g}
 
-  /* ===== PODER «ROBO GRANDE»: las fichas robadas se incendian y se derriten; los puntos vuelan con fuego a su marcador ===== */
+  /* pedazos de costra (para cuando la ficha se rompe): roca oscura con la orilla todavía al rojo */
+  for(let k=0;k<3;k++)if(!KSP['flk'+k]){const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d'),n=5+k,P=[];
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2+kR(-.3,.3),r=kR(11,20);P.push([24+Math.cos(a)*r,24+Math.sin(a)*r*kR(.6,1)])}
+    x.beginPath();P.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();const g=x.createLinearGradient(0,4,0,44);g.addColorStop(0,'#5a2c1c');g.addColorStop(1,'#1c0b07');
+    x.fillStyle=g;x.shadowColor='#ff6a00';x.shadowBlur=7;x.fill();x.shadowBlur=0;x.strokeStyle='#ff8a2a';x.lineWidth=2.2;x.stroke();
+    x.strokeStyle='rgba(255,170,70,.8)';x.lineWidth=1.2;x.beginPath();x.moveTo(P[0][0]*.7+7,P[0][1]*.7+7);x.lineTo(24+kR(-4,4),24+kR(-4,4));x.lineTo(P[2][0]*.7+7,P[2][1]*.7+7);x.stroke();KSP['flk'+k]=c}
+
+  /* ===== PODER «ROBO GRANDE»: las fichas robadas se incendian y se derriten; los puntos vuelan con fuego a su marcador =====
+     (dic 2026, mejorado a pedido del dueño) Primero se calientan las orillas de la ficha y le salen grietas que brillan; luego
+     toda se pone al rojo y se escurre como cera; sus gotas caen pesadas a un charco de lava que se forma debajo (con burbujas
+     que revientan y ondas donde caen); la ficha se jala de regreso pero ya como costra quemada y el charco se enfría; las
+     grietas se vuelven a prender, la costra tiembla y se rompe en pedazos que salen volando: debajo está la ficha de siempre. */
   function st(o){return new Promise(res=>{const t=o.t===1?1:0,bd=o.bd||$('#board'),sc=o.sc||$('#ts'+t),tm=o.sc?(o.sc.closest&&o.sc.closest('.vt-tm'))||o.sc:$('#tm'+t),gm=()=>o.gm||GM();
     /* o.bd/o.sc/o.tiles/o.gm/o.vit/o.onBack: para la vitrina del set (j_vit.js), que trae su propio tablerito */
     const tiles=o.tiles?o.tiles.slice(0,6):R&&bd?R.rev.slice(0,R.n).map((v,i)=>v?tile(i):null).filter(e=>e&&e.offsetWidth>0):[];
@@ -7168,42 +7179,99 @@ FXP.lava=(()=>{
       kA(v,[{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1700});kSnd('lava:explosion',0,.8);if(!o.vit)fxHoldCinta(0,'fx-fire fx-lava');
       tiles.forEach(e=>kA(e,[{filter:'none'},{filter:'sepia(1) saturate(5) hue-rotate(-25deg) brightness(1.3)',offset:.25},{filter:'sepia(1) saturate(5) hue-rotate(-25deg) brightness(1.3)',offset:.6},{filter:'none'}],{duration:1700,fill:'none'}));
       setTimeout(()=>{fxDone(F);res()},1800);return}
-    const F=fxLay('pw-lava'),E=kFx(F),END=4500,t0=kNow(),br=fxRect(bd),bc=[br.left+br.width/2,br.top+br.height/2],sid=(Date.now()%1e6).toString(36);
-    kSnd('lava:explosion',0,1.1);kSnd('lava:aliento',300,.75);
-    E.flash(bc[0],bc[1],.95,700);setTimeout(()=>{if(F.isConnected)kQuake([F].concat(gm()),14,1050,1.7,.85,gm())},220);
-    /* cada ficha: su filtro (derretir + al rojo + brillo) y sus grietas */
+    const F=fxLay('pw-lava'),E=kFx(F),END=4600,SH=3650,t0=kNow(),br=fxRect(bd),bc=[br.left+br.width/2,br.top+br.height/2],sid=(Date.now()%1e6).toString(36);
+    kSnd('lava:carga',0,.7);kSnd('lava:explosion',650,1.1);kSnd('lava:aliento',900,.75);
+    later(650,()=>{E.flash(bc[0],bc[1],.95,700);kQuake([F].concat(gm()),14,1050,1.7,.85,gm())});
+    /* cada ficha: su filtro (derretir + al rojo + brillo), sus grietas, su charco y sus gotas */
     const T=tiles.map((el,i)=>{const w=el.offsetWidth,h=el.offsetHeight,K=2.1,M=meltMap(w,h,K),f=meltFilt('fxm'+sid+i,w,h,M,K),ov=cracks(w,h);el.appendChild(ov);el.style.filter=`url(#fxm${sid}${i})`;el.style.zIndex='6';
-      return{el,w,h,f,M,ov,dp:f.querySelector('feDisplacementMap'),ca:f.querySelector('[result=a]'),cb:f.querySelector('[result=b]'),co:f.querySelector('feComposite:not([result])'),P:[...ov.querySelectorAll('path')],dt:kR(0,140)}});
-    const undo=fxUndo(()=>T.forEach(z=>{z.el.style.filter='';z.el.style.zIndex='';z.ov.remove();z.f.remove()}));
+      const bs0=getComputedStyle(el).boxShadow,bs=bs0&&bs0!=='none'?bs0+',':'',tf=getComputedStyle(el).transform,tf0=tf&&tf!=='none'?tf+' ':'';
+      /* las orillas se calientan primero (de rojo oscuro a naranja) */
+      const eg=kA(el,[{boxShadow:bs+'inset 0 0 0 0 rgba(120,20,4,0)'},{boxShadow:bs+'inset 0 0 0 3px rgba(122,20,4,.95),inset 0 0 14px 2px rgba(255,60,0,.5)',offset:.3},
+        {boxShadow:bs+'inset 0 0 0 4px rgba(255,180,70,1),inset 0 0 26px 6px rgba(255,140,30,.85)',offset:.7},{boxShadow:bs+'inset 0 0 0 4px rgba(255,180,70,1),inset 0 0 26px 6px rgba(255,140,30,.85)'}],{duration:900,delay:kR(0,120)});
+      return{el,w,h,f,M,ov,eg,bs0,tf0,dp:f.querySelector('feDisplacementMap'),ca:f.querySelector('[result=a]'),cb:f.querySelector('[result=b]'),co:f.querySelector('feComposite:not([result])'),P:[...ov.querySelectorAll('path')],dt:kR(0,140),sh:0}});
+    /* UN CHARCO POR COLUMNA, debajo de la ficha de más abajo (las fichas van pegadas: la lava de todas escurre hasta ahí) */
+    const COL=[];T.forEach(z=>{const r=fxRect(z.el),k=Math.round((r.left+r.width/2)/20);let c=COL.find(q=>Math.abs(q.k-k)<=1);
+      if(!c){const pc=[];for(let j=0;j<7;j++){let a=kR(0,6.28),u=kR(0,.3),P=[[Math.cos(a)*u,Math.sin(a)*u]];for(let n=0;n<4;n++){a+=kR(-.8,.8);u=Math.min(.95,u+kR(.15,.3));P.push([Math.cos(a)*u,Math.sin(a)*u])}pc.push(P)}
+        c={k,T:[],fill:0,drops:[],bub:[],rip:[],pc,sh:0};COL.push(c)}c.T.push(z);z.c=c});
+    const undo=fxUndo(()=>T.forEach(z=>{z.el.style.filter='';z.el.style.zIndex='';try{z.eg&&z.eg.cancel()}catch(e){}z.ov.remove();z.f.remove()}));
     /* los puntos: esperan a que la ficha ya esté ardiendo y vuelan con estela de fuego */
-    let chip=null,lp=null,landed=0;if(!o.vit){fxHoldFly(1350,el=>{chip=el;if(el)el.classList.add('fx-fire')});fxHoldCinta(3600,'fx-fire fx-lava')}
+    let chip=null,lp=null,landed=0;if(!o.vit){fxHoldFly(1500,el=>{chip=el;if(el)el.classList.add('fx-fire')});fxHoldCinta(SH,'fx-fire fx-lava')}
     const land=()=>{const r=fxRect(sc||tm),cx=r.left+r.width/2,cy=r.top+r.height/2;E.flash(cx,cy,.7,600);kSnd('lava:pisoton',0,.9);
       for(let k=0;k<36;k++)spark(E,cx,cy,520);for(let k=0;k<14;k++)flame(E,cx+kR(-30,30),cy,1.6,1.3);if(tm)kA(tm,[{boxShadow:'0 0 0 0 rgba(255,120,30,0)'},{boxShadow:'0 0 0 6px rgba(255,170,60,.9),0 0 60px 20px rgba(255,100,20,.7)',offset:.2},{boxShadow:'0 0 0 0 rgba(255,120,30,0)'}],{duration:1100,fill:'none'});
       kQuake(gm(),6,380)};
+    function later(ms,f){setTimeout(()=>{if(F.isConnected)try{f()}catch(e){}},ms)}
+    /* la costra se rompe: la ficha de siempre aparece debajo, con un brillo tibio que se apaga */
+    const shatter=z=>{z.sh=1;try{z.eg&&z.eg.cancel()}catch(e){}z.el.style.filter='';z.ov.style.opacity='0';
+      const r=fxRect(z.el),q=r.height/36,n=Math.min(46,Math.round(r.width*r.height/700)+10);
+      for(let k=0;k<n;k++){const x=kR(r.left,r.right),y=kR(r.top,r.bottom),a=Math.atan2(y-(r.top+r.height/2),x-(r.left+r.width/2))+kR(-.5,.5),sp=kR(120,420);
+        E.p({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*.6-kR(120,320),g:1500,dr:.4,life:kR(750,1200),s:kR(5,12)*q,a:1,fo:2.5,spr:'flk'+(k%3),op:'source-over',rt:kR(0,6),rs:kR(-.014,.014)})}
+      for(let k=0;k<26;k++)spark(E,kR(r.left,r.right),kR(r.top,r.bottom),380);
+      for(let k=0;k<6;k++)smoke(E,kR(r.left,r.right),r.top+r.height*.4,q,.38);
+      E.flash(r.left+r.width/2,r.top+r.height/2,.45,500);
+      kA(z.el,[{boxShadow:(z.bs0&&z.bs0!=='none'?z.bs0+',':'')+'0 0 0 3px rgba(255,200,110,.95),0 0 34px 10px rgba(255,120,30,.75)',filter:'brightness(1.35) sepia(.3)'},{boxShadow:z.bs0||'none',filter:'none'}],{duration:900,fill:'none',easing:'ease-out'});
+      /* el charco también se rompe */
+      const c=z.c;if(c&&!c.sh&&c.fill>.05&&c.g){c.sh=1;const[px,py,rx,ry]=c.g;
+        for(let k=0;k<22;k++){const u=kR(-1,1);E.p({x:px+u*rx,y:py+kR(-1,1)*ry,vx:u*kR(40,200),vy:-kR(150,420),g:1500,dr:.4,life:kR(600,1000),s:kR(4,10)*q,a:1,fo:2.5,spr:'flk'+(k%3),op:'source-over',rt:kR(0,6),rs:kR(-.014,.014)})}}};
+    let shk=0;
     E.d((x,tt,dt)=>{const a=tt-t0;if(a>END){undo();return false}
-      if(o.vit&&!landed&&a>1500){landed=1;land();try{o.onBack&&o.onBack()}catch(e){}}
-      const heat=sm(kC(a/650,0,1))*(1-sm(kC((a-2500)/1100,0,1))),chr=.8*sm(kC((a-2300)/500,0,1))*(1-sm(kC((a-3200)/1000,0,1))),
-        melt=ezio(kC((a-450)/1500,0,1))*(1-ezio(kC((a-2350)/1150,0,1))),crk=kC((a-100)/600,0,1),cool=kC((a-2400)/1200,0,1),gone=kC((a-3500)/600,0,1),
-        fire=kC(a/250,0,1)*(1-kC((a-2300)/700,0,1));
-      E.bl=Math.max(E.bl,.5*heat+.12);E.lc=bc;
-      T.forEach(z=>{if(!z.el.isConnected)return;const hh=Math.max(0,heat*(.92+.08*Math.sin(a*.03+z.dt)));
-        z.dp.setAttribute('scale',(z.h*1.6*melt).toFixed(1));z.ca.setAttribute('k2',(1-hh).toFixed(3));z.ca.setAttribute('k3',hh.toFixed(3));
-        z.cb.setAttribute('k2',(1-chr).toFixed(3));z.cb.setAttribute('k3',chr.toFixed(3));z.co.setAttribute('k3',(1.15*hh).toFixed(3));
-        const col=cool<.5?`rgb(255,${Math.round(240-150*cool*2)},${Math.round(170-150*cool*2)})`:`rgb(${Math.round(255-200*(cool-.5)*2)},${Math.round(90-70*(cool-.5)*2)},${Math.round(20-10*(cool-.5)*2)})`;
-        z.P.forEach((p,k)=>{p.setAttribute('stroke-dashoffset',(1-kC(crk*1.4-k*.06,0,1)).toFixed(3));if(k%2)p.style.stroke=col});z.ov.style.opacity=(1-gone).toFixed(3);
-        if(dt<=0)return;const r=fxRect(z.el),kk=r.width/z.w,q=r.height/36;
+      if(o.vit&&!landed&&a>1650){landed=1;land();try{o.onBack&&o.onBack()}catch(e){}}
+      const heat=sm(kC((a-250)/700,0,1))*(1-sm(kC((a-2400)/900,0,1))),chr=.85*sm(kC((a-2500)/600,0,1)),
+        melt=ezio(kC((a-550)/1450,0,1))*(1-ezio(kC((a-2450)/1000,0,1))),crk=kC((a-150)/700,0,1),cool=kC((a-2400)/1000,0,1),rl=kC((a-3200)/450,0,1),
+        fire=kC((a-200)/300,0,1)*(1-kC((a-2300)/700,0,1)),pcool=kC((a-2600)/900,0,1),pgone=kC((a-SH)/650,0,1);
+      E.bl=Math.max(E.bl,.5*heat+.12*(1-pgone));E.lc=bc;
+      /* la costra tiembla antes de romperse */
+      if(!shk&&a>SH-380){shk=1;T.forEach(z=>{if(z.el.isConnected)kA(z.el,[0,1,2,3,4,5,6,7,8].map(k=>({transform:z.tf0+(k===8?'translate(0,0)':`translate(${kR(-2.5,2.5).toFixed(1)}px,${kR(-1.5,1.5).toFixed(1)}px)`)})),{duration:380,fill:'none',easing:'linear'})})}
+      if(a>SH)T.forEach(z=>{if(!z.sh&&z.el.isConnected)shatter(z)});
+      /* EL CHARCO de cada columna (con sus gotas que caen, burbujas y ondas) */
+      COL.forEach(c=>{const zs=c.T.filter(z=>z.el.isConnected);if(!zs.length)return;let lo=null;zs.forEach(z=>{const r=fxRect(z.el);if(!lo||r.bottom>lo.bottom)lo=r});
+        const r=lo,q=r.height/36,px=r.left+r.width/2,py=r.bottom+r.height*.42;if(dt>0&&melt>.2&&heat>.3)c.fill=Math.min(1.2,c.fill+dt*.16*melt*Math.min(3,zs.length));
+        const fe=Math.min(1,c.fill),rx=r.width*.5*(.3+.85*fe),ry=Math.max(7,r.height*.27)*(.55+.55*fe),hot=1-pcool,pa=1-pgone;c.g=[px,py,rx,ry];
+        if(fe>.02&&pa>0){x.save();x.translate(px,py);x.scale(1,ry/rx);
+          x.globalCompositeOperation='lighter';x.globalAlpha=.5*hot*fe*pa;const gi=kSpr('glow');x.drawImage(gi,-rx*1.7,-rx*1.7,rx*3.4,rx*3.4);
+          x.globalCompositeOperation='source-over';x.globalAlpha=pa*Math.min(1,fe*3);let g=x.createRadialGradient(0,0,0,0,0,rx);
+          g.addColorStop(0,kMix([255,246,200],[70,30,20],pcool));g.addColorStop(.35,kMix([255,194,58],[52,22,15],pcool));g.addColorStop(.72,kMix([255,106,18],[36,15,10],pcool));g.addColorStop(1,kMix([184,36,10],[24,10,7],pcool));
+          x.fillStyle=g;x.beginPath();x.arc(0,0,rx,0,7);x.fill();
+          /* costra con grietas que brillan cuando se enfría */
+          if(pcool>0){x.globalCompositeOperation='lighter';x.globalAlpha=pa*Math.min(1,pcool*2)*(.55+.45*rl);x.strokeStyle=rl>.2?'#ffd27a':'#ff7a1a';x.lineWidth=2.2*rx/ry*.5;x.lineCap='round';
+            c.pc.forEach(P=>{x.beginPath();P.forEach((p,k)=>k?x.lineTo(p[0]*rx,p[1]*rx):x.moveTo(p[0]*rx,p[1]*rx));x.stroke()})}
+          x.restore();
+          /* burbujas que crecen y revientan */
+          if(dt>0&&hot>.4&&Math.random()<dt*6*fe)c.bub.push({u:kR(-.75,.75),v:kR(-.4,.4),r:kR(3,7)*q,t:a,l:kR(450,900)});
+          c.bub=c.bub.filter(b=>{const u=(a-b.t)/b.l,bx=px+b.u*rx,by=py+b.v*ry;if(u>=1){for(let k=0;k<4;k++)E.p({x:bx,y:by,vx:kR(-60,60),vy:-kR(80,220),g:900,life:kR(250,450),s:kR(1.5,2.8),tr:.03,col:'#ffd27a',spr:'spark'});
+              E.p({x:bx,y:by,life:300,s:b.r*2.2,s1:b.r*3.5,a:.8,spr:'glow'});return false}
+            const rr=b.r*Math.sqrt(u);x.globalCompositeOperation='source-over';x.globalAlpha=pa*.95;const gb=x.createRadialGradient(bx-rr*.3,by-rr*.3,0,bx,by,rr);gb.addColorStop(0,'#fffbe6');gb.addColorStop(.6,'#ffc23a');gb.addColorStop(1,'#d9480f');
+            x.fillStyle=gb;x.beginPath();x.arc(bx,by,rr,0,7);x.fill();x.strokeStyle='rgba(120,24,4,.7)';x.lineWidth=1;x.stroke();return true});
+          /* ondas donde caen las gotas */
+          c.rip=c.rip.filter(w=>{const u=(a-w.t)/420;if(u>=1)return false;x.globalCompositeOperation='lighter';x.globalAlpha=(1-u)*.8*pa;x.strokeStyle='#ffe08a';x.lineWidth=1.6;
+            const rr=w.s*(1+3*u);x.beginPath();x.ellipse(w.x,py+w.y,rr,rr*ry/rx,0,0,7);x.stroke();return true});
+          if(dt>0&&hot>.5&&Math.random()<dt*3*fe)smoke(E,px+kR(-.6,.6)*rx,py,q,.3)}
+        /* las gotas caen (por enfrente de las fichas de abajo) hasta el charco */
+        c.drops=c.drops.filter(d=>{d.vy+=1700*dt;d.y+=d.vy*dt;const yl=py+kR(-.3,.3)*ry;
+          if(d.y>=yl){c.fill=Math.min(1.2,c.fill+.03);c.rip.push({x:d.x,y:d.y-py,s:d.s*1.4,t:a});for(let k=0;k<4;k++)E.p({x:d.x,y:yl,vx:kR(-70,70),vy:-kR(90,240),g:1300,life:kR(250,480),s:kR(1.6,3),tr:.025,col:'#ffb040'});return false}
+          const L=d.s*(1.2+d.vy/380);x.globalCompositeOperation='lighter';x.globalAlpha=1;const gd=x.createLinearGradient(d.x,d.y-L*2,d.x,d.y+d.s);gd.addColorStop(0,'rgba(255,90,10,0)');gd.addColorStop(.55,'#ff8a20');gd.addColorStop(1,'#fff0b0');
+          x.fillStyle=gd;x.beginPath();x.ellipse(d.x,d.y-L*.6,d.s*.8,L,0,0,7);x.fill();x.beginPath();x.arc(d.x,d.y,d.s,0,7);x.fill();return true})});
+      T.forEach(z=>{if(!z.el.isConnected)return;const r=fxRect(z.el),kk=r.width/z.w,q=r.height/36;
+        if(!z.sh){const hh=Math.max(0,heat*(.92+.08*Math.sin(a*.03+z.dt)));
+          z.dp.setAttribute('scale',(z.h*1.6*melt).toFixed(1));z.ca.setAttribute('k2',(1-hh).toFixed(3));z.ca.setAttribute('k3',hh.toFixed(3));
+          z.cb.setAttribute('k2',(1-chr).toFixed(3));z.cb.setAttribute('k3',chr.toFixed(3));z.co.setAttribute('k3',(1.15*hh+.5*rl).toFixed(3));
+          /* color de las grietas: blanco caliente → naranja → rojo apagado, y se vuelven a prender antes de romperse */
+          const c0=cool<.5?[255,240-300*cool,170-300*cool]:[255-400*(cool-.5),90-140*(cool-.5),20-20*(cool-.5)],col=`rgb(${[0,1,2].map(k=>Math.round(c0[k]+([255,236,170][k]-c0[k])*rl)).join(',')})`;
+          z.P.forEach((p,k)=>{p.setAttribute('stroke-dashoffset',(1-kC(crk*1.4-k*.06,0,1)).toFixed(3));if(k%2)p.style.stroke=col;else p.style.strokeWidth=(5+5*rl).toFixed(1)})}
+        /* GOTAS pesadas que se sueltan de las puntas que cuelgan y caen al charco */
+        if(!z.sh&&dt>0&&melt>.3&&a<2600)z.M.sp.forEach(s=>{if(Math.random()>dt*1.6*melt)return;const drop=z.h*1.6*melt*.5*z.M.dl[Math.min(z.w-1,Math.max(0,s[0]|0))]*kk;
+          z.c.drops.push({x:r.left+s[0]*kk,y:r.bottom+drop-3,vy:kR(20,80),s:kR(3.2,5.2)*q})});
+        if(z.sh||dt<=0)return;
         for(let n=Math.floor(dt*(34+r.width*.12)*fire+Math.random());n>0;n--)flame(E,kR(r.left+6,r.right-6),r.top+r.height*kR(.15,.6),q,1);
         for(let n=Math.floor(dt*7*(fire+.5*chr)+Math.random()*.6);n>0;n--)smoke(E,kR(r.left,r.right),r.top+r.height*.2,q,.42);
         if(Math.random()<dt*3*fire)spark(E,kR(r.left,r.right),r.top+r.height*.5,260);
-        /* gotas que caen de las puntas que cuelgan */
-        if(melt>.25&&a<2700&&Math.random()<dt*5*melt)z.M.sp.forEach(s=>{if(Math.random()>.35)return;const drop=z.h*1.6*melt*.5*z.M.dl[Math.min(z.w-1,Math.max(0,s[0]|0))]*kk;
-          E.p({x:r.left+s[0]*kk,y:r.bottom+drop-2,vx:kR(-8,8),vy:kR(10,50),g:1100,life:kR(450,800),s:kR(2.8,4.6)*q,tr:.025,col:'#ff8a20',spr:'glow',a:1})})});
+        if(rl>0&&Math.random()<dt*14*rl)spark(E,kR(r.left,r.right),kR(r.top,r.bottom),160)});
       /* la estela de los puntos y cuando llegan a su marcador */
       if(chip){if(chip.isConnected){const r=fxRect(chip),cx=r.left+r.width/2,cy=r.top+r.height/2;if(lp&&dt>0){const vx=(cx-lp[0])/dt,vy=(cy-lp[1])/dt;
           for(let n=Math.floor(dt*120+Math.random());n>0;n--){const u=Math.random();E.p({x:cx-vx*dt*u+kR(-8,8),y:cy-vy*dt*u+kR(-8,8),vx:-vx*.08+kR(-30,30),vy:-vy*.08-kR(20,80),life:kR(300,600),s:kR(10,20),s1:3,a:.95,fl:1,spr:'flame'})}
           if(Math.random()<dt*20)spark(E,cx,cy,200)}lp=[cx,cy]}
         else if(!landed){landed=1;land()}}
       return true});
+    later(SH,()=>kSnd('lava:pisoton',0,.6));
     setTimeout(()=>{undo();fxDone(F);res()},END+80)})}
 
   /* ===== PODER «MVP»: aliento de lava súper épico que SALE del icono del MVP hacia arriba (dic 2026: antes entraba) =====
@@ -7778,7 +7846,7 @@ const VIT=(()=>{
         {k:'au',id:'au_kaiju',n:'Anillo de magma',d:'Un anillo de magma con rayos morados y cristales de ámbar'},
         {k:'wr',id:'kaiju',n:'Lava viva',d:'Tus respuestas brotan al rojo blanco, rebotan y se enfrían como lava',words:['Tortuga','Mi abuelita']},
         {k:'bu',id:'bu_kaiju',d:'Tus mensajes con la cabeza del kaiju y vetas de lava',msg:['¡Ese robo quemó!','Agárrense que viene la lava']},
-        {k:'pw',id:'lava_st',d:'Robo grande: las fichas robadas se derriten y los puntos vuelan con fuego a tu marcador',slow:.45},
+        {k:'pw',id:'lava_st',d:'Robo grande: las fichas robadas se derriten en un charco de lava, se enfrían como costra y se rompen; los puntos vuelan con fuego a tu marcador',slow:.45},
         {k:'pw',id:'lava_mv',d:'MVP: un aliento de lava sale de tu tarjeta hacia el cielo',slow:.5},
         {k:'pw',id:'lava_cl',d:'Ganar sin que les roben: destello, temblor y lluvia de brasas'}]}
   };

@@ -478,6 +478,16 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     se cierra) y B «Salto en el tiempo» (inspirado en un peleador que se salta fracciones de segundo: aura morada, imágenes que
     brincan de lugar sin pasar por en medio, ondas). Sin relojes. Piezas: aura, letras, título, burbuja, fondo, entrada y 2 poderes
     nuevos (robo grande y MVP); el caballo «Galope congelado» se queda (pulido).
+  - 📨 **Kaiju volcán (Lava), 2.ª ronda** (dic 2026; el dueño pidió rehacerlo todo con el nivel de Papupistan/Caprini, menos el robo
+    que derrite, y que las letras salgan de un «rayo atómico de lava»): `prop_lava2.js` → `lava2.mp4`. A «Aliento atómico» (cristales de
+    ámbar que se encienden uno por uno y el rayo de lava) / B «Corazón del volcán» (costra que se rompe, pisadas que agrietan, erupción,
+    bombas de lava) en aura, letras, burbuja, entrada, MVP y ganar sin que les roben. Sin modelos ni azules. Los ayudantes del motor que
+    usan las propuestas salen en `__j.fxk` (ahora también `kBeam`, `kDustTop`, `kMix`, `kSnd`, `kC`).
+    ✅ **Robo grande mejorado, ya en el juego** (`FXP.lava.st`, dic 2026): primero se calientan las orillas de la ficha (sombra de adentro)
+    y salen sus grietas; luego toda al rojo y se escurre; sus gotas caen pesadas a **un charco de lava por columna** (debajo de la ficha de
+    más abajo, porque las fichas van pegadas) con burbujas que revientan y ondas; la ficha regresa ya como costra quemada, el charco se
+    enfría con grietas, las grietas se vuelven a prender, la costra tiembla y **se rompe en pedazos** (`KSP.flk0-2`) y debajo está la
+    ficha de siempre con un brillo tibio. Dura 4.6 s (`SH`=3650 la rotura; los puntos salen a 1.5 s).
   - 📨 **Kaiju volcán (Lava), mejoras** (`prop_lava.js` → `lava_p.mp4`, esperando que escoja A, B o «se queda la de ahora»):
     Aura A «Volcán despierto» / B «Corona de llamas» · Letras A «Forja» / B «Erupción» · Burbuja A «Basalto» / B «Lava que
     gotea» · Entrada A «Erupción» (géiser) / B «Meteoro» · Robo grande A «Río de lava» / B «Bombas de lava» · MVP A «Erupción»

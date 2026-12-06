@@ -39,7 +39,7 @@ const VIT=(()=>{
         {k:'au',id:'au_kaiju',n:'Anillo de magma',d:'Un anillo de magma con rayos morados y cristales de ámbar'},
         {k:'wr',id:'kaiju',n:'Lava viva',d:'Tus respuestas brotan al rojo blanco, rebotan y se enfrían como lava',words:['Tortuga','Mi abuelita']},
         {k:'bu',id:'bu_kaiju',d:'Tus mensajes con la cabeza del kaiju y vetas de lava',msg:['¡Ese robo quemó!','Agárrense que viene la lava']},
-        {k:'pw',id:'lava_st',d:'Robo grande: las fichas robadas se derriten y los puntos vuelan con fuego a tu marcador',slow:.45},
+        {k:'pw',id:'lava_st',d:'Robo grande: las fichas robadas se derriten en un charco de lava, se enfrían como costra y se rompen; los puntos vuelan con fuego a tu marcador',slow:.45},
         {k:'pw',id:'lava_mv',d:'MVP: un aliento de lava sale de tu tarjeta hacia el cielo',slow:.5},
         {k:'pw',id:'lava_cl',d:'Ganar sin que les roben: destello, temblor y lluvia de brasas'}]}
   };
