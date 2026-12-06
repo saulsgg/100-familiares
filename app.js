@@ -658,9 +658,17 @@ function liteBtn(){$('#litev').textContent={auto:LITE.on?'Auto (activado)':'Auto
 addEventListener('litechange',liteBtn);$('#mutek').addEventListener('click',()=>{ac();muteSet(!MUTED);if(!MUTED){loadSounds();tick()}toast(MUTED?'🔇 Este celular quedó en silencio':'🔊 Sonido activado')});muteSet(MUTED);
 $('#litebtn').addEventListener('click',()=>{liteMode({auto:'on',on:'off',off:'auto'}[LITE.mode]);liteBtn()});liteBtn();
 /* ¿qué hay de nuevo? (una vez, después de cada actualización, solo a quien ya había jugado) */
+/* cada renglón es texto, o {s:texto, ios:1} = solo en iPhone con la app instalada, {s, ios:0} = solo en los demás */
+const newsIOS=()=>{try{return/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}catch(e){return false}};
+function newsList(n){const app=newsIOS()&&STANDALONE,L=n.t.filter(x=>typeof x==='string'||x.ios==null||!!x.ios===app).map(x=>typeof x==='string'?x:x.s);
+  /* con nube:1 se forzó la copia del perfil antes de enseñar el aviso: en iPhone con la app se dice cómo quedó */
+  if(n.nube&&app&&newsShow.cp===2)L.push(newsShow.ok?'☁️ Antes de este aviso se guardó tu copia en la nube: ya está al día.':'⚠️ Ahorita no se pudo guardar tu copia en la nube (¿sin internet?). No quites la app hasta que en Perfil → «☁️ Copia en la nube» diga «✅ Guardada».');return L}
 function newsShow(){if(typeof NEWS==='undefined'||!NEWS.length||typeof APPV==='undefined')return;const n=NEWS[0];if(n.v!==APPV||LS.get('news-seen','')===n.v)return;
-  if(!LS.get('bt-name','')){LS.set('news-seen',n.v);return}if($('#v-home').hidden||!$('#modes').hidden||!$('#joinf').hidden){later(4000,newsShow);return}
-  $('#newl').innerHTML=n.t.map(x=>`<li>${esc(x)}</li>`).join('');$('#newsh').hidden=false}
+  if(!LS.get('bt-name','')){LS.set('news-seen',n.v);return}
+  /* antes de este aviso, guardar la copia del perfil en la nube (y esperar a que el servidor la confirme) */
+  if(n.nube&&!newsShow.cp){newsShow.cp=1;nubeNow().then(ok=>{newsShow.ok=ok;newsShow.cp=2;newsShow()});return}if(newsShow.cp===1)return;
+  if($('#v-home').hidden||!$('#modes').hidden||!$('#joinf').hidden){later(4000,newsShow);return}
+  $('#newl').innerHTML=newsList(n).map(x=>`<li>${esc(x)}</li>`).join('');$('#newsh').hidden=false}
 $('#newok').addEventListener('click',()=>{$('#newsh').hidden=true;if(typeof NEWS!=='undefined'&&NEWS[0])LS.set('news-seen',NEWS[0].v)});
 later(1800,newsShow);
 if('serviceWorker' in navigator&&!LOCAL)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -940,7 +948,7 @@ function mkids(a,b){const A=[...a.childNodes].filter(n=>!MFOR(n)),B=[...b.childN
     for(const at of [...n.attributes])if(o.getAttribute(at.name)!==at.value)o.setAttribute(at.name,at.value);
     mkids(o,n)}
   for(;i<A.length;i++)A[i].remove()}
-function profDraw(){{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=!PF.cre;if(PF.cre)creRes()}}const c=PF.c,got=Object.keys(PF.ach).filter(k=>LGM[k]),rm=pfRmax();
+function profDraw(){try{nubeDraw()}catch(e){}{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=!PF.cre;if(PF.cre)creRes()}}const c=PF.c,got=Object.keys(PF.ach).filter(k=>LGM[k]),rm=pfRmax();
   morph($('#profav'),avSVG(myAvF()));$('#profav').className='prof-av'+auraCls(PF.eq.a)+msCls(PF.eq);$('#proft').textContent=PF.nm||'Tú';$('#nmchg').textContent=PF.nm?`✏️ Cambiar mi nombre · ${NMPRICE} 🪙`:'✏️ Ponerme nombre (gratis)';$('#proftt').textContent=PF.eq.t?'«'+lgTitle(PF.eq.t)+'»':'Sin título';$('#proftt').className=PF.eq.t?titCls(PF.eq.t).trim():'';
   const st=[['🎮','Partidas',c.games||0],['🏆','Ganadas',c.wins||0],['🔔','Botones ganados',c.bz||0],['🎯','Atinadas',c.hits||0],['⭐','La #1',c.ones||0],['🕵️','Robos',c.steals||0],['⚡','Mejor tiempo',PF.best!=null?(PF.best/1000).toFixed(2)+' s':'—'],['🔥','Racha',(c.streak||0)+' (máx. '+(c.streakMax||0)+')']];
   $('#profst').innerHTML=st.map(([i,n,v])=>`<div><span>${i}</span><b>${esc(String(v))}</b><small>${n}</small></div>`).join('');
@@ -1336,6 +1344,18 @@ window.__rar={rarSync,pfRar,get RADJ(){return RADJ}};
 async function nubeAuto(){if(!CFAPI||!PF.nm)return;try{if(!PSY){psNew(nubeCode(),PF,P.av,true);await psStart(PSHOOK)}
   if(PSY&&PSY.m&&LS.get('bt-nubeok','')!==PSY.m){const r=await accPost('nube',{m:PSY.m});if(r.ok)LS.set('bt-nubeok',PSY.m)}}catch(e){}}
 later(9000,nubeAuto);
+/* ===== copia en la nube del perfil (v90): cuándo se guardó de verdad y «Guardar ahora» =====
+   bt-nubeat = cuándo un servidor confirmó que tiene lo último (nube.js); bt-nubeok = el servidor de cuentas sabe dónde está la copia
+   (sin eso, «Recuperar mi perfil» no la encuentra). */
+const nubeHace=t=>{const m=Math.round((Date.now()-t)/60000);return m<2?'hace un momento':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} día${m<2880?'':'s'}`};
+function nubeDraw(){const e=$('#nubest');if(!e)return;const t=+LS.get('bt-nubeat',0)||0,ok=!!(PSY&&PSY.m&&LS.get('bt-nubeok','')===PSY.m);
+  e.textContent=!PF.nm?'Ponte un nombre para que tu perfil tenga copia en la nube.':nubeNow.busy?'⏳ Guardando tu copia…':t&&ok?`✅ Guardada ${nubeHace(t)}. Si algún día se te borra el juego, con «🛟 Recuperar mi perfil» vuelve todo.`:'⚠️ Todavía no está guardada. Toca «Guardar ahora» (necesitas internet).';
+  const b=$('#nubego');if(b)b.disabled=!!nubeNow.busy||!PF.nm}
+async function nubeNow(){if(!PF.nm||!CFAPI)return false;if(nubeNow.busy)return nubeNow.busy;
+  nubeNow.busy=(async()=>{let ok=false;try{await nubeAuto();for(let i=0;i<20&&!(typeof NUBE!=='undefined'&&NUBE.sp.perfil);i++)await new Promise(r=>later(250,r));
+    const srv=!!(PSY&&PSY.m&&LS.get('bt-nubeok','')===PSY.m);ok=(await psForce(15000))&&srv}catch(e){}return ok})();
+  nubeDraw();const ok=await nubeNow.busy;nubeNow.busy=null;nubeDraw();return ok}
+$('#nubego').addEventListener('click',async()=>{const ok=await nubeNow();toast(ok?'☁️ Tu copia en la nube quedó guardada':'⚠️ No se pudo guardar ahorita: revisa tu internet y vuelve a intentar')});
 /* que el navegador no borre los datos del juego (donde se pueda, sobre todo con la app instalada) */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()}).catch(()=>{})}catch(e){}
 /* ===================== RESCATE: perdí mi perfil y el creador me lo devuelve ===================== */
@@ -1452,8 +1472,8 @@ function hiDraw(){try{const av=$('#hiav');av.innerHTML=avSVG(myAvF());av.classNa
   $('#hihi').textContent=PF.nm?`¡Hola, ${PF.nm}!`:'¡Hola!';const t=$('#hitt');t.textContent=PF.eq.t?lgTitle(PF.eq.t):PF.nm?'Toca tu animalito para ver tu perfil':'Te pones nombre al entrar a jugar';t.className=PF.eq.t?titCls(PF.eq.t).trim():'';
   $('#hilgn').textContent=`${Object.keys(PF.ach).filter(k=>LGM[k]).length} de ${LOGROS.length}`;
   const S=shopToday(shopDay(),P.uid),o=S.find(x=>x.star)||S.slice().sort((a,b)=>b.it.r-a.it.r)[0];if(o){$('#hivitn').textContent=o.it.n;$('#hivits').textContent=`${RAR[o.it.r].n} · 🪙 ${o.p}`}
-  const n=typeof NEWS!=='undefined'&&NEWS[0];$('#hinews').hidden=!n;if(n)$('#hinewst').textContent=n.t[0]||'';coinDraw()}catch(e){}}
-$('#hinews').addEventListener('click',()=>{if(typeof NEWS==='undefined'||!NEWS[0])return;$('#newl').innerHTML=NEWS[0].t.map(x=>`<li>${esc(x)}</li>`).join('');$('#newsh').hidden=false});
+  const n=typeof NEWS!=='undefined'&&NEWS[0];$('#hinews').hidden=!n;if(n)$('#hinewst').textContent=newsList(n)[0]||'';coinDraw()}catch(e){}}
+$('#hinews').addEventListener('click',()=>{if(typeof NEWS==='undefined'||!NEWS[0])return;$('#newl').innerHTML=newsList(NEWS[0]).map(x=>`<li>${esc(x)}</li>`).join('');$('#newsh').hidden=false});
 /* foquitos de la tarjeta «Crear partida» (se ajustan al tamaño) */
 function bulbsFit(){const b=$('#createbtn'),s=b&&$('.bulbs',b),r=s&&s.querySelector('rect');if(!r||!b.offsetWidth)return;s.setAttribute('width',b.offsetWidth);s.setAttribute('height',b.offsetHeight);r.setAttribute('width',Math.max(0,b.offsetWidth-14));r.setAttribute('height',Math.max(0,b.offsetHeight-14))}
 addEventListener('resize',()=>later(80,bulbsFit));

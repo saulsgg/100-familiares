@@ -359,6 +359,17 @@ vuelve a llamar en la misma caja (tocarla en el vestidor) cancela lo de antes (`
 afectan la escala ni las animaciones). Dura ~1.3 s más que antes (la tele espera a que acabe para calificar). Historia:
 la 1.ª demo (`atm_letras.js`, congeladas en gris) no le gustó; la 2.ª (`atm_letras2.js`: A «El reloj que estalla» y
 B «La grieta del tiempo», video `atm_letras2.mp4`) escogió la A sin reloj. Video de la v89: `atm_letras/atm_letras3.mp4`.
+✅ **v90 (dic 2026)**: logo nuevo (la J, ver abajo) y **copia en la nube que se puede revisar**. El dueño avisó que en iPhone
+quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nuevo en iPhone es **opcional** y el aviso lo dice.
+- `nube.js`: `psForce(ms)` guarda ya la copia del perfil y espera a que un servidor la confirme (se le vuelve a pedir lo
+  retenido de este aparato con `nubeAsk`; si es justo lo último que subimos, está guardada) → `bt-nubeat` = cuándo. El servidor
+  propio no le regresa a uno lo que manda, por eso se pide de vuelta. Al abrir, si a los 5 s no llegó la confirmación, se pide.
+- Perfil → «Tu cuenta» → tarjeta «☁️ Copia en la nube» (`#nubecard`, `nubeDraw()`/`nubeNow()` en `app.js`): «✅ Guardada hace…»
+  solo si un servidor la confirmó **y** el servidor de cuentas sabe dónde está (`bt-nubeok`, sin eso el rescate no la
+  encuentra); botón «Guardar ahora».
+- Novedades (`news.js`): un renglón puede ser `{s:texto, ios:1}` (solo iPhone con la app instalada) o `{s, ios:0}` (los demás)
+  (`newsList()` en `app.js`); con `nube:1` la app fuerza la copia (`nubeNow`) antes de enseñar el aviso y en iPhone dice cómo
+  quedó. Prueba: `tnubeok`.
 📨 **Esperando al dueño** (el logo ya quedó): el **logo nuevo de la app** (le pareció feo el de ahora; 1.ª muestra A «La burbuja»,
 B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html` y `logo/opciones.png`: **no le gustaron**;
 2.ª muestra con los animalitos: D «La familia del tablero», E «La placa del ajolote», F «El botón y sus fans» en
@@ -642,6 +653,9 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   el probador): se actualizaron las pruebas. `tw` (aventar la ruleta) falló por «el gesto salió flojo»: pasa sola cuando la
   máquina no está ocupada (esa noche corrían dos rondas de pruebas a la vez).
 - Segunda ronda completa con todo lo de la noche junto (incluidas `ttuto`, `tclas` y `tevo`): **las 98 bien**.
+- `trar` (prueba del servidor propio, no está en la ronda completa) ya fallaba antes de la v90: espera «57 logros» y que
+  un aura de la tienda diga «de la tiendita y de la colección Pirata». Seguramente quedó vieja con los cambios de la noche
+  (estampas y logros); falta revisarla.
 - Ronda de la v88 (100 pruebas): solo `tdia` falló, y era la prueba: las misiones del día salen al azar y le tocó «Contesta la
   pregunta del día», que ya se había cobrado al contestarla. Ahora usa la primera misión que no esté hecha.
 

@@ -32,9 +32,12 @@ async function nubeJoin(id,sec,mine,onSlot){const S={id,sec,mine,onSlot,key:awai
 function nubeLeave(id){const S=NUBE.sp[id];if(!S)return;delete NUBE.sp[id];NUBE.cs.forEach(B=>{if(B.up)try{B.c.unsubscribe(nubeTopic(S,'#'))}catch(e){}})}
 function nubeSend(B,topic,raw){if(!B.up||!B.c)return false;try{const m=new Paho.Message(raw);m.destinationName=topic;m.qos=1;m.retained=true;B.c.send(m);return true}catch(e){return false}}
 async function nubePut(id,data){const S=NUBE.sp[id];if(!S)return;data.v=Date.now();S.own={raw:await nubeEnc(S.key,data),v:data.v};NUBE.cs.forEach(B=>nubeSend(B,nubeTopic(S,S.mine),S.own.raw))}
+/* pedirle a cada servidor lo que tiene guardado de este aparato (al suscribirse manda lo retenido) */
+function nubeAsk(S,off){const t=nubeTopic(S,S.mine);NUBE.cs.forEach(B=>{if(B.up&&B.c)try{B.c.unsubscribe(t);if(!off)B.c.subscribe(t,{qos:1})}catch(e){}})}
 function nubeRepub(S,B){if(S.own)nubeSend(B,nubeTopic(S,S.mine),S.own.raw)}
 async function nubeIn(topic,raw){const S=Object.values(NUBE.sp).find(s=>topic.startsWith('fam100dijeron/nube/'+s.tid+'/'));if(!S||!raw)return;const slot=topic.slice(topic.lastIndexOf('/')+1);
-  if(slot===S.mine)return;
+  /* lo nuestro de vuelta: si es justo lo último que subimos, el servidor ya lo tiene guardado (lo usa psForce) */
+  if(slot===S.mine){if(S.own&&raw===S.own.raw){S.okAt=Date.now();if(S.id==='perfil')psLS.set('bt-nubeat',S.okAt);(S.oks||[]).slice().forEach(f=>{try{f()}catch(e){}})}return}
   const c=S.cache[slot];if(c&&c.raw===raw){c.seen=1;return}let d;try{d=await nubeDec(S.key,raw)}catch(e){return}
   if(!d||typeof d!=='object'||(c&&c.v>=d.v)){if(c)c.seen=1;return}S.cache[slot]={slot,v:d.v,raw,seen:1};NUBE.ok++;NUBE.at=Date.now();if(S.onSlot)S.onSlot(slot,d,raw)}
 /* para que otro aparato use los mismos grupos: un código de palabras fácil de escribir */
@@ -84,6 +87,12 @@ function psMerge(p,av){if(!PSY)return null;psCur();const L=[PSY.own].concat(Obje
   PSY.last=psSnap(p,av);psStore();return{p,av}}
 /* conectarse: hooks = {get:()=>perfil, av:()=>animalito, put:(perfil,animalito)=>guardar sin volver a subir, changed:()=>redibujar} */
 async function psStart(h){PSH=h;if(!PSY)return;if(!PSY.last)PSY.last=psSnap(h.get(),h.av());try{await nubeJoin('perfil',PSY.m+'|perfil','p_'+PSY.dev,(slot,d)=>{if(!/^p_[a-z0-9]{6,12}$/.test(slot)||slot==='p_'+PSY.dev)return;psCur();PSY.oth[slot]=d;psStore();
-    const p=PSH.get(),r=psMerge(p,PSH.av());if(r){PSH.put(r.p,r.av);if(PSH.changed)try{PSH.changed()}catch(e){}}});nubePut('perfil',Object.assign({},PSY.own))}catch(e){}}
+    const p=PSH.get(),r=psMerge(p,PSH.av());if(r){PSH.put(r.p,r.av);if(PSH.changed)try{PSH.changed()}catch(e){}}});nubePut('perfil',Object.assign({},PSY.own));setTimeout(()=>{const S=NUBE.sp.perfil;if(PSY&&S&&!S.okAt)psForce(20000)},5000)}catch(e){}}
+/* guardar YA la copia del perfil en la nube y esperar a que un servidor confirme que la tiene → true/false (v90) */
+function psForce(ms){return new Promise(res=>{const S=NUBE.sp.perfil;if(!PSY||!S)return res(false);
+  try{if(PSH)psSaved(PSH.get(),PSH.av())}catch(e){}clearTimeout(psSaved.t);
+  let done=0,iv=0,to=0;const me=()=>fin(true),fin=ok=>{if(done)return;done=1;clearInterval(iv);clearTimeout(to);S.oks=S.oks.filter(f=>f!==me);if(!S.oks.length)nubeAsk(S,1);res(ok)};
+  S.oks=(S.oks||[]).concat(me);iv=setInterval(()=>nubeAsk(S),2500);to=setTimeout(()=>fin(false),ms||15000);
+  nubePut('perfil',Object.assign({},PSY.own)).then(()=>setTimeout(()=>{if(!done)nubeAsk(S)},900)).catch(()=>{})})}
 function psLink(code){const p=PSH.get(),av=PSH.av();if(PSY)nubeLeave('perfil');psNew(code,p,av,true);return psStart(PSH)}
 function psUnlink(){PSY=null;try{localStorage.removeItem('bt-psync')}catch(e){}nubeLeave('perfil')}
