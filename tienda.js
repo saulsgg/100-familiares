@@ -101,7 +101,7 @@ const PWM=[{k:'st',e:'💰',n:'Robo grande',d:'Sale cuando tú haces un robo gra
 const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'Las fichas robadas se ponen al rojo vivo, se derriten y gotean; los puntos vuelan con fuego a tu marcador y la pantalla tiembla'},
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
-  {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta, todo se pone verde y las fichas robadas proyectan sus fotogramas hacia tu marcador; luego el tiempo regresa de golpe'},
+  {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta, todo se pone verde, las fichas robadas proyectan sus fotogramas en línea recta hasta tu marcador y luego los siguen; al llegar, el tiempo regresa de golpe'},
   {id:'capri_mv',m:'mv',fx:'capri',r:5,e:'🔴',n:'Pulso EMP',d:'Tu tarjeta junta un campo rojo, suelta rayos a toda la pantalla y revienta un pulso que la apaga un instante; luego todo reinicia y tú te quedas brillando'}];
 const PWMM={},PWRM={};PWM.forEach(x=>PWMM[x.k]=x);PWR.forEach(x=>PWRM[x.id]=x);
 /* lo que trae puesto, revisado (solo poderes que existen y en su casilla) */

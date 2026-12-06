@@ -418,7 +418,16 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   🔁 **v4 de las letras (dic 2026; no le gustó que fueran en vertical, una por una)**: «El recorrido que se repite» (`wrPapuIn`):
   la palabra entera recorre en cámara lenta un camino fijo en S desde la izquierda (primero se dibuja la línea de luz del camino)
   y 8 ecos de colores la siguen 70 ms detrás cada uno, repitiendo su mismo movimiento, hasta juntarse con ella; el tiempo regresa
-  con un jalón de color. Los ecos van en el lienzo `.ppx`. 📨 Video en la vitrina (abajo), esperando su visto bueno.
+  con un jalón de color. Los ecos van en el lienzo `.ppx`. No le gustó (el hilo de luz y la S que parecía rebote).
+  🔁 **v5 de las letras y v4 del robo (dic 2026, lo pidió el dueño: «sin hilo, sin curva; como las primeras pero mucho mejor, de
+  izquierda a derecha; en el robo primero se proyectan sus imágenes al marcador y luego las fichas las siguen», como la técnica de
+  proyección de cierto anime de hechiceros)**: **letras** (`wrPapuIn`): en línea recta de izquierda a derecha, como un tren (la de la
+  derecha va adelante), frenan suave sin pasarse; cada letra suelta un fotograma cada 80 ms (si casi no se movió, no) que se queda donde
+  pasó y se apaga; todos los fotogramas de un mismo instante son del mismo color (`CI`); al regresar el tiempo los que quedaban alcanzan
+  a su letra. Sin rayitas de velocidad. **Robo** (`FXP.papu.st`): cada ficha **proyecta** de 5 a 10 fotogramas en línea recta hasta el
+  marcador (uno cada 26 ms, solo contorno), esperan parpadeando y luego una copia verde de la ficha **los sigue** por la misma línea
+  (cada uno se enciende al alcanzarlo y queda como su eco); en el tablero la ficha queda apagadita hasta que el tiempo regresa. Sin
+  hilo ni rayitas. Mini demo del vestidor (`pdPlay`) igual. Video: `fuente/rediseno/vitrina/papu.mp4` (`grabar.py papu`).
 - 🎬 **Vitrina del set** (dic 2026, lo pidió el dueño: «un área especial para el showcase, sin tablero, que se aprecie todo»;
   **desde ahora los videos de demos se graban aquí**): `fuente/juego/j_vit.js` (estilos `.vit`/`.vt-…` al final de `juego.css`).
   Escenario oscuro de 1280×720 escalado a la pantalla con el color del set, y por pieza una escena corta con su letrero «Pieza ·

@@ -3847,83 +3847,86 @@ function wrAtmIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));
   const me={a:AN,t:TM,r:fin};box.__atm=me;W(TEND+200,fin);
   return end+60+Math.round(n*sh)+340}
 /* LETRAS «Papupistan» (v91; antes «Letras glitch», mismo id 'glitch' para que nadie pierda nada). Es el poder del set del
-   mismo nombre. v4 (dic 2026, idea del dueño: «el recorrido del poder es fijo y sus ecos imitan el movimiento del original»):
-   «El recorrido que se repite». 1) se ACTIVA: pulso verde, rayita que barre, corchetes y tinte de «tiempo lento»; una rayita de
-   luz marca el camino. 2) la PALABRA COMPLETA entra de izquierda a derecha, despacio, por un camino fijo en S (sale de abajo,
-   cruza, pasa por arriba y se clava). 3) atrás vienen 8 ECOS de la palabra (solo su contorno de luz, del amarillo al
-   aguamarina), cada uno 70 ms más atrasado, haciendo EXACTAMENTE el mismo recorrido. 4) la palabra se clava y los ecos van
-   llegando uno por uno a su lugar y se funden en ella (cada uno da un destellito y la palabra brilla más). 5) el tiempo
-   REGRESA de golpe: onda lima y un jalón de color. Los ecos van en un lienzo (.ppx) con «sellos» de cada letra ya pintados en 8
-   colores (así salen fluidos aunque sean muchos). Inspirado en el «poder de cámara lenta con ecos» de las historias cyberpunk,
-   con diseño propio (sin nombres ni logos de nadie). */
+   mismo nombre. v5 (dic 2026, lo pidió el dueño: «como las primeras, pero mucho mejor: que cada letra deje su eco y haga su
+   recorrido como el poder de cámara lenta, de izquierda a derecha; sin hilo y sin rebote»):
+   1) se ACTIVA: pulso verde, rayita que barre, corchetes y tinte de «tiempo lento».
+   2) las letras entran de IZQUIERDA A DERECHA, en línea recta y en cámara lenta, como un tren: la de hasta la derecha va
+      adelante y las demás la siguen muy pegadito. Cada letra va soltando FOTOGRAMAS de sí misma (uno cada 80 ms, solo su
+      contorno de luz) que se quedan donde pasó, cambian de color con el tiempo (aguamarina → verde → lima → amarillo, todos
+      los de un mismo instante del mismo color, como cuadros de una película) y se apagan despacito.
+   3) cada letra frena suave y se queda en su lugar (sin pasarse ni rebotar).
+   4) cuando llega la última, el tiempo REGRESA de golpe: los fotogramas que quedaban alcanzan a su letra en un instante,
+      onda lima y un jalón de color. Los fotogramas van en un lienzo (.ppx) con «sellos» de cada letra ya pintados en 8
+      colores (así salen fluidos aunque sean cientos). Inspirado en el «poder de cámara lenta con ecos» de las historias
+      cyberpunk, con diseño propio (sin nombres ni logos de nadie). */
 function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
   const old=box.__ppu;if(old){old.a.forEach(a=>{try{a.cancel()}catch(e){}});old.t.forEach(clearTimeout);old.r()}
   [].slice.call(box.querySelectorAll('.ppx')).forEach(e=>e.remove());
-  const fx=v=>+(+v).toFixed(3),AN=[],TM=[],ps=cs.map(el=>[el.style.position,el.style.zIndex]);
+  const fx=v=>+(+v).toFixed(3),R=(a,b)=>a+Math.random()*(b-a),AN=[],TM=[],ps=cs.map(el=>[el.style.position,el.style.zIndex]);
   const A=(el,kf,o)=>{try{const a=el.animate(kf,o);AN.push(a);return a}catch(e){return null}},W=(t,f)=>TM.push(setTimeout(f,t));
   if(getComputedStyle(box).position==='static')box.style.position='relative';
   const cs0=getComputedStyle(cs[0]),fs=parseFloat(cs0.fontSize)||16,bw=box.clientWidth||box.offsetWidth,bh=box.clientHeight||box.offsetHeight;
+  /* dónde está cada letra dentro de la caja (offsetLeft: no le afectan la escala ni las animaciones) */
   const bR=box.getBoundingClientRect(),sc=box.offsetWidth?bR.width/box.offsetWidth||1:1;
   const pos=el=>{let x=0,y=0,e=el;while(e&&e!==box){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}if(e===box)return [x,y,el.offsetWidth,el.offsetHeight];
     const r=el.getBoundingClientRect();return [(r.left-bR.left)/sc,(r.top-bR.top)/sc,r.width/sc,r.height/sc]};
-  const TA=200,RL=320,T0=TA+200,D=1150,NE=8,DL=70,ARR=T0+D,LAST=ARR+NE*DL,TB=LAST+60,END=TB+420;
-  const EC=u=>`hsl(${Math.round(168-112*u)},100%,${Math.round(58+12*u)}%)`,NC=8;
-  /* el camino fijo de la palabra (lo que le falta para llegar a su lugar): de izquierda a derecha, en S, frenando al final */
-  const Dx=Math.max(fs*5,Math.min(bw*.8,fs*10)),AY=fs*1.05,ease=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),2.2);
-  const O=u=>{const e=ease(u);return[-Dx*(1-e),AY*(1-e)*Math.cos(Math.PI*1.5*e)]},SK=u=>-.2*(1-ease(u));
+  /* tiempos: TA se activa; cada letra tarda D en llegar; la de la derecha sale primero y las demás ST ms después cada una */
+  const TA=230,D=1200,ST=Math.min(38,n>1?300/(n-1):38),LAND=TA+Math.round((n-1)*ST)+D,TB=LAND+60,END=TB+260,EI=80,HOLD=170,FADE=430,NC=8;
+  /* el recorrido: todas desde la misma distancia a la izquierda; arrancan rápido y frenan suave hasta su lugar (sin pasarse) */
+  const L=Math.max(fs*5,Math.min(bw*.8,fs*9)),ease=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),2.6),X=u=>-L*(1-ease(u));
+  /* el color de un fotograma depende del momento en que se soltó (todos los del mismo instante, del mismo color) */
+  const EC=u=>`hsl(${Math.round(168-112*u)},100%,${Math.round(58+12*u)}%)`,CI=t=>{const q=(t/(EI*NC*1.4))%2;return Math.round((q<1?q:2-q)*(NC-1))};
   const ov=document.createElement('span');ov.className='ppx';ov.style.cssText=`position:absolute;left:0;top:0;width:${bw}px;height:${bh}px;pointer-events:none;z-index:1;overflow:visible`;
   box.insertBefore(ov,box.firstChild);
   const mk=(html,css)=>{const e=document.createElement('span');e.style.cssText='position:absolute;display:block;'+css;e.innerHTML=html||'';ov.appendChild(e);return e};
-  /* 1) se activa */
-  const tint=mk('',`left:-6px;top:-6px;right:-6px;bottom:-6px;border-radius:10px;background:radial-gradient(ellipse at 50% 50%,rgba(61,255,138,.05),rgba(61,255,138,.22));box-shadow:inset 0 0 0 2px rgba(61,255,138,.55),0 0 18px rgba(61,255,138,.35);opacity:0`);
+  /* 1) se activa: destello verde, rayita que barre la caja y el tinte de «tiempo lento» que se queda */
+  const tint=mk('',`left:-6px;top:-6px;right:-6px;bottom:-6px;border-radius:10px;background:radial-gradient(ellipse at 50% 50%,rgba(61,255,138,.05),rgba(61,255,138,.2));box-shadow:inset 0 0 0 2px rgba(61,255,138,.5),0 0 18px rgba(61,255,138,.3);opacity:0`);
   A(tint,[{opacity:0},{opacity:1,offset:fx(TA*.6/TB)},{opacity:.75,offset:fx((TB-60)/TB)},{opacity:1,offset:fx((TB-20)/TB)},{opacity:0}],{duration:TB+260,fill:'both'});
   const scan=mk('',`left:0;top:-10%;width:${fx(fs*.18)}px;height:120%;background:linear-gradient(90deg,rgba(61,255,138,0),#eafff2 45%,#3dff8a 60%,rgba(61,255,138,0));box-shadow:0 0 14px #3dff8a;opacity:0`);
   A(scan,[{transform:'translateX(-20px)',opacity:0},{transform:'translateX(0)',opacity:1,offset:.1},{transform:`translateX(${bw}px)`,opacity:1,offset:.9},{transform:`translateX(${bw+20}px)`,opacity:0}],{duration:TA+80,easing:'cubic-bezier(.6,0,.4,1)',fill:'both'});
   const ring=(t,c)=>{const z=Math.max(bw,bh)*1.3,e=mk('',`left:${fx(bw/2-z/2)}px;top:${fx(bh/2-z/2)}px;width:${fx(z)}px;height:${fx(z)}px;border-radius:50%;border:2px solid ${c};box-shadow:0 0 12px ${c};opacity:0`);
     A(e,[{transform:'scale(.05)',opacity:0},{transform:'scale(.1)',opacity:1,offset:.08},{transform:'scale(1)',opacity:0}],{duration:520,delay:t,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'})};
   ring(0,'#3dff8a');ring(TB,'#a8ff3e');
+  /* corchetes de mira en las esquinas mientras dura */
   [[0,0,'border-left','border-top'],[1,0,'border-right','border-top'],[0,1,'border-left','border-bottom'],[1,1,'border-right','border-bottom']].forEach(([x,y,b1,b2])=>{const z=Math.max(8,Math.min(18,bh*.35)),e=mk('',`${x?'right':'left'}:-4px;${y?'bottom':'top'}:-4px;width:${z}px;height:${z}px;${b1}:2px solid #3dff8a;${b2}:2px solid #3dff8a;opacity:0`);
     A(e,[{opacity:0,transform:`translate(${x?8:-8}px,${y?8:-8}px)`},{opacity:1,transform:'translate(0,0)',offset:fx(TA/TB)},{opacity:1,transform:'translate(0,0)',offset:.97},{opacity:0,transform:`translate(${x?-3:3}px,${y?-3:3}px)`}],{duration:TB,easing:'ease-out',fill:'both'})});
-  /* 2) la palabra completa hace el recorrido en cámara lenta (todas las letras juntas) */
+  /* 2) cada letra hace su recorrido en línea recta (ladeada un poquito por la velocidad) y frena suave en su lugar */
   const tu=s=>String(cs0.textTransform)==='uppercase'?s.toUpperCase():s;
-  const K=[];for(let k=0;k<=24;k++){const u=k/24,p=O(u),sk=SK(u);K.push({offset:k?fx(.03+.97*u):0,opacity:k?1:0,transform:`translate(${fx(p[0])}px,${fx(p[1])}px) skewX(${fx(sk*57.3)}deg) scaleX(${fx(1-sk*.6)})`,
-    filter:`brightness(${fx(1+.9*(1-u))})`,textShadow:`0 0 ${fx(.14*(1-u)+.02)}em #3dff8a`})}
-  const L1=cs.map(el=>{const q=pos(el);el.style.position='relative';el.style.zIndex='2';
-    A(el,K,{duration:D,delay:T0,easing:'linear',fill:'backwards'});
-    /* se clava y, mientras se le juntan los ecos, brilla cada vez más; al regresar el tiempo se apaga el brillo */
-    A(el,[{filter:'brightness(1)',textShadow:'0 0 0 rgba(61,255,138,0)'},{filter:'brightness(2.2)',textShadow:'0 0 6px #fff,0 0 14px #3dff8a',offset:.06},{filter:'brightness(1.2)',textShadow:'0 0 .12em #3dff8a',offset:.2},
-      {filter:'brightness(1.5)',textShadow:'0 0 .3em #a8ff3e,0 0 .06em #fff',offset:.92},{filter:'brightness(1)',textShadow:'0 0 0 rgba(61,255,138,0)'}],{duration:TB-ARR+120,delay:ARR,easing:'linear'});
-    return{cx:q[0]+q[2]/2,cy:q[1]+q[3]/2,ch:tu((el.textContent||'').trim())}});
-  if(snd)W(ARR,snd);
-  /* el lienzo de los ecos: cubre la caja, lo de su izquierda (de donde llega) y arriba/abajo (la S) */
-  const PL=Math.ceil(Dx+fs*1.6),PR=Math.ceil(fs),PT=Math.ceil(AY+fs*1.3),cw=bw+PL+PR,chh=bh+PT*2,dpr=Math.min(3,Math.max(1,(window.devicePixelRatio||1)*sc));
+  const K=[];for(let k=0;k<=30;k++){const u=k/30,v=Math.pow(1-u,1.6);K.push({offset:k?fx(.02+.98*u):0,opacity:k?1:0,transform:`translateX(${fx(X(u))}px) skewX(${fx(-14*v)}deg)`,
+    filter:`brightness(${fx(1+1.1*v)})`,textShadow:`0 0 ${fx(.04+.16*v)}em #3dff8a,0 0 ${fx(.02+.05*v)}em #efffd8`})}
+  const L1=cs.map((el,i)=>{const q=pos(el),dl=TA+Math.round((n-1-i)*ST);el.style.position='relative';el.style.zIndex='2';
+    A(el,K,{duration:D,delay:dl,easing:'linear',fill:'backwards'});
+    /* al llegar se queda brillando en verde hasta que el tiempo regresa */
+    A(el,[{filter:'brightness(1.6)',textShadow:'0 0 .12em #3dff8a,0 0 .04em #fff'},{filter:'brightness(1.25)',textShadow:'0 0 .16em #3dff8a',offset:.5},{filter:'brightness(1.5)',textShadow:'0 0 .28em #a8ff3e,0 0 .06em #fff',offset:.94},{filter:'brightness(1)',textShadow:'0 0 0 rgba(61,255,138,0)'}],{duration:Math.max(120,TB-(dl+D))+200,delay:dl+D,easing:'linear'});
+    /* los fotogramas que suelta: uno cada EI ms (si casi no se movió, no suelta otro para que no se amontonen al frenar) */
+    const P=[];let lx=-1e9;for(let t=EI;t<D;t+=EI){const x=X(t/D);if(x-lx<fs*.5)continue;lx=x;P.push([dl+t,x,CI(t)])}
+    return{cx:q[0]+q[2]/2,cy:q[1]+q[3]/2,ch:tu((el.textContent||'').trim()),P}});
+  if(snd)W(TA+D,snd);
+  /* el lienzo de los fotogramas: cubre la caja y lo de su izquierda (de donde llegan) */
+  const PL=Math.ceil(L+fs*1.6),PR=Math.ceil(fs),PT=Math.ceil(fs*1.1),cw=bw+PL+PR,chh=bh+PT*2,dpr=Math.min(3,Math.max(1,(window.devicePixelRatio||1)*sc));
   let cv=null,x=null;try{cv=document.createElement('canvas');cv.width=Math.ceil(cw*dpr);cv.height=Math.ceil(chh*dpr);x=cv.getContext('2d')}catch(e){x=null}
   let raf=0,dead=false;
   if(x){cv.style.cssText=`position:absolute;left:${-PL}px;top:${-PT}px;width:${cw}px;height:${chh}px;pointer-events:none`;ov.appendChild(cv);
     const font=`${cs0.fontStyle||'normal'} ${cs0.fontWeight||'700'} ${fs}px ${cs0.fontFamily}`;
-    /* sellos: cada letra pintada una vez por color (contorno de luz, brillo angosto y un relleno muy tenue) */
+    /* sellos: cada letra pintada una vez por color (brillo angosto, contorno de luz y un relleno muy tenue) */
     const SP={},sw=Math.ceil(fs*1.9),shh=Math.ceil(fs*1.7);
     const stamp=(c,ci)=>{const key=c+'|'+ci;if(SP[key])return SP[key];const s=document.createElement('canvas');s.width=Math.ceil(sw*dpr);s.height=Math.ceil(shh*dpr);
       const z=s.getContext('2d');z.scale(dpr,dpr);z.font=font;z.textAlign='center';z.textBaseline='middle';z.lineJoin='round';const col=EC(ci/(NC-1)),mx=sw/2,my=shh/2+fs*.04;
-      z.globalAlpha=.2;z.strokeStyle=col;z.lineWidth=fs*.13;z.strokeText(c,mx,my);z.globalAlpha=.12;z.fillStyle=col;z.fillText(c,mx,my);
-      z.globalAlpha=1;z.lineWidth=Math.max(1.2,fs*.06);z.strokeText(c,mx,my);return SP[key]=s};
-    const put=(c,k,px,py,a,sk)=>{if(a<=.01||!c)return;const s=stamp(c,k);x.globalAlpha=Math.min(1,a);x.setTransform(dpr,0,0,dpr,(px+PL)*dpr,(py+PT)*dpr);if(sk)x.transform(1,0,sk,1,0,0);x.drawImage(s,-sw/2,-shh/2,sw,shh)};
-    /* el centro de la palabra, para la rayita del camino */
-    const wx=(L1[0].cx+L1[n-1].cx)/2,wy=L1.reduce((a,l)=>a+l.cy,0)/n,t0=performance.now();
+      z.globalAlpha=.22;z.strokeStyle=col;z.lineWidth=fs*.14;z.strokeText(c,mx,my);z.globalAlpha=.16;z.fillStyle=col;z.fillText(c,mx,my);
+      z.globalAlpha=1;z.lineWidth=Math.max(1.2,fs*.055);z.strokeText(c,mx,my);return SP[key]=s};
+    const put=(c,k,px,py,a)=>{if(a<=.01||!c)return;const s=stamp(c,k);x.globalAlpha=Math.min(1,a);x.setTransform(dpr,0,0,dpr,(px+PL)*dpr,(py+PT)*dpr);x.drawImage(s,-sw/2,-shh/2,sw,shh)};
+    const t0=performance.now();
     const fr=()=>{if(dead)return;const t=performance.now()-t0;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);
-      /* la rayita de luz que marca el camino fijo (sale antes que la palabra y se apaga cuando llega) */
-      if(t>TA&&t<ARR+300){const v=Math.min(1,(t-TA)/RL),al=t<ARR?1:1-(t-ARR)/300;x.setTransform(dpr,0,0,dpr,PL*dpr,PT*dpr);x.lineCap='round';x.lineJoin='round';
-        [[fs*.3,.1,'#3dff8a'],[fs*.1,.3,'#a8ff3e'],[Math.max(1,fs*.035),.75,'#efffd8']].forEach(([lw,a2,c])=>{x.globalAlpha=a2*al;x.lineWidth=lw;x.strokeStyle=c;x.beginPath();
-          for(let k=0;k<=40;k++){const p=O(v*k/40);k?x.lineTo(wx+p[0],wy+p[1]):x.moveTo(wx+p[0],wy+p[1])}x.stroke()})}
-      /* los ecos: el 1 va 70 ms atrás de la palabra, el 8 a 560 ms; todos por el mismo camino. Del más viejo al más nuevo */
-      for(let k=NE;k>=1;k--){const tk=t-T0-k*DL;if(tk<0)continue;const u=tk/D;let a=(.92-.07*k)*Math.min(1,tk/80),uu=u;
-        if(u>=1){const g=tk-D;if(g>150)continue;uu=1;a=g<40?1:1-(g-40)/110}
-        const p=O(uu),sk=SK(uu),c=Math.round((1-(k-1)/(NE-1))*(NC-1));
-        L1.forEach(l=>put(l.ch,c,l.cx+p[0],l.cy+p[1],a,sk))}
+      /* al regresar el tiempo, los fotogramas que quedaban alcanzan a su letra en un instante */
+      const cb=t<TB?0:Math.min(1,(t-TB)/170),cbe=1-Math.pow(1-cb,3);
+      for(const l of L1)for(const p of l.P){const g=t-p[0];if(g<0)break;let a=g<HOLD?.9-.25*(g/HOLD):.65*(1-(g-HOLD)/FADE);if(a<=0)continue;
+        if(g<40)a=Math.max(a,1-g/60);
+        let px=p[1];if(cb>0){px=px*(1-cbe);a*=1-cb*.85}
+        put(l.ch,p[2],l.cx+px,l.cy,a)}
       x.globalAlpha=1;
       if(t<END)raf=requestAnimationFrame(fr);else{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height)}};
     raf=requestAnimationFrame(fr)}
-  /* 5) el tiempo regresa: jalón de color en toda la palabra */
+  /* 4) el tiempo regresa: jalón de color en toda la palabra */
   cs.forEach(el=>A(el,[{textShadow:'0 0 0 rgba(0,0,0,0)'},{textShadow:'-.12em 0 0 rgba(61,255,138,.9),.08em 0 0 rgba(255,43,214,.7)',offset:.25},{textShadow:'.06em 0 0 rgba(61,255,138,.6),-.04em 0 0 rgba(255,43,214,.4)',offset:.6},{textShadow:'0 0 0 rgba(0,0,0,0)'}],{duration:300,delay:TB}));
   const fin=()=>{dead=true;cancelAnimationFrame(raf);ov.remove();cs.forEach((el,i)=>{el.style.position=ps[i][0];el.style.zIndex=ps[i][1]});if(box.__ppu===me)box.__ppu=null};
   const me={a:AN,t:TM,r:fin};box.__ppu=me;W(END+150,fin);
@@ -4495,7 +4498,7 @@ const PWM=[{k:'st',e:'💰',n:'Robo grande',d:'Sale cuando tú haces un robo gra
 const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'Las fichas robadas se ponen al rojo vivo, se derriten y gotean; los puntos vuelan con fuego a tu marcador y la pantalla tiembla'},
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
-  {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta, todo se pone verde y las fichas robadas proyectan sus fotogramas hacia tu marcador; luego el tiempo regresa de golpe'},
+  {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta, todo se pone verde, las fichas robadas proyectan sus fotogramas en línea recta hasta tu marcador y luego los siguen; al llegar, el tiempo regresa de golpe'},
   {id:'capri_mv',m:'mv',fx:'capri',r:5,e:'🔴',n:'Pulso EMP',d:'Tu tarjeta junta un campo rojo, suelta rayos a toda la pantalla y revienta un pulso que la apaga un instante; luego todo reinicia y tú te quedas brillando'}];
 const PWMM={},PWRM={};PWM.forEach(x=>PWMM[x.k]=x);PWR.forEach(x=>PWRM[x.id]=x);
 /* lo que trae puesto, revisado (solo poderes que existen y en su casilla) */
@@ -7387,13 +7390,18 @@ FXP.papu=(()=>{
   const ribEcho=r=>{if(!r||fxLite())return;const ban=r.parentElement;if(!ban)return;ban.classList.add('pp-ban');const E=[];
     ['e1','e2','e3','e4','e5','e6','e7'].forEach(k=>{const c=r.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(z=>z.removeAttribute('id'));c.classList.add('rib-pe',k);c.setAttribute('aria-hidden','true');ban.insertBefore(c,r);E.push(c)});
     setTimeout(()=>{E.forEach(c=>c.remove());ban.classList.remove('pp-ban')},2600)};
-  /* ===== ROBO GRANDE «Robo en cámara lenta» (v3, dic 2026, lo pidió el dueño: «que las tarjetas proyecten sus fotogramas hacia
-     el contador, como si retrocedieran en el tiempo; que no parezca que el marcador las absorbe») =====
-     1) se activa: todo va lento y se pone verde. 2) cada ficha robada SE QUEDA en su lugar, brilla y tiembla, y PROYECTA sus
-     fotogramas: un frente de luz sale de ella hacia el marcador de quien robó y va dejando, cada tanto de camino, una copia de
-     la ficha (solo su contorno de luz, del aguamarina al amarillo, cada vez un poco más chica): la fila de fotogramas une la
-     ficha con el marcador, como su pasado. 3) los fotogramas se apagan solos del más viejo al más nuevo (de la ficha hacia el
-     marcador); el marcador brilla cuando le llega el frente. 4) el tiempo regresa de golpe y salen los puntos con su estela. */
+  /* ===== ROBO GRANDE «Robo en cámara lenta» (v4, dic 2026, lo pidió el dueño: «sin hilo y sin curva; primero salen sus
+     imágenes rápidas yendo al marcador y luego las respuestas siguen las imágenes: primero se proyecta la imagen y luego hace
+     el recorrido») =====
+     1) se activa: todo va lento y se pone verde.
+     2) PROYECCIÓN: de cada ficha robada salen, una tras otra y muy rápido (una cada 26 ms), sus FOTOGRAMAS en línea recta
+        hasta el marcador de quien robó: copias de la ficha con solo su contorno de luz (del aguamarina al amarillo), cada una
+        un poco más chica. Se quedan quietas y parpadeando, marcando el recorrido que va a hacer.
+     3) RECORRIDO: la ficha (una copia de ella en verde) se despega del tablero y sigue sus fotogramas por la misma línea:
+        cada fotograma que alcanza se enciende en blanco y se queda atrás como su eco, que se apaga despacito. En el tablero
+        queda la ficha apagadita hasta que el tiempo regresa.
+     4) al llegar al marcador: destello y aro; la copia se mete en el marcador.
+     5) el tiempo regresa de golpe y salen los puntos con su estela. */
   /* o.bd/o.sc/o.tiles/o.gm: para la vitrina del set (j_vit.js), que trae su propio tablerito; o.vit: sin los puntos que vuelan
      ni el letrero del juego; o.onBack: se llama cuando el tiempo regresa */
   function st(o){return new Promise(res=>{const t=o.t===1?1:0,bd=o.bd||$('#board'),sc=o.sc||$('#ts'+t)||$('#tm'+t),GM=()=>o.gm||GM0();
@@ -7402,14 +7410,10 @@ FXP.papu=(()=>{
       kA(v,[{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1600});if(!o.vit)fxHoldCinta(0,'fx-papu');if(o.onBack)setTimeout(o.onBack,1100);
       tiles.forEach(e=>kA(e,[{filter:'none'},{filter:'sepia(1) saturate(4) hue-rotate(70deg) brightness(1.2)',offset:.25},{filter:'sepia(1) saturate(4) hue-rotate(70deg) brightness(1.2)',offset:.6},{filter:'none'}],{duration:1600,fill:'none'}));
       setTimeout(()=>{fxDone(F);res()},1700);return}
-    const T0=420,GAP=150,n=tiles.length,TB=T0+Math.max(0,n-1)*GAP+760+620,END=TB+700;
     const F=fxLay('pw-papu'),br=fxRect(bd),bc=[br.left+br.width/2,br.top+br.height/2],S=fxRect(sc),sx=S.left+S.width/2,sy=S.top+S.height/2;
-    /* 1) se activa: el tiempo va lento */
-    const tint=kP(F,'width:100%;height:100%;background:radial-gradient(circle at 50% 50%,rgba(61,255,138,.05),rgba(4,40,22,.4) 72%,rgba(2,24,12,.62))');
-    const fu=x=>Math.max(0,Math.min(.999,x/END));
-    kA(tint,[{opacity:0},{opacity:1,offset:fu(260)},{opacity:1,offset:fu(TB)},{opacity:0,offset:fu(TB+380)},{opacity:0}],{duration:END,easing:'linear'});
-    GM().forEach(g=>kA(g,[{filter:'none'},{filter:GF,offset:fu(260)},{filter:GF,offset:fu(TB)},{filter:'none',offset:fu(TB+300)},{filter:'none'}],{duration:END,easing:'linear',fill:'none'}));
-    ring(F,bc[0],bc[1],'#3dff8a',0,700);scan(F,60,520);hud(F,[fu(260),fu(TB),fu(TB+300),END],null);streaks(F,14,300,TB-200);
+    /* tiempos de cada ficha: T0 se activa; cada ficha empieza GAP después de la anterior; FI entre fotograma y fotograma;
+       HOLD quietos antes de que la ficha los siga; TR lo que tarda la ficha en llegar */
+    const T0=420,GAP=120,FI=26,HOLD=280,TR=720,n=tiles.length;
     /* la copia lleva su estilo calculado ya puesto (fuera de #board pierde sus reglas: las palabras se juntaban) */
     const inl=(a,b)=>{const cs=getComputedStyle(a);let t='';for(let i=0;i<cs.length;i++){const p=cs[i];if(/^(transition|animation)/.test(p))continue;t+=p+':'+cs.getPropertyValue(p)+';'}
       b.style.cssText=t+'transition:none;animation:none';for(let i=0;i<a.children.length&&i<b.children.length;i++)inl(a.children[i],b.children[i])};
@@ -7420,35 +7424,47 @@ FXP.papu=(()=>{
           c.style.position='absolute';c.style.left='0';c.style.top='0';c.style.width=w0+'px';c.style.height=h0+'px';c.style.margin='0';c.style.transformOrigin='0 0';c.style.transform=`scale(${k.toFixed(4)})`;wr.appendChild(c);c=wr}}
       c.style.position='absolute';c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';c.style.height=r.height+'px';c.style.margin='0';c.style.transformOrigin='50% 50%';c.style.pointerEvents='none';c.style.filter='';c.style.boxShadow='';c.style.opacity='';
       F.appendChild(c);return c};
-    const E=kFx(F),t00=kNow(),PD=760,FL=1050;
-    tiles.forEach((el,i)=>{const r=fxRect(el),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=sx-cx,dy=sy-cy,d0=T0+i*GAP;
-      /* la ficha se queda: brilla en verde y tiembla mientras proyecta */
-      kA(el,[{filter:'none',transform:'translate(0,0)'},{filter:'sepia(1) saturate(4) hue-rotate(72deg) brightness(1.3) drop-shadow(0 0 10px #3dff8a)',transform:'translate(0,0)',offset:.06},
-        {transform:'translate(-2px,0)',offset:.12},{transform:'translate(2px,0)',offset:.18},{transform:'translate(-1px,0)',offset:.24},{transform:'translate(1px,0)',offset:.3},{transform:'translate(0,0)',offset:.36},
-        {filter:'sepia(1) saturate(4) hue-rotate(72deg) brightness(1.3) drop-shadow(0 0 10px #3dff8a)',transform:'translate(0,0)',offset:.82},{filter:'none',transform:'translate(0,0)'}],{duration:Math.max(900,TB-d0+200),delay:d0,fill:'none'});
-      /* el camino hacia el marcador: un arco hacia arriba; las copias se achican un poco al alejarse (no se meten al marcador) */
-      const pos=u=>{const e=ez(u);return[dx*e*.94,dy*e*.94-Math.sin(e*Math.PI)*r.height*1.2,-4*Math.sin(e*Math.PI),1-.48*e]};
-      const at=u=>{const q=pos(u);return `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) rotate(${q[2].toFixed(2)}deg) scale(${q[3].toFixed(3)})`};
-      const base=twin(el,r);base.remove();
-      /* cuándo deja cada fotograma: cada vez que el frente avanza SPD (así quedan parejos y no se amontonan) */
-      const SPD=Math.max(30,Math.min(r.height*.62,Math.hypot(dx,dy)/22)),U=[];let lq=pos(0);for(let k=1;k<=200;k++){const u=k/200,q=pos(u);if(Math.hypot(q[0]-lq[0],q[1]-lq[1])>=SPD){U.push(u);lq=q}}
-      const N=U.length;
-      U.forEach((u,k)=>{const tA=d0+Math.round(PD*u),e=twin(el,r,base),cu=N>1?k/(N-1):1;e.style.transform=at(u);wire(e,cu);e.style.opacity='0';
-        kA(e,[{opacity:0,transform:at(u)+' scale(1.08)'},{opacity:1,transform:at(u)+' scale(1)',offset:.04},{opacity:.62,offset:.22},{opacity:.56,offset:.7},{opacity:0}],{duration:FL,delay:tA,easing:'linear',fill:'both'})});
-      /* el frente de la proyección: la copia más brillante, que va por delante */
-      const g=twin(el,r,base);wire(g,1);g.style.boxShadow='0 0 0 2px #efffd8,0 0 26px rgba(61,255,138,.95),inset 0 0 22px rgba(239,255,216,.5)';
-      const K=[{transform:at(0),opacity:0}];for(let k=0;k<=24;k++){const u=k/24;K.push({transform:at(u),opacity:1,offset:+(.03+.9*u).toFixed(4)})}K.push({transform:at(1),opacity:0});
-      kA(g,K,{duration:Math.round(PD/.9),delay:d0-Math.round(PD/.9*.03),easing:'linear',fill:'both'});
-      /* la rayita de luz por donde va el frente */
-      E.d((x,tt)=>{const t=tt-t00-d0;if(t<0)return true;if(t>PD+700)return false;const v=Math.min(1,t/PD),al=t<PD?1:1-(t-PD)/700;
-        x.save();x.globalCompositeOperation='lighter';x.lineCap='round';x.lineJoin='round';
-        [[10,.14,'61,255,138'],[4,.45,'168,255,62'],[1.6,.85,'239,255,216']].forEach(([lw,a2,c])=>{x.lineWidth=lw;x.strokeStyle=`rgba(${c},${(a2*al).toFixed(3)})`;x.beginPath();
-          for(let k=0;k<=24;k++){const u=v*k/24,q=pos(u);k?x.lineTo(cx+q[0],cy+q[1]):x.moveTo(cx+q[0],cy+q[1])}x.stroke()});x.restore();return true});
-      /* al llegar el frente: destello en el marcador */
-      Tm0(d0+PD,()=>{kA(sc,[{transform:'scale(1)',filter:'none'},{transform:'scale(1.22)',filter:'drop-shadow(0 0 16px #3dff8a) brightness(1.4)',offset:.3},{transform:'scale(1)',filter:'none'}],{duration:520,fill:'none'});
-        ring(F,sx,sy,EC(.8),0,520,Math.max(S.width,S.height)*3.2)})});
+    /* primero se calcula todo (cuántos fotogramas lleva cada ficha) para saber cuándo regresa el tiempo */
+    const P=tiles.map((el,i)=>{const r=fxRect(el),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=sx-cx,dy=sy-cy,dist=Math.hypot(dx,dy)||1;
+      /* hasta dónde llega (sin meterse al marcador) y qué tan chica queda al final */
+      const sF=Math.max(.32,Math.min(.7,(S.height*1.6)/(r.height||1))),U1=Math.max(.6,1-(Math.min(S.width,S.height)*.35+r.height*sF*.5)/dist);
+      const SPD=Math.max(34,dist/10),NF=Math.max(5,Math.min(10,Math.round(dist*U1/SPD)));
+      const d0=T0+i*GAP,M0=d0+NF*FI+HOLD;return{el,r,cx,cy,dx,dy,sF,U1,NF,d0,M0,A:M0+TR}});
+    const LAST=P.reduce((m,p)=>Math.max(m,p.A),T0+600),TB=LAST+260,END=TB+700,fu=x=>Math.max(0,Math.min(.999,x/END));
+    /* 1) se activa: el tiempo va lento */
+    const tint=kP(F,'width:100%;height:100%;background:radial-gradient(circle at 50% 50%,rgba(61,255,138,.05),rgba(4,40,22,.4) 72%,rgba(2,24,12,.62))');
+    kA(tint,[{opacity:0},{opacity:1,offset:fu(260)},{opacity:1,offset:fu(TB)},{opacity:0,offset:fu(TB+380)},{opacity:0}],{duration:END,easing:'linear'});
+    GM().forEach(g=>kA(g,[{filter:'none'},{filter:GF,offset:fu(260)},{filter:GF,offset:fu(TB)},{filter:'none',offset:fu(TB+300)},{filter:'none'}],{duration:END,easing:'linear',fill:'none'}));
+    ring(F,bc[0],bc[1],'#3dff8a',0,700);scan(F,60,520);hud(F,[fu(260),fu(TB),fu(TB+300),END],null);
     function Tm0(ms,f){setTimeout(()=>{if(F.isConnected)try{f()}catch(e){}},ms)}
-    /* 4) el tiempo regresa de golpe: aro lima, destello y un jalón de color en el juego */
+    P.forEach(p=>{const{el,r,dx,dy,sF,U1,NF,d0,M0}=p;
+      /* en línea recta: u=0 es la ficha y u=1 el marcador (se queda en U1, antes de meterse) */
+      const at=u=>`translate(${(dx*u).toFixed(1)}px,${(dy*u).toFixed(1)}px) scale(${(1-(1-sF)*(u/U1)).toFixed(3)})`;
+      /* la ficha del tablero: brilla en verde mientras proyecta; cuando se despega se queda apagadita (su lugar vacío) y al
+         regresar el tiempo vuelve a la normalidad */
+      const GL='sepia(1) saturate(4) hue-rotate(72deg) brightness(1.3) drop-shadow(0 0 10px #3dff8a)',DIM='grayscale(1) brightness(.45)';
+      const tot=Math.max(900,TB-d0+260),f2=x=>Math.max(0,Math.min(1,(x-d0)/tot));
+      kA(el,[{filter:'none',opacity:1},{filter:GL,opacity:1,offset:f2(d0+90)},{filter:GL,opacity:1,offset:f2(M0)},{filter:DIM,opacity:.55,offset:f2(M0+120)},{filter:DIM,opacity:.55,offset:f2(TB)},{filter:'none',opacity:1}],{duration:tot,delay:d0,easing:'linear',fill:'none'});
+      const base=twin(el,r);base.remove();
+      /* 2) LA PROYECCIÓN: los fotogramas salen uno tras otro, muy rápido, de la ficha al marcador; esperan parpadeando; cuando
+         la ficha los alcanza se encienden en blanco y se quedan atrás como su eco, que se apaga despacito */
+      const ease=s=>s<.5?2*s*s:1-2*(1-s)*(1-s),sOf=u=>{let lo=0,hi=1;for(let k=0;k<18;k++){const m=(lo+hi)/2;if(ease(m)*U1<u)lo=m;else hi=m}return (lo+hi)/2};
+      for(let k=1;k<=NF;k++){const u=U1*k/NF,tA=d0+k*FI,tR=M0+TR*sOf(u),e=twin(el,r,base),cu=(k-1)/Math.max(1,NF-1);e.style.transform=at(u);wire(e,cu);e.style.opacity='0';e.style.background=ECa(cu,.04);e.style.boxShadow=`0 0 0 2px ${EC(cu)},0 0 12px ${ECa(cu,.7)}`;
+        const L=tR+520-tA,o=x=>Math.max(0,Math.min(1,(x-tA)/L));
+        kA(e,[{opacity:0,transform:at(u)+' scale(1.12)',filter:'brightness(1)'},{opacity:.95,transform:at(u),filter:'brightness(1.6)',offset:o(tA+40)},{opacity:.5,filter:'brightness(1)',offset:o(tA+140)},
+          {opacity:.62,offset:o(tA+140+(tR-tA-140)*.33)},{opacity:.46,offset:o(tA+140+(tR-tA-140)*.66)},{opacity:.6,filter:'brightness(1)',offset:o(tR-20)},
+          {opacity:1,filter:'brightness(2.4)',offset:o(tR+30)},{opacity:.45,filter:'brightness(1.1)',offset:o(tR+180)},{opacity:0,transform:at(u),filter:'brightness(1)'}],{duration:L,delay:tA,easing:'linear',fill:'both'})}
+      /* 3) EL RECORRIDO: la ficha (una copia en verde) se despega y sigue sus fotogramas por la misma línea */
+      const g=twin(el,r,base);g.style.filter=GL;g.style.opacity='0';
+      const K=[];for(let k=0;k<=20;k++){const s=k/20;K.push({transform:at(U1*ease(s)),opacity:k?1:0,offset:+(s*.86).toFixed(4)})}
+      K.push({transform:at(U1)+' scale(1.1)',opacity:1,offset:.9},{transform:at(Math.min(1,U1+.06))+' scale(.4)',opacity:0});
+      kA(g,K,{duration:Math.round(TR/.86),delay:M0,easing:'linear',fill:'both'});
+      /* un destellito en la ficha cuando se despega */
+      Tm0(M0,()=>ring(F,p.cx,p.cy,EC(.1),0,420,Math.max(r.width,r.height)*1.4));
+      /* 4) al llegar: destello y aro en el marcador */
+      Tm0(p.A,()=>{kA(sc,[{transform:'scale(1)',filter:'none'},{transform:'scale(1.22)',filter:'drop-shadow(0 0 16px #3dff8a) brightness(1.4)',offset:.3},{transform:'scale(1)',filter:'none'}],{duration:520,fill:'none'});
+        ring(F,sx,sy,EC(.8),0,520,Math.max(S.width,S.height)*3.2)})});
+    /* 5) el tiempo regresa de golpe: aro lima, destello y un jalón de color en el juego */
     Tm0(TB,()=>{ring(F,bc[0],bc[1],'#a8ff3e',0,600);const fl=kP(F,'width:100%;height:100%;background:rgba(214,255,226,.35)');kA(fl,[{opacity:0},{opacity:1,offset:.15},{opacity:0}],{duration:420});
       GM().forEach(g=>kA(g,[{transform:'translateX(0)'},{transform:'translateX(-8px)',offset:.2},{transform:'translateX(6px)',offset:.45},{transform:'translateX(-2px)',offset:.7},{transform:'translateX(0)'}],{duration:320,fill:'none'}))});
     /* los puntos: salen cuando el tiempo regresó, con su estela de ecos de colores */
@@ -7667,12 +7683,12 @@ const VIT=(()=>{
       steps:[
         {k:'ce',id:'ce_papu',d:'Todo va en cámara lenta: tu fila llega corriendo y deja sus ecos',slow:.5},
         {k:'au',id:'au_papu',d:'Un aro de neón que de repente da un tirón y deja ecos de colores'},
-        {k:'wr',id:'glitch',d:'La palabra hace su recorrido y sus ecos lo repiten detrás',words:['Tortuga','Mi abuelita'],slow:.45},
+        {k:'wr',id:'glitch',d:'Cada letra llega de izquierda a derecha en cámara lenta y va dejando sus fotogramas',words:['Tortuga','Mi abuelita'],slow:.45},
         {k:'ti',id:'ti_papu',d:'Tu título en letras de neón verde que parpadean'},
         {k:'bu',id:'bu_papu',d:'Tus mensajes en una pantalla verde que se descompone',msg:['¡Ese robo estuvo épico!','Ya ni nos vieron venir']},
         {k:'fo',id:'fo_papu',d:'Tu animalito en una ciudad de noche bajo la lluvia'},
         {k:'hz',id:'papu',d:'En la carrera deja 8 ecos de colores, como en cámara lenta'},
-        {k:'pw',id:'papu_st',d:'Robo grande: las fichas robadas proyectan sus fotogramas hacia tu marcador',slow:.42}]},
+        {k:'pw',id:'papu_st',d:'Robo grande: primero se proyectan sus fotogramas hasta tu marcador y luego las fichas los siguen',slow:.42}]},
     capri:{n:'Caprini',e:'🔴',c:'#ff2a3a',c2:'#ff8a95',bg:'#14030a',bg2:'#3a0812',
       steps:[
         {k:'ce',id:'ce_capri',d:'Apagón: la sala se va a negro entre rayos rojos y apareces en la interferencia',slow:.5},

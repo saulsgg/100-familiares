@@ -65,20 +65,26 @@ function pdPlay(tv){if(!tv||!tv.isConnected)return;const m=tv.dataset.m,fx=tv.cl
   if(lite()){if(m==='st')tv.querySelectorAll('.pd-f[data-i="0"],.pd-f[data-i="1"]').forEach(f=>f.classList.add('pd-hot'));if(m==='mv')tv.querySelector('.pd-card').classList.add('pd-mvl');pdTint(tv,'#ff7a1a',.3,900);return}
   const at=(el,dx,dy)=>{const r=el.getBoundingClientRect();return[r.left-R.left+r.width*(dx==null?.5:dx),r.top-R.top+r.height*(dy==null?.5:dy)]};
   /* «Robo en cámara lenta» (set «Papupistan»): todo se pone verde, las fichas proyectan sus fotogramas al marcador y el tiempo regresa de golpe */
-  if(fx==='papu'){const F=[...tv.querySelectorAll('.pd-f[data-i="0"],.pd-f[data-i="1"]')],sc=tv.querySelector('.t0 b'),PC=['#21ffcf','#2dffa8','#3dff8a','#7dff4a','#c6ff4e'],GF='saturate(.4) sepia(.3) hue-rotate(65deg)',T=2500;
+  if(fx==='papu'){const F=[...tv.querySelectorAll('.pd-f[data-i="0"],.pd-f[data-i="1"]')],sc=tv.querySelector('.t0 b'),PC=['#21ffcf','#2dffa8','#3dff8a','#7dff4a','#c6ff4e'],GF='saturate(.4) sepia(.3) hue-rotate(65deg)',T=m==='st'?2000:2500;
     tv.animate([{filter:'none'},{filter:GF,offset:.06},{filter:GF,offset:.8},{filter:'none'}],{duration:T+300});pdTint(tv,'#0a3a1c',.5,T);
     pdBit(tv,'pd-psc',`left:0;top:0;height:${H}px`,[{transform:'translateX(0)',opacity:1},{transform:`translateX(${W}px)`,opacity:.7}],{duration:500});
     if(m==='st'&&sc){const[x1,y1]=at(sc);
-      /* v3 (como el de la tele): la ficha se queda, brilla en verde y PROYECTA sus fotogramas hacia el marcador: un frente de luz
-         sale de ella y va dejando copias de luz (cada vez más chicas) que se apagan solas */
-      const EZ=u=>u<.5?2*u*u:1-2*(1-u)*(1-u),EC=u=>`hsl(${Math.round(168-112*u)},100%,${Math.round(58+12*u)}%)`;
-      F.forEach((f,j)=>{const r=f.getBoundingClientRect(),x0=r.left-R.left,y0=r.top-R.top,w=r.width,h=r.height,dx=x1-(x0+w/2),dy=y1-(y0+h/2),d0=250+j*150,PD=750,FL=1000;
-        const P=v=>{const u=EZ(v);return `translate(${(dx*u*.92).toFixed(1)}px,${(dy*u*.92-Math.sin(u*Math.PI)*h*1.1).toFixed(1)}px) scale(${(1-.45*u).toFixed(2)})`},css=c=>`left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;border-color:${c};color:${c}`;
-        f.animate([{filter:'none'},{filter:'sepia(1) saturate(4) hue-rotate(72deg) brightness(1.3)',offset:.08},{filter:'sepia(1) saturate(4) hue-rotate(72deg) brightness(1.3)',offset:.85},{filter:'none'}],{duration:T-d0,delay:d0});
-        const N=11;for(let k=1;k<=N;k++){const u=k/(N+1),tA=d0+Math.round(PD/.9*.03+PD*u);
-          pdBit(tv,'pd-pg',css(EC(k/N)),[{transform:P(u)+' scale(1.08)',opacity:0},{transform:P(u),opacity:1,offset:.05},{transform:P(u),opacity:.6,offset:.25},{transform:P(u),opacity:.5,offset:.7},{transform:P(u),opacity:0}],{duration:FL,delay:tA,easing:'linear',fill:'both'})}
-        const K=[{transform:P(0),opacity:0}];for(let k=0;k<=12;k++)K.push({transform:P(k/12),opacity:1,offset:+(.03+.9*k/12).toFixed(3)});K.push({transform:P(1),opacity:0});
-        pdBit(tv,'pd-pg',css('#efffd8'),K,{duration:Math.round(PD/.9),delay:d0,easing:'linear',fill:'both'})})}
+      /* v4 (como el de la tele): primero cada ficha PROYECTA sus fotogramas en línea recta hasta el marcador (uno tras otro, muy
+         rápido) y luego una copia verde de la ficha los sigue por la misma línea: cada fotograma que alcanza se enciende y se
+         queda atrás como su eco; en el tablero la ficha se queda apagadita hasta que el tiempo regresa */
+      const EZ=u=>u<.5?2*u*u:1-2*(1-u)*(1-u),EC=u=>`hsl(${Math.round(168-112*u)},100%,${Math.round(58+12*u)}%)`,GL='sepia(1) saturate(4) hue-rotate(72deg) brightness(1.3)';
+      const sOf=u=>{let lo=0,hi=1;for(let k=0;k<16;k++){const q=(lo+hi)/2;if(EZ(q)<u)lo=q;else hi=q}return (lo+hi)/2};
+      F.forEach((f,j)=>{const r=f.getBoundingClientRect(),x0=r.left-R.left,y0=r.top-R.top,w=r.width,h=r.height,dx=(x1-(x0+w/2))*.9,dy=(y1-(y0+h/2))*.9,d0=250+j*170,NF=9,FI=28,M0=d0+NF*FI+220,TR=650;
+        const P=u=>`translate(${(dx*u).toFixed(1)}px,${(dy*u).toFixed(1)}px) scale(${(1-.55*u).toFixed(2)})`,css=c=>`left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;border-color:${c};color:${c}`;
+        const tot=T-d0+200,o=x=>Math.max(0,Math.min(1,(x-d0)/tot));
+        f.animate([{filter:'none',opacity:1},{filter:GL,opacity:1,offset:o(d0+80)},{filter:GL,opacity:1,offset:o(M0)},{filter:'grayscale(1) brightness(.45)',opacity:.55,offset:o(M0+100)},{filter:'grayscale(1) brightness(.45)',opacity:.55,offset:o(T)},{filter:'none',opacity:1}],{duration:tot,delay:d0});
+        for(let k=1;k<=NF;k++){const u=k/NF,tA=d0+k*FI,tR=M0+TR*sOf(u),L=tR+450-tA,q=x=>Math.max(0,Math.min(1,(x-tA)/L));
+          pdBit(tv,'pd-pg',css(EC((k-1)/(NF-1))),[{transform:P(u)+' scale(1.12)',opacity:0},{transform:P(u),opacity:.95,offset:q(tA+40)},{transform:P(u),opacity:.6,offset:q(tA+130)},{transform:P(u),opacity:.68,offset:q(tR-20)},
+            {transform:P(u),opacity:1,offset:q(tR+30)},{transform:P(u),opacity:.4,offset:q(tR+160)},{transform:P(u),opacity:0}],{duration:L,delay:tA,easing:'linear',fill:'both'})}
+        const g=f.cloneNode(true);g.classList.add('pd-b');g.style.cssText=`position:absolute;left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;margin:0;filter:${GL} drop-shadow(0 0 8px #3dff8a);pointer-events:none;opacity:0;z-index:2`;tv.appendChild(g);
+        const K=[];for(let k=0;k<=14;k++){const s2=k/14;K.push({transform:P(EZ(s2)),opacity:k?1:0,offset:+(s2*.86).toFixed(3)})}K.push({transform:P(1)+' scale(1.1)',opacity:1,offset:.9},{transform:P(1.05)+' scale(.4)',opacity:0});
+        const an=g.animate(K,{duration:Math.round(TR/.86),delay:M0,easing:'linear',fill:'both'});an.onfinish=()=>g.remove();
+        setTimeout(()=>{if(tv.isConnected)sc.animate([{transform:'scale(1)'},{transform:'scale(1.4)',color:'#3dff8a',offset:.3},{transform:'scale(1)'}],{duration:420})},M0+TR)})}
     setTimeout(()=>{if(!tv.isConnected)return;pdTint(tv,'#d6ffe2',.55,450);tv.animate([{transform:'none'},{transform:'translateX(-6px)',offset:.25},{transform:'translateX(4px)',offset:.5},{transform:'none'}],{duration:320});
       if(m==='st'&&sc){sc.textContent='177';sc.animate([{transform:'scale(1.6)',color:'#3dff8a'},{transform:'none'}],{duration:500})}},T);return}
   /* «Pulso EMP» (set «Caprini»): su tarjeta junta un campo rojo, suelta rayos a las orillas, revienta el pulso, la mini tele se apaga

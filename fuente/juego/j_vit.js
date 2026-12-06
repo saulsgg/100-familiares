@@ -15,12 +15,12 @@ const VIT=(()=>{
       steps:[
         {k:'ce',id:'ce_papu',d:'Todo va en cámara lenta: tu fila llega corriendo y deja sus ecos',slow:.5},
         {k:'au',id:'au_papu',d:'Un aro de neón que de repente da un tirón y deja ecos de colores'},
-        {k:'wr',id:'glitch',d:'La palabra hace su recorrido y sus ecos lo repiten detrás',words:['Tortuga','Mi abuelita'],slow:.45},
+        {k:'wr',id:'glitch',d:'Cada letra llega de izquierda a derecha en cámara lenta y va dejando sus fotogramas',words:['Tortuga','Mi abuelita'],slow:.45},
         {k:'ti',id:'ti_papu',d:'Tu título en letras de neón verde que parpadean'},
         {k:'bu',id:'bu_papu',d:'Tus mensajes en una pantalla verde que se descompone',msg:['¡Ese robo estuvo épico!','Ya ni nos vieron venir']},
         {k:'fo',id:'fo_papu',d:'Tu animalito en una ciudad de noche bajo la lluvia'},
         {k:'hz',id:'papu',d:'En la carrera deja 8 ecos de colores, como en cámara lenta'},
-        {k:'pw',id:'papu_st',d:'Robo grande: las fichas robadas proyectan sus fotogramas hacia tu marcador',slow:.42}]},
+        {k:'pw',id:'papu_st',d:'Robo grande: primero se proyectan sus fotogramas hasta tu marcador y luego las fichas los siguen',slow:.42}]},
     capri:{n:'Caprini',e:'🔴',c:'#ff2a3a',c2:'#ff8a95',bg:'#14030a',bg2:'#3a0812',
       steps:[
         {k:'ce',id:'ce_capri',d:'Apagón: la sala se va a negro entre rayos rojos y apareces en la interferencia',slow:.5},
