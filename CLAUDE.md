@@ -431,6 +431,12 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   - 📨 **Caprini, poderes nuevos** (`prop_capri.js` → `capri_p.mp4`, esperando que escoja; hoy solo tiene «Pulso EMP» de MVP):
     Robo grande A «Hackeo» / B «Imán» · Ganar sin que les roben A «Cortafuegos» / B «Bloqueo total» · Remontada A «Reinicio» /
     B «Sobrecarga» · Tablero perfecto A «Control total» / B «Escaneo». Lo que escoja se afina y pasa a `FXP.capri` (+ `PWR`).
+  - 📨 **Atemporal, mini rework** (`prop_atm.js` → `atm_p.mp4`, esperando que escoja A, B o «se queda la de ahora» por pieza):
+    Aura A «Engranes del tiempo» / B «Reloj de arena» · Letras A «Péndulo» / B «Rebobinado» · Título A «Grabado en oro» /
+    B «Reloj de arena» · Burbuja A «Segundero» / B «Instante congelado» · Fondo A «Taller del relojero» / B «Cielo de relojes» ·
+    Caballo A «Corcel de relojería» / B «Galope congelado» · Entrada A «Las manecillas» / B «Grieta en el tiempo». Al ponerlas en
+    el juego van con los ids de siempre (`AU.creador`, `WRIN.creador`, `.tit-atm`, `bu_creador`, `fo_creador`, `HSKIN.creador`,
+    `ENT.atm`).
 - 📨 **Después de Papupistan y Caprini (lo pidió el dueño, dic 2026)**: (1) **regalar cualquier set** (también de edición limitada; lista
   automática de sets) con **mensaje** del creador; al abrir el juego, animación de **caja de regalo** con el mensaje y las piezas que
   salen, y botones «🎬 Ver el set» y «Ponérmelo todo»; (2) **vitrina del set** (showcase): escenario aparte sin tablero donde cada pieza

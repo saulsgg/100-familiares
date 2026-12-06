@@ -7763,7 +7763,9 @@ const VIT=(()=>{
     if(me===RUNID&&!o.keep)close()}
   /* para las propuestas: otros sets se agregan aquí (SETS[id] = {...}) */
   const api={play,close,SETS,TS,SC,cap:s=>V&&cap(s),scene:(h,c)=>V&&scene(h,c),wait,zoom,unzoom,slowOn,slowOff,build:id=>build(SETS[id]),get V(){return V},
-    boardHTML,boardEls,roll,mvpHTML,sala,row,avOf,PL,PALS,LITE,E,eq,titOf};
+    boardHTML,boardEls,roll,mvpHTML,sala,row,avOf,PL,PALS,LITE,E,eq,titOf,
+    /* para las propuestas: un fondo de muestra (formato de FOND, id «fo_» + letras) en el animalito */
+    fond:(id,F)=>{FOND[id]=F;return avComp(avJoin(PL.av,'','',id))}};
   try{const q=new URLSearchParams(location.search).get('vit');if(q&&SETS[q]&&!/[?&]vitjs=/.test(location.search))addEventListener('load',()=>setTimeout(()=>{window.__vitDone=0;play(q,{keep:1}).then(()=>{window.__vitDone=1})},600))}catch(e){}
   return api})();
 window.__j.vit=VIT;
