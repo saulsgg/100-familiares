@@ -1,6 +1,6 @@
 """v91: set «Papupistan» (el poder de cámara lenta, verde). Revisa:
-- la cadena de 7 misiones en «Hoy» (una nueva cada 3 días, cada una da su pieza), la compra del 27 al 31 de diciembre (solo las
-  piezas 1 a 5; el aura y el poder solo con misiones) y que fuera de diciembre ya no sale;
+- que es REGALO (dic 2026): ya no hay misiones ni compra; el creador lo regala por nombre (le llega como «setpapu» con los
+  regalos) y el celular recibe todas las piezas, con el poder puesto solo; y lo mismo con «Caprini»;
 - que cada pieza diga de dónde sale, el vestidor (aura, título, letras, burbuja, fondo, caballo, entrada y poder);
 - en la tele: la entrada «Modo Papupistan» en la sala, el caballo con sus ecos en la carrera, las letras al contestar y el
   robo grande «Robo en cámara lenta» (sus capas, los ecos y que regrese todo a la normalidad).
@@ -28,44 +28,27 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(**CHROME,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
         errs=[]
-        # ================= 1) el celular: la cadena de misiones y la compra =================
+        # ================= 1) el celular: el set es un regalo del creador =================
         c=await b.new_context(viewport={'width':390,'height':844},has_touch=True)
-        await c.add_init_script("if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('ev-date','2026-12-06');localStorage.setItem('bt-prof',JSON.stringify({wel:1,coin:0,nm:'Caro',comp:{r1:1},c:{games:10,hits:40,bz:9,ones:5,wins:4,steals:2},ach:{},own:{},eq:{}}));localStorage.setItem('news-seen',JSON.stringify('botones-v99'));sessionStorage.setItem('spl','1')}")
+        await c.add_init_script("if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('ev-date','2026-12-06');localStorage.setItem('bt-prof',JSON.stringify({wel:1,coin:0,nm:'Caro',comp:{r1:1},c:{games:10,hits:40,bz:9,ones:5,wins:4,steals:2},ach:{},own:{},eq:{}}));localStorage.setItem('news-seen',JSON.stringify('botones-v99'))}")
         q=await c.new_page();q.on('pageerror',lambda e:errs.append('Caro '+str(e)))
         await q.goto('http://127.0.0.1:8790/index.html');await until(q,'window.__dia&&window.__bt',10000);await q.wait_for_timeout(1200)
-        st=lambda:q.evaluate("(()=>{const x=__dia.chCur(SETCH.papu);return x?{i:x.i,open:x.open,p:x.p,n:x.n}:null})()")
-        x=await st();ok(x and x['i']==0 and x['open'] and x['p']==0,'el 6 de diciembre se abre la misión 1 de 7 y cuenta desde cero (no lo de antes): %s'%x)
-        await q.evaluate("__bt.PF.c.games+=2;__dia.chCheck()");x=await st();ok(x['i']==0 and x['p']==2,'lleva 2 de 3 partidas: %s'%x)
-        r=await q.evaluate("(()=>{const c0=__bt.PF.coin;__bt.PF.c.games+=1;const g=__dia.chCheck();return[g,__bt.PF.coin-c0,!!__bt.PF.own['bu:bu_papu']]})()")
-        ok(r==[1,80,True],'al cumplirla: +80 🪙 y la burbuja «Pantalla rota» %s'%r)
-        x=await st();ok(x['i']==1 and not x['open'],'la misión 2 todavía no se abre (le toca el 9 de diciembre): %s'%x)
-        await q.evaluate("__bt.PF.c.hits+=20;__dia.chCheck()");ok(not await q.evaluate("!!__bt.PF.own['ti:ti_papu']"),'lo que atines antes de que se abra no cuenta')
-        await q.evaluate("localStorage.setItem('ev-date','2026-12-09');__dia.chRoll()");x=await st();ok(x['i']==1 and x['open'] and x['p']==0,'el 9 se abre la 2 (desde cero): %s'%x)
-        await q.evaluate("__bt.PF.c.hits+=15;__dia.chCheck()");ok(await q.evaluate("!!__bt.PF.own['ti:ti_papu']"),'15 atinadas: el título «Edgerunner»')
-        # en «Hoy»: la tarjeta con las 7
-        await q.evaluate("__dia.open()");await q.wait_for_timeout(500)
-        d=await q.evaluate("(()=>{const s=document.querySelector('#dia .dia-ch');return s?{n:s.querySelectorAll('.dia-chl li').length,buy:s.querySelectorAll('[data-chbuy]').length,t:s.querySelector('h3').textContent}:null})()")
-        ok(d and d['n']==7 and d['buy']==0 and '2 de 7' in d['t'],'en «Hoy» sale la tarjeta «Misiones Papupistan» con las 7 y sin compra todavía: %s'%d)
-        if FOTOS: await q.evaluate("document.querySelector('#dia .dia-ch').scrollIntoView({block:'center'})");await q.screenshot(path=os.path.join(OUT,'papu_hoy.png'))
-        # del 27 al 31: se compran las piezas 1 a 5 que falten (no el aura ni el poder)
-        await q.evaluate("localStorage.setItem('ev-date','2026-12-27');__bt.PF.coin=2000;__dia.draw&&__dia.draw()");await q.wait_for_timeout(300)
-        nb=await q.evaluate("document.querySelectorAll('#dia .dia-ch [data-chbuy]').length");ok(nb==3,'el 27 se pueden comprar las 3 que faltan de las primeras 5: %s'%nb)
-        c0=await q.evaluate('__bt.PF.coin')
-        await q.click('#dia .dia-ch [data-chbuy="papu:3"]');await q.wait_for_timeout(300)
-        r=await q.evaluate("[__bt.PF.coin,!!__bt.PF.own['hz:papu']]");r[0]=c0-r[0];ok(r==[1500,True],'comprar el «Corcel cromado» cuesta 1500 🪙: %s'%r)
-        r=await q.evaluate("(()=>{const c0=__bt.PF.coin=1000;__dia.chBuy('papu',4);__bt.PF.coin=9999;__dia.chBuy('papu',5);__dia.chBuy('papu',6);return[c0===1000&&__bt.PF.coin===9999?500:-1,!!__bt.PF.own['ce:ce_papu'],!!__bt.PF.own['au:au_papu'],!!__bt.PF.own['pw:papu_st']]})()")
-        ok(r==[500,False,False,False],'sin fichas no se compra, y el aura y el poder nunca se compran: %s'%r)
-        # la última misión da el poder y se pone solo
-        r=await q.evaluate("""(()=>{const PF=__bt.PF;for(let i=0;i<6;i++)PF.rw['ch:papu:'+i]=1;PF.mi.ch.papu.b=null;localStorage.setItem('ev-date','2026-12-24');__dia.chRoll();
-          const a=__dia.chCur(SETCH.papu);PF.c.wins+=6;__dia.chCheck();return[a.i,a.open,!!PF.own['pw:papu_st'],(PF.eq.pw||{}).st||'',__dia.chCur(SETCH.papu)]})()""")
-        ok(r[0]==6 and r[1] and r[2] and r[3]=='papu_st' and r[4] is None,'la 7 (el 24): el poder «Robo en cámara lenta», que se pone solo; ya no quedan: %s'%r)
-        await q.evaluate("localStorage.setItem('ev-date','2027-01-02');__dia.draw&&__dia.draw()");await q.wait_for_timeout(300)
-        ok(await q.evaluate("!document.querySelector('#dia .dia-ch')"),'en enero ya no sale')
+        ok(await q.evaluate("Object.keys(SETCH).length")==0,'ya no hay cadena de misiones')
+        await q.evaluate("__dia.open()");await q.wait_for_timeout(400)
+        ok(await q.evaluate("!document.querySelector('#dia .dia-ch')"),'en «Hoy» ya no sale la tarjeta de misiones de Papupistan')
+        r=await q.evaluate("setGItems('papu')")
+        ok(len(r)==8 and 'pw:papu_st' in r and 'wr:glitch' in r and 'au:au_papu' in r,'el set tiene sus 8 piezas (con el poder y las letras): %s'%r)
+        r=await q.evaluate("(()=>{const c0=__bt.PF.coin;__bt.regGive([{id:'g1',f:0,a:['setpapu'],t:1}]);return[__bt.PF.coin-c0,setGItems('papu').every(k=>__bt.PF.own[k]),(__bt.PF.eq.pw||{}).st||'',__bt.UNQ.some(u=>u.id==='regset')]})()")
+        ok(r==[0,True,'papu_st',True],'al llegar el regalo «setpapu»: todas las piezas, sin fichas, el poder puesto solo y el aviso de regalo: %s'%r)
+        r=await q.evaluate("(()=>{const n=Object.keys(__bt.PF.own).length;__bt.regGive([{id:'g1',f:0,a:['setpapu'],t:1}]);return Object.keys(__bt.PF.own).length-n})()")
+        ok(r==0,'el mismo regalo no se cobra dos veces')
+        r=await q.evaluate("(()=>{__bt.regGive([{id:'g2',f:0,a:['setcapri','setnada'],t:1}]);return[setGItems('capri').length,setGItems('capri').every(k=>__bt.PF.own[k]),(__bt.PF.eq.pw||{}).mv||'']})()")
+        ok(r[0]>=8 and r[1] and r[2]=='capri_mv','y «setcapri» da el set «Caprini» con su poder: %s'%r)
         # de dónde sale cada pieza
-        r=await q.evaluate("[cosOrigin('a','au_papu',{}),cosOrigin('t','ti_papu',{}),cosOrigin('h','papu',{}),setTxt('pw:papu_st'),cosOrigin('w','glitch',{})]")
-        ok('Misión 6 de 7' in r[0] and 'Papupistan' in r[0] and 'compra' not in r[0],'el aura dice de qué misión sale: '+r[0])
-        ok('Misión 2 de 7' in r[1] and '1500' in r[1],'el título dice su misión y que del 27 al 31 se compra: '+r[1])
-        ok('Misión 4 de 7' in r[2],'el caballo: '+r[2]);ok('Misión 7 de 7' in r[3],'el poder: '+r[3])
+        r=await q.evaluate("[cosOrigin('a','au_papu',{}),cosOrigin('t','ti_papu',{}),cosOrigin('h','papu',{}),setTxt('pw:papu_st'),cosOrigin('a','au_capri',{})]")
+        ok(all('Regalo especial' in x for x in r) and 'Papupistan' in r[0] and 'Caprini' in r[4] and not any('Misión' in x or '1500' in x for x in r),'cada pieza dice que es regalo especial (sin misiones ni compra): %s'%r)
+        # el panel del creador trae «Regalar set»
+        ok(await q.evaluate("!!document.querySelector('#csetf #csets option[value=papu]')&&!!document.querySelector('#csetf #csets option[value=capri]')"),'en el panel del creador está «Regalar set» con los dos sets')
         ok(await q.evaluate("titCls('ti_papu').includes('tit-papu')"),'el título trae su efecto (tit-papu)')
         ok(await q.evaluate("shopIt('wr','glitch').n")=='Letras Papupistan','las letras se llaman «Letras Papupistan»')
         await c.close()
@@ -112,7 +95,7 @@ async def main():
         for pg in P.values(): await until(pg,'__bt.P.phase==="go"',25000)
         await hit(A);await B.wait_for_timeout(200);await hit(B)
         await until(g,"!!document.querySelector('.hr .hr-pe')",8000)
-        ok(await g.evaluate("document.querySelectorAll('.hr .hr-pe').length")==4,'en la carrera el «Corcel cromado» deja 4 ecos verdes')
+        ok(await g.evaluate("document.querySelectorAll('.hr .hr-pe').length")==8,'en la carrera el «Corcel cromado» deja 8 ecos (cada uno en otro paso del galope)')
         ok(await g.evaluate("(()=>{const l=[...document.querySelectorAll('.hr-lane')].find(x=>x.querySelector('.hr-pe'));return !!l&&!l.classList.contains('au')})()"),'y sin la estela del aura (lleva sus ecos)')
         if FOTOS: await g.wait_for_timeout(500);await g.screenshot(path=os.path.join(OUT,'papu_carrera.png'))
         await until(g,'__j.R&&__j.R.phase==="play"&&__j.R.ctl===0',15000);await g.wait_for_timeout(1500);await g.evaluate(LIST)

@@ -109,6 +109,13 @@ function pwClean(e){const o={};if(e&&typeof e==='object')PWM.forEach(m=>{const v
 /* al recibir un poder: si su casilla está vacía, se pone solo */
 function pwGot(p,key){if(typeof key!=='string'||key.slice(0,3)!=='pw:')return;const x=PWRM[key.slice(3)];if(!x)return;p.eq=p.eq&&typeof p.eq==='object'?p.eq:{};
   p.eq.pw=p.eq.pw&&typeof p.eq.pw==='object'?p.eq.pw:{};if(!p.eq.pw[x.m])p.eq.pw[x.m]=x.id}
+/* SETS DE REGALO (dic 2026, lo pidió el dueño: son regalo para 2 personas, sin misiones ni compra): el creador los regala por
+   nombre desde su panel (le llega como «logro» set<id> por /cuenta/darlogros y regalos() en app.js le da todas las piezas).
+   Piezas = lo de SHOP con set:<id> + sus poderes (PWR con fx:<id>) + lo de x. */
+const SETG={papu:{n:'Papupistan',e:'🟢',x:['wr:glitch']},capri:{n:'Caprini',e:'🔴',x:[]}};
+function setGItems(k){const S=SETG[k];if(!S)return[];return SHOP.filter(z=>z.set===k).map(z=>z.k+':'+z.id).concat(PWR.filter(z=>z.fx===k).map(z=>'pw:'+z.id),S.x)}
+function setGOf(key){for(const k in SETG)if(setGItems(k).includes(key))return k;return ''}
+function setGive(p,k){const got=[];p.own=p.own&&typeof p.own==='object'?p.own:{};setGItems(k).forEach(key=>{if(p.own[key])return;p.own[key]=1;got.push(key);try{pwGot(p,key)}catch(e){}});return got}
 /* premios de temporada: un set por mes (tema kaiju: noviembre 2026 a enero 2027). Cada mes le toca el set que esté
    en TPSETS con esa fecha o la anterior más cercana (antes del primero, el primero). 1, 2 y 3 = lo que se lleva cada lugar.
    «fx» = su paquete de efectos (FXP en j_fxp.js); sus poderes («pw:…») van en la lista del lugar que los gana.
@@ -237,26 +244,40 @@ FOND.fo_caprig=FOND.fo_capri.concat(['g']);
    se apaga en estática roja, salta de lugar con doble imagen roja y blanca, lo cortan en franjas que se corren y regresa.
    Todo en el espacio de 200×200 del animalito; ids fg- + letras (avComp les pone número). */
 function avGlitch(art){const D='dur="3.7s" repeatCount="indefinite"',D2='dur="2.9s" repeatCount="indefinite"';
-  const T=(v,k,d)=>`<animateTransform attributeName="transform" type="translate" calcMode="discrete" values="${v}" keyTimes="${k}" ${d||D}/>`,O=(v,k,d)=>`<animate attributeName="opacity" calcMode="discrete" values="${v}" keyTimes="${k}" ${d||D}/>`;
-  const defs='<defs><filter id="fg-caprir" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .16  0 0 0 0 .23  0 0 0 1 0"/></filter>'+
+  /* v2 (dic 2026): en el rayo grande el animalito SE TELETRANSPORTA. 1) se carga (destellos rojos a su alrededor); 2) le cae el
+     rayo y se deshace en 6 franjas que salen volando de lado; 3) unos instantes no está: solo estática y su silueta roja
+     brincando de un lado a otro; 4) cae un segundo rayo y las franjas regresan del otro lado y lo arman otra vez, con doble
+     imagen roja y blanca. En el rayo chico solo da un saltito con doble imagen. Va al compás de los relámpagos del fondo. */
+  const T=(v,k,d,c)=>`<animateTransform attributeName="transform" type="translate"${c?'':' calcMode="discrete"'} values="${v}" keyTimes="${k}" ${d||D}/>`,
+    O=(v,k,d,c)=>`<animate attributeName="opacity"${c?'':' calcMode="discrete"'} values="${v}" keyTimes="${k}" ${d||D}/>`;
+  const L='abcdef',DX=[-62,48,-30,70,-54,36];
+  let defs='<defs><filter id="fg-caprir" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .16  0 0 0 0 .23  0 0 0 1 0"/></filter>'+
     '<filter id="fg-capriw" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .93  0 0 0 .85 0"/></filter>'+
-    '<clipPath id="fg-capria"><rect x="-20" width="240" height="26"><animate attributeName="y" calcMode="discrete" values="40;40;118;62;150;40" keyTimes="0;.42;.44;.46;.475;.5" '+D+'/></rect></clipPath>'+
-    '<clipPath id="fg-caprib"><rect x="-20" width="240" height="14"><animate attributeName="y" calcMode="discrete" values="90;90;30;160;96" keyTimes="0;.425;.445;.465;.49" '+D+'/></rect></clipPath>'+
-    '<pattern id="fg-capris" width="200" height="6" patternUnits="userSpaceOnUse"><rect width="200" height="2.4" fill="#ff2a3a" opacity=".55"/></pattern></defs>';
-  /* el animalito: brinca de lugar y se apaga un instante en el rayo grande; en el rayo chico da un saltito */
-  let s=defs+`<g>${T('0 0;0 0;-14 0;16 3;-6 0;0 0','0;.42;.435;.45;.465;.49')}${O('1;1;0;1;.35;1;1','0;.42;.43;.445;.46;.475;1')}`+
-    `<g>${T('0 0;0 0;7 0;-4 0;0 0','0;.12;.13;.145;.16',D2)}${art}</g></g>`;
-  /* su doble imagen: roja corrida a la derecha y blanca a la izquierda (solo en el golpe) */
-  s+=`<g opacity="0" filter="url(#fg-caprir)" style="mix-blend-mode:screen">${O('0;0;.9;.45;.7;0','0;.42;.43;.445;.46;.5')}${T('0 0;0 0;10 0;-8 0;12 0;0 0','0;.42;.435;.45;.465;.5')}${art}</g>`;
-  s+=`<g opacity="0" filter="url(#fg-capriw)" style="mix-blend-mode:screen">${O('0;0;.45;0;.4;0','0;.425;.435;.45;.46;.48')}${T('0 0;0 0;-12 0;-6 0;0 0','0;.425;.44;.455;.48')}${art}</g>`;
+    '<pattern id="fg-capris" width="200" height="6" patternUnits="userSpaceOnUse"><rect width="200" height="2.4" fill="#ff2a3a" opacity=".55"/></pattern>';
+  for(let i=0;i<6;i++)defs+=`<clipPath id="fg-caprisl${L[i]}"><rect x="-120" y="${i*34-1}" width="440" height="36"/></clipPath>`;
+  defs+='</defs>';
+  /* 1) la carga: su silueta roja un poco más grande parpadea detrás */
+  let s=defs+`<g opacity="0" filter="url(#fg-caprir)" style="mix-blend-mode:screen">${O('0;0;.5;0;.7;0;.85;0','0;.395;.4;.405;.41;.414;.417;.42')}<g transform="translate(100 100) scale(1.13) translate(-100 -100)">${art}</g></g>`;
+  /* el animalito: se va cuando le cae el rayo y vuelve cuando las franjas lo arman; en el rayo chico da un saltito */
+  s+=`<g>${O('1;0;1','0;.42;.515')}${T('0 0;0 0;3 0;-2 0;0 0','0;.515;.52;.53;.54')}<g>${T('0 0;0 0;7 0;-4 0;0 0','0;.12;.13;.145;.16',D2)}${art}</g></g>`;
+  /* 2) y 4) las 6 franjas: salen volando de lado y regresan del lado contrario */
+  for(let i=0;i<6;i++){const d=DX[i];
+    s+=`<g clip-path="url(#fg-caprisl${L[i]})" opacity="0">${O('0;0;1;0;0;1;0;0','0;.4199;.42;.455;.485;.514;.515;1',0,1)}`+
+      `<g${i%2?' filter="url(#fg-caprir)"':''}>${T(`0 0;0 0;${d} 0;${d} 0;${-d*.8} 0;0 0;0 0`,'0;.42;.455;.485;.4851;.515;1',0,1)}${art}</g></g>`}
+  /* 3) mientras no está: su silueta roja (y una blanca) brincando de un lado a otro entre la estática */
+  s+=`<g opacity="0" filter="url(#fg-caprir)" style="mix-blend-mode:screen">${O('0;0;.6;0;.5;0;.55;0','0;.455;.46;.465;.47;.475;.48;.485')}${T('0 0;0 0;-34 4;-34 4;30 -3;30 -3;-10 0;0 0','0;.455;.46;.465;.47;.475;.48;.485')}${art}</g>`;
+  s+=`<g opacity="0" filter="url(#fg-capriw)" style="mix-blend-mode:screen">${O('0;0;.4;0;.35;0','0;.462;.466;.472;.478;.482')}${T('0 0;0 0;26 -2;-22 2;0 0','0;.462;.466;.478;.482')}${art}</g>`;
+  /* al armarse: doble imagen roja a la derecha y blanca a la izquierda que se le juntan */
+  s+=`<g opacity="0" filter="url(#fg-caprir)" style="mix-blend-mode:screen">${O('0;0;.85;0;0','0;.514;.515;.545;1',0,1)}${T('0 0;0 0;12 0;0 0;0 0','0;.514;.515;.545;1',0,1)}${art}</g>`;
+  s+=`<g opacity="0" filter="url(#fg-capriw)" style="mix-blend-mode:screen">${O('0;0;.5;0;0','0;.514;.515;.54;1',0,1)}${T('0 0;0 0;-10 0;0 0;0 0','0;.514;.515;.54;1',0,1)}${art}</g>`;
+  /* en el rayo chico: su doble roja */
   s+=`<g opacity="0" filter="url(#fg-caprir)" style="mix-blend-mode:screen">${O('0;0;.75;0','0;.12;.13;.16',D2)}<g transform="translate(-7 0)">${art}</g></g>`;
-  /* franjas cortadas que se corren de lado */
-  s+=`<g clip-path="url(#fg-capria)" opacity="0">${O('0;0;1;1;1;0','0;.42;.43;.45;.47;.5')}<g>${T('0 0;0 0;22 0;-18 0;9 0;0 0','0;.42;.435;.45;.465;.5')}${art}</g></g>`;
-  s+=`<g clip-path="url(#fg-caprib)" opacity="0">${O('0;0;1;1;0','0;.425;.44;.46;.49')}<g filter="url(#fg-caprir)">${T('0 0;0 0;-20 0;14 0;0 0','0;.425;.44;.46;.49')}${art}</g></g>`;
-  /* estática roja encima mientras se teletransporta y el rayo que le cae */
-  s+=`<rect x="0" y="0" width="200" height="200" fill="url(#fg-capris)" opacity="0">${O('0;0;.7;.35;.55;0','0;.42;.43;.445;.46;.49')}${T('0 0;0 0;0 3;0 -2;0 1;0 0','0;.42;.43;.445;.46;.49')}</rect>`;
-  const bolt='M150 0L132 30L146 36L120 70L134 76L104 110';
-  s+=`<g opacity="0" fill="none" stroke-linecap="round" stroke-linejoin="round">${O('0;0;1;.2;.9;0','0;.415;.42;.43;.44;.47')}<path d="${bolt}" stroke="#ff2a3a" stroke-width="16" opacity=".45"/><path d="${bolt}" stroke="#ff6a78" stroke-width="7"/><path d="${bolt}" stroke="#fff0f2" stroke-width="2.6"/></g>`;
+  /* estática roja encima mientras se teletransporta */
+  s+=`<rect x="0" y="0" width="200" height="200" fill="url(#fg-capris)" opacity="0">${O('0;0;.7;.4;.6;.35;.55;0','0;.42;.43;.45;.47;.49;.505;.52')}${T('0 0;0 0;0 3;0 -2;0 1;0 0','0;.42;.43;.45;.47;.52')}</rect>`;
+  /* los dos rayos: el que se lo lleva (de la derecha) y el que lo regresa (de la izquierda) */
+  const bolt=(d,o,k)=>`<g opacity="0" fill="none" stroke-linecap="round" stroke-linejoin="round">${O(o,k)}<path d="${d}" stroke="#ff2a3a" stroke-width="16" opacity=".45"/><path d="${d}" stroke="#ff6a78" stroke-width="7"/><path d="${d}" stroke="#fff0f2" stroke-width="2.6"/></g>`;
+  s+=bolt('M150 0L132 30L146 36L120 70L134 76L104 110','0;0;1;.2;.9;0','0;.415;.42;.43;.44;.47');
+  s+=bolt('M44 0L62 32L48 38L78 72L62 78L98 114','0;0;1;.3;.9;0','0;.495;.5;.507;.512;.53');
   return s}
 FOND.fo_creador[2]=(function(){const f=n=>+(+n).toFixed(2);let s='<g stroke="#43d6ef" stroke-width=".5" opacity=".2">';for(let i=0;i<16;i++){const a=i*22.5*Math.PI/180;s+=`<path d="M${f(60+Math.cos(a)*9)} ${f(55+Math.sin(a)*9)}L${f(60+Math.cos(a)*72)} ${f(55+Math.sin(a)*72)}"/>`}s+='</g>';
   const sp='calcMode="spline" keyTimes="0;1" keySplines=".7 0 .95 .7"';

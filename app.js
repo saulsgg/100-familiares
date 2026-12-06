@@ -1419,14 +1419,23 @@ async function avisos(){if(esApp())return;if(LOCAL&&!LS.get('aviso-prueba',false
   if(isIOS&&Date.now()-(LS.get('aviso-ios',0)||0)>3*864e5)aviso('ios','📲 <b>En iPhone, Safari borra los datos de las páginas que no abres en unos días.</b> Agrega el juego a tu pantalla de inicio para no perder tus cosas.')}
 later(2500,avisos);
 /* ===================== REGALOS DE FICHAS DEL CREADOR: se cobran al abrir el juego y cada rato ===================== */
-async function regalos(){if(!CFAPI)return;const r=await accPost('regalos',{lg:1});if(!r||!Array.isArray(r.g)||!r.g.length)return;
-  PF.reg=PF.reg&&typeof PF.reg==='object'?PF.reg:{};let n=0;const lg=[];
-  r.g.forEach(x=>{if(!x||typeof x.id!=='string'||PF.reg[x.id])return;PF.reg[x.id]=1;if(x.f>0)n+=Math.min(5000,Math.floor(x.f));
-    /* logros que te da el creador (por ejemplo, los de un perfil que se perdió): sin fichas, como si ya los tuvieras */
-    (Array.isArray(x.a)?x.a:[]).forEach(id=>{if(LGM[id]&&!PF.ach[id]){PF.ach[id]=Date.now();PF.achr=PF.achr||{};PF.achr[id]=lgR(id);lg.push(id)}})});
+async function regalos(){if(!CFAPI)return;const r=await accPost('regalos',{lg:1});if(!r||!Array.isArray(r.g)||!r.g.length)return;regGive(r.g)}
+function regGive(G){PF.reg=PF.reg&&typeof PF.reg==='object'?PF.reg:{};let n=0;const lg=[],sets=[];
+  G.forEach(x=>{if(!x||typeof x.id!=='string'||PF.reg[x.id])return;PF.reg[x.id]=1;if(x.f>0)n+=Math.min(5000,Math.floor(x.f));
+    /* logros que te da el creador (por ejemplo, los de un perfil que se perdió): sin fichas, como si ya los tuvieras;
+       y los sets de regalo (dic 2026): llegan como «set<id>» y dan todas sus piezas (SETG en tienda.js) */
+    (Array.isArray(x.a)?x.a:[]).forEach(id=>{const m=/^set([a-z]+)$/.exec(id);if(m&&typeof SETG!=='undefined'&&SETG[m[1]]){const got=setGive(PF,m[1]);if(got.length)sets.push([m[1],got.length]);return}
+      if(LGM[id]&&!PF.ach[id]){PF.ach[id]=Date.now();PF.achr=PF.achr||{};PF.achr[id]=lgR(id);lg.push(id)}})});
+  sets.forEach(([k,c])=>{PF.eq=eqClean(PF.eq);pfSave();UNQ.push({id:'regset',r:5,ic:SETG[k].e,lab:'¡Regalo especial!',n:`Set «${SETG[k].n}»`,d:`El creador te regaló el set completo (${c} piezas).`,x:'Ya es tuyo: póntelo en tu vestidor'});unlNext();try{meSend()}catch(e){}if(!$('#prof').hidden)profDraw()});
   if(lg.length){pfSave();UNQ.push({id:'reglg',r:Math.max(...lg.map(lgR)),ic:'🏅',lab:'¡Regalo!',n:lg.length===1?'Un logro del creador':`${lg.length} logros del creador`,d:lg.map(id=>'«'+LGM[id].n+'»').join(', '),x:'Ya son tuyos, con todo lo que dan'});unlNext();if(!$('#prof').hidden)profDraw()}
   if(n>0){coinAdd(n);UNQ.push({id:'reg',r:4,ic:'🎁',lab:'¡Regalo!',n:'Regalo del creador',d:'El creador del juego te mandó fichas.',x:`+${n} 🪙`});unlNext()}else pfSave()}
 later(7000,regalos);setInterval(regalos,5*60000);
+$('#csetf').addEventListener('submit',async e=>{e.preventDefault();const t=LS.get('cre-t',''),n=$('#csetn').value.trim(),k=$('#csets').value,b=$('#csetb'),S=typeof SETG!=='undefined'&&SETG[k];
+  if(!admKeyFmt(t)){toast('Primero pon tu código del creador arriba.');return}if(n.length<2||!S){toast('Escribe el nombre del jugador.');return}
+  if(b.dataset.sure!==n+'|'+k){b.dataset.sure=n+'|'+k;b.classList.add('sure');b.textContent=`¿Regalar «${S.n}» a ${n}? Toca otra vez`;return}
+  b.disabled=true;const r=await admPost('darlogros',{t,n,a:['set'+k]});b.disabled=false;b.dataset.sure='';b.classList.remove('sure');b.textContent='Regalar';
+  if(r.ok){toast(`🎁 Listo: el set «${S.n}» para ${r.n}. Le llega la próxima vez que abra el juego.`);$('#csetn').value=''}
+  else toast(r.e==='nadie'?'No hay nadie con ese nombre.':r.e==='auth'?'Tu código del creador ya no sirve: vuelve a ponerlo.':'No se pudo regalar. Revisa tu internet.')});
 $('#cregf').addEventListener('submit',async e=>{e.preventDefault();const t=LS.get('cre-t',''),n=$('#cregn').value.trim(),f=Math.floor(+$('#cregc').value||0),b=$('#cregb');
   if(!admKeyFmt(t)){toast('Primero pon tu código del creador arriba.');return}if(n.length<2||!(f>=1&&f<=5000)){toast('Escribe el nombre y de 1 a 5000 fichas.');return}
   if(b.dataset.sure!==n+'|'+f){b.dataset.sure=n+'|'+f;b.classList.add('sure');b.textContent=`¿Regalar ${f} 🪙 a ${n}? Toca otra vez`;return}
@@ -1501,5 +1510,5 @@ $('#scanb').addEventListener('click',()=>{ac();scanOpen()});$('#scanx').addEvent
 if(!$('#v-home').hidden)document.body.dataset.v='home';
 navSync();codeDraw();if(HTAB==='inicio')later(0,()=>{hiDraw();bulbsFit()});
 window.__resc={nubeAuto,creRes,esIncognito,regalos,get PSY(){return PSY}};
-window.__bt={H,P,WP,UPD,updCheck,AD,meSend,hello,PF,LS,pfSave,coinAdd,coinDraw,toast,accPost,own,colCheck,profOpen,shopOpen,profDraw,UNQ,unlNext,psend,myAvF,shopPrev,wrPrev,myAvSet,drawMe,RM,get VOWN(){return VOWN},get VCAT(){return VCAT}};
+window.__bt={H,P,WP,UPD,updCheck,AD,meSend,regGive,hello,PF,LS,pfSave,coinAdd,coinDraw,toast,accPost,own,colCheck,profOpen,shopOpen,profDraw,UNQ,unlNext,psend,myAvF,shopPrev,wrPrev,myAvSet,drawMe,RM,get VOWN(){return VOWN},get VCAT(){return VCAT}};
 }

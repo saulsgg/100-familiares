@@ -392,10 +392,34 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   versión chica), aura «Implante de neón» (`AU.papu`), poder `papu_st` «Robo en cámara lenta» (`FXP.papu.st`: el juego en verde,
   las fichas viajan lento al marcador dejando 5 ecos, el tiempo regresa de golpe; mini demo en `pdPlay` de `vest2.js`) y las
   letras `glitch` renombradas «Letras Papupistan» (`wrPapuIn` en `logros.js`: cada letra llega corriendo con 5 ecos de colores).
-  **Cómo se gana**: `SETCH` en `eventos.js` = cadena de 7 misiones (una nueva cada 3 días desde el 6 de dic.; cuentan desde que
+  (Ya no: ahora es regalo, ver «Sets de regalo» abajo.) **Cómo se ganaba**: `SETCH` en `eventos.js` = cadena de 7 misiones (una nueva cada 3 días desde el 6 de dic.; cuentan desde que
   se abren; lógica `ch…` en `diario.js`, tarjeta en «Hoy», guardado en `PF.mi.ch` y `PF.rw['ch:papu:i']`); del 27 al 31 de dic.
   las piezas 1 a 5 se compran a 1500 🪙; el aura y el poder solo con misiones. `setTxt()` dice de dónde sale cada pieza.
-  Sin sonidos todavía (se escogen como los de Lava). Prueba: `tpapu` (también `taura` cuenta 22 auras).
+  Sin sonidos todavía (se escogen como los de Lava). Prueba: `tpapu` (también `taura`, que ya cuenta 23 auras con la de Caprini; la versión quieta de las auras quita también `animateMotion`).
+  🔁 **Papupistan v2 (dic 2026, lo pidió el dueño: «más fotogramas, alineados, fluidos, como el Sandevistan»)**: los ecos ya no son
+  copias rellenas (se amontonaban como un bloque verde) sino **ecos de luz** (`wire()` en `FXP.papu`, `j_fxp.js`: solo contorno de
+  color, letras y dibujos teñidos, del aguamarina al amarillo con `EC(u)`). Robo: 12 ecos por ficha dibujan el camino al marcador
+  primero y la ficha verde los sigue (cada eco brilla y se apaga al alcanzarlo) soltando los suyos cada 85 ms. Entrada (`entMs` 3000):
+  12 ecos desde la izquierda hasta su lugar y la fila los sigue. Caballo: 8 ecos (`.hr-pe.p1-p8`, `hrPe` en `cmd.css`), uno cada 90 ms,
+  cada uno congelado en otro paso del galope y de otro color, recortados en la salida (`.hr-lane.hz-pp .hr-go`). Aura `AU.papu` más
+  delgada: cada 4.6 s el aro da un tirón de lado a lado y deja 7 ecos de colores (en chiquito se recorta al círculo, como todas). Título
+  `ti_papu` = **«Edgerunner»**. La versión chica (`CARD.papu`) y la mini demo del vestidor (`pdPlay`) hacen lo mismo. Video:
+  `papu_grabar.py`. 📨 Esperando su visto bueno.
+- 📨 **Set «Caprini»** (regalo, dic 2026; DEMO en **rojo**, sin personaje: una IA rebelde de campos electromagnéticos; ids `*_capri`,
+  `set:'capri'`): aura `AU.capri` «Campo magnético», letras `capri` (`wrCapIn`), título «IA Rebelde» (`.tit-capri`), burbuja
+  «Interferencia» (`.bu-capri`), fondo «Tormenta eléctrica» (`FOND.fo_capri`), caballo «Corcel magnético» (`HSKIN.capri`, rayos
+  `HCPZ`), entrada «Apagón» (`FXP.capri.ent`, `CARD.capri`) y poder `capri_mv` «Pulso EMP» (`FXP.capri.mv`, mini demo en `pdPlay`).
+  **Efecto especial del fondo** (solo Caprini por ahora; se prende o apaga en el vestidor, categoría Fondo, caja `#fgbox` de
+  `vest2.js`; se guarda en `PF.eq.fg`): con él, el animalito usa `fo_caprig` (`foFx()` en `logros.js`) y `avGlitch()` en `tienda.js`
+  lo teletransporta con los rayos (se carga, un rayo lo deshace en 6 franjas, unos instantes no está y otro rayo lo arma), al compás
+  de los relámpagos del fondo; en modo ligero no se glitchea. Videos: `capri_grabar.py`, `glitch_grabar.py`. Falta que el dueño escoja
+  más poderes de Caprini (Hackeo, Control total, Cortafuegos, Reinicio, Sobrecarga, Imán).
+- **Sets de regalo** (dic 2026, lo pidió el dueño: Papupistan y Caprini son regalo para 2 personas, sin requisitos): `SETG` en
+  `tienda.js` (`setGItems`/`setGOf`/`setGive`; piezas = SHOP con `set:<id>` + sus poderes de `PWR` + `x`). Ya no hay misiones
+  (`SETCH={}` en `eventos.js`; la maquinaria de `diario.js` se queda para otros sets) ni compra. El creador lo regala en su panel
+  («🎁 Regalar set», `#csetf`): va por `/cuenta/darlogros` como el «logro» `set<id>` (el servidor ya acepta cualquier id de letras
+  y números, no hubo que cambiarlo) y `regGive()` en `app.js` (lo que cobra `regalos()`) le da todas las piezas, pone el poder solo
+  y avisa «¡Regalo especial!». Cada pieza dice «🎁 Regalo especial · set «…»» (`setTxt`/`cosOrigin`). Prueba: `tpapu`.
 📨 **Esperando al dueño** (el logo ya quedó): el **logo nuevo de la app** (le pareció feo el de ahora; 1.ª muestra A «La burbuja»,
 B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html` y `logo/opciones.png`: **no le gustaron**;
 2.ª muestra con los animalitos: D «La familia del tablero», E «La placa del ajolote», F «El botón y sus fans» en

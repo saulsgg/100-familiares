@@ -28,6 +28,11 @@ async def main():
         await q.evaluate("""()=>{const d=document.createElement('div');d.id='gbig';d.style.cssText='position:fixed;inset:0;z-index:2147483600;background:#1a0b24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px';
           const id=avJoin(__bt.P.av,'','','fo_caprig');d.innerHTML='<div style="width:300px;height:300px">'+avSVG(id)+'</div><div style="display:flex;gap:26px;align-items:center"><div style="width:110px;height:110px">'+avSVG(id)+'</div><div style="width:56px;height:56px">'+avSVG(id)+'</div><div style="width:30px;height:30px">'+avSVG(id)+'</div></div>';document.body.appendChild(d)}""")
         await cq('Fondo «Tormenta eléctrica» con su efecto especial: el animalito se glitchea con los rayos');await q.wait_for_timeout(8200)
+        await cq('En cámara lenta: un rayo se lo lleva en pedazos y otro lo regresa')
+        await q.evaluate('''()=>{const S=[...document.querySelectorAll('#gbig svg')];S.forEach(v=>v.pauseAnimations());const a=.38*3.7,z=.57*3.7,t0=performance.now();
+          const f=()=>{if(!document.getElementById('gbig'))return;const t=a+((performance.now()-t0)/1000*.18)%(z-a);S.forEach(v=>v.setCurrentTime(t));requestAnimationFrame(f)};f()}''')
+        await q.wait_for_timeout(8400)
+        await q.evaluate("()=>{const d=document.getElementById('gbig'),h=d.innerHTML;d.innerHTML=h}");await cq('A velocidad normal otra vez');await q.wait_for_timeout(4200)
         await q.evaluate("document.getElementById('gbig').remove()")
         # 2) en el vestidor: la opción
         await q.evaluate("__bt.profOpen()");await q.wait_for_timeout(400);await q.click('[data-ptab=v]');await q.wait_for_timeout(300)
