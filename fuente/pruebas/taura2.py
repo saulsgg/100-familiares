@@ -27,6 +27,8 @@ MED=r'''((sel)=>{const out=[];document.querySelectorAll(sel).forEach(el=>{const 
     const q=t.getBoundingClientRect();if(!q.width||getComputedStyle(t).visibility==='hidden'||getComputedStyle(t).opacity==='0')return;const nx=Math.max(q.left,Math.min(cx,q.right)),ny=Math.max(q.top,Math.min(cy,q.bottom));
     if(Math.hypot(nx-cx,ny-cy)<R-2)hits.push((t.id||t.className||t.tagName)+':'+t.textContent.trim().slice(0,14))});
   out.push({c:el.className.replace(/\s+/g,' ').slice(0,60),w:Math.round(r.width),k:+(2*R/r.width).toFixed(2),mk,hits})});return out})'''
+# los avisos que salen encima (ventanitas de logros y «modo ligero» de una máquina lenta) no dejan ver las capturas
+HIDE='.unl,.lite-note{display:none!important}'
 PROFS=[('Saul','cr',0,(390,844)),('Ana','lg_remontada',1,(360,740)),('Memo','lg_tigres',0,(1366,657)),('Lu','lg_luz',1,(412,915))]
 async def main():
     async with async_playwright() as p:
@@ -35,16 +37,16 @@ async def main():
         T={}
         for nm,vw,vh in [('tele',1920,1080),('compu',1366,657)]:
             c=await b.new_context(viewport={'width':vw,'height':vh});g=await c.new_page();g.on('pageerror',lambda e,nm=nm:errs.append(nm+' '+str(e)))
-            await c.add_init_script("localStorage.setItem('j-e2','1')");T[nm]=g
-        g=T['tele'];await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1');await until(g,'__j.NH.net&&__j.NH.net.up',10000);link=await g.text_content('#qrlink')
+            await c.add_init_script("localStorage.setItem('j-e2','1');localStorage.setItem('lite','off')");T[nm]=g
+        g=T['tele'];await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1');await until(g,'__j.NH.net&&__j.NH.net.up',10000);link=await g.text_content('#qrlink');await g.add_style_tag(content=HIDE)
         await g.click('.j-tabs [data-tab="aj"]');await g.click('.j-cfg[data-k="wheel"] [data-v="0"]');await g.click('.j-tabs [data-tab="eq"]')
         P={}
         for n,a,t,(vw,vh) in PROFS:
             prof={'wel':1,'coin':10,'cre':1,'nm':n,'c':{'games':3},'ach':{'remontada':1,'tigres':1,'luz':1},'eq':{'a':a,'t':'tp_creador' if a=='cr' else 'lg_'+a[3:]},'ms':{a:200},'msp':{a:3}}
             c=await b.new_context(viewport={'width':vw,'height':vh},has_touch=vw<800)
-            await c.add_init_script("if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('bt-prof',JSON.stringify(%s));localStorage.setItem('news-seen',JSON.stringify('botones-v99'));localStorage.setItem('bt-lite','off')}"%json.dumps(prof))
+            await c.add_init_script("if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('bt-prof',JSON.stringify(%s));localStorage.setItem('news-seen',JSON.stringify('botones-v99'));localStorage.setItem('lite','off')}"%json.dumps(prof))
             pg=await c.new_page();pg.on('pageerror',lambda e,n=n:errs.append(n+' '+str(e)))
-            await pg.goto('http://127.0.0.1:8790/index.html');await pg.wait_for_timeout(1200)
+            await pg.goto('http://127.0.0.1:8790/index.html');await pg.add_style_tag(content=HIDE);await pg.wait_for_timeout(1200)
             await pg.evaluate("document.querySelectorAll('.unl').forEach(x=>x.hidden=true)")
             # inicio, perfil y vestidor (antes de entrar a la sala)
             for where,js in [('inicio',''),('perfil',"__bt.profOpen()"),('vestidor',"document.querySelector('[data-ptab=v]').click()")]:
@@ -54,7 +56,7 @@ async def main():
                 ok(L and all(not x['hits'] for x in L),f'{n} ({vw}px) {where}: el aura no pisa ningún texto {[(x["c"][:24],x["k"],x["hits"]) for x in L]}')
                 if FOTOS: await pg.screenshot(path=os.path.join(OUT,f'au2_{n}_{where}.png'))
             await pg.evaluate("document.querySelector('#prof').hidden=true;__bt.show&&0")
-            await pg.goto('http://'+link);await pg.wait_for_timeout(600)
+            await pg.goto('http://'+link);await pg.add_style_tag(content=HIDE);await pg.wait_for_timeout(600)
             if await pg.is_visible('#pname'): await pg.fill('#pname',n)
             await pg.click('#joinf .big');await until(pg,'!document.querySelector("#pick").hidden',15000);await pg.click(f'#pteams [data-t="{t}"]');P[n]=pg
         await until(g,f'[...__j.NH.P.values()].filter(p=>p.team>=0).length==={len(P)}',8000);await g.wait_for_timeout(1500)
