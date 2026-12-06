@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Demo v91: letras «Papupistan» y set «Ciudad Neón»</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../../../fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:'Rubik';src:url(../../../fonts/rubik-700.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Rubik';src:url(../../../fonts/rubik-800.woff2) format('woff2');font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--disp:'Lilita One',Rubik,sans-serif;--cy:#19f0ff;--mg:#ff2bd6;--am:#ffe34a}
+body{background:#07040d;font-family:Rubik,sans-serif;color:#fff5f8;width:1640px;padding:20px 26px}
+h1{font:400 32px var(--disp)}h1 em{color:var(--cy);font-style:normal}
+.lead{color:#c8a8d6;font:700 14.5px Rubik;margin:2px 0 12px}
+.row{display:grid;gap:14px;margin-bottom:14px}
+.cell{background:#140b1f;border-radius:18px;padding:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);position:relative;overflow:hidden}
+.cell h3{font:400 20px var(--disp);margin-bottom:2px}.cell h3 small{font:700 12.5px Rubik;color:#9fe9f0;margin-left:6px}
+.cell p{font:700 12px/1.35 Rubik;color:#c8a8d6;margin-top:8px}.cell p b{color:#ffe34a}
+/* ================= LETRAS «PAPUPISTAN» ================= */
+.tile{display:flex;align-items:center;height:70px;border-radius:10px;background:linear-gradient(90deg,#ff2d8a,#c8007a);box-shadow:inset 0 0 0 2px #ffb3d6;margin-top:10px;overflow:visible}
+.flw{flex:1;display:flex;flex-wrap:wrap;gap:4px 14px;padding:0 12px}
+.w{display:inline-flex;gap:3px}
+.c{position:relative;display:grid;place-items:center;min-width:.82em;height:1.32em;border-radius:3px;background:linear-gradient(180deg,#8a0a58 50%,#74084a 50%);font:800 28px/1 Rubik;color:#fff}
+.ap{width:74px;height:100%;display:grid;place-items:center;border-radius:0 10px 10px 0;background:linear-gradient(180deg,#ffe27a,#ffc42e);color:#2a0f3a;font:400 32px var(--disp)}
+.c i{font-style:normal;position:relative;z-index:2}
+/* así se quedan: blanco con su fantasma corrido cian/magenta que respira */
+.papu .c i{color:#fff;text-shadow:-3px 0 rgba(25,240,255,.85),3px 0 rgba(255,43,214,.85),0 0 10px rgba(25,240,255,.45);animation:papuIdle 2.8s ease-in-out infinite}
+@keyframes papuIdle{0%,100%{text-shadow:-3px 0 rgba(25,240,255,.85),3px 0 rgba(255,43,214,.85),0 0 10px rgba(25,240,255,.45)}50%{text-shadow:-6px 0 rgba(25,240,255,.55),6px 0 rgba(255,43,214,.55),-12px 0 rgba(255,227,74,.25),0 0 14px rgba(255,43,214,.45)}}
+.ghost{position:absolute;left:0;top:0;width:100%;height:100%;display:grid;place-items:center;font:800 28px/1 Rubik;pointer-events:none;z-index:1;mix-blend-mode:screen}
+/* el corte de glitch: una tira de la palabra que se recorre */
+.slice{position:absolute;inset:0;pointer-events:none;z-index:3}
+.say{display:flex;align-items:center;gap:12px;margin-top:12px;background:#2a1238;border-radius:14px;padding:10px 14px}
+.say .av{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none}.say .av svg{width:100%;height:100%}
+.say b{display:block;font:800 15px Rubik}
+.say .flw{padding:0}.say .c{font-size:22px;background:linear-gradient(180deg,#3a1550 50%,#2a0f44 50%)}
+/* ================= AURA «IMPLANTE DE NEÓN» ================= */
+.stage{display:flex;align-items:center;justify-content:center;height:230px}
+.avw{position:relative;width:130px;height:130px}
+.avw>svg.a{position:absolute;inset:-30%;width:160%;height:160%;pointer-events:none}
+.avw>.ic{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #fff}.avw>.ic svg{width:100%;height:100%}
+/* ================= TÍTULO ================= */
+.tit{font:400 34px var(--disp);position:relative;display:inline-block;color:#e9fdff;text-shadow:0 0 6px rgba(25,240,255,.8),0 0 18px rgba(25,240,255,.4)}
+.tit::before,.tit::after{content:attr(data-t);position:absolute;left:0;top:0;pointer-events:none}
+.tit::before{color:var(--mg);mix-blend-mode:screen;animation:tg1 3.2s steps(1) infinite;clip-path:inset(0 0 100% 0)}
+.tit::after{color:var(--cy);mix-blend-mode:screen;animation:tg2 3.2s steps(1) infinite;clip-path:inset(0 0 100% 0)}
+@keyframes tg1{0%,78%{clip-path:inset(0 0 100% 0);transform:none}80%{clip-path:inset(18% 0 52% 0);transform:translateX(-7px)}83%{clip-path:inset(60% 0 12% 0);transform:translateX(5px)}86%,100%{clip-path:inset(0 0 100% 0);transform:none}}
+@keyframes tg2{0%,79%{clip-path:inset(0 0 100% 0);transform:none}81%{clip-path:inset(40% 0 35% 0);transform:translateX(8px)}84%{clip-path:inset(8% 0 75% 0);transform:translateX(-4px)}87%,100%{clip-path:inset(0 0 100% 0);transform:none}}
+.titw{position:relative;display:inline-block;padding:4px 10px}
+.titw::after{content:'';position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,var(--cy),transparent);box-shadow:0 0 8px var(--cy);animation:scan 2.4s linear infinite;opacity:.8}
+@keyframes scan{0%{top:0}100%{top:100%}}
+/* ================= BURBUJA «PANTALLA ROTA» ================= */
+.bub{position:relative;max-width:330px;padding:12px 16px;border-radius:16px 16px 16px 4px;background:repeating-linear-gradient(180deg,rgba(25,240,255,.07) 0 2px,transparent 2px 4px),#0d0a1c;box-shadow:inset 0 0 0 2px var(--cy),0 0 14px rgba(25,240,255,.45),inset 0 0 18px rgba(255,43,214,.25);font:700 16px Rubik;color:#e9fdff;animation:bfl 4s steps(1) infinite}
+.bub::after{content:'';position:absolute;right:10px;top:-6px;width:40px;height:4px;background:var(--mg);box-shadow:0 0 8px var(--mg);animation:bgl 4s steps(1) infinite}
+@keyframes bfl{0%,90%,94%,100%{opacity:1}92%{opacity:.55}}
+@keyframes bgl{0%,60%{transform:none;opacity:.9}62%{transform:translateX(-18px) scaleX(1.6)}64%{transform:translateX(6px) scaleX(.6);opacity:.4}66%,100%{transform:none;opacity:.9}}
+.bubw{display:flex;align-items:flex-end;gap:8px;margin-top:10px}.bubw .av{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none}.bubw .av svg{width:100%;height:100%}
+/* ================= FONDO ================= */
+.fondo{height:230px;border-radius:14px;overflow:hidden;position:relative}
+.fondo svg{width:100%;height:100%;display:block}
+/* ================= CABALLO ================= */
+.lane{position:relative;height:120px;border-radius:12px;background:linear-gradient(180deg,#120a22,#1d1033);overflow:hidden;margin-top:8px}
+.lane .hz{position:absolute;top:8px;width:150px;height:105px;animation:run 3.2s linear infinite;filter:drop-shadow(0 0 3px var(--cy)) drop-shadow(0 0 8px rgba(25,240,255,.5))}
+.lane .hz svg{width:100%;height:100%}
+.lane .tr{position:absolute;top:50px;height:22px;width:260px;border-radius:12px;background:linear-gradient(90deg,transparent,rgba(255,43,214,.15) 30%,rgba(255,43,214,.75) 80%,#fff);filter:blur(1px);animation:run2 3.2s linear infinite}
+.lane .tr.b{top:72px;height:10px;background:linear-gradient(90deg,transparent,rgba(25,240,255,.2) 30%,rgba(25,240,255,.9) 85%,#fff)}
+@keyframes run{0%{left:-170px}100%{left:110%}}
+@keyframes run2{0%{left:-400px}100%{left:calc(110% - 230px)}}
+.lane .grid{position:absolute;inset:auto 0 0 0;height:20px;background:repeating-linear-gradient(90deg,rgba(25,240,255,.35) 0 1px,transparent 1px 28px),linear-gradient(0deg,rgba(25,240,255,.25),transparent);animation:gridm .5s linear infinite}
+@keyframes gridm{to{background-position:-28px 0,0 0}}
+/* ================= ENTRADA (fila de la sala) ================= */
+.sala{background:#1f0f2d;border-radius:14px;padding:12px;margin-top:8px}
+.sala li{list-style:none;position:relative;display:flex;align-items:center;gap:10px;background:#2c1640;border-radius:12px;padding:8px 10px;margin-bottom:8px;isolation:isolate}
+.sala li .av{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none}.sala li .av svg{width:100%;height:100%}
+.sala li b{font:800 15px Rubik}.sala li small{display:block;font:700 11.5px Rubik;color:#5cf0b0}
+.ent{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3}
+/* ================= PODER «HACKEO» ================= */
+.board{position:relative;background:#14081f;border-radius:14px;padding:10px;margin-top:8px}
+.board .tile{height:54px;margin-top:6px}.board .c{font-size:21px}.board .ap{font-size:24px;width:58px}
+.score{display:flex;gap:10px;margin-bottom:4px}.score div{flex:1;border-radius:12px;padding:6px 12px;font:400 26px var(--disp);color:#1a0b24}
+.score .t0{background:linear-gradient(90deg,#1fd1c1,#16b3a6)}.score .t1{background:linear-gradient(90deg,#ffb627,#ff8f1f)}
+.code{position:absolute;font:800 12px/1 monospace;color:#5cffb0;text-shadow:0 0 6px #19f0a0;pointer-events:none;white-space:nowrap;z-index:5}
+.prop{background:#120b1d;border-radius:18px;padding:14px 18px;box-shadow:inset 0 0 0 1px rgba(25,240,255,.25)}
+.prop h2{font:400 24px var(--disp);color:#9fe9f0}
+.prop ol{margin:8px 0 0 22px;font:700 14px/1.45 Rubik;color:#e9d9f2}.prop ol b{color:#fff}.prop em{color:#ffe34a;font-style:normal}
+.prop p{font:700 13.5px/1.4 Rubik;color:#c8a8d6;margin-top:8px}
+</style>
+<script src="../../../avatars.js"></script>
+<script src="../../../logros.js"></script>
+<script src="../../../auras.js"></script>
+<script src="../../../tienda.js"></script>
+</head><body>
+<h1>Demo rápida · letras <em>«Papupistan»</em> y set <em>«Ciudad Neón»</em></h1>
+<div class="lead">Sin pulir (dibujos provisionales), solo para ver si se entendió la idea. Nada sale de ningún juego ni serie: nombres, letreros y diseños son propios.</div>
+
+<div class="row" style="grid-template-columns:1.25fr 1fr">
+  <div class="cell"><h3>Letras «Papupistan» <small>(antes «Glitch», tienda)</small></h3>
+    <div class="tile papu" id="t1"><div class="flw" id="f1"></div><div class="ap">35</div></div>
+    <div class="say papu"><div class="av" id="sav"></div><div><b>Saul</b><div class="flw" id="f2"></div></div></div>
+    <p>Cada letra entra rápido y <b>de golpe se alenta</b>, dejando atrás <b>3 fantasmas neón</b> (cian, magenta y amarillo) que la alcanzan; luego <b>cortes de glitch</b>: tiras de la palabra que se recorren un instante. Ya quietas, su fantasma cian/magenta respira y cada tanto vuelve un corte.</p></div>
+  <div class="prop" id="prop"><h2>Set «Ciudad Neón» — propuesta</h2>
+    <ol>
+      <li><b>Burbuja «Pantalla rota»</b></li>
+      <li><b>Título «Fantasma de Neón»</b> (con su efecto)</li>
+      <li><b>Fondo «Ciudad bajo la lluvia»</b></li>
+      <li><b>Caballo «Corcel cromado»</b> con estela de luz</li>
+      <li><b>Entrada «Salto de red»</b></li>
+      <li><b>Aura «Implante de neón»</b></li>
+      <li><b>Poder «Hackeo»</b> (robo grande)</li>
+    </ol>
+    <p><em>De dónde sale (lo que te recomiendo):</em> una <b>cadena de 7 «Misiones de Ciudad Neón»</b>, aparte de las normales: se abre una nueva cada 3 días hasta el 31 y cada una da su pieza, en ese orden (la última, el poder, es la más difícil). No depende de la suerte, premia jugar todo el mes y no se mezcla con el pase de Navidad.</p>
+    <p><em>Para que nadie se quede sin él:</em> del 27 al 31 de diciembre, en la tienda del evento se pueden comprar (caras) las piezas 1 a 5 que te falten; el aura y el poder solo con misiones.</p>
+    <p><em>Otras opciones:</em> meterlo en el pase (pero el pase de diciembre es navideño) o todo en la tienda del evento con fichas.</p></div>
+</div>
+
+<div class="row" style="grid-template-columns:1fr 1fr 1fr">
+  <div class="cell"><h3>Aura «Implante de neón»</h3><div class="stage"><div class="avw" id="aura"></div></div>
+    <p>Aro de circuito con datos que corren, mira de escáner que gira y se detiene, y un parpadeo de glitch.</p></div>
+  <div class="cell"><h3>Título «Fantasma de Neón»</h3><div class="stage" style="flex-direction:column;gap:20px"><span class="titw"><span class="tit" data-t="Fantasma de Neón">Fantasma de Neón</span></span>
+      <div class="bubw"><div class="av" id="bav"></div><div class="bub">¡Ya me la sé! Es «tamales» 😎</div></div></div>
+    <p>Título: luz cian con una línea que lo escanea y cortes magenta/cian. Burbuja «Pantalla rota»: rayitas de monitor, borde neón y un pedazo que falla.</p></div>
+  <div class="cell"><h3>Fondo «Ciudad bajo la lluvia»</h3><div class="fondo" id="fondo"></div><p>Edificios de noche con letreros propios que parpadean y lluvia.</p></div>
+</div>
+
+<div class="row" style="grid-template-columns:1fr 1fr 1.2fr">
+  <div class="cell"><h3>Caballo «Corcel cromado»</h3><div class="lane"><div class="grid"></div><div class="tr"></div><div class="tr b"></div><div class="hz" id="hz"></div></div>
+    <p>Cromado oscuro con crin cian; en la carrera deja dos estelas de luz y el piso de rejilla corre.</p></div>
+  <div class="cell"><h3>Entrada «Salto de red»</h3><ul class="sala"><li id="ent"><div class="av" id="eav"></div><div><b>Saul</b><small>directo por Wi-Fi · 2 ms</small></div></li><li><div class="av" id="eav2"></div><div><b>Ana</b><small>directo por Wi-Fi · 4 ms</small></div></li></ul>
+    <p>El borde de su fila se vuelve un circuito neón, la fila se rasga en tiras de glitch y una línea de escáner la «imprime» de arriba a abajo.</p></div>
+  <div class="cell"><h3>Poder «Hackeo» <small>(robo grande)</small></h3><div class="board" id="brd"><div class="score"><div class="t0" id="s0">120</div><div class="t1" id="s1">160</div></div>
+      <div class="tile" id="ht"><div class="flw" id="f3"></div><div class="ap">48</div></div></div>
+    <p>La ficha robada falla, sus letras se vuelven código verde y se van como paquetes de datos al marcador de quien robó.</p></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const cells=t=>t.toUpperCase().split(' ').map(w=>`<span class="w">${[...w].map(c=>`<span class="c"><i>${c}</i></span>`).join('')}</span>`).join('');
+const av=(id)=>avComp(id,'x');
+['#sav','#bav','#eav'].forEach(s=>$(s).innerHTML=av('jaguar'));$('#eav2').innerHTML=av('ajolote');
+/* ---------- Papupistan ---------- */
+const GC=['rgba(25,240,255,.9)','rgba(255,43,214,.9)','rgba(255,227,74,.8)'];
+function papuIn(box){const L=[...box.querySelectorAll('.c')];L.forEach((c,i)=>{const d=i*70,ch=c.querySelector('i');
+    ch.animate([{opacity:0,transform:'translateX(-60px) skewX(-25deg)'},{opacity:1,transform:'translateX(-10px) skewX(-8deg)',offset:.18},{transform:'translateX(-4px) skewX(-3deg)',offset:.7},{opacity:1,transform:'none'}],{duration:1100,delay:d,easing:'linear',fill:'backwards'});
+    GC.forEach((col,k)=>{const g=document.createElement('span');g.className='ghost';g.textContent=ch.textContent;g.style.color=col;g.style.textShadow='0 0 8px '+col;c.appendChild(g);
+      g.animate([{opacity:0,transform:'translateX(-70px)'},{opacity:.95,transform:`translateX(${-26-k*14}px)`,offset:.25},{opacity:.7,transform:`translateX(${-14-k*9}px)`,offset:.7},{opacity:0,transform:'none'}],{duration:1300+k*180,delay:d+40+k*60,easing:'linear',fill:'both'}).onfinish=()=>g.remove()})});
+  setTimeout(()=>cut(box,3),70*L.length+900)}
+function cut(box,n){for(let j=0;j<n;j++)setTimeout(()=>{const r=box.getBoundingClientRect(),s=document.createElement('div');s.className='slice';const a=Math.random()*70,b=a+8+Math.random()*18,dx=(Math.random()<.5?-1:1)*(6+Math.random()*10);
+    s.innerHTML=box.innerHTML;s.style.cssText=`clip-path:inset(${a}% 0 ${100-b}% 0);transform:translateX(${dx}px);filter:drop-shadow(${-dx/2}px 0 0 #19f0ff) drop-shadow(${dx/2}px 0 0 #ff2bd6)`;box.style.position='relative';box.appendChild(s);setTimeout(()=>s.remove(),90+Math.random()*60)},j*120)}
+function papuLoop(){const A=$('#f1'),B=$('#f2');A.innerHTML=cells('Tamales de rajas');B.innerHTML=cells('Tamales');papuIn(A);setTimeout(()=>papuIn(B),300)}
+papuLoop();setInterval(papuLoop,5200);setInterval(()=>{if(Math.random()<.7)cut($('#f1'),2);if(Math.random()<.5)cut($('#f2'),1)},1700);
+/* ---------- Aura ---------- */
+$('#aura').innerHTML=`<svg class="a" viewBox="-60 -60 320 320"><defs><radialGradient id="ag"><stop offset=".55" stop-color="#19f0ff" stop-opacity="0"/><stop offset=".72" stop-color="#19f0ff" stop-opacity=".35"/><stop offset="1" stop-color="#19f0ff" stop-opacity="0"/></radialGradient></defs>
+<circle cx="100" cy="100" r="150" fill="url(#ag)"/>
+<g fill="none" stroke-linecap="round">
+<circle cx="100" cy="100" r="118" stroke="#19f0ff" stroke-width="3" stroke-dasharray="30 8 6 8 60 14 4 10" opacity=".9"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="9s" repeatCount="indefinite"/></circle>
+<circle cx="100" cy="100" r="130" stroke="#ff2bd6" stroke-width="2" stroke-dasharray="4 10" opacity=".8"><animateTransform attributeName="transform" type="rotate" from="360 100 100" to="0 100 100" dur="14s" repeatCount="indefinite"/></circle>
+<circle cx="100" cy="100" r="118" stroke="#fff" stroke-width="4" stroke-dasharray="14 727" ><animate attributeName="stroke-dashoffset" from="0" to="-741" dur="2.2s" repeatCount="indefinite"/></circle>
+<g stroke="#ffe34a" stroke-width="4"><animateTransform attributeName="transform" type="rotate" values="0 100 100;90 100 100;90 100 100;200 100 100;200 100 100;360 100 100" keyTimes="0;.2;.45;.6;.85;1" dur="5s" repeatCount="indefinite"/>
+ <path d="M100 -34v16M100 218v16M-34 100h16M218 100h16"/><path d="M70 -30a136 136 0 0 1 60 0M70 230a136 136 0 0 0 60 0" stroke="#19f0ff" stroke-width="3"/></g>
+</g>
+<g fill="#19f0ff" font-family="monospace" font-weight="800" font-size="11"><text x="150" y="-8">0x64</text><text x="-30" y="215">100%</text><animate attributeName="opacity" values="1;1;0;1;0;1" keyTimes="0;.7;.74;.78;.82;1" dur="3s" repeatCount="indefinite"/></g>
+<rect x="-50" y="40" width="300" height="10" fill="#ff2bd6" opacity="0"><animate attributeName="opacity" values="0;0;.55;0;.4;0" keyTimes="0;.86;.88;.9;.92;1" dur="3.5s" repeatCount="indefinite"/><animate attributeName="y" values="40;40;120;60;150;40" keyTimes="0;.86;.88;.9;.92;1" dur="3.5s" repeatCount="indefinite"/></rect>
+</svg><div class="ic">${av('jaguar')}</div>`;
+/* ---------- Fondo ---------- */
+(()=>{let b='',w='',x=0;const R=n=>Math.random()*n;
+  for(let i=0;i<14;i++){const bw=40+R(50),bh=80+R(120);b+=`<rect x="${x}" y="${230-bh}" width="${bw}" height="${bh}" fill="${i%2?'#1a1030':'#140c26'}"/>`;
+    for(let k=0;k<10;k++){const wx=x+6+R(bw-14),wy=230-bh+8+R(bh-20);w+=`<rect x="${wx|0}" y="${wy|0}" width="4" height="6" fill="${['#19f0ff','#ff2bd6','#ffe34a'][k%3]}" opacity="${.3+R(.6)}"/>`}x+=bw+2}
+  let rain='';for(let i=0;i<70;i++){const rx=R(560)|0,ry=R(230)|0,d=(.5+R(.5)).toFixed(2);rain+=`<line x1="${rx}" y1="${ry}" x2="${rx-4}" y2="${ry+14}" stroke="#9fe9f0" stroke-width="1" opacity=".45"><animateTransform attributeName="transform" type="translate" from="0 -240" to="-30 240" dur="${d}s" begin="-${R(1).toFixed(2)}s" repeatCount="indefinite"/></line>`}
+  $('#fondo').innerHTML=`<svg viewBox="0 0 520 230" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0a3a"/><stop offset=".7" stop-color="#4a0f4f"/><stop offset="1" stop-color="#0a1a2e"/></linearGradient></defs>
+  <rect width="520" height="230" fill="url(#sky)"/><circle cx="420" cy="50" r="26" fill="#ff2bd6" opacity=".35"/>${b}${w}
+  <g font-family="Lilita One,Rubik,sans-serif" font-size="22"><text x="40" y="95" fill="#19f0ff" style="filter:drop-shadow(0 0 6px #19f0ff)">100<animate attributeName="opacity" values="1;1;.2;1;.3;1" keyTimes="0;.8;.83;.86;.9;1" dur="3s" repeatCount="indefinite"/></text>
+  <text x="300" y="70" fill="#ff2bd6" font-size="18" style="filter:drop-shadow(0 0 6px #ff2bd6)">TACOS 24H</text><text x="190" y="120" fill="#ffe34a" font-size="16" style="filter:drop-shadow(0 0 5px #ffe34a)">ÑAM<animate attributeName="opacity" values="1;.1;1" dur="1.3s" repeatCount="indefinite"/></text></g>
+  <rect y="200" width="520" height="30" fill="#0a0716" opacity=".75"/>${rain}</svg>`})();
+/* ---------- Caballo ---------- */
+HSKIN.neon=['#353a52','#19f0ff'];$('#hz').innerHTML=horseSVG(0,'neon',7);
+/* ---------- Entrada «Salto de red» ---------- */
+function entrada(){const li=$('#ent'),L=document.createElement('div');L.className='ent';
+  L.innerHTML=`<svg width="100%" height="100%" style="position:absolute;inset:0;overflow:visible"><rect x="1.5" y="1.5" width="calc(100% - 3px)" height="calc(100% - 3px)" rx="11" fill="none" stroke="#19f0ff" stroke-width="3" stroke-dasharray="18 6 4 6" style="filter:drop-shadow(0 0 5px #19f0ff)"><animate attributeName="stroke-dashoffset" from="0" to="-68" dur=".6s" repeatCount="indefinite"/></rect></svg>`;li.appendChild(L);
+  const kids=[...li.children].filter(x=>x!==L);
+  kids.forEach(k=>k.animate([{opacity:0,clipPath:'inset(0 0 100% 0)'},{opacity:1,clipPath:'inset(0 0 0% 0)'}],{duration:700,delay:500,easing:'linear',fill:'backwards'}));
+  const sc=document.createElement('div');sc.style.cssText='position:absolute;left:0;right:0;height:3px;background:#fff;box-shadow:0 0 10px #19f0ff,0 0 20px #19f0ff;top:0';L.appendChild(sc);
+  sc.animate([{top:'0%',opacity:0},{top:'0%',opacity:1,offset:.1},{top:'100%',opacity:1}],{duration:700,delay:450,fill:'both'});
+  for(let j=0;j<5;j++)setTimeout(()=>{li.animate([{transform:`translateX(${(Math.random()-.5)*16}px)`,filter:'hue-rotate(90deg)'},{transform:'none',filter:'none'}],{duration:90});cut(li,1)},150+j*90);
+  li.animate([{boxShadow:'0 0 0 0 rgba(25,240,255,0)'},{boxShadow:'0 0 24px 4px rgba(25,240,255,.7)',offset:.6},{boxShadow:'0 0 0 0 rgba(25,240,255,0)'}],{duration:1800});
+  setTimeout(()=>L.animate([{opacity:1},{opacity:0}],{duration:400}).onfinish=()=>L.remove(),2000)}
+entrada();setInterval(entrada,4200);
+/* ---------- Poder «Hackeo» ---------- */
+function hack(){const T=$('#ht'),F=$('#f3');F.innerHTML=cells('Pozole');$('#s0').textContent='120';$('#s1').textContent='160';T.style.filter='';
+  setTimeout(()=>{for(let j=0;j<6;j++)setTimeout(()=>{T.animate([{transform:`translateX(${(Math.random()-.5)*18}px) skewX(${(Math.random()-.5)*20}deg)`,filter:'hue-rotate(160deg) saturate(2)'},{transform:'none',filter:'none'}],{duration:110});cut(F,1)},j*110);
+    const L=[...F.querySelectorAll('.c i')];let n=0;const iv=setInterval(()=>{L.forEach(i=>i.textContent=Math.random()<.5?'0':'1');L.forEach(i=>{i.style.color='#5cffb0';i.style.textShadow='0 0 8px #19f0a0'});if(++n>10){clearInterval(iv);fly()}},80)},600);
+  function fly(){const B=$('#brd').getBoundingClientRect(),t=T.getBoundingClientRect(),s=$('#s0').getBoundingClientRect();
+    for(let k=0;k<16;k++){const d=document.createElement('div');d.className='code';d.textContent=Math.random().toString(2).slice(2,8);$('#brd').appendChild(d);
+      const x0=t.left-B.left+20+Math.random()*(t.width-80),y0=t.top-B.top+10+Math.random()*30,x1=s.left-B.left+s.width/2,y1=s.top-B.top+10;
+      d.animate([{left:x0+'px',top:y0+'px',opacity:0},{opacity:1,offset:.15},{left:x1+'px',top:y1+'px',opacity:.9}],{duration:650+Math.random()*250,delay:k*30,easing:'cubic-bezier(.5,0,.8,.6)',fill:'both'}).onfinish=()=>d.remove()}
+    setTimeout(()=>{$('#s0').textContent='168';$('#s0').animate([{transform:'scale(1.15)',filter:'drop-shadow(0 0 10px #5cffb0)'},{transform:'none',filter:'none'}],{duration:500});
+      [...F.querySelectorAll('.c i')].forEach((i,k)=>{i.textContent='POZOLE'[k]||'';i.style.color='';i.style.textShadow=''});T.style.filter='grayscale(.7) brightness(.7)'},1100)}}
+hack();setInterval(hack,4800);
+</script>
+</body></html>
