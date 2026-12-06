@@ -31,5 +31,25 @@ function snPick(){let d=$('#c2sn');if(!d){d=document.createElement('div');d.id='
   d.innerHTML=`<div class="c2sn-c"><b>👉 ¿A quién del público le preguntan?</b>${ST.sp.map(p=>`<button type="button" data-snu="${esc(p.u)}">${esc(p.n)}</button>`).join('')}<button type="button" class="ghost" data-snu="">Cancelar</button></div>`;d.hidden=false}
 document.addEventListener('click',e=>{const b=e.target.closest('#c2sn [data-snu]');if(!b)return;const d=$('#c2sn');d.hidden=true;if(!b.dataset.snu)return;
   B.psend({t:'x',k:'c2',a:'use',c:'sn',to:b.dataset.snu,pt:performance.now()},1)});
-window.__c2={get st(){return ST},draw};
+/* v91: elección de comodines antes de la presentación (j_c2v.js en la tele): cada quien vota 2 de los 3 de su equipo en 15 s;
+   los que votaron todos se quedan y lo demás lo decide una ruleta en la tele. Llega {t:'x',k:'c2v',on,st,tn,L,left,mine,nv,nt,pk}. */
+let VT=null,VSel=[],VEnd=0,VIv=0;
+HX.c2v=m=>{if(!m||!m.on){VT=null;VSel=[];clearInterval(VIv);VIv=0;const d=$('#c2v');if(d)d.hidden=true;return}
+  const nuevo=!VT;VT=m;VEnd=performance.now()+(+m.left||0);if(nuevo||!VSel.length)VSel=(m.mine||[]).slice();vDraw();
+  if(!VIv)VIv=setInterval(vTick,250);vTick()};
+function vTick(){const d=$('#c2v');if(!VT||!d){clearInterval(VIv);VIv=0;return}const left=Math.max(0,VEnd-performance.now()),n=d.querySelector('.c2v-n'),b=d.querySelector('.c2v-bar i');
+  if(n)n.textContent=Math.ceil(left/1000);if(b)b.style.width=(VT.st==='res'?0:Math.min(100,left/150))+'%'}
+function vDraw(){let d=$('#c2v');if(!d){d=document.createElement('div');d.id='c2v';d.className='c2v';d.setAttribute('role','dialog');d.setAttribute('aria-label','Escoge 2 comodines');document.body.appendChild(d)}
+  const m=VT,res=m.st==='res',pk=res&&Array.isArray(m.pk)?m.pk:null;
+  const cards=m.L.map(c=>{const on=pk?pk.includes(c.k):VSel.includes(c.k);return `<button type="button" class="c2v-c${on?' sel':''}${pk&&!on?' out':''}" data-c2v="${esc(c.k)}"${res?' disabled':''}><i>${c.e}</i><span><b>${esc(c.n)}</b><small>${esc(c.d)}</small></span></button>`}).join('');
+  let st;if(pk)st=`<em>¡Se quedan!</em>${pk.map(k=>{const c=m.L.find(x=>x.k===k)||{};return (c.e||'')+' '+esc(c.n||k)}).join(' y ')}`;
+  else if(res)st='<em>¡Votación cerrada!</em>La ruleta está decidiendo…';
+  else if(VSel.length>=2)st=`<em>¡Listo, votaste!</em>Esperando a tu equipo… (${m.nv||0} de ${m.nt||1})`;
+  else st=`Toca ${2-VSel.length===2?'2 comodines':'1 más'}`;
+  const h=`<div class="c2v-in"><h3>🃏 Escoge 2 comodines</h3><p>${esc(m.tn||'Tu equipo')} · tu equipo vota junto.${res?'':' Faltan <b class="c2v-n">15</b> s'}</p><div class="c2v-cs">${cards}</div><div class="c2v-bar"><i></i></div><div class="c2v-st">${st}</div></div>`;
+  if(d._h!==h){d._h=h;d.innerHTML=h}d.hidden=false}
+document.addEventListener('click',e=>{const b=e.target.closest('#c2v [data-c2v]');if(!b||!VT||VT.st==='res')return;const k=b.dataset.c2v,i=VSel.indexOf(k);
+  if(i>=0)VSel.splice(i,1);else{VSel.push(k);if(VSel.length>2)VSel.shift()}
+  B.psend({t:'x',k:'c2',a:'vote',c:VSel.slice(),pt:performance.now()},1);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}vDraw();vTick()});
+window.__c2={get st(){return ST},draw,get vt(){return VT},get vsel(){return VSel}};
 })();

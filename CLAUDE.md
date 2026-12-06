@@ -370,6 +370,18 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
 - Novedades (`news.js`): un renglón puede ser `{s:texto, ios:1}` (solo iPhone con la app instalada) o `{s, ios:0}` (los demás)
   (`newsList()` en `app.js`); con `nube:1` la app fuerza la copia (`nubeNow`) antes de enseñar el aviso y en iPhone dice cómo
   quedó. Prueba: `tnubeok`.
+🧩 **v91 (dic 2026, en la rama de trabajo; se publica junto)**: lo que pidió el dueño en su lista de 17 cosas.
+- **Elección de comodines** (demo aprobada `fuente/rediseno/v91/comodines.html`; `fuente/juego/j_c2v.js`, estilos `#c2el .cv-…` al
+  final de `juego.css`, celular `HX.c2v` en `comodines.js` con `#c2v`/`.c2v-…` en `app.css`): con comodines nuevos o
+  clasificatoria, antes de la presentación (envuelve `presRun`) cada quien vota 2 de los 3 de su equipo en 15 s (o «Ya votamos»);
+  se cierra antes si todos votaron 2. Se quedan los que votaron todos los que votaron; lo que falte lo decide una ruleta con peso
+  por votos (si nadie votó, entre los 3). En la tele votan quien juega desde la pantalla o la pantalla si el equipo no tiene
+  celulares. Mientras se vota, `c2Pick` no deja escoger. `localStorage j-c2v=0` la apaga (las pruebas viejas, en `pinprueba.py`).
+  Prueba: `tc2v`.
+- **Respuestas del tablero** (`flwFit` en `lab3.js`): dos renglones con letra que se lee en vez de achicarse, y se vuelven a medir
+  al cambiar de tamaño o aparecer (el juego en vivo del celular). Prueba: `tflw`. **Aura proporcionada** en todas partes: `taura2`.
+- **Conexión directa del celular**: ya no se rinde tras 4 intentos (`rtcRetry` en `app.js`) y el registro de red de la sala dice
+  por qué va «por servidor» (`rtc-fail` con los tipos de camino que encontró cada lado, `rtcTypes`).
 📨 **Esperando al dueño** (el logo ya quedó): el **logo nuevo de la app** (le pareció feo el de ahora; 1.ª muestra A «La burbuja»,
 B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html` y `logo/opciones.png`: **no le gustaron**;
 2.ª muestra con los animalitos: D «La familia del tablero», E «La placa del ajolote», F «El botón y sus fans» en
