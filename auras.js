@@ -373,7 +373,7 @@ const URLS=[];const url=s=>{let u;try{u=URL.createObjectURL(new Blob([s],{type:'
 const badge=(e,c)=>SVG('',`<circle cx="200" cy="0" r="31" fill="#1f0c2e" stroke="${c}" stroke-width="5"/><text x="200" y="12" text-anchor="middle" font-size="34" font-family="Noto Color Emoji,Apple Color Emoji,Segoe UI Emoji,sans-serif">${e}</text>`);
 const V={};let css='';
 Object.keys(AU).forEach(id=>{const a=AU[id],D=[],g=a.g('u'+id,D),dd=D.join(''),b=SVG(dd,g.b),fr=SVG(dd,g.f),sel=id==='mit'?'.aura-mit':id==='sec'?'.aura-sec':id==='creador'?'.aus-creador':a.shop?'.aus-'+id:'.aul-'+id;
-  css+=`${sel}.auv{--auB:${url(b)};--auF:${url(fr)};--auBs:${url(still(b))};--auFs:${url(still(fr))}${a.em?`;--auE:${url(badge(a.em,RC(id)))}`:''}}`;V[a.shop?'s:'+id:id]=1});
+  css+=`${sel}.auv{--auB:${url(b)};--auF:${url(fr)};--auBs:${url(still(b))};--auFs:${url(still(fr))}}`;/* (dic 2026: sin el circulito con el emoji: el dueño pidió quitar ese «mini icono» de los animalitos) */V[a.shop?'s:'+id:id]=1});
 /* las capas: atrás y enfrente del animalito (el emoji va en la capa de enfrente) */
 css='.auv{--auE:none}'+css+'.aura.auv{position:relative;isolation:isolate;box-shadow:none;animation:none}'+
   '.auv::before,.auv::after{content:""!important;display:block!important;position:absolute!important;left:-30%!important;top:-30%!important;right:auto!important;bottom:auto!important;width:160%!important;height:160%!important;'+

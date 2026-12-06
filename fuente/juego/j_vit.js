@@ -13,14 +13,14 @@ const VIT=(()=>{
   const SETS={
     papu:{n:'Papupistan',e:'🟢',c:'#3dff8a',c2:'#a8ff3e',bg:'#03140c',bg2:'#0b3a24',
       steps:[
-        {k:'ce',id:'ce_papu',d:'Todo va en cámara lenta: tu fila llega corriendo y deja sus ecos',slow:.5},
+        {k:'ce',id:'ce_papu',d:'Todo va en cámara lenta: primero 30 ecos de colores dibujan el camino y luego tu fila los sigue',slow:.5},
         {k:'au',id:'au_papu',d:'Un aro de neón que de repente da un tirón y deja ecos de colores'},
-        {k:'wr',id:'glitch',d:'Cada letra llega de izquierda a derecha en cámara lenta y va dejando sus fotogramas',words:['Tortuga','Mi abuelita'],slow:.45},
+        {k:'wr',id:'glitch',d:'Las letras llegan de izquierda a derecha dejando sus ecos y, ya en su lugar, los ecos terminan el recorrido',words:['Tortuga','Mi abuelita'],slow:.45},
         {k:'ti',id:'ti_papu',d:'Tu título en letras de neón verde que parpadean'},
         {k:'bu',id:'bu_papu',d:'Tus mensajes en una pantalla verde que se descompone',msg:['¡Ese robo estuvo épico!','Ya ni nos vieron venir']},
         {k:'fo',id:'fo_papu',d:'Tu animalito en una ciudad de noche bajo la lluvia'},
         {k:'hz',id:'papu',d:'En la carrera deja 8 ecos de colores, como en cámara lenta'},
-        {k:'pw',id:'papu_st',d:'Robo grande: primero se proyectan sus fotogramas hasta tu marcador y luego las fichas los siguen',slow:.42}]},
+        {k:'pw',id:'papu_st',d:'Robo grande: primero se proyectan sus fotogramas de colores hasta tu marcador y luego las fichas los siguen',slow:.42}]},
     capri:{n:'Caprini',e:'🔴',c:'#ff2a3a',c2:'#ff8a95',bg:'#14030a',bg2:'#3a0812',
       steps:[
         {k:'ce',id:'ce_capri',d:'Apagón: la sala se va a negro entre rayos rojos y apareces en la interferencia',slow:.5},
@@ -30,7 +30,7 @@ const VIT=(()=>{
         {k:'bu',id:'bu_capri',d:'Tus mensajes con interferencia roja',msg:['Ya hackeé el tablero','No me pueden apagar']},
         {k:'fo',id:'fo_capri',d:'Tu animalito en medio de una tormenta eléctrica'},
         {k:'hz',id:'capri',d:'Un corcel magnético que suelta rayos en la carrera'},
-        {k:'pw',id:'capri_mv',d:'MVP: la pantalla se apaga, la IA «reinicia el sistema» y te encuentra como MVP',slow:.5}]},
+        {k:'pw',id:'capri_st',d:'Robo grande: la pantalla se apaga, la IA «reinicia el sistema» y pasa los puntos a tu equipo',slow:.5}]},
     /* el set del 1.er lugar de noviembre 2026 (se puede regalar: giftSets en tienda.js) */
     lava:{n:'Kaiju volcán',e:'🌋',c:'#ff6b1a',c2:'#ffd23f',bg:'#120605',bg2:'#3a120a',
       steps:[

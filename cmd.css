@@ -155,7 +155,7 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .aus-hielo{box-shadow:0 0 0 3px #bfe9ff,0 0 12px #7fd4ff,0 0 22px rgba(255,255,255,.55);animation:ausHie 2.2s ease-in-out infinite}
 @keyframes ausHie{50%{box-shadow:0 0 0 3px #fff,0 0 18px #bfe9ff,0 0 30px rgba(127,212,255,.7)}}
 .aus-corazon{box-shadow:0 0 0 3px #ff5c9a,0 0 12px #ff5c9a}
-.aus-corazon::after{content:'💗';position:absolute;right:-5px;top:-7px;font-size:15px;line-height:1;animation:ausHeart 1.6s ease-in-out infinite;pointer-events:none}
+
 @keyframes ausHeart{50%{transform:translateY(-4px) scale(1.18)}}
 .aus-galaxia{box-shadow:0 0 0 3px #6a3cff,0 0 14px #6a3cff,0 0 28px rgba(201,168,255,.5);animation:ausGal 4s linear infinite}
 @keyframes ausGal{33%{box-shadow:0 0 0 3px #2a1060,0 0 16px #c9a8ff,0 0 30px rgba(106,60,255,.6)}66%{box-shadow:0 0 0 3px #c9a8ff,0 0 14px #3b9bff,0 0 26px rgba(59,155,255,.5)}}
@@ -263,11 +263,11 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .chat-m .bub.bu-retro p,.shop-bu.bu-retro p{background:#0a0a0a;color:#39ff14;box-shadow:inset 0 0 0 2px #39ff14;font-family:monospace}.chat-m .bub.bu-retro p::before,.shop-bu.bu-retro p::before{content:'> '}.chat-m .bub.bu-retro p b,.shop-bu.bu-retro p b{color:#c6ff00}
 .chat-m .bub.bu-arcoiris p,.shop-bu.bu-arcoiris p{background:linear-gradient(90deg,#ff5c9a,#ffd23f,#3fe0cc,#5b8cff,#8b5cf6,#ff5c9a);background-size:300% 100%;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55);animation:buArc 5s linear infinite}.chat-m .bub.bu-arcoiris p b,.shop-bu.bu-arcoiris p b{color:#fff}@keyframes buArc{to{background-position:300% 0}}
 .aus-sol{box-shadow:0 0 0 3px #ffb020,0 0 12px #ff8a00}
-.aus-selva{box-shadow:0 0 0 3px #22c55e,0 0 12px #5fe06a}.aus-selva::after{content:'🌿';position:absolute;right:-6px;top:-8px;font-size:15px;line-height:1;pointer-events:none}
+.aus-selva{box-shadow:0 0 0 3px #22c55e,0 0 12px #5fe06a}
 .aus-fuego{box-shadow:0 0 0 3px #ff5a00,0 0 14px #ff3d00,0 0 26px rgba(255,176,32,.6);animation:ausFue .5s ease-in-out infinite alternate}@keyframes ausFue{to{box-shadow:0 0 0 3px #ffb020,0 0 20px #ff5a00,0 0 34px rgba(255,61,0,.6)}}
-.aus-tormenta{box-shadow:0 0 0 3px #6a3cff,0 0 14px #3b1fa8;animation:ausTor 2.4s steps(1) infinite}.aus-tormenta::after{content:'🌩️';position:absolute;right:-6px;top:-9px;font-size:15px;line-height:1;pointer-events:none}@keyframes ausTor{0%,70%,80%{box-shadow:0 0 0 3px #6a3cff,0 0 14px #3b1fa8}74%,84%{box-shadow:0 0 0 3px #fff,0 0 24px #e0d4ff,0 0 40px #8b5cf6}}
+.aus-tormenta{box-shadow:0 0 0 3px #6a3cff,0 0 14px #3b1fa8;animation:ausTor 2.4s steps(1) infinite}@keyframes ausTor{0%,70%,80%{box-shadow:0 0 0 3px #6a3cff,0 0 14px #3b1fa8}74%,84%{box-shadow:0 0 0 3px #fff,0 0 24px #e0d4ff,0 0 40px #8b5cf6}}
 .lite .chat-m .bub.bu-arcoiris p,.lite .shop-bu.bu-arcoiris p{animation:none}
-.aus-oceano{box-shadow:0 0 0 3px #1e9bff,0 0 12px #3fd0ff;animation:ausOce 2.6s ease-in-out infinite}.aus-oceano::after{content:'🌊';position:absolute;right:-6px;top:-8px;font-size:15px;line-height:1;pointer-events:none}@keyframes ausOce{50%{box-shadow:0 0 0 3px #3fe0cc,0 0 18px #1e9bff}}
+.aus-oceano{box-shadow:0 0 0 3px #1e9bff,0 0 12px #3fd0ff;animation:ausOce 2.6s ease-in-out infinite}@keyframes ausOce{50%{box-shadow:0 0 0 3px #3fe0cc,0 0 18px #1e9bff}}
 .aus-sombra{box-shadow:0 0 0 3px #2a1f3d,0 0 14px #5b3c88,0 0 26px rgba(20,10,40,.8);animation:ausSom 3s ease-in-out infinite}@keyframes ausSom{50%{box-shadow:0 0 0 3px #4a3570,0 0 20px #2a1f3d,0 0 34px rgba(91,60,136,.7)}}
 /* letras que dan los logros (oro: mítico · rayo: secreto), en la pantalla y en la muestra del celular */
 .j-say.w-oro #saytx .l2-c,.wrp.w-oro .l2-c{color:#ffe27a;text-shadow:0 0 8px #ffb020,0 0 18px #ff8a00}

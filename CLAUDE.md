@@ -428,6 +428,14 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   marcador (uno cada 26 ms, solo contorno), esperan parpadeando y luego una copia verde de la ficha **los sigue** por la misma línea
   (cada uno se enciende al alcanzarlo y queda como su eco); en el tablero la ficha queda apagadita hasta que el tiempo regresa. Sin
   hilo ni rayitas. Mini demo del vestidor (`pdPlay`) igual. Video: `fuente/rediseno/vitrina/papu.mp4` (`grabar.py papu`).
+  🔁 **v6 (dic 2026, el dueño mandó una imagen de referencia del poder de verdad: «usa la paleta igual»)**: todos los ecos con la
+  paleta de la imagen (rosa-morado el más nuevo, junto al original → morado → azul → cian claro el más viejo): `PPSV`/`ppSV` en
+  `logros.js` y `SVC`/`SV`/`sil(c,u,fa)` en `FXP.papu` (eco «silueta»: copia teñida con relleno medio transparente y contorno claro).
+  **Letras**: las letras llegan dejando sus ecos por el camino (un sello cada 28 ms en el lienzo `.ppx`, del color según qué tan lejos
+  quedó) y, ya que la letra llegó, sus ecos **terminan el recorrido** y se le juntan. **Entrada** (`entMs` 3400): 30 ecos (cian los del
+  principio, rosa-morado junto a su lugar) dibujan el camino uno tras otro y luego la fila los sigue; sin rayita de luz ni rayitas de
+  velocidad. **Robo**: más lento (los fotogramas salen uno cada 60 ms, 8 a 16 por ficha, la ficha tarda 1.4 s en seguirlos) y con la
+  misma paleta (cian junto a la ficha, rosa-morado junto al marcador). Mini demo del vestidor igual (más lenta, con la paleta).
 - 🎬 **Vitrina del set** (dic 2026, lo pidió el dueño: «un área especial para el showcase, sin tablero, que se aprecie todo»;
   **desde ahora los videos de demos se graban aquí**): `fuente/juego/j_vit.js` (estilos `.vit`/`.vt-…` al final de `juego.css`).
   Escenario oscuro de 1280×720 escalado a la pantalla con el color del set, y por pieza una escena corta con su letrero «Pieza ·
@@ -446,7 +454,8 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   `VIT.SETS` con pasos propios (`{tag:'A'|'B',cat,n,d,fn(st,api)}`; `api` presta escenas, el tablerito, la tarjeta del MVP…) y usa
   los ayudantes de efectos `__j.fxk` (j_fx.js) y `__j.fxp.capri.h`; se graban con `grabar.py <set> <archivo.js>`.
   - ✅ **Caprini, poderes nuevos** (`prop_capri.js` → `capri_p.mp4`): escogió «Reinicio» («el reinicio es god») y pidió que
-    **reemplace al «Pulso EMP» como su poder de MVP**; con eso Caprini quedó completo (no quiere más poderes). Las demás ideas fueron:
+    **reemplace al «Pulso EMP» como su poder de MVP**; con eso Caprini quedó completo (no quiere más poderes). Luego pidió que el
+    apagón sea en el **robo**, no en el MVP (ahora es `capri_st`, ver abajo). Las demás ideas fueron:
     Robo grande A «Hackeo» / B «Imán» · Ganar sin que les roben A «Cortafuegos» / B «Bloqueo total» · Remontada A «Reinicio» /
     B «Sobrecarga» · Tablero perfecto A «Control total» / B «Escaneo». Lo que escoja se afina y pasa a `FXP.capri` (+ `PWR`).
   - 📨 **Atemporal, mini rework** (`prop_atm.js` → `atm_p.mp4`, esperando que escoja A, B o «se queda la de ahora» por pieza):
@@ -469,17 +478,21 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
 - 📨 **Set «Caprini»** (regalo, dic 2026; DEMO en **rojo**, sin personaje: una IA rebelde de campos electromagnéticos; ids `*_capri`,
   `set:'capri'`): aura `AU.capri` «Campo magnético», letras `capri` (`wrCapIn`), título «IA Rebelde» (`.tit-capri`), burbuja
   «Interferencia» (`.bu-capri`), fondo «Tormenta eléctrica» (`FOND.fo_capri`), caballo «Corcel magnético» (`HSKIN.capri`, rayos
-  `HCPZ`), entrada «Apagón» (`FXP.capri.ent`, `CARD.capri`) y poder `capri_mv` **«Reinicio»** (dic 2026, antes «Pulso EMP», mismo id;
-  `FXP.capri.mv`, ~5.3 s según lo largo del nombre, cabe en `PWMAX`): su tarjeta falla y sale «> MVP DETECTADO», la pantalla se apaga como
-  tele vieja (dos mitades negras hasta una raya y un puntito), una terminal roja escribe «> REINICIANDO SISTEMA» con su barra y
-  porcentaje, «> ANALIZANDO PARTIDA…» y «> MVP: NOMBRE ✔», prende desde una raya con destello, interferencia y la imagen que brinca
-  (`#shw` en el final, `.vt-cam` en la vitrina), una mira roja se cierra sobre su tarjeta, onda y «¡SISTEMA REINICIADO!», y se queda
+  `HCPZ`), entrada «Apagón» (`FXP.capri.ent`, `CARD.capri`) y poder de **robo grande** `capri_st` **«Reinicio»** (dic 2026; primero fue el poder de MVP `capri_mv`, antes
+  «Pulso EMP»; el dueño pidió «que el apagón no sea en el mvp, que sea en el robo»; Caprini no estaba publicado, así que no hizo falta
+  pasarle nada a nadie; `FXP.capri.st`, ~5.3 s según lo largo del nombre del equipo): las fichas robadas fallan y sale «> ROBO DETECTADO»,
+  la pantalla se apaga como tele vieja (dos mitades negras hasta una raya y un puntito), una terminal roja escribe «> REINICIANDO
+  SISTEMA» con su barra y porcentaje, «> TRANSFIRIENDO N PUNTOS…» y «> PUNTOS → EQUIPO ✔», prende desde una raya con destello,
+  interferencia y la imagen que brinca (`#game` en el juego, `.vt-cam` en la vitrina), los puntos salen volando (`fxHoldFly`), una mira
+  roja se cierra sobre su marcador, onda y «¡SISTEMA REINICIADO!», y su animalito del marcador se queda
   brillando con chispazos; en ligero solo calor, un parpadeo negro y el brillo. Mini demo en `pdPlay` (`vest2.js`) igual en chiquito.
+  En la entrada «Apagón» ya no salen las «líneas de campo» que giraban alrededor de la fila al reventar (el dueño dijo que parecían un
+  átomo).
   **Efecto especial del fondo** (solo Caprini por ahora; se prende o apaga en el vestidor, categoría Fondo, caja `#fgbox` de
   `vest2.js`; se guarda en `PF.eq.fg`): con él, el animalito usa `fo_caprig` (`foFx()` en `logros.js`) y `avGlitch()` en `tienda.js`
   lo teletransporta con los rayos (se carga, un rayo lo deshace en 6 franjas, unos instantes no está y otro rayo lo arma), al compás
-  de los relámpagos del fondo; en modo ligero no se glitchea. Videos: `capri_grabar.py`, `glitch_grabar.py`. Falta que el dueño escoja
-  más poderes de Caprini (Hackeo, Control total, Cortafuegos, Reinicio, Sobrecarga, Imán).
+  de los relámpagos del fondo; en modo ligero no se glitchea. Videos: `capri_grabar.py`, `glitch_grabar.py` y la vitrina
+  (`grabar.py capri` → `fuente/rediseno/vitrina/capri.mp4`). Caprini ya está completo (no quiere más poderes).
 - **Sets de regalo** (dic 2026, lo pidió el dueño: Papupistan y Caprini son regalo para 2 personas, sin requisitos): `SETG` en
   `tienda.js` (`setGItems`/`setGOf`/`setGive`; piezas = SHOP con `set:<id>` + sus poderes de `PWR` + `x`). Ya no hay misiones
   (`SETCH={}` en `eventos.js`; la maquinaria de `diario.js` se queda para otros sets) ni compra. El creador lo regala en su panel

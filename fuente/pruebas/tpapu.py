@@ -43,8 +43,8 @@ async def main():
         ok(r==[0,True,'papu_st',True],'al llegar el regalo «setpapu»: todas las piezas, sin fichas, el poder puesto solo y la caja de regalo: %s'%r)
         r=await q.evaluate("(()=>{const n=Object.keys(__bt.PF.own).length;__bt.regGive([{id:'g1',f:0,a:['setpapu'],t:1}]);return Object.keys(__bt.PF.own).length-n})()")
         ok(r==0,'el mismo regalo no se cobra dos veces')
-        r=await q.evaluate("(()=>{__bt.regGive([{id:'g2',f:0,a:['setcapri','setnada'],t:1}]);return[setGItems('capri').length,setGItems('capri').every(k=>__bt.PF.own[k]),(__bt.PF.eq.pw||{}).mv||'']})()")
-        ok(r[0]>=8 and r[1] and r[2]=='capri_mv','y «setcapri» da el set «Caprini» con su poder: %s'%r)
+        r=await q.evaluate("(()=>{__bt.regGive([{id:'g2',f:0,a:['setcapri','setnada'],t:1}]);return[setGItems('capri').length,setGItems('capri').every(k=>__bt.PF.own[k]),!!__bt.PF.own['pw:capri_st'],(__bt.PF.eq.pw||{}).st||'']})()")
+        ok(r[0]>=8 and r[1] and r[2] and r[3]=='papu_st','y «setcapri» da el set «Caprini» con su poder de robo «Reinicio» (no le quita el que ya traía puesto en esa casilla): %s'%r)
         # de dónde sale cada pieza
         r=await q.evaluate("[cosOrigin('a','au_papu',{}),cosOrigin('t','ti_papu',{}),cosOrigin('h','papu',{}),setTxt('pw:papu_st'),cosOrigin('a','au_capri',{})]")
         ok(all('Regalo especial' in x for x in r) and 'Papupistan' in r[0] and 'Caprini' in r[4] and not any('Misión' in x or '1500' in x for x in r),'cada pieza dice que es regalo especial (sin misiones ni compra): %s'%r)

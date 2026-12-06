@@ -3,7 +3,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(os.path.joi
 CHROME={'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else {}
 from pinprueba import PIN,CRE
 # Auras nuevas (rediseño paso 4): las 18 aprobadas se arman como imágenes animadas en dos capas (atrás y enfrente del
-# animalito, con el emoji en su circulito), con versión quieta para el modo ligero. Las demás auras siguen igual.
+# animalito; desde dic 2026 sin el emoji en su circulito), con versión quieta para el modo ligero. Las demás auras siguen igual.
 import asyncio,json
 from playwright.async_api import async_playwright
 from tapp import until as _u
@@ -21,7 +21,7 @@ CHECK="""(async()=>{const ids=Object.keys(window.AUV||{}),out={n:ids.length,bad:
     const us=['--auB','--auF','--auBs','--auFs'].map(k=>cs.getPropertyValue(k).trim().replace(/^url\\(["']?|["']?\\)$/g,''));
     const tx=await Promise.all(us.map(u=>fetch(u).then(r=>r.text()).catch(()=>'')));
     const nb=(a.match(/url\\(/g)||[]).length;
-    if(!/^url\\(/.test(b)||nb!==(id==='mit'||id==='sec'||id==='creador'||id==='s:kaiju'||id==='s:navidad'||id==='s:papu'||id==='s:capri'?1:2)||cs.boxShadow!=='none'||!tx.every(t=>t.includes('<svg'))||!/<animate/.test(tx[0]+tx[1])||/<animate/.test(tx[2]+tx[3]))out.bad.push(id+' '+nb+' '+cs.boxShadow)}
+    if(!/^url\\(/.test(b)||nb!==1||cs.boxShadow!=='none'||!tx.every(t=>t.includes('<svg'))||!/<animate/.test(tx[0]+tx[1])||/<animate/.test(tx[2]+tx[3]))out.bad.push(id+' '+nb+' '+cs.boxShadow)}
   box.remove();return JSON.stringify(out)})()"""
 async def main():
     async with async_playwright() as p:
@@ -57,12 +57,14 @@ async def main():
         s1=await g.evaluate("getComputedStyle(document.querySelector('.j-pav.aul-mente'),'::before').backgroundImage")
         ok(s0!=s1 and 'blob:' in s1,'en modo ligero cambia a la imagen quieta')
         await g.screenshot(path=os.path.join(HERE,'aura_sala_lite.png')); await g.evaluate("document.documentElement.classList.remove('lite')")
-        # celular: perfil grande con emoji, puntitos del vestidor con el centro oscuro, chat chiquito sin emoji
+        # celular: perfil grande (desde dic 2026 ninguna lleva el emoji en su circulito: el dueño pidió quitar ese «mini icono»), puntitos del vestidor con el centro oscuro, chat chiquito
         await A.evaluate("document.querySelectorAll('.unl').forEach(x=>x.hidden=true);document.querySelector('#unl').hidden=true")
         await A.evaluate("__bt&&0"); await A.evaluate("document.querySelector('#prof').hidden=false;__pf.pfCheck&&0")
         await A.evaluate("document.querySelector('#v-home [data-prof]')&&document.querySelector('#v-home [data-prof]').click()"); await A.wait_for_timeout(500)
         pa=await A.evaluate("(()=>{const e=document.querySelector('#profav');return{c:e.className,a:getComputedStyle(e,'::after').backgroundImage}})()")
-        ok('auv' in pa['c'] and pa['a'].count('url(')==2,'en tu perfil (grande) va la capa de enfrente con el emoji: '+pa['c'])
+        ok('auv' in pa['c'] and pa['a'].count('url(')==1,'en tu perfil (grande) va la capa de enfrente, sin el emoji en su circulito: '+pa['c'])
+        r=await A.evaluate("(()=>{const o=[];for(const c of ['aura aul-rayo','aura aus-selva','aura aus-corazon','aura aus-oceano','aura aus-tormenta']){const e=document.createElement('i');e.className=c;document.body.appendChild(e);o.push(getComputedStyle(e,'::after').content);e.remove()}return o})()")
+        ok(all(x in ('none','normal','""') for x in r),'las auras de siempre (legendarias y de la tienda) tampoco llevan el emoji en la esquina: %s'%r)
         await A.screenshot(path=os.path.join(HERE,'aura_perfil.png'))
         # el aura (160 % del animalito) no tapa el nombre en tu perfil ni en el vestidor, ni se sale de la tarjeta
         OVL='''(([a,b,box])=>{const r=document.querySelector(a).getBoundingClientRect(),n=document.querySelector(b).getBoundingClientRect(),k=document.querySelector(box).getBoundingClientRect(),e=r.width*.3,o={l:r.left-e,t:r.top-e,r:r.right+e,b:r.bottom+e};
