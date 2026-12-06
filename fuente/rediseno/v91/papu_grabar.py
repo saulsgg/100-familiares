@@ -79,14 +79,10 @@ async def main():
         cc=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,has_touch=True,record_video_dir=W+'/cel',record_video_size={'width':780,'height':1688})
         await cc.add_init_script(f"if(!sessionStorage.getItem('x')){{sessionStorage.setItem('x',1);localStorage.setItem('lite','off');localStorage.setItem('ev-date','2026-12-16');localStorage.setItem('bt-prof',{json.dumps(json.dumps(prof))});localStorage.setItem('news-seen',JSON.stringify('botones-v99'));sessionStorage.setItem('spl','1')}}")
         q=await cc.new_page();q.on('pageerror',lambda e:errs.append('cel '+str(e)))
-        await q.goto(URL+'index.html');await until(q,'window.__dia&&window.__bt',10000);await q.add_style_tag(content=HIDE);await q.wait_for_timeout(1500)
+        await q.goto(URL+'index.html');await until(q,'window.__bt',10000);await q.add_style_tag(content=HIDE);await q.wait_for_timeout(1500)
         cq=lambda t:q.evaluate(CAP,[t,17])
         tC=time.time()-t1
-        await q.evaluate("__dia.open()");await q.wait_for_timeout(500);await q.evaluate("document.querySelector('#dia .dia-ch').scrollIntoView({block:'center'})")
-        await cq('«Hoy»: 7 misiones, una nueva cada 3 días');await q.wait_for_timeout(3500)
-        await q.evaluate("localStorage.setItem('ev-date','2026-12-27');__dia.draw();document.querySelector('#dia .dia-ch').scrollIntoView({block:'center'})")
-        await cq('Del 27 al 31: las piezas 1 a 5 también se compran');await q.wait_for_timeout(3200)
-        await q.evaluate("Object.assign(__bt.PF.own,%s);__bt.PF.eq=eqClean(%s);__bt.pfSave();document.querySelector('#dia').hidden=true"%(json.dumps(SET),json.dumps(EQ)))
+        await q.evaluate("Object.assign(__bt.PF.own,%s);__bt.PF.eq=eqClean(%s);__bt.pfSave()"%(json.dumps(SET),json.dumps(EQ)))
         await q.evaluate("__bt.profOpen()");await q.wait_for_timeout(400);await q.click('[data-ptab=v]');await q.wait_for_timeout(300)
         await cq('Vestidor con todo el set puesto');await q.wait_for_timeout(2600)
         for gk,v,t,ms in [('a','au_papu','Aura «Implante de neón»',3800),('t','ti_papu','Título «Fantasma de Neón»',2600),('w','glitch','Letras «Papupistan»',3400),('bu','bu_papu','Burbuja «Pantalla rota»',3000),
@@ -102,6 +98,6 @@ async def main():
     def enc(src,a,z,out,extra=''):
         subprocess.run(['ffmpeg','-y','-loglevel','error','-i',src,'-vf',f'trim=start={max(0,a-.2):.2f}:end={z:.2f},setpts=PTS-STARTPTS,fps=25{extra},format=yuv420p','-c:v','libx264','-crf','27','-preset','medium','-movflags','+faststart',out],check=True)
         print('video',out,os.path.getsize(out)//1024,'KB')
-    enc(big(vt),tA,tB,os.path.join(HERE,'papu_tele.mp4'))
-    enc(big(vc),tC,tD,os.path.join(HERE,'papu_cel.mp4'))
+    enc(big(vt),tA,tB,os.path.join(os.environ.get('VOUT',HERE),'papu_tele.mp4'))
+    enc(big(vc),tC,tD,os.path.join(os.environ.get('VOUT',HERE),'papu_cel.mp4'))
 asyncio.run(main())
