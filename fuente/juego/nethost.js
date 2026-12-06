@@ -24,7 +24,8 @@ function nhState(){NH.P.forEach(p=>nhTo(p,nhStateMsg(p)))}
 function nhInfo(text,sub){NH.info={text,sub:sub||''};nhBcast({t:'info',...NH.info})}
 function nhDrop(p){try{p.pc&&p.pc.close()}catch(e){}p.pc=null;p.dc=null}
 async function nhRTC(p,m){if(!RTC_OK||typeof m.sdp!=='string')return;nhDrop(p);const pc=new RTCPeerConnection({iceServers:ICE});p.pc=pc;
-  pc.ondatachannel=e=>{const dc=e.channel;dc.onopen=()=>{if(p.pc!==pc)return;p.dc=dc;p.rtts=[];p.ping=null;NH.on.players();later(800,async()=>{p.kind=await pathType(pc);NH.on.players()})};
+  p.rtcC=rtcTypes(m.sdp);
+  pc.ondatachannel=e=>{const dc=e.channel;dc.onopen=()=>{if(p.pc!==pc)return;p.dc=dc;p.rtts=[];p.ping=null;NH.on.players();later(800,async()=>{p.kind=await pathType(pc);NH.on.players();if(NH.net&&p.kind)NH.net.note(`${p.name}: ${KIND[p.kind]||'directo'}`)})};
     dc.onclose=()=>{if(p.dc===dc){p.dc=null;p.rtts=[];NH.on.players()}};
     dc.onmessage=ev=>{let x;try{x=JSON.parse(ev.data)}catch(er){return}if(x&&typeof x==='object'){x.u=p.uid;nhMsg('dc',x)}}};
   try{await pc.setRemoteDescription({type:'offer',sdp:m.sdp});await pc.setLocalDescription(await pc.createAnswer());await gathered(pc,2500);
@@ -45,6 +46,8 @@ function nhMsg(topic,m){const uid=String(m.u||'').slice(0,40);if(!uid)return;
   if(m.t==='x'){if(NH.on.x)NH.on.x(pl,m);return}
   if(m.t==='bye'){nhDrop(pl);NH.P.delete(uid);NH.on.players();nhState();return}
   if(m.t==='rtc-offer'){nhRTC(pl,m);return}
+  /* v91: el celular no logró la conexión directa: queda en el registro de red qué caminos encontró cada lado */
+  if(m.t==='rtc-fail'){if(NH.net)NH.net.note(`${pl.name}: sin conexión directa, va por servidor (celular: ${String(m.c||'?').slice(0,40)}; esta pantalla: ${String(pl.pc&&pl.pc.localDescription?rtcTypes(pl.pc.localDescription.sdp):'?')}${m.s?'; '+String(m.s).slice(0,12):''})`);return}
   if(m.t==='typing'||m.t==='answer'){NH.on.msg(pl,m);return}
   if(m.t==='wthrow'){NH.on.wthrow(pl,m);return}
   if(m.t==='wphoto'){if(topic==='dc'&&NH.on.wphoto){const r=NH.on.wphoto(pl,m);nhTo(pl,r==='ok'?{t:'wphok'}:{t:'wphno',r},1)}return}

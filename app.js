@@ -71,6 +71,8 @@ async function pathType(pc){try{const st=await pc.getStats();let pair=null;
   if(!pair)return'';const l=st.get(pair.localCandidateId),m=st.get(pair.remoteCandidateId),t=[l&&l.candidateType,m&&m.candidateType];
   return t.includes('relay')?'relevo':t[0]==='host'&&t[1]==='host'?'casa':'internet'}catch(e){return''}}
 const KIND={casa:'directo por Wi-Fi',internet:'directo por internet',relevo:'por relevo'};
+/* qué caminos encontró un aparato para la conexión directa (para el registro de red): red de la casa, internet y relevo */
+function rtcTypes(sdp){const t=String(sdp||''),h=/typ host/.test(t),x=/typ srflx|typ prflx/.test(t),r=/typ relay/.test(t);return(h?'casa✓':'casa✗')+' '+(x?'internet✓':'internet✗')+' '+(r?'relevo✓':'relevo✗')}
 /* busca el servidor de mensajes que responde más rápido desde aquí */
 function fastestBroker(){if(BROKERS.length<2)return Promise.resolve(0);return new Promise(ok=>{let done=false;const cs=[];
   const fin=i=>{if(done)return;done=true;ok(i);cs.forEach(c=>{try{c.isConnected()&&c.disconnect()}catch(e){}})};
@@ -274,8 +276,13 @@ async function playRTC(){if(!RTC_OK||P.pc||MODE!=='play')return;const pc=new RTC
   dc.onopen=()=>{if(P.pc!==pc)return;P.dc=dc;P.dcAt=performance.now();P.rtcN=0;setStat('#pstat','Conectado directo','ok');later(800,async()=>{const k=await pathType(pc);if(P.dc===dc)setStat('#pstat',k==='relevo'?'Conectado por relevo':k==='casa'?'Conectado directo (Wi-Fi)':'Conectado directo','ok')})};dc.onclose=()=>{if(P.dc===dc){P.dc=null;setStat('#pstat','Conectado','ok');later(4000,()=>{if(P.pc===pc){dropP();playRTC()}})}};
   dc.onmessage=ev=>{if(P.dc===dc)P.dcAt=performance.now();let x;try{x=JSON.parse(ev.data)}catch(e){return}if(x&&typeof x==='object')playMsg('dc',x)};
   try{await pc.setLocalDescription(await pc.createOffer());await gathered(pc,2500);if(P.pc!==pc)return;psend({t:'rtc-offer',sdp:pc.localDescription.sdp},1)}catch(e){dropP();return}
-  /* si en 12 s no se abrió, sigue por el servidor y lo vuelve a intentar más tarde (hasta 4 veces) */
-  later(12000,()=>{if(P.pc===pc&&!dcOpen(dc)){dropP();P.rtcN=(P.rtcN||0)+1;if(P.rtcN<=4)later(15000*P.rtcN,()=>{if(MODE==='play'&&P.found&&!P.pc&&!dcOpen(P.dc))playRTC()})}})}
+  /* si en 12 s no se abrió, sigue por el servidor y lo vuelve a intentar más tarde: 15, 30, 45 y 60 s y luego cada 90 s
+     (v91: antes, tras 4 intentos ya no volvía a probar en toda la partida; al cambiar de app se gastaban solos). Le avisa a
+     la pantalla qué caminos encontró este celular para que salga en el registro de red de la sala. */
+  later(12000,()=>{if(P.pc===pc&&!dcOpen(dc)){psend({t:'rtc-fail',c:rtcTypes(pc.localDescription&&pc.localDescription.sdp),s:pc.iceConnectionState||''});dropP();P.rtcN=(P.rtcN||0)+1;rtcRetry(15000*Math.min(P.rtcN,4)+(P.rtcN>4?30000:0))}})}
+function rtcRetry(ms){clearTimeout(P.rtcT);P.rtcT=later(ms,()=>{if(MODE==='play'&&P.found&&!P.pc&&!dcOpen(P.dc)){if(document.hidden)rtcRetry(5000);else playRTC()}})}
+/* al regresar a la app o volver el internet, se intenta de nuevo luego luego */
+['visibilitychange','online'].forEach(ev=>(ev==='online'?window:document).addEventListener(ev,()=>{if(!document.hidden&&MODE==='play'&&P.found&&!P.pc&&!dcOpen(P.dc))rtcRetry(1500)}));
 /* tu propio animalito (cada jugador escoge el suyo; se guarda en este celular) */
 P.av=(a=>(a=avFix(a),AVM[a]?(LS.set('bt-myav',a),a):(()=>{const L=AVS3.filter(x=>!x.secret&&!x.lg&&!x.shop);const r=L[Math.floor(Math.random()*L.length)].id;LS.set('bt-myav',r);return r})()))(LS.get('bt-myav',''));
 const myAv=()=>P.av;

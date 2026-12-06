@@ -46,6 +46,8 @@ async function pathType(pc){try{const st=await pc.getStats();let pair=null;
   if(!pair)return'';const l=st.get(pair.localCandidateId),m=st.get(pair.remoteCandidateId),t=[l&&l.candidateType,m&&m.candidateType];
   return t.includes('relay')?'relevo':t[0]==='host'&&t[1]==='host'?'casa':'internet'}catch(e){return''}}
 const KIND={casa:'directo por Wi-Fi',internet:'directo por internet',relevo:'por relevo'};
+/* qué caminos encontró un aparato para la conexión directa (para el registro de red): red de la casa, internet y relevo */
+function rtcTypes(sdp){const t=String(sdp||''),h=/typ host/.test(t),x=/typ srflx|typ prflx/.test(t),r=/typ relay/.test(t);return(h?'casa✓':'casa✗')+' '+(x?'internet✓':'internet✗')+' '+(r?'relevo✓':'relevo✗')}
 /* busca el servidor de mensajes que responde más rápido desde aquí */
 function fastestBroker(){if(BROKERS.length<2)return Promise.resolve(0);return new Promise(ok=>{let done=false;const cs=[];
   const fin=i=>{if(done)return;done=true;ok(i);cs.forEach(c=>{try{c.isConnected()&&c.disconnect()}catch(e){}})};
