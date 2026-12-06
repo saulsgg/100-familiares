@@ -64,21 +64,21 @@ function pdPlay(tv){if(!tv||!tv.isConnected)return;const m=tv.dataset.m,fx=tv.cl
   if(lite()&&fx==='capri'){tv.querySelector('.pd-card').classList.add('pd-cpg');pdTint(tv,'#ff2a3a',.35,900);return}
   if(lite()){if(m==='st')tv.querySelectorAll('.pd-f[data-i="0"],.pd-f[data-i="1"]').forEach(f=>f.classList.add('pd-hot'));if(m==='mv')tv.querySelector('.pd-card').classList.add('pd-mvl');pdTint(tv,'#ff7a1a',.3,900);return}
   const at=(el,dx,dy)=>{const r=el.getBoundingClientRect();return[r.left-R.left+r.width*(dx==null?.5:dx),r.top-R.top+r.height*(dy==null?.5:dy)]};
-  /* «Robo en cámara lenta» (set «Papupistan»): todo se pone verde, las fichas viajan lento al marcador dejando ecos y el tiempo regresa de golpe */
+  /* «Robo en cámara lenta» (set «Papupistan»): todo se pone verde, las fichas proyectan sus fotogramas al marcador y el tiempo regresa de golpe */
   if(fx==='papu'){const F=[...tv.querySelectorAll('.pd-f[data-i="0"],.pd-f[data-i="1"]')],sc=tv.querySelector('.t0 b'),PC=['#21ffcf','#2dffa8','#3dff8a','#7dff4a','#c6ff4e'],GF='saturate(.4) sepia(.3) hue-rotate(65deg)',T=2500;
     tv.animate([{filter:'none'},{filter:GF,offset:.06},{filter:GF,offset:.8},{filter:'none'}],{duration:T+300});pdTint(tv,'#0a3a1c',.5,T);
     pdBit(tv,'pd-psc',`left:0;top:0;height:${H}px`,[{transform:'translateX(0)',opacity:1},{transform:`translateX(${W}px)`,opacity:.7}],{duration:500});
     if(m==='st'&&sc){const[x1,y1]=at(sc);
-      /* v2 (como el de la tele): de golpe salen 8 ecos que dibujan el camino hasta el marcador; luego la ficha los sigue lento y
-         cada eco que alcanza brilla y se apaga */
+      /* v3 (como el de la tele): la ficha se queda, brilla en verde y PROYECTA sus fotogramas hacia el marcador: un frente de luz
+         sale de ella y va dejando copias de luz (cada vez más chicas) que se apagan solas */
       const EZ=u=>u<.5?2*u*u:1-2*(1-u)*(1-u),EC=u=>`hsl(${Math.round(168-112*u)},100%,${Math.round(58+12*u)}%)`;
-      F.forEach((f,j)=>{const r=f.getBoundingClientRect(),x0=r.left-R.left,y0=r.top-R.top,w=r.width,h=r.height,dx=x1-(x0+w/2),dy=y1-(y0+h/2),d0=250+j*120,DA=300,tw0=d0+DA+150,D=1500;
-        const P=v=>{const u=EZ(v);return `translate(${(dx*u).toFixed(1)}px,${(dy*u-Math.sin(u*Math.PI)*h*1.2).toFixed(1)}px) scale(${(1-.6*u).toFixed(2)})`},css=c=>`left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;border-color:${c};color:${c}`;
-        f.animate([{filter:'none'},{filter:'saturate(.2) brightness(.55)',offset:.15},{filter:'saturate(.2) brightness(.55)',offset:.85},{filter:'none'}],{duration:T});
-        const K=[{transform:P(0),opacity:0}];for(let k=0;k<=10;k++)K.push({transform:P(k/10),opacity:1,offset:+(.04+.9*k/10).toFixed(3)});K.push({transform:P(1),opacity:0});
-        pdBit(tv,'pd-pg',css('#efffd8'),K,{duration:Math.round(D/.9),delay:tw0-Math.round(D/.9*.04),easing:'linear',fill:'both'});
-        for(let k=0;k<8;k++){const u=(k+1)/9,tA=d0+Math.round(DA*u),du=tw0+Math.round(D*u)+120-tA,w2=x=>Math.max(0,Math.min(1,x/du));
-          pdBit(tv,'pd-pg',css(EC(u)),[{transform:P(u),opacity:0},{transform:P(u),opacity:1,offset:w2(30)},{transform:P(u),opacity:.55,offset:w2(260)},{transform:P(u),opacity:.5,offset:w2(du-160)},{transform:P(u),opacity:1,offset:w2(du-110)},{transform:P(u),opacity:0}],{duration:du,delay:tA,easing:'linear',fill:'both'})}})}
+      F.forEach((f,j)=>{const r=f.getBoundingClientRect(),x0=r.left-R.left,y0=r.top-R.top,w=r.width,h=r.height,dx=x1-(x0+w/2),dy=y1-(y0+h/2),d0=250+j*150,PD=750,FL=1000;
+        const P=v=>{const u=EZ(v);return `translate(${(dx*u*.92).toFixed(1)}px,${(dy*u*.92-Math.sin(u*Math.PI)*h*1.1).toFixed(1)}px) scale(${(1-.45*u).toFixed(2)})`},css=c=>`left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;border-color:${c};color:${c}`;
+        f.animate([{filter:'none'},{filter:'sepia(1) saturate(4) hue-rotate(72deg) brightness(1.3)',offset:.08},{filter:'sepia(1) saturate(4) hue-rotate(72deg) brightness(1.3)',offset:.85},{filter:'none'}],{duration:T-d0,delay:d0});
+        const N=11;for(let k=1;k<=N;k++){const u=k/(N+1),tA=d0+Math.round(PD/.9*.03+PD*u);
+          pdBit(tv,'pd-pg',css(EC(k/N)),[{transform:P(u)+' scale(1.08)',opacity:0},{transform:P(u),opacity:1,offset:.05},{transform:P(u),opacity:.6,offset:.25},{transform:P(u),opacity:.5,offset:.7},{transform:P(u),opacity:0}],{duration:FL,delay:tA,easing:'linear',fill:'both'})}
+        const K=[{transform:P(0),opacity:0}];for(let k=0;k<=12;k++)K.push({transform:P(k/12),opacity:1,offset:+(.03+.9*k/12).toFixed(3)});K.push({transform:P(1),opacity:0});
+        pdBit(tv,'pd-pg',css('#efffd8'),K,{duration:Math.round(PD/.9),delay:d0,easing:'linear',fill:'both'})})}
     setTimeout(()=>{if(!tv.isConnected)return;pdTint(tv,'#d6ffe2',.55,450);tv.animate([{transform:'none'},{transform:'translateX(-6px)',offset:.25},{transform:'translateX(4px)',offset:.5},{transform:'none'}],{duration:320});
       if(m==='st'&&sc){sc.textContent='177';sc.animate([{transform:'scale(1.6)',color:'#3dff8a'},{transform:'none'}],{duration:500})}},T);return}
   /* «Pulso EMP» (set «Caprini»): su tarjeta junta un campo rojo, suelta rayos a las orillas, revienta el pulso, la mini tele se apaga

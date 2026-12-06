@@ -404,7 +404,20 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   cada uno congelado en otro paso del galope y de otro color, recortados en la salida (`.hr-lane.hz-pp .hr-go`). Aura `AU.papu` más
   delgada: cada 4.6 s el aro da un tirón de lado a lado y deja 7 ecos de colores (en chiquito se recorta al círculo, como todas). Título
   `ti_papu` = **«Edgerunner»**. La versión chica (`CARD.papu`) y la mini demo del vestidor (`pdPlay`) hacen lo mismo. Video:
-  `papu_grabar.py`. 📨 Esperando su visto bueno.
+  `papu_grabar.py`. ✅ Le encantó («excelentísimo»), con dos cambios:
+  🔁 **v3 (dic 2026)**: **letras** (`wrPapuIn` en `logros.js`) con muchos fotogramas: cada letra llega en vertical (una de arriba, la
+  siguiente de abajo, para que su columna de ecos no se encime con las de al lado), primero 5 ecos de luz dibujan su camino y la letra
+  los sigue soltando un eco cada vez que avanza casi media letra; los ecos van en un lienzo (`canvas` dentro de `.ppx`) con «sellos» de
+  cada letra pintados en 8 colores (`EC`), así salen cientos sin trabarse. **Robo** (`FXP.papu.st`): ya no parece que el marcador se
+  traga las fichas: la ficha **se queda** (brilla y tiembla) y **proyecta sus fotogramas** hacia el marcador: un frente de luz va dejando
+  copias de luz cada `SPD` px (cada vez más chicas, sin meterse al marcador) que se apagan solas; el marcador brilla al llegar el frente.
+  La mini demo del vestidor hace lo mismo. Video: `papu3_grabar.py` → `papu3.mp4`. 📨 Esperando su visto bueno.
+- 📨 **Después de Papupistan y Caprini (lo pidió el dueño, dic 2026)**: (1) **regalar cualquier set** (también de edición limitada; lista
+  automática de sets) con **mensaje** del creador; al abrir el juego, animación de **caja de regalo** con el mensaje y las piezas que
+  salen, y botones «🎬 Ver el set» y «Ponérmelo todo»; (2) **vitrina del set** (showcase): escenario aparte sin tablero donde cada pieza
+  tiene su momento corto (entrada, aura en grande, letras, título, burbuja, fondo, caballo, poderes) con nombre y explicación, ~30-40 s,
+  botón en el vestidor para quien tenga el set; cada set al terminarse lleva su vitrina (después, versión de tele desde la sala).
+  (3) **mejorar muchísimo los sets de Lava y Atemporal** con el nivel de trabajo de Papupistan/Caprini.
 - 📨 **Set «Caprini»** (regalo, dic 2026; DEMO en **rojo**, sin personaje: una IA rebelde de campos electromagnéticos; ids `*_capri`,
   `set:'capri'`): aura `AU.capri` «Campo magnético», letras `capri` (`wrCapIn`), título «IA Rebelde» (`.tit-capri`), burbuja
   «Interferencia» (`.bu-capri`), fondo «Tormenta eléctrica» (`FOND.fo_capri`), caballo «Corcel magnético» (`HSKIN.capri`, rayos
