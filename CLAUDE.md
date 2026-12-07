@@ -811,6 +811,22 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
 - **Misiones y racha del evento**: 6 misiones (3 Especiales, 25 atinadas, 5 preguntas del día, 8 veces la #1, 6 ganadas →
   título «Espíritu Navideño», 7 días distintos → «Rey Mago del Tablero») y racha de días seguidos jugando (3, 5, 7 →
   «Alma de la Posada», 10, 14).
+- ✅ **v92 (dic 2026, lo pidió el dueño: «que el evento de diciembre empiece ya»)**: el evento `navidad` va del **1 de diciembre al 6 de
+  enero** (`a:'12-01'`). Navidad y Reyes siguen siendo lo más fuerte: «días grandes» `hot` (24, 25 y 31 dic, 1 y 6 ene; `evHot()`
+  en `eventos.js`) con la ficha 3 veces más fácil (`hotX`) y regalo de 150 🪙 (`hotGift`, en `evGift` de `diario.js`). Como el
+  evento es más largo, la ficha bajó a `tok:{g:.005,q:.008,m:.03}` (~55-60 % jugando seguido) y las misiones piden más (5
+  Especiales, 40 atinadas, 10 preguntas del día, 12 veces la #1, 8 ganadas, 10 días) y la racha llega a 21 días (+600).
+  **Tienda del evento**: piezas de `SHOP` con `ev:'navidad',evs:1` (gorro navideño, astas de reno, piel de caramelo, fondo noche
+  de posada, burbuja de bastón de caramelo y los títulos «Duende del Tablero» y «Más Calientito que el Ponche»; dibujos
+  provisionales en `ACC`/`SKPAL`/`FOND` de `tienda.js` y `.bu-navidad` en `cmd.css`). Solo se compran mientras dura el evento;
+  salen arriba de la tiendita (`#shopev`, se redibuja con un `MutationObserver` de `#shopg`) y en «Hoy → Evento»
+  (`evShopHTML`/`evShopDraw` y el clic `[data-evbuy]` en `diario.js`). Prueba: `tdia`.
+- ✅ **Pregunta del día del grupo para todos (v92)**: el servidor junta las respuestas de los dos grupos del jugador (`diaver` con
+  `g:[fam,ami]`) y dice si ya está la suya (`me`); si contestaste antes de que la tele te diera la llave del grupo, el celular la
+  vuelve a mandar sola (`qdLoad`). Antes de contestar se ve quién ya contestó; al contestar, qué dijeron (`qdGrpHTML`). Con
+  «Hoy» abierto se refresca cada 40 s. Prueba: `tqdg` (servidor de prueba, como `tresc`).
+- ✅ **Texto de las estampas (v92)**: dice de qué colección es («🧩 Estampa de la colección «Pirata» 🏴‍☠️: ya no se compra…»).
+  `trar` ya pasa (también se puso al día lo de «3 de 57 logros», que ahora está en `#lgsumt`).
 - **Cumpleaños**: al abrir el vestidor sale la tarjetita (día y mes; «Ahora no» no vuelve a preguntar). Ese día: +300 🪙,
   marco dorado con 🎂 en la sala de la tele y mañanitas (`sounds/musica/mananitas.mp3`, del arreglo propio) una vez al día.
 - **Avisos**: con «periodicsync» del sw.js (sin servidor de push): el celular deja su estado en la caché `bt-estado`. Solo
@@ -982,7 +998,7 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   el probador): se actualizaron las pruebas. `tw` (aventar la ruleta) falló por «el gesto salió flojo»: pasa sola cuando la
   máquina no está ocupada (esa noche corrían dos rondas de pruebas a la vez).
 - Segunda ronda completa con todo lo de la noche junto (incluidas `ttuto`, `tclas` y `tevo`): **las 98 bien**.
-- `trar` (prueba del servidor propio, no está en la ronda completa) ya fallaba antes de la v90: espera «57 logros» y que
+- ✅ (arreglado en la v92) `trar` (prueba del servidor propio, no está en la ronda completa) ya fallaba antes de la v90: espera «57 logros» y que
   un aura de la tienda diga «de la tiendita y de la colección Pirata». Seguramente quedó vieja con los cambios de la noche
   (estampas y logros); falta revisarla.
 - Ronda de la v88 (100 pruebas): solo `tdia` falló, y era la prueba: las misiones del día salen al azar y le tocó «Contesta la

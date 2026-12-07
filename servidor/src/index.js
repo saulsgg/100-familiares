@@ -252,8 +252,11 @@ export class Cuentas extends DurableObject {
         const kt = 'dt:' + d, T = (await S.get(kt)) || { q: qi, qt: String(b.qt || '').slice(0, 120), a: {} }, nk = ans.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ ]/g, '').trim();
         if (nk && !(T.u = T.u || {})[b.uid]) { T.u[b.uid] = 1; T.a[nk] = (T.a[nk] || 0) + 1; await S.put(kt, T); }
       }
-      const L = gs.length ? ((await S.get('dg:' + d + ':' + gs[0])) || {}) : {};
-      return json({ ok: 1, L: Object.values(L).sort((x, y) => x[2] - y[2]).map(x => [x[0], x[1]]) });
+      /* dic 2026: se juntan las respuestas de los grupos del jugador (Familia y Amigos) y se le dice si ya está la suya
+         (si contestó antes de tener la llave de su grupo, el celular la vuelve a mandar) */
+      const L = {};
+      for (const g of gs) Object.assign(L, (await S.get('dg:' + d + ':' + g)) || {});
+      return json({ ok: 1, me: L[b.uid] ? 1 : 0, L: Object.values(L).sort((x, y) => x[2] - y[2]).map(x => [x[0], x[1]]) });
     }
     /* el creador ve lo más contestado de los últimos días (para armar preguntas nuevas) */
     if (a === 'diatop') {

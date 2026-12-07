@@ -7,15 +7,20 @@
      En la tele también sirve ?ev=navidad en la dirección.
    - La decoración se arma aquí mismo (CSS y capas); en modo ligero (.lite) o teles viejas (.tvlow) va quieta. */
 const EVS=[
-  {id:'navidad',e:'🎄',n:'Navidad a Reyes',big:1,a:'12-24',b:'01-06',deco:'nav',esp:'Especial de Navidad',
+  /* dic 2026 (lo pidió el dueño): el evento dura todo diciembre hasta el 6 de enero; Navidad y Reyes siguen siendo lo más
+     fuerte: en los «días grandes» (hot) la ficha cae 3 veces más fácil (hotX) y hay regalo del día (hotGift). Tienda del
+     evento: las piezas de SHOP con ev:'navidad' y evs:1 (diario.js, evShop). */
+  {id:'navidad',e:'🎄',n:'Navidad a Reyes',big:1,a:'12-01',b:'01-06',deco:'nav',esp:'Especial de Navidad',
     item:'au:au_navidad',itemN:'Aura «Nevada mágica»',
-    /* probabilidad de la ficha (ver CLAUDE.md, «Decisiones de la noche»): por partida, por pregunta del día y por misión */
-    tok:{g:.01,q:.015,m:.04},
+    hot:{'12-24':'Nochebuena','12-25':'Navidad','12-31':'Fin de año','01-01':'Año Nuevo','01-06':'Día de Reyes'},hotX:3,hotGift:150,
+    /* probabilidad de la ficha (ver CLAUDE.md, «Decisiones de la noche»): por partida, por pregunta del día y por misión.
+       Con el evento más largo (37 días) se bajó para que siga siendo de panzazo (~55-60 % jugando seguido) */
+    tok:{g:.005,q:.008,m:.03},
     egg:{c:300,h:'Hay un secreto navideño escondido en la app. Nadie te va a decir dónde… pero dicen que hay que pegarle con ganas.'},
-    msn:[{k:'evg',n:3,c:120,t:'Juega 3 partidas Especiales de Navidad'},{k:'hits',n:25,c:150,t:'Atina 25 respuestas'},
-      {k:'qd',n:5,c:120,t:'Contesta 5 preguntas del día'},{k:'ones',n:8,c:150,t:'Atina 8 veces la respuesta #1'},
-      {k:'wins',n:6,c:200,t:'Gana 6 partidas',it:'ti:ti_navidad'},{k:'evd',n:7,c:250,t:'Juega 7 días distintos del evento',it:'ti:ti_reyes'}],
-    rch:[[3,60],[5,100],[7,150,'ti:ti_posada'],[10,200],[14,400]]},
+    msn:[{k:'evg',n:5,c:150,t:'Juega 5 partidas Especiales de Navidad'},{k:'hits',n:40,c:180,t:'Atina 40 respuestas'},
+      {k:'qd',n:10,c:150,t:'Contesta 10 preguntas del día'},{k:'ones',n:12,c:180,t:'Atina 12 veces la respuesta #1'},
+      {k:'wins',n:8,c:220,t:'Gana 8 partidas',it:'ti:ti_navidad'},{k:'evd',n:10,c:300,t:'Juega 10 días distintos del evento',it:'ti:ti_reyes'}],
+    rch:[[3,60],[5,100],[7,150,'ti:ti_posada'],[10,200],[14,400],[21,600]]},
   /* fechas chicas: regalo por entrar cada día (fichas); el último día uno más grande */
   {id:'reyes0',e:'👑',n:'Día de la Candelaria',a:'02-02',b:'02-02',gift:[60]},
   {id:'amor',e:'💘',n:'Día del Amor y la Amistad',a:'02-12',b:'02-14',gift:[30,30,80]},
@@ -45,6 +50,8 @@ function evKey(e,d){d=d||evToday();if(!e)return '';let y=d.getFullYear();if(e.a>
 function evDay(e,d){d=d||evToday();if(!e)return 0;const k=evKey(e,d),y=+k.split('-').pop(),[m,dd]=e.a.split('-').map(Number),s=new Date(y,m-1,dd,12);return Math.max(0,Math.round((d-s)/864e5))}
 function evLen(e){const[m1,d1]=e.a.split('-').map(Number),[m2,d2]=e.b.split('-').map(Number),s=new Date(2001,m1-1,d1),f=new Date(e.a>e.b?2002:2001,m2-1,d2);return Math.round((f-s)/864e5)+1}
 function evLeft(e,d){return e?Math.max(0,evLen(e)-1-evDay(e,d)):0}
+/* ¿hoy es un «día grande» del evento (Nochebuena, Navidad…)? da su nombre o '' */
+function evHot(e,d){return e&&e.hot&&e.hot[evMD(d||evToday())]||''}
 /* ¿esta pregunta se puede usar? las de evento solo en su evento y en partida Especial */
 const evQOk=(q,esp)=>!q.ev||(!!esp&&q.ev===esp&&!!evNow()&&evNow().id===q.ev);
 

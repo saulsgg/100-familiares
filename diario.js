@@ -123,11 +123,13 @@ function evStreak(){const e=evNow();if(!e||!e.big||!e.rch)return;const k=evKey(e
 const evStreakN=()=>{const e=evNow();if(!e||!e.big)return 0;const D=evDays(evKey(e));let n=0,d=today();if(!D.includes(d))d=dayAdd(d,-1);while(D.includes(d)){n++;d=dayAdd(d,-1)}return n};
 /* ficha de evento: muy rara; da el artículo exclusivo (solo sale así) */
 function tokRoll(src){const e=evNow();if(!e||!e.big||!e.tok||!e.item)return false;if(PF.own[e.item])return false;
-  const p=+e.tok[src]||0,force=LS.get('ev-tokforce',0);if(!(force||Math.random()<p))return false;
+  const p=(+e.tok[src]||0)*(evHot(e)?e.hotX||1:1),force=LS.get('ev-tokforce',0);if(!(force||Math.random()<p))return false;
   PF.own[e.item]=1;PF.rw['tok:'+evKey(e)]=Date.now();save();
   B.UNQ.push({id:'tok',r:6,ic:'🎟️',lab:'¡FICHA DE EVENTO!',n:e.itemN||'Artículo exclusivo',d:`La ficha más rara de «${e.n}». Casi nadie la saca.`,x:'Es tuya: ve a ponértela en el vestidor'});B.unlNext();return true}
 /* regalos de las fechas chicas: uno por día */
-function evGift(){const e=evNow();if(!e||!e.gift)return;const id='eg:'+evKey(e)+':'+today();if(PF.rw[id])return;PF.rw[id]=Date.now();
+function evGift(){const e=evNow();if(e&&e.hotGift){const h=evHot(e),id='eh:'+evKey(e)+':'+today();if(h&&!PF.rw[id]){PF.rw[id]=Date.now();B.coinAdd(e.hotGift);save();
+    B.UNQ.push({id:'eg',r:3,ic:e.e,lab:`¡Feliz ${h}!`,n:e.n,d:'Hoy la ficha de evento cae 3 veces más fácil',x:`+${e.hotGift} 🪙`});later(1500,B.unlNext)}}
+  if(!e||!e.gift)return;const id='eg:'+evKey(e)+':'+today();if(PF.rw[id])return;PF.rw[id]=Date.now();
   const i=Math.min(e.gift.length-1,evDay(e)),c=e.gift[i];B.coinAdd(c);save();
   B.UNQ.push({id:'eg',r:i===e.gift.length-1?3:1,ic:e.e,lab:'¡Regalo del día!',n:e.n,d:i===e.gift.length-1?'¡El regalo grande del último día!':'Entra mañana por otro',x:`+${c} 🪙`});later(1500,B.unlNext)}
 /* el secreto del evento (Navidad: una piñata escondida; hay que pegarle 9 veces, como las 9 posadas) */
@@ -149,10 +151,18 @@ async function qdSend(a){a=String(a||'').trim().replace(/\s+/g,' ').slice(0,40);
   if(Math.random()<.12){const s=stDrop('pregunta del día');if(s)x+=` · 🧩 ${s.n}`}tokRoll('q');
   const n=qdStreak();if(n>0&&n%7===0&&!PF.rw['qs:'+d]){PF.rw['qs:'+d]=Date.now();B.coinAdd(200);cAdd('pxp',XP.q7);const s=stDrop('racha de 7 días');x+=` · ¡Racha de ${n} días! +200 🪙`+(s?` · 🧩 ${s.n}`:'');save()}
   toast('📅 ¡Gracias por contestar! '+x);
-  const g=Object.values(GRK()).filter(v=>typeof v==='string').slice(0,2);
-  try{const r=await B.accPost('dia',{d,q:q.i,qt:q.q,a,n:PF.nm||(B.P&&B.P.name)||'',g});if(r&&Array.isArray(r.L))QDV=r.L}catch(e){}
+  const g=grKeys();
+  try{const r=await B.accPost('dia',{d,q:q.i,qt:q.q,a,n:PF.nm||(B.P&&B.P.name)||'',g});if(r&&Array.isArray(r.L)){QDV=r.L;if(g.length)QDR=d}}catch(e){}
   check();draw()}
-async function qdLoad(){const g=GRK(),k=g.fam||g.ami;if(!k||!PF.qd[today()])return;try{const r=await B.accPost('diaver',{d:today(),g:k});if(r&&Array.isArray(r.L)){QDV=r.L;if(DT==='hoy')draw()}}catch(e){}}
+/* dic 2026 (lo pidió el dueño): todos ven lo que contestó su grupo (los dos grupos juntos). Antes de contestar se ve quién ya
+   contestó y, al contestar, qué dijeron. Si la tuya no está (contestaste antes de que la tele te diera la llave del grupo), se
+   vuelve a mandar. Mientras «Hoy» está abierto se refresca cada 40 s. */
+const grKeys=()=>Object.values(GRK()).filter(v=>typeof v==='string').slice(0,2);
+let QDT=0,QDR='';
+async function qdLoad(){const g=grKeys(),d=today();if(!g.length)return;try{const r=await B.accPost('diaver',{d,g});if(!r||!Array.isArray(r.L))return;QDV=r.L;
+    const a=PF.qd[d];if(a&&!r.me&&QDR!==d){QDR=d;const q=qdOf();const r2=await B.accPost('dia',{d,q:q.i,qt:q.q,a,n:PF.nm||(B.P&&B.P.name)||'',g});if(r2&&Array.isArray(r2.L))QDV=r2.L}
+    if(DT==='hoy'&&!$('#dia').hidden)draw()}catch(e){}
+  clearTimeout(QDT);QDT=later(40000,()=>{if(!$('#dia').hidden)qdLoad()})}
 
 /* ===================== CUMPLEAÑOS (solo día y mes) ===================== */
 const isBday=()=>!!PF.bd&&PF.bd===today().slice(5);
@@ -230,11 +240,20 @@ window.__brag={bragCard,bragPick,set(m){FINX=m}};
 let DT='hoy';
 const bar=(p,n)=>`<span class="dia-bar"><i style="width:${Math.round(100*Math.min(1,p/n))}%"></i></span>`;
 const misHTML=L=>L.map(x=>`<li class="dia-m${x.done?' ok':''}"><i aria-hidden="true">${x.e}</i><span><b>${esc(x.t)}</b>${bar(x.p,x.n)}<small>${x.done?'✅ ¡Cumplida!':x.p+' de '+x.n}</small></span><em>+${x.c} 🪙</em></li>`).join('');
+/* lo que contestó el grupo: con tu respuesta ya dada se ve todo; antes, solo quién ya contestó */
+function qdGrpHTML(a){const me=PF.nm||(B.P&&B.P.name)||'';
+  if(!grKeys().length)return `<p class="dia-s">👨‍👩‍👧 Juega una partida en la tele de tu grupo y aquí vas a ver lo que contestaron los demás.</p>`;
+  if(!QDV)return `<p class="dia-s">Cargando lo que dijo tu grupo…</p>`;
+  const L=QDV.filter(x=>!(a&&x[0]===me&&x[1]===a));
+  if(!L.length)return `<p class="dia-s">👀 Todavía nadie más de tu grupo contesta. ¡Diles!</p>`;
+  if(!a)return `<p class="dia-s">👀 Ya contestaron: <b>${L.slice(0,12).map(x=>esc(x[0]||'Alguien')).join(', ')}</b>${L.length>12?'…':''}. Contesta para ver qué dijeron.</p>`;
+  return `<h4 class="dia-gh">👨‍👩‍👧 Lo que dijo tu grupo</h4><ul class="dia-grp">${L.slice(0,30).map(x=>`<li><b>${esc(x[0]||'Alguien')}</b> ${esc(x[1]||'')}</li>`).join('')}</ul>`}
 function tabHoy(){const q=qdOf(),a=PF.qd[today()],s=qdStreak(),L=missions().filter(x=>x.g==='md');
   const nx=7-(s%7||7)+ (s%7===0&&s>0&&a?7:0);
   return `<section class="dia-card dia-qd"><h3>📅 Pregunta del día</h3><p class="dia-q">${esc(q.q)}</p>`+
-    (a?`<p class="dia-mine">Tú dijiste: <b>${esc(a)}</b></p>`+(QDV?`<ul class="dia-grp">${QDV.slice(0,12).map(x=>`<li><b>${esc(x[0]||'Alguien')}</b> ${esc(x[1]||'')}</li>`).join('')||'<li>Todavía nadie de tu grupo contesta.</li>'}</ul>`:`<p class="dia-s">${Object.keys(GRK()).length?'Cargando lo que dijo tu grupo…':'Juega una partida en la tele de tu grupo para ver lo que contestaron.'}</p>`)
-      :`<form class="dia-f" id="qdf"><input id="qdi" maxlength="40" placeholder="Tu respuesta…" autocomplete="off" enterkeyhint="send" aria-label="Tu respuesta"><button type="submit" class="big">Contestar</button></form><p class="dia-s">Da 20 🪙. Lo que contestes se ve en tu grupo y sirve para inventar preguntas nuevas.</p>`)+
+    (a?`<p class="dia-mine">Tú dijiste: <b>${esc(a)}</b></p>`
+      :`<form class="dia-f" id="qdf"><input id="qdi" maxlength="40" placeholder="Tu respuesta…" autocomplete="off" enterkeyhint="send" aria-label="Tu respuesta"><button type="submit" class="big">Contestar</button></form><p class="dia-s">Da 20 🪙. Lo que contestes lo ve tu grupo y sirve para inventar preguntas nuevas.</p>`)+
+    qdGrpHTML(a)+
     `<p class="dia-rch">🔥 Racha: <b>${s} ${s===1?'día':'días'}</b> · ${a?'¡Vuelve mañana!':'Contesta hoy para no perderla'} · cada 7 días seguidos: <b>+200 🪙 y una estampa</b>${s?` (faltan ${7-(s%7)||7})`:''}</p></section>`+
     `<section class="dia-card"><h3>✅ Misiones de hoy <small>cambian a medianoche</small></h3><ul class="dia-ms">${misHTML(L)}</ul></section>`+
     chHTML()+
@@ -248,6 +267,7 @@ function tabEv(){const e=evNow();if(!e)return '<p class="dia-s">Ahorita no hay e
   if(!e.big)return `<section class="dia-card"><h3>${e.e} ${esc(e.n)}</h3><p class="dia-s">Entra cada día del evento y llévate un regalo.${left?` Quedan ${left} ${left===1?'día':'días'}.`:' ¡Hoy es el último día!'}</p></section>`;
   const L=missions().filter(x=>x.g==='me'),n=evStreakN(),k=evKey(e),tok=!!PF.own[e.item],egg=!!PF.rw['egg:'+k];
   return `<section class="dia-card dia-evh"><h3>${e.e} ${esc(e.n)} <small>${left?`quedan ${left} ${left===1?'día':'días'}`:'¡último día!'}</small></h3><p class="dia-s">En la tele escojan la partida <b>${esc(e.esp)}</b> para las preguntas del evento. Todo se decora mientras dura.</p></section>`+
+    (h=>h?`<section class="dia-card dia-evs">${h}</section>`:'')(evShopHTML())+
     `<section class="dia-card dia-tok${tok?' ok':''}"><h3>🎟️ Ficha de evento</h3><div class="dia-tokr"><i class="prof-av${auraCls(String(e.item).split(':')[1])}">${avSVG(B.myAvF())}</i><span><b>${esc(e.itemN)}</b><small>${tok?'✅ ¡La conseguiste!':'Muy, muy rara. Puede caer al terminar una partida, al contestar la pregunta del día o al cumplir misiones del evento. Solo se consigue así.'}</small></span></div></section>`+
     `<section class="dia-card"><h3>✅ Misiones del evento</h3><ul class="dia-ms">${misHTML(L)}</ul></section>`+
     `<section class="dia-card"><h3>🔥 Racha del evento: ${n} ${n===1?'día':'días'}</h3><p class="dia-s">Juega una partida cada día del evento.</p><ol class="dia-rch2">${e.rch.map(([d,c,it])=>`<li class="${PF.rw['evr:'+k+':'+d]?'ok':''}"><b>${d}</b><small>${it?'🏷️ '+esc((itemOf(it)||{}).n||''):'+'+c+' 🪙'}</small></li>`).join('')}</ol></section>`+
@@ -284,5 +304,27 @@ function palb(){const e=$('#palbn');if(!e)return;const n=EST.filter(x=>PF.own[x.
 try{evDecoApply(['.hcard.hc-create','.hmini','#dia .prof-h','#prof .prof-h','#shop .prof-h'])}catch(e){}
 roll();later(800,()=>{evGift();bdayCheck();check();hiDia();notifPrep();eggPlace()});
 setInterval(()=>{roll();hiDia()},60000);
+/* ===================== TIENDA DEL EVENTO (dic 2026, lo pidió el dueño) =====================
+   Las piezas de SHOP con ev:<id del evento> y evs:1 se compran solo mientras dura ese evento. Sale arriba de la tiendita
+   (#shopev, se vuelve a dibujar cada vez que la tiendita se dibuja) y en «Hoy → Evento». Ya compradas se quedan para siempre. */
+const EVSHK={sk:'sk',ac:'ac',fo:'fo',au:'a',ti:'t',wr:'w',hz:'h',bu:'bu',ce:'ce'};
+const evShopL=e=>e?SHOP.filter(x=>x.evs&&x.ev===e.id):[];
+const evOn=it=>it.k==='av'?B.P.av===it.id:PF.eq[EVSHK[it.k]]===it.id;
+function evShopHTML(){const e=evNow(),L=evShopL(e);if(!e||!L.length)return '';const left=evLeft(e),coin=PF.coin||0;
+  const card=it=>{const k=it.k+':'+it.id,mine=!!PF.own[k],on=mine&&evOn(it),R0=RAR[it.r];let pv='';try{pv=B.shopPrev(it)}catch(x){}
+    return `<div class="shop-c r${it.r}${mine?' own':''}" style="--rc:${R0.c}"><button type="button" class="shop-pv" data-evpv="${k}" aria-label="Ver ${esc(it.n)}">${pv}</button><small class="shop-r">${R0.n} · ${SHOPK[it.k]}</small><b class="shop-n">${esc(it.n)}</b>`+
+      `<button type="button" class="shop-b${mine?(on?' on':' wear'):coin<it.p?' poor':''}" data-evbuy="${k}">${mine?(on?'✔ Lo traes puesto':'✨ Ponértelo'):'🪙 '+it.p}</button></div>`};
+  const sh=[];for(let i=0;i<L.length;i+=3)sh.push(`<div class="shop-shelf">${L.slice(i,i+3).map(card).join('')}</div>`);
+  return `<h4 class="shop-sh evs-h">${e.e} Tienda del evento «${esc(e.n)}» <small>${left?`quedan ${left} ${left===1?'día':'días'}`:'¡último día!'} · solo se compra durante el evento</small></h4>`+sh.join('')}
+function evShopDraw(){const a=$('#shopev');if(a){const h=evShopHTML();a.innerHTML=h;a.hidden=!h}if(DT==='ev'&&!$('#dia').hidden)draw()}
+document.addEventListener('click',ev=>{const pv=ev.target.closest('[data-evpv]'),b=ev.target.closest('[data-evbuy]');
+  if(pv){if(!RM())pv.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:300});return}
+  if(!b)return;const k=b.dataset.evbuy,it=SHOPM[k],e=evNow();if(!it||!it.evs)return;
+  if(PF.own[k]){if(!evOn(it)){PF.eq[EVSHK[it.k]]=it.id;PF.eq=eqClean(PF.eq);save();try{B.drawMe()}catch(x){}try{B.meSend()}catch(x){}toast('¡Listo! Ya lo traes puesto');evShopDraw()}return}
+  if(!e||e.id!==it.ev){toast('La tienda del evento ya cerró.');evShopDraw();return}
+  if((PF.coin||0)<it.p){toast(`Te faltan ${it.p-(PF.coin||0)} fichas. ¡Sigue jugando!`);return}
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.classList.add('sure');b.textContent=`¿Comprar por ${it.p}? Toca otra vez`;clearTimeout(b._t);b._t=later(3500,()=>{if(b.isConnected)evShopDraw()});return}
+  PF.coin-=it.p;PF.own[k]=1;save();try{B.coinDraw()}catch(x){}evShopDraw();toast(`¡${it.n} ya es tuyo! Toca «Ponértelo» para usarlo`)});
+{const g=$('#shopg');if(g&&window.MutationObserver)new MutationObserver(()=>{const a=$('#shopev');if(a){const h=evShopHTML();if(a.innerHTML!==h)a.innerHTML=h;a.hidden=!h}}).observe(g,{childList:true})}
 window.__dia={open,draw,check,missions,chCur,chRoll,chCheck,chBuy,stDrop,tokRoll,qdSend,pxp,plv,EST,PASS,evStreakN,qdStreak};
 })();

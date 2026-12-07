@@ -56,6 +56,18 @@ async def main():
         await q.click('#diatabs [data-dt=alb]');await q.wait_for_timeout(300)
         ok(await q.evaluate('document.querySelector("#diabody").textContent.includes("estampas")'),'el álbum se ve en «Hoy → Álbum»')
         await q.click('#diax');await q.wait_for_timeout(300)
+        # tienda del evento (dic 2026): arriba de la tiendita y en «Hoy → Evento»; se compra con dos toques y se pone
+        await q.evaluate('__bt.PF.coin=2000;__bt.shopOpen()');await q.wait_for_timeout(500)
+        d=await q.evaluate('({vis:!document.querySelector("#shopev").hidden,n:document.querySelectorAll("#shopev [data-evbuy]").length,t:document.querySelector("#shopev").textContent})')
+        ok(d['vis'] and d['n']==7 and 'Tienda del evento' in d['t'],f'arriba de la tiendita está la tienda del evento ({d["n"]} piezas)')
+        await q.click('#shopev [data-evbuy="ac:ac_santa"]');await q.click('#shopev [data-evbuy="ac:ac_santa"]');await q.wait_for_timeout(300)
+        d=await q.evaluate('({own:!!__bt.PF.own["ac:ac_santa"],coin:__bt.PF.coin})')
+        ok(d['own'] and d['coin']==2000-180,f'se compra el «Gorro navideño» con dos toques ({d["coin"]})')
+        await q.click('#shopev [data-evbuy="ac:ac_santa"]');await q.wait_for_timeout(300)
+        ok(await q.evaluate('__bt.PF.eq.ac==="ac_santa"'),'y se pone con otro toque')
+        await q.click('#shopx');await q.evaluate('__dia.open("ev")');await q.wait_for_timeout(300)
+        ok(await q.evaluate('document.querySelectorAll("#diabody .dia-evs [data-evbuy]").length===7'),'la tienda del evento también está en «Hoy → Evento»')
+        await q.click('#diax');await q.wait_for_timeout(300)
         # perfil: botón del álbum
         await q.evaluate('__bt.profOpen()');await q.wait_for_timeout(600)
         t=await q.text_content('#palbn');ok('Llevas' in t,f'en el perfil está el botón del álbum («{t[:40]}…»)')

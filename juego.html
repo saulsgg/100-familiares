@@ -2168,6 +2168,9 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .chat-m .bub.bu-neon p,.shop-bu.bu-neon p{background:#140a30;color:#d9fbff;box-shadow:inset 0 0 0 2px #00e5ff,0 0 12px rgba(0,229,255,.55)}
 .chat-m .bub.bu-oro p,.shop-bu.bu-oro p{background:linear-gradient(135deg,#fff0a0,#e0a816);color:#3a2600;box-shadow:0 0 12px rgba(255,210,63,.5)}
 .chat-m .bub.bu-oro p b{color:#7a4a00}
+/* burbuja de la tienda del evento de Navidad (provisional): orilla de bastón de caramelo */
+.chat-m .bub.bu-navidad p,.shop-bu.bu-navidad p{background:linear-gradient(#fff6f7,#ffe3e8) padding-box,repeating-linear-gradient(45deg,#e8333f 0 7px,#fff 7px 14px) border-box;border:3px solid transparent;color:#5a0a18;box-shadow:0 0 0 1.5px #6b0a18}
+.chat-m .bub.bu-navidad p b{color:#c8102e}
 .chat-m .bub.bu-galaxia p,.shop-bu.bu-galaxia p{background:radial-gradient(circle at 18% 20%,#9a75ff,#2a1060 55%,#07041a);color:#fff;box-shadow:0 0 14px rgba(122,77,255,.6)}
 /* caballos de la tienda */
 .hz-dorado{filter:drop-shadow(0 0 4px #ffd23f)}.hz-noche{filter:drop-shadow(0 0 4px #7ab8ff)}
@@ -3738,7 +3741,8 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
   if(x.ev){const e=typeof EVM!=='undefined'&&EVM[x.ev];const en=e?e.e+' '+e.n:'evento';if(x.tok)return `🎟️ Exclusivo del evento «${en}»: solo con la ficha de evento (muy rara)`;const m=e&&e.msn&&e.msn.find(z=>z.it===x.k+':'+x.id);if(m)return `${e.e} Misión del evento «${e.n}»: ${m.t}`;const r=e&&e.rch&&e.rch.find(z=>z[2]===x.k+':'+x.id);if(r)return `${e.e} Racha del evento «${e.n}»: juega ${r[0]} días seguidos`;return `${e?e.e:'🎉'} Premio del evento «${e?e.n:''}»`}
   if(x.set&&typeof setTxt==='function')return setTxt(x.k+':'+x.id)||(x.set==='capri'?'🎁 Regalo especial · set «Caprini»':'🎁 Regalo especial · set «Papupistan»');
   if(x.ps)return `🎫 Pase de temporada: nivel ${x.ps}`;
-  if(x.est)return `🧩 Estampa: sale en misiones, la racha diaria, la pregunta del día o al terminar una partida`;
+  if(x.est){let c=null;try{c=COLS.find(o=>o.it.includes(x.k+':'+x.id))}catch(e){}
+    return `🧩 Estampa`+(c?` de la colección «${c.n}» ${c.ic}`:'')+`: ya no se compra, sale de premio en misiones, la racha diaria, la pregunta del día o al terminar una partida`}
   if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
   let c=null;try{c=COLS.find(o=>o.it.includes(x.k+':'+x.id))}catch(e){}
   return `🛒 De la tiendita (${x.p} 🪙)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
@@ -4451,7 +4455,13 @@ const SHOP=[
   {id:'fo_papu',k:'fo',r:4,n:'Fondo «Ciudad bajo la lluvia»',ns:1,set:'papu'},{id:'papu',k:'hz',r:4,n:'Corcel cromado',ns:1,set:'papu'},
   {id:'ce_papu',k:'ce',r:5,n:'Entrada: «Modo Papupistan»',ns:1,set:'papu'},{id:'au_papu',k:'au',r:5,n:'Aura «Implante de neón»',ns:1,set:'papu'},
   /* evento Navidad a Reyes (plan grande, dic 2026): el aura solo sale con la ficha de evento; los títulos con misiones y racha del evento */
-  {id:'au_navidad',k:'au',r:5,n:'Aura «Nevada mágica»',ns:1,ev:'navidad',tok:1},{id:'ti_navidad',k:'ti',r:3,n:'Espíritu Navideño',ns:1,ev:'navidad'},{id:'ti_reyes',k:'ti',r:4,n:'Rey Mago del Tablero',ns:1,ev:'navidad'},{id:'ti_posada',k:'ti',r:2,n:'Alma de la Posada',ns:1,ev:'navidad'},
+  {id:'au_navidad',k:'au',r:5,n:'Aura «Nevada mágica»',ns:1,ev:'navidad',tok:1},
+  /* tienda del evento (dic 2026, lo pidió el dueño): solo se compran mientras dura el evento (evs:1; diario.js, evShop). Dibujos
+     sencillos y provisionales (ver «Pendiente para el rediseño» en CLAUDE.md) */
+  {id:'ac_santa',k:'ac',r:1,n:'Gorro navideño',ns:1,ev:'navidad',evs:1},{id:'ti_duende',k:'ti',r:1,n:'Duende del Tablero',ns:1,ev:'navidad',evs:1},
+  {id:'bu_navidad',k:'bu',r:1,n:'Burbuja de bastón de caramelo',ns:1,ev:'navidad',evs:1},{id:'ac_reno',k:'ac',r:2,n:'Astas de reno',ns:1,ev:'navidad',evs:1},
+  {id:'sk_caramelo',k:'sk',r:2,n:'Piel de caramelo',ns:1,ev:'navidad',evs:1},{id:'ti_ponche',k:'ti',r:2,n:'Más Calientito que el Ponche',ns:1,ev:'navidad',evs:1},
+  {id:'fo_posada',k:'fo',r:3,n:'Fondo noche de posada',ns:1,ev:'navidad',evs:1},{id:'ti_navidad',k:'ti',r:3,n:'Espíritu Navideño',ns:1,ev:'navidad'},{id:'ti_reyes',k:'ti',r:4,n:'Rey Mago del Tablero',ns:1,ev:'navidad'},{id:'ti_posada',k:'ti',r:2,n:'Alma de la Posada',ns:1,ev:'navidad'},
   /* pase de temporada (plan grande): títulos de los niveles 10, 20 y 30 */
   {id:'ti_pase1',k:'ti',r:2,n:'Pasajero Frecuente',ns:1,ps:10},{id:'ti_pase2',k:'ti',r:3,n:'Coleccionista de Estrellas',ns:1,ps:20},{id:'ti_pase3',k:'ti',r:4,n:'Leyenda del Pase',ns:1,ps:30},
   /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
@@ -4607,6 +4617,7 @@ function shopToday(day,uid){const rnd=shopRng('100f-tienda:'+(day||shopDay())+(u
 const SKPAL={sk_choco:[['#3b2412','#7a4a26','#c89a6a'],'#5a3a20'],sk_menta:[['#1f8a6a','#5fe0b6','#d4fff2'],'#0f6b5a'],sk_sombra:[['#14141c','#34344a','#62627c'],'#06060c'],
   sk_nieve:[['#7fa8c9','#cfe8ff','#ffffff'],'#2c6fa8'],sk_neon:[['#ff2bd6','#00e5ff','#c6ff00'],'#140a30'],sk_oro:[['#7a5200','#d4a017','#ffe680'],'#4a3300'],
   sk_fantasma:[['#8fa6e8','#cfdcff','#f6f8ff'],'#3b3f8f'],sk_lava:[['#5a0a00','#ff4d00','#ffc04d'],'#220300'],sk_galaxia:[['#2a1060','#6a3cff','#c9a8ff'],'#0b0624'],sk_arcoiris:[null,'#2a1c5a'],
+  sk_caramelo:[['#a3122a','#ee3045','#fff4f4'],'#6b0a18'],
   sk_coral:[['#a8323a','#ff6f61','#ffc2b3'],'#7a1f2a'],sk_cielo:[['#1e5fa8','#5bb6ff','#d6efff'],'#123f75'],sk_veneno:[['#3b0a5a','#8bff3a','#e0ffc0'],'#1f0533'],sk_cristal:[['#6b5bd6','#c4b8ff','#f4f0ff'],'#2e2470']};
 const RAINBOW=['#ff5c9a','#ffd23f','#3fe0cc','#8b5cf6','#ff8a1a','#5fe06a'];
 const hexL=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;return .2126*r+.7152*g+.0722*b};
@@ -4614,6 +4625,8 @@ function skinArt(art,sk){const P=SKPAL[sk];if(!P)return art;let k=0;const map={}
   return art.replace(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g,c=>{const lc=c.toLowerCase();if(lc==='#2b1840'||lc==='#fff'||lc==='#ffffff')return c;const L=hexL(lc);if(L<.06||L>.96)return c;
     if(map[lc])return map[lc];return map[lc]=P[0]?P[0][L<.33?0:L<.62?1:2]:RAINBOW[(k++)%RAINBOW.length]})}
 const ACC={
+  ac_santa:`<g transform="translate(0 6)"><path d="M36 26C38 6 52 -4 68 -2C84 0 94 10 99 25L91 27C87 18 82 13 77 12C80 17 82 22 84 26Z" fill="#e8333f" stroke="#2b1840" stroke-width="2.6" stroke-linejoin="round"/><path d="M48 12C52 6 58 3 64 3" fill="none" stroke="#ff8a95" stroke-width="3" stroke-linecap="round"/><rect x="31" y="21" width="58" height="11" rx="5.5" fill="#fff" stroke="#2b1840" stroke-width="2.4"/><circle cx="96" cy="28" r="6.5" fill="#fff" stroke="#2b1840" stroke-width="2.4"/></g>`,
+  ac_reno:`<g transform="translate(0 6)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2b1840" stroke-width="8"><path d="M42 24C38 13 32 7 25 3M34 12L22 14M29 6L31 -3"/><path d="M78 24C82 13 88 7 95 3M86 12L98 14M91 6L89 -3"/></g><g stroke="#b97a45" stroke-width="4.4"><path d="M42 24C38 13 32 7 25 3M34 12L22 14M29 6L31 -3"/><path d="M78 24C82 13 88 7 95 3M86 12L98 14M91 6L89 -3"/></g></g>`,
   ac_gorrito:`<g transform="translate(0 7)"><path d="M60 -2L77 28H43Z" fill="#ff5c9a" stroke="#2b1840" stroke-width="2.6" stroke-linejoin="round"/><path d="M52 14h16M48 22h24" stroke="#ffd23f" stroke-width="3"/><circle cx="60" cy="-1" r="5.5" fill="#ffd23f" stroke="#2b1840" stroke-width="2.4"/></g>`,
   ac_estrellas:`<g fill="#ffe680" stroke="#2b1840" stroke-width="1.8" stroke-linejoin="round"><path d="M18 8l3 8l8 3l-8 3l-3 8l-3-8l-8-3l8-3z"/><path d="M102 16l2.4 6l6 2.4l-6 2.4l-2.4 6l-2.4-6l-6-2.4l6-2.4z"/><path d="M104 86l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z"/></g>`,
   ac_mono:`<g transform="translate(84 20) rotate(18)" stroke="#2b1840" stroke-width="2.4" stroke-linejoin="round"><path d="M0 0L-16 -9V9Z" fill="#ff2e88"/><path d="M0 0L16 -9V9Z" fill="#ff2e88"/><circle r="4.5" fill="#ff8ab1"/></g>`,
@@ -4634,6 +4647,8 @@ const ACC={
   ac_mago:`<g transform="translate(0 6)"><path d="M38 26L66 -6L82 26Z" fill="#3b2a8f" stroke="#2b1840" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="60" cy="26" rx="30" ry="6" fill="#2a1f6b" stroke="#2b1840" stroke-width="2.4"/><path d="M60 8l1.6 3.4l3.6.4l-2.7 2.5l.8 3.6l-3.3-1.9l-3.3 1.9l.8-3.6l-2.7-2.5l3.6-.4z" fill="#ffd23f"/><circle cx="71" cy="17" r="1.8" fill="#ffd23f"/></g>`,
   ac_vikingo:`<g transform="translate(0 8)"><path d="M37 22c-10-4-14-14-12-24c4 8 10 12 18 13z" fill="#f4ecd8" stroke="#2b1840" stroke-width="2.4" stroke-linejoin="round"/><path d="M83 22c10-4 14-14 12-24c-4 8-10 12-18 13z" fill="#f4ecd8" stroke="#2b1840" stroke-width="2.4" stroke-linejoin="round"/><path d="M36 26c0-16 10-24 24-24s24 8 24 24z" fill="#9aa3b8" stroke="#2b1840" stroke-width="2.6" stroke-linejoin="round"/><path d="M36 23h48" stroke="#c28a2b" stroke-width="5"/><path d="M60 3v18" stroke="#6b7390" stroke-width="3"/></g>`};
 const FOND={
+  /* tienda del evento de Navidad (provisional): noche de posada con papel picado y la estrella */
+  fo_posada:['<linearGradient id="fg-posada" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1442"/><stop offset="1" stop-color="#4a1d5e"/></linearGradient>','url(#fg-posada)','<path d="M0 8Q60 20 120 8" fill="none" stroke="#fff5f8" stroke-width="1" opacity=".7"/><path d="M2 9.4h17v14l-2.8-2.4l-2.9 2.4l-2.8-2.4l-2.8 2.4l-2.9-2.4l-2.8 2.4z" fill="#ff2d8a" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cx="10.5" cy="15.4" r="2.2" fill="#1b1442"/><path d="M22 11.6h17v14l-2.8-2.4l-2.9 2.4l-2.8-2.4l-2.8 2.4l-2.9-2.4l-2.8 2.4z" fill="#ffd23f" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cx="30.5" cy="17.6" r="2.2" fill="#1b1442"/><path d="M42 12.9h17v14l-2.8-2.4l-2.9 2.4l-2.8-2.4l-2.8 2.4l-2.9-2.4l-2.8 2.4z" fill="#1fd1c1" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cx="50.5" cy="18.9" r="2.2" fill="#1b1442"/><path d="M62 12.8h17v14l-2.8-2.4l-2.9 2.4l-2.8-2.4l-2.8 2.4l-2.9-2.4l-2.8 2.4z" fill="#ff8a1a" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cx="70.5" cy="18.8" r="2.2" fill="#1b1442"/><path d="M82 11.4h17v14l-2.8-2.4l-2.9 2.4l-2.8-2.4l-2.8 2.4l-2.9-2.4l-2.8 2.4z" fill="#5fe06a" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cx="90.5" cy="17.4" r="2.2" fill="#1b1442"/><path d="M102 9.2h17v14l-2.8-2.4l-2.9 2.4l-2.8-2.4l-2.8 2.4l-2.9-2.4l-2.8 2.4z" fill="#a46bff" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cx="110.5" cy="15.2" r="2.2" fill="#1b1442"/><path d="M18 52l2.2 5.6l5.8 2.2l-5.8 2.2l-2.2 5.8l-2.2-5.8l-5.8-2.2l5.8-2.2z" fill="#ffe680"/><g fill="#ffd23f"><circle cx="104" cy="96" r="1.8"/><circle cx="12" cy="100" r="1.5"/><circle cx="110" cy="58" r="1.3"/></g>'],
   fo_selva:['<linearGradient id="fg-selva" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7be07f"/><stop offset="1" stop-color="#0f6b3a"/></linearGradient>','url(#fg-selva)','<g fill="#0b4d2a" opacity=".5"><path d="M4 70c10-14 22-16 30-14c-10 4-18 12-22 24z"/><path d="M116 70c-10-14-22-16-30-14c10 4 18 12 22 24z"/><path d="M30 104c4-12 14-16 22-14c-8 2-14 8-16 18z"/></g>'],
   fo_dulce:['<linearGradient id="fg-dulce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0f4"/><stop offset="1" stop-color="#ff7ccf"/></linearGradient>','url(#fg-dulce)','<g fill="#fff" opacity=".7"><circle cx="20" cy="30" r="3"/><circle cx="98" cy="24" r="2.5"/><circle cx="102" cy="92" r="3"/><circle cx="16" cy="88" r="2.5"/></g>'],
   fo_noche:['<radialGradient id="fg-noche" cx=".7" cy=".2"><stop offset="0" stop-color="#2c3f8f"/><stop offset="1" stop-color="#070b26"/></radialGradient>','url(#fg-noche)','<circle cx="96" cy="26" r="8" fill="#fff6c8" opacity=".9"/><g fill="#fff"><circle cx="20" cy="36" r="1.4"/><circle cx="30" cy="98" r="1.2"/><circle cx="104" cy="80" r="1.5"/><circle cx="72" cy="12" r="1"/><circle cx="14" cy="66" r="1"/></g>'],
@@ -4980,15 +4995,20 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
      En la tele también sirve ?ev=navidad en la dirección.
    - La decoración se arma aquí mismo (CSS y capas); en modo ligero (.lite) o teles viejas (.tvlow) va quieta. */
 const EVS=[
-  {id:'navidad',e:'🎄',n:'Navidad a Reyes',big:1,a:'12-24',b:'01-06',deco:'nav',esp:'Especial de Navidad',
+  /* dic 2026 (lo pidió el dueño): el evento dura todo diciembre hasta el 6 de enero; Navidad y Reyes siguen siendo lo más
+     fuerte: en los «días grandes» (hot) la ficha cae 3 veces más fácil (hotX) y hay regalo del día (hotGift). Tienda del
+     evento: las piezas de SHOP con ev:'navidad' y evs:1 (diario.js, evShop). */
+  {id:'navidad',e:'🎄',n:'Navidad a Reyes',big:1,a:'12-01',b:'01-06',deco:'nav',esp:'Especial de Navidad',
     item:'au:au_navidad',itemN:'Aura «Nevada mágica»',
-    /* probabilidad de la ficha (ver CLAUDE.md, «Decisiones de la noche»): por partida, por pregunta del día y por misión */
-    tok:{g:.01,q:.015,m:.04},
+    hot:{'12-24':'Nochebuena','12-25':'Navidad','12-31':'Fin de año','01-01':'Año Nuevo','01-06':'Día de Reyes'},hotX:3,hotGift:150,
+    /* probabilidad de la ficha (ver CLAUDE.md, «Decisiones de la noche»): por partida, por pregunta del día y por misión.
+       Con el evento más largo (37 días) se bajó para que siga siendo de panzazo (~55-60 % jugando seguido) */
+    tok:{g:.005,q:.008,m:.03},
     egg:{c:300,h:'Hay un secreto navideño escondido en la app. Nadie te va a decir dónde… pero dicen que hay que pegarle con ganas.'},
-    msn:[{k:'evg',n:3,c:120,t:'Juega 3 partidas Especiales de Navidad'},{k:'hits',n:25,c:150,t:'Atina 25 respuestas'},
-      {k:'qd',n:5,c:120,t:'Contesta 5 preguntas del día'},{k:'ones',n:8,c:150,t:'Atina 8 veces la respuesta #1'},
-      {k:'wins',n:6,c:200,t:'Gana 6 partidas',it:'ti:ti_navidad'},{k:'evd',n:7,c:250,t:'Juega 7 días distintos del evento',it:'ti:ti_reyes'}],
-    rch:[[3,60],[5,100],[7,150,'ti:ti_posada'],[10,200],[14,400]]},
+    msn:[{k:'evg',n:5,c:150,t:'Juega 5 partidas Especiales de Navidad'},{k:'hits',n:40,c:180,t:'Atina 40 respuestas'},
+      {k:'qd',n:10,c:150,t:'Contesta 10 preguntas del día'},{k:'ones',n:12,c:180,t:'Atina 12 veces la respuesta #1'},
+      {k:'wins',n:8,c:220,t:'Gana 8 partidas',it:'ti:ti_navidad'},{k:'evd',n:10,c:300,t:'Juega 10 días distintos del evento',it:'ti:ti_reyes'}],
+    rch:[[3,60],[5,100],[7,150,'ti:ti_posada'],[10,200],[14,400],[21,600]]},
   /* fechas chicas: regalo por entrar cada día (fichas); el último día uno más grande */
   {id:'reyes0',e:'👑',n:'Día de la Candelaria',a:'02-02',b:'02-02',gift:[60]},
   {id:'amor',e:'💘',n:'Día del Amor y la Amistad',a:'02-12',b:'02-14',gift:[30,30,80]},
@@ -5018,6 +5038,8 @@ function evKey(e,d){d=d||evToday();if(!e)return '';let y=d.getFullYear();if(e.a>
 function evDay(e,d){d=d||evToday();if(!e)return 0;const k=evKey(e,d),y=+k.split('-').pop(),[m,dd]=e.a.split('-').map(Number),s=new Date(y,m-1,dd,12);return Math.max(0,Math.round((d-s)/864e5))}
 function evLen(e){const[m1,d1]=e.a.split('-').map(Number),[m2,d2]=e.b.split('-').map(Number),s=new Date(2001,m1-1,d1),f=new Date(e.a>e.b?2002:2001,m2-1,d2);return Math.round((f-s)/864e5)+1}
 function evLeft(e,d){return e?Math.max(0,evLen(e)-1-evDay(e,d)):0}
+/* ¿hoy es un «día grande» del evento (Nochebuena, Navidad…)? da su nombre o '' */
+function evHot(e,d){return e&&e.hot&&e.hot[evMD(d||evToday())]||''}
 /* ¿esta pregunta se puede usar? las de evento solo en su evento y en partida Especial */
 const evQOk=(q,esp)=>!q.ev||(!!esp&&q.ev===esp&&!!evNow()&&evNow().id===q.ev);
 

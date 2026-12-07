@@ -48,7 +48,7 @@ async def main():
         ok(await A.evaluate('__pf.PF.coin')==280,'al volver a abrir no se paga otra vez')
         await A.evaluate("document.querySelectorAll('.unl').forEach(x=>x.hidden=true)")
         await A.click('#v-home [data-prof]'); await A.wait_for_timeout(500)
-        ok(await A.text_content('#profn')=='3 de 57','hay 57 logros: '+await A.text_content('#profn'))
+        ok(await A.text_content('#lgsumt')=='3 de 57 logros','hay 57 logros: '+await A.text_content('#lgsumt'))
         n=await A.evaluate('[...document.querySelectorAll("#proflg .prof-rg")].map(g=>g.querySelector("h4").textContent).join(" | ")')
         print('    grupos:',n)
         ok(await A.evaluate('[...document.querySelectorAll("#proflg .prof-rg")].some(g=>g.querySelector("h4").textContent.startsWith("Raro")&&g.textContent.includes("Rayo")&&g.textContent.includes("cuando era Legendario"))'),'«Rayo» se ve en Raro y dice que lo sacaste cuando era Legendario')
@@ -62,7 +62,7 @@ async def main():
         # equipa algo de la tienda y revisa que diga que es de la tienda
         await A.evaluate("__pf.PF.own['au:au_oceano']=1"); await A.evaluate('document.querySelector("#profx").click()'); await A.click('#v-home [data-prof]'); await A.wait_for_timeout(300)
         await A.click('[data-ptab=v]'); await A.evaluate("document.querySelector('#vslots [data-vcat=a]').click()"); await A.click('#profeq [data-v="au_oceano"]'); await A.wait_for_timeout(300)
-        ok(await A.evaluate('[...document.querySelectorAll("#profeq .prof-org")].some(e=>e.textContent.includes("tiendita")&&e.textContent.includes("Pirata"))'),'un aura de la tienda dice que es de la tiendita y de la colección Pirata')
+        ok(await A.evaluate('[...document.querySelectorAll("#profeq .prof-org")].some(e=>e.textContent.includes("Estampa")&&e.textContent.includes("colección «Pirata»"))'),'un aura de colección dice que es estampa de la colección Pirata')
         # la pantalla grande también lee el conteo
         g=await (await nctx(b,'',viewport={'width':1280,'height':720})).new_page(); g.on('pageerror',lambda e:errs.append('tele '+str(e)))
         await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1')
