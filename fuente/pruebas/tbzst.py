@@ -31,6 +31,20 @@ async def main():
         n0=await g.evaluate('__j.bzst.BZST.length')
         await g.evaluate("__j.NH.on.result({kind:'ok',win:0,list:[{uid:'me',name:'Yo',team:0,rt:280},{uid:'zz',name:'Cel',team:1,rt:310}]})")
         d=await g.evaluate('__j.bzst.BZST.slice(-1)[0].p');ok(await g.evaluate('__j.bzst.BZST.length')==min(300,n0+1) and d==[[1,280],[0,310]],f'cada botón se guarda ({d})')
+        # dic 2026: la tele manda sola esos botones al servidor propio, solo con números (sin nombres ni ids de jugadores)
+        q=await g.evaluate('__j.bzst.BZQ.slice(-1)[0]');ok(q==[[1,280],[0,310]],f'el botón con pantalla y celular queda en la cola para mandarse ({q})')
+        sent=[]
+        async def rt(route):
+            sent.append(json.loads(route.request.post_data or '{}'));await route.fulfill(status=200,content_type='application/json',body=json.dumps({'ok':1,'n':1}),headers={'access-control-allow-origin':'*'})
+        await g.route('**/cuenta/bzst',rt)
+        await g.evaluate("localStorage.setItem('cf-local','1')")
+        await g.reload();await until(g,'__j.NH.net&&__j.NH.net.up',10000)
+        await g.evaluate('__j.bzst.bzqSend()');await g.wait_for_timeout(800)
+        b0=sent[0] if sent else {}
+        txt=json.dumps(b0)
+        ok(bool(sent) and [[1,280],[0,310]] in b0.get('e',[]) and isinstance(b0.get('v'),int) and len(b0.get('d',''))==8,f'se manda al servidor ({txt[:120]})')
+        ok('Yo' not in txt and 'Cel' not in txt and 'zz' not in txt and 'uid' not in txt,'lo que se manda no trae nombres ni ids de jugadores')
+        ok(await g.evaluate('__j.bzst.BZQ.length')==0,'al confirmarlo el servidor, la cola se vacía')
         ok(not errs,'sin errores '+str(errs[:3]))
         await b.close()
     print('errores',bad)

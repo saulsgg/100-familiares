@@ -961,8 +961,14 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   guarda sus últimos 300 botones con 2 toques o más (`j-bzst`: quién tocó desde la pantalla y quién desde un celular, con
   su tiempo) y el registro de red de la sala (tocar el estado de conexión) enseña el resumen: cuántas veces ganó la
   pantalla contra las que le «tocaban» si todos fueran igual de rápidos y el tiempo típico de cada lado. Con 30 o más dice
-  si conviene subir o bajar `BZ_TACTIL` (gana de más si es 1.5 veces lo esperado). **Pendiente**: pedirle al dueño que
-  después de unas partidas le tome foto a ese resumen para ajustar. Prueba: `tbzst`.
+  si conviene subir o bajar `BZ_TACTIL` (gana de más si es 1.5 veces lo esperado). ✅ **Dic 2026 (lo pidió el dueño: «que la tele
+  mande las cuentas sola, solo números y sin nombres»)**: ya no hace falta la foto. Los botones en los que tocaron a la vez la
+  pantalla y celulares se mandan solos al servidor propio (`bzqAdd`/`bzqSend` en `j_bzst.js`, cola `j-bzq`, en tandas cada 20 s;
+  `d` = número al azar de esa pantalla en `j-bzd`, `v` = el `BZ_TACTIL` de ese momento) y allá se juntan los de todas las pantallas
+  (`/cuenta/bzst` en `servidor/src/index.js`, guarda los últimos 3000 en `bz`). Para revisarlo: abrir
+  `https://cien-familiares.100familiares.workers.dev/cuenta/bzst` (o `?dias=7`): `todo.r` = veces que ganó la pantalla ÷ las que le
+  «tocaban» (1 es parejo, más de 1.5 gana de más), `ml`/`mp` = tiempo típico de la pantalla y de los celulares, y lo mismo por
+  pantalla en `por`. Prueba: `tbzst`.
 - **Letra grande** (`fuente/juego/j_big.js`, solo en la tele): opción en Ajustes (`CFG.big`, clase `body.bigtxt`, estilos al
   final de `juego.css`): pregunta, lo que escriben, tablero, nombres y puntos ~25 % más grandes; con letra grande una
   respuesta muy larga se puede achicar hasta `--k` 0.32 para caber. Prueba: `tbig`.

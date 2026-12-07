@@ -141,6 +141,38 @@ export class Cuentas extends DurableObject {
       await S.delete('q:' + u.searchParams.get('r'));
       return json({ ok: 1, uid: q.uid, m: q.m, k: q.k });
     }
+    if (a === 'bzst') {
+      /* ¿el botón es parejo? cada pantalla manda sus botones en los que tocaron a la vez la pantalla y celulares: por cada
+         toque solo si fue desde la pantalla (1) o desde un celular (0) y su tiempo en ms, en orden (el primero ganó).
+         Sin nombres ni ids de jugadores; `d` es un número al azar de esa pantalla para contar cuántas pantallas mandan. */
+      const st = (await S.get('bz')) || { E: [] };
+      if (req.method === 'POST') {
+        const d = typeof b.d === 'string' && /^[a-z0-9]{4,12}$/.test(b.d) ? b.d : 'x';
+        const v = Math.max(0, Math.min(500, Math.floor(+b.v || 0)));
+        let n = 0;
+        for (const e of Array.isArray(b.e) ? b.e.slice(0, 60) : []) {
+          if (!Array.isArray(e) || e.length < 2 || e.length > 12) continue;
+          const p = e.map(x => Array.isArray(x) && (x[0] === 0 || x[0] === 1) && Number.isFinite(+x[1]) && +x[1] >= 0 && +x[1] <= 10000 ? [x[0], Math.floor(+x[1])] : null);
+          if (p.includes(null) || !p.some(x => x[0]) || !p.some(x => !x[0])) continue;
+          st.E.push([Date.now(), d, v, p]); n++;
+        }
+        if (st.E.length > 3000) st.E = st.E.slice(-3000);
+        if (n) await S.put('bz', st);
+        return json({ ok: 1, n });
+      }
+      /* resumen: cuántas veces ganó la pantalla contra las que le «tocaban» si todos fueran igual de rápidos (r = ganó ÷
+         esperado: 1 es parejo) y el tiempo típico (mediana) de la pantalla (ml) y de los celulares (mp); también por pantalla */
+      const med = x => { x = x.slice().sort((p, q) => p - q); return x.length ? x[Math.floor(x.length / 2)] : 0; };
+      const sum = L => {
+        let exp = 0, won = 0; const A = [], B = [];
+        for (const e of L) { const p = e[3]; exp += p.filter(x => x[0]).length / p.length; won += p[0][0] ? 1 : 0; for (const x of p) (x[0] ? A : B).push(x[1]); }
+        return { n: L.length, won, exp: Math.round(exp * 10) / 10, r: exp ? Math.round(won / exp * 100) / 100 : null, ml: med(A), mp: med(B) };
+      };
+      const dias = Math.max(1, Math.min(365, +u.searchParams.get('dias') || 365)), t0 = Date.now() - dias * 864e5;
+      const L = st.E.filter(e => e[0] >= t0), por = {};
+      for (const e of L) (por[e[1]] = por[e[1]] || []).push(e);
+      return json({ todo: sum(L), pantallas: Object.keys(por).length, por: Object.values(por).map(sum).sort((x, y) => y.n - x.n), v: [...new Set(L.map(e => e[2]))] });
+    }
     if (a === 'censo') {
       /* cuántos jugadores tienen cada logro (solo números, sin nombres): el juego baja de rareza lo que sale fácil.
          Cuenta a quien ya jugó 3 partidas o más; cada perfil cuenta una vez aunque juegue en varios aparatos (pid). */
