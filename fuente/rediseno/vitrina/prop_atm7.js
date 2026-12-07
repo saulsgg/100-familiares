@@ -203,17 +203,30 @@
       `<circle cx="100" cy="100" r="142" fill="none" stroke="${PU}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 7"/>`+
       `<g>${sk(1,100,1)}${arcs}</g><g>${sk(2,70,1)}${frg}</g>`;
     /* la abertura del corte (como en la 5.ª ronda) */
-    const op=id=>`<clipPath id="${id}"><rect x="-300" y="0" width="${q(LL+600)}" height="0" transform="translate(${x1} ${y1}) rotate(${q(ang)})">${AN('y','0;0;-160;-160;0;0',`0;${q(J)};${q(J+.06)};${E};${E};1`,T)}${AN('height','0;0;320;320;0;0',`0;${q(J)};${q(J+.06)};${E};${E};1`,T)}</rect></clipPath>`;
+    /* 7.ª ronda: la abertura es un DESGARRE de orillas dentadas (como en las piezas grandes): sus orillas brillan y se separan */
+    const JN=14,jt=[],jb=[];for(let i=0;i<=JN;i++){jt.push(kR(-.25,1)*(i%2?7:3.5));jb.push(kR(-.25,1)*(i%2?3.5:7))}
+    const jx=i=>-24+(LL+48)*i/JN,HK=[0,0,4,24,175,175,0,0],HT=`0;${q(J)};${q(J+.018)};${q(J+.05)};${q(J+.1)};${E};${E};1`,KK=[0,0,1,1,1,1,0,0];
+    const jp=(h,k)=>{const P=[`-300,${q(-h)}`];for(let i=0;i<=JN;i++)P.push(`${q(jx(i))},${q(-h-jt[i]*k)}`);P.push(`${q(LL+300)},${q(-h)}`,`${q(LL+300)},${q(h)}`);
+      for(let i=JN;i>=0;i--)P.push(`${q(jx(i))},${q(h+jb[i]*k)}`);P.push(`-300,${q(h)}`);return P.join(' ')};
+    const op=id=>`<clipPath id="${id}"><polygon points="${jp(0,0)}" transform="translate(${x1} ${y1}) rotate(${q(ang)})">${AN('points',HK.map((h,i)=>jp(h,KK[i])).join(';'),HT,T)}</polygon></clipPath>`;
+    const rimP=s=>{let d='';for(let i=0;i<=JN;i++)d+=(i?'L':'M')+q(jx(i))+' '+q(s>0?-jt[i]:jb[i]);return d};
+    const rims=`<defs><clipPath id="a7rc"><circle cx="100" cy="100" r="110"/></clipPath></defs><g clip-path="url(#a7rc)"><g transform="translate(${x1} ${y1}) rotate(${q(ang)})">`+
+      [1,-1].map(s=>`<g opacity="0">${AN('opacity','0;0;1;1;0;0',`0;${q(J)};${q(J+.01)};${q(J+.05)};${q(J+.1)};1`,T)}<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 ${q(-s*4)};0 ${q(-s*24)};0 ${q(-s*92)};0 ${q(-s*92)}" keyTimes="0;${q(J)};${q(J+.018)};${q(J+.05)};${q(J+.1)};1" dur="${T}s" repeatCount="indefinite"/>`+
+        `<path d="${rimP(s)}" fill="none" stroke="${CR}" stroke-width="6" stroke-opacity=".55" stroke-linejoin="bevel"/><path d="${rimP(s)}" fill="none" stroke="${CRL}" stroke-width="2.6" stroke-linejoin="bevel"/><path d="${rimP(s)}" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="bevel"/></g>`).join('')+`</g></g>`;
+    /* adentro EL TIEMPO CORRE: rayas de estrellas que salen del centro */
+    let stk='';for(let i=0;i<20;i++){const a=kR(0,360),d=kR(.55,1.15),b=q(-kR(0,d)),L0=kR(12,26),c=RND()<.3?CRW:'#ffdbe3';
+      stk+=`<g transform="rotate(${q(a)} 100 100)"><line x1="100" y1="100" x2="${q(100+L0)}" y2="100" stroke="${c}" stroke-width="${q(kR(1.3,2.6))}" stroke-linecap="round" opacity="0">`+
+        `<animateTransform attributeName="transform" type="translate" values="2 0;110 0" dur="${q(d)}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.95;.95;0" keyTimes="0;.2;.7;1" dur="${q(d)}s" begin="${b}s" repeatCount="indefinite"/></line></g>`}
     const negW=`<defs>${op('a6bw')}</defs><g clip-path="url(#a6bw)"><circle cx="100" cy="100" r="104" fill="#fff"/></g>`,negC=`<defs>${op('a6bc')}</defs><g clip-path="url(#a6bc)"><circle cx="100" cy="100" r="104" fill="${CR}"/></g>`;
     const neb=`<defs>${op('a6bt')}<clipPath id="a6bk"><circle cx="100" cy="100" r="104"/></clipPath></defs><g clip-path="url(#a6bk)"><g clip-path="url(#a6bt)"><g opacity=".85">`+
       `<image href="${TEX.neb}" x="-20" y="-20" width="240" height="240" preserveAspectRatio="none"><animateTransform attributeName="transform" type="translate" values="0 0;-18 9" dur="${T}s" repeatCount="indefinite"/></image>`+
       `<image href="${TEX.s1}" x="0" y="0" width="200" height="200"><animateTransform attributeName="transform" type="scale" values="1;1;1.14;1.14" keyTimes="0;${J};${E};1" dur="${T}s" repeatCount="indefinite" additive="sum"/></image>`+
-      `<image href="${TEX.s2}" x="0" y="0" width="200" height="200"/></g></g></g>`;
+      `<image href="${TEX.s2}" x="0" y="0" width="200" height="200"/>${stk}</g></g></g>`;
     const lens=(ww,fill,o)=>`<path d="M0 0 Q${q(LL/2)} ${q(-ww)} ${q(LL)} 0 Q${q(LL/2)} ${q(ww)} 0 0Z" fill="${fill}" opacity="${o}"/>`;
     const slash=`<g transform="translate(${x1} ${y1}) rotate(${q(ang)})" opacity="0">${AN('opacity','0;0;1;1;0;0',`0;${q(j0)};${q(j0+.001)};${q(J+.05)};${q(J+.1)};1`,T)}`+
       `<g><animateTransform attributeName="transform" type="scale" values="0 1;0 1;1 1;1 .08;1 .08" keyTimes="0;${q(j0)};${J};${q(J+.09)};1" dur="${T}s" repeatCount="indefinite"/>${lens(9,CR,.35)}${lens(5,CRL,.6)}${lens(2.4,'#fff',1)}</g>`+
       `<circle r="7" fill="#fff" opacity=".9"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;${q(LL)} 0;${q(LL)} 0" keyTimes="0;${q(j0)};${J};1" dur="${T}s" repeatCount="indefinite"/>${AN('r','0;0;7;0;0',`0;${q(j0)};${q(J-.004)};${q(J+.02)};1`,T)}</circle></g>`;
-    const front=slash+sh+`<circle cx="100" cy="100" r="104" fill="#fff" opacity="0">${AN('opacity','0;0;.55;0;0',`0;${E};${E};${q(E+.03)};1`,T)}</circle>`+
+    const front=slash+rims+sh+`<circle cx="100" cy="100" r="104" fill="#fff" opacity="0">${AN('opacity','0;0;.55;0;0',`0;${E};${E};${q(E+.03)};1`,T)}</circle>`+
       `<circle cx="100" cy="100" r="128" fill="none" stroke="${CRW}" stroke-width="2.5" opacity="0">${AN('opacity','0;0;1;0;0',`0;${E};${E};${q(E+.05)};1`,T)}</circle>`+
       `<circle cx="100" cy="100" r="112" fill="none" stroke="${CRL}" stroke-width="2" opacity="0">${AN('r','112;112;112;156;156',`0;${E};${E};${q(E+.07)};1`,T)}${AN('opacity','0;0;1;0;0',`0;${E};${E};${q(E+.07)};1`,T)}</circle>`;
     return lay(back,front,[['difference',negW],['color',negC],['screen',neb]])}
@@ -315,13 +328,13 @@
         kA(p,[{strokeDashoffset:f2(len)},{strokeDashoffset:'0'}],{duration:170,delay:i*28,easing:'cubic-bezier(.2,.7,.4,1)',fill:'both'})})})});
     const fl=kP(F,`left:${f2(ox-60)}px;top:${f2(oy-60)}px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff 0 12%,rgba(255,107,134,.8) 34%,rgba(227,23,63,0) 70%)`);
     kA(fl,[{transform:'scale(.2)',opacity:1},{transform:'scale(1.2)',opacity:0}],{duration:320,fill:'forwards'});
-    return{go(k,top){k=k||1;const m=w.cloneNode(false),nv=w.__vn||w.children.length;for(let i=0;i<nv&&i<w.children.length;i++)m.appendChild(w.children[i].cloneNode(true));bake(w,m);m.style.left='0px';m.style.top='0px';m.style.opacity='1';
-      const wrap=kP(F,`left:${f2(G.left)}px;top:${f2(G.top)}px;width:${f2(W)}px;height:${f2(H)}px`),P=polysOf(W,H,L);if(top&&top.parentNode===F)F.insertBefore(wrap,top);
+    return{go(k,top){k=k||1;const m=w.cloneNode(false),nv=w.__vn||w.children.length;for(let i=0;i<nv&&i<w.children.length;i++)m.appendChild(w.children[i].cloneNode(true));bake(w,m);m.style.left='0px';m.style.top='0px';m.style.opacity='1';m.style.clipPath=w.style.borderRadius&&w.style.borderRadius!=='0'&&w.style.borderRadius!=='0px'?`inset(0 round ${w.style.borderRadius})`:'none';
+      const BR=w.style.borderRadius||'0',RX=BR.endsWith('%')?parseFloat(BR)*W/100:(parseFloat(BR)||0),RY=BR.endsWith('%')?parseFloat(BR)*H/100:RX;const wrap=kP(F,`left:${f2(G.left)}px;top:${f2(G.top)}px;width:${f2(W)}px;height:${f2(H)}px`),P=polysOf(W,H,L);if(top&&top.parentNode===F)F.insertBefore(wrap,top);
       const pcs=P.map(p=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;p.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
         x0=Math.floor(x0)-1;y0=Math.floor(y0)-1;const bw=Math.ceil(x1)-x0+1,bh=Math.ceil(y1)-y0+1,pts=p.map(([x,y])=>[f2(x-x0),f2(y-y0)]);
         const d=document.createElement('div');d.style.cssText=`position:absolute;left:${x0}px;top:${y0}px;width:${bw}px;height:${bh}px;clip-path:polygon(${pts.map(([a,b])=>a+'px '+b+'px').join(',')})`;
         const cc=m.cloneNode(true);cpCv(m,cc);cc.style.left=-x0+'px';cc.style.top=-y0+'px';d.appendChild(cc);
-        const ed=document.createElement('i');ed.style.cssText='position:absolute;display:block;left:0;top:0';const pp=pts.map(q=>q.join(' ')).join(' ');
+        const ed=document.createElement('i');ed.style.cssText=`position:absolute;display:block;left:0;top:0;width:${bw}px;height:${bh}px`+(RX>0?`;clip-path:inset(${-y0}px ${x0+bw-W}px ${y0+bh-H}px ${-x0}px round ${f2(RX)}px / ${f2(RY)}px)`:'');const pp=pts.map(q=>q.join(' ')).join(' ');
         ed.innerHTML=svgNS(bw,bh,`0 0 ${bw} ${bh}`,`<polygon points="${pp}" fill="none" stroke="${CR}" stroke-opacity=".8" stroke-width="9" stroke-linejoin="round"/><polygon points="${pp}" fill="none" stroke="${CRW}" stroke-width="3" stroke-linejoin="round"/>`,'display:block');d.appendChild(ed);
         const[cx,cy]=cent(p);d.style.transformOrigin=`${f2(cx-x0)}px ${f2(cy-y0)}px`;wrap.appendChild(d);return{d,cx,cy}});
       w.remove();kA(crk,[{opacity:1},{opacity:0}],{duration:120,fill:'forwards'});later(F,140,()=>crk.remove());
@@ -429,16 +442,16 @@
     const g0=mk(0,0,0),FR=[mk(0,34,1),mk(24,70,0,1),mk(64,108,0,1)];g0.style.opacity='1';
     later(F,GO,()=>cutOpen(F,w,VR,'50%',cx,cy,-28));
     let prev=g0;FR.forEach((g,k)=>later(F,TO+k*DT,()=>{if(prev===g0){g0.remove()}else ghost(prev,DT*2.4);g.style.opacity='1';chroma(g,DT*.8,1);prev=g}));
-    let vc=null;later(F,CK,()=>{vc=vcrack(F,w,VR,cx,cy,{n:5})});
-    later(F,TC,()=>{vc&&vc.go(1.15);const wr=wh.querySelector('.pa6-wr'),ang=(base+130)*Math.PI/180;
-      wr.style.animation='none';wr.style.transform=`rotate(${f2(base+130)}deg)`;chroma(wr,500,1);
+    let vc=null,rs=null;later(F,CK-120,()=>{rs=resTop(F,wh)});later(F,CK,()=>{vc=vcrack(F,w,VR,cx,cy,{n:5})});
+    later(F,TC,()=>{rs&&rs.show();vc&&vc.go(1.15,rs&&rs.c);const B2=e=>rs?[e,rs.tw(e)]:[e];rs&&rs.end(1900);const wr=wh.querySelector('.pa6-wr'),ang=(base+130)*Math.PI/180;
+      B2(wr).forEach(e=>{e.style.animation='none';e.style.transform=`rotate(${f2(base+130)}deg)`});chroma(B2(wr).pop(),500,1);
       [...wh.querySelectorAll('.pa6-sl')].forEach(sl=>{const a=(+sl.dataset.a)*Math.PI/180,d0=64,d1=d0+kR(140,240),fall=kR(160,300),gx=fall*Math.sin(ang),gy=fall*Math.cos(ang),ro=kR(-160,160);
-        kA(sl,[{transform:`translate(${f2(Math.cos(a)*d0)}px,${f2(Math.sin(a)*d0)}px) rotate(${f2(ro*.15)}deg)`,opacity:1},{transform:`translate(${f2(Math.cos(a)*(d0+d1)*.55+gx*.25)}px,${f2(Math.sin(a)*(d0+d1)*.55+gy*.25)}px) rotate(${f2(ro*.6)}deg)`,opacity:1,offset:.4},
-          {transform:`translate(${f2(Math.cos(a)*d1+gx)}px,${f2(Math.sin(a)*d1+gy)}px) rotate(${f2(ro)}deg)`,opacity:0}],{duration:1500,easing:'cubic-bezier(.2,.5,.5,1)',fill:'forwards'})});
+        B2(sl).forEach(sl=>kA(sl,[{transform:`translate(${f2(Math.cos(a)*d0)}px,${f2(Math.sin(a)*d0)}px) rotate(${f2(ro*.15)}deg)`,opacity:1},{transform:`translate(${f2(Math.cos(a)*(d0+d1)*.55+gx*.25)}px,${f2(Math.sin(a)*(d0+d1)*.55+gy*.25)}px) rotate(${f2(ro*.6)}deg)`,opacity:1,offset:.4},
+          {transform:`translate(${f2(Math.cos(a)*d1+gx)}px,${f2(Math.sin(a)*d1+gy)}px) rotate(${f2(ro)}deg)`,opacity:0}],{duration:1500,easing:'cubic-bezier(.2,.5,.5,1)',fill:'forwards'}))});
       const hub=wh.querySelector('.pa6-hub'),ptr=wh.querySelector('.pa6-ptr');
-      kA(hub,[{transform:'translate(0,0)'},{transform:'translate(0,220px) rotate(200deg)',opacity:0}],{duration:1300,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'});
-      kA(ptr,[{transform:'translate(0,0)'},{transform:'translate(60px,260px) rotate(120deg)',opacity:0}],{duration:1400,delay:120,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'});
-      kA(rim,[{filter:'brightness(1.8)',opacity:1},{filter:'brightness(1)',opacity:.35}],{duration:700,fill:'forwards'});
+      B2(hub).forEach(hub=>kA(hub,[{transform:'translate(0,0)'},{transform:'translate(0,220px) rotate(200deg)',opacity:0}],{duration:1300,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'}));
+      B2(ptr).forEach(ptr=>kA(ptr,[{transform:'translate(0,0)'},{transform:'translate(60px,260px) rotate(120deg)',opacity:0}],{duration:1400,delay:120,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'}));
+      B2(rim).forEach(rim=>kA(rim,[{filter:'brightness(1.8)',opacity:1},{filter:'brightness(1)',opacity:.35}],{duration:700,fill:'forwards'}));
       shards(F,Rr,16,{s:1.3});ring(F,cx,cy,CRL,Rr.width*1.25,700,0,3);ring(F,cx,cy,CRW,Rr.width*.8,520,80,2)})})}
 
   /* ===== las escenas en la vitrina ===== */
@@ -464,7 +477,7 @@
     if(st.slow&&!api.LITE()){wh=await go();await W8(700);await api.zoom(wh,1.12);await api.slowOn(st.slow);await run(wh);api.slowOff();await W8(400);await api.unzoom()}};
   const S=(tag,cat,n,d,fn,slow)=>({k:'x',tag,cat,n,d,fn,slow});
   VIT.SETS.atm7={n:'Atemporal B · Tiempo borrado · 7.ª ronda',e:'🕰️',c:CR,c2:CRL,bg:'#0d0610',bg2:'#2a0a1c',
-    steps:[S('★','Aura','Vacío carmesí','Un anillo de la dimensión roja entre dos aros, un aro en tramos y arcos con su estela; todo brinca adelante cuando pasa el corte',sAura(auraB)),
+    steps:[S('★','Aura','Vacío carmesí','El marco de la dimensión roja; el espacio se desgarra con orillas dentadas, adentro el tiempo corre y todo brinca adelante',sAura(auraB)),
       S('A','Letras','Fotogramas saltados','Sin vacío: nunca la ves llegar, solo 3 fotogramas sueltos a color con su estela roja, y de golpe ya está',sWr(wrA),.5),
       S('B','Letras','El corte','Un corte parte la palabra: arriba va adelantada y abajo atrasada; brincan dos veces y de golpe se juntan',sWr(wrB),.5),
       S('★','Título','Vacío carmesí','(se queda igual)',sTi('pa6-tiB')),
