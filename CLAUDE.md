@@ -533,6 +533,19 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     da la vuelta a tu tarjeta por el piso y el anillo estalla) · robo grande «Fundición» (el rayo entra por el lado de tu equipo, cada
     ficha robada suelta una bola de lava con sus puntos) / «Río de lava» (tu marcador dispara contra las fichas y la lava regresa como
     río). Sin cristales ni modelos.
+    📨 **Kaiju volcán (Lava), 4.ª ronda** (dic 2026; de la 3.ª dijo: la punta del rayo se veía recortada, «como un rectángulo que
+    avanza», y al apagarse se contraía: que se difumine y se vaya desapareciendo, que no se vea tan cuadrado y perfecto; aura = A y
+    burbuja = A; el MVP no le gustó por el rayo, pero los anillos de la carga «están increíbles»: meterlos en más piezas; el robo: un rayo
+    desde el logo que funda las letras y queden de lava; NADA de temblores ni de puntos que vuelan al marcador): `prop_lava4.js` (set
+    `lava4`) → `lava4.mp4`. Rayo nuevo `beam4(E,o)`: rebanadas finas (~6 px; las capas que se suman pegadas sin encimarse, si no salen
+    rayitas), punta que se adelgaza con lenguas de fuego y una bola de luz al frente, orillas de arriba y abajo que ondulan cada una a
+    su paso, centro que serpentea, lenguas de fuego y humo que se desprenden, la cola en punta cuando se recoge (`o.S0`) y al apagarse
+    (`o.fade`/`o.fadeAt`) se queda en su lugar: pierde el centro blanco, se adelgaza, se rompe en manchas (`nz2`) y se deshace en
+    brasas y humo. `rings(E,o)` = los anillos de la carga (en letras, entrada, MVP, robo y el aura «+ anillos» con `ringsSVG`). Piezas:
+    ★ rayo, ★ letras, ★ entrada, aura A (y A + anillos), burbuja A, MVP A «Rugido al cielo» (sale del icono, en diagonal) / B «Corona de
+    magma» (sin rayo: los anillos se quedan girando, se cierran, ondas de lava y corona de flamitas) y ★ robo «Letras fundidas» (el rayo
+    sale del logo de su equipo, las letras de cada ficha se funden con un filtro que escurre y quedan como letras de lava sobre roca
+    oscura; en vez de puntos que vuelan, «El marcador se forja»: el número se funde y se vuelve a juntar con el total nuevo).
     ✅ **Robo grande mejorado, ya en el juego** (`FXP.lava.st`, dic 2026): primero se calientan las orillas de la ficha (sombra de adentro)
     y salen sus grietas; luego toda al rojo y se escurre; sus gotas caen pesadas a **un charco de lava por columna** (debajo de la ficha de
     más abajo, porque las fichas van pegadas) con burbujas que revientan y ondas; la ficha regresa ya como costra quemada, el charco se
