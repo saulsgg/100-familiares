@@ -1028,8 +1028,12 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
     (sube 3 divisiones en un mismo mes) · leg «Racha de liga» (gana 5 de clasificatoria seguidas) · mit «MVP de la liga»
     (sé MVP en 15 partidas de clasificatoria) · sec «Seis siete» (termina una partida de clasificatoria con exactamente
     67 RP). Con todos serían 67 logros.
-  - **Cambios del dueño**: «Seis siete» pasa a **épico** («es pura suerte»): después de una partida de clasificatoria, tus puntos de
-    rango quedan exactamente en 67. Con eso quedan 68 logros (8 com, 10 poc, 11 rar, 10 epi, 12 leg, 11 mit, 6 sec).
+  - **Cambios del dueño**: «Seis siete» primero pasó a épico y luego cambió (dic 2026: «que sea un logro en conjunto de rareza
+    secreta, uno que sea el six y el otro el 7, también con sus interacciones compartidas»): **secreto y de pareja**. Decisión chica:
+    en una partida de clasificatoria en el mismo equipo, uno de los dos atina exactamente 6 respuestas y el otro exactamente 7. Los
+    dos ganan el logro; el de 6 lleva el título «Six» y el de 7 «Seven», y cuando están juntos sus cosas interactúan (como «Dupla
+    imbatible»: sus auras se unen y su entrada sale junta, con su propio tema del 6 y el 7). Con eso quedan 68 logros (8 com, 10 poc,
+    11 rar, 9 epi, 12 leg, 11 mit, 7 sec). Las interacciones son algo visual nuevo: demo antes de publicar.
   - Historia de «Almas gemelas» (`hi`): «Cuentan que en una posada dos primos jugaron la Ronda Relámpago lado a lado, cada quien
     tapando su celular con la mano. Al destapar, sus cinco respuestas eran idénticas, hasta con la misma falta de ortografía.
     Nadie les creyó que no se habían copiado. Si a ti y a tu compañero les pasa lo mismo, ya saben lo que se siente.»
