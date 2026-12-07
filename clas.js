@@ -18,7 +18,7 @@ const mesN=k=>{const p=String(k).split('-');return MES[+p[1]-1]||k};
 function rk(){PF.rk=rkNorm(PF.rk,mkey());return PF.rk}
 /* cambio de mes: insignia y fichas por lo más alto que llegaste, y los puntos a la mitad (rkRoll en logros.js) */
 function roll(){const r=rk();if(r.s===mkey())return;const o=rkRoll(r,mkey());
-  if(o){const b=o.b,c=o.c;try{B.UNQ.push({id:'rk',r:Math.min(5,b.t),ic:RKT[b.t].e,lab:'¡Fin de temporada!',n:`Clasificatoria de ${mesN(o.s)}: ${rkName(b)}`,d:'Te quedas con la insignia de lo más alto que llegaste. Los puntos de rango empiezan a la mitad.',x:c?`+${c} 🪙`:''});B.coinAdd(c);B.unlNext()}catch(e){}}
+  if(o){const b=o.b,c=o.c;try{B.UNQ.push({id:'rk',r:Math.min(5,b.t),ic:RKT[b.t].e,lab:'¡Fin de temporada!',n:`Clasificatoria de ${mesN(o.s)}: ${rkName(b)}`,d:'Te quedas con la insignia de lo más alto que llegaste. Los puntos de rango empiezan a la mitad.',x:c?`+${c} <i class=coin></i>`:''});B.coinAdd(c);B.unlNext()}catch(e){}}
   B.pfSave()}
 /* lo que la tele ve de tu rango (en la sala y en la presentación) */
 const pub=()=>rkPub(rk());

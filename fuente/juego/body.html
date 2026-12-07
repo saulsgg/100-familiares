@@ -10,8 +10,9 @@
     <span class="j-pz" id="pzchip" hidden>🎁 <b id="pzt"></b></span>
     <span class="j-sp"></span>
     <button type="button" class="j-sala" id="salab"><i class="j-dot" id="saladot"></i><span>Sala <b id="salacode">····</b></span><small id="salan">0 jugadores</small></button>
-    <button type="button" class="j-ico" id="musb" aria-pressed="true" aria-label="Música">♪</button>
+    <button type="button" class="j-ico" id="musb" aria-pressed="true" aria-label="Música">♪</button><button type="button" class="j-ico j-volb" id="volb" aria-expanded="false" aria-controls="volp" aria-label="Volumen de esta pantalla">🔊</button>
   </header>
+  <div class="j-volp" id="volp" hidden role="dialog" aria-label="Volumen de esta pantalla"><b class="j-volt">🔊 Volumen de esta pantalla</b><label class="j-volr"><b>🎵 Música</b><input type="range" min="0" max="100" step="5" data-vol="m" aria-label="Volumen de la música"><output data-volo="m">70 %</output></label><label class="j-volr"><b>🔔 Efectos</b><input type="range" min="0" max="100" step="5" data-vol="f" aria-label="Volumen de los efectos"><output data-volo="f">70 %</output></label><small>Se queda guardado en este aparato.</small></div><!--/volp-->
 
   <div class="l2-score">
     <div class="l2-tw"><div class="l2-team a" id="tm0"><span class="l2-turn" id="turn0">¡Contestan!</span><span class="l2-ava j-ava" id="av0"></span><span><span class="l2-tn">Turquesas</span><b class="l2-ts" id="ts0" data-v="0">0</b></span></div><div class="l2-cmds" data-t="0"></div></div>
@@ -73,6 +74,7 @@
     </section>
     <section class="j-tab" id="tab-aj" role="tabpanel" hidden>
       <div class="j-set">
+        <div class="l3-rule j-vol" id="volaj"><span>🔊 Volumen en esta pantalla <small>(se queda guardado aquí; durante el juego también está en el botón 🔊 de arriba)</small></span><label class="j-volr"><b>🎵 Música</b><input type="range" min="0" max="100" step="5" data-vol="m" aria-label="Volumen de la música"><output data-volo="m">70 %</output></label><label class="j-volr"><b>🔔 Efectos</b><input type="range" min="0" max="100" step="5" data-vol="f" aria-label="Volumen de los efectos"><output data-volo="f">70 %</output></label></div>
         <div class="l3-rule" id="vmode"><span>¿Dónde ven el juego?</span><button type="button" data-v="tv" aria-pressed="true">En una pantalla grande</button><button type="button" data-v="cel" aria-pressed="false">Cada quien en su celular</button></div>
         <div class="l3-rule j-cfg" data-k="secs"><span>Segundos para contestar</span><button type="button" data-v="15">15</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button></div>
         <div class="l3-rule j-cfg" data-k="rounds"><span>Rondas por partida</span><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="7">7</button><button type="button" data-v="0">Sin límite</button></div>
@@ -148,17 +150,14 @@
   <form class="j-chf" id="jchf" autocomplete="off"><input id="jchi" maxlength="80" placeholder="Escribe a tu equipo…" aria-label="Mensaje"><button class="l2-b l2-tl">Enviar</button></form>
   <button type="button" class="l2-b l2-gd" id="jchok">¡Ya sabemos! Seguir</button>
 </div>
-<div class="j-fin" id="fin" hidden role="dialog" aria-modal="true" aria-labelledby="finw">
+<div class="j-fin j-cierre" id="fin" hidden role="dialog" aria-modal="true" aria-labelledby="finw">
   <div class="j-fin-in">
-    <div class="j-fincr" id="fincr"></div>
-    <div class="j-finav" id="finav"></div>
+    <p class="j-cik">FIN DE LA PARTIDA</p>
     <h2 id="finw">¡Ganaron!</h2>
     <p class="j-finsc" id="finsc"></p>
     <div class="j-finpz" id="finpz" hidden>🎁 Se llevan: <b id="finpzt"></b></div>
-    <p class="j-finmt" id="finmt">Medallas de la partida</p>
-    <div class="l2-meds j-meds" id="meds"></div>
-    <p class="j-finmt" id="finmo" hidden>✨ Momentos de la partida</p><div class="j-mos" id="mos"></div>
     <figure class="j-finpic" id="finpic" hidden><img id="finpicimg" alt="Foto de los ganadores"><figcaption><b>¡Los campeones!</b><small id="finpicby"></small></figcaption></figure>
+    <p class="j-finpich" id="finpich">📸 ¿Una foto de los campeones? Tómenla con el celular de alguien del equipo ganador y sale aquí.</p>
     <div class="j-fin-btns"><button type="button" class="l2-b l2-gd big" id="finagain">🎉 Otra partida</button><button type="button" class="l2-b" id="fincl">Ver el tablero</button></div>
   </div>
 </div>

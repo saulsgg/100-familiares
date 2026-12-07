@@ -125,7 +125,7 @@ async def main():
         await until(g,'__j.show.on',8000); await g.wait_for_timeout(1500)
         await g.click('#lgskip'); await g.wait_for_timeout(500)
         ok(not await g.evaluate('__j.show.on') and await g.evaluate('!document.querySelector("#fin").hidden'),'saltar el final: se va directo al resumen')
-        ok(await g.evaluate('document.querySelectorAll("#meds .l2-med").length')>0 and not await g.evaluate('__j.long.on'),'con todas las medallas de una vez y ya sin botón de saltar')
+        ok(await g.evaluate('!document.querySelector("#meds")&&document.querySelectorAll("#fin.j-cierre #finsc span").length===2') and not await g.evaluate('__j.long.on'),'queda el cierre (quién ganó y el marcador; ya sin las medallas del final viejo) y ya sin botón de saltar')
         # ===== modo ligero =====
         await g.evaluate("document.documentElement.classList.add('lite');window.__pd=0;__j.show.presRun(()=>{window.__pd=1})"); await g.wait_for_timeout(2500)
         ok(await g.evaluate('__j.show.on&&!document.querySelectorAll("#shw .sh-streak").length&&document.querySelector("#shw").classList.contains("sh-lt")'),'modo ligero: sin rayitos de luz')

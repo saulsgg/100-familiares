@@ -33,8 +33,7 @@ async def main():
                 await g.evaluate(f'document.querySelector(\'#board .tile[data-i="{i}"]\').click()'); await g.wait_for_timeout(600)
             await until(g,'__j.R.phase==="done"',10000); await g.wait_for_timeout(2600); await g.click('#ctl [data-a=end]')
             await until(g,'!document.querySelector("#fin").hidden',6000); await g.wait_for_timeout(1500+1300*4)
-            meds=await g.evaluate('[...document.querySelectorAll("#meds .l2-med")].map(e=>e.querySelector("b").textContent+" — "+e.querySelector("small").textContent)')
-            print('   ganador:',await g.text_content('#finw'),'| premio:',await g.text_content('#finpzt'),'| medallas:',meds); await g.screenshot(path=f'f_{modo}_tele.png')
+            print('   ganador:',await g.text_content('#finw'),'| premio:',await g.text_content('#finpzt'),'| marcador:',await g.text_content('#finsc'),'| final viejo:',await g.evaluate('!!document.querySelector("#meds")')); await g.screenshot(path=f'f_{modo}_tele.png')
             if modo=='celulares':
                 fv=await P['Ana'].evaluate('(()=>{const d=document.querySelector("#gvf").contentWindow.document;return {fin:!d.querySelector("#fin").hidden,meds:d.querySelectorAll("#meds .l2-med").length}})()'); print('   en el celular se ve la ceremonia:',fv)
                 await P['Ana'].screenshot(path='f_cel_ver.png')

@@ -33,7 +33,7 @@ function evBday(){const L=nhPlayers().filter(p=>p.x&&p.x.bd);$$('#lteams li[data
   if($('#lobby').hidden||R&&R.phase!=='end')return;const d=new Date().toDateString(),sung=LSx.get('j-bdsung',{});
   const p=L.find(x=>sung[x.uid]!==d&&!EVBD[x.uid]);if(!p)return;EVBD[p.uid]=1;sung[p.uid]=d;LSx.set('j-bdsung',sung);
   toast(`🎂 ¡Hoy cumple ${p.name}! ¡Las mañanitas!`);try{MUS.duck(40000)}catch(e){}
-  try{const a=new Audio('sounds/musica/mananitas.mp3');a.volume=.8;a.play().catch(()=>{})}catch(e){}
+  try{const a=new Audio('sounds/musica/mananitas.mp3');a.volume=Math.min(1,.8*volG('m'));a.play().catch(()=>{})}catch(e){}
   if(!fxLite()){try{const li=$(`#lteams li[data-uid="${p.uid}"]`);if(li)spk(li,30,['#ffd23f','#ff2d8a','#1fd1c1','#fff'])}catch(e){}}}
 {const h0=NH.on.hello;NH.on.hello=p=>{if(h0)h0(p);try{evXSeen(p)}catch(e){}}}
 {const p0=NH.on.players;NH.on.players=isNew=>{p0(isNew);try{NH.P.forEach(evXSeen);evBday()}catch(e){}}}

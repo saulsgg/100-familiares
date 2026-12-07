@@ -30,7 +30,7 @@ const EVM={};EVS.forEach(e=>EVM[e.id]=e);
    31 de dic. (b). Del 27 al 31 (shop) las piezas 1 a buy que falten se compran ahí mismo a price fichas. Lo lleva diario.js. */
 const SETCH={};   /* dic 2026: «Papupistan» ya no va por misiones (es regalo, ver SETG en tienda.js); la cadena se queda para otros sets */
 /* de qué misión de cadena sale una pieza ('ti:ti_papu' → texto) o '' */
-function setTxt(key){for(const id in SETCH){const S=SETCH[id],i=S.msn.findIndex(z=>z.it===key);if(i>=0)return `${S.e} Misión ${i+1} de ${S.msn.length} de «${S.n}» (diciembre): ${S.msn[i].t}`+(i<S.buy?` · del 27 al 31 de dic. también se compra (${S.price} 🪙)`:'')}
+function setTxt(key){for(const id in SETCH){const S=SETCH[id],i=S.msn.findIndex(z=>z.it===key);if(i>=0)return `${S.e} Misión ${i+1} de ${S.msn.length} de «${S.n}» (diciembre): ${S.msn[i].t}`+(i<S.buy?` · del 27 al 31 de dic. también se compra (${S.price} fichas)`:'')}
   const g=typeof setGOf==='function'?setGOf(key):'';return g?`🎁 Regalo especial · set «${SETG[g].n}» (solo lo regala el creador)`:''}
 const evLS=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 (function(){try{const m=/[?&]ev=([a-z0-9]+)/.exec(location.search);if(m)localStorage.setItem('ev-test',m[1])}catch(e){}})();
