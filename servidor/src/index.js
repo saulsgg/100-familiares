@@ -366,6 +366,46 @@ async function hmac(sec, msg) {
   return [...new Uint8Array(sig)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
 
+/* ===================== IA: ¿lo que escribieron significa lo mismo que una respuesta del tablero? (v94) =====================
+   Lo pidió el dueño (dic 2026): «siempre nos enojamos porque ponemos respuestas similares y no las cuentan». La tele pregunta
+   aquí solo cuando lo que escribieron NO salió igual en el tablero. Usa la IA de Cloudflare (Workers AI, lo gratis del día);
+   solo le llega la pregunta, lo que escribieron y las respuestas del tablero (nunca nombres). Contesta {i, s}: i = número de
+   la respuesta (desde 0) o -1 si ninguna, s = 'alto' | 'medio' | 'bajo'. Si algo falla: {e}, y la tele sigue como siempre. */
+const IA_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const IAC = new Map(), IAR = new Map();
+const iaClean = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>"\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+async function iaJuzgar(req, env) {
+  if (!env.AI) return json({ e: 'sin-ia' });
+  let b; try { b = await req.json() } catch (e) { return json({ e: 'mal' }, 400) }
+  const q = iaClean(b.q, 160), t = iaClean(b.t, 40), a = Array.isArray(b.a) ? b.a.slice(0, 10).map(x => iaClean(x, 90)) : [];
+  if (!q || !t || a.length < 2) return json({ e: 'mal' }, 400);
+  /* como mucho 40 preguntas por minuto desde el mismo lugar */
+  const ip = req.headers.get('CF-Connecting-IP') || 'x', now = Date.now(), m = Math.floor(now / 60000), rk = ip + '|' + m;
+  const n = (IAR.get(rk) || 0) + 1; IAR.set(rk, n); if (IAR.size > 500) for (const k of IAR.keys()) if (!k.endsWith('|' + m)) IAR.delete(k);
+  if (n > 40) return json({ e: 'muchas' }, 429);
+  const ck = (q + '|' + t + '|' + a.join('|')).toLowerCase();
+  if (IAC.has(ck)) return json(IAC.get(ck));
+  const lista = a.map((x, i) => `${i + 1}) ${x}`).join('\n');
+  const sys = 'Eres el juez de un juego de concurso tipo «100 personas dijeron» en México. Decides si lo que escribió un jugador ' +
+    'significa lo mismo que alguna respuesta del tablero. Cuenta si es la misma idea aunque esté escrito distinto: sinónimos, ' +
+    'palabras de México, diminutivos, plural o singular, faltas de ortografía, una forma más corta o más larga de decir lo mismo, ' +
+    'o algo que claramente pertenece a esa respuesta. NO cuenta si es una idea distinta, aunque se parezca o sea del mismo tema. ' +
+    'Contesta SOLO un JSON de una línea: {"n": número de la respuesta que significa lo mismo o 0 si ninguna, "seguro": "alto" si no hay duda, ' +
+    '"medio" si se podría discutir, "bajo" si casi seguro que no}.';
+  const user = `Pregunta: ${q}\nRespuestas del tablero:\n${lista}\nEl jugador escribió: «${t}»`;
+  let out = '';
+  try {
+    const r = await env.AI.run(IA_MODEL, { messages: [{ role: 'system', content: sys }, { role: 'user', content: user }], max_tokens: 40, temperature: 0 });
+    out = String(r && (r.response != null ? (typeof r.response === 'string' ? r.response : JSON.stringify(r.response)) : '') || '');
+  } catch (e) { return json({ e: 'ia', m: String(e && e.message || e).slice(0, 80) }) }
+  const mm = out.match(/\{[^{}]*\}/); let o = null; try { o = mm ? JSON.parse(mm[0]) : null } catch (e) { o = null }
+  if (!o) return json({ e: 'raro' });
+  const k = Math.round(+o.n || 0), sg = String(o.seguro || '').toLowerCase();
+  const res = { i: k >= 1 && k <= a.length ? k - 1 : -1, s: sg.startsWith('alt') ? 'alto' : sg.startsWith('med') ? 'medio' : 'bajo' };
+  IAC.set(ck, res); if (IAC.size > 800) IAC.delete(IAC.keys().next().value);
+  return json(res);
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
@@ -376,6 +416,7 @@ export default {
       const r = new Request(req); r.headers.set('x-ip', req.headers.get('CF-Connecting-IP') || 'x');
       return env.CUENTAS.get(env.CUENTAS.idFromName('todas')).fetch(r);
     }
+    if (u.pathname === '/ia/juzgar' && req.method === 'POST') return iaJuzgar(req, env);
     if (u.pathname === '/') return json({ ok: 1, juego: '100 Familiares Dijeron' });
     return json({ e: '?' }, 404);
   }

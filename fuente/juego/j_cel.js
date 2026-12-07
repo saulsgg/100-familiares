@@ -13,7 +13,8 @@ function viewMsg(){const v={t:'view',on:CEL,rn:G.ri+1,rr:CFG.rounds,sd:R&&R.sd?1
     if(R.phase==='wheel'){v.wsp=R.spinner||'';v.wspn=R.spinName||'';v.wth=WH.spin?null:Math.round(WH.th*1000)/1000;v.wid=WSN;v.wres=WH.res?F.m:0}}
   return v}
 /* se manda en cuanto algo cambia (se revisa 20 veces por segundo) con la hora de esta pantalla, para que cada celular vaya al mismo paso */
-function viewTick(){const v=viewMsg(),k=JSON.stringify(v);if(k===LASTV)return;LASTV=k;v.hts=performance.now();NH.P.forEach(p=>{if(!p.local)nhTo(p,v)})}
+let LASTVT=0;
+function viewTick(){const v=viewMsg(),k=JSON.stringify(v),now=performance.now();if(k===LASTV&&now-LASTVT<3000)return;LASTV=k;LASTVT=now;v.hts=now;NH.P.forEach(p=>{if(!p.local)nhTo(p,v)})}
 setInterval(viewTick,document.documentElement.classList.contains('tvlow')?150:50);
 {const h0=NH.on.hello;NH.on.hello=p=>{h0(p);if(p.off!=null)nhTo(p,{t:'off',off:p.off},1);const v=viewMsg();v.hts=performance.now();nhTo(p,v,1)}}
 /* mensajes para el jugador de esta pantalla */

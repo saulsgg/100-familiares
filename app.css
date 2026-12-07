@@ -467,7 +467,7 @@ body:has(#chat:not([hidden])) .toast.on,body:has(#ask:not([hidden])) .toast.on{t
 .chat-claim.on{background:linear-gradient(180deg,#7dffc5,#20c784);color:#003a1f}
 .chat .ring{width:44px;height:44px}
 .chat.min{max-height:none;gap:4px;padding-top:10px}
-.chat.min>:not(.chat-h):not(.chat-sub):not(.chat-ty){display:none!important}
+.chat.min>:not(.chat-h):not(.chat-sub):not(.chat-ty):not(.chat-live){display:none!important}
 .chat.min .chat-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-size:14px}
 .chat.min .chat-h b{font-size:18px}
 .mutek[aria-pressed=true],#mutek[aria-pressed=true]{opacity:.9;background:rgba(255,77,109,.3)}
@@ -1330,3 +1330,14 @@ html.lite .pd-f.pd-hot{animation:none}
 .shop-sh.evs-h small{display:block;margin-top:2px;color:var(--mute);font-weight:600;font-size:11.5px}
 .dia-evs .shop-shelf{margin-top:8px}
 .dia-gh{margin:12px 0 0;font:800 13px Rubik,sans-serif;color:var(--tq,#1fd1c1)}
+/* v94: junta para robar con lo que contesta el otro equipo en vivo (chatLive en app.js); la hoja es más bajita para ver el juego arriba */
+.chat.robo{max-height:62dvh}
+.chat-live{display:flex;align-items:center;gap:10px;margin:0;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.chat-live[hidden]{display:none}
+.cl-x{flex:none;display:flex;gap:3px}.cl-x i{font:900 17px Rubik,sans-serif;font-style:normal;color:rgba(255,255,255,.16)}.cl-x i.on{color:#ff4d6d;text-shadow:0 0 8px rgba(255,77,109,.6)}
+.cl-say{flex:1;min-width:0;margin:0;color:#e9e3ff;font-weight:700;font-size:14px;line-height:1.35}
+.cl-say b{color:#fff}
+.cl-r{white-space:nowrap}.cl-r.hit{color:#7dffc5}.cl-r.miss,.cl-r.time,.cl-r.dup{color:#ff8a9a}.cl-r.said{color:#ffe9a8}
+.cl-bl{display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:6px;vertical-align:middle}
+.cl-bl span{display:inline-flex;gap:2px}.cl-bl i{display:inline-block;width:8px;height:11px;border-radius:2px;background:#ffe9a8;opacity:.75}
+.chat.min .chat-live{padding:5px 8px}

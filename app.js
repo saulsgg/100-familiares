@@ -417,16 +417,30 @@ function boing(){if(!AC)return;try{const t=AC.currentTime+.02,s=AC.createOscilla
   l.frequency.value=12;lg.gain.value=11;l.connect(lg);lg.connect(s.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.42,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.62);s.connect(g);g.connect(OUT);s.start(t);l.start(t);s.stop(t+.7);l.stop(t+.7)}catch(e){}}
 const gvOn=()=>!!(GV&&GV.on&&P.found&&(P.team>=0||P.spec)&&!P.picking);
 function gvShow(){const on=gvOn();$('#gv').hidden=!on;$('#v-play').classList.toggle('gvon',on);
-  if(on){const f=$('#gvf');if(!f.dataset.on){f.dataset.on=1;f.src='ver.html';FILES2.forEach(loadOne)}}drawCmdBar()}
+  if(on){const f=$('#gvf');if(!f.dataset.on){f.dataset.on=1;VW.at=performance.now();f.src='ver.html';FILES2.forEach(loadOne)}}drawCmdBar()}
 let VERok=false;
 /* _d convierte la hora de la pantalla del juego a hora real (así el juego en vivo puede ir exactamente al mismo paso) */
-function verSend(v){const f=$('#gvf');if(isFinite(P.hoff))v._d=performance.timeOrigin-P.hoff;if(VERok&&f.contentWindow)try{f.contentWindow.postMessage({t:'view',v},'*')}catch(e){}}
+function verSend(v){const f=$('#gvf');if(isFinite(P.hoff))v._d=performance.timeOrigin-P.hoff;if(VERok&&f.contentWindow)try{f.contentWindow.postMessage({t:'view',v},'*');if(!VW.pend&&!document.hidden)VW.pend=performance.now()}catch(e){}}
+/* v94: vigilante del juego en vivo (lo pidió el dueño: «a veces se traba en una imagen»). La vista (ver.html) contesta ver-ok a cada
+   mensaje; si en 6 s no contestó lo que se le mandó (se congeló) o truena 3 veces en 15 s, se recarga sola sin salir de la sala
+   (como mucho una vez cada 20 s; por errores, una vez cada 2 min: lo demás de la vista se sigue actualizando igual) y la tele lo anota en el registro de red de la sala. Y si el botón de este celular se quedó
+   esperando mientras la tele ya está en otra cosa (se perdió el aviso), se acomoda solo. */
+const VW={pend:0,errs:[],rl:0,at:0,stk:0,n:0};
+function verReload(why,m){const f=$('#gvf'),now=performance.now();if(!f||!f.dataset.on||now-VW.rl<20000)return false;VW.rl=now;VW.n++;VW.pend=0;VW.errs=[];VERok=false;VW.at=now;
+  try{psend({t:'vlog',k:why,m:String(m||'').slice(0,100),n:VW.n})}catch(e){}f.src='about:blank';later(60,()=>{f.src='ver.html'});return true}
+document.addEventListener('visibilitychange',()=>{VW.pend=0});
+setInterval(()=>{if(MODE!=='play')return;const now=performance.now(),f=$('#gvf');
+  if(gvOn()&&!document.hidden&&f&&f.dataset.on){if(VERok&&VW.pend&&now-VW.pend>6000)verReload('frozen');else if(!VERok&&VW.at&&now-VW.at>15000){VW.at=now;verReload('noload')}}
+  const stuck=(P.phase==='go'||P.phase==='sent'||P.phase==='early')&&GV&&['play','steal','done','end'].includes(GV.ph);
+  if(stuck){if(!VW.stk)VW.stk=now;else if(now-VW.stk>6000){VW.stk=0;clearPT();P.phase='idle';hideRes();showPad();try{psend({t:'vlog',k:'pad'})}catch(e){}}}else VW.stk=0},2000);
 /* sonidos que pide la pantalla del juego en vivo */
 function sfR(n,vol,rate){if(!AC||!BUF[n])return;try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[n];s.playbackRate.value=rate||1;g.gain.value=vol==null?.85:vol;s.connect(g);g.connect(OUT);s.start()}catch(e){}}
 addEventListener('message',e=>{const f=$('#gvf');if(!f||e.source!==f.contentWindow)return;const d=e.data||{};
-  if(d.t==='ver-listo'){VERok=true;if(GV)verSend(GV);return}
+  if(d.t==='ver-listo'){VERok=true;VW.pend=0;VW.at=0;if(GV)verSend(GV);return}
+  if(d.t==='ver-ok'){VW.pend=0;return}
+  if(d.t==='ver-err'){const now=performance.now();VW.errs=VW.errs.filter(x=>now-x<15000);VW.errs.push(now);if(VW.errs.length>=3&&now-(VW.erl||-1e9)>120000&&verReload('err',d.m))VW.erl=now;return}
   if(d.t==='snd'&&gvOn()&&typeof d.n==='string'){if(d.n==='boing')boing();else{if(!BUF[d.n])loadOne(d.n);sfR(d.n,+d.vol||.85,+d.rate||1)}}});
-function gvDraw(v){const old=GV;GV=v;gvShow();verSend(v);drawCmdBar();if(!$('#chat').hidden)chatRev();$('#v-play').classList.toggle('ingame',!!v.ph);if(!$('#ask').hidden)drawAskRev();if(!v.on)return;const snd=false;
+function gvDraw(v){const old=GV;GV=v;gvShow();verSend(v);drawCmdBar();if(!$('#chat').hidden){chatRev();chatLive()}$('#v-play').classList.toggle('ingame',!!v.ph);if(!$('#ask').hidden)drawAskRev();if(!v.on)return;const snd=false;
   [0,1].forEach(t=>{$('#gvs'+t).textContent=v.sc[t];if(P.st)$('#gva'+t).innerHTML=avSVG(P.st.av[t]);
     const turn=v.ph==='steal'?1-v.ctl:v.ctl;$('#gvt'+t).classList.toggle('on',(v.ph==='play'||v.ph==='steal')&&turn===t);
     if(old&&old.sc[t]<v.sc[t]){sf('pts',.8);if(!RM())$('#gvt'+t).animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:500,easing:'cubic-bezier(.3,1.6,.5,1)'})}});
@@ -472,7 +486,7 @@ function chatOpen(m){const same=m.again&&CH.id===m.id&&!$('#chat').hidden;CH.id=
   $('#chatclaim').hidden=!robo||!!m.all;chatClaimDraw();$('#chatok').hidden=robo&&!CH.end;$('#chatok').textContent=robo?'¡Listos! Ya sabemos':'¡Ya sabemos! Seguir jugando';
   s.classList.toggle('robo',robo);s.classList.remove('min');$('#chatmin').setAttribute('aria-expanded','true');s.style.setProperty('--tc',TCOL[P.team>=0?P.team:0]);
   if(s.hidden){s.hidden=false;if(!RM())s.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1)'});vib([40,30,40]);sf('cmd',.7)}
-  chatRev();clearInterval(CH.T);CH.T=setInterval(chatTick,200);chatTick();
+  chatRev();CH.lv='';chatLive();clearInterval(CH.T);CH.T=setInterval(chatTick,200);chatTick();
   if(!robo&&!same)chatAdd({from:'',text:m.who?`${m.who} pidió la junta. ¡Pónganse de acuerdo!`:'¡Pónganse de acuerdo!',sys:1})}
 /* reloj de la junta (end en hora de la pantalla grande) */
 function chatClk(end,sec){CH.end=end&&isFinite(P.hoff)?end-P.hoff:sec>0?performance.now()+sec*1000:0;CH.tot=sec>0?sec*1000:0}
@@ -481,6 +495,17 @@ function chatTick(){const now=performance.now();ringSet($('#chatring'),CH.end?Ma
   const el=$('#chatty');if(el.textContent!==tx)el.textContent=tx;$('#chat').classList.toggle('typing',!!tx);
   /* por si se perdió el aviso de que se acabó (la vista de la pantalla ya no la tiene) */
   if(CH.kind==='robo'&&GV&&now-CH.openAt>3500&&(!GV.hud||GV.hud.id!==CH.id))chatClose({id:CH.id,quiet:1})}
+/* junta para robar: lo que contesta el otro equipo, en vivo (quién contesta, cuadritos mientras escribe, qué dijo, si estaba y sus ✕) */
+function chatLive(){const b=$('#chatlive');if(!b)return;const v=GV,on=CH.kind==='robo'&&!!v&&v.ph==='play';b.hidden=!on;if(!on)return;
+  const x=Math.min(3,v.x||0),s=v.say,xs=[0,1,2].map(k=>`<i class="${k<x?'on':''}">✕</i>`).join('');let l='',k='';
+  if(s&&s.who){const w=esc(String(s.who));k=s.cls+'|'+(s.txt||'');
+    if(s.cls==='typing'){const bl=String(s.w||'').split(' ').filter(Boolean).slice(0,6).map(n=>'<span>'+'<i></i>'.repeat(Math.max(1,Math.min(12,n|0)))+'</span>').join('');
+      l=`✍️ <b>${w}</b> ${bl?'está escribiendo':'va a contestar'}${bl?`<span class="cl-bl">${bl}</span>`:'…'}`}
+    else{const r={hit:'✅ ¡Sí está!',miss:'❌ No está',dup:'🔁 Esa ya había salido',time:'⏰ Se les acabó el tiempo',said:'⏳ A ver…'}[s.cls]||'';
+      l=`🗣️ <b>${w}</b>${s.txt?` dijo «${esc(String(s.txt))}»`:''} <span class="cl-r ${esc(s.cls)}">${r}</span>`}}
+  else l=`Esperando a que ${esc(losN(v.ctl))} contesten…`;
+  const h=`<div class="cl-x" role="img" aria-label="${x} de 3 taches">${xs}</div><p class="cl-say">${l}</p>`;if(b._h!==h){b._h=h;b.innerHTML=h}
+  if(k!==CH.lv){const was=CH.lv;CH.lv=k;if(was&&s&&(s.cls==='hit'||s.cls==='miss'||s.cls==='dup'||s.cls==='time')){vib(s.cls==='hit'?30:[40,30,40]);if(!RM())b.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:320})}}}
 /* lo que ya salió en el tablero, para no repetir */
 function chatRev(){const b=$('#chatrev');if(!b)return;const r=GV&&Array.isArray(GV.rev)?GV.rev.slice().sort((x,y)=>x[0]-y[0]):[];b.hidden=!r.length;const h=r.length?'Ya salieron: '+r.map(([i,t])=>esc(String(t))).join(' · '):'';if(b._h!==h){b._h=h;b.innerHTML=h}}
 function chatClose(m){if(m.id&&m.id!==CH.id)return;clearInterval(CH.T);const s=$('#chat');if(s.hidden)return;try{$('#chati').blur()}catch(e){}s.hidden=true;

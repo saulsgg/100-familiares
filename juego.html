@@ -2526,6 +2526,7 @@ button.ctk:active .ctk-d{transform:scale(.88)}
         <div class="l3-rule j-cfg" data-k="clas"><span>🏆 Clasificatoria (la partida cuenta para el rango de cada quien; trae los comodines nuevos)</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
         <div class="l3-rule j-cfg" data-k="pub"><span>👀 Modo público (los que solo ven votan, apuestan y ayudan con 2 comodines)</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
         <div class="l3-rule j-cfg" data-k="cara"><span>🥊 Cara a cara como en la tele (pasa uno de cada equipo al botón)</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
+        <div class="l3-rule j-cfg" data-k="ia"><span>🤖 La IA revisa las respuestas parecidas (si está segura, cuenta sola; si no, decide el admin)</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
         <div class="l3-rule j-cfg" data-k="ans"><span>¿Quién escribe la respuesta?</span><button type="button" data-v="turnos">Por turnos</button><button type="button" data-v="equipo">Cualquiera del equipo</button></div>
         <div class="l3-rule" id="rule"><span>Si alguien toca antes del ¡YA!</span><button type="button" data-r="foul" aria-pressed="true">Pierde el turno</button><button type="button" data-r="soft" aria-pressed="false">Solo espera tantito</button></div>
         <div class="l3-rule j-cfg" data-k="big"><span>🔠 Letra grande (en esta pantalla, para verse de lejos)</span><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div>
@@ -5435,6 +5436,7 @@ function nhMsg(topic,m){const uid=String(m.u||'').slice(0,40);if(!uid)return;
   if(m.t==='bye'){nhDrop(pl);NH.P.delete(uid);NH.on.players();nhState();return}
   if(m.t==='rtc-offer'){nhRTC(pl,m);return}
   /* v91: el celular no logró la conexión directa: queda en el registro de red qué caminos encontró cada lado */
+  if(m.t==='vlog'){if(NH.net){const k=String(m.k||'');NH.net.note(`${pl.name}: ${k==='pad'?'su botón se quedó esperando y se acomodó solo':'el juego en vivo de su celular se recargó solo'+(k==='frozen'?' (se había congelado)':k==='err'?' (falló: '+String(m.m||'').slice(0,80)+')':k==='noload'?' (no cargaba)':'')}`)}return}
   if(m.t==='rtc-fail'){if(NH.net)NH.net.note(`${pl.name}: sin conexión directa, va por servidor (celular: ${String(m.c||'?').slice(0,40)}; esta pantalla: ${String(pl.pc&&pl.pc.localDescription?rtcTypes(pl.pc.localDescription.sdp):'?')}${m.s?'; '+String(m.s).slice(0,12):''})`);return}
   if(m.t==='typing'||m.t==='answer'){NH.on.msg(pl,m);return}
   if(m.t==='wthrow'){NH.on.wthrow(pl,m);return}
@@ -6254,7 +6256,8 @@ function viewMsg(){const v={t:'view',on:CEL,rn:G.ri+1,rr:CFG.rounds,sd:R&&R.sd?1
     if(R.phase==='wheel'){v.wsp=R.spinner||'';v.wspn=R.spinName||'';v.wth=WH.spin?null:Math.round(WH.th*1000)/1000;v.wid=WSN;v.wres=WH.res?F.m:0}}
   return v}
 /* se manda en cuanto algo cambia (se revisa 20 veces por segundo) con la hora de esta pantalla, para que cada celular vaya al mismo paso */
-function viewTick(){const v=viewMsg(),k=JSON.stringify(v);if(k===LASTV)return;LASTV=k;v.hts=performance.now();NH.P.forEach(p=>{if(!p.local)nhTo(p,v)})}
+let LASTVT=0;
+function viewTick(){const v=viewMsg(),k=JSON.stringify(v),now=performance.now();if(k===LASTV&&now-LASTVT<3000)return;LASTV=k;LASTVT=now;v.hts=now;NH.P.forEach(p=>{if(!p.local)nhTo(p,v)})}
 setInterval(viewTick,document.documentElement.classList.contains('tvlow')?150:50);
 {const h0=NH.on.hello;NH.on.hello=p=>{h0(p);if(p.off!=null)nhTo(p,{t:'off',off:p.off},1);const v=viewMsg();v.hts=performance.now();nhTo(p,v,1)}}
 /* mensajes para el jugador de esta pantalla */
@@ -9829,6 +9832,36 @@ function rxSay(up){const av=$('#sayav'),n=$('#sayn');if(!av)return;const s=rxOf(
 {const r0=NH.on.result;NH.on.result=res=>{r0(res);try{if(res.kind==='ok'&&res.list&&res.list[0])rxBump(res.list[0].uid,res.list[0].name,1);else if(res.kind==='foul'&&res.foul)rxBump(res.foul.uid,res.foul.name,0)}catch(e){}}}
 {const s0=strike;strike=function(){try{if(ASK&&ASK.uids&&ASK.uids[0]&&R&&R.phase!=='steal')rxBump(ASK.uids[0],'',0)}catch(e){}return s0.apply(this,arguments)}}
 window.__j.evo={rxOf,rxBump,get u(){return RXU}};
+
+/* ===================== IA: RESPUESTAS PARECIDAS (v94) =====================
+   Lo pidió el dueño (dic 2026): «siempre nos enojamos porque ponemos respuestas similares y no las cuentan».
+   Cuando lo que escribieron NO sale igual en el tablero, esta pantalla le pregunta a la IA del servidor propio
+   (/ia/juzgar, Workers AI) si significa lo mismo que alguna respuesta. Solo se le manda la pregunta, lo que
+   escribieron y las respuestas del tablero (nunca nombres). Lo que contesta:
+   · «alto» (está segura): cuenta sola («🤖 cuenta como …»); si esa ya había salido, es «ya salió».
+   · «medio» (se puede discutir): decide el admin, como cualquier respuesta dudosa («¿Cuenta?», j_ask.js).
+   · nada, «bajo», sin internet o tarda más de 4 s: sigue como siempre (si se parece, decide el admin; si no, ✕).
+   El admin siempre la puede corregir («No contaba» o destapar a mano). Opción en Ajustes («🤖 La IA revisa…»,
+   CFG.ia, prendida de entrada). No aplica en el Cara a cara ni en la Ronda Relámpago. */
+if(CFG.ia==null)CFG.ia=1;try{drawCfg()}catch(e){}
+const IAURL=(()=>{try{return ADMAPI?ADMAPI+'/ia/juzgar':''}catch(e){return''}})();
+const IA={n:0,ok:0,last:null};
+function iaAns(){return R.q.a.map(x=>String(x[0])+(Array.isArray(x[2])&&x[2].length?' ('+x[2].slice(0,2).join(', ')+')':''))}
+function iaAsk(q,t,a,ms){return new Promise(res=>{if(!IAURL){res(null);return}let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(to);res(v)};
+  const ac=typeof AbortController==='function'?new AbortController():null,to=setTimeout(()=>{try{ac&&ac.abort()}catch(e){}fin(null)},ms);
+  IA.n++;fetch(IAURL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,t,a}),signal:ac?ac.signal:undefined})
+    .then(r=>r.json()).then(j=>{if(j&&typeof j.i==='number'&&typeof j.s==='string'){IA.ok++;fin(j)}else fin(null)}).catch(()=>fin(null))})}
+{const j0=judge;judge=function(A,force){
+  if(force||!CFG.ia||!A||A.ia||A.cara||!R||ASK!==A)return j0.apply(this,arguments);
+  const r=matchAns(A.text);if(r.kind!=='miss')return j0.call(this,A,r);
+  A.ia=1;const R0=R;const st=$('#sayst');if(st)st.textContent='🤖 Revisando…';
+  iaAsk(R.q.q,A.text,iaAns(),4000).then(res=>{IA.last=res;if(ASK!==A||R!==R0||(R.phase!=='play'&&R.phase!=='steal'))return;
+    if(res&&res.i>=0&&res.i<R.n){const ans=R.q.a[res.i][0];
+      if(res.s==='alto'){if(R.rev[res.i]){j0(A,{kind:'dup',i:res.i});return}
+        note(`🤖 La IA dijo que «${A.text}» cuenta como «${ans}». Si no, el admin puede tocar «No contaba».`);j0(A,{kind:'hit',i:res.i});return}
+      if(res.s==='medio'&&!R.rev[res.i]){ASK=null;arbStart(A,res.i);const m=$('#arbmv');if(m)m.textContent='🤖 A la IA le pareció que sí, pero no está segura. Decide el admin: en su celular o aquí en la pantalla';return}}
+    j0(A)})}}
+window.__j.ia={IA,ask:iaAsk,url:IAURL};
 
 }
 </script>
