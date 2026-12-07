@@ -564,6 +564,16 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     la sala es el vacío), robo grande (visión del futuro a color y los puntos que brincan), remontada «Las rondas que nadie vio» (sin
     película: las rondas pasan de un brinco y el marcador sube a saltos), tablero perfecto y rompe ruletas (hueco redondo del vacío
     alrededor de la ruleta). Caballo: el «Galope congelado» de la A.
+  - 📨 **Atemporal B NUEVO «Cortes en el espacio» (demo rápida, dic 2026; reemplaza a «Tiempo borrado»)**: el dueño pidió cambiar la idea
+    de la B por los cortes en el espacio y el momento en que el tiempo se congela y todo se quiebra como vidrio (inspirado en cierto poder
+    de un videojuego de acción; **sin nombres, sin espada, sin ropa ni frases**, puros efectos; aclaró que NO es como el tiempo detenido de
+    la A: no hay esfera ni gris, el tiempo simplemente se queda quieto). `prop_yam.js` (set `yam`) → `yam.mp4`, 4 piezas: aura «Filo azul»,
+    letras «Cortes en el aire», entrada «Espacio quebrado» y robo grande «Mil cortes». Motor: `quiebre(F,o)` = `freeze` (toda la pantalla
+    quieta, oscura y azulada con `backdrop-filter`) → `cut` (cortes azules: los largos se quedan como rayita y parten el vidrio, los cortos
+    solo brillan) → calma → destello (guardar la espada) → `glass().crack()` (se cuartea con luz azul por las grietas) → `shatter()` (los
+    pedazos caen girando en 3D y debajo ya pasó). `glass` = copia congelada (filtro `FZ`, SVG pausados con `still`) partida con `polysOf`
+    (recorta el rectángulo con cada línea) en pedazos del tamaño de su caja (`clip-path`), con brillo de vidrio y orillas de luz. Si le
+    gusta: título, burbuja, fondo, caballo y poderes con el mismo estilo, y versión ligera.
   - 📨 **Kaiju volcán (Lava), 2.ª ronda** (dic 2026; el dueño pidió rehacerlo todo con el nivel de Papupistan/Caprini, menos el robo
     que derrite, y que las letras salgan de un «rayo atómico de lava»): `prop_lava2.js` → `lava2.mp4`. A «Aliento atómico» (cristales de
     ámbar que se encienden uno por uno y el rayo de lava) / B «Corazón del volcán» (costra que se rompe, pisadas que agrietan, erupción,
