@@ -32,7 +32,8 @@
 <!-- ============ INICIO (pestañas Inicio y Jugar; Tienda y Perfil son #shop y #prof) ============ -->
 <main id="v-home" class="view">
   <section class="htab" id="hinicio" aria-label="Inicio">
-    <header class="hi"><button type="button" class="hi-av" id="hiav" data-prof="p" aria-label="Mi perfil"></button><div class="hi-t"><b id="hihi">¡Hola!</b><small id="hitt"></small></div><button type="button" class="coinb" data-shop="1" aria-label="Tus fichas: abrir la tiendita">🪙 <b data-coins>0</b></button></header>
+    <header class="hi"><button type="button" class="hi-av" id="hiav" data-prof="p" aria-label="Mi perfil"></button><div class="hi-t"><b id="hihi">¡Hola!</b><small id="hitt"></small></div><button type="button" class="coinb" data-shop="1" aria-label="Tus fichas: abrir la tiendita"><i class=coin></i> <b data-coins>0</b></button></header>
+    <div class="hroom" id="hiroom" hidden><button type="button" class="hrow hroom-go" id="hiroomb"><i aria-hidden="true">🎮</i><span><b>Sigues en la sala <span id="hiroomc"></span></b><small>Toca aquí para volver a la partida</small></span><em aria-hidden="true">›</em></button><button type="button" class="ghost sm hroom-x" id="hiroomx">Salir de la sala</button></div>
     <div class="logo" aria-label="100 Familiares Dijeron"><b>100</b><span>Familiares</span><em>dijeron</em></div>
     <div class="hcards">
       <a class="hcard hc-cont" id="contcard" href="juego.html" hidden>
@@ -68,17 +69,18 @@
       <button type="button" class="ghost sm" data-go="host">🔘 Probar los botones</button>
       <button type="button" id="install" class="ghost sm">📲 Instalar la app</button>
       <button type="button" class="ghost sm lite-btn" id="litebtn">🐢 Modo ligero: <b id="litev">Auto</b></button>
+      <button type="button" class="ghost sm" id="hivol" data-prof="p" data-vol="1">🔊 Volumen</button>
     </div>
   </section>
   <section class="htab" id="hjugar" hidden aria-label="Jugar">
-    <header class="hhd"><b>Jugar</b><button type="button" class="coinb" data-shop="1" aria-label="Tus fichas: abrir la tiendita">🪙 <b data-coins>0</b></button></header>
+    <header class="hhd"><b>Jugar</b><button type="button" class="coinb" data-shop="1" aria-label="Tus fichas: abrir la tiendita"><i class=coin></i> <b data-coins>0</b></button></header>
     <p class="hsub">Únete a la partida que se ve en la tele.</p>
     <button type="button" class="hscan" id="scanb"><span class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><svg viewBox="0 0 56 56"><g fill="#fff"><rect x="2" y="2" width="20" height="20" rx="4"/><rect x="34" y="2" width="20" height="20" rx="4"/><rect x="2" y="34" width="20" height="20" rx="4"/><rect x="34" y="34" width="8" height="8"/><rect x="46" y="34" width="8" height="8"/><rect x="40" y="46" width="14" height="8"/></g><g fill="#0b8f95"><rect x="8" y="8" width="8" height="8"/><rect x="40" y="8" width="8" height="8"/><rect x="8" y="40" width="8" height="8"/></g></svg></span><b>Escanear el QR</b><small>Apunta la cámara al cuadro de la tele</small></button>
     <form id="joinf" class="joinf" hidden autocomplete="off">
       <p class="hor">o escribe el código</p>
       <label for="code" class="vh">Código de la partida</label>
       <div class="codebox"><input id="code" maxlength="4" autocapitalize="characters" spellcheck="false" placeholder="ABCD" enterkeyhint="go" autocomplete="off"><span class="cb" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-      <label for="pname" id="pnamel">Tu nombre <small>(se queda para siempre; cambiarlo cuesta 300 🪙)</small></label>
+      <label for="pname" id="pnamel">Tu nombre <small>(se queda para siempre; cambiarlo cuesta 300 <i class=coin></i>)</small></label>
       <input id="pname" maxlength="14" placeholder="Tu nombre" enterkeyhint="go">
       <div class="nmfix" id="nmfix" hidden><span class="nmav" id="nmav" aria-hidden="true"></span><span class="nmt"><small>Entras como</small><b id="nmfixn"></b></span><button type="button" class="lnk" id="nmavb">Cambiar animalito</button></div>
       <button class="big gold" type="submit">Entrar ›</button>
@@ -121,7 +123,7 @@
 <main id="v-play" class="view" hidden>
   <header class="pbar">
     <span class="me" id="me"></span>
-    <button type="button" class="coinb" id="mecoin" data-shop="1" aria-label="Tus fichas: abrir la tiendita">🪙 <b data-coins>0</b></button>
+    <button type="button" class="coinb" id="mecoin" data-shop="1" aria-label="Tus fichas: abrir la tiendita"><i class=coin></i> <b data-coins>0</b></button>
     <span class="pill" id="pstat" role="button" tabindex="0">Conectando…</span>
     <button type="button" class="admk" id="mutek" aria-label="Silenciar este celular" aria-pressed="false">🔊</button>
     <button type="button" class="admk" id="admk" aria-label="Modo anfitrión">🔑</button>
@@ -141,13 +143,13 @@
       <div class="gv-ck" id="gvck" aria-label="Segundos"><b id="gvckn">15</b></div>
     </div>
     <iframe class="gv-f" id="gvf" title="El juego en vivo" allow="autoplay"></iframe>
-    <button type="button" class="ghost sm gv-ch" id="gvch">Cambiar de equipo</button>
+    <button type="button" class="ghost sm gv-ch" id="gvch">Cambiar de equipo</button><button type="button" class="ghost sm phome gv-home" id="gvhome" data-home="1" hidden>🏠 Volver al inicio</button>
   </section>
   <section class="pick" id="pick" hidden>
     <button type="button" class="myav" id="myavb" aria-label="Escoger tu animalito"><i id="myavi"></i><span><b>Tu animalito</b><small>Tócalo para cambiarlo</small></span></button>
     <h2>¿De qué equipo eres?</h2>
     <div class="pteams" id="pteams"></div>
-    <div class="pick-x"><button type="button" class="ghost sm" data-prof="1">🏅 Mi perfil</button><button type="button" class="ghost sm" data-shop="1">🛒 Tiendita</button><button type="button" class="ghost sm" id="pspec">👀 Solo quiero ver</button><button type="button" class="ghost sm" data-tut="1">❓ ¿Cómo se juega? <small>(30 s)</small></button></div>
+    <div class="pick-x"><button type="button" class="ghost sm" data-prof="1">🏅 Mi perfil</button><button type="button" class="ghost sm" data-shop="1">🛒 Tiendita</button><button type="button" class="ghost sm" id="pspec">👀 Solo quiero ver</button><button type="button" class="ghost sm" data-tut="1">❓ ¿Cómo se juega? <small>(30 s)</small></button><button type="button" class="ghost sm" data-home="1">🏠 Inicio</button></div>
   </section>
   <section class="pad" id="pad" hidden>
     <div class="plamps" id="plamps"><i></i><i></i><i></i></div>
@@ -155,6 +157,7 @@
     <div class="dome" id="dome"><span class="ring"></span><span class="ring r2"></span><span class="base"></span><span class="leds" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i></span><span class="cap"><span class="av" id="pav"></span><b class="capya" aria-hidden="true">¡YA!</b><b class="capt" id="pcapt" aria-hidden="true"></b></span></div>
     <p class="psub" id="psub"></p>
     <button type="button" class="ghost sm" id="chteam">Cambiar de equipo</button>
+    <button type="button" class="ghost phome" id="phome" data-home="1" hidden>🏠 Volver al inicio</button>
   </section>
   <div class="cmdbar" id="cmdbar" hidden aria-label="Comodines de tu equipo"></div>
   <div class="pres" id="pres" hidden></div>
@@ -194,7 +197,7 @@
       <p class="finph-mt" id="finphmt"></p>
       <div class="finph-meds" id="finphm"></div>
       <button type="button" class="ghost" id="finphshare">📤 Compartir resultados</button>
-      <button type="button" class="big" id="finphok">¡Listo!</button>
+      <div class="finph-btns"><button type="button" class="big" id="finphok">¡Listo!</button><button type="button" class="ghost" id="finphhome" data-home="1">🏠 Volver al inicio</button></div>
     </div>
   </section>
   <div class="warnb" id="warnb" hidden role="status"><b id="warnbt"></b><small id="warnbs"></small></div>
@@ -241,7 +244,7 @@
   </div></section>
   <section class="unl" id="unl" hidden aria-live="assertive"><div class="unl-bg" aria-hidden="true"></div><div class="unl-card" id="unlcard"><small id="unlr"></small><div class="unl-ic" id="unlic" aria-hidden="true"></div><b id="unln"></b><p id="unld"></p><span class="unl-t" id="unlt"></span></div></section>
   <section class="prof" id="prof" hidden role="dialog" aria-modal="true" aria-labelledby="proft"><div class="prof-in">
-    <header class="prof-h"><b class="prof-ttl">Perfil</b><button type="button" class="coinb" data-shop="1" aria-label="Tus fichas: abrir la tiendita">🪙 <b data-coins>0</b></button><button type="button" class="prof-x" id="profx" aria-label="Cerrar">✕</button></header>
+    <header class="prof-h"><b class="prof-ttl">Perfil</b><button type="button" class="coinb" data-shop="1" aria-label="Tus fichas: abrir la tiendita"><i class=coin></i> <b data-coins>0</b></button><button type="button" class="prof-x" id="profx" aria-label="Cerrar">✕</button></header>
     <nav class="ptabs" role="tablist" aria-label="Partes de tu perfil"><button type="button" role="tab" data-ptab="p" aria-selected="true">Mi perfil</button><button type="button" role="tab" data-ptab="v" aria-selected="false">Vestidor</button><button type="button" role="tab" data-ptab="l" aria-selected="false">Logros</button></nav>
     <div class="ptab" id="ptab-p" role="tabpanel">
       <div class="pme"><button type="button" class="prof-av" id="profav" aria-label="Cambiar tu animalito"></button><b id="proft"></b><small id="proftt"></small>
@@ -250,6 +253,8 @@
       <button type="button" class="hrow plg" data-ptab="l"><i aria-hidden="true">🏅</i><span><b>Logros</b><span class="plg-bar"><i id="plgbar"></i></span></span><em id="plgn"></em></button>
       <button type="button" class="hrow plg phist" id="phist"><i aria-hidden="true">📜</i><span><b>Mis partidas</b><small id="phistn">Tus últimas partidas y tu mejor compañero</small></span><em aria-hidden="true">›</em></button>
       <button type="button" class="hrow plg palb" data-dia="alb"><i aria-hidden="true">🧩</i><span><b>Álbum de estampas</b><small id="palbn">Las estampas caen en misiones, la pregunta del día y al jugar</small></span><em aria-hidden="true">›</em></button>
+      <h3 class="psec">Este aparato</h3>
+      <div class="pcard" id="volcard"><b class="pcard-h">🔊 Volumen de este aparato</b><label class="volr"><b>🎵 Música</b><input type="range" min="0" max="100" step="5" data-pvol="m" aria-label="Volumen de la música"><output data-pvolo="m">70 %</output></label><label class="volr"><b>🔔 Efectos</b><input type="range" min="0" max="100" step="5" data-pvol="f" aria-label="Volumen de los efectos"><output data-pvolo="f">70 %</output></label><p class="prof-bkp">Se queda guardado en este aparato. Los efectos son los sonidos del juego aquí; la música es la de las vitrinas de los sets. Para silenciar a media partida está el 🔊 de arriba.</p></div>
       <h3 class="psec">Tu cuenta</h3>
       <div class="pcard" id="nubecard"><b class="pcard-h">☁️ Copia en la nube</b><p class="prof-bkp" id="nubest">Revisando…</p><div class="prof-bk"><button type="button" class="ghost sm" id="nubego">☁️ Guardar ahora</button></div></div>
       <div class="pcard"><b class="pcard-h">📦 Pasar tu perfil a otro celular</b><p class="prof-bkp">Así no pierdes tus logros, tus fichas ni lo que compraste si cambias de celular.</p><div class="prof-bk"><button type="button" class="ghost sm" id="bkout1">📤 Sacar mi código</button><button type="button" class="ghost sm" id="bkin1">📥 Tengo un código</button></div></div>
@@ -271,16 +276,16 @@
     </div>
   </div></section>
   <section class="prof dia" id="dia" hidden role="dialog" aria-modal="true" aria-labelledby="diat"><div class="prof-in">
-    <header class="prof-h"><span class="shop-ic" aria-hidden="true">📅</span><div><b id="diat">Hoy</b><small id="diasub"></small></div><span class="coinb">🪙 <b data-coins>0</b></span><button type="button" class="prof-x" id="diax" aria-label="Cerrar">✕</button></header>
+    <header class="prof-h"><span class="shop-ic" aria-hidden="true">📅</span><div><b id="diat">Hoy</b><small id="diasub"></small></div><span class="coinb"><i class=coin></i> <b data-coins>0</b></span><button type="button" class="prof-x" id="diax" aria-label="Cerrar">✕</button></header>
     <nav class="dia-tabs" id="diatabs"><button type="button" data-dt="hoy" aria-pressed="true">Hoy</button><button type="button" data-dt="sem" aria-pressed="false">Semana</button><button type="button" data-dt="pase" aria-pressed="false">Pase</button><button type="button" data-dt="ev" aria-pressed="false" hidden>Evento</button><button type="button" data-dt="alb" aria-pressed="false">Álbum</button></nav>
     <div class="dia-body" id="diabody"></div>
   </div></section>
   <section class="prof shop" id="shop" hidden role="dialog" aria-modal="true" aria-labelledby="shopt"><div class="prof-in">
-    <header class="prof-h"><span class="shop-ic" aria-hidden="true">🛒</span><div><b id="shopt">La tiendita</b><small id="shopcd"></small></div><span class="coinb">🪙 <b data-coins>0</b></span><button type="button" class="prof-x" id="shopx" aria-label="Cerrar">✕</button></header>
+    <header class="prof-h"><span class="shop-ic" aria-hidden="true">🛒</span><div><b id="shopt">La tiendita</b><small id="shopcd"></small></div><span class="coinb"><i class=coin></i> <b data-coins>0</b></span><button type="button" class="prof-x" id="shopx" aria-label="Cerrar">✕</button></header>
     <p class="shop-s">Cosas de adorno para presumir (no ayudan a ganar). Cambia todos los días a medianoche y es solo tuya: a cada quien le sale distinta. Lo más raro casi no sale.</p>
     <div class="shop-ev" id="shopev" hidden></div><div class="shop-g" id="shopg"></div>
     <h3 class="shop-ct">🧩 Álbum de colecciones <small>junta todas las estampitas y te ganas fichas</small></h3><ul class="shop-col" id="shopcol"></ul>
-    <details class="shop-d"><summary>🪙 ¿Cómo gano fichas?</summary><ul id="shopern"></ul></details>
+    <details class="shop-d"><summary><i class=coin></i> ¿Cómo gano fichas?</summary><ul id="shopern"></ul></details>
     <details class="shop-d"><summary>🎲 ¿Qué tan seguido sale cada cosa?</summary><div id="shopodds"></div></details>
     <button type="button" class="ghost sm shop-me" data-prof="v">🎒 Ponerme lo que ya tengo</button>
   </div></section>

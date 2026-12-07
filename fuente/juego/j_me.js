@@ -10,14 +10,14 @@ function meAv(p){const b=avFix(LSx.get('bt-myav',null));if(!(typeof b==='string'
 let MEGAIN=0,MET=0;
 function meCoin(p,n){n=Math.round(n);if(!(n>0))return;p.coin=(p.coin||0)+n;MEGAIN+=n}
 function meCheck(p){const nu=[];LOGROS.forEach(l=>{if(p.ach[l.id])return;const v=lgVal(p,l);if(v>=l.goal){p.ach[l.id]=Date.now();p.achr[l.id]=lgR(l.id);nu.push(l)}});
-  nu.forEach(l=>{const r=lgR(l.id);meCoin(p,COIN.ach[r]);later(400,()=>toast(`${['🏅','🎖️','💎','🔮','👑','🌈','🗝️'][r]||'🏅'} ¡Logro${r===6?' secreto':''}! «${l.n}» · +${COIN.ach[r]} 🪙`))})}
+  nu.forEach(l=>{const r=lgR(l.id);meCoin(p,COIN.ach[r]);later(400,()=>toast(`${['🏅','🎖️','💎','🔮','👑','🌈','🗝️'][r]||'🏅'} ¡Logro${r===6?' secreto':''}! «${l.n}» · +${COIN.ach[r]} <i class=coin></i>`))})}
 /* si un logro bajó de rareza: compensación (una sola vez) y se queda con lo que le dio */
-function meRar(){try{if(!meProf())return;const p=meLoad(),r=rarComp(p);if(r.coin>0){meCoin(p,r.coin);r.L.forEach((x,i)=>later(2500+i*2600,()=>toast(`🎁 «${x.l.n}» ahora es ${RAR[x.to].n}: te quedas con lo que te dio y +${x.n} 🪙`)))}meDone(p)}catch(e){}}
+function meRar(){try{if(!meProf())return;const p=meLoad(),r=rarComp(p);if(r.coin>0){meCoin(p,r.coin);r.L.forEach((x,i)=>later(2500+i*2600,()=>toast(`🎁 «${x.l.n}» ahora es ${RAR[x.to].n}: te quedas con lo que te dio y +${x.n} <i class=coin></i>`)))}meDone(p)}catch(e){}}
 /* el conteo de cuántos tienen cada logro (lo junta el servidor propio con lo que mandan los celulares) */
 /* (se arma al usarse: LOCAL y CFURL vienen de archivos que se cargan después de este) */
 const rarApi=()=>LOCAL?(CFLOCAL?'http://127.0.0.1:8787':''):(CFURL?CFURL.replace(/^wss:/,'https:').replace(/\/mq$/,''):'');
 async function meRarSync(){const u=rarApi();if(!u)return;try{const d=await (await fetch(u+'/cuenta/censo')).json();if(d&&d.c&&rarSet(d))meRar()}catch(e){}}
-function meDone(p){meSave(p);clearTimeout(MET);MET=later(1200,()=>{if(MEGAIN>0){toast(`🪙 +${MEGAIN} fichas para ${ME&&ME.name||'ti'}`);MEGAIN=0}})}
+function meDone(p){meSave(p);clearTimeout(MET);MET=later(1200,()=>{if(MEGAIN>0){toast(`<i class=coin></i> +${MEGAIN} fichas para ${ME&&ME.name||'ti'}`);MEGAIN=0}})}
 const MEPEN=new Set();
 window.__mePe=(e,v,x)=>{if(!meProf())return;if(x&&x.n!=null){if(MEPEN.has(x.n))return;MEPEN.add(x.n)}const p=meLoad(),c=p.c,add=(k,n)=>{c[k]=(c[k]||0)+(n==null?1:n)};
   switch(e){
@@ -42,7 +42,7 @@ function meRes(m){if(MERS.has(m.r)||!meProf())return;const p=meLoad();
 /* nombre de tu perfil ya escrito */
 /* temporada: también cuentas tú (con el id de tu celular) y se te paga el premio aquí */
 {try{const u=LSx.get('bt-uid',null);if(typeof u==='string'&&meProf()){const p=meLoad();let got=0;TEMP.past.slice(0,3).forEach(s=>{const i=s.top.findIndex(x=>x.u===u);if(i>=0&&!p.tp[s.m]){p.tp[s.m]=i+1;tpSetGive(p,i+1,s.m);meCoin(p,COIN.tp[i]);got=1;
-      later(1500,()=>toast(`${['🥇','🥈','🥉'][i]} Quedaste ${i+1}° en la temporada de ${mesN(s.m)}${i===0?': título «Campeón de temporada»':''} · +${COIN.tp[i]} 🪙`))}});if(got){meCheck(p);meDone(p)}}}catch(e){}}
+      later(1500,()=>toast(`${['🥇','🥈','🥉'][i]} Quedaste ${i+1}° en la temporada de ${mesN(s.m)}${i===0?': título «Campeón de temporada»':''} · +${COIN.tp[i]} <i class=coin></i>`))}});if(got){meCheck(p);meDone(p)}}}catch(e){}}
 meSync();
 window.__j.meLoad=meLoad;window.__j.lgR=id=>lgR(id);window.__j.radj=()=>RADJ;
 later(1200,meRar);later(5000,meRarSync);

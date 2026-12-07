@@ -1473,6 +1473,34 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 #meflf .j-mepaso{background:rgba(255,196,46,.12);border:2px solid #ffc42e;color:#ffd23f}
 .j-mepz{display:inline-block;margin:4px 0;padding:2px 10px;border-radius:99px;background:#ffc42e;color:#2a1238;font-weight:800;font-style:normal;font-size:13px}
 
+/* ===== v92: volumen de esta pantalla (botón 🔊 de arriba y Ajustes de la sala; j_mus2.js) ===== */
+.j-volb{font-size:20px}
+.j-volp{position:fixed;top:64px;right:12px;z-index:85;display:grid;gap:10px;width:340px;max-width:92vw;padding:14px 16px;border-radius:16px;background:#2a1238;color:#fff5f8;box-shadow:0 0 0 2px rgba(255,45,138,.55),0 16px 40px rgba(0,0,0,.55);font:700 14px Rubik,sans-serif;text-align:left}
+.j-volp[hidden]{display:none}
+.j-volt{font:400 20px var(--disp)}
+.j-volp small{color:var(--mute);font-weight:600;font-size:12px}
+.j-volr{display:flex;align-items:center;gap:10px;font:800 14px Rubik,sans-serif;color:#fff5f8}
+.j-volr b{flex:none;width:96px;font-weight:800}
+.j-volr input{flex:1 1 auto;min-width:0;width:100%;height:28px;margin:0;accent-color:#ff2d8a;cursor:pointer}
+.j-volr output{flex:none;width:54px;text-align:right;color:#ffd76a}
+.j-set .j-vol .j-volr{flex:1 1 100%}
+.j-set .j-vol>span small{display:block;margin-top:2px;font-weight:600;font-size:12px;color:var(--mute)}
+/* ===== v92: el cierre del final (#fin.j-cierre, finCierre en j_show.js) y la foto que llega a media función (#shpic) ===== */
+.j-fin.j-cierre{place-items:center;background:radial-gradient(700px 420px at 8% 0,rgba(255,45,138,.28),transparent 70%),radial-gradient(700px 420px at 100% 100%,rgba(31,209,193,.18),transparent 70%),#140820}
+.j-cierre .j-fin-in{gap:12px;width:900px;max-width:100%}
+.j-cik{margin:0;font:800 17px Rubik,sans-serif;font:800 clamp(12px,1.3vw,17px) Rubik,sans-serif;letter-spacing:.22em;color:#c8a8d6}
+.j-fin.j-cierre h2{font:400 84px/1 var(--disp);font:400 clamp(40px,6.2vw,84px)/1 var(--disp);color:#fff;color:var(--tc);text-shadow:0 6px 0 rgba(0,0,0,.4),0 0 30px var(--tc)}
+.j-cierre .j-finsc{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 16px;color:#c8a8d6;font:800 24px Rubik,sans-serif;font:800 clamp(16px,2vw,24px) Rubik,sans-serif}
+.j-cierre .j-finsc b{margin-left:6px;font:400 52px var(--disp);font:400 clamp(30px,4vw,52px) var(--disp);color:#fff;vertical-align:-3px}
+.j-cierre .j-finsc .w b{color:var(--c);text-shadow:0 0 18px var(--c)}
+.j-cierre .j-finsc i{font-style:normal;opacity:.6}
+.j-cierre .j-finpic{position:relative;right:auto;top:auto;width:26vw;width:min(26vw,44vh);min-width:170px;margin:4px auto 0;transform:rotate(-2deg)}
+.j-finpich{margin:0;max-width:560px;color:#c8a8d6;font:700 17px Rubik,sans-serif;font:700 clamp(13px,1.5vw,17px) Rubik,sans-serif}
+#shw .sh-pic{position:absolute;right:2.2vw;bottom:13vh;z-index:40;width:15vw;width:min(15vw,27vh);margin:0;padding:.7vw .7vw .8vw;border-radius:6px;background:#fffdf6;color:#2b1840;text-align:center;box-shadow:0 0 0 4px #ffc42e,0 18px 50px rgba(0,0,0,.6);transform:rotate(4deg)}
+#shw .sh-pic img{display:block;width:100%;height:auto;border-radius:3px}
+#shw .sh-pic figcaption{display:grid;margin-top:.4vw}
+#shw .sh-pic b{font:400 1.6vw 'Lilita One',Rubik,sans-serif;font:400 min(1.6vw,2.8vh) 'Lilita One',Rubik,sans-serif}
+#shw .sh-pic small{font:700 .95vw Rubik,sans-serif;font:700 min(.95vw,1.7vh) Rubik,sans-serif;color:#6a5a80}
 /* ===================== PLAN GRANDE (dic 2026): eventos de temporada y cumpleaños ===================== */
 .j-evrow{background:linear-gradient(100deg,rgba(200,16,46,.35),rgba(31,122,69,.35));box-shadow:0 0 0 2px #ffd23f inset}
 .j-evrow[hidden]{display:none}
@@ -2507,8 +2535,18 @@ const S={mute:false,music:'baja',gm:'j1',anime:true,order:'orden'};const view=()
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const later=(ms,f)=>setTimeout(f,ms);
 let AC=null,SFX=null,MB=null,NZ=null,REV=null;
-function ac(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const L=AC.createDynamicsCompressor();L.threshold.value=-8;L.knee.value=6;L.ratio.value=12;L.attack.value=.003;L.release.value=.2;L.connect(AC.destination);
-  SFX=AC.createGain();SFX.connect(L);MB=AC.createGain();MB.connect(L);
+/* volumen de este aparato (v92): música y efectos por separado. Va DESPUÉS del compresor (si fuera antes, el compresor
+   lo «recuperaba» y casi no se notaba). Cada aparato lo recuerda: la tele en j-vmus/j-vfx (0 a 100, de entrada 70); la
+   vitrina que abre el celular usa las del celular (bt-vmus/bt-vfx). La barra va al cuadrado (70 % ≈ la mitad de fuerte). */
+let VF=null,VM=null;
+const VOLK=/[?&]vitsolo=1/.test(location.search)?'bt-':'j-';
+function volGet(w){let v=70;try{const s=localStorage.getItem(VOLK+(w==='m'?'vmus':'vfx'));if(s!=null&&s!==''&&isFinite(+s))v=+s}catch(e){}return Math.max(0,Math.min(100,Math.round(v)))}
+const volG=w=>{const v=volGet(w)/100;return v*v};
+function volApply(s){if(!AC||!VF)return;try{const t=AC.currentTime;[[VF,'f'],[VM,'m']].forEach(x=>{const n=x[0],g=volG(x[1]);n.gain.cancelScheduledValues(t);if(s){n.gain.setValueAtTime(n.gain.value,t);n.gain.linearRampToValueAtTime(g,t+s)}else n.gain.setValueAtTime(g,t)})}catch(e){}}
+function volSet(w,v){try{localStorage.setItem(VOLK+(w==='m'?'vmus':'vfx'),String(Math.max(0,Math.min(100,Math.round(+v||0)))))}catch(e){}volApply(.08);try{window.dispatchEvent(new Event('volchange'))}catch(e){}}
+function audComp(){const L=AC.createDynamicsCompressor();L.threshold.value=-8;L.knee.value=6;L.ratio.value=12;L.attack.value=.003;L.release.value=.2;return L}
+function ac(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const L=audComp(),LM=audComp();VF=AC.createGain();VM=AC.createGain();L.connect(VF);LM.connect(VM);VF.connect(AC.destination);VM.connect(AC.destination);volApply(0);
+  SFX=AC.createGain();SFX.connect(L);MB=AC.createGain();MB.connect(LM);
   const n=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;NZ=n;
   const len=AC.sampleRate*1.6,ir=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const b=ir.getChannelData(c);for(let i=0;i<len;i++)b[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
   const cv=AC.createConvolver();cv.buffer=ir;REV=AC.createGain();REV.gain.value=.22;REV.connect(cv);cv.connect(L)}
@@ -2551,7 +2589,7 @@ const BUF={};let loading=null;
 function loadSounds(){try{window.fxSndLoad&&fxSndLoad()}catch(e){}if(loading)return loading;if(!ac())return Promise.resolve();
   loading=Promise.all(FILES.map(f=>fetch('sounds/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{BUF[f]=b;if(TRK[f])MUS.sync()}).catch(()=>{})));return loading}
 const LONG={};
-function sf(name,vol,key){if(S.mute||!ac())return null;const b=BUF[name];if(!b)return null;try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=vol==null?.85:vol;s.connect(g);g.connect(SFX);s.start();if(key){stopSf(key,.05);LONG[key]={s,g}}return s}catch(e){return null}}
+function sf(name,vol,key){if(S.mute||!ac())return null;const b=BUF[name];if(!b)return null;try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=vol==null?.85:vol;s.connect(g);g.connect(String(name).indexOf('m:')===0?MB:SFX);s.start();if(key){stopSf(key,.05);LONG[key]={s,g}}return s}catch(e){return null}}
 function stopSf(key,fade){const o=LONG[key];if(!o)return;delete LONG[key];try{const t=AC.currentTime,f=fade||.3;o.g.gain.cancelScheduledValues(t);o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(.0001,t+f);o.s.stop(t+f+.05)}catch(e){}}
 /* compatibilidad con Dinero Rápido */
 const SND={win:()=>{if(!sf('gA',.85))play(SY.jingle)},tick:()=>play(SY.tickH),buzz:()=>play(SY.err),ding:()=>play(SY.ding)};
@@ -2610,7 +2648,7 @@ function yaStamp(){play(SY.ya);const y=$('#yabig');if(RM()||!y.animate)return;y.
 function redFlash(){if(RM())return;try{$('#redflash').animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease-out'})}catch(e){}}
 
 /* ===================== UTILIDADES ===================== */
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=later(4000,()=>t.classList.remove('show'))}
+let tt;function toast(m){const t=$('#toast');coinTx(t,m);t.classList.add('show');clearTimeout(tt);tt=later(4000,()=>t.classList.remove('show'))}
 let armK='',armT=0;function sure(k,msg){const now=Date.now();if(armK===k&&now-armT<4500){armK='';return true}armK=k;armT=now;toast(msg);return false}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function take(list,used,n){
@@ -2719,6 +2757,16 @@ function revealShow(){const g=S.game;if(!g||g.done)return;const key=g.ri+'|'+cur
   later(2200,step)}
 
 /* ===================== ANIMALITOS DE MÉXICO (dibujos SVG, nítidos a cualquier tamaño) ===================== */
+/* ===================== MONEDA DIBUJADA (v92, lo pidió el dueño: «la moneda se ve como una luna en el celular de un amigo») =====================
+   El emoji de la moneda no existe en todos los celulares. En todo el juego la moneda ahora es <i class=coin></i> (sin comillas,
+   para que quepa en cualquier texto del código; el cambio lo hace el script moneda.py). Su dibujo va aquí mismo (provisional,
+   se rediseña al final) y sirve en el celular, la tele, ver.html y las vitrinas. Lo que se pinta como texto (avisos, logros,
+   botones) pasa por coinTx/coinEsc (escapa todo y deja pasar solo la moneda); lo ya escapado con esc() por coinH. */
+const COIN_I='<i class=coin></i>';
+function coinH(s){const C='<i class=coin></i>';return String(s==null?'':s).split('&lt;i class=coin&gt;&lt;/i&gt;').join(C).split('\uD83E\uDE99').join(C)}
+function coinEsc(s){return coinH(String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])))}
+function coinTx(el,s){if(el)el.innerHTML=coinEsc(s)}
+(function(){try{if(document.getElementById('coin-css'))return;const st=document.createElement('style');st.id='coin-css';st.textContent="i.coin{display:inline-block!important;position:static!important;width:1.1em!important;height:1.1em!important;min-width:0!important;margin:0 .04em!important;padding:0!important;font-size:inherit!important;line-height:1!important;vertical-align:-.2em;flex:none;transform:none!important;animation:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16.6' r='14.2' fill='%238a4e00'/%3E%3Ccircle cx='16' cy='15.6' r='14.2' fill='%23ffc42e' stroke='%238a4e00' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='15.6' r='9.4' fill='%23ffd96a' stroke='%23df960f' stroke-width='2'/%3E%3Cpath d='M16 10.2l1.65 3.35 3.7.54-2.68 2.6.63 3.68L16 18.63l-3.3 1.74.63-3.68-2.68-2.6 3.7-.54z' fill='%23e39b12'/%3E%3Cpath d='M6.9 12.4a9.9 9.9 0 0 1 5.4-5.6' fill='none' stroke='%23fff8d6' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E\") center/contain no-repeat!important;font-style:normal}";(document.head||document.documentElement).appendChild(st)}catch(e){}})();
 const OL='#2b1840';
 const SK=`stroke="${OL}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
 const SKt=`stroke="${OL}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
@@ -3656,7 +3704,7 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
     return `🧩 Estampa`+(c?` de la colección «${c.n}» ${c.ic}`:'')+`: ya no se compra, sale de premio en misiones, la racha diaria, la pregunta del día o al terminar una partida`}
   if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
   let c=null;try{c=COLS.find(o=>o.it.includes(x.k+':'+x.id))}catch(e){}
-  return `🛒 De la tiendita (${x.p} 🪙)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
+  return `🛒 De la tiendita (${x.p} fichas)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
 
 /* ===================== CÓMO APARECEN LAS LETRAS DE CADA ESTILO EN EL TABLERO =====================
    Cada estilo tiene su propia entrada (sin estilo se queda el tablero que gira).
@@ -4314,10 +4362,10 @@ const st=document.createElement('style');st.id='auv-css';st.textContent=css;docu
 window.AUV=V;
 }catch(e){try{console.warn('auras',e)}catch(er){}}})();
 
-/* cuánto da cada cosa en fichas 🪙: una partida normal deja como 55–70 (lo usan el celular y la pantalla del juego) */
+/* cuánto da cada cosa en fichas: una partida normal deja como 55–70 (lo usan el celular y la pantalla del juego) */
 const COIN={game:20,win:25,tie:10,day:15,streak:10,hit:3,one:3,steal:6,bz:2,flMax:20,ach:[10,20,40,70,120,200,300],tp:[300,150,75]};
 /* ===================== TIENDA: catálogo, precios y cómo se dibuja cada cosa =====================
-   Todo es de adorno (nada ayuda a ganar). Se compra con fichas 🪙 que se ganan jugando.
+   Todo es de adorno (nada ayuda a ganar). Se compra con fichas que se ganan jugando.
    Tipos: sk piel del animalito · ac accesorio · fo fondo · au aura · ti título · wr letras · hz caballo · bu burbuja de chat · ce entrada en la sala de espera (antes celebración al ganar el botón) */
 const PRICE=[80,180,350,700,1200,2200];
 const SHOP=[
@@ -4687,7 +4735,7 @@ function celebFx(kind,el){if(!el||!document.body)return;const rm=window.matchMed
   else if(kind==='ce_arcoiris'){P('🌈',cx,cy,[{transform:'translate(-50%,-50%) scale(.3)',opacity:0},{transform:'translate(-50%,-60%) scale(2.2)',opacity:1,offset:.4},{transform:'translate(-50%,-80%) scale(2.4)',opacity:0}],1900,'huge');
     for(let i=0;i<30*N;i++){const a=Math.random()*Math.PI*2,v=60+Math.random()*160;P('✦',cx,cy,[{transform:'translate(-50%,-50%) scale(.4)',color:cols[i%6]},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v}px)) scale(1.2)`,opacity:0,color:cols[(i+2)%6]}],1300+Math.random()*500,'star')}}
   else if(kind==='ce_corazones')for(let i=0;i<18*N;i++){const a=Math.random()*Math.PI*2,v=70+Math.random()*150;P(['💖','💗','💕'][i%3],cx,cy,[{transform:'translate(-50%,-50%) scale(.3)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v-40}px)) scale(1.2)`,opacity:0}],1400+Math.random()*500,'big')}
-  else if(kind==='ce_monedas')for(let i=0;i<22*N;i++){const x=cx+(Math.random()-.5)*r.width*1.4;setTimeout(()=>P('🪙',x,r.top-60,[{transform:'translate(-50%,0) rotateY(0deg)'},{transform:`translate(-50%,${r.height+160}px) rotateY(720deg)`,opacity:.1}],1300+Math.random()*500,'big'),Math.random()*600)}
+  else if(kind==='ce_monedas')for(let i=0;i<22*N;i++){const x=cx+(Math.random()-.5)*r.width*1.4;setTimeout(()=>P('<i class=coin></i>',x,r.top-60,[{transform:'translate(-50%,0) rotateY(0deg)'},{transform:`translate(-50%,${r.height+160}px) rotateY(720deg)`,opacity:.1}],1300+Math.random()*500,'big'),Math.random()*600)}
   else if(kind==='ce_pinata'){P('🪅',cx,r.top,[{transform:'translate(-50%,-180px) rotate(-12deg)',opacity:0},{transform:'translate(-50%,-20px) rotate(10deg)',opacity:1,offset:.35},{transform:'translate(-50%,-20px) rotate(-10deg)',opacity:1,offset:.6},{transform:'translate(-50%,-20px) scale(1.5)',opacity:0}],1100,'huge');
     setTimeout(()=>{for(let i=0;i<26*N;i++){const a=Math.random()*Math.PI*2,v=60+Math.random()*170;P(['🍬','🍭','🍫','⭐'][i%4],cx,r.top+10,[{transform:'translate(-50%,-50%) scale(.4)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v+140}px)) rotate(${Math.random()*540}deg)`,opacity:0}],1500+Math.random()*500,'big')}},700)}
   else if(kind==='ce_kaiju'){[0,380,760].forEach((t,k)=>setTimeout(()=>{const x=cx+(k-1)*Math.min(160,r.width*.45);P('👣',x,cy+r.height*.1,[{transform:'translate(-50%,-50%) scale(2.6)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.25},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],900,'huge');
@@ -4699,7 +4747,7 @@ function celebFx(kind,el){if(!el||!document.body)return;const rm=window.matchMed
       P(`<b class="pod" style="height:${Math.round(34+46*h)}px;--pc:${c}"><i>${ic}</i></b>`,x,r.bottom,[{transform:'translate(-50%,0)',opacity:0},{transform:'translate(-50%,-100%)',opacity:1,offset:.25},{transform:'translate(-50%,-100%)',opacity:1,offset:.85},{transform:'translate(-50%,-100%)',opacity:0}],2600)},[200,0,400][j]));
     setTimeout(()=>{for(let i=0;i<30*N;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,v=90+Math.random()*170;P(`<b style="background:${cols[i%6]}"></b>`,cx,r.bottom-60,[{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v+150}px)) rotate(${Math.random()*720}deg)`,opacity:0}],1500+Math.random()*500)}},650)}
   setTimeout(()=>lay.remove(),3400)}
-const CEIC={ce_creador:'🕰️',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'🪙',ce_pinata:'🪅',ce_kaiju:'🌋',ce_podio:'🏆'};
+const CEIC={ce_creador:'🕰️',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'<i class=coin></i>',ce_pinata:'🪅',ce_kaiju:'🌋',ce_podio:'🏆'};
 /* ===================== ENTRADAS (v75) =====================
    Lo que antes eran las celebraciones del botón (mismos id «ce_…»: nadie pierde nada) ahora son entradas: salen en la sala
    de espera de la tele cuando llegas (nunca durante el juego; la fila y cuándo hay entrada están en fuente/juego/j_ent.js).
@@ -4752,7 +4800,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
       for(let b=0;b<3;b++){const cx=R(110,w-40),cy=R(14,h-14),col=RC[b];tset(()=>{for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r=R(22,34)*k,e=mk(c.fx,'',`width:5px;height:5px;border-radius:50%;background:${col};box-shadow:0 0 6px ${col}`);
         an(e,[{transform:`translate(${cx}px,${cy}px) scale(1)`,opacity:1},{transform:`translate(${cx+Math.cos(a)*r}px,${cy+Math.sin(a)*r+8}px) scale(.4)`,opacity:0}],{duration:ms*.55,easing:'cubic-bezier(.1,.8,.3,1)'})}},b*ms*.17)}},
     monedas(el,c,ms){flash(el,'#ffb627',ms);bounce(el,ms);const{w,h}=c;
-      for(let i=0;i<16;i++){const e=mk(c.fx,'🪙',`font-size:${sc(c,R(14,20))}px`),x=R(60,w-16);an(e,[{transform:`translate(${x}px,-24px) rotateY(0deg)`},{transform:`translate(${x}px,${h}px) rotateY(720deg)`}],{duration:ms*R(.55,.8),delay:R(0,ms*.3),easing:'ease-in'})}},
+      for(let i=0;i<16;i++){const e=mk(c.fx,'<i class=coin></i>',`font-size:${sc(c,R(14,20))}px`),x=R(60,w-16);an(e,[{transform:`translate(${x}px,-24px) rotateY(0deg)`},{transform:`translate(${x}px,${h}px) rotateY(720deg)`}],{duration:ms*R(.55,.8),delay:R(0,ms*.3),easing:'ease-in'})}},
     rayo(el,c,ms){const{w,h,ax}=c;
       const b=mk(c.fx,`<svg width="60" height="${h}" viewBox="0 0 60 80" preserveAspectRatio="none"><path d="M34 0 L14 38 L30 38 L20 80 L48 30 L32 30 L44 0Z" fill="#fff6a0" stroke="#ffd23f" stroke-width="2"/></svg>`,'filter:drop-shadow(0 0 8px #ffe066)');
       an(b,[{transform:`translate(${ax-30}px,${-h}px)`,opacity:1},{transform:`translate(${ax-30}px,0px)`,opacity:1,offset:.18},{transform:`translate(${ax-30}px,0px)`,opacity:1,offset:.3},{transform:`translate(${ax-30}px,0px)`,opacity:0}],{duration:ms*.7,easing:'linear'});
@@ -4878,7 +4926,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     const S=ATM.stop(x,y,{box:r,rad:c.fx.style.borderRadius||'14px',ms:T0,thin:1,pause:false,z:97});
     elAn(el,[{opacity:1},{opacity:1,offset:.17},{opacity:0,offset:.18},{opacity:0,offset:.63},{opacity:1,offset:.64},{opacity:1}],{duration:ms,easing:'linear'});
     tset(()=>S.back(BK,()=>{try{ATM.pop(S.F,el,{rk:1.02})}catch(e){}}),T0+HOLD);tset(()=>S.kill(),ms+40)};
-  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'🪙',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',papu:'🟢',capri:'🔴'};
+  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'<i class=coin></i>',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',papu:'🟢',capri:'🔴'};
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
     if(t===4&&!o.prev)return atm(el,o,lite);
@@ -4934,7 +4982,7 @@ const EVM={};EVS.forEach(e=>EVM[e.id]=e);
    31 de dic. (b). Del 27 al 31 (shop) las piezas 1 a buy que falten se compran ahí mismo a price fichas. Lo lleva diario.js. */
 const SETCH={};   /* dic 2026: «Papupistan» ya no va por misiones (es regalo, ver SETG en tienda.js); la cadena se queda para otros sets */
 /* de qué misión de cadena sale una pieza ('ti:ti_papu' → texto) o '' */
-function setTxt(key){for(const id in SETCH){const S=SETCH[id],i=S.msn.findIndex(z=>z.it===key);if(i>=0)return `${S.e} Misión ${i+1} de ${S.msn.length} de «${S.n}» (diciembre): ${S.msn[i].t}`+(i<S.buy?` · del 27 al 31 de dic. también se compra (${S.price} 🪙)`:'')}
+function setTxt(key){for(const id in SETCH){const S=SETCH[id],i=S.msn.findIndex(z=>z.it===key);if(i>=0)return `${S.e} Misión ${i+1} de ${S.msn.length} de «${S.n}» (diciembre): ${S.msn[i].t}`+(i<S.buy?` · del 27 al 31 de dic. también se compra (${S.price} fichas)`:'')}
   const g=typeof setGOf==='function'?setGOf(key):'';return g?`🎁 Regalo especial · set «${SETG[g].n}» (solo lo regala el creador)`:''}
 const evLS=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 (function(){try{const m=/[?&]ev=([a-z0-9]+)/.exec(location.search);if(m)localStorage.setItem('ev-test',m[1])}catch(e){}})();

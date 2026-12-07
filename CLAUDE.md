@@ -699,6 +699,34 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   piezas, y trae «🎬 Ver el set» (vitrina), «✨ Ponérmelo todo» (`gbWear`: cada pieza en su casilla, los poderes y el animalito) y
   «Cerrar». En el vestidor, «Mis sets» (`#vtools`, `vest2.js`) tiene el botón de la vitrina de cada set completo que tienes. Dibujo
   de la caja: provisional (CSS, `.gbox`/`.gb-*` al final de `app.css`). Prueba: `tregalo`.
+🧩 **v92 (dic 2026, en la rama de trabajo `v92`; sin subir la versión)**: 4 arreglos que pidió el dueño.
+- **Volumen por aparato** (Música y Efectos, de 0 a 100, de entrada 70; la barra va al cuadrado). Tele: `volGet/volSet/volG` en
+  `fuente/game/src/new.js` (llaves `j-vmus`/`j-vfx`; en la vitrina dentro del celular, `?vitsolo=1`, las del celular `bt-…`). Las
+  ganancias `VF` (efectos) y `VM` (música) van **después** de cada compresor (`audComp`; antes del compresor casi no se notaba);
+  `sf('m:…')` (cortinilla, ganaron, oro) va por la música, y las mañanitas (`j_ev.js`) usan `volG('m')`. Barras en Ajustes
+  (`#volaj`) y en el botón 🔊 de la cabecera (`#volb` → `#volp`, también a media partida; cierra con Escape o tocando afuera);
+  código en `j_mus2.js` (`volUI`, `__j.vol`). `mkver.py` las quita de `ver.html`. Celular: Mi perfil → «Este aparato» (`#volcard`,
+  `pvol…` en `app.js`, llaves `bt-vmus`/`bt-vfx`; `VO` después del compresor, ahí pasan también los sonidos que manda `ver.html`)
+  y «🔊 Volumen» en el inicio (`#hivol`, abre el perfil en esa tarjeta). Prueba: `tvol`.
+- **Moneda dibujada** (el emoji no existe en todos los celulares): `<i class=coin></i>` (sin comillas: cabe en cualquier texto
+  del código) con su dibujo SVG y `coinTx`/`coinEsc`/`coinH` al principio de `avatars.js` (sirve en celular, tele, `ver.html` y
+  vitrinas). El cambio lo hace el script `moneda.py` (está fuera del repo, en la carpeta de borradores de la sesión de v92; se puede
+  volver a correr tras juntar ramas: `python3 moneda.py <repo> [--ver]`): en comentarios y atributos (`title`, `aria-label`…) pone
+  «fichas», y también en `cosOrigin` (`logros.js`) y `setTxt` (`eventos.js`), que pasan por `esc()` en `vest2.js`. **Lo que pinta
+  texto** (avisos `toast` del celular y de la tele, `#unlt`/`#unld`, botones de «¿Pagar…?», «¿Regalar…?», novedades) usa
+  `coinTx`/`coinEsc`; si algo nuevo con moneda va por `textContent` o `esc()`, cámbialo a esos.
+- **«🏠 Volver al inicio» en el celular** sin salirse de la sala (`goHome`/`goGame`/`roomRow`/`overSync` en `app.js`): en el final
+  (`#finphhome`), en el botón y en el juego dentro del celular ya que terminó (`#phome`/`#gvhome`, con `P.over`) y «🏠 Inicio» al
+  escoger equipo. En el inicio sale «Sigues en la sala ABCD» (`#hiroom`: volver o salir). Si la tele empieza otra partida, el
+  celular regresa solo al juego. Prueba: `tmenu`.
+- **Final de la tele**: el final nuevo (MVP, SVP y momentos, `j_show.js`) ES el final; el viejo (corona, animalitos, medallas y
+  momentos) ya no sale en la tele. Al terminar (o saltarlo) queda el **cierre** (`finCierre`, `#fin.j-cierre` en `body.html`:
+  quién ganó, marcador, premio, foto de los campeones y los botones de siempre; con `j-e2=0` sale directo, y en ligero la
+  función va en su versión quieta y el cierre sin animación ni confeti). La foto
+  que llega a media función sale en una esquina del escenario (`finPicStage`, `#shpic`) y luego en grande en el cierre;
+  `finHide` también quita la función. `ver.html` (la pantalla dentro del celular) sigue con su final de antes (`j_fin.js`; su
+  `#fin` lo pone `mkver.py`). Pruebas que cambiaron porque esperaban las medallas en la tele: `te2v`, `tskip` (ahora prende el
+  final nuevo para votar que se salte) y `tfin` (solo imprime).
 📨 **Esperando al dueño** (el logo ya quedó): el **logo nuevo de la app** (le pareció feo el de ahora; 1.ª muestra A «La burbuja»,
 B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html` y `logo/opciones.png`: **no le gustaron**;
 2.ª muestra con los animalitos: D «La familia del tablero», E «La placa del ajolote», F «El botón y sus fans» en

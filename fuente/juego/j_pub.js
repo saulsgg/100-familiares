@@ -1,7 +1,7 @@
 /* ===================== MODO PÚBLICO (plan grande, dic 2026; demo SIN publicar) =====================
    Opción en Ajustes («👀 Modo público», apagada de entrada). Los que entran a «Solo ver»:
    - En cada ronda, al salir la pregunta, votan en su celular qué equipo se la lleva (hasta que se destapa la primera
-     respuesta o cae la primera ✕). Si le atinan: +10 🪙. En la tele se ve cuántos votaron por cada equipo.
+     respuesta o cae la primera ✕). Si le atinan: +10 fichas. En la tele se ve cuántos votaron por cada equipo.
    - Apuestan antes de la partida como todos (grupo.js; el público puede apostar por cualquiera).
    - Ayudan con los 2 comodines del público (j_cmd2.js): 👉 Señalar (el equipo escoge a uno y les sopla una respuesta) y
      🙋 Comodín del público (todos escriben y al equipo le sale lo más repetido). El reloj se pausa hasta 12 s.

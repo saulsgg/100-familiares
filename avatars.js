@@ -1,4 +1,14 @@
 /* ===================== ANIMALITOS DE MÉXICO (dibujos SVG, nítidos a cualquier tamaño) ===================== */
+/* ===================== MONEDA DIBUJADA (v92, lo pidió el dueño: «la moneda se ve como una luna en el celular de un amigo») =====================
+   El emoji de la moneda no existe en todos los celulares. En todo el juego la moneda ahora es <i class=coin></i> (sin comillas,
+   para que quepa en cualquier texto del código; el cambio lo hace el script moneda.py). Su dibujo va aquí mismo (provisional,
+   se rediseña al final) y sirve en el celular, la tele, ver.html y las vitrinas. Lo que se pinta como texto (avisos, logros,
+   botones) pasa por coinTx/coinEsc (escapa todo y deja pasar solo la moneda); lo ya escapado con esc() por coinH. */
+const COIN_I='<i class=coin></i>';
+function coinH(s){const C='<i class=coin></i>';return String(s==null?'':s).split('&lt;i class=coin&gt;&lt;/i&gt;').join(C).split('\uD83E\uDE99').join(C)}
+function coinEsc(s){return coinH(String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])))}
+function coinTx(el,s){if(el)el.innerHTML=coinEsc(s)}
+(function(){try{if(document.getElementById('coin-css'))return;const st=document.createElement('style');st.id='coin-css';st.textContent="i.coin{display:inline-block!important;position:static!important;width:1.1em!important;height:1.1em!important;min-width:0!important;margin:0 .04em!important;padding:0!important;font-size:inherit!important;line-height:1!important;vertical-align:-.2em;flex:none;transform:none!important;animation:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16.6' r='14.2' fill='%238a4e00'/%3E%3Ccircle cx='16' cy='15.6' r='14.2' fill='%23ffc42e' stroke='%238a4e00' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='15.6' r='9.4' fill='%23ffd96a' stroke='%23df960f' stroke-width='2'/%3E%3Cpath d='M16 10.2l1.65 3.35 3.7.54-2.68 2.6.63 3.68L16 18.63l-3.3 1.74.63-3.68-2.68-2.6 3.7-.54z' fill='%23e39b12'/%3E%3Cpath d='M6.9 12.4a9.9 9.9 0 0 1 5.4-5.6' fill='none' stroke='%23fff8d6' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E\") center/contain no-repeat!important;font-style:normal}";(document.head||document.documentElement).appendChild(st)}catch(e){}})();
 const OL='#2b1840';
 const SK=`stroke="${OL}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
 const SKt=`stroke="${OL}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;

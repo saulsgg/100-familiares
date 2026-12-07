@@ -2,7 +2,7 @@
    Lo empieza el anfitrión (panel 🎛 del celular con su llave, o el botón de la sala): 3, 4 o 5 partidas. Puntos de cada
    jugador: ganar 3 · empate 1 · MVP +2 · SVP +1 (desempata: ganadas y luego atinadas). Tabla en vivo en la sala y chip en
    el marcador. Al terminar la última: ceremonia con podio y a cada celular le llega su lugar (1.º: título «Campeón del
-   torneo» y 500 🪙; 2.º 250; 3.º 120; todos lo guardan en su historial). Se guarda en j-tor (sobrevive a recargas). */
+   torneo» y 500 fichas; 2.º 250; 3.º 120; todos lo guardan en su historial). Se guarda en j-tor (sobrevive a recargas). */
 const TOR=(t=>t&&typeof t==='object'&&t.on?t:{on:0})(LSx.get('j-tor',null));
 const torSave=()=>LSx.set('j-tor',TOR);
 const torU=p=>p.local?p.puid:p.uid;

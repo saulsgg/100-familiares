@@ -23,7 +23,7 @@ const sec=ms=>(Math.max(0,ms)/1000).toFixed(2)+' s';
 const yaWait=()=>{const r=Math.random();return r<.3?600+Math.random()*700:r<.7?1600+Math.random()*1400:3300+Math.random()*2200};
 const vib=p=>{try{const u=navigator.userActivation;if(u&&!u.hasBeenActive)return;navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=later(Math.max(3600,String(m).length*60),()=>t.classList.remove('on'))}
+let tt;function toast(m){const t=$('#toast');coinTx(t,m);t.classList.add('on');clearTimeout(tt);tt=later(Math.max(3600,String(m).split(COIN_I).join('00').length*60),()=>t.classList.remove('on'))}
 /* en celulares angostos, la etiqueta de conexión va cortita (la completa queda en title) */
 const STAT_S={'Conectado directo (Wi-Fi)':'📶 Wi-Fi','Conectado directo':'📶 Directo','Conectado por servidor':'🌐 Internet','Conectado por relevo':'🌐 Relevo'};
 function setStat(sel,text,cls){const p=$(sel);p.textContent=sel==='#pstat'&&innerWidth<430&&STAT_S[text]?STAT_S[text]:text;p.title=text;p.setAttribute('aria-label',text);p.className='pill '+(cls||'')}
@@ -87,7 +87,18 @@ const FILES2=['pa','flap','qok','cinta_4','tic','tac','cd1','cd2','cd3','cd4','c
 /* silenciar este celular (se guarda; las vibraciones siguen) */
 let MUTED=!!LS.get('bt-mute',false);
 function muteSet(on){MUTED=!!on;LS.set('bt-mute',MUTED);if(OUT)OUT.gain.value=MUTED?0:1;const b=$('#mutek');if(b){b.textContent=MUTED?'🔇':'🔊';b.setAttribute('aria-pressed',String(MUTED));b.setAttribute('aria-label',MUTED?'Activar el sonido de este celular':'Silenciar este celular')}}
-function ac(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-8;c.ratio.value=12;c.connect(AC.destination);OUT=AC.createGain();OUT.gain.value=MUTED?0:1;OUT.connect(c)}if(AC.state==='suspended')AC.resume();return true}catch(e){return false}}
+/* volumen de este aparato (v92, lo pidió el dueño): música y efectos por separado, de 0 a 100 (de entrada 70), guardados aquí
+   (bt-vmus/bt-vfx). Los efectos van después del compresor (si fuera antes casi no se notaría). La música del celular es la de
+   las vitrinas de los sets (juego.html?vitsolo=1 lee estas mismas llaves); la barra va al cuadrado (70 % ≈ la mitad de fuerte). */
+let VO=null;
+const pvolGet=w=>{const v=+LS.get(w==='m'?'bt-vmus':'bt-vfx',70);return isFinite(v)?Math.max(0,Math.min(100,Math.round(v))):70};
+const pvolG=w=>{const v=pvolGet(w)/100;return v*v};
+function pvolApply(){if(!AC||!VO)return;try{const t=AC.currentTime;VO.gain.cancelScheduledValues(t);VO.gain.setValueAtTime(VO.gain.value,t);VO.gain.linearRampToValueAtTime(pvolG('f'),t+.08)}catch(e){}}
+function pvolUI(){$$('input[data-pvol]').forEach(i=>{const v=pvolGet(i.dataset.pvol);if(+i.value!==v)i.value=v});$$('output[data-pvolo]').forEach(o=>{o.textContent=pvolGet(o.dataset.pvolo)+' %'})}
+document.addEventListener('input',e=>{const i=e.target;if(!i||!i.dataset||i.dataset.pvol==null)return;LS.set(i.dataset.pvol==='m'?'bt-vmus':'bt-vfx',Math.max(0,Math.min(100,Math.round(+i.value||0))));ac();pvolApply();pvolUI()});
+document.addEventListener('change',e=>{const i=e.target;if(i&&i.dataset&&i.dataset.pvol==='f'&&!MUTED){if(BUF.ok1)sf('ok1',.8);else tick()}});
+pvolUI();
+function ac(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-8;c.ratio.value=12;VO=AC.createGain();VO.gain.value=pvolG('f');c.connect(VO);VO.connect(AC.destination);OUT=AC.createGain();OUT.gain.value=MUTED?0:1;OUT.connect(c)}if(AC.state==='suspended')AC.resume();return true}catch(e){return false}}
 function loadSounds(){if(loading)return loading;if(!ac())return Promise.resolve();loading=Promise.all(FILES.map(f=>fetch('sounds/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{BUF[f]=b}).catch(()=>{})));return loading}
 function loadOne(n){if(BUF[n]||BUF['_'+n]||!ac())return;BUF['_'+n]=1;fetch('sounds/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{BUF[n]=b}).catch(()=>{delete BUF['_'+n]})}
 /* el grito del animalito de cada equipo (cuando se adelantan) */
@@ -675,7 +686,7 @@ function newsShow(){if(typeof NEWS==='undefined'||!NEWS.length||typeof APPV==='u
   /* antes de este aviso, guardar la copia del perfil en la nube (y esperar a que el servidor la confirme) */
   if(n.nube&&!newsShow.cp){newsShow.cp=1;nubeNow().then(ok=>{newsShow.ok=ok;newsShow.cp=2;newsShow()});return}if(newsShow.cp===1)return;
   if($('#v-home').hidden||!$('#modes').hidden||!$('#joinf').hidden){later(4000,newsShow);return}
-  $('#newl').innerHTML=newsList(n).map(x=>`<li>${esc(x)}</li>`).join('');$('#newsh').hidden=false}
+  $('#newl').innerHTML=newsList(n).map(x=>`<li>${coinEsc(x)}</li>`).join('');$('#newsh').hidden=false}
 $('#newok').addEventListener('click',()=>{$('#newsh').hidden=true;if(typeof NEWS!=='undefined'&&NEWS[0])LS.set('news-seen',NEWS[0].v)});
 later(1800,newsShow);
 if('serviceWorker' in navigator&&!LOCAL)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -890,7 +901,7 @@ const pfRmax=()=>Math.max(-1,...Object.keys(PF.ach).filter(k=>LGM[k]).map(k=>lgK
 const pfHasR=r=>Object.keys(PF.ach).some(k=>LGM[k]&&lgKept(PF,k)===r);
 /* si un logro bajó de rareza: fichas de compensación y te quedas con lo que te dio */
 function pfRar(){const r=rarComp(PF);pfSave();if(!(r.coin>0))return;coinAdd(r.coin);
-  r.L.forEach(x=>UNQ.push({id:'rar',r:x.from,ic:'🎁',lab:'¡Compensación!',n:x.l.n,d:lgR(x.l.id)===x.l.r?`Reacomodamos las rarezas: ahora es ${RAR[x.to].n} (antes era ${RAR[x.from].n}). Te quedas con todo lo que te dio.`:`Este logro ya lo tiene mucha gente, así que bajó de ${RAR[x.from].n} a ${RAR[x.to].n}. Te quedas con todo lo que te dio.`,x:`+${x.n} 🪙 de compensación`}));unlNext()}
+  r.L.forEach(x=>UNQ.push({id:'rar',r:x.from,ic:'🎁',lab:'¡Compensación!',n:x.l.n,d:lgR(x.l.id)===x.l.r?`Reacomodamos las rarezas: ahora es ${RAR[x.to].n} (antes era ${RAR[x.from].n}). Te quedas con todo lo que te dio.`:`Este logro ya lo tiene mucha gente, así que bajó de ${RAR[x.from].n} a ${RAR[x.to].n}. Te quedas con todo lo que te dio.`,x:`+${x.n} <i class=coin></i> de compensación`}));unlNext()}
 function meSend(){psend({t:'me',av:myAvF(),eq:PF.eq,n:PF.nm||undefined,md:mdSend(),x:xSend()},1)}
 /* v76: los 2 datos de «Mi tarjeta» con su valor, para la presentación de equipos en la tele */
 function mdSend(){try{return mdCard(PF,own).map(x=>({k:x.k,v:x.v}))}catch(e){return undefined}}
@@ -921,9 +932,9 @@ function unlNext(){if(UNON||!UNQ.length)return;if(['arm','wait','go'].includes(P
   /* si estás contestando o en una junta, los chiquitos pasan primero (no se quedan atorados detrás de uno grande) */
   const calm=$('#ask').hidden&&$('#chat').hidden&&$('#flp').hidden,i=calm?0:UNQ.findIndex(l=>l.r<2);if(i<0){later(1500,unlNext);return}UNON=true;unlShow(UNQ.splice(i,1)[0])}
 function unlShow(l){const r=l.r,R0=RAR[r],box=$('#unl'),card=$('#unlcard');box.className='unl r'+r;box.style.setProperty('--rc',R0.c);
-  $('#unlr').textContent=l.lab||(l.x?'¡Temporada!':'')||`${r===6?'¡Logro secreto!':'Logro desbloqueado'} · ${R0.n}`;$('#unlic').textContent=l.ic||UNIC[r];$('#unld').textContent=l.d;
+  $('#unlr').textContent=l.lab||(l.x?'¡Temporada!':'')||`${r===6?'¡Logro secreto!':'Logro desbloqueado'} · ${R0.n}`;$('#unlic').textContent=l.ic||UNIC[r];coinTx($('#unld'),l.d);
   const first=!l.x&&Object.keys(PF.ach).filter(k=>LGM[k]&&lgKept(PF,k)===r).length===1,extra=[`Título nuevo: «${l.n}»`];if(first)extra.push(`Aura ${R0.n.toLowerCase()}`);
-  const hz=HORSES.find(h=>h.r===r),wr=WRITES.find(w=>w.r===r);if(first&&hz)extra.push(hz.n);if(first&&wr)extra.push(wr.n);if(r>=4&&LGAU[l.id])extra.push(`Aura, letras y burbuja propias ${LGAU[l.id].e}`);if(l.pr)extra.push(l.pr.replace(/^./,c=>c.toUpperCase()));if(l.hi)extra.push('📜 Tiene historia: búscala en tus logros');extra.push(`+${COIN.ach[r]} 🪙`);$('#unlt').textContent='🎁 '+(l.x||extra.join(' · '));
+  const hz=HORSES.find(h=>h.r===r),wr=WRITES.find(w=>w.r===r);if(first&&hz)extra.push(hz.n);if(first&&wr)extra.push(wr.n);if(r>=4&&LGAU[l.id])extra.push(`Aura, letras y burbuja propias ${LGAU[l.id].e}`);if(l.pr)extra.push(l.pr.replace(/^./,c=>c.toUpperCase()));if(l.hi)extra.push('📜 Tiene historia: búscala en tus logros');extra.push(`+${COIN.ach[r]} <i class=coin></i>`);coinTx($('#unlt'),'🎁 '+(l.x||extra.join(' · ')));
   const nm=$('#unln');box.hidden=false;const rm=RM(),dur=[2800,3200,3800,4800,6000,7000,7200][r];
   if(r>=5&&!rm){nm.textContent='';const s=r===6?'!¿#%&$@*?':'',T0=performance.now(),L=l.n.length;
     const tk=setInterval(()=>{const k=Math.min(L,Math.floor((performance.now()-T0)/(r===6?55:85)));nm.textContent=l.n.slice(0,k)+(r===6&&k<L?Array.from({length:Math.min(3,L-k)},()=>s[Math.floor(Math.random()*s.length)]).join(''):'');if(k>=L)clearInterval(tk)},40)}
@@ -956,7 +967,7 @@ function mkids(a,b){const A=[...a.childNodes].filter(n=>!MFOR(n)),B=[...b.childN
     mkids(o,n)}
   for(;i<A.length;i++)A[i].remove()}
 function profDraw(){try{nubeDraw()}catch(e){}{const cp=$('#crep');if(cp&&cp.hidden===!!PF.cre){cp.hidden=!PF.cre;if(PF.cre)creRes()}}const c=PF.c,got=Object.keys(PF.ach).filter(k=>LGM[k]),rm=pfRmax();
-  morph($('#profav'),avSVG(myAvF()));$('#profav').className='prof-av'+auraCls(PF.eq.a)+msCls(PF.eq);$('#proft').textContent=PF.nm||'Tú';$('#nmchg').textContent=PF.nm?`✏️ Cambiar mi nombre · ${NMPRICE} 🪙`:'✏️ Ponerme nombre (gratis)';$('#proftt').textContent=PF.eq.t?'«'+lgTitle(PF.eq.t)+'»':'Sin título';$('#proftt').className=PF.eq.t?titCls(PF.eq.t).trim():'';
+  morph($('#profav'),avSVG(myAvF()));$('#profav').className='prof-av'+auraCls(PF.eq.a)+msCls(PF.eq);$('#proft').textContent=PF.nm||'Tú';coinTx($('#nmchg'),PF.nm?`✏️ Cambiar mi nombre · ${NMPRICE} <i class=coin></i>`:'✏️ Ponerme nombre (gratis)');$('#proftt').textContent=PF.eq.t?'«'+lgTitle(PF.eq.t)+'»':'Sin título';$('#proftt').className=PF.eq.t?titCls(PF.eq.t).trim():'';
   const st=[['🎮','Partidas',c.games||0],['🏆','Ganadas',c.wins||0],['🔔','Botones ganados',c.bz||0],['🎯','Atinadas',c.hits||0],['⭐','La #1',c.ones||0],['🕵️','Robos',c.steals||0],['⚡','Mejor tiempo',PF.best!=null?(PF.best/1000).toFixed(2)+' s':'—'],['🔥','Racha',(c.streak||0)+' (máx. '+(c.streakMax||0)+')']];
   $('#profst').innerHTML=st.map(([i,n,v])=>`<div><span>${i}</span><b>${esc(String(v))}</b><small>${n}</small></div>`).join('');
   const OWN={},CUR={},LK={},txt=h=>String(h).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
@@ -1030,7 +1041,7 @@ function mdDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-c
     <div class="md-card"><div><i class="md-av${auraCls(PF.eq.a)+msCls(PF.eq)}">${avSVG(myAvF())}</i><b>${esc(PF.nm||P.name||'Tú')}</b><small class="${PF.eq.t?titCls(PF.eq.t).trim():''}">${PF.eq.t?'«'+esc(lgTitle(PF.eq.t))+'»':''}</small>
     <div class="md-ds">${card.map(x=>`<div><b>${esc(x.v)}</b><small>${x.e} ${esc(x.n)}</small></div>`).join('')}</div></div></div>
     <div class="md-ops">${[['Gratis para todos',0],['Por logro',1],['De la tienda (los más difíciles)',2]].map(([h,g])=>`<small class="md-og">${h}</small>`+MDAT.filter(x=>x.g===g).map(x=>{const ok=mdOk(PF,x,own),on=ok&&ks.includes(x.k);let v='';try{v=x.v(PF)}catch(e){}
-      return `<button type="button" class="md-op${on?' on':''}${ok?'':' lock'}" data-md="${x.k}" aria-pressed="${on}"><span class="e">${x.e}</span><span class="t">${esc(x.n)}${ok?'':`<small>${x.g===1?'🔒 Logro «'+esc(LGM[x.lg].n)+'»':`<i class="md-buy">🪙 ${x.p}</i>`}</small>`}</span>${ok?`<em>${esc(String(v))}</em>`:''}</button>`}).join('')).join('')}</div>`}
+      return `<button type="button" class="md-op${on?' on':''}${ok?'':' lock'}" data-md="${x.k}" aria-pressed="${on}"><span class="e">${x.e}</span><span class="t">${esc(x.n)}${ok?'':`<small>${x.g===1?'🔒 Logro «'+esc(LGM[x.lg].n)+'»':`<i class="md-buy"><i class=coin></i> ${x.p}</i>`}</small>`}</span>${ok?`<em>${esc(String(v))}</em>`:''}</button>`}).join('')).join('')}</div>`}
 /* ===================== PODER (dic 2026): un efecto por momento (PWM/PWR en tienda.js) =====================
    Lo que tienes se escoge (o «Ninguno»); lo que te falta sale con candado y dice de dónde sale. */
 function pwDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-cat=pw]');if(!d){d=document.createElement('div');d.dataset.cat='pw';d.setAttribute('data-ext','');eqv.appendChild(d)}
@@ -1047,8 +1058,8 @@ function pwTap(b){const m=b.dataset.pw,v=b.dataset.pv||'';if(!PWMM[m])return;if(
   PF.eq=eqClean(PF.eq);pfSave();profDraw();tick();if(MODE==='play')meSend()}
 function mdTap(b){const x=MDM[b.dataset.md];if(!x)return;
   if(!mdOk(PF,x,own)){if(x.g===1){const l=LGM[x.lg];toast(`🔒 Se abre con el logro «${l.n}»: ${l.d}`);vib(20);return}
-    if((PF.coin||0)<x.p){toast(`Te faltan ${x.p-(PF.coin||0)} 🪙 para «${x.n}»`);vib(20);return}
-    if(b.dataset.cf!=='1'){b.dataset.cf='1';const t=b.querySelector('.md-buy');if(t)t.textContent=`¿Comprar por ${x.p} 🪙? Toca otra vez`;return}
+    if((PF.coin||0)<x.p){toast(`Te faltan ${x.p-(PF.coin||0)} <i class=coin></i> para «${x.n}»`);vib(20);return}
+    if(b.dataset.cf!=='1'){b.dataset.cf='1';const t=b.querySelector('.md-buy');if(t)coinTx(t,`¿Comprar por ${x.p} <i class=coin></i>? Toca otra vez`);return}
     PF.coin-=x.p;PF.own['td:'+x.k]=1;try{coinDraw()}catch(e){}sf('rec',.8);vib([30,30,60])}
   const cur=mdCard(PF,own).map(y=>y.k);if(!cur.includes(x.k)){PF.eq.md=cur.concat(x.k).slice(-2).join(',');PF.eq=eqClean(PF.eq);tick()}
   pfSave();profDraw();try{drawMe()}catch(e){}if(MODE==='play')meSend()}
@@ -1063,7 +1074,7 @@ function lgDraw(){const box=$('#proflg');if(!box)return;const got=Object.keys(PF
     return `<div class="prof-lg${ok?' ok':''}${sec?' sec':''}" data-lg="${l.id}" style="--rc:${RAR[kr].c}"><span class="prof-li">${ok?UNIC[kr]:sec?'❔':'🔒'}</span><div><b>${sec?'???':esc(l.n)}<small class="lgc-r">${RAR[i].n}</small></b>`+
       (pg?`<i class="prof-pg"><i style="width:${Math.min(100,Math.round(v/l.goal*100))}%"></i></i>`:'')+
       `<small>${sec?'Es secreto: descúbrelo jugando':esc(l.d)}${pg?` · ${Math.min(v,l.goal)} de ${l.goal}`:''}</small>${ok&&l.hi?`<small class="prof-hi">📜 ${esc(l.hi)}</small>`:''}${l.pasos?lgPasos(l,ok?l.pasos.length:Math.min(l.pasos.length,v)):''}`+
-      `<div class="lgc-x">${ok&&kr>i?`<small class="prof-kept">⭐ Lo sacaste cuando era ${RAR[kr].n}: te quedas con lo de esa rareza</small>`:''}${sec?'':`<small class="prof-gv">🎁 ${esc(lgGives(l,kr))}</small>`}</div></div></div>`};
+      `<div class="lgc-x">${ok&&kr>i?`<small class="prof-kept">⭐ Lo sacaste cuando era ${RAR[kr].n}: te quedas con lo de esa rareza</small>`:''}${sec?'':`<small class="prof-gv">🎁 ${coinEsc(lgGives(l,kr))}</small>`}</div></div></div>`};
   const near=LOGROS.filter(l=>!PF.ach[l.id]&&lgR(l.id)<6&&l.goal>1).map(l=>[l,lgVal(PF,l)/l.goal]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
   if(near.length<4)LOGROS.filter(l=>!PF.ach[l.id]&&lgR(l.id)<6&&!near.includes(l)).sort((a,b)=>lgR(a.id)-lgR(b.id)).slice(0,4-near.length).forEach(l=>near.push(l));
   const grp=(i,f,open)=>{const L=LOGROS.filter(l=>lgR(l.id)===i&&f(l));if(!L.length)return'';const n=LOGROS.filter(l=>lgR(l.id)===i&&PF.ach[l.id]).length,t=LOGROS.filter(l=>lgR(l.id)===i).length;
@@ -1086,11 +1097,11 @@ function lgPasos(l,n){return `<ol class="prof-pasos">${l.pasos.map((x,i)=>i<n?`<
 function helStep(n){if((PF.c.helios||0)!==n-1)return;PF.c.helios=n;if(n<3)toast(`☀️ Acertijo del sol: ¡paso ${n} de 3! La pista que sigue está en tus logros.`);pfCheck()}
 window.avLgOk=id=>!!PF.ach[id];
 /* lo que te da un logro (para que cada cosa diga de dónde sale) */
-function lgGives(l,r){const g=['título «'+l.n+'»'];if(l.pr)g.push(l.pr);if(r>=4&&LGAU[l.id])g.push('aura, letras y burbuja propias '+LGAU[l.id].e);g.push('aura '+RAR[r].n.toLowerCase()+' (con tu primer logro '+RAR[r].n.toLowerCase()+')');const hz=HORSES.find(h=>h.r===r),wr=WRITES.find(w=>w.r===r);if(hz)g.push(hz.n.toLowerCase());if(wr)g.push(wr.n.toLowerCase());return 'Da: '+g.join(' · ')+' · +'+COIN.ach[r]+' 🪙'}
+function lgGives(l,r){const g=['título «'+l.n+'»'];if(l.pr)g.push(l.pr);if(r>=4&&LGAU[l.id])g.push('aura, letras y burbuja propias '+LGAU[l.id].e);g.push('aura '+RAR[r].n.toLowerCase()+' (con tu primer logro '+RAR[r].n.toLowerCase()+')');const hz=HORSES.find(h=>h.r===r),wr=WRITES.find(w=>w.r===r);if(hz)g.push(hz.n.toLowerCase());if(wr)g.push(wr.n.toLowerCase());return 'Da: '+g.join(' · ')+' · +'+COIN.ach[r]+' <i class=coin></i>'}
 $('#profeq').addEventListener('click',e=>{const wp=e.target.closest('.prof-wrp');if(wp&&!RM()){wrIn(wp,PF.eq.w);return}const b=e.target.closest('.prof-chip');if(!b)return;if(b.classList.contains('lk')){if(b.dataset.pg&&window.__vtry){window.__vtry(b.dataset.pg,b.dataset.pv,b.dataset.lk);return}toast(b.dataset.lk||'Todavía no lo tienes');vib(20);if(!RM())b.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:240});return}const g=b.dataset.g,v=b.dataset.v;if(g==='av'){myAvSet(v);tick();return}if(g==='a')PF.eq.a=/^-?\d+$/.test(v)?+v:v;else PF.eq[g]=v;PF.eq=eqClean(PF.eq);pfSave();profDraw();if(g==='w'&&PF.eq.w&&!RM())wrIn($('#profeq .prof-wrp'),PF.eq.w);tick();try{drawMe()}catch(er){}if(MODE==='play')meSend()});
 $('#profav').addEventListener('click',()=>{ac();loadSounds();myAvSheet()});
 $('#profx').addEventListener('click',()=>{$('#prof').hidden=true});
-document.addEventListener('click',e=>{const pb=e.target.closest('[data-prof]');if(pb){ac();loadSounds();$('#shop').hidden=true;profOpen(pb.dataset.prof)}if(e.target.closest('[data-shop]')){ac();loadSounds();shopOpen()}});
+document.addEventListener('click',e=>{const pb=e.target.closest('[data-prof]');if(pb){ac();loadSounds();$('#shop').hidden=true;profOpen(pb.dataset.prof);if(pb.dataset.vol!=null){pvolUI();later(60,()=>{const c=$('#volcard');if(c)c.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'})})}}if(e.target.closest('[data-shop]')){ac();loadSounds();shopOpen()}});
 window.__pf={PF,get SEEN(){return SEEN},pfCheck,onPe,pfRes};
 /* ===================== TARJETA DE RESULTADOS PARA COMPARTIR (se arma en el celular) ===================== */
 function wrapTx(x,t,max){const w=String(t).split(' '),L=[];let c='';w.forEach(p=>{const n=c?c+' '+p:p;if(x.measureText(n).width>max&&c){L.push(c);c=p}else c=n});if(c)L.push(c);return L}
@@ -1151,7 +1162,7 @@ $('#flpme').addEventListener('click',()=>{psend({t:'flme'},1);tick();$('#flpme')
 const STAT_I={'Conectado directo (Wi-Fi)':'📶 Directo por Wi-Fi: tu celular y la pantalla se hablan sin pasar por internet.','Conectado directo':'📶 Directo: tu celular habla directo con la pantalla (aunque estén lejos, como en otra ciudad).',
   'Conectado por relevo':'🌐 Por relevo: van por un servidor de paso, cifrado de punta a punta.','Conectado por servidor':'🌐 Por servidor: los mensajes pasan por un servidor de internet. El juego va igual de parejo. Pasa cuando el módem no deja que los aparatos se hablen directo; la foto de los ganadores se manda cifrada.'};
 $('#pstat').addEventListener('click',()=>{const t=STAT_I[$('#pstat').title];if(t)toast(t)});
-/* ===================== FICHAS 🪙 Y LA TIENDITA (todo se guarda en este celular) ===================== */
+/* ===================== FICHAS fichas Y LA TIENDITA (todo se guarda en este celular) ===================== */
 /* cuánto da cada cosa: una partida normal deja como 55–70 fichas */
 function myAvF(){return avJoin(P.av,PF.eq.sk,PF.eq.ac,foFx(PF.eq))}
 window.avOwn=id=>own('av',id);
@@ -1160,27 +1171,27 @@ let COINQ=0,COINT=0;
 function coinDraw(){$$('[data-coins]').forEach(b=>b.textContent=String(PF.coin||0))}
 function coinAdd(n){n=Math.round(n);if(!(n>0))return;PF.coin=(PF.coin||0)+n;if(!PF.ge||PF.ge.code!==P.code)PF.ge={code:P.code,n:0};PF.ge.n+=n;pfSave();coinDraw();
   COINQ+=n;clearTimeout(COINT);COINT=later(450,coinPop);if(!$('#finph').hidden)coinFin()}
-/* "+5 🪙" que sube junto a tus fichas */
-function coinPop(){const n=COINQ;COINQ=0;if(!n||!document.body)return;const vis=[...$$('.coinb')].find(b=>b.offsetParent);const d=document.createElement('i');d.className='coin-pop';d.textContent=`+${n} 🪙`;
+/* "+5 fichas" que sube junto a tus fichas */
+function coinPop(){const n=COINQ;COINQ=0;if(!n||!document.body)return;const vis=[...$$('.coinb')].find(b=>b.offsetParent);const d=document.createElement('i');d.className='coin-pop';coinTx(d,`+${n} <i class=coin></i>`);
   const r=vis?vis.getBoundingClientRect():{left:innerWidth/2,top:60,width:0,height:0};d.style.left=Math.min(innerWidth-50,r.left+r.width/2)+'px';d.style.top=(r.top+r.height)+'px';document.body.appendChild(d);
   if(vis&&!RM())vis.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:380});
   if(RM()){later(1400,()=>d.remove());return}d.animate([{opacity:0,transform:'translate(-50%,0) scale(.7)'},{opacity:1,transform:'translate(-50%,6px) scale(1.05)',offset:.2},{opacity:1,transform:'translate(-50%,10px)',offset:.75},{opacity:0,transform:'translate(-50%,-14px)'}],{duration:1500,easing:'ease-out'}).onfinish=()=>d.remove()}
-function coinFin(){const e=$('#finphco');if(!e)return;const g=PF.ge&&PF.ge.code===P.code?PF.ge.n:0;e.hidden=!g;e.innerHTML=g?`🪙 <b>+${g}</b> fichas en esta partida · tienes <b>${PF.coin||0}</b> <button type="button" class="lnk" data-shop="1">🛒 ir a la tiendita</button>`:''}
+function coinFin(){const e=$('#finphco');if(!e)return;const g=PF.ge&&PF.ge.code===P.code?PF.ge.n:0;e.hidden=!g;e.innerHTML=g?`<i class=coin></i> <b>+${g}</b> fichas en esta partida · tienes <b>${PF.coin||0}</b> <button type="button" class="lnk" data-shop="1">🛒 ir a la tiendita</button>`:''}
 /* premio de temporada (lo manda la pantalla grande; se cobra una sola vez por mes) */
 function tpPrize(v){if(!v||typeof v.m!=='string'||!/^\d{4}-\d{2}$/.test(v.m)||!(v.pl>=1&&v.pl<=3)||PF.tp[v.m])return;PF.tp[v.m]=v.pl;tpSetGive(PF,v.pl,v.m);const TS=tpSetOf(v.m);coinAdd(COIN.tp[v.pl-1]);pfSave();const mn=String(v.mn||v.m).slice(0,20);
-  if(v.pl===1){UNQ.push({id:'tp',r:5,ic:'👑',n:'Campeón de temporada',d:`Quedaste en 1er lugar de la temporada de ${mn} (${+v.pts||0} puntos)`,x:`Título «Campeón de temporada» · set completo «${TS.n}» · +${COIN.tp[0]} 🪙`});unlNext()}
+  if(v.pl===1){UNQ.push({id:'tp',r:5,ic:'👑',n:'Campeón de temporada',d:`Quedaste en 1er lugar de la temporada de ${mn} (${+v.pts||0} puntos)`,x:`Título «Campeón de temporada» · set completo «${TS.n}» · +${COIN.tp[0]} <i class=coin></i>`});unlNext()}
   else toast(`${v.pl===2?'🥈':'🥉'} Quedaste ${v.pl}° en la temporada de ${mn}: tu premio del set «${TS.n}» y +${COIN.tp[v.pl-1]} fichas`);pfCheck();if(!$('#prof').hidden)profDraw()}
 /* compensación por reiniciar las tablas (cada una se cobra una sola vez) */
 function compGet(v){if(!v||typeof v.id!=='string'||!(v.c>0)||PF.comp[v.id])return;PF.comp[v.id]=1;const c=Math.min(2000,Math.floor(v.c));coinAdd(c);PF.own['ti:ti_veterano']=1;pfSave();
-  UNQ.push({id:'comp',r:4,ic:'🎖️',lab:'Compensación',n:'Reiniciamos las tablas',d:String(v.d||'Por lo que ya llevabas jugado antes del reinicio'),x:`+${c} 🪙 · Título «Veterano»`});unlNext();if(!$('#prof').hidden)profDraw()}
+  UNQ.push({id:'comp',r:4,ic:'🎖️',lab:'Compensación',n:'Reiniciamos las tablas',d:String(v.d||'Por lo que ya llevabas jugado antes del reinicio'),x:`+${c} <i class=coin></i> · Título «Veterano»`});unlNext();if(!$('#prof').hidden)profDraw()}
 /* lo que ya habías jugado en este celular antes de los nombres únicos también se compensa */
 later(2500,()=>{const g=+PF.c.games||0;if(g>0&&!PF.comp.r1)compGet({id:'r1',c:Math.min(600,100+g*10),d:`Ya llevabas ${g} partida${g===1?'':'s'}: gracias por jugar desde el principio`})});
 /* colecciones */
-function colCheck(){COLS.forEach(c=>{if(PF.col[c.id]||!c.it.every(k=>PF.own[k]))return;PF.col[c.id]=1;coinAdd(c.c);pfSave();UNQ.push({id:'col',r:4,ic:c.ic,lab:'¡Colección completa!',n:c.n,d:'Juntaste todas las piezas',x:`+${c.c} 🪙`});unlNext()})}
+function colCheck(){COLS.forEach(c=>{if(PF.col[c.id]||!c.it.every(k=>PF.own[k]))return;PF.col[c.id]=1;coinAdd(c.c);pfSave();UNQ.push({id:'col',r:4,ic:c.ic,lab:'¡Colección completa!',n:c.n,d:'Juntaste todas las piezas',x:`+${c.c} <i class=coin></i>`});unlNext()})}
 function colDraw(){const nm=k=>{const[g,id]=k.split(':'),x=shopGet(g,id);return x?x.n:id};
   const stk=(k,i)=>{const[g,id]=k.split(':'),x=shopGet(g,id),own=!!PF.own[k];return `<i class="stk${own?' own':''}" style="--r:${[-4,3,-2,4][i%4]}deg" title="${esc(nm(k))}">${own&&x?`<span class="stk-pv">${shopPrev(x)}</span>`:'<b>?</b>'}<small>${esc(nm(k).replace(/^(Piel|Fondo|Aura|Burbuja|Celebración:?|Entrada:?) (de )?/i,'').replace(/^./,c=>c.toUpperCase()))}</small></i>`};
   $('#shopcol').innerHTML=COLS.map(c=>{const n=c.it.filter(k=>PF.own[k]).length,done=!!PF.col[c.id],miss=c.it.filter(k=>!PF.own[k]).map(nm);
-    return `<li class="alb${done?' done':''}"><b class="alb-h">${c.ic} ${esc(c.n)} <small>${done?'✔ completa':`${n} de ${c.it.length}`}</small></b><span class="alb-st">${c.it.map(stk).join('')}</span><p class="alb-p">${done?`¡Álbum completo! Ya te dieron 🪙 ${c.c}`:`Te falta: ${esc(miss.join(', '))} · Complétalo y ganas <b>🪙 ${c.c}</b>`}</p></li>`}).join('')}
+    return `<li class="alb${done?' done':''}"><b class="alb-h">${c.ic} ${esc(c.n)} <small>${done?'✔ completa':`${n} de ${c.it.length}`}</small></b><span class="alb-st">${c.it.map(stk).join('')}</span><p class="alb-p">${done?`¡Álbum completo! Ya te dieron <i class=coin></i> ${c.c}`:`Te falta: ${esc(miss.join(', '))} · Complétalo y ganas <b><i class=coin></i> ${c.c}</b>`}</p></li>`}).join('')}
 /* bono de bienvenida: lo que ya habías jugado antes de que existiera la tiendita también cuenta */
 if(!PF.wel){PF.wel=1;const b=Object.keys(PF.ach).filter(k=>LGM[k]).reduce((a,k)=>a+COIN.ach[LGM[k].r],0)+Math.min(40,PF.c.games||0)*10;if(b>0){PF.coin=(PF.coin||0)+b;later(1800,()=>toast(`🎁 ¡Ya hay tiendita! Te regalamos ${b} fichas por lo que ya habías jugado`))}pfSave()}
 /* ===== la tiendita ===== */
@@ -1202,13 +1213,13 @@ function shopDraw(){SHOPD=shopDay();SHOPS=shopToday(SHOPD,P.uid);coinDraw();colD
   const card=(o,i)=>{const it=o.it,R0=RAR[it.r],mine=own(it.k,it.id),on=mine&&shopOn(it);
     return `<div class="shop-c r${it.r}${o.star?' star vit':''}${mine?' own':''}" style="--rc:${R0.c}">${o.star?`<i class="vit-beam" aria-hidden="true"></i><em class="shop-st">⭐ Vitrina de hoy · −15 %</em><i class="vit-ped" aria-hidden="true"></i>`:''}`+
       `<button type="button" class="shop-pv" data-pv="${i}" aria-label="Ver ${esc(it.n)}">${shopPrev(it)}</button><small class="shop-r">${R0.n} · ${SHOPK[it.k]}</small><b class="shop-n">${esc(it.n)}</b>${(c=>c?`<small class="shop-col">🧩 Pieza de «${esc(c.n)}» ${c.ic}</small>`:'')(COLS.find(c=>c.it.includes(it.k+':'+it.id)))}`+
-      `<button type="button" class="shop-b${mine?(on?' on':' wear'):(PF.coin||0)<o.p?' poor':''}" data-buy="${i}">${mine?(on?'✔ Lo traes puesto':'✨ Ponértelo'):`🪙 ${o.p}${o.star?` <s>${it.p}</s>`:''}`}</button></div>`};
+      `<button type="button" class="shop-b${mine?(on?' on':' wear'):(PF.coin||0)<o.p?' poor':''}" data-buy="${i}">${mine?(on?'✔ Lo traes puesto':'✨ Ponértelo'):`<i class=coin></i> ${o.p}${o.star?` <s>${it.p}</s>`:''}`}</button></div>`};
   const L=SHOPS.map((o,i)=>[o,i]),V=L.filter(x=>x[0].star),E=L.filter(x=>!x[0].star),sh=[];for(let k=0;k<E.length;k+=3)sh.push(`<div class="shop-shelf">${E.slice(k,k+3).map(x=>card(...x)).join('')}</div>`);
   $('#shopg').innerHTML=V.map(x=>card(...x)).join('')+(E.length?`<h4 class="shop-sh">En los estantes</h4>`:'')+sh.join('');
   $('#shopern').innerHTML=[['🎮','Terminar una partida',`${COIN.game} (la mitad si fue de 1 o 2 rondas)`],['🏆','Ganarla',`+${COIN.win} (empate +${COIN.tie})`],['☀️','La primera partida del día',`+${COIN.day}`],['🔥','Ganar 3 o más seguidas',`+${COIN.streak}`],
     ['🎯','Cada respuesta que atinas',`${COIN.hit} (la #1: +${COIN.one} · en robo: +${COIN.steal})`],['🔔','Ganar el botón',COIN.bz],['⚡','Ronda Relámpago','1 por cada 10 puntos tuyos (hasta '+COIN.flMax+')'],
     ['🏅','Cada logro',`de ${COIN.ach[0]} a ${COIN.ach[6]} según lo raro`],['📅','Temporada del mes',`🥇 ${COIN.tp[0]} · 🥈 ${COIN.tp[1]} · 🥉 ${COIN.tp[2]}`]].map(([i,a,b])=>`<li><span>${i}</span>${a}<b>${b}</b></li>`).join('');
-  const tot=SHOPW.reduce((a,b)=>a+b,0);$('#shopodds').innerHTML='<p>Cada lugar de la tienda sale así (el destacado siempre es raro o mejor y sale con descuento):</p><ul>'+SHOPW.map((w,r)=>`<li style="--rc:${RAR[r].c}"><b>${RAR[r].n}</b><span>${String(Math.round(w/tot*1000)/10).replace('.',',')} %</span><small>🪙 ${PRICE[r]}</small></li>`).join('')+'</ul>'}
+  const tot=SHOPW.reduce((a,b)=>a+b,0);$('#shopodds').innerHTML='<p>Cada lugar de la tienda sale así (el destacado siempre es raro o mejor y sale con descuento):</p><ul>'+SHOPW.map((w,r)=>`<li style="--rc:${RAR[r].c}"><b>${RAR[r].n}</b><span>${String(Math.round(w/tot*1000)/10).replace('.',',')} %</span><small><i class=coin></i> ${PRICE[r]}</small></li>`).join('')+'</ul>'}
 /* ¿ya lo traigo puesto? */
 const SHG={sk:'sk',ac:'ac',fo:'fo',au:'a',ti:'t',wr:'w',hz:'h',bu:'bu',ce:'ce'};
 const shopOn=it=>it.k==='av'?P.av===it.id:PF.eq[SHG[it.k]]===it.id;
@@ -1249,7 +1260,7 @@ $('#bkshare').addEventListener('click',async()=>{if(!BKC)return;const url=locati
   try{await navigator.clipboard.writeText(url);toast('¡Enlace copiado!')}catch(e){toast('No se pudo compartir; usa «Copiar código».')}});
 async function bkCheck(code){$('#bkerr').textContent='';try{const d=await bkRead(code);BKD=d;const p=d.p,na=Object.keys(p.ach||{}).filter(k=>LGM[k]).length,no=Object.keys(p.own||{}).length,ma=Object.keys(PF.ach).filter(k=>LGM[k]).length;
     $('#bko').hidden=true;$('#bki').hidden=true;$('#bkc').hidden=false;$('#bk').hidden=false;
-    $('#bkct').innerHTML=`Este código trae el perfil de <b>${esc(String(d.n||'alguien').slice(0,14))}</b>: 🪙 <b>${+p.coin||0}</b> fichas, <b>${na}</b> logros y <b>${no}</b> cosas de la tiendita.<br><br>Va a <b>reemplazar</b> lo que tiene este celular ahorita (🪙 ${PF.coin||0}, ${ma} logros).`}
+    $('#bkct').innerHTML=`Este código trae el perfil de <b>${esc(String(d.n||'alguien').slice(0,14))}</b>: <i class=coin></i> <b>${+p.coin||0}</b> fichas, <b>${na}</b> logros y <b>${no}</b> cosas de la tiendita.<br><br>Va a <b>reemplazar</b> lo que tiene este celular ahorita (<i class=coin></i> ${PF.coin||0}, ${ma} logros).`}
   catch(e){bkOpen(true);$('#bkerr').textContent=e&&e.message==='viejo'?'Este celular es muy viejito para abrir ese código. Prueba actualizando el navegador.':'Ese código no está completo o tiene un error. Cópialo otra vez completito.'}}
 $('#bkgo').addEventListener('click',()=>bkCheck($('#bkta').value));
 $('#bkyes').addEventListener('click',()=>{const d=BKD;if(!d)return;if(MODE==='play'){toast('Hazlo cuando no estés en una partida.');return}
@@ -1275,12 +1286,12 @@ coinDraw();
   $('#creok').addEventListener('click',go);$('#crepin').addEventListener('keydown',e=>{if(e.key==='Enter')go()})})}
 window.__shop={PF,coinAdd,shopDraw,bkMake,bkRead,COIN};
 /* ===================== cambiar tu nombre desde el perfil ===================== */
-$('#nmchg').addEventListener('click',()=>{$('#nmform').hidden=false;$('#nmchg').hidden=true;$('#nmin').value='';$('#nmerr').textContent=PF.nm?`Cuesta ${NMPRICE} 🪙 · tienes ${PF.coin||0}`:'La primera vez es gratis';$('#nmin').focus()});
+$('#nmchg').addEventListener('click',()=>{$('#nmform').hidden=false;$('#nmchg').hidden=true;$('#nmin').value='';coinTx($('#nmerr'),PF.nm?`Cuesta ${NMPRICE} <i class=coin></i> · tienes ${PF.coin||0}`:'La primera vez es gratis');$('#nmin').focus()});
 $('#nmcan').addEventListener('click',()=>{$('#nmform').hidden=true;$('#nmchg').hidden=false});
 $('#nmform').addEventListener('submit',async e=>{e.preventDefault();const v=nmCheck($('#nmin').value);if(v[0]){$('#nmerr').textContent=v[0];return}
   if(v[1]===PF.nm){$('#nmerr').textContent='Ya te llamas así.';return}const pay=PF.nm?NMPRICE:0;
   if((PF.coin||0)<pay){$('#nmerr').textContent=`Te faltan ${pay-(PF.coin||0)} fichas.`;return}
-  const b=$('#nmok');if(pay&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=`¿Pagar ${pay} 🪙? Toca otra vez`;later(3500,()=>{b.dataset.sure='';b.textContent='Cambiar'});return}b.dataset.sure='';b.textContent='Cambiar';
+  const b=$('#nmok');if(pay&&b.dataset.sure!=='1'){b.dataset.sure='1';coinTx(b,`¿Pagar ${pay} <i class=coin></i>? Toca otra vez`);later(3500,()=>{b.dataset.sure='';b.textContent='Cambiar'});return}b.dataset.sure='';b.textContent='Cambiar';
   b.disabled=true;const er=await nmClaim(v[1]);b.disabled=false;if(er){$('#nmerr').textContent=er;return}
   if(pay){PF.coin-=pay;coinDraw()}nmSet(v[1]);$('#nmform').hidden=true;$('#nmchg').hidden=false;sf('rec',.7);toast(`¡Listo! Ahora te llamas «${v[1]}»`)});
 
@@ -1385,7 +1396,7 @@ function rescApply(q){LS.set('bt-uid',q.uid);P.uid=q.uid;ACC.k=q.k;ACC.nm=q.n;LS
   PF.nm=q.n;P.name=q.n;LS.set('bt-name',q.n);RESCT=Date.now();try{window.__diaRebase&&window.__diaRebase()}catch(e){}pfSave();nmDraw();if(q.f>0)coinAdd(q.f);
   if(q.m)try{psLink(q.m)}catch(e){}
   later(1500,()=>{try{pfRar()}catch(e){}pfCheck();nubeAuto();regalos()});
-  UNQ.push({id:'resc',r:4,ic:'🛟',lab:'¡Rescate!',n:'Recuperaste tu perfil',d:q.m?'Se trajo todo lo que tenías guardado en la nube.':'Se trajeron tus logros y tus partidas.',x:q.f>0?`+${q.f} 🪙 que te devolvió el creador`:'¡Bienvenido de vuelta!'});unlNext();
+  UNQ.push({id:'resc',r:4,ic:'🛟',lab:'¡Rescate!',n:'Recuperaste tu perfil',d:q.m?'Se trajo todo lo que tenías guardado en la nube.':'Se trajeron tus logros y tus partidas.',x:q.f>0?`+${q.f} <i class=coin></i> que te devolvió el creador`:'¡Bienvenido de vuelta!'});unlNext();
   if(!$('#prof').hidden)profDraw()}
 later(4000,()=>{const x=LS.get('bt-resc',null);if(x&&x.r&&Date.now()-x.t<864e5)rescWait(x.r)});
 /* ===================== PANEL DEL CREADOR: rescates y fichas de vuelta ===================== */
@@ -1398,7 +1409,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.cre-r [da
   if(b.dataset.sure!=='1'){$$('[data-ok]',d).forEach(x=>{x.dataset.sure='';x.classList.remove('sure')});b.dataset.sure='1';b.classList.add('sure');b.textContent=b.dataset.ok==='1'?'¿Seguro? Toca otra vez':'¿Rechazar? Toca otra vez';return}
   const si=b.dataset.ok==='1',f=Math.max(0,Math.min(5000,Math.floor(+$('.cre-f',d).value||0)));b.disabled=true;
   const r=await admPost('rescate-ok',{t:LS.get('cre-t',''),r:d.dataset.r,si:si?1:0,f});
-  toast(r.ok?(si?`✅ Aprobado${f?` con ${f} 🪙`:''}: en unos segundos le llega a su celular`:'Rescate rechazado'):'No se pudo, intenta otra vez');creRes()});
+  toast(r.ok?(si?`✅ Aprobado${f?` con ${f} <i class=coin></i>`:''}: en unos segundos le llega a su celular`:'Rescate rechazado'):'No se pudo, intenta otra vez');creRes()});
 setInterval(()=>{if(PF.cre&&!$('#prof').hidden&&!$('#crep').hidden&&!document.activeElement.closest('#crepl'))creRes()},15000);
 /* (dic 2026) los poderes de «Mundo detenido» (set «Atemporal»): al creador se le ponen solos una vez, en las casillas que tenga vacías */
 try{if(!PF.cre&&PF.eq.pw)Object.keys(PF.eq.pw).forEach(k=>{const x=PWRM[PF.eq.pw[k]];if(x&&x.cre)delete PF.eq.pw[k]})}catch(e){}
@@ -1433,7 +1444,7 @@ function regGive(G){PF.reg=PF.reg&&typeof PF.reg==='object'?PF.reg:{};let n=0;co
   /* los sets llegan en una caja de regalo con el mensaje del creador (gbShow, abajo) */
   sets.forEach(([k,got,msg])=>{PF.eq=eqClean(PF.eq);pfSave();gbQ.push({k,got,m:msg});try{meSend()}catch(e){}if(!$('#prof').hidden)profDraw()});if(sets.length)later(0,gbNext);
   if(lg.length){pfSave();UNQ.push({id:'reglg',r:Math.max(...lg.map(lgR)),ic:'🏅',lab:'¡Regalo!',n:lg.length===1?'Un logro del creador':`${lg.length} logros del creador`,d:lg.map(id=>'«'+LGM[id].n+'»').join(', '),x:'Ya son tuyos, con todo lo que dan'});unlNext();if(!$('#prof').hidden)profDraw()}
-  if(n>0){coinAdd(n);UNQ.push({id:'reg',r:4,ic:'🎁',lab:'¡Regalo!',n:'Regalo del creador',d:'El creador del juego te mandó fichas.',x:`+${n} 🪙`});unlNext()}else pfSave()}
+  if(n>0){coinAdd(n);UNQ.push({id:'reg',r:4,ic:'🎁',lab:'¡Regalo!',n:'Regalo del creador',d:'El creador del juego te mandó fichas.',x:`+${n} <i class=coin></i>`});unlNext()}else pfSave()}
 later(7000,regalos);setInterval(regalos,5*60000);
 /* la lista de sets se arma sola (giftSets en tienda.js: los de regalo y los de temporada) */
 {const sel=$('#csets');if(sel&&typeof giftSets==='function')sel.innerHTML=giftSets().map(x=>`<option value="${x.k}">${x.e} ${esc(x.n)}${x.tp?' · temporada '+x.tp:''}</option>`).join('')}
@@ -1445,9 +1456,9 @@ $('#csetf').addEventListener('submit',async e=>{e.preventDefault();const t=LS.ge
   else toast(r.e==='nadie'?'No hay nadie con ese nombre.':r.e==='auth'?'Tu código del creador ya no sirve: vuelve a ponerlo.':'No se pudo regalar. Revisa tu internet.')});
 $('#cregf').addEventListener('submit',async e=>{e.preventDefault();const t=LS.get('cre-t',''),n=$('#cregn').value.trim(),f=Math.floor(+$('#cregc').value||0),b=$('#cregb');
   if(!admKeyFmt(t)){toast('Primero pon tu código del creador arriba.');return}if(n.length<2||!(f>=1&&f<=5000)){toast('Escribe el nombre y de 1 a 5000 fichas.');return}
-  if(b.dataset.sure!==n+'|'+f){b.dataset.sure=n+'|'+f;b.classList.add('sure');b.textContent=`¿Regalar ${f} 🪙 a ${n}? Toca otra vez`;return}
+  if(b.dataset.sure!==n+'|'+f){b.dataset.sure=n+'|'+f;b.classList.add('sure');coinTx(b,`¿Regalar ${f} <i class=coin></i> a ${n}? Toca otra vez`);return}
   b.disabled=true;const r=await admPost('regalo',{t,n,f});b.disabled=false;b.dataset.sure='';b.classList.remove('sure');b.textContent='Regalar';
-  if(r.ok){toast(`🎁 Listo: ${f} 🪙 para ${r.n}. Le llegan la próxima vez que abra el juego.`);$('#cregn').value='';$('#cregc').value=''}
+  if(r.ok){toast(`🎁 Listo: ${f} <i class=coin></i> para ${r.n}. Le llegan la próxima vez que abra el juego.`);$('#cregn').value='';$('#cregc').value=''}
   else toast(r.e==='nadie'?'No hay nadie con ese nombre.':r.e==='auth'?'Tu llave de creador ya no sirve: vuelve a poner tu código.':r.e==='red'?'Sin conexión con el servidor.':'No se pudo.')});
 /* ===== panel del creador: dar logros a mano (dos toques para confirmar) ===== */
 function crelDraw(sel){const b=$('#crell');if(!b)return;sel=sel||[];
@@ -1456,7 +1467,7 @@ $('#crelv').addEventListener('click',async()=>{const t=LS.get('cre-t',''),n=$('#
   const r=await admPost('jugador',{t,n});const i=$('#crelinfo');
   if(r.e){i.textContent=r.e==='nadie'?'No hay nadie con ese nombre.':r.e==='auth'?'Tu llave de creador ya no sirve: vuelve a poner tu código.':'Sin conexión con el servidor.';return}
   const L=(r.logros||[]).filter(id=>LGM[id]);
-  i.textContent=`${r.n}: ${L.length?`en el servidor tiene ${L.length} logro${L.length===1?'':'s'} (${L.map(id=>LGM[id].n).join(', ')})`:'en el servidor no tiene logros guardados'} · ${r.partidas||0} partidas · copia en la nube: ${r.nube?'sí':'no'}${r.pendiente&&(r.pendiente.fichas||r.pendiente.logros)?` · le falta cobrar: ${r.pendiente.fichas} 🪙 y ${r.pendiente.logros} logros`:''}. Se marcaron los que tiene: puedes dárselos a otro nombre (su cuenta de ahora).`;
+  coinTx(i,`${r.n}: ${L.length?`en el servidor tiene ${L.length} logro${L.length===1?'':'s'} (${L.map(id=>LGM[id].n).join(', ')})`:'en el servidor no tiene logros guardados'} · ${r.partidas||0} partidas · copia en la nube: ${r.nube?'sí':'no'}${r.pendiente&&(r.pendiente.fichas||r.pendiente.logros)?` · le falta cobrar: ${r.pendiente.fichas} <i class=coin></i> y ${r.pendiente.logros} logros`:''}. Se marcaron los que tiene: puedes dárselos a otro nombre (su cuenta de ahora).`);
   crelDraw(L)});
 $('#crelb').addEventListener('click',async()=>{const t=LS.get('cre-t',''),n=$('#creln').value.trim(),a=$$('#crell input:checked').map(x=>x.value),b=$('#crelb');
   if(!admKeyFmt(t)){toast('Primero pon tu código del creador arriba.');return}if(n.length<2||!a.length){toast('Escribe el jugador y marca al menos un logro.');return}
@@ -1494,9 +1505,9 @@ $('#tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-htab]'
 function hiDraw(){try{const av=$('#hiav');av.innerHTML=avSVG(myAvF());av.className='hi-av'+auraCls(PF.eq.a)+msCls(PF.eq);
   $('#hihi').textContent=PF.nm?`¡Hola, ${PF.nm}!`:'¡Hola!';const t=$('#hitt');t.textContent=PF.eq.t?lgTitle(PF.eq.t):PF.nm?'Toca tu animalito para ver tu perfil':'Te pones nombre al entrar a jugar';t.className=PF.eq.t?titCls(PF.eq.t).trim():'';
   $('#hilgn').textContent=`${Object.keys(PF.ach).filter(k=>LGM[k]).length} de ${LOGROS.length}`;
-  const S=shopToday(shopDay(),P.uid),o=S.find(x=>x.star)||S.slice().sort((a,b)=>b.it.r-a.it.r)[0];if(o){$('#hivitn').textContent=o.it.n;$('#hivits').textContent=`${RAR[o.it.r].n} · 🪙 ${o.p}`}
-  const n=typeof NEWS!=='undefined'&&NEWS[0];$('#hinews').hidden=!n;if(n)$('#hinewst').textContent=newsList(n)[0]||'';coinDraw()}catch(e){}}
-$('#hinews').addEventListener('click',()=>{if(typeof NEWS==='undefined'||!NEWS[0])return;$('#newl').innerHTML=newsList(NEWS[0]).map(x=>`<li>${esc(x)}</li>`).join('');$('#newsh').hidden=false});
+  const S=shopToday(shopDay(),P.uid),o=S.find(x=>x.star)||S.slice().sort((a,b)=>b.it.r-a.it.r)[0];if(o){$('#hivitn').textContent=o.it.n;coinTx($('#hivits'),`${RAR[o.it.r].n} · <i class=coin></i> ${o.p}`)}
+  const n=typeof NEWS!=='undefined'&&NEWS[0];$('#hinews').hidden=!n;if(n)coinTx($('#hinewst'),newsList(n)[0]||'');coinDraw()}catch(e){}}
+$('#hinews').addEventListener('click',()=>{if(typeof NEWS==='undefined'||!NEWS[0])return;$('#newl').innerHTML=newsList(NEWS[0]).map(x=>`<li>${coinEsc(x)}</li>`).join('');$('#newsh').hidden=false});
 /* foquitos de la tarjeta «Crear partida» (se ajustan al tamaño) */
 function bulbsFit(){const b=$('#createbtn'),s=b&&$('.bulbs',b),r=s&&s.querySelector('rect');if(!r||!b.offsetWidth)return;s.setAttribute('width',b.offsetWidth);s.setAttribute('height',b.offsetHeight);r.setAttribute('width',Math.max(0,b.offsetWidth-14));r.setAttribute('height',Math.max(0,b.offsetHeight-14))}
 addEventListener('resize',()=>later(80,bulbsFit));
@@ -1555,5 +1566,20 @@ function vitOpen(id){let d=$('#gvit');if(d)d.remove();d=document.createElement('
   document.body.appendChild(d);const fit=()=>d.classList.toggle('rot',innerHeight>innerWidth*1.1);fit();addEventListener('resize',fit);
   const onm=e=>{if(e.origin===location.origin&&e.data&&e.data.vit==='close')bye()},bye=()=>{removeEventListener('resize',fit);removeEventListener('message',onm);d.remove()};
   addEventListener('message',onm);d.querySelector('.gv-x').addEventListener('click',bye)}
+/* ===================== VOLVER AL INICIO (v92, lo pidió el dueño: «al acabar una partida no hay forma de regresar al Inicio») =====================
+   «🏠 Volver al inicio» en el final del celular, en el botón y en el juego en el celular cuando ya terminó la partida (P.over), y
+   «🏠 Inicio» al escoger equipo. No se sale de la sala: la conexión sigue y en el inicio sale «Sigues en la sala ABCD» para
+   volver (o «Salir de la sala»). Si la pantalla grande empieza otra partida, el celular regresa solo al juego. */
+function roomRow(){const r=$('#hiroom');if(!r)return;const on=MODE==='play'&&!!P.code;r.hidden=!on;if(on)$('#hiroomc').textContent=P.code}
+function overSync(){const on=!!P.over&&MODE==='play';['#phome','#gvhome'].forEach(k=>{const b=$(k);if(b)b.hidden=!on})}
+function goHome(){['#finph','#tut','#prof','#shop'].forEach(k=>{const e=$(k);if(e)e.hidden=true});show('home');homeTab('inicio');roomRow()}
+function goGame(){if(MODE!=='play')return;show('play');drawMe();roomRow()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-home]');if(!b)return;ac();goHome()});
+$('#hiroomb').addEventListener('click',()=>{ac();goGame()});
+$('#hiroomx').addEventListener('click',()=>{playStop();roomRow();toast('Saliste de la sala.')});
+{const ps0=playStop;playStop=function(){P.over=false;const r=ps0.apply(this,arguments);roomRow();overSync();return r}}
+{const pg0=playStart;playStart=function(){P.over=false;const r=pg0.apply(this,arguments);try{roomRow();overSync()}catch(e){}return r}}
+{const pm0=playMsg;playMsg=function(topic,m){try{if(m&&MODE==='play'){if(m.t==='fin'){P.over=true;overSync()}
+    else if(/^(arm|ask|wspin|fl|pres)$/.test(m.t)||(m.t==='chat'&&m.on)){if(P.over){P.over=false;overSync()}if($('#v-play').hidden&&P.found){goGame();toast('🎮 ¡La partida sigue! Te regresé al juego.')}}}}catch(e){}return pm0.apply(this,arguments)}}
 window.__bt={H,P,WP,UPD,updCheck,AD,meSend,regGive,gbNext,gbWear,vitOpen,hello,PF,LS,pfSave,coinAdd,coinDraw,toast,accPost,own,colCheck,profOpen,shopOpen,profDraw,UNQ,unlNext,psend,myAvF,shopPrev,wrPrev,myAvSet,drawMe,RM,get VOWN(){return VOWN},get VCAT(){return VCAT}};
 }

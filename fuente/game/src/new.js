@@ -3,8 +3,18 @@
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const later=(ms,f)=>setTimeout(f,ms);
 let AC=null,SFX=null,MB=null,NZ=null,REV=null;
-function ac(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const L=AC.createDynamicsCompressor();L.threshold.value=-8;L.knee.value=6;L.ratio.value=12;L.attack.value=.003;L.release.value=.2;L.connect(AC.destination);
-  SFX=AC.createGain();SFX.connect(L);MB=AC.createGain();MB.connect(L);
+/* volumen de este aparato (v92): música y efectos por separado. Va DESPUÉS del compresor (si fuera antes, el compresor
+   lo «recuperaba» y casi no se notaba). Cada aparato lo recuerda: la tele en j-vmus/j-vfx (0 a 100, de entrada 70); la
+   vitrina que abre el celular usa las del celular (bt-vmus/bt-vfx). La barra va al cuadrado (70 % ≈ la mitad de fuerte). */
+let VF=null,VM=null;
+const VOLK=/[?&]vitsolo=1/.test(location.search)?'bt-':'j-';
+function volGet(w){let v=70;try{const s=localStorage.getItem(VOLK+(w==='m'?'vmus':'vfx'));if(s!=null&&s!==''&&isFinite(+s))v=+s}catch(e){}return Math.max(0,Math.min(100,Math.round(v)))}
+const volG=w=>{const v=volGet(w)/100;return v*v};
+function volApply(s){if(!AC||!VF)return;try{const t=AC.currentTime;[[VF,'f'],[VM,'m']].forEach(x=>{const n=x[0],g=volG(x[1]);n.gain.cancelScheduledValues(t);if(s){n.gain.setValueAtTime(n.gain.value,t);n.gain.linearRampToValueAtTime(g,t+s)}else n.gain.setValueAtTime(g,t)})}catch(e){}}
+function volSet(w,v){try{localStorage.setItem(VOLK+(w==='m'?'vmus':'vfx'),String(Math.max(0,Math.min(100,Math.round(+v||0)))))}catch(e){}volApply(.08);try{window.dispatchEvent(new Event('volchange'))}catch(e){}}
+function audComp(){const L=AC.createDynamicsCompressor();L.threshold.value=-8;L.knee.value=6;L.ratio.value=12;L.attack.value=.003;L.release.value=.2;return L}
+function ac(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const L=audComp(),LM=audComp();VF=AC.createGain();VM=AC.createGain();L.connect(VF);LM.connect(VM);VF.connect(AC.destination);VM.connect(AC.destination);volApply(0);
+  SFX=AC.createGain();SFX.connect(L);MB=AC.createGain();MB.connect(LM);
   const n=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;NZ=n;
   const len=AC.sampleRate*1.6,ir=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const b=ir.getChannelData(c);for(let i=0;i<len;i++)b[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
   const cv=AC.createConvolver();cv.buffer=ir;REV=AC.createGain();REV.gain.value=.22;REV.connect(cv);cv.connect(L)}
@@ -47,7 +57,7 @@ const BUF={};let loading=null;
 function loadSounds(){try{window.fxSndLoad&&fxSndLoad()}catch(e){}if(loading)return loading;if(!ac())return Promise.resolve();
   loading=Promise.all(FILES.map(f=>fetch('sounds/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{BUF[f]=b;if(TRK[f])MUS.sync()}).catch(()=>{})));return loading}
 const LONG={};
-function sf(name,vol,key){if(S.mute||!ac())return null;const b=BUF[name];if(!b)return null;try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=vol==null?.85:vol;s.connect(g);g.connect(SFX);s.start();if(key){stopSf(key,.05);LONG[key]={s,g}}return s}catch(e){return null}}
+function sf(name,vol,key){if(S.mute||!ac())return null;const b=BUF[name];if(!b)return null;try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=vol==null?.85:vol;s.connect(g);g.connect(String(name).indexOf('m:')===0?MB:SFX);s.start();if(key){stopSf(key,.05);LONG[key]={s,g}}return s}catch(e){return null}}
 function stopSf(key,fade){const o=LONG[key];if(!o)return;delete LONG[key];try{const t=AC.currentTime,f=fade||.3;o.g.gain.cancelScheduledValues(t);o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(.0001,t+f);o.s.stop(t+f+.05)}catch(e){}}
 /* compatibilidad con Dinero Rápido */
 const SND={win:()=>{if(!sf('gA',.85))play(SY.jingle)},tick:()=>play(SY.tickH),buzz:()=>play(SY.err),ding:()=>play(SY.ding)};
@@ -106,7 +116,7 @@ function yaStamp(){play(SY.ya);const y=$('#yabig');if(RM()||!y.animate)return;y.
 function redFlash(){if(RM())return;try{$('#redflash').animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease-out'})}catch(e){}}
 
 /* ===================== UTILIDADES ===================== */
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=later(4000,()=>t.classList.remove('show'))}
+let tt;function toast(m){const t=$('#toast');coinTx(t,m);t.classList.add('show');clearTimeout(tt);tt=later(4000,()=>t.classList.remove('show'))}
 let armK='',armT=0;function sure(k,msg){const now=Date.now();if(armK===k&&now-armT<4500){armK='';return true}armK=k;armT=now;toast(msg);return false}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function take(list,used,n){

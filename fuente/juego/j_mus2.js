@@ -20,3 +20,20 @@ if(MU2.on){
   {const f0=finStart;finStart=function(){const r=f0.apply(this,arguments);try{if(!S.mute){MUS.duck(6500);sf('m:ganaron',.8)}}catch(e){}return r}}
 }
 window.__j.mu2={MU2,MUS,bufs:()=>Object.keys(BUF).filter(k=>k.startsWith("m:"))};
+
+/* ===================== VOLUMEN DE ESTA PANTALLA (v92, lo pidió el dueño: «en mi compu todo se escucha muy fuerte») =====================
+   Dos barras (🎵 música y 🔔 efectos) en Ajustes de la sala y en el botón 🔊 de arriba (para cambiarlo a media partida).
+   Se guardan en este aparato (volGet/volSet en new.js, después del compresor) y la música sube o baja en vivo. */
+function volUI(){$$('input[data-vol]').forEach(i=>{const v=volGet(i.dataset.vol);if(+i.value!==v)i.value=v});
+  $$('output[data-volo]').forEach(o=>{o.textContent=volGet(o.dataset.volo)+' %'});
+  const b=$('#volb');if(b)b.textContent=volGet('m')+volGet('f')>0?'🔊':'🔇'}
+document.addEventListener('input',e=>{const i=e.target;if(!i||!i.dataset||i.dataset.vol==null)return;ac();volSet(i.dataset.vol,+i.value)});
+/* al soltar la barra de efectos, un sonidito para oír cómo quedó */
+document.addEventListener('change',e=>{const i=e.target;if(!i||!i.dataset||i.dataset.vol!=='f')return;loadSounds();sf('ok1',.8)});
+addEventListener('volchange',volUI);
+{const b=$('#volb'),p=$('#volp');if(b&&p){const close=()=>{if(p.hidden)return;p.hidden=true;b.setAttribute('aria-expanded','false')};
+  b.addEventListener('click',e=>{e.stopPropagation();ac();if(!p.hidden){close();return}p.hidden=false;b.setAttribute('aria-expanded','true');volUI();try{const r=b.getBoundingClientRect();p.style.top=Math.round(r.bottom+8)+'px';p.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px'}catch(er){}const i=p.querySelector('input');if(i)try{i.focus()}catch(er){}});
+  document.addEventListener('click',e=>{if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();try{b.focus()}catch(er){}}})}}
+volUI();
+window.__j.vol={get:volGet,set:volSet,g:volG,ui:volUI,gains:()=>({f:VF?VF.gain.value:null,m:VM?VM.gain.value:null,ac:!!AC})};

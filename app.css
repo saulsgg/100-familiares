@@ -999,6 +999,25 @@ details.prof-rg[open]{padding:0 8px 4px}details.prof-rg[open]>summary{padding:10
 .pw-op.on[style*="--rc"]{border-color:var(--rc)}
 .pw-op .t small{display:block;color:var(--rc,var(--mute));font:600 10.5px Rubik,sans-serif}
 .pw-none{margin:8px 2px 2px;color:var(--mute);font:italic 500 11.5px Rubik,sans-serif}
+/* ===== v92: volumen de este aparato (Mi perfil → «Este aparato») ===== */
+.volr{display:flex;align-items:center;margin:8px 0 0;font:800 14px Rubik,sans-serif;color:var(--ink,#fff5f8)}
+.volr b{flex:none;width:88px}
+.volr input{flex:1 1 auto;min-width:0;width:100%;height:30px;margin:0;accent-color:#ff2d8a;cursor:pointer}
+.volr output{flex:none;width:48px;text-align:right;color:#ffd76a}
+.volr>*+*{margin-left:10px}
+#volcard .prof-bkp{margin-top:8px}
+/* ===== v92: volver al inicio sin salirse de la sala (goHome/roomRow en app.js) ===== */
+.hroom{display:grid;gap:6px;margin:4px 0 10px}
+.hroom[hidden]{display:none}
+.hroom-go{background:linear-gradient(100deg,#0f4a50,#2a1238);box-shadow:inset 0 0 0 2px var(--tq)}
+.hroom-go em{color:var(--tq)}
+.hroom-x{justify-self:end}
+.finph-btns{display:flex;flex-wrap:wrap;justify-content:center;width:calc(100% + 10px);margin:-5px}
+.finph-btns .big{flex:1 1 160px;margin:5px}
+.phome{margin-top:10px}
+.phome[hidden]{display:none}
+#v-play.gvon #phome{display:none}
+.gv-home{align-self:center;margin-top:6px}
 /* ===== Ronda Relámpago: «Paso» (dic 2026) ===== */
 .flp-paso{min-height:52px;padding:0 18px;border:2px solid #ffc42e;border-radius:14px;background:rgba(255,196,46,.12);color:#ffd23f;font:800 18px Rubik,sans-serif;letter-spacing:.02em;cursor:pointer}
 .flp-paso:active{transform:scale(.96)}

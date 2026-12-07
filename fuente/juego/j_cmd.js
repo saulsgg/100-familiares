@@ -126,9 +126,11 @@ const RXCB={};
 
 /* foto de los ganadores: llega solo por conexión directa y se queda en la memoria (no se guarda) */
 NH.on.wphoto=(pl,m)=>{const img=String(m.img||'');if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img)||img.length>450000)return 'mal';if(!R||R.phase!=='end'||!R.fin)return 'fin';
-  if($('#fin').hidden)finShow(R.fin);FINPICF=R.fin;const box=$('#finpic');$('#finpicimg').src=img;$('#finpicby').textContent=`📸 Foto de ${pl.name}`;box.hidden=false;
-  if(!RM())box.animate([{opacity:0,transform:'rotate(-14deg) scale(.4)'},{opacity:1,transform:'rotate(4deg) scale(1.06)',offset:.7},{opacity:1,transform:'rotate(3deg) scale(1)'}],{duration:700,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'});
-  sparks(box,30,true);sfr('pts',.7);wphOut(pl,img).catch(()=>{});return 'ok'};
+  /* v92: si está corriendo el final nuevo, sale en su esquina (finPicStage); si no, en el cierre. En los dos se queda para el cierre. */
+  FINPICF=R.fin;const box=$('#finpic');$('#finpicimg').src=img;$('#finpicby').textContent=`📸 Foto de ${pl.name}`;box.hidden=false;try{finPicSync()}catch(e){}
+  let inSh=false;try{inSh=finPicStage(img,pl.name);if(!inSh&&$('#fin').hidden){finShow(R.fin);inSh=finPicStage(img,pl.name)}}catch(e){if($('#fin').hidden)finShow(R.fin)}
+  if(!inSh){if(!RM())box.animate([{opacity:0,transform:'rotate(-14deg) scale(.4)'},{opacity:1,transform:'rotate(-4deg) scale(1.06)',offset:.7},{opacity:1,transform:'rotate(-2deg) scale(1)'}],{duration:700,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'});sparks(box,30,true)}
+  sfr('pts',.7);wphOut(pl,img).catch(()=>{});return 'ok'};
 
 /* foto por el servidor cuando no hay conexión directa: llega en pedazos y cifrada con la clave del QR (el servidor no la puede ver) */
 const WPH={};

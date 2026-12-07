@@ -11,7 +11,7 @@
      confeti ni partículas, solo aparecen y se van.
    - Todo se dibuja en un escenario de 1280×720 que se escala a la pantalla (#shw, encima de todo menos el botón Saltar).
    - localStorage j-e2 = 0 las apaga (lo usan las pruebas que no son de esto; ver pinprueba.py). */
-var SHW={run:0,fin:null};
+var SHW={run:0,fin:null,fp:null};
 const shOn=()=>LSx.get('j-e2',1)!==0;
 const shLite=()=>document.documentElement.classList.contains('lite')||RM();
 const SHSTOP={};
@@ -24,7 +24,7 @@ const shAv=(id,a,sz,ms)=>`<i class="sh-av${auraCls(a)}${ms?msCls({a,ms}):''}"${s
 function shFit(){const o=$('#shw');if(!o||o.hidden)return;const k=Math.min(innerWidth/1280,innerHeight/720);o.firstChild.style.transform=`translate(${Math.round((innerWidth-1280*k)/2)}px,${Math.round((innerHeight-720*k)/2)}px) scale(${k})`}
 function shStage(){let o=$('#shw');if(!o){o=document.createElement('div');o.id='shw';o.innerHTML='<div class="sh-st"></div>';document.body.appendChild(o);window.addEventListener('resize',shFit)}
   o.hidden=false;o.classList.toggle('sh-lt',shLite());o.firstChild.innerHTML='';shFit();return o.firstChild}
-function shClose(){SHW.run++;const o=$('#shw');if(o){o.hidden=true;o.firstChild.innerHTML=''}}
+function shClose(){SHW.run++;const o=$('#shw');if(o){o.hidden=true;o.firstChild.innerHTML='';const p=$('#shpic');if(p)p.remove()}}
 function shShake(){if(shLite())return;const s=$('#shw .sh-st');if(s)shAn(s,[{marginLeft:'0px',marginTop:'0px'},{marginLeft:'-9px',marginTop:'6px'},{marginLeft:'8px',marginTop:'-5px'},{marginLeft:'-5px',marginTop:'4px'},{marginLeft:'0px',marginTop:'0px'}],{duration:450,fill:'none'})}
 function shConf(st,n,ms){if(shLite())return;for(let i=0;i<n;i++){const e=shMk(st,'',`width:${shR(7,12)}px;height:${shR(10,16)}px;background:${SHRC[i%6]};border-radius:2px;z-index:20`),x=shR(0,1280);
   shAn(e,[{transform:`translate(${x}px,-30px) rotate(0deg)`},{transform:`translate(${x+shR(-120,120)}px,760px) rotate(${shR(300,900)}deg)`}],{duration:shR(ms*.6,ms),delay:shR(0,ms*.6),easing:'cubic-bezier(.3,.2,.6,1)'})}}
@@ -75,10 +75,35 @@ async function presPlay(st,d,run){const lt=shLite(),t0=performance.now(),at=ms=>
 
 /* ===== FINAL: MVP Y SVP, Y LOS MOMENTOS DESTACADOS ===== */
 {const f3=finStart;finStart=function(){const r=f3.apply(this,arguments);try{SHW.fin=R&&R.fin&&shOn()?{f:R.fin,d:finData()}:null}catch(e){SHW.fin=null}return r}}
-{const fs0=finShow;finShow=function(f){const x=SHW.fin;if(x&&x.f===f){SHW.fin=null;if(x.d.pod.length||x.d.hl.length){finPlay(f,x.d,()=>fs0(f));return}}return fs0(f)}}
-function finPlay(f,d,after){let done=false;const end=skip=>{if(done)return;done=true;shClose();longEnd();after();if(skip){try{finSkip(f)}catch(e){}longEnd()}};
-  const st=shStage(),run=++SHW.run;longStart('fin',()=>end(true));
-  (async()=>{if(d.pod.length)await finPod(st,d,run);for(let i=0;i<d.hl.length;i++)await finHl(st,d,i,run)})().then(()=>end(false),e=>{if(e!==SHSTOP)end(false)})}
+/* v92 (lo pidió el dueño: «sigue saliendo el final viejo además del nuevo»): el final nuevo ES el final. El de antes (corona,
+   animalitos, medallas y momentos) ya no sale en la tele: después del MVP, el SVP y los momentos queda el CIERRE (finCierre:
+   quién ganó, el marcador, el premio, la foto de los campeones y los botones de siempre en #fin). Con el final nuevo apagado
+   (j-e2=0) o sin nada que contar, sale directo el cierre. La foto que llega a media función sale en una esquina (finPicStage)
+   y luego en grande en el cierre. (ver.html, la pantalla del juego dentro del celular, sigue con su final de antes: j_fin.js.) */
+const finPlaying=()=>SHW.fp!=null&&SHW.fp===SHW.run&&!!$('#shw')&&!$('#shw').hidden;
+{finShow=function(f){if(finPlaying())return;const x=SHW.fin;if(x&&x.f===f){SHW.fin=null;if(x.d.pod.length||x.d.hl.length){finPlay(f,x.d,()=>finCierre(f,1));return}}return finCierre(f)}}
+/* si se empieza otra partida (o se cierra el final) mientras corre la función, se quita también la función */
+{const fh0=finHide;finHide=function(){if(finPlaying()){SHW.fp=null;shClose()}return fh0.apply(this,arguments)}}
+function finPicSync(){const h=$('#finpich');if(h)h.hidden=!$('#finpic').hidden}
+function finCierre(f,after){const box=$('#fin');if(!box||!f)return;const was=!box.hidden,w=f.w,sc=f.sc||[0,0];box.hidden=false;
+  if(f!==FINPICF){$('#finpic').hidden=true;$('#finpicimg').removeAttribute('src')}finPicSync();
+  box.classList.toggle('tie',w<0);box.style.setProperty('--tc',w>=0?TCOL[w]:'#ff2d8a');
+  $('#finw').textContent=w<0?'¡Empate!':`¡Ganaron ${losN(w)}!`;
+  $('#finsc').innerHTML=[0,1].map(t=>`<span class="${w===t?'w':''}" style="--c:${TCOL[t]}">${esc(NAMES[t])} <b>${sc[t]|0}</b></span>`).join('<i aria-hidden="true">·</i>');
+  const pz=$('#finpz');pz.hidden=!(f.prize&&w>=0);$('#finpzt').textContent=f.prize||'';
+  if(was)return;sfr('pts',.5);
+  if(!shLite()){shAn($('.j-fin-in',box),[{opacity:0,transform:'scale(.92) translateY(26px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.9,.3,1.1)',fill:'none'});if(!after)confetti()}}
+/* la foto de los campeones mientras corre el final nuevo: se queda prendida en una esquina hasta el cierre */
+function finPicStage(img,by){if(!finPlaying())return false;const o=$('#shw');let p=$('#shpic');
+  if(!p){p=document.createElement('figure');p.id='shpic';p.className='sh-pic';p.innerHTML='<img alt="Foto de los campeones"><figcaption><b>📸 ¡Los campeones!</b><small></small></figcaption>';o.appendChild(p)}
+  p.querySelector('img').src=img;p.querySelector('small').textContent='Foto de '+String(by||'los ganadores').slice(0,14);
+  if(!shLite())shAn(p,[{opacity:0,transform:'rotate(-14deg) scale(.4)'},{opacity:1,transform:'rotate(6deg) scale(1.06)',offset:.7},{opacity:1,transform:'rotate(4deg) scale(1)'}],{duration:700,easing:'cubic-bezier(.3,1.4,.5,1)'});
+  return true}
+function finPlay(f,d,after){let done=false;const end=()=>{if(done)return;done=true;SHW.fp=null;shClose();longEnd();after()};
+  const st=shStage(),run=++SHW.run;SHW.fp=run;longStart('fin',()=>end(true));
+  /* si la foto llegó antes de que empezara la función, sale en su esquina */
+  if(FINPICF===f&&$('#finpicimg').getAttribute('src'))setTimeout(()=>{try{finPicStage($('#finpicimg').src,($('#finpicby').textContent||'').replace(/^📸 Foto de /,''))}catch(e){}},700);
+  (async()=>{if(d.pod.length)await finPod(st,d,run);for(let i=0;i<d.hl.length;i++)await finHl(st,d,i,run)})().then(()=>end(false),e=>{if(e!==SHSTOP)end(false);else if(SHW.fp===run)SHW.fp=null})}
 async function finPod(st,d,run){st.innerHTML='';const lt=shLite(),w=d.w,tc=w>=0?TCOL[w]:'#ff2d8a',t0=performance.now(),at=ms=>shW(run,Math.max(0,ms-(performance.now()-t0)));
   const bn=shEl(st,`<div class="sh-ban" style="--tc:${tc}">${w<0?'¡EMPATE!':`¡GANARON ${esc(losN(w)).toUpperCase()}!`}</div>`);
   shAn(bn,lt?[{opacity:0},{opacity:1}]:[{transform:'translateY(-80px) scale(1.4)',opacity:0},{transform:'translateY(4px) scale(.98)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.2,1.3,.4,1)'});
@@ -115,7 +140,7 @@ async function finHl(st,d,i,run){st.innerHTML='';const o=d.hl[i],lt=shLite(),n=d
     if(o.ans){const tl=shEl(A,shTile(o.ans.i+1,o.ans.txt,o.ans.pts,'left:40px;top:30px;opacity:0'));shAn(tl,[{transform:'rotateX(90deg)',opacity:0},{transform:'none',opacity:1}],{duration:400,delay:200})}
     const lb=shEl(A,`<div class="sh-big" style="left:0;width:550px;text-align:center;top:122px;font-size:64px;opacity:0">+${o.pts}</div>`),sub=shEl(A,`<div class="sh-lab" style="left:0;width:550px;text-align:center;top:206px;opacity:0">${o.m>1?`Todo el tablero, ×${o.m}`:'Todo lo que llevaba el tablero'}</div>`);
     await w(800);shAn(lb,[{transform:'scale(.4)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,1.4,.4,1)'});shAn(sub,[{opacity:0},{opacity:1}],{duration:300,delay:200});
-    if(!lt)for(let k=0;k<18;k++){const e=shMk(A,'🪙','font-size:30px');shAn(e,[{transform:'translate(250px,140px) scale(.6)',opacity:1},{transform:`translate(${t?shR(330,380):shR(150,200)}px,${shR(180,230)}px) scale(1.1)`,opacity:1,offset:.5},{transform:`translate(${t?450:70}px,300px) scale(.6)`,opacity:.2}],{duration:900,delay:200+k*45,easing:'ease-in-out'})}
+    if(!lt)for(let k=0;k<18;k++){const e=shMk(A,'<i class=coin></i>','font-size:30px');shAn(e,[{transform:'translate(250px,140px) scale(.6)',opacity:1},{transform:`translate(${t?shR(330,380):shR(150,200)}px,${shR(180,230)}px) scale(1.1)`,opacity:1,offset:.5},{transform:`translate(${t?450:70}px,300px) scale(.6)`,opacity:.2}],{duration:900,delay:200+k*45,easing:'ease-in-out'})}
     const nb=bx[t].querySelector('b');for(let k=0;k<=20;k++){nb.textContent=Math.round(sc[t]+(to-sc[t])*k/20);await w(lt?20:55)}nb.textContent=to;shSnd('pts',.7);
     shAn(bx[t],[{transform:'scale(1)'},{transform:'scale(1.15)',offset:.4},{transform:'scale(1)'}],{duration:450,fill:'none'});
     if(o.flip)shEl(A,'<div class="sh-lab" style="left:0;width:550px;text-align:center;top:392px">¡Le dio la vuelta al marcador! 🔄</div>');

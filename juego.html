@@ -1542,6 +1542,34 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 #meflf .j-mepaso{background:rgba(255,196,46,.12);border:2px solid #ffc42e;color:#ffd23f}
 .j-mepz{display:inline-block;margin:4px 0;padding:2px 10px;border-radius:99px;background:#ffc42e;color:#2a1238;font-weight:800;font-style:normal;font-size:13px}
 
+/* ===== v92: volumen de esta pantalla (botón 🔊 de arriba y Ajustes de la sala; j_mus2.js) ===== */
+.j-volb{font-size:20px}
+.j-volp{position:fixed;top:64px;right:12px;z-index:85;display:grid;gap:10px;width:340px;max-width:92vw;padding:14px 16px;border-radius:16px;background:#2a1238;color:#fff5f8;box-shadow:0 0 0 2px rgba(255,45,138,.55),0 16px 40px rgba(0,0,0,.55);font:700 14px Rubik,sans-serif;text-align:left}
+.j-volp[hidden]{display:none}
+.j-volt{font:400 20px var(--disp)}
+.j-volp small{color:var(--mute);font-weight:600;font-size:12px}
+.j-volr{display:flex;align-items:center;gap:10px;font:800 14px Rubik,sans-serif;color:#fff5f8}
+.j-volr b{flex:none;width:96px;font-weight:800}
+.j-volr input{flex:1 1 auto;min-width:0;width:100%;height:28px;margin:0;accent-color:#ff2d8a;cursor:pointer}
+.j-volr output{flex:none;width:54px;text-align:right;color:#ffd76a}
+.j-set .j-vol .j-volr{flex:1 1 100%}
+.j-set .j-vol>span small{display:block;margin-top:2px;font-weight:600;font-size:12px;color:var(--mute)}
+/* ===== v92: el cierre del final (#fin.j-cierre, finCierre en j_show.js) y la foto que llega a media función (#shpic) ===== */
+.j-fin.j-cierre{place-items:center;background:radial-gradient(700px 420px at 8% 0,rgba(255,45,138,.28),transparent 70%),radial-gradient(700px 420px at 100% 100%,rgba(31,209,193,.18),transparent 70%),#140820}
+.j-cierre .j-fin-in{gap:12px;width:900px;max-width:100%}
+.j-cik{margin:0;font:800 17px Rubik,sans-serif;font:800 clamp(12px,1.3vw,17px) Rubik,sans-serif;letter-spacing:.22em;color:#c8a8d6}
+.j-fin.j-cierre h2{font:400 84px/1 var(--disp);font:400 clamp(40px,6.2vw,84px)/1 var(--disp);color:#fff;color:var(--tc);text-shadow:0 6px 0 rgba(0,0,0,.4),0 0 30px var(--tc)}
+.j-cierre .j-finsc{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 16px;color:#c8a8d6;font:800 24px Rubik,sans-serif;font:800 clamp(16px,2vw,24px) Rubik,sans-serif}
+.j-cierre .j-finsc b{margin-left:6px;font:400 52px var(--disp);font:400 clamp(30px,4vw,52px) var(--disp);color:#fff;vertical-align:-3px}
+.j-cierre .j-finsc .w b{color:var(--c);text-shadow:0 0 18px var(--c)}
+.j-cierre .j-finsc i{font-style:normal;opacity:.6}
+.j-cierre .j-finpic{position:relative;right:auto;top:auto;width:26vw;width:min(26vw,44vh);min-width:170px;margin:4px auto 0;transform:rotate(-2deg)}
+.j-finpich{margin:0;max-width:560px;color:#c8a8d6;font:700 17px Rubik,sans-serif;font:700 clamp(13px,1.5vw,17px) Rubik,sans-serif}
+#shw .sh-pic{position:absolute;right:2.2vw;bottom:13vh;z-index:40;width:15vw;width:min(15vw,27vh);margin:0;padding:.7vw .7vw .8vw;border-radius:6px;background:#fffdf6;color:#2b1840;text-align:center;box-shadow:0 0 0 4px #ffc42e,0 18px 50px rgba(0,0,0,.6);transform:rotate(4deg)}
+#shw .sh-pic img{display:block;width:100%;height:auto;border-radius:3px}
+#shw .sh-pic figcaption{display:grid;margin-top:.4vw}
+#shw .sh-pic b{font:400 1.6vw 'Lilita One',Rubik,sans-serif;font:400 min(1.6vw,2.8vh) 'Lilita One',Rubik,sans-serif}
+#shw .sh-pic small{font:700 .95vw Rubik,sans-serif;font:700 min(.95vw,1.7vh) Rubik,sans-serif;color:#6a5a80}
 /* ===================== PLAN GRANDE (dic 2026): eventos de temporada y cumpleaños ===================== */
 .j-evrow{background:linear-gradient(100deg,rgba(200,16,46,.35),rgba(31,122,69,.35));box-shadow:0 0 0 2px #ffd23f inset}
 .j-evrow[hidden]{display:none}
@@ -2421,8 +2449,9 @@ button.ctk:active .ctk-d{transform:scale(.88)}
     <span class="j-pz" id="pzchip" hidden>🎁 <b id="pzt"></b></span>
     <span class="j-sp"></span>
     <button type="button" class="j-sala" id="salab"><i class="j-dot" id="saladot"></i><span>Sala <b id="salacode">····</b></span><small id="salan">0 jugadores</small></button>
-    <button type="button" class="j-ico" id="musb" aria-pressed="true" aria-label="Música">♪</button>
+    <button type="button" class="j-ico" id="musb" aria-pressed="true" aria-label="Música">♪</button><button type="button" class="j-ico j-volb" id="volb" aria-expanded="false" aria-controls="volp" aria-label="Volumen de esta pantalla">🔊</button>
   </header>
+  <div class="j-volp" id="volp" hidden role="dialog" aria-label="Volumen de esta pantalla"><b class="j-volt">🔊 Volumen de esta pantalla</b><label class="j-volr"><b>🎵 Música</b><input type="range" min="0" max="100" step="5" data-vol="m" aria-label="Volumen de la música"><output data-volo="m">70 %</output></label><label class="j-volr"><b>🔔 Efectos</b><input type="range" min="0" max="100" step="5" data-vol="f" aria-label="Volumen de los efectos"><output data-volo="f">70 %</output></label><small>Se queda guardado en este aparato.</small></div><!--/volp-->
 
   <div class="l2-score">
     <div class="l2-tw"><div class="l2-team a" id="tm0"><span class="l2-turn" id="turn0">¡Contestan!</span><span class="l2-ava j-ava" id="av0"></span><span><span class="l2-tn">Turquesas</span><b class="l2-ts" id="ts0" data-v="0">0</b></span></div><div class="l2-cmds" data-t="0"></div></div>
@@ -2484,6 +2513,7 @@ button.ctk:active .ctk-d{transform:scale(.88)}
     </section>
     <section class="j-tab" id="tab-aj" role="tabpanel" hidden>
       <div class="j-set">
+        <div class="l3-rule j-vol" id="volaj"><span>🔊 Volumen en esta pantalla <small>(se queda guardado aquí; durante el juego también está en el botón 🔊 de arriba)</small></span><label class="j-volr"><b>🎵 Música</b><input type="range" min="0" max="100" step="5" data-vol="m" aria-label="Volumen de la música"><output data-volo="m">70 %</output></label><label class="j-volr"><b>🔔 Efectos</b><input type="range" min="0" max="100" step="5" data-vol="f" aria-label="Volumen de los efectos"><output data-volo="f">70 %</output></label></div>
         <div class="l3-rule" id="vmode"><span>¿Dónde ven el juego?</span><button type="button" data-v="tv" aria-pressed="true">En una pantalla grande</button><button type="button" data-v="cel" aria-pressed="false">Cada quien en su celular</button></div>
         <div class="l3-rule j-cfg" data-k="secs"><span>Segundos para contestar</span><button type="button" data-v="15">15</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button></div>
         <div class="l3-rule j-cfg" data-k="rounds"><span>Rondas por partida</span><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="7">7</button><button type="button" data-v="0">Sin límite</button></div>
@@ -2559,17 +2589,14 @@ button.ctk:active .ctk-d{transform:scale(.88)}
   <form class="j-chf" id="jchf" autocomplete="off"><input id="jchi" maxlength="80" placeholder="Escribe a tu equipo…" aria-label="Mensaje"><button class="l2-b l2-tl">Enviar</button></form>
   <button type="button" class="l2-b l2-gd" id="jchok">¡Ya sabemos! Seguir</button>
 </div>
-<div class="j-fin" id="fin" hidden role="dialog" aria-modal="true" aria-labelledby="finw">
+<div class="j-fin j-cierre" id="fin" hidden role="dialog" aria-modal="true" aria-labelledby="finw">
   <div class="j-fin-in">
-    <div class="j-fincr" id="fincr"></div>
-    <div class="j-finav" id="finav"></div>
+    <p class="j-cik">FIN DE LA PARTIDA</p>
     <h2 id="finw">¡Ganaron!</h2>
     <p class="j-finsc" id="finsc"></p>
     <div class="j-finpz" id="finpz" hidden>🎁 Se llevan: <b id="finpzt"></b></div>
-    <p class="j-finmt" id="finmt">Medallas de la partida</p>
-    <div class="l2-meds j-meds" id="meds"></div>
-    <p class="j-finmt" id="finmo" hidden>✨ Momentos de la partida</p><div class="j-mos" id="mos"></div>
     <figure class="j-finpic" id="finpic" hidden><img id="finpicimg" alt="Foto de los ganadores"><figcaption><b>¡Los campeones!</b><small id="finpicby"></small></figcaption></figure>
+    <p class="j-finpich" id="finpich">📸 ¿Una foto de los campeones? Tómenla con el celular de alguien del equipo ganador y sale aquí.</p>
     <div class="j-fin-btns"><button type="button" class="l2-b l2-gd big" id="finagain">🎉 Otra partida</button><button type="button" class="l2-b" id="fincl">Ver el tablero</button></div>
   </div>
 </div>
@@ -2596,8 +2623,18 @@ const S={mute:false,music:'baja',gm:'j1',anime:true,order:'orden'};const view=()
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const later=(ms,f)=>setTimeout(f,ms);
 let AC=null,SFX=null,MB=null,NZ=null,REV=null;
-function ac(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const L=AC.createDynamicsCompressor();L.threshold.value=-8;L.knee.value=6;L.ratio.value=12;L.attack.value=.003;L.release.value=.2;L.connect(AC.destination);
-  SFX=AC.createGain();SFX.connect(L);MB=AC.createGain();MB.connect(L);
+/* volumen de este aparato (v92): música y efectos por separado. Va DESPUÉS del compresor (si fuera antes, el compresor
+   lo «recuperaba» y casi no se notaba). Cada aparato lo recuerda: la tele en j-vmus/j-vfx (0 a 100, de entrada 70); la
+   vitrina que abre el celular usa las del celular (bt-vmus/bt-vfx). La barra va al cuadrado (70 % ≈ la mitad de fuerte). */
+let VF=null,VM=null;
+const VOLK=/[?&]vitsolo=1/.test(location.search)?'bt-':'j-';
+function volGet(w){let v=70;try{const s=localStorage.getItem(VOLK+(w==='m'?'vmus':'vfx'));if(s!=null&&s!==''&&isFinite(+s))v=+s}catch(e){}return Math.max(0,Math.min(100,Math.round(v)))}
+const volG=w=>{const v=volGet(w)/100;return v*v};
+function volApply(s){if(!AC||!VF)return;try{const t=AC.currentTime;[[VF,'f'],[VM,'m']].forEach(x=>{const n=x[0],g=volG(x[1]);n.gain.cancelScheduledValues(t);if(s){n.gain.setValueAtTime(n.gain.value,t);n.gain.linearRampToValueAtTime(g,t+s)}else n.gain.setValueAtTime(g,t)})}catch(e){}}
+function volSet(w,v){try{localStorage.setItem(VOLK+(w==='m'?'vmus':'vfx'),String(Math.max(0,Math.min(100,Math.round(+v||0)))))}catch(e){}volApply(.08);try{window.dispatchEvent(new Event('volchange'))}catch(e){}}
+function audComp(){const L=AC.createDynamicsCompressor();L.threshold.value=-8;L.knee.value=6;L.ratio.value=12;L.attack.value=.003;L.release.value=.2;return L}
+function ac(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const L=audComp(),LM=audComp();VF=AC.createGain();VM=AC.createGain();L.connect(VF);LM.connect(VM);VF.connect(AC.destination);VM.connect(AC.destination);volApply(0);
+  SFX=AC.createGain();SFX.connect(L);MB=AC.createGain();MB.connect(LM);
   const n=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;NZ=n;
   const len=AC.sampleRate*1.6,ir=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const b=ir.getChannelData(c);for(let i=0;i<len;i++)b[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
   const cv=AC.createConvolver();cv.buffer=ir;REV=AC.createGain();REV.gain.value=.22;REV.connect(cv);cv.connect(L)}
@@ -2640,7 +2677,7 @@ const BUF={};let loading=null;
 function loadSounds(){try{window.fxSndLoad&&fxSndLoad()}catch(e){}if(loading)return loading;if(!ac())return Promise.resolve();
   loading=Promise.all(FILES.map(f=>fetch('sounds/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{BUF[f]=b;if(TRK[f])MUS.sync()}).catch(()=>{})));return loading}
 const LONG={};
-function sf(name,vol,key){if(S.mute||!ac())return null;const b=BUF[name];if(!b)return null;try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=vol==null?.85:vol;s.connect(g);g.connect(SFX);s.start();if(key){stopSf(key,.05);LONG[key]={s,g}}return s}catch(e){return null}}
+function sf(name,vol,key){if(S.mute||!ac())return null;const b=BUF[name];if(!b)return null;try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=vol==null?.85:vol;s.connect(g);g.connect(String(name).indexOf('m:')===0?MB:SFX);s.start();if(key){stopSf(key,.05);LONG[key]={s,g}}return s}catch(e){return null}}
 function stopSf(key,fade){const o=LONG[key];if(!o)return;delete LONG[key];try{const t=AC.currentTime,f=fade||.3;o.g.gain.cancelScheduledValues(t);o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(.0001,t+f);o.s.stop(t+f+.05)}catch(e){}}
 /* compatibilidad con Dinero Rápido */
 const SND={win:()=>{if(!sf('gA',.85))play(SY.jingle)},tick:()=>play(SY.tickH),buzz:()=>play(SY.err),ding:()=>play(SY.ding)};
@@ -2699,7 +2736,7 @@ function yaStamp(){play(SY.ya);const y=$('#yabig');if(RM()||!y.animate)return;y.
 function redFlash(){if(RM())return;try{$('#redflash').animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease-out'})}catch(e){}}
 
 /* ===================== UTILIDADES ===================== */
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=later(4000,()=>t.classList.remove('show'))}
+let tt;function toast(m){const t=$('#toast');coinTx(t,m);t.classList.add('show');clearTimeout(tt);tt=later(4000,()=>t.classList.remove('show'))}
 let armK='',armT=0;function sure(k,msg){const now=Date.now();if(armK===k&&now-armT<4500){armK='';return true}armK=k;armT=now;toast(msg);return false}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function take(list,used,n){
@@ -2808,6 +2845,16 @@ function revealShow(){const g=S.game;if(!g||g.done)return;const key=g.ri+'|'+cur
   later(2200,step)}
 
 /* ===================== ANIMALITOS DE MÉXICO (dibujos SVG, nítidos a cualquier tamaño) ===================== */
+/* ===================== MONEDA DIBUJADA (v92, lo pidió el dueño: «la moneda se ve como una luna en el celular de un amigo») =====================
+   El emoji de la moneda no existe en todos los celulares. En todo el juego la moneda ahora es <i class=coin></i> (sin comillas,
+   para que quepa en cualquier texto del código; el cambio lo hace el script moneda.py). Su dibujo va aquí mismo (provisional,
+   se rediseña al final) y sirve en el celular, la tele, ver.html y las vitrinas. Lo que se pinta como texto (avisos, logros,
+   botones) pasa por coinTx/coinEsc (escapa todo y deja pasar solo la moneda); lo ya escapado con esc() por coinH. */
+const COIN_I='<i class=coin></i>';
+function coinH(s){const C='<i class=coin></i>';return String(s==null?'':s).split('&lt;i class=coin&gt;&lt;/i&gt;').join(C).split('\uD83E\uDE99').join(C)}
+function coinEsc(s){return coinH(String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])))}
+function coinTx(el,s){if(el)el.innerHTML=coinEsc(s)}
+(function(){try{if(document.getElementById('coin-css'))return;const st=document.createElement('style');st.id='coin-css';st.textContent="i.coin{display:inline-block!important;position:static!important;width:1.1em!important;height:1.1em!important;min-width:0!important;margin:0 .04em!important;padding:0!important;font-size:inherit!important;line-height:1!important;vertical-align:-.2em;flex:none;transform:none!important;animation:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16.6' r='14.2' fill='%238a4e00'/%3E%3Ccircle cx='16' cy='15.6' r='14.2' fill='%23ffc42e' stroke='%238a4e00' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='15.6' r='9.4' fill='%23ffd96a' stroke='%23df960f' stroke-width='2'/%3E%3Cpath d='M16 10.2l1.65 3.35 3.7.54-2.68 2.6.63 3.68L16 18.63l-3.3 1.74.63-3.68-2.68-2.6 3.7-.54z' fill='%23e39b12'/%3E%3Cpath d='M6.9 12.4a9.9 9.9 0 0 1 5.4-5.6' fill='none' stroke='%23fff8d6' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E\") center/contain no-repeat!important;font-style:normal}";(document.head||document.documentElement).appendChild(st)}catch(e){}})();
 const OL='#2b1840';
 const SK=`stroke="${OL}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
 const SKt=`stroke="${OL}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
@@ -3745,7 +3792,7 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
     return `🧩 Estampa`+(c?` de la colección «${c.n}» ${c.ic}`:'')+`: ya no se compra, sale de premio en misiones, la racha diaria, la pregunta del día o al terminar una partida`}
   if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
   let c=null;try{c=COLS.find(o=>o.it.includes(x.k+':'+x.id))}catch(e){}
-  return `🛒 De la tiendita (${x.p} 🪙)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
+  return `🛒 De la tiendita (${x.p} fichas)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
 
 /* ===================== CÓMO APARECEN LAS LETRAS DE CADA ESTILO EN EL TABLERO =====================
    Cada estilo tiene su propia entrada (sin estilo se queda el tablero que gira).
@@ -4403,10 +4450,10 @@ const st=document.createElement('style');st.id='auv-css';st.textContent=css;docu
 window.AUV=V;
 }catch(e){try{console.warn('auras',e)}catch(er){}}})();
 
-/* cuánto da cada cosa en fichas 🪙: una partida normal deja como 55–70 (lo usan el celular y la pantalla del juego) */
+/* cuánto da cada cosa en fichas: una partida normal deja como 55–70 (lo usan el celular y la pantalla del juego) */
 const COIN={game:20,win:25,tie:10,day:15,streak:10,hit:3,one:3,steal:6,bz:2,flMax:20,ach:[10,20,40,70,120,200,300],tp:[300,150,75]};
 /* ===================== TIENDA: catálogo, precios y cómo se dibuja cada cosa =====================
-   Todo es de adorno (nada ayuda a ganar). Se compra con fichas 🪙 que se ganan jugando.
+   Todo es de adorno (nada ayuda a ganar). Se compra con fichas que se ganan jugando.
    Tipos: sk piel del animalito · ac accesorio · fo fondo · au aura · ti título · wr letras · hz caballo · bu burbuja de chat · ce entrada en la sala de espera (antes celebración al ganar el botón) */
 const PRICE=[80,180,350,700,1200,2200];
 const SHOP=[
@@ -4776,7 +4823,7 @@ function celebFx(kind,el){if(!el||!document.body)return;const rm=window.matchMed
   else if(kind==='ce_arcoiris'){P('🌈',cx,cy,[{transform:'translate(-50%,-50%) scale(.3)',opacity:0},{transform:'translate(-50%,-60%) scale(2.2)',opacity:1,offset:.4},{transform:'translate(-50%,-80%) scale(2.4)',opacity:0}],1900,'huge');
     for(let i=0;i<30*N;i++){const a=Math.random()*Math.PI*2,v=60+Math.random()*160;P('✦',cx,cy,[{transform:'translate(-50%,-50%) scale(.4)',color:cols[i%6]},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v}px)) scale(1.2)`,opacity:0,color:cols[(i+2)%6]}],1300+Math.random()*500,'star')}}
   else if(kind==='ce_corazones')for(let i=0;i<18*N;i++){const a=Math.random()*Math.PI*2,v=70+Math.random()*150;P(['💖','💗','💕'][i%3],cx,cy,[{transform:'translate(-50%,-50%) scale(.3)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v-40}px)) scale(1.2)`,opacity:0}],1400+Math.random()*500,'big')}
-  else if(kind==='ce_monedas')for(let i=0;i<22*N;i++){const x=cx+(Math.random()-.5)*r.width*1.4;setTimeout(()=>P('🪙',x,r.top-60,[{transform:'translate(-50%,0) rotateY(0deg)'},{transform:`translate(-50%,${r.height+160}px) rotateY(720deg)`,opacity:.1}],1300+Math.random()*500,'big'),Math.random()*600)}
+  else if(kind==='ce_monedas')for(let i=0;i<22*N;i++){const x=cx+(Math.random()-.5)*r.width*1.4;setTimeout(()=>P('<i class=coin></i>',x,r.top-60,[{transform:'translate(-50%,0) rotateY(0deg)'},{transform:`translate(-50%,${r.height+160}px) rotateY(720deg)`,opacity:.1}],1300+Math.random()*500,'big'),Math.random()*600)}
   else if(kind==='ce_pinata'){P('🪅',cx,r.top,[{transform:'translate(-50%,-180px) rotate(-12deg)',opacity:0},{transform:'translate(-50%,-20px) rotate(10deg)',opacity:1,offset:.35},{transform:'translate(-50%,-20px) rotate(-10deg)',opacity:1,offset:.6},{transform:'translate(-50%,-20px) scale(1.5)',opacity:0}],1100,'huge');
     setTimeout(()=>{for(let i=0;i<26*N;i++){const a=Math.random()*Math.PI*2,v=60+Math.random()*170;P(['🍬','🍭','🍫','⭐'][i%4],cx,r.top+10,[{transform:'translate(-50%,-50%) scale(.4)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v+140}px)) rotate(${Math.random()*540}deg)`,opacity:0}],1500+Math.random()*500,'big')}},700)}
   else if(kind==='ce_kaiju'){[0,380,760].forEach((t,k)=>setTimeout(()=>{const x=cx+(k-1)*Math.min(160,r.width*.45);P('👣',x,cy+r.height*.1,[{transform:'translate(-50%,-50%) scale(2.6)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.25},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],900,'huge');
@@ -4788,7 +4835,7 @@ function celebFx(kind,el){if(!el||!document.body)return;const rm=window.matchMed
       P(`<b class="pod" style="height:${Math.round(34+46*h)}px;--pc:${c}"><i>${ic}</i></b>`,x,r.bottom,[{transform:'translate(-50%,0)',opacity:0},{transform:'translate(-50%,-100%)',opacity:1,offset:.25},{transform:'translate(-50%,-100%)',opacity:1,offset:.85},{transform:'translate(-50%,-100%)',opacity:0}],2600)},[200,0,400][j]));
     setTimeout(()=>{for(let i=0;i<30*N;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,v=90+Math.random()*170;P(`<b style="background:${cols[i%6]}"></b>`,cx,r.bottom-60,[{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v+150}px)) rotate(${Math.random()*720}deg)`,opacity:0}],1500+Math.random()*500)}},650)}
   setTimeout(()=>lay.remove(),3400)}
-const CEIC={ce_creador:'🕰️',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'🪙',ce_pinata:'🪅',ce_kaiju:'🌋',ce_podio:'🏆'};
+const CEIC={ce_creador:'🕰️',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'<i class=coin></i>',ce_pinata:'🪅',ce_kaiju:'🌋',ce_podio:'🏆'};
 /* ===================== ENTRADAS (v75) =====================
    Lo que antes eran las celebraciones del botón (mismos id «ce_…»: nadie pierde nada) ahora son entradas: salen en la sala
    de espera de la tele cuando llegas (nunca durante el juego; la fila y cuándo hay entrada están en fuente/juego/j_ent.js).
@@ -4841,7 +4888,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
       for(let b=0;b<3;b++){const cx=R(110,w-40),cy=R(14,h-14),col=RC[b];tset(()=>{for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r=R(22,34)*k,e=mk(c.fx,'',`width:5px;height:5px;border-radius:50%;background:${col};box-shadow:0 0 6px ${col}`);
         an(e,[{transform:`translate(${cx}px,${cy}px) scale(1)`,opacity:1},{transform:`translate(${cx+Math.cos(a)*r}px,${cy+Math.sin(a)*r+8}px) scale(.4)`,opacity:0}],{duration:ms*.55,easing:'cubic-bezier(.1,.8,.3,1)'})}},b*ms*.17)}},
     monedas(el,c,ms){flash(el,'#ffb627',ms);bounce(el,ms);const{w,h}=c;
-      for(let i=0;i<16;i++){const e=mk(c.fx,'🪙',`font-size:${sc(c,R(14,20))}px`),x=R(60,w-16);an(e,[{transform:`translate(${x}px,-24px) rotateY(0deg)`},{transform:`translate(${x}px,${h}px) rotateY(720deg)`}],{duration:ms*R(.55,.8),delay:R(0,ms*.3),easing:'ease-in'})}},
+      for(let i=0;i<16;i++){const e=mk(c.fx,'<i class=coin></i>',`font-size:${sc(c,R(14,20))}px`),x=R(60,w-16);an(e,[{transform:`translate(${x}px,-24px) rotateY(0deg)`},{transform:`translate(${x}px,${h}px) rotateY(720deg)`}],{duration:ms*R(.55,.8),delay:R(0,ms*.3),easing:'ease-in'})}},
     rayo(el,c,ms){const{w,h,ax}=c;
       const b=mk(c.fx,`<svg width="60" height="${h}" viewBox="0 0 60 80" preserveAspectRatio="none"><path d="M34 0 L14 38 L30 38 L20 80 L48 30 L32 30 L44 0Z" fill="#fff6a0" stroke="#ffd23f" stroke-width="2"/></svg>`,'filter:drop-shadow(0 0 8px #ffe066)');
       an(b,[{transform:`translate(${ax-30}px,${-h}px)`,opacity:1},{transform:`translate(${ax-30}px,0px)`,opacity:1,offset:.18},{transform:`translate(${ax-30}px,0px)`,opacity:1,offset:.3},{transform:`translate(${ax-30}px,0px)`,opacity:0}],{duration:ms*.7,easing:'linear'});
@@ -4967,7 +5014,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     const S=ATM.stop(x,y,{box:r,rad:c.fx.style.borderRadius||'14px',ms:T0,thin:1,pause:false,z:97});
     elAn(el,[{opacity:1},{opacity:1,offset:.17},{opacity:0,offset:.18},{opacity:0,offset:.63},{opacity:1,offset:.64},{opacity:1}],{duration:ms,easing:'linear'});
     tset(()=>S.back(BK,()=>{try{ATM.pop(S.F,el,{rk:1.02})}catch(e){}}),T0+HOLD);tset(()=>S.kill(),ms+40)};
-  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'🪙',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',papu:'🟢',capri:'🔴'};
+  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'<i class=coin></i>',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',papu:'🟢',capri:'🔴'};
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
     if(t===4&&!o.prev)return atm(el,o,lite);
@@ -5023,7 +5070,7 @@ const EVM={};EVS.forEach(e=>EVM[e.id]=e);
    31 de dic. (b). Del 27 al 31 (shop) las piezas 1 a buy que falten se compran ahí mismo a price fichas. Lo lleva diario.js. */
 const SETCH={};   /* dic 2026: «Papupistan» ya no va por misiones (es regalo, ver SETG en tienda.js); la cadena se queda para otros sets */
 /* de qué misión de cadena sale una pieza ('ti:ti_papu' → texto) o '' */
-function setTxt(key){for(const id in SETCH){const S=SETCH[id],i=S.msn.findIndex(z=>z.it===key);if(i>=0)return `${S.e} Misión ${i+1} de ${S.msn.length} de «${S.n}» (diciembre): ${S.msn[i].t}`+(i<S.buy?` · del 27 al 31 de dic. también se compra (${S.price} 🪙)`:'')}
+function setTxt(key){for(const id in SETCH){const S=SETCH[id],i=S.msn.findIndex(z=>z.it===key);if(i>=0)return `${S.e} Misión ${i+1} de ${S.msn.length} de «${S.n}» (diciembre): ${S.msn[i].t}`+(i<S.buy?` · del 27 al 31 de dic. también se compra (${S.price} fichas)`:'')}
   const g=typeof setGOf==='function'?setGOf(key):'';return g?`🎁 Regalo especial · set «${SETG[g].n}» (solo lo regala el creador)`:''}
 const evLS=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 (function(){try{const m=/[?&]ev=([a-z0-9]+)/.exec(location.search);if(m)localStorage.setItem('ev-test',m[1])}catch(e){}})();
@@ -6750,7 +6797,7 @@ window.__j.e2={presData:()=>presData(),finData:()=>finData(),champTeam:()=>champ
      confeti ni partículas, solo aparecen y se van.
    - Todo se dibuja en un escenario de 1280×720 que se escala a la pantalla (#shw, encima de todo menos el botón Saltar).
    - localStorage j-e2 = 0 las apaga (lo usan las pruebas que no son de esto; ver pinprueba.py). */
-var SHW={run:0,fin:null};
+var SHW={run:0,fin:null,fp:null};
 const shOn=()=>LSx.get('j-e2',1)!==0;
 const shLite=()=>document.documentElement.classList.contains('lite')||RM();
 const SHSTOP={};
@@ -6763,7 +6810,7 @@ const shAv=(id,a,sz,ms)=>`<i class="sh-av${auraCls(a)}${ms?msCls({a,ms}):''}"${s
 function shFit(){const o=$('#shw');if(!o||o.hidden)return;const k=Math.min(innerWidth/1280,innerHeight/720);o.firstChild.style.transform=`translate(${Math.round((innerWidth-1280*k)/2)}px,${Math.round((innerHeight-720*k)/2)}px) scale(${k})`}
 function shStage(){let o=$('#shw');if(!o){o=document.createElement('div');o.id='shw';o.innerHTML='<div class="sh-st"></div>';document.body.appendChild(o);window.addEventListener('resize',shFit)}
   o.hidden=false;o.classList.toggle('sh-lt',shLite());o.firstChild.innerHTML='';shFit();return o.firstChild}
-function shClose(){SHW.run++;const o=$('#shw');if(o){o.hidden=true;o.firstChild.innerHTML=''}}
+function shClose(){SHW.run++;const o=$('#shw');if(o){o.hidden=true;o.firstChild.innerHTML='';const p=$('#shpic');if(p)p.remove()}}
 function shShake(){if(shLite())return;const s=$('#shw .sh-st');if(s)shAn(s,[{marginLeft:'0px',marginTop:'0px'},{marginLeft:'-9px',marginTop:'6px'},{marginLeft:'8px',marginTop:'-5px'},{marginLeft:'-5px',marginTop:'4px'},{marginLeft:'0px',marginTop:'0px'}],{duration:450,fill:'none'})}
 function shConf(st,n,ms){if(shLite())return;for(let i=0;i<n;i++){const e=shMk(st,'',`width:${shR(7,12)}px;height:${shR(10,16)}px;background:${SHRC[i%6]};border-radius:2px;z-index:20`),x=shR(0,1280);
   shAn(e,[{transform:`translate(${x}px,-30px) rotate(0deg)`},{transform:`translate(${x+shR(-120,120)}px,760px) rotate(${shR(300,900)}deg)`}],{duration:shR(ms*.6,ms),delay:shR(0,ms*.6),easing:'cubic-bezier(.3,.2,.6,1)'})}}
@@ -6814,10 +6861,35 @@ async function presPlay(st,d,run){const lt=shLite(),t0=performance.now(),at=ms=>
 
 /* ===== FINAL: MVP Y SVP, Y LOS MOMENTOS DESTACADOS ===== */
 {const f3=finStart;finStart=function(){const r=f3.apply(this,arguments);try{SHW.fin=R&&R.fin&&shOn()?{f:R.fin,d:finData()}:null}catch(e){SHW.fin=null}return r}}
-{const fs0=finShow;finShow=function(f){const x=SHW.fin;if(x&&x.f===f){SHW.fin=null;if(x.d.pod.length||x.d.hl.length){finPlay(f,x.d,()=>fs0(f));return}}return fs0(f)}}
-function finPlay(f,d,after){let done=false;const end=skip=>{if(done)return;done=true;shClose();longEnd();after();if(skip){try{finSkip(f)}catch(e){}longEnd()}};
-  const st=shStage(),run=++SHW.run;longStart('fin',()=>end(true));
-  (async()=>{if(d.pod.length)await finPod(st,d,run);for(let i=0;i<d.hl.length;i++)await finHl(st,d,i,run)})().then(()=>end(false),e=>{if(e!==SHSTOP)end(false)})}
+/* v92 (lo pidió el dueño: «sigue saliendo el final viejo además del nuevo»): el final nuevo ES el final. El de antes (corona,
+   animalitos, medallas y momentos) ya no sale en la tele: después del MVP, el SVP y los momentos queda el CIERRE (finCierre:
+   quién ganó, el marcador, el premio, la foto de los campeones y los botones de siempre en #fin). Con el final nuevo apagado
+   (j-e2=0) o sin nada que contar, sale directo el cierre. La foto que llega a media función sale en una esquina (finPicStage)
+   y luego en grande en el cierre. (ver.html, la pantalla del juego dentro del celular, sigue con su final de antes: j_fin.js.) */
+const finPlaying=()=>SHW.fp!=null&&SHW.fp===SHW.run&&!!$('#shw')&&!$('#shw').hidden;
+{finShow=function(f){if(finPlaying())return;const x=SHW.fin;if(x&&x.f===f){SHW.fin=null;if(x.d.pod.length||x.d.hl.length){finPlay(f,x.d,()=>finCierre(f,1));return}}return finCierre(f)}}
+/* si se empieza otra partida (o se cierra el final) mientras corre la función, se quita también la función */
+{const fh0=finHide;finHide=function(){if(finPlaying()){SHW.fp=null;shClose()}return fh0.apply(this,arguments)}}
+function finPicSync(){const h=$('#finpich');if(h)h.hidden=!$('#finpic').hidden}
+function finCierre(f,after){const box=$('#fin');if(!box||!f)return;const was=!box.hidden,w=f.w,sc=f.sc||[0,0];box.hidden=false;
+  if(f!==FINPICF){$('#finpic').hidden=true;$('#finpicimg').removeAttribute('src')}finPicSync();
+  box.classList.toggle('tie',w<0);box.style.setProperty('--tc',w>=0?TCOL[w]:'#ff2d8a');
+  $('#finw').textContent=w<0?'¡Empate!':`¡Ganaron ${losN(w)}!`;
+  $('#finsc').innerHTML=[0,1].map(t=>`<span class="${w===t?'w':''}" style="--c:${TCOL[t]}">${esc(NAMES[t])} <b>${sc[t]|0}</b></span>`).join('<i aria-hidden="true">·</i>');
+  const pz=$('#finpz');pz.hidden=!(f.prize&&w>=0);$('#finpzt').textContent=f.prize||'';
+  if(was)return;sfr('pts',.5);
+  if(!shLite()){shAn($('.j-fin-in',box),[{opacity:0,transform:'scale(.92) translateY(26px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.9,.3,1.1)',fill:'none'});if(!after)confetti()}}
+/* la foto de los campeones mientras corre el final nuevo: se queda prendida en una esquina hasta el cierre */
+function finPicStage(img,by){if(!finPlaying())return false;const o=$('#shw');let p=$('#shpic');
+  if(!p){p=document.createElement('figure');p.id='shpic';p.className='sh-pic';p.innerHTML='<img alt="Foto de los campeones"><figcaption><b>📸 ¡Los campeones!</b><small></small></figcaption>';o.appendChild(p)}
+  p.querySelector('img').src=img;p.querySelector('small').textContent='Foto de '+String(by||'los ganadores').slice(0,14);
+  if(!shLite())shAn(p,[{opacity:0,transform:'rotate(-14deg) scale(.4)'},{opacity:1,transform:'rotate(6deg) scale(1.06)',offset:.7},{opacity:1,transform:'rotate(4deg) scale(1)'}],{duration:700,easing:'cubic-bezier(.3,1.4,.5,1)'});
+  return true}
+function finPlay(f,d,after){let done=false;const end=()=>{if(done)return;done=true;SHW.fp=null;shClose();longEnd();after()};
+  const st=shStage(),run=++SHW.run;SHW.fp=run;longStart('fin',()=>end(true));
+  /* si la foto llegó antes de que empezara la función, sale en su esquina */
+  if(FINPICF===f&&$('#finpicimg').getAttribute('src'))setTimeout(()=>{try{finPicStage($('#finpicimg').src,($('#finpicby').textContent||'').replace(/^📸 Foto de /,''))}catch(e){}},700);
+  (async()=>{if(d.pod.length)await finPod(st,d,run);for(let i=0;i<d.hl.length;i++)await finHl(st,d,i,run)})().then(()=>end(false),e=>{if(e!==SHSTOP)end(false);else if(SHW.fp===run)SHW.fp=null})}
 async function finPod(st,d,run){st.innerHTML='';const lt=shLite(),w=d.w,tc=w>=0?TCOL[w]:'#ff2d8a',t0=performance.now(),at=ms=>shW(run,Math.max(0,ms-(performance.now()-t0)));
   const bn=shEl(st,`<div class="sh-ban" style="--tc:${tc}">${w<0?'¡EMPATE!':`¡GANARON ${esc(losN(w)).toUpperCase()}!`}</div>`);
   shAn(bn,lt?[{opacity:0},{opacity:1}]:[{transform:'translateY(-80px) scale(1.4)',opacity:0},{transform:'translateY(4px) scale(.98)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.2,1.3,.4,1)'});
@@ -6854,7 +6926,7 @@ async function finHl(st,d,i,run){st.innerHTML='';const o=d.hl[i],lt=shLite(),n=d
     if(o.ans){const tl=shEl(A,shTile(o.ans.i+1,o.ans.txt,o.ans.pts,'left:40px;top:30px;opacity:0'));shAn(tl,[{transform:'rotateX(90deg)',opacity:0},{transform:'none',opacity:1}],{duration:400,delay:200})}
     const lb=shEl(A,`<div class="sh-big" style="left:0;width:550px;text-align:center;top:122px;font-size:64px;opacity:0">+${o.pts}</div>`),sub=shEl(A,`<div class="sh-lab" style="left:0;width:550px;text-align:center;top:206px;opacity:0">${o.m>1?`Todo el tablero, ×${o.m}`:'Todo lo que llevaba el tablero'}</div>`);
     await w(800);shAn(lb,[{transform:'scale(.4)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,1.4,.4,1)'});shAn(sub,[{opacity:0},{opacity:1}],{duration:300,delay:200});
-    if(!lt)for(let k=0;k<18;k++){const e=shMk(A,'🪙','font-size:30px');shAn(e,[{transform:'translate(250px,140px) scale(.6)',opacity:1},{transform:`translate(${t?shR(330,380):shR(150,200)}px,${shR(180,230)}px) scale(1.1)`,opacity:1,offset:.5},{transform:`translate(${t?450:70}px,300px) scale(.6)`,opacity:.2}],{duration:900,delay:200+k*45,easing:'ease-in-out'})}
+    if(!lt)for(let k=0;k<18;k++){const e=shMk(A,'<i class=coin></i>','font-size:30px');shAn(e,[{transform:'translate(250px,140px) scale(.6)',opacity:1},{transform:`translate(${t?shR(330,380):shR(150,200)}px,${shR(180,230)}px) scale(1.1)`,opacity:1,offset:.5},{transform:`translate(${t?450:70}px,300px) scale(.6)`,opacity:.2}],{duration:900,delay:200+k*45,easing:'ease-in-out'})}
     const nb=bx[t].querySelector('b');for(let k=0;k<=20;k++){nb.textContent=Math.round(sc[t]+(to-sc[t])*k/20);await w(lt?20:55)}nb.textContent=to;shSnd('pts',.7);
     shAn(bx[t],[{transform:'scale(1)'},{transform:'scale(1.15)',offset:.4},{transform:'scale(1)'}],{duration:450,fill:'none'});
     if(o.flip)shEl(A,'<div class="sh-lab" style="left:0;width:550px;text-align:center;top:392px">¡Le dio la vuelta al marcador! 🔄</div>');
@@ -8227,9 +8299,11 @@ const RXCB={};
 
 /* foto de los ganadores: llega solo por conexión directa y se queda en la memoria (no se guarda) */
 NH.on.wphoto=(pl,m)=>{const img=String(m.img||'');if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img)||img.length>450000)return 'mal';if(!R||R.phase!=='end'||!R.fin)return 'fin';
-  if($('#fin').hidden)finShow(R.fin);FINPICF=R.fin;const box=$('#finpic');$('#finpicimg').src=img;$('#finpicby').textContent=`📸 Foto de ${pl.name}`;box.hidden=false;
-  if(!RM())box.animate([{opacity:0,transform:'rotate(-14deg) scale(.4)'},{opacity:1,transform:'rotate(4deg) scale(1.06)',offset:.7},{opacity:1,transform:'rotate(3deg) scale(1)'}],{duration:700,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'});
-  sparks(box,30,true);sfr('pts',.7);wphOut(pl,img).catch(()=>{});return 'ok'};
+  /* v92: si está corriendo el final nuevo, sale en su esquina (finPicStage); si no, en el cierre. En los dos se queda para el cierre. */
+  FINPICF=R.fin;const box=$('#finpic');$('#finpicimg').src=img;$('#finpicby').textContent=`📸 Foto de ${pl.name}`;box.hidden=false;try{finPicSync()}catch(e){}
+  let inSh=false;try{inSh=finPicStage(img,pl.name);if(!inSh&&$('#fin').hidden){finShow(R.fin);inSh=finPicStage(img,pl.name)}}catch(e){if($('#fin').hidden)finShow(R.fin)}
+  if(!inSh){if(!RM())box.animate([{opacity:0,transform:'rotate(-14deg) scale(.4)'},{opacity:1,transform:'rotate(-4deg) scale(1.06)',offset:.7},{opacity:1,transform:'rotate(-2deg) scale(1)'}],{duration:700,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'});sparks(box,30,true)}
+  sfr('pts',.7);wphOut(pl,img).catch(()=>{});return 'ok'};
 
 /* foto por el servidor cuando no hay conexión directa: llega en pedazos y cifrada con la clave del QR (el servidor no la puede ver) */
 const WPH={};
@@ -8698,14 +8772,14 @@ function meAv(p){const b=avFix(LSx.get('bt-myav',null));if(!(typeof b==='string'
 let MEGAIN=0,MET=0;
 function meCoin(p,n){n=Math.round(n);if(!(n>0))return;p.coin=(p.coin||0)+n;MEGAIN+=n}
 function meCheck(p){const nu=[];LOGROS.forEach(l=>{if(p.ach[l.id])return;const v=lgVal(p,l);if(v>=l.goal){p.ach[l.id]=Date.now();p.achr[l.id]=lgR(l.id);nu.push(l)}});
-  nu.forEach(l=>{const r=lgR(l.id);meCoin(p,COIN.ach[r]);later(400,()=>toast(`${['🏅','🎖️','💎','🔮','👑','🌈','🗝️'][r]||'🏅'} ¡Logro${r===6?' secreto':''}! «${l.n}» · +${COIN.ach[r]} 🪙`))})}
+  nu.forEach(l=>{const r=lgR(l.id);meCoin(p,COIN.ach[r]);later(400,()=>toast(`${['🏅','🎖️','💎','🔮','👑','🌈','🗝️'][r]||'🏅'} ¡Logro${r===6?' secreto':''}! «${l.n}» · +${COIN.ach[r]} <i class=coin></i>`))})}
 /* si un logro bajó de rareza: compensación (una sola vez) y se queda con lo que le dio */
-function meRar(){try{if(!meProf())return;const p=meLoad(),r=rarComp(p);if(r.coin>0){meCoin(p,r.coin);r.L.forEach((x,i)=>later(2500+i*2600,()=>toast(`🎁 «${x.l.n}» ahora es ${RAR[x.to].n}: te quedas con lo que te dio y +${x.n} 🪙`)))}meDone(p)}catch(e){}}
+function meRar(){try{if(!meProf())return;const p=meLoad(),r=rarComp(p);if(r.coin>0){meCoin(p,r.coin);r.L.forEach((x,i)=>later(2500+i*2600,()=>toast(`🎁 «${x.l.n}» ahora es ${RAR[x.to].n}: te quedas con lo que te dio y +${x.n} <i class=coin></i>`)))}meDone(p)}catch(e){}}
 /* el conteo de cuántos tienen cada logro (lo junta el servidor propio con lo que mandan los celulares) */
 /* (se arma al usarse: LOCAL y CFURL vienen de archivos que se cargan después de este) */
 const rarApi=()=>LOCAL?(CFLOCAL?'http://127.0.0.1:8787':''):(CFURL?CFURL.replace(/^wss:/,'https:').replace(/\/mq$/,''):'');
 async function meRarSync(){const u=rarApi();if(!u)return;try{const d=await (await fetch(u+'/cuenta/censo')).json();if(d&&d.c&&rarSet(d))meRar()}catch(e){}}
-function meDone(p){meSave(p);clearTimeout(MET);MET=later(1200,()=>{if(MEGAIN>0){toast(`🪙 +${MEGAIN} fichas para ${ME&&ME.name||'ti'}`);MEGAIN=0}})}
+function meDone(p){meSave(p);clearTimeout(MET);MET=later(1200,()=>{if(MEGAIN>0){toast(`<i class=coin></i> +${MEGAIN} fichas para ${ME&&ME.name||'ti'}`);MEGAIN=0}})}
 const MEPEN=new Set();
 window.__mePe=(e,v,x)=>{if(!meProf())return;if(x&&x.n!=null){if(MEPEN.has(x.n))return;MEPEN.add(x.n)}const p=meLoad(),c=p.c,add=(k,n)=>{c[k]=(c[k]||0)+(n==null?1:n)};
   switch(e){
@@ -8730,7 +8804,7 @@ function meRes(m){if(MERS.has(m.r)||!meProf())return;const p=meLoad();
 /* nombre de tu perfil ya escrito */
 /* temporada: también cuentas tú (con el id de tu celular) y se te paga el premio aquí */
 {try{const u=LSx.get('bt-uid',null);if(typeof u==='string'&&meProf()){const p=meLoad();let got=0;TEMP.past.slice(0,3).forEach(s=>{const i=s.top.findIndex(x=>x.u===u);if(i>=0&&!p.tp[s.m]){p.tp[s.m]=i+1;tpSetGive(p,i+1,s.m);meCoin(p,COIN.tp[i]);got=1;
-      later(1500,()=>toast(`${['🥇','🥈','🥉'][i]} Quedaste ${i+1}° en la temporada de ${mesN(s.m)}${i===0?': título «Campeón de temporada»':''} · +${COIN.tp[i]} 🪙`))}});if(got){meCheck(p);meDone(p)}}}catch(e){}}
+      later(1500,()=>toast(`${['🥇','🥈','🥉'][i]} Quedaste ${i+1}° en la temporada de ${mesN(s.m)}${i===0?': título «Campeón de temporada»':''} · +${COIN.tp[i]} <i class=coin></i>`))}});if(got){meCheck(p);meDone(p)}}}catch(e){}}
 meSync();
 window.__j.meLoad=meLoad;window.__j.lgR=id=>lgR(id);window.__j.radj=()=>RADJ;
 later(1200,meRar);later(5000,meRarSync);
@@ -8819,7 +8893,7 @@ function evBday(){const L=nhPlayers().filter(p=>p.x&&p.x.bd);$$('#lteams li[data
   if($('#lobby').hidden||R&&R.phase!=='end')return;const d=new Date().toDateString(),sung=LSx.get('j-bdsung',{});
   const p=L.find(x=>sung[x.uid]!==d&&!EVBD[x.uid]);if(!p)return;EVBD[p.uid]=1;sung[p.uid]=d;LSx.set('j-bdsung',sung);
   toast(`🎂 ¡Hoy cumple ${p.name}! ¡Las mañanitas!`);try{MUS.duck(40000)}catch(e){}
-  try{const a=new Audio('sounds/musica/mananitas.mp3');a.volume=.8;a.play().catch(()=>{})}catch(e){}
+  try{const a=new Audio('sounds/musica/mananitas.mp3');a.volume=Math.min(1,.8*volG('m'));a.play().catch(()=>{})}catch(e){}
   if(!fxLite()){try{const li=$(`#lteams li[data-uid="${p.uid}"]`);if(li)spk(li,30,['#ffd23f','#ff2d8a','#1fd1c1','#fff'])}catch(e){}}}
 {const h0=NH.on.hello;NH.on.hello=p=>{if(h0)h0(p);try{evXSeen(p)}catch(e){}}}
 {const p0=NH.on.players;NH.on.players=isNew=>{p0(isNew);try{NH.P.forEach(evXSeen);evBday()}catch(e){}}}
@@ -8853,6 +8927,23 @@ if(MU2.on){
   {const f0=finStart;finStart=function(){const r=f0.apply(this,arguments);try{if(!S.mute){MUS.duck(6500);sf('m:ganaron',.8)}}catch(e){}return r}}
 }
 window.__j.mu2={MU2,MUS,bufs:()=>Object.keys(BUF).filter(k=>k.startsWith("m:"))};
+
+/* ===================== VOLUMEN DE ESTA PANTALLA (v92, lo pidió el dueño: «en mi compu todo se escucha muy fuerte») =====================
+   Dos barras (🎵 música y 🔔 efectos) en Ajustes de la sala y en el botón 🔊 de arriba (para cambiarlo a media partida).
+   Se guardan en este aparato (volGet/volSet en new.js, después del compresor) y la música sube o baja en vivo. */
+function volUI(){$$('input[data-vol]').forEach(i=>{const v=volGet(i.dataset.vol);if(+i.value!==v)i.value=v});
+  $$('output[data-volo]').forEach(o=>{o.textContent=volGet(o.dataset.volo)+' %'});
+  const b=$('#volb');if(b)b.textContent=volGet('m')+volGet('f')>0?'🔊':'🔇'}
+document.addEventListener('input',e=>{const i=e.target;if(!i||!i.dataset||i.dataset.vol==null)return;ac();volSet(i.dataset.vol,+i.value)});
+/* al soltar la barra de efectos, un sonidito para oír cómo quedó */
+document.addEventListener('change',e=>{const i=e.target;if(!i||!i.dataset||i.dataset.vol!=='f')return;loadSounds();sf('ok1',.8)});
+addEventListener('volchange',volUI);
+{const b=$('#volb'),p=$('#volp');if(b&&p){const close=()=>{if(p.hidden)return;p.hidden=true;b.setAttribute('aria-expanded','false')};
+  b.addEventListener('click',e=>{e.stopPropagation();ac();if(!p.hidden){close();return}p.hidden=false;b.setAttribute('aria-expanded','true');volUI();try{const r=b.getBoundingClientRect();p.style.top=Math.round(r.bottom+8)+'px';p.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px'}catch(er){}const i=p.querySelector('input');if(i)try{i.focus()}catch(er){}});
+  document.addEventListener('click',e=>{if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();try{b.focus()}catch(er){}}})}}
+volUI();
+window.__j.vol={get:volGet,set:volSet,g:volG,ui:volUI,gains:()=>({f:VF?VF.gain.value:null,m:VM?VM.gain.value:null,ac:!!AC})};
 
 /* ===================== EN GRUPO (plan grande, dic 2026; demo SIN publicar) =====================
    Con el historial del grupo (GV.HS; desde ahora cada partida guarda los uid de cada equipo en «pu»):
@@ -8965,7 +9056,7 @@ window.__j.voz={VZ,VZF,say:(k,o)=>VZ.say(k,o)};
    Lo empieza el anfitrión (panel 🎛 del celular con su llave, o el botón de la sala): 3, 4 o 5 partidas. Puntos de cada
    jugador: ganar 3 · empate 1 · MVP +2 · SVP +1 (desempata: ganadas y luego atinadas). Tabla en vivo en la sala y chip en
    el marcador. Al terminar la última: ceremonia con podio y a cada celular le llega su lugar (1.º: título «Campeón del
-   torneo» y 500 🪙; 2.º 250; 3.º 120; todos lo guardan en su historial). Se guarda en j-tor (sobrevive a recargas). */
+   torneo» y 500 fichas; 2.º 250; 3.º 120; todos lo guardan en su historial). Se guarda en j-tor (sobrevive a recargas). */
 const TOR=(t=>t&&typeof t==='object'&&t.on?t:{on:0})(LSx.get('j-tor',null));
 const torSave=()=>LSx.set('j-tor',TOR);
 const torU=p=>p.local?p.puid:p.uid;
@@ -9183,7 +9274,7 @@ window.__j.c2={C2,c2S,c2Why,c2Use,c2Pick,c2Deal,LOG:C2LOG,XH,ts:{strike:()=>stri
 /* ===================== MODO PÚBLICO (plan grande, dic 2026; demo SIN publicar) =====================
    Opción en Ajustes («👀 Modo público», apagada de entrada). Los que entran a «Solo ver»:
    - En cada ronda, al salir la pregunta, votan en su celular qué equipo se la lleva (hasta que se destapa la primera
-     respuesta o cae la primera ✕). Si le atinan: +10 🪙. En la tele se ve cuántos votaron por cada equipo.
+     respuesta o cae la primera ✕). Si le atinan: +10 fichas. En la tele se ve cuántos votaron por cada equipo.
    - Apuestan antes de la partida como todos (grupo.js; el público puede apostar por cualquiera).
    - Ayudan con los 2 comodines del público (j_cmd2.js): 👉 Señalar (el equipo escoge a uno y les sopla una respuesta) y
      🙋 Comodín del público (todos escriben y al equipo le sale lo más repetido). El reloj se pausa hasta 12 s.
@@ -9300,7 +9391,7 @@ function clasEnd(){const[a,b]=G.sc,w=a===b?-1:a>b?0:1,L=nhPlayers().filter(p=>(p
 function clasSend(L){const RS=G.st.clasR;if(!RS)return;L.forEach(p=>{const x=RS.p[p.uid];if(!x)return;if(p.local)clasMeGot(RS.id+'-me',x);else nhTo(p,{t:'x',k:'clas',id:RS.id+'-'+p.uid,cp:x.cp,sp:x.sp,w:x.w,why:x.why},1)})}
 /* el rango de quien juega desde esta pantalla: se guarda en su perfil y se le avisa aquí */
 function clasMeRoll(p){const mk=mesKey();p.rk=rkNorm(p.rk,mk);if(p.rk.s===mk)return false;const o=rkRoll(p.rk,mk);
-  if(o){meCoin(p,o.c);later(2200,()=>toast(`${RKT[o.b.t].e} Clasificatoria de ${mesN(o.s)}: te quedas con la insignia de ${rkName(o.b)}${o.c?` · +${o.c} 🪙`:''}`))}return true}
+  if(o){meCoin(p,o.c);later(2200,()=>toast(`${RKT[o.b.t].e} Clasificatoria de ${mesN(o.s)}: te quedas con la insignia de ${rkName(o.b)}${o.c?` · +${o.c} <i class=coin></i>`:''}`))}return true}
 function clasMeGot(id,x){if(!meProf())return;const p=meLoad();clasMeRoll(p);const r=p.rk;if(r.ids.includes(id)){meDone(p);return}r.ids.push(id);
   const o=rkGame(r,x.cp),a=o.a,nm=ME&&ME.name||'tú',dd=`${o.d>=0?'+':'−'}${Math.abs(o.d)} RP`;meDone(p);
   const t=o.done?`🎯 ${nm}: ¡ya tienes rango! ${RKT[a.t].e} ${rkName(a)} (${dd})`:o.plc?`🎯 ${nm}: colocación ${o.pl}/${RKPL} (${dd})`
