@@ -330,7 +330,7 @@ function playMsg(topic,m){
   if(m.t==='pe'){onPe(m);return}
   if(m.t==='enc'){encShow(m);return}
   if(ENCID!=null&&/^(arm|ask|wspin|view|fl|ev|chat|cancel|res|fin)$/.test(m.t)){const d=$('#encb');if(d)d.hidden=true;ENCID=null}
-  if(m.t==='arb'){arbShow(m);return}
+  if(m.t==='arb'){if(m.adm)arbShow(m);return}
   if(m.t==='arbx'){if(ARBID===m.id){ARBID='';$('#arbm')&&($('#arbm').hidden=true)}return}
   if(m.t==='phk'){phxGot(m.pk);return}
   if(m.t==='wphoto'){phGot(m.img,m.by);return}
@@ -1308,9 +1308,9 @@ $('#psin').addEventListener('click',()=>{psBox(`<form id="psf" autocomplete="off
     if(PSY&&PSY.m===c){$('#pserr').textContent='Ya están juntos.';return}psLink(c);sf('rec',.7);psBox('<p>✔ ¡Listo! En unos segundos se junta con lo del otro aparato.</p>')})});
 /* ===================== árbitro: ¿cuenta o no cuenta? ===================== */
 let ARBID='';function arbShow(m){if(typeof m.id!=='string')return;let d=$('#arbm');if(!d){d=document.createElement('div');d.id='arbm';d.className='arbm';d.setAttribute('role','dialog');document.body.appendChild(d);
-    d.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!ARBID)return;psend({t:'arbv',id:ARBID,v:b.dataset.v==='1'?1:0},1);ARBID='';d.hidden=true;vib(20);toast('¡Listo, ya votaste!')})}
-  ARBID=m.id;d.innerHTML=`<div class="arbm-in"><b>🧑‍⚖️ ¿Cuenta?</b><p>«${esc(String(m.txt||''))}» como <em>«${esc(String(m.ans||''))}»</em></p><small>${m.adm?'Eres el admin: tú decides.':'Vota. El admin tiene la última palabra.'}</small><div><button type="button" class="big" data-v="1">✅ Sí cuenta</button><button type="button" class="ghost" data-v="0">❌ No cuenta</button></div></div>`;
-  d.hidden=false;sf('peg',.5);vib([40,30,40]);later(12500,()=>{if(ARBID===m.id){ARBID='';d.hidden=true}})}
+    d.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!ARBID)return;psend({t:'arbv',id:ARBID,v:b.dataset.v==='1'?1:0},1);ARBID='';d.hidden=true;vib(20);toast(b.dataset.v==='1'?'✅ Dijiste que sí cuenta':'❌ Dijiste que no cuenta')})}
+  ARBID=m.id;d.innerHTML=`<div class="arbm-in"><b>🧑‍⚖️ ¿Cuenta?</b><p>«${esc(String(m.txt||''))}» como <em>«${esc(String(m.ans||''))}»</em></p><small>Eres el admin: tú decides. El juego espera a que digas.</small><div><button type="button" class="big" data-v="1">✅ Sí cuenta</button><button type="button" class="ghost" data-v="0">❌ No cuenta</button></div></div>`;
+  d.hidden=false;sf('peg',.5);vib([40,30,40])}
 /* ===================== CUENTA: nombre único, PIN y entrar desde otro aparato (servidor propio) ===================== */
 /* en las pruebas (127.0.0.1) solo se usa el servidor de prueba, nunca el de verdad (si no, apartaban nombres como «Ana» de a de veras) */
 const CFAPI=LOCAL?(CFLOCAL?'http://127.0.0.1:8787':''):CFURL?CFURL.replace(/^wss:/,'https:').replace(/\/mq$/,''):'';

@@ -683,6 +683,12 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     del vestidor (`pdPlay` en `vest2.js`) y vitrina `VIT.SETS.lava` (`?vit=lava`) con lo nuevo → `fuente/rediseno/vitrina/lava.mp4`.
     Sonidos: solo los `FXSND['lava:…']` de siempre (el MVP ya no usa `lava:aliento`). Ligero/tele vieja: las versiones simples de antes.
     Pruebas: `tpow` (sonidos del MVP), `tregalo` (nombre del MVP), más las de siempre.
+    ✅ **También en la v93: «¿Cuenta?» solo lo decide el admin** (dic 2026, lo pidió el dueño: votaron dos jugadores y se
+    decidió solo sin que él votara). Cuando lo que escribieron «casi» es una respuesta (`arbStart` en `j_ask.js`), la pregunta solo
+    le llega al celular con la llave de anfitrión (`arbTo`; si ese celular se reconecta o se vuelve admin a media pregunta, se le
+    vuelve a mandar desde `NH.on.adm` en `j_adm.js`) y a la pantalla (botones de `#arbm`). Los jugadores ya no votan (`NH.on.arbv`
+    ignora a quien no es admin, aunque el admin sí puede juzgar su propia respuesta), ya no hay tiempo límite y nada se decide
+    solo: el reloj se queda en pausa hasta que el admin diga, o hasta que la pantalla destape una ficha o marque ✕. Prueba: `tarb`.
     (Lo de abajo es el robo de antes, ya reemplazado por «Fundición».)
     ✅ **Robo grande mejorado, ya en el juego** (`FXP.lava.st`, dic 2026): primero se calientan las orillas de la ficha (sombra de adentro)
     y salen sus grietas; luego toda al rojo y se escurre; sus gotas caen pesadas a **un charco de lava por columna** (debajo de la ficha de

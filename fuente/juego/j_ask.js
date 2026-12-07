@@ -72,24 +72,23 @@ NH.on.hello=p=>{if(ASK&&ASK.open&&R&&ASK.uids.includes(p.uid)){nhTo(p,{t:'ask',a
 window.__ja=()=>({ask:ASK&&{id:ASK.id,uids:ASK.uids,open:ASK.open,steal:ASK.steal},ai:R&&R.ai,order:R&&R.order,ck:CK.run,grace:R&&R.grace,phase:R&&R.phase,x:R&&R.x});
 
 /* ===================== ÁRBITRO: cuando lo que escribieron "casi" es una respuesta =====================
-   Votan todos menos quien contestó; si el admin vota (desde su celular o aquí en la pantalla), eso decide. */
-function arbStart(A,i){A.arb=1;const id=Date.now().toString(36),ans=R.q.a[i][0];R.arb={id,A,i,v:new Map(),T:0};ckPause();
+   Solo decide el admin (dic 2026, lo pidió el dueño): desde su celular (con la llave de anfitrión) o aquí en la pantalla.
+   Los jugadores ya no votan y nada se decide solo: el reloj se queda en pausa hasta que el admin diga. */
+function arbTo(p){const a=R&&R.arb;if(!a||!p||p.local||!p.adm)return;nhTo(p,{t:'arb',id:a.id,txt:a.A.text,ans:R.q.a[a.i][0],adm:true},1)}
+function arbStart(A,i){A.arb=1;const id=Date.now().toString(36),ans=R.q.a[i][0];R.arb={id,A,i};ckPause();
   sayState('grace','🧑‍⚖️ ¿CUENTA?');sfr('peg',.5);
   let d=$('#arbm');if(!d){d=document.createElement('div');d.id='arbm';d.className='j-arbm';d.setAttribute('role','dialog');document.body.appendChild(d)}
-  d.innerHTML=`<b>🧑‍⚖️ ¿Cuenta?</b><p>«${esc(A.text)}» como <em>«${esc(ans)}»</em></p><small id="arbmv">Voten en sus celulares · el admin tiene la última palabra</small><div><button type="button" class="l2-b l2-gd" data-arb="1">✅ Sí cuenta</button><button type="button" class="l2-b" data-arb="0">❌ No cuenta</button></div><i class="j-arbt"><i></i></i>`;d.hidden=false;
-  if(!RM())$('.j-arbt i',d).animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:12000,easing:'linear'});
-  NH.P.forEach(p=>{if(p.local||p.uid===A.writer||!(p.team===0||p.team===1||p.adm))return;nhTo(p,{t:'arb',id,txt:A.text,ans,adm:!!p.adm},1)});
-  R.arb.T=T(12000,()=>arbEnd(null))}
-/* la pantalla ya decidió (destapó una ficha o marcó ✕) o empezó otra ronda: se cancela la votación sin juzgar otra vez.
+  d.innerHTML=`<b>🧑‍⚖️ ¿Cuenta?</b><p>«${esc(A.text)}» como <em>«${esc(ans)}»</em></p><small id="arbmv">Decide el admin: en su celular o aquí en la pantalla</small><div><button type="button" class="l2-b l2-gd" data-arb="1">✅ Sí cuenta</button><button type="button" class="l2-b" data-arb="0">❌ No cuenta</button></div>`;d.hidden=false;
+  NH.P.forEach(arbTo)}
+/* la pantalla ya decidió (destapó una ficha o marcó ✕) o empezó otra ronda: se cancela sin juzgar otra vez.
    adv: lo que contestó ya se usó, así que le toca al siguiente (igual que cuando se juzga normal) */
-function arbCancel(adv){const a=R&&R.arb;if(!a)return;clearTimeout(a.T);R.arb=null;const d=$('#arbm');if(d)d.hidden=true;
+function arbCancel(adv){const a=R&&R.arb;if(!a)return;R.arb=null;const d=$('#arbm');if(d)d.hidden=true;
   NH.P.forEach(p=>{if(!p.local)nhTo(p,{t:'arbx',id:a.id},1)});if(adv&&!a.A.steal)R.ai++}
 {const s0=startRound;startRound=function(){try{arbCancel(false)}catch(e){}const d=$('#arbm');if(d)d.hidden=true;return s0.apply(this,arguments)}}
-function arbDraw(){const a=R&&R.arb;if(!a)return;let y=0,n=0;a.v.forEach(v=>v?y++:n++);const e=$('#arbmv');if(e)e.textContent=`✅ ${y} · ❌ ${n} · el admin tiene la última palabra`}
-function arbEnd(dec,by){const a=R&&R.arb;if(!a)return;clearTimeout(a.T);R.arb=null;let y=0,n=0;a.v.forEach(v=>v?y++:n++);const ok=dec!=null?dec:y>n;
+function arbEnd(ok){const a=R&&R.arb;if(!a)return;R.arb=null;ok=!!ok;
   const d=$('#arbm');if(d)d.hidden=true;NH.P.forEach(p=>{if(!p.local)nhTo(p,{t:'arbx',id:a.id},1)});
-  note(ok?`🧑‍⚖️ ${by==='admin'?'El admin dijo':'La votación dijo'} que sí cuenta.`:`🧑‍⚖️ ${by==='admin'?'El admin dijo':dec==null&&!y&&!n?'Nadie votó:':'La votación dijo'} que no cuenta.`);
+  note(ok?'🧑‍⚖️ El admin dijo que sí cuenta.':'🧑‍⚖️ El admin dijo que no cuenta.');
   judge(a.A,ok?{kind:'hit',i:a.i}:{kind:'miss'})}
-NH.on.arbv=(pl,m)=>{const a=R&&R.arb;if(!a||m.id!==a.id||pl.uid===a.A.writer)return;if(pl.adm){arbEnd(!!m.v,'admin');return}a.v.set(pl.uid,!!m.v);arbDraw();
-  let n=0;NH.P.forEach(p=>{if(!p.local&&p.uid!==a.A.writer&&(p.team===0||p.team===1))n++});if(a.v.size>=n)arbEnd(null)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-arb]');if(b&&R&&R.arb)arbEnd(b.dataset.arb==='1','admin')});
+/* solo vale lo que manda el celular del admin (aunque haya sido él quien contestó) */
+NH.on.arbv=(pl,m)=>{const a=R&&R.arb;if(!a||!m||m.id!==a.id||!pl.adm)return;arbEnd(!!m.v)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-arb]');if(b&&R&&R.arb)arbEnd(b.dataset.arb==='1')});

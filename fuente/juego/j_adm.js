@@ -10,7 +10,7 @@ const admPs=()=>[...NH.P.values()].filter(p=>p.adm&&!p.local);
 const admOn=()=>admPs().length>0;
 NH.on.adm=async(pl,m)=>{
   if(m.t==='adm-hi'){const v=await admKeyOk(m.k);if(v===null){toast('No se pudo revisar la llave del anfitrión (sin servidor). Se intenta otra vez cuando se reconecte.');return}if(!v){nhTo(pl,{t:'adm-no'},1);return}
-    const was=pl.adm;pl.adm=true;if(Array.isArray(m.black))blkMerge(m.black);nhTo(pl,{t:'adm-ok'},1);ADM.last='';admTick();if(!was){toast(`📱 ${pl.name} controla la pantalla`);admBody()}return}
+    const was=pl.adm;pl.adm=true;if(Array.isArray(m.black))blkMerge(m.black);nhTo(pl,{t:'adm-ok'},1);ADM.last='';admTick();if(!was){toast(`📱 ${pl.name} controla la pantalla`);admBody()}try{arbTo(pl)}catch(e){}return}
   if(!pl.adm)return;admCmd(m,pl)};
 /* lo que ve el anfitrión en su panel */
 function admState(){const lob=!$('#lobby').hidden,fin=!$('#fin').hidden;
