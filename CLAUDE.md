@@ -563,6 +563,19 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     magma» (sin rayo: los anillos se quedan girando, se cierran, ondas de lava y corona de flamitas) y ★ robo «Letras fundidas» (el rayo
     sale del logo de su equipo, las letras de cada ficha se funden con un filtro que escurre y quedan como letras de lava sobre roca
     oscura; en vez de puntos que vuelan, «El marcador se forja»: el número se funde y se vuelve a juntar con el total nuevo).
+    📨 **Kaiju volcán (Lava), 5.ª ronda** (dic 2026; de la 4.ª dijo: el rayo perfecto, pero las chispitas se veían muy reales; letras
+    sin anillos y de izquierda a derecha «como si salieran del rayo»; entrada sin anillos y que, mientras se recoge la cola del rayo,
+    se vaya forjando el borde de la tarjeta (antes aparecía de la nada); aura solo «Magma vivo» sin anillos; MVP = B «Corona de
+    magma»; el robo con el mismo rayo aprobado, mucha más interacción y muy derretido «como las primeras», sin el fondo feo que
+    quedaba): `prop_lava5.js` (set `lava5`) → `lava5.mp4`. Chispas → **gotitas de lava de caricatura** (`blob(E,q)`: bolitas con
+    contorno rojo oscuro, centro claro y brillito, se estiran con la velocidad; van en su propia lista dibujada con `E.d`, que se
+    registra con una microtarea `ED` porque un `E.d` puesto mientras se dibuja un cuadro se pierde). Letras «Salen del rayo» (cada
+    letra se destapa con `clip-path` justo hasta donde va la punta). Entrada «Nace del rayo» (la cola del rayo se recoge sobre la
+    fila y detrás de ella se dibuja el borde al rojo vivo, que se enfría; la fila sale detrás del rastro). Robo «Fundición» (la
+    punta raspa cada ficha en zigzag; la ficha se vuelve lava que corre —capa `.pl5-mo`—, se derrite con mapa de desplazamiento y
+    gotea a un charco por columna con burbujas; las letras quedan de lava con contorno —`.pl5-lv`— y todo se enfría de regreso al
+    rosa, sin costra oscura; el marcador se forja con el total nuevo). Ojo técnico: la región del filtro de desplazamiento debe
+    medir lo mismo que su mapa (`y="0%" height=K*100%`), si no, sale una copia fantasma de la ficha.
     ✅ **Robo grande mejorado, ya en el juego** (`FXP.lava.st`, dic 2026): primero se calientan las orillas de la ficha (sombra de adentro)
     y salen sus grietas; luego toda al rojo y se escurre; sus gotas caen pesadas a **un charco de lava por columna** (debajo de la ficha de
     más abajo, porque las fichas van pegadas) con burbujas que revientan y ondas; la ficha regresa ya como costra quemada, el charco se
