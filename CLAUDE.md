@@ -600,6 +600,8 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     ficha que cruza el CUERPO del rayo (`cross()`: puntos del rayo dentro de la ficha), sin esperar a la punta; el derretido dura más
     (`RF`). Además el mapa del derretido ahora es un poco más grande que la región del filtro (si se queda corto, la orilla jala la
     ficha y sale una raya brillante). Video: `fuente/rediseno/vitrina/lava5_robo.mp4`.
+    ✅ **Lava quedó APROBADO completo** (dic 2026: «excelente, ya quedó el kaiju»). Falta pasarlo al juego con los ids de siempre
+    (`WRIN.kaiju`, `ENT.X.kaiju`/`FXP.lava.ent`, `AU.kaiju`, `bu_kaiju`, `FXP.lava.mv`, `FXP.lava.st`) y rehacer la vitrina `lava`.
     ✅ **Robo grande mejorado, ya en el juego** (`FXP.lava.st`, dic 2026): primero se calientan las orillas de la ficha (sombra de adentro)
     y salen sus grietas; luego toda al rojo y se escurre; sus gotas caen pesadas a **un charco de lava por columna** (debajo de la ficha de
     más abajo, porque las fichas van pegadas) con burbujas que revientan y ondas; la ficha regresa ya como costra quemada, el charco se
