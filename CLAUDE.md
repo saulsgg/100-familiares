@@ -1286,6 +1286,10 @@ Ya se aplicaron todas (títulos, «Tiempo borrado» y burrito, aprobados y publi
   Después de todo, la ronda completa (106 pruebas, con `tregalo`) salió **toda bien**; `tresc` (servidor) también.
 - Ronda de la v94: `tflw` falló una vez con la máquina ocupada (pasa sola) y `tjlive` revisaba los cuadritos antes de que llegaran
   (ahora espera hasta 3 s). Después, todo bien y se publicó.
+- Ronda de la v96: 118 bien y 2 que fallaron por la máquina ocupada y pasan solas: `tarb` (un clic tapado por la ventana de
+  «¿Cuenta?») y `tmenu` (la hoja de novedades tapaba un botón si la prueba escribía el nombre antes de que el celular las revisara;
+  ahora la prueba las marca como vistas, como las demás). Antes, `tpase` encontró un error de verdad: dos toques seguidos en el aviso
+  de desbloqueo cerraban también el siguiente (`box._hd` en `unlHide`, `app.js`).
 - Ronda de la v95: 116 bien y `tpapu`, que encontró un error de verdad: con el juego achicado en la compu (`j_big.js`), los efectos
   que mueven `#game` con `transform` (temblores, brincos) lo regresaban a su tamaño mientras duraban. Se arregló achicando con la
   propiedad `scale` (ver la v95 arriba).
