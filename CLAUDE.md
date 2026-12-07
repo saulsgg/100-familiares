@@ -373,7 +373,7 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
 - Novedades (`news.js`): un renglón puede ser `{s:texto, ios:1}` (solo iPhone con la app instalada) o `{s, ios:0}` (los demás)
   (`newsList()` en `app.js`); con `nube:1` la app fuerza la copia (`nubeNow`) antes de enseñar el aviso y en iPhone dice cómo
   quedó. Prueba: `tnubeok`.
-🧩 **v91 (dic 2026, en la rama de trabajo; se publica junto)**: lo que pidió el dueño en su lista de 17 cosas.
+✅ **v91 (dic 2026, publicada)**: lo que pidió el dueño en su lista de 17 cosas.
 - **Elección de comodines** (demo aprobada `fuente/rediseno/v91/comodines.html`; `fuente/juego/j_c2v.js`, estilos `#c2el .cv-…` al
   final de `juego.css`, celular `HX.c2v` en `comodines.js` con `#c2v`/`.c2v-…` en `app.css`): con comodines nuevos o
   clasificatoria, antes de la presentación (envuelve `presRun`) cada quien vota 2 de los 3 de su equipo en 15 s (o «Ya votamos»);

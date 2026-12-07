@@ -5466,15 +5466,16 @@ function flipCell(cell,fin,n,st,tk){const el=$('i',cell),pool=poolOf(fin);if(!po
    el tamaño y ya no se volvía a medir. Ahora: en pantallas angostas la letra crece con el cuadro (hasta ~42 % de su alto,
    máx. 20 px), dos renglones van con las celdas más bajitas (.two) para que quepa letra más grande, se escoge lo que deje
    la letra más grande (un renglón si sale casi igual) y se vuelve a medir cuando el tablero cambia de tamaño o aparece. */
-function flwFit(box,text){if(!box||!box.classList||!box.classList.contains('l2-flw'))return;const set=v=>box.style.setProperty('--k',v.toFixed(2));
+function flwFit(box,text){if(!box||!box.classList||!box.classList.contains('l2-flw'))return;const set=v=>box.style.setProperty('--k',String(Math.ceil(v*1e4)/1e4));
   box.__t=text;box.classList.remove('two');set(1);
   const P=box.parentElement,H=P?P.clientHeight:0,c=box.querySelector('.l2-c');box.__H=H;box.__W=P?P.clientWidth:0;
   if(!H||!c){const n=String(text).length;set(n<=16?1:n<=23?.86:.76);flwLater(box);return}
   const wide=()=>box.scrollWidth<=box.clientWidth+1,one=()=>box.offsetHeight<c.offsetHeight*1.6&&wide(),fits=()=>box.offsetHeight<=H-4&&wide();
-  const f0=parseFloat(getComputedStyle(c).fontSize)||16,kx=Math.max(1,Math.min(20,H*.42)/f0);
-  let k1=0;for(let k=kx;k>=.5;k-=.04){set(k);if(one()){k1=k;break}}
+  /* se prueba de 1 en 1 px (no en pasos de k): así con «letra grande» una respuesta nunca queda más chica que sin ella */
+  const f0=parseFloat(getComputedStyle(c).fontSize)||16,big=document.body.classList.contains('bigtxt'),px0=Math.max(f0,Math.min(big?24:20,H*.42)),kx=px0/f0;
+  let k1=0;for(let px=px0;px>=f0*.5;px-=1){const k=px/f0;set(k);if(one()){k1=k;break}}
   if(k1>=kx*.8){set(k1);return}
-  box.classList.add('two');let k2=0;for(let k=kx;k>=.4;k-=.04){set(k);if(fits()&&box.offsetHeight<c.offsetHeight*2.7){k2=k;break}}
+  box.classList.add('two');let k2=0;for(let px=px0;px>=f0*.4;px-=1){const k=px/f0;set(k);if(fits()&&box.offsetHeight<c.offsetHeight*2.7){k2=k;break}}
   if(k2>k1*1.08){set(k2);return}
   box.classList.remove('two');set(k1||k2||.5)}
 /* si se destapó sin tamaño (tablero escondido), se vuelve a intentar cada medio segundo hasta que se vea */
@@ -9232,7 +9233,7 @@ function bigApply(){document.body.classList.toggle('bigtxt',!!CFG.big)}
 bigApply();try{drawCfg()}catch(e){}
 /* con letra grande, una respuesta muy larga se puede achicar un poco más que de costumbre para que quepa */
 {const f0=flwFit;flwFit=function(box,text){const r=f0.apply(this,arguments);try{if(document.body.classList.contains('bigtxt')&&box&&box.parentElement){const H=box.parentElement.clientHeight;let k=parseFloat(box.style.getPropertyValue('--k'))||1;
-  while(k>.32&&(box.scrollWidth>box.clientWidth+1||(H&&box.offsetHeight>H-6))){k-=.04;box.style.setProperty('--k',k.toFixed(2))}}}catch(e){}return r}}
+  while(k>.32&&(box.scrollWidth>box.clientWidth+1||(H&&box.offsetHeight>H-4))){k-=.04;box.style.setProperty('--k',k.toFixed(2))}}}catch(e){}return r}}
 function bigRefit(){try{if(R)R.rev.forEach((v,i)=>{if(!v)return;const f=$(`#board .tile[data-i="${i}"] .l2-flw`);if(f)flwFit(f,R.q.a[i][0])})}catch(e){}}
 $('#tab-aj').addEventListener('click',e=>{const b=e.target.closest('.j-cfg[data-k="big"] button');if(b)later(0,()=>{bigApply();bigRefit()})});
 window.__j.big={bigApply,set(v){CFG.big=v?1:0;saveCfg();drawCfg();bigApply();bigRefit()},rv:i=>reveal(i)};

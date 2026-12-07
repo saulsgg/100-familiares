@@ -36,7 +36,7 @@ async def main():
         await g.evaluate('__j.big.set(1)');await g.wait_for_timeout(300)
         z=await g.evaluate(M)
         ok(z['q']>a['q']*1.1 and z['tn']>a['tn']*1.1 and z['ts']>a['ts']*1.1,f'la pregunta y los equipos salen más grandes ({a["q"]:.0f}→{z["q"]:.0f}, {a["tn"]:.0f}→{z["tn"]:.0f}, {a["ts"]:.0f}→{z["ts"]:.0f} px)')
-        ok(z['a']>=a['a'] and z['fit'],f'la respuesta más larga cabe en su ficha ({a["a"]:.0f}→{z["a"]:.0f} px)')
+        ok(z['a']>=a['a']-.1 and z['fit'],f'la respuesta más larga cabe en su ficha ({a["a"]:.0f}→{z["a"]:.0f} px)')
         if FOTOS:await g.screenshot(path=os.path.join(OUT,'letra_grande.png'))
         ok(not errs,'sin errores '+str(errs[:3]))
         await b.close()

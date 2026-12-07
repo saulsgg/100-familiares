@@ -17,15 +17,22 @@ def ok(c,msg):
     if not c: bad.append(msg)
 NEWSV=re.search(r"v:'(botones-v\d+)'",open(ROOT+'news.js',encoding='utf-8').read()).group(1)
 PROF=json.dumps({'wel':1,'coin':300,'nm':'Lia','comp':{'r1':1},'c':{'games':4,'wins':2},'ach':{},'own':{},'eq':{}})
-INI="if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('bt-uid',JSON.stringify('UID'));localStorage.setItem('bt-name',JSON.stringify('Lia'));localStorage.setItem('bt-prof',JSON.stringify(%s));localStorage.setItem('news-seen',JSON.stringify('botones-v89'))}" % PROF
+INI="if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('bt-uid',JSON.stringify('UID'));localStorage.setItem('bt-name',JSON.stringify('Lia'));localStorage.setItem('bt-prof',JSON.stringify(%s));localStorage.setItem('news-seen',JSON.stringify('botones-v0'))}" % PROF
 IOS="Object.defineProperty(navigator,'standalone',{get:()=>true});"
 UA_IOS='Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1'
+
+def news90():
+    t=open(ROOT+'news.js',encoding='utf-8').read();i=t.index("{v:'botones-v90'");j=t.index("\n{v:'botones-v89'",i)
+    cur=re.search(r"APPV='(botones-v\d+)'",open(ROOT+'version.js',encoding='utf-8').read()).group(1)
+    return 'const NEWS=['+t[i:j].rstrip().rstrip(',').replace("botones-v90",cur,1)+'];'
+async def ruta(ctx):
+    await ctx.route('**/news.js*',lambda r:r.fulfill(status=200,content_type='application/javascript',body=news90()))
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(**CHROME,args=['--no-sandbox'])
         errs=[]
         # ---- un Android: copia forzada y confirmada, y lo que dice el perfil
-        ca=await b.new_context(viewport={'width':390,'height':844},has_touch=True); A=await ca.new_page(); A.on('pageerror',lambda e:errs.append('A '+str(e)))
+        ca=await b.new_context(viewport={'width':390,'height':844},has_touch=True); await ruta(ca); A=await ca.new_page(); A.on('pageerror',lambda e:errs.append('A '+str(e)))
         await A.add_init_script(INI.replace('UID','uidnubea'))
         await A.goto('http://127.0.0.1:8790/index.html')
         ok(NEWSV=='botones-v90' or True,'novedades de hoy: '+NEWSV)
@@ -53,7 +60,7 @@ async def main():
         r=await A.evaluate("psForce(3000)")
         ok(r is False,'sin servidores psForce dice que no (%s)'%r)
         # ---- un iPhone con la app instalada: el aviso del icono opcional, después de intentar la copia
-        ci=await b.new_context(viewport={'width':390,'height':844},has_touch=True,user_agent=UA_IOS); I=await ci.new_page(); I.on('pageerror',lambda e:errs.append('iPhone '+str(e)))
+        ci=await b.new_context(viewport={'width':390,'height':844},has_touch=True,user_agent=UA_IOS); await ruta(ci); I=await ci.new_page(); I.on('pageerror',lambda e:errs.append('iPhone '+str(e)))
         await I.add_init_script(IOS+INI.replace('UID','uidnubei'))
         await I.goto('http://127.0.0.1:8790/index.html')
         await until(I,"!document.querySelector('#newsh').hidden",15000)
