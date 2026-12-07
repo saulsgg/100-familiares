@@ -257,7 +257,7 @@
      primeras versiones y el fondo que quedaba después del rayo —la costra oscura— estaba feo; «todo tiene que ser como lava, muy
      derretido»):
      - la luz se junta en el logo de su equipo y sale EL MISMO RAYO aprobado (igual de grueso, con su boca y su punta);
-     - la punta RASPA cada ficha robada de lado a lado (de arriba abajo, en zigzag): donde toca, la ficha se pone al rojo blanco y
+     - (6.ª ronda) el rayo pasa UNA SOLA VEZ: barre de arriba abajo y le pega a todas las fichas robadas que cruza; donde toca, la ficha se pone al rojo blanco y
        por ahí empieza a volverse LAVA QUE CORRE (naranja con vetas claras) que se extiende a toda la ficha; la ficha entera (sus
        letras incluidas) se DERRITE MUCHÍSIMO y cuelga como cera, le salen burbujas que revientan y gotea gotitas que caen a un
        charco de lava debajo de la columna (con burbujas y ondas);
@@ -278,17 +278,18 @@
     @keyframes pl5Lf{to{background-position:-300% 0}}
     .pl5-nv{color:transparent!important;text-shadow:none!important;background:linear-gradient(100deg,#ff5a0a,#ffb020 16%,#fff3c0 26%,#ff9a1a 40%,#e8400a 54%,#ffcf50 68%,#fff0b0 76%,#ff6a10 90%,#ff5a0a) 0 0/300% 100%;
       -webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2px #3a0c04;animation:pl5Lf 1.6s linear infinite}`;
-  /* mapa para escurrir (como cera): goteros de distinto largo */
+  /* mapa para escurrir (como cera): goteros de distinto largo. El mapa es un poco MÁS GRANDE que la región del filtro: si se queda
+     corto, fuera de él el desplazamiento jala la ficha y sale una raya brillante en la orilla */
   let MID=0;
-  function dripMap(w,h,k){const W=Math.max(8,Math.round(w)),ox=Math.round(W*.12),WT=W+2*ox,H=Math.max(8,Math.round(h*k)),c=document.createElement('canvas');c.width=WT;c.height=H;
+  function dripMap(w,h,k){const W=Math.max(8,Math.round(w)),ox=Math.round(W*.12)+8,WT=W+2*ox,H=Math.max(8,Math.round(h*k))+8,c=document.createElement('canvas');c.width=WT;c.height=H;
     const x=c.getContext('2d'),im=x.createImageData(WT,H),D=im.data,ph=[kR(0,6),kR(0,6),kR(0,6)],sp=[],dl=new Float32Array(W);
     for(let i=0;i<Math.round(W/30)+2;i++)sp.push([kR(.03,.97)*W,kR(2.5,6)+W*.005,kR(.6,1)]);
     for(let i=0;i<W;i++){const u=i/W;let v=.22+.1*Math.sin(u*9+ph[0])+.07*Math.sin(u*23+ph[1]);sp.forEach(s=>{const d=(i-s[0])/s[1];v=Math.max(v,s[2]*Math.exp(-d*d))});dl[i]=kC(v,0,1)}
     for(let y=0;y<H;y++){const yy=(y/h-.1)/.9,s=yy<=0?0:yy>=1?1:sm(yy);
       for(let j=0;j<WT;j++){const i=j-ox,o=(y*WT+j)*4,in_=i>=0&&i<W;D[o]=in_?128+Math.round(4*Math.sin(i*.05+y*.08+ph[2])*s):128;D[o+1]=in_?Math.round(128-127*dl[i]*s):128;D[o+2]=128;D[o+3]=255}}
-    x.putImageData(im,0,0);return{url:c.toDataURL(),sp,dl,ox,WT}}
+    x.putImageData(im,0,0);return{url:c.toDataURL(),sp,dl,ox,WT,H}}
   function melter(el,k){const w=el.offsetWidth,h=el.offsetHeight,M=dripMap(w,h,k),id='pl5m'+(++MID)+'x'+(Date.now()%1e5).toString(36),
-      f=fxFilt(id,`<filter x="-12%" y="0%" width="124%" height="${k*100}%" color-interpolation-filters="sRGB"><feImage href="${M.url}" xlink:href="${M.url}" x="${-M.ox}" y="0" width="${M.WT}" height="${h*k}" preserveAspectRatio="none" result="m"/>`+
+      f=fxFilt(id,`<filter x="-12%" y="0%" width="124%" height="${k*100}%" color-interpolation-filters="sRGB"><feImage href="${M.url}" xlink:href="${M.url}" x="${-M.ox}" y="0" width="${M.WT}" height="${M.H}" preserveAspectRatio="none" result="m"/>`+
         `<feDisplacementMap in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>`),dp=f.querySelector('feDisplacementMap');
     let v=0;return{w,h,M,get v(){return v},set(x,mul){v=x;dp.setAttribute('scale',(h*(mul||1.6)*x).toFixed(1))},url:`url(#${id})`,kill(){f.remove()}}}
   const drips=(E,el,m,dt,k)=>{if(m.v<.25||dt<=0)return;const r=fxRect(el),kk=r.width/m.w;m.M.sp.forEach(s=>{if(Math.random()>dt*1.4*m.v*(k||1))return;const dr=m.h*1.6*m.v*.5*m.M.dl[Math.min(m.w-1,Math.max(0,s[0]|0))]*kk;
@@ -309,16 +310,20 @@
   function stB(B){return new Promise(res=>{const F=fxLay('pl5'),E=kFx(F),gi=kSpr('glow'),tm=B.tm[1],lg=tm.querySelector('.tav')||tm,pt=B.pt[1],[lx,ly,lr]=ctr(lg);
     const T=B.tiles.slice().sort((a,b)=>fxRect(a).left-fxRect(b).left||fxRect(a).top-fxRect(b).top),n=T.length;if(!n){fxDone(F);res();return}
     const TR=T.map(t=>fxRect(t)),th=TR[0].height,fin=(+pt.textContent||0)+T.reduce((s,t)=>s+ptsOf(t),0),t00=kNow();
-    const CH=900,GR=240,PER=620,SW=Math.max(900,n*PER),FD=800,BD=GR+SW+FD,RF=CH+GR+SW+150,FO=RF+350,CL=FO+2100,END=CL+1600;
-    /* el camino de la punta: raspa cada ficha de lado a lado, en zigzag, de arriba abajo */
-    const pad=th*.55,P=[];TR.forEach((r,i)=>{const y=r.top+r.height/2,a=[r.right-pad,y],b=[r.left+pad,y];if(i%2)P.push(b,a);else P.push(a,b)});
-    const SG=[];let tot=0;for(let i=1;i<P.length;i++){const l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);SG.push(l);tot+=l}
-    const at=d=>{d=kC(d,0,tot);for(let i=0;i<SG.length;i++){if(d<=SG[i]||i===SG.length-1){const f=SG[i]?kC(d/SG[i],0,1):1;return[P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f]}d-=SG[i]}return P[P.length-1]};
-    const tipAt=ms=>ms<GR?P[0]:at(tot*kC((ms-GR)/SW,0,1));
+    const CH=900,GR=240,SW=650+n*170,FD=800,BD=GR+SW+FD,RF=CH+GR+SW+1700,FO=RF+350,CL=FO+2100,END=CL+1600;
+    /* el camino de la punta (lo pidió el dueño: «que no vaya ficha por ficha; que pase una vez y le dé a las que estén»): UN solo
+       barrido de arriba abajo por la orilla de las fichas más lejanas al logo; el CUERPO del rayo cruza cada ficha completa al pasar
+       y prende todas las que toca, también las de la otra columna si están en su camino */
+    const XL=Math.min(...TR.map(r=>r.left)),XR=Math.max(...TR.map(r=>r.right)),YT=Math.min(...TR.map(r=>r.top)),YB=Math.max(...TR.map(r=>r.bottom)),
+      far=Math.abs(XL-lx)>Math.abs(XR-lx)?XL+th*.3:XR-th*.3,P0=[far,YT+th*.1],P1=[far,YB+th*.4];
+    const tipAt=ms=>{const u=ms<GR?0:kC((ms-GR)/SW,0,1),e=u*.45+sm(u)*.55;return[P0[0],P0[1]+(P1[1]-P0[1])*e]};
+    /* por dónde cruza el cuerpo del rayo cada ficha en este cuadro */
+    const cross=(tip,r,hw)=>{let a=1e9,b=-1e9;for(let k=0;k<=56;k++){const f=.25+.75*k/56,px=lx+(tip[0]-lx)*f,py=ly+(tip[1]-ly)*f;
+      if(px>=r.left-4&&px<=r.right+4&&py>=r.top-hw&&py<=r.bottom+hw){a=Math.min(a,px);b=Math.max(b,px)}}return a<=b?[kC(a,r.left,r.right),kC(b,r.left,r.right)]:null};
     /* cada ficha: su capa de lava que corre, su filtro que la escurre y su lugar en la columna */
     const sid=(Date.now()%1e6).toString(36);
     const Z=T.map((t,i)=>{const w=t.offsetWidth,h=t.offsetHeight,K=2.4,M=dripMap(w,h,K),id='pl5t'+sid+i;
-      const f=fxFilt(id,`<filter x="-12%" y="0%" width="124%" height="${K*100}%" color-interpolation-filters="sRGB"><feImage href="${M.url}" xlink:href="${M.url}" x="${-M.ox}" y="0" width="${M.WT}" height="${h*K}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+      const f=fxFilt(id,`<filter x="-12%" y="0%" width="124%" height="${K*100}%" color-interpolation-filters="sRGB"><feImage href="${M.url}" xlink:href="${M.url}" x="${-M.ox}" y="0" width="${M.WT}" height="${M.H}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>`);
       const mo=document.createElement('div');mo.className='pl5-mo';t.insertBefore(mo,t.firstChild);[...t.children].forEach(c=>{if(c!==mo){c.style.position='relative';c.style.zIndex='1'}});
       return{t,w,h,M,f,id,dp:f.querySelector('feDisplacementMap'),mo,b:t.querySelector('b'),em:t.querySelector('em'),ii:t.querySelector('i'),r:TR[i],hit:0,x0:1e9,x1:-1e9,m:0,bub:[]}});
     /* la ficha de arriba gotea encima de la de abajo */
@@ -347,10 +352,11 @@
       for(let k=0;k<4;k++)later(F,k*180,()=>steam(E,kR(z.r.left,z.r.right),z.r.top,.8))}));
     E.d((x,t,dt)=>{const A=t-t00,ms=tb?t-tb:-1,tip=ms>=0?tipAt(ms):null,on=ms>=GR*.85&&ms<GR+SW+40,cl=sm(kC((A-CL)/1000,0,1)),rf=sm(kC((A-RF)/1000,0,1));
       Z.forEach((z,i)=>{const r=z.r;
-        if(on&&tip&&tip[0]>=r.left-6&&tip[0]<=r.right+6&&tip[1]>=r.top-8&&tip[1]<=r.bottom+8){if(!z.hit)touch(z,tip[0]);z.x0=Math.min(z.x0,tip[0]);z.x1=Math.max(z.x1,tip[0]);
-          /* donde toca la punta: al rojo blanco, con llamitas que suben */
-          const s=th*1.05;x.globalCompositeOperation='lighter';x.globalAlpha=.9;x.drawImage(gi,tip[0]-s,tip[1]-s*.65,s*2,s*1.3);
-          if(dt>0)for(let k=Math.floor(dt*36+Math.random());k>0;k--)E.p({x:tip[0]+kR(-th*.4,th*.4),y:r.top+kR(0,r.height*.4),vx:kR(-30,30),vy:-kR(80,200),g:-40,dr:.8,life:kR(300,560),s:kR(8,15),s1:kR(2,4),a:.8,spr:'hot'})}
+        const cx_=on&&tip?cross(tip,r,th*.32):null;
+        if(cx_){const mx=(cx_[0]+cx_[1])/2,my=r.top+r.height/2;if(!z.hit)touch(z,mx);z.x0=Math.min(z.x0,cx_[0]);z.x1=Math.max(z.x1,cx_[1]);
+          /* por donde pasa el rayo: al rojo blanco, con llamitas que suben */
+          const s=th*1.05,wd=Math.max(s*2,cx_[1]-cx_[0]+s);x.globalCompositeOperation='lighter';x.globalAlpha=.85;x.drawImage(gi,mx-wd/2,my-s*.65,wd,s*1.3);
+          if(dt>0)for(let k=Math.floor(dt*44+Math.random());k>0;k--)E.p({x:kR(cx_[0],cx_[1])+kR(-th*.3,th*.3),y:r.top+kR(0,r.height*.4),vx:kR(-30,30),vy:-kR(80,200),g:-40,dr:.8,life:kR(300,560),s:kR(8,15),s1:kR(2,4),a:.8,spr:'hot'})}
         if(!z.hit)return;const a=t-z.hit;
         /* cuánto se derrite: muchísimo; luego se vuelve a juntar (como letras de lava) y al final se enfría */
         z.m=ezio(kC(a/1000,0,1))*(1-.72*rf)*(1-cl)+.05*Math.sin(t*.004+i)*rf*(1-cl);z.dp.setAttribute('scale',(z.h*2*Math.max(0,z.m)).toFixed(1));
@@ -440,7 +446,7 @@
     steps:[S('★','El rayo','Aliento atómico','El que aprobaste; las chispitas ahora son gotitas de lava de caricatura: redondas, con contorno y brillito, se estiran al volar y no dejan rayita',sRay,.4),
       S('★','Letras','Salen del rayo','Sin anillos: el rayo barre la palabra y cada letra va saliendo de izquierda a derecha justo por donde pasa la punta, al rojo blanco, y se enfría',sWr(wrB),.45),
       S('★','Entrada','Nace del rayo','Sin anillos: el rayo cruza y se recoge; mientras termina de irse sobre tu fila va forjando el borde de tu tarjeta al rojo vivo, y tu tarjeta sale detrás del rastro',sEnt(entB),.4),
-      S('★','Robo grande','Fundición','El mismo rayo sale de tu logo y raspa las fichas robadas: se vuelven lava, se derriten muchísimo y gotean a un charco; tu marcador se funde con el total nuevo',sPw(stB),.45),
+      S('★','Robo grande','Fundición','El mismo rayo sale de tu logo y de un solo barrido le pega a todas las fichas robadas: se vuelven lava, se derriten muchísimo y gotean a un charco; tu marcador se funde con el total nuevo',sPw(stB),.45),
       S('★','MVP','Corona de magma','La que escogiste, con las gotitas nuevas',sMv(mvB),0)],
     end:async(Sx,api)=>{await api.scene(`<div class="vt-end" style="display:block;text-align:center"><b class="vt-nm" style="font-size:34px">Kaiju volcán · todo junto</b>
       <ul class="vt-list" style="grid-template-columns:repeat(3,1fr);text-align:left;margin-top:30px"><li><small>Aura</small>Magma vivo<br>(sin anillos)</li><li><small>Burbuja</small>Borde de lava</li><li><small>MVP</small>Corona de magma</li>

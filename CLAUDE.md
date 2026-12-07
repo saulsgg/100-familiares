@@ -594,6 +594,12 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     gotea a un charco por columna con burbujas; las letras quedan de lava con contorno —`.pl5-lv`— y todo se enfría de regreso al
     rosa, sin costra oscura; el marcador se forja con el total nuevo). Ojo técnico: la región del filtro de desplazamiento debe
     medir lo mismo que su mapa (`y="0%" height=K*100%`), si no, sale una copia fantasma de la ficha.
+    ✅ **De la 5.ª ronda solo cambió el robo** (dic 2026: «que no vaya ficha por ficha con el rayo, que pase una vez y le dé a las que
+    estén»; lo demás —rayo con gotitas, letras, entrada, aura «Magma vivo», burbuja A y MVP «Corona de magma»— quedó como está). Ahora
+    la punta hace UN solo barrido de arriba abajo por la orilla de las fichas más lejanas al logo (`tipAt` en `stB`) y se prende cada
+    ficha que cruza el CUERPO del rayo (`cross()`: puntos del rayo dentro de la ficha), sin esperar a la punta; el derretido dura más
+    (`RF`). Además el mapa del derretido ahora es un poco más grande que la región del filtro (si se queda corto, la orilla jala la
+    ficha y sale una raya brillante). Video: `fuente/rediseno/vitrina/lava5_robo.mp4`.
     ✅ **Robo grande mejorado, ya en el juego** (`FXP.lava.st`, dic 2026): primero se calientan las orillas de la ficha (sombra de adentro)
     y salen sus grietas; luego toda al rojo y se escurre; sus gotas caen pesadas a **un charco de lava por columna** (debajo de la ficha de
     más abajo, porque las fichas van pegadas) con burbujas que revientan y ondas; la ficha regresa ya como costra quemada, el charco se
