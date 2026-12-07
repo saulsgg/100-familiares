@@ -827,6 +827,15 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   «Hoy» abierto se refresca cada 40 s. Prueba: `tqdg` (servidor de prueba, como `tresc`).
 - ✅ **Texto de las estampas (v92)**: dice de qué colección es («🧩 Estampa de la colección «Pirata» 🏴‍☠️: ya no se compra…»).
   `trar` ya pasa (también se puso al día lo de «3 de 57 logros», que ahora está en `#lgsumt`).
+- **Demos de la v91 (dic 2026), lo que dijo el dueño**:
+  - «Hoy» en la barra + pase de cada mes (`fuente/rediseno/v91/hoy_pase.html`/`.png`): **aprobado, pero que NO se llame «Hoy»**:
+    otro nombre que tenga que ver con lo que trae (pregunta del día, misiones, pase, evento y álbum). Decisión chica: **«Retos»**
+    (la pestaña de adentro que decía «Hoy» pasa a «Del día»). Ojo: los premios del pase de diciembre que se repiten con la tienda
+    del evento de la v92 (fondo «Noche de posada», título «Duende del Tablero») se quedan solo en el pase.
+  - Títulos con efecto propio (`fuente/rediseno/v91/titulos.html`/`.mp4`): **la idea es perfecta, pero esos dibujos se ven feos**:
+    la versión del juego tiene que verse mucho mejor (video antes de publicar).
+  - Papupistan v9: «ya está bien por ahora».
+  - El conductor se ve después. No entendió lo de la «foto del resumen del botón» (ver «¿El botón es parejo?»): se le explicó.
 - **Cumpleaños**: al abrir el vestidor sale la tarjetita (día y mes; «Ahora no» no vuelve a preguntar). Ese día: +300 🪙,
   marco dorado con 🎂 en la sala de la tele y mañanitas (`sounds/musica/mananitas.mp3`, del arreglo propio) una vez al día.
 - **Avisos**: con «periodicsync» del sw.js (sin servidor de push): el celular deja su estado en la caché `bt-estado`. Solo
