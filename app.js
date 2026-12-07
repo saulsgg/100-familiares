@@ -298,7 +298,7 @@ function rtcRetry(ms){clearTimeout(P.rtcT);P.rtcT=later(ms,()=>{if(MODE==='play'
 P.av=(a=>(a=avFix(a),AVM[a]?(LS.set('bt-myav',a),a):(()=>{const L=AVS3.filter(x=>!x.secret&&!x.lg&&!x.shop);const r=L[Math.floor(Math.random()*L.length)].id;LS.set('bt-myav',r);return r})()))(LS.get('bt-myav',''));
 const myAv=()=>P.av;
 function drawMe(){const t=P.team,v=$('#v-play');v.classList.toggle('t1',t===1);
-  {const me=$('#me'),h=`<i class="me-av${auraCls(PF.eq.a)+msCls(PF.eq)}">${avSVG(myAvF())}</i>`+`<span>${esc(P.name)}<small>${t>=0?NAMES[t]:P.spec?'👀 Viendo':'Sin equipo'}${PF.eq.t?` · <b class="${titCls(PF.eq.t)}">${titH(PF.eq.t,lgTitle(PF.eq.t),1)}</b>`:''}</small></span>`;
+  {const me=$('#me'),h=`<i class="me-av${auraCls(PF.eq.a)+msCls(PF.eq)}">${avSVG(myAvF())}</i>`+`<span><span class="me-n">${esc(P.name)}</span><small><span class="me-tm">${t>=0?NAMES[t]:P.spec?'👀 Viendo':'Sin equipo'}</span>${PF.eq.t?`<span class="me-ti">&nbsp;· <b class="${titCls(PF.eq.t)}">${titH(PF.eq.t,lgTitle(PF.eq.t),1)}</b></span>`:''}</small></span>`;
    if(me.__mh!==h||!me.firstChild){me.__mh=h;me.innerHTML=h}}
   $('#pav').innerHTML=avSVG(myAvF());$('#myavi').innerHTML=avSVG(myAvF());coinDraw();
   $('#chteam').hidden=!P.found}
@@ -447,17 +447,44 @@ addEventListener('message',e=>{const f=$('#gvf');if(!f||e.source!==f.contentWind
   if(d.t==='ver-ok'){VW.pend=0;return}
   if(d.t==='ver-err'){const now=performance.now();VW.errs=VW.errs.filter(x=>now-x<15000);VW.errs.push(now);if(VW.errs.length>=3&&now-VW.erl>120000&&verReload('err',d.m))VW.erl=now;return}
   if(d.t==='snd'&&gvOn()&&typeof d.n==='string'){if(d.n==='boing')boing();else{if(!BUF[d.n])loadOne(d.n);sfR(d.n,+d.vol||.85,+d.rate||1)}}});
+/* v97 (lo pidió el dueño: «igual que en la tele»): letras de aeropuerto en la vista propia. Cada letra va en su cuadrito y, al
+   salir, da vueltas antes de quedarse (pregunta y respuestas destapadas). En modo ligero o «menos movimiento» salen quietas. */
+const GABC='ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',GDIG='0123456789';let gvFlT=0;
+const gvLite=()=>RM()||document.documentElement.classList.contains('lite');
+function gvCells(t,bl){return String(t).toUpperCase().split(/\s+/).filter(Boolean).map(w=>`<span class="l2-w">${[...w].map(c=>`<span class="l2-c${bl?' bl':''}"><i>${bl?'':esc(c)}</i></span>`).join('')}</span>`).join(' ')}
+/* destapa las letras de una caja con sus cuadritos en blanco; t0 = cuándo empieza, ws = espera entre palabras */
+function gvFlip(box,t,t0,ws,snd,fin){const W=String(t).toUpperCase().split(/\s+/).filter(Boolean),L=[],tok=box._fk=(box._fk||0)+1;
+  [...box.querySelectorAll('.l2-w')].forEach((w,wi)=>{const ch=[...(W[wi]||'')];[...w.querySelectorAll('.l2-c')].forEach((c,k)=>{const f=ch[k]||'',pool=/[0-9]/.test(f)?GDIG:/[A-ZÁÉÍÓÚÜÑ]/.test(f)?GABC:'';
+    L.push({c,e:c.firstChild,f,pool,n:pool?3+Math.floor(Math.random()*3):0,st:t0+wi*ws+k*38,s:-1})})});
+  if(snd&&!BUF.flap)loadOne('flap');const T0=performance.now();
+  const tick=()=>{if(box._fk!==tok)return;const now=performance.now()-T0;let left=0,fl=0;
+    for(const o of L){if(o.ok)continue;left++;if(now<o.st)continue;const s=Math.min(o.n,Math.floor((now-o.st)/55));if(s===o.s)continue;o.s=s;
+      if(s>=o.n){o.e.textContent=o.f;o.c.classList.remove('bl');o.ok=1}else o.e.textContent=o.pool[Math.floor(Math.random()*o.pool.length)];
+      fl++;if(o.e.animate)o.e.animate([{transform:'scaleY(1)'},{transform:'scaleY(.06)',offset:.45},{transform:'scaleY(1)'}],{duration:54})}
+    if(fl&&snd&&!document.hidden){const n=performance.now();if(n-gvFlT>40){gvFlT=n;sfR('flap',.22,.9+Math.random()*.25)}}
+    if(left)setTimeout(tick,28);else if(fin)fin()};
+  tick()}
+/* la pregunta: con letras de aeropuerto (como la tele); lo que no es pregunta («Esperando la pregunta…») sale normal */
+function gvQ(v,anim){const p=$('#gvq'),q=v.q||'';if(p._q===q&&(q||p._w===v.ph))return;p._q=q;p._w=v.ph;
+  if(!q){p._fk=(p._fk||0)+1;p.classList.remove('gv-fq');p.removeAttribute('aria-label');p.textContent=v.ph==='wheel'?'Están girando la ruleta…':'Esperando la pregunta…';return}
+  const n=q.length;p.classList.add('gv-fq');p.classList.toggle('long',n>34&&n<=60);p.classList.toggle('xlong',n>60);p.setAttribute('aria-label',q);
+  if(!anim||gvLite()||document.hidden){p._fk=(p._fk||0)+1;p.innerHTML=gvCells(q);if(anim)sf('flap2',.5);return}
+  p.innerHTML=gvCells(q,1);gvFlip(p,q,700,280,1,()=>sf('flap2',.5))}
+/* tamaño de letra de una respuesta del tablero según lo larga que es (el tablero puede estar escondido: no se puede medir) */
+function gvAfs(a){const t=String(a).toUpperCase(),n=t.length,lw=Math.max(1,...t.split(/\s+/).map(w=>w.length)),W=Math.min(innerWidth,560)-112;
+  let fs=Math.min(18,(W/n-2)/.9,(W/lw-2)/.9);if(fs<12.5)fs=Math.min(15,(W*2/n-2)/.9,(W/lw-2)/.9);return Math.max(10,Math.floor(fs*10)/10)}
 function gvDraw(v){const old=GV;GV=v;gvShow();verSend(v);drawCmdBar();if(!$('#chat').hidden){chatRev();chatLive()}$('#v-play').classList.toggle('ingame',!!v.ph);if(!$('#ask').hidden)drawAskRev();if(!v.on)return;const snd=GVN&&!document.hidden&&!!old;
   [0,1].forEach(t=>{const se=$('#gvs'+t),sv=String(v.sc[t]);if(se.textContent!==sv)se.textContent=sv;if(P.st){const ae=$('#gva'+t),ak=P.st.av[t];if(ae._a!==ak){ae._a=ak;ae.innerHTML=avSVG(ak)}}
     const turn=v.ph==='steal'?1-v.ctl:v.ctl;$('#gvt'+t).classList.toggle('on',(v.ph==='play'||v.ph==='steal')&&turn===t);
     if(old&&old.sc[t]<v.sc[t]){sf('pts',.8);if(!RM())$('#gvt'+t).animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:500,easing:'cubic-bezier(.3,1.6,.5,1)'})}});
   $('#gvb').textContent=v.bank||0;$('#gvm').textContent=(v.oro?'🥇 Pregunta de oro · ':'')+(v.m>1?'×'+v.m+' al final':'');$('#v-play').classList.toggle('oro',!!v.oro);$('#gvr').textContent='Ronda '+v.rn+(v.rr?' de '+v.rr:'');
-  $('#gvq').textContent=v.q||(v.ph==='wheel'?'Están girando la ruleta…':'Esperando la pregunta…');
+  gvQ(v,snd);
   const n=v.n||0,rev=new Map((v.rev||[]).map(r=>[r[0],r])),b=$('#gvboard');
   if(b.children.length!==n||!old||old.q!==v.q)b.innerHTML=Array.from({length:n},(_,i)=>`<li data-i="${i}"><span class="gv-n">${i+1}</span><span class="gv-a"></span><b class="gv-p"></b></li>`).join('');
-  [...b.children].forEach((li,i)=>{const r=rev.get(i),was=li.classList.contains('on');if(r&&!was){li.classList.add('on');$('.gv-a',li).textContent=r[1];$('.gv-p',li).textContent=r[2];
-      if(snd){sf(i===0?'top1':'ok1',.85);vib(40);if(!RM())li.animate([{transform:'rotateX(90deg)'},{transform:'rotateX(-12deg)',offset:.7},{transform:'none'}],{duration:520,easing:'ease-out'})}}
-    else if(!r&&was){li.classList.remove('on');$('.gv-a',li).textContent='';$('.gv-p',li).textContent=''}});
+  [...b.children].forEach((li,i)=>{const r=rev.get(i),was=li.classList.contains('on');if(r&&!was){li.classList.add('on');const ga=$('.gv-a',li),an=snd&&!gvLite();
+      ga.style.setProperty('--fs',gvAfs(r[1])+'px');ga.setAttribute('aria-label',r[1]);ga.innerHTML=gvCells(r[1],an);$('.gv-p',li).textContent=r[2];
+      if(snd){sf(i===0?'top1':'ok1',.85);vib(40);if(an){li.animate([{transform:'rotateX(90deg)'},{transform:'rotateX(-12deg)',offset:.7},{transform:'none'}],{duration:520,easing:'ease-out'});gvFlip(ga,r[1],240,90,0)}}}
+    else if(!r&&was){li.classList.remove('on');const ga=$('.gv-a',li);ga._fk=(ga._fk||0)+1;ga.textContent='';ga.removeAttribute('aria-label');$('.gv-p',li).textContent=''}});
   const x=v.x||0;$$('#gvx i').forEach((e,k)=>e.classList.toggle('on',k<x));
   if(snd&&old&&(v.x||0)>(old.x||0)){boing();vib([60,40,60]);if(!RM())shake($('#gvx'))}
   if(snd&&old&&old.say&&old.say.cls!=='miss'&&old.say.cls!=='time'&&v.say&&(v.say.cls==='miss'||v.say.cls==='time'))vib(50);
@@ -466,7 +493,7 @@ function gvDraw(v){const old=GV;GV=v;gvShow();verSend(v);drawCmdBar();if(!$('#ch
   const ck=v.ck||{left:15,run:false};$('#gvckn').textContent=ck.left;$('#gvck').classList.toggle('run',!!ck.run);$('#gvck').classList.toggle('hot',!!ck.run&&ck.left<=5);
   const sy=v.say,e=$('#gvsay');if(sy){e.hidden=false;e.className='gv-say '+sy.cls;
     e.textContent=sy.cls==='typing'?`${sy.who} está escribiendo…`:sy.cls==='hit'?`✓ ${sy.who}: “${sy.txt}” ¡Sí está!`:sy.cls==='miss'?`✕ ${sy.who}: “${sy.txt}” no está`:sy.cls==='dup'?`${sy.who}: “${sy.txt}” ya salió`:sy.cls==='time'?`¡Se le acabó el tiempo a ${sy.who}!`:`${sy.who} contestó: “${sy.txt}”`}else e.hidden=true;
-  if(snd&&old&&!old.q&&v.q)sf('flap2',.5);if(GVN)gvNat(v,old)}
+  if(GVN)gvNat(v,old)}
 /* lo que la vista propia agrega: de cuánto es la ronda, quién contesta (con sus cuadritos mientras escribe) y el aviso de robo */
 function gvNat(v,old){const m=v.m||1;$('#gvr').textContent='Ronda '+v.rn+(v.rr?' de '+v.rr:'')+(m>1?' · Vale ×'+m:' · Vale ×1');$('#gvm').textContent=v.oro?'🥇 Pregunta de oro':'';
   const s=v.say,w=$('#gvwho');w.hidden=!s||!s.who;if(s&&s.who){w.className='gv-who '+s.cls;const ak=(s.av||'')+'|'+s.au;if(w._a!==ak){w._a=ak;$('#gvwav').className=auraCls(s.au==null?-1:s.au);$('#gvwav').innerHTML=avSVG(AVM[s.av]?s.av:'ajolote')}
@@ -512,7 +539,14 @@ function cmdBtns(keys){const c=GV&&GV.cmd,t=P.team;if(!c||t<0)return'';return CM
   return ctkHTML(x.k,{used:u,can,tag:'button',sub:u?'Usado':can?'¡Ahora!':'',attrs:`type="button" data-k="${x.k}" aria-label="Comodín ${x.n}${u?' (ya lo usaron)':can?' (lo puedes usar ahora)':''}"`})}).join('')}
 function setHTML(el,h){if(el._h!==h){el._h=h;el.innerHTML=h}}
 function drawCmdBar(){const b=$('#cmdbar'),show=!!(GV&&GV.cmd&&P.found&&P.team>=0&&!P.picking);b.hidden=!show;$('#v-play').classList.toggle('nocb',!show);setHTML(b,show?'<span class="cmdl">Comodines</span>'+cmdBtns(['p','s','c']):'');
-  setHTML($('#askcmd'),show?cmdBtns(['p','c']):'')}
+  setHTML($('#askcmd'),show?cmdBtns(['p','c']):'');cmdFit(b);cmdFit($('#askcmd'))}
+/* v97 (el dueño: «Silencio» quedaba tapado por «Junta»): si un nombre no cabe en su comodín (celular angosto o letra grande
+   del celular), los de esa barra van con el dibujo arriba y el nombre abajo; si aun así no cabe, con letra más chica */
+function cmdFit(b){if(!b||b.hidden||!b.offsetWidth)return;const K=()=>innerWidth+'|'+b._h+'|'+b.offsetWidth+'|'+[...b.querySelectorAll('.ctk-t')].map(t=>t.scrollWidth).join(',');if(b._fit===K())return;
+  const over=()=>[...b.querySelectorAll('.ctk')].some(c=>{const t=c.querySelector('.ctk-t');if(!t)return false;const r=document.createRange();r.selectNodeContents(t);const a=r.getBoundingClientRect(),q=c.getBoundingClientRect();return a.width>0&&(a.right>q.right-2||a.left<q.left+1)});
+  b.classList.remove('snug','tight','tiny');for(const c of ['snug','tight','tiny']){if(!over())break;b.classList.add(c)}b._fit=K()}
+addEventListener('resize',()=>{cmdFit($('#cmdbar'));cmdFit($('#askcmd'))});
+try{document.fonts&&document.fonts.ready.then(()=>{cmdFit($('#cmdbar'));cmdFit($('#askcmd'))})}catch(e){}
 function cmdTap(e){const b=e.target.closest('.ctk');if(!b)return;ac();loadSounds();if(b.classList.contains('used')){toast('Ese comodín ya lo usaron en esta partida');return}
   psend({t:'cmd',k:b.dataset.k,pt:performance.now()},1);tick();if(!RM())b.animate([{transform:'scale(1)'},{transform:'scale(.88)'},{transform:'scale(1)'}],{duration:220})}
 $('#cmdbar').addEventListener('click',cmdTap);$('#askcmd').addEventListener('click',cmdTap);
@@ -690,7 +724,7 @@ function showAsk(m){drawAskRev();{const h=$('#askhint');h.hidden=!m.hint;if(m.hi
   clearInterval(AK.T);AK.T=setInterval(akTick,100);akTick();
   if(s.hidden){s.hidden=false;if(!RM())s.animate([{transform:'translateY(100%)'},{transform:'translateY(-2%)',offset:.75},{transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.9,.3,1)'});pop($('#askav .l3-svg'),600);vib([30,40,30]);sf('went',.5)}
   else if(wasDone&&!RM()){s.animate([{opacity:.4,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.3,1.4,.5,1)'});vib([30,40,30])}
-  later(60,()=>{try{i.focus({preventScroll:true})}catch(e){}})}
+  later(60,()=>{try{i.focus({preventScroll:true})}catch(e){}cmdFit($('#askcmd'))})}
 function hideAsk(){clearInterval(AK.T);clearTimeout(AK.hT);const s=$('#ask');if(s.hidden)return;try{$('#aski').blur()}catch(e){}s.hidden=true}
 function akSend(){if(AK.sent||$('#ask').hidden)return;const t=$('#aski').value.replace(/\s+/g,' ').trim().slice(0,40);
   if(!t){shake($('#aski'));vib(40);$('#aski').focus();return}
@@ -1661,5 +1695,5 @@ $('#hiroomx').addEventListener('click',()=>{playStop();roomRow();toast('Saliste 
 {const pg0=playStart;playStart=function(){P.over=false;const r=pg0.apply(this,arguments);try{roomRow();overSync()}catch(e){}return r}}
 {const pm0=playMsg;playMsg=function(topic,m){try{if(m&&MODE==='play'){if(m.t==='fin'){P.over=true;overSync()}
     else if(/^(arm|ask|wspin|fl|pres)$/.test(m.t)||(m.t==='chat'&&m.on)){if(P.over){P.over=false;overSync()}if($('#v-play').hidden&&P.found){goGame();toast('🎮 ¡La partida sigue! Te regresé al juego.')}}}}catch(e){}return pm0.apply(this,arguments)}}
-window.__bt={H,P,WP,UPD,updCheck,AD,gvDraw,meSend,regGive,gbNext,gbWear,vitOpen,hello,PF,LS,pfSave,pfCheck,coinAdd,coinDraw,toast,accPost,own,colCheck,profOpen,shopOpen,profDraw,UNQ,unlNext,psend,myAvF,shopPrev,wrPrev,myAvSet,drawMe,RM,get VOWN(){return VOWN},get VCAT(){return VCAT}};
+window.__bt={H,P,WP,UPD,updCheck,AD,gvDraw,gvQ,cmdFit,meSend,regGive,gbNext,gbWear,vitOpen,hello,PF,LS,pfSave,pfCheck,coinAdd,coinDraw,toast,accPost,own,colCheck,profOpen,shopOpen,profDraw,UNQ,unlNext,psend,myAvF,shopPrev,wrPrev,myAvSet,drawMe,RM,get VOWN(){return VOWN},get VCAT(){return VCAT}};
 }

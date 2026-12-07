@@ -420,7 +420,9 @@ css='.auv{--auE:none}'+css+'.aura.auv{position:relative;isolation:isolate;box-sh
   /* v91 (de raíz, lo pidió el dueño: «el ícono chico y el aura gigante»): en todo lo chico el aura es solo un aro delgado
      ALREDEDOR del ícono y proporcional a él en cualquier tamaño: se ve hasta el 62 % del ancho del ícono desde su centro
      (aro de 12 % por fuera) y la capa de enfrente no tapa el ícono (solo su orilla, desde el 48 %). */
-  (()=>{const C=['.hi-av','.j-sayav','.tk>i','.fl-p>i','.chat-m .bub>i','.j-pav','.me-av','.vt-av.sm','.prof-av.sm'].map(x=>x+'.auv');
+  /* v97: tu ícono de arriba a la izquierda (.me-av) ya NO va aquí: lleva su aura completa, igual de proporcionada que en la
+     tarjeta de «va a contestar» (el dueño lo pidió 4 veces; la falla de raíz era el dibujo, más chico que su cuadro) */
+  (()=>{const C=['.hi-av','.j-sayav','.tk>i','.fl-p>i','.chat-m .bub>i','.j-pav','.vt-av.sm','.prof-av.sm'].map(x=>x+'.auv');
     return C.map(x=>x+'::before,'+x+'::after').join(',')+'{clip-path:circle(39% at 50% 50%)}'+
       C.map(x=>x+'::after').join(',')+'{-webkit-mask-image:radial-gradient(circle farthest-side,transparent 59%,#000 62%);mask-image:radial-gradient(circle farthest-side,transparent 59%,#000 62%)}'+
       C.map(x=>x+'::after').join(',')+'{background-image:var(--auF)!important}'+C.map(x=>'.lite '+x+'::after').join(',')+'{background-image:var(--auFs)!important}'})()+

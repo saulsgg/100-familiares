@@ -832,6 +832,31 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
 ✅ **v96 (dic 2026, el dueño aprobó las 4 demos)**: títulos con efecto propio (ver «Títulos con efecto propio»), Atemporal B
 «Tiempo borrado» para el creador (ver el set «Atemporal»), el burrito de posada del nivel 30 del Pase de Navidad y las parejas en la
 sala (hilo de luz y entrada juntos, ver «Parejas en la sala» en «Logros de dupla»).
+🧩 **v97 (dic 2026, lo pidió el dueño con una captura de su Android; antes y después mandados, esperando su visto bueno)**: la vista
+propia del celular (`#v-play.gvn.gvon`) igual que la tele.
+- **Tablero «Rosa mexicano»** (bloque «v97» al final de `app.css`): fichas moradas con su número rosa de orilla dorada, destapadas
+  rosas con letras de aeropuerto (cuadritos `.l2-c`, como la tele) y los puntos en dorado; `gvAfs()` en `app.js` escoge el tamaño de
+  letra de cada respuesta (de 10 a 18 px; si es muy larga, en dos renglones).
+- **Pregunta con letras de aeropuerto que giran** (`gvQ`/`gvFlip`/`gvCells` en `app.js`, antes de `gvDraw`): cada letra da de 3 a 5
+  vueltas con su sonido (`flap`, bajito y espaciado) y al final `flap2`; las respuestas al destaparse también giran. En modo ligero,
+  con «menos movimiento» o con el celular en segundo plano salen de una vez. Si la pregunta es larga se achica (`long`/`xlong`).
+- **Tu ícono de arriba a la izquierda** (lo pidió 4 veces). **Por qué regresaba**: el ícono se dibuja en varios lugares con reglas
+  distintas (tu barra `#me .me-av`, la tarjeta de «va a contestar» `#gvwav`, el marcador `.gv-t i` y la tele/`ver.html` `.tk>i`), y en
+  tu barra una regla vieja (`.me .l3-svg`) dejaba el DIBUJO más chico (36 o 30 px) que su cuadro (40 px) y pegado arriba a la
+  izquierda, mientras el aura se centra en el CUADRO: quedaba chueca y se veía gigante. Los arreglos de antes (v74 recorte, v91 aro
+  delgado) solo tocaban el aura, nunca el dibujo. Ahora el dibujo llena su cuadro, el aura va completa a 160 % (igual que en «va a
+  contestar»; `.me-av` ya no está en la lista de recortadas de `auras.js`), con margen para no cortarse arriba ni tapar nada, y la
+  guirnalda navideña va detrás de la barra. Tu nombre lleva «…» si no cabe (`.me-n`) y tu título solo sale si cabe entero (`.me-tm`
+  equipo, `.me-ti` título; si no cabe se va a un renglón escondido). El medidor de racha 🔥🔥🔥 (`#rxm` de `evo.js`) también es un
+  `<span>` de tu barra y las reglas del nombre lo volvían columna aplastada (asomaba un fueguito cortado junto a tu nombre): ahora va
+  en fila y chiquito (`.pbar #me .rx-m`).
+- **Comodines sin encimarse**: `cmdFit()` (al final de `drawCmdBar`, al cambiar de tamaño y al cargar las letras) mide si el nombre
+  de algún botón (Pista, Silencio, Junta…) se sale de su botón y los va acomodando en 3 pasos (`snug` más pegados, `tight` en
+  columna, `tiny` letra más chica); los comodines nuevos (`#c2bar`) dejan lugar al botón de reacciones.
+- Prueba nueva `tcelv2` (Android 412×915 e iPhone 390×844 con el set y aura del creador puestos; con `PORT=8791` corre contra otra
+  copia para las capturas de «antes» y con `VIDEO=<carpeta>` graba lo que ve cada celular). Ojo: el celular se pasa solo a modo
+  ligero si va lento (`avatars.js`, `lite-auto`), y en ligero a propósito no gira nada; por eso la prueba pone `lite=off`. `taura2` ahora espera el aura completa en tu barra. Se quitó el nombre real del dueño de
+  `tme`, `tme2`, `tme3`, `taura2` y `fuente/rediseno/v91/neon.html`.
 🧩 **v92 (dic 2026, en la rama de trabajo `v92`; sin subir la versión)**: 4 arreglos que pidió el dueño.
 - **Volumen por aparato** (Música y Efectos, de 0 a 100, de entrada 70; la barra va al cuadrado). Tele: `volGet/volSet/volG` en
   `fuente/game/src/new.js` (llaves `j-vmus`/`j-vfx`; en la vitrina dentro del celular, `?vitsolo=1`, las del celular `bt-…`). Las

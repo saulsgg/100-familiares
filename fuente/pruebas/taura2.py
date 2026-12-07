@@ -29,7 +29,7 @@ MED=r'''((sel)=>{const out=[];document.querySelectorAll(sel).forEach(el=>{const 
   out.push({c:el.className.replace(/\s+/g,' ').slice(0,60),w:Math.round(r.width),k:+(2*R/r.width).toFixed(2),mk,hits})});return out})'''
 # los avisos que salen encima (ventanitas de logros y «modo ligero» de una máquina lenta) no dejan ver las capturas
 HIDE='.unl,.lite-note{display:none!important}'
-PROFS=[('Saul','cr',0,(390,844)),('Ana','lg_remontada',1,(360,740)),('Memo','lg_tigres',0,(1366,657)),('Lu','lg_luz',1,(412,915))]
+PROFS=[('Paco','cr',0,(390,844)),('Ana','lg_remontada',1,(360,740)),('Memo','lg_tigres',0,(1366,657)),('Lu','lg_luz',1,(412,915))]
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(**CHROME,args=['--no-sandbox'])
@@ -76,7 +76,9 @@ async def main():
             await pg.evaluate("document.querySelectorAll('.unl,.toast').forEach(x=>x.hidden=true)")
             L=await pg.evaluate(MED+"('#me .me-av.auv')")
             vw=pg.viewport_size['width']
-            ok(len(L)==1 and not L[0]['hits'] and L[0]['k']<=1.3 and L[0]['mk'],f'{n} ({vw}px) arriba a la izquierda en la partida: aura de {L[0]["k"] if L else "?"}× el ícono, sin tapar el ícono ni el nombre {L}')
+            # v97 (lo pidió el dueño): arriba a la izquierda va el aura COMPLETA, igual de proporcionada que en «va a contestar»
+            # (160 % del ícono, sin recorte); el dibujo llena su cuadro y nada de alrededor queda debajo (lo revisa también tcelv2)
+            ok(len(L)==1 and not L[0]['hits'] and not L[0]['mk'] and L[0]['k']<=1.5,f'{n} ({vw}px) arriba a la izquierda en la partida: aura completa de {L[0]["k"] if L else "?"}× el ícono, sin tapar el nombre {L}')
             if FOTOS: await pg.screenshot(path=os.path.join(OUT,f'au2_{n}_partida.png'),clip={'x':0,'y':0,'width':min(vw,420),'height':90})
         print('errores',errs)
         if bad or errs: print('NO PASÓ')

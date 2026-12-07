@@ -14,7 +14,7 @@ async def main():
         b=await p.chromium.launch(**CHROME,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
         errs=[]
         c=await b.new_context(viewport={'width':360,'height':780},is_mobile=True,has_touch=True); g=await c.new_page(); g.on('pageerror',lambda e:errs.append('host '+str(e)))
-        await g.add_init_script("if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('bt-prof',JSON.stringify(%s));localStorage.setItem('bt-myav',JSON.stringify('jaguar'));localStorage.setItem('bt-name',JSON.stringify('Leo'));localStorage.setItem('bt-uid',JSON.stringify('uidsaul000'))}"%json.dumps(PROF))
+        await g.add_init_script("if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('bt-prof',JSON.stringify(%s));localStorage.setItem('bt-myav',JSON.stringify('jaguar'));localStorage.setItem('bt-name',JSON.stringify('Leo'));localStorage.setItem('bt-uid',JSON.stringify('uidleo0000'))}"%json.dumps(PROF))
         await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000)
         print('nombre ya escrito:',await g.input_value('#mename'))
         await g.tap('#mebox [data-t="0"]'); await g.wait_for_timeout(600)

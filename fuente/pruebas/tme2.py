@@ -10,7 +10,7 @@ async def main():
         b=await p.chromium.launch(**CHROME,args=['--no-sandbox'])
         c=await b.new_context(viewport={'width':360,'height':780},is_mobile=True,has_touch=True); g=await c.new_page(); errs=[]
         g.on('pageerror',lambda e:errs.append(str(e)))
-        await g.add_init_script("localStorage.setItem('j-me',JSON.stringify({name:'saul',team:0}));localStorage.setItem('j-cel','true')")
+        await g.add_init_script("localStorage.setItem('j-me',JSON.stringify({name:'leo',team:0}));localStorage.setItem('j-cel','true')")
         await g.goto('http://127.0.0.1:8790/juego.html'); await g.wait_for_timeout(8000)
         errs and print('NO PASÓ',errs[:2]);print('errores',errs[:3]); print('estado:',await g.text_content('#lobstat'))
         try: print('log:',await g.evaluate('__j.NH.net.log'))

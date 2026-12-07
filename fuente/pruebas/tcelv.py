@@ -43,7 +43,7 @@ async def main():
         ok(await po.evaluate('document.querySelectorAll("#gvwho .gv-bl i").length')>=1,'se ven los cuadritos de quien escribe'); ok(w in await po.text_content('#gvwn'),'dice quién contesta')
         await pw.keyboard.type(A[0][3:],delay=20); await pw.keyboard.press('Enter')
         await until(po,'document.querySelector("#gvwho").classList.contains("hit")',8000); ok(True,'dice que sí estaba')
-        await until(po,'document.querySelector("#gvboard li.on")',6000); ok(A[0].upper() in (await po.text_content('#gvboard li.on')).upper(),'la respuesta sale en el tablero')
+        await until(po,'document.querySelector("#gvboard li.on")&&!document.querySelector("#gvboard li.on .bl")',6000); ok(A[0].upper() in (await po.text_content('#gvboard li.on')).upper(),'la respuesta sale en el tablero')
         for m in range(3):
             await until(pw,'!document.querySelector("#ask").hidden&&!document.querySelector("#aski").disabled',12000); await pw.click('#aski'); await pw.keyboard.type('zzqq'+str(m),delay=15); await pw.keyboard.press('Enter')
             await until(po,f'document.querySelectorAll("#gvx i.on").length==={m+1}',8000)
