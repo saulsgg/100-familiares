@@ -1290,6 +1290,11 @@ Ya se aplicaron todas (títulos, «Tiempo borrado» y burrito, aprobados y publi
   «¿Cuenta?») y `tmenu` (la hoja de novedades tapaba un botón si la prueba escribía el nombre antes de que el celular las revisara;
   ahora la prueba las marca como vistas, como las demás). Antes, `tpase` encontró un error de verdad: dos toques seguidos en el aviso
   de desbloqueo cerraban también el siguiente (`box._hd` en `unlHide`, `app.js`).
+  La publicación de la v96 en GitHub Pages se quedó horas «en fila» sin empezar; desde aquí GitHub no deja cancelarla ni
+  relanzarla («ya está corriendo») y la ruta de Pages de la API está cerrada. Lo que sí la relanza: un commit nuevo (con un
+  cambio de verdad, nunca vacío) a `main`. Para saber qué está publicado: `gh api repos/<dueño>/<repo>/deployments` (la última
+  de `github-pages` y su commit); la página en línea no se puede abrir desde aquí.
+- Un **set cyberpunk original** como premio de diciembre se pidió y luego se descartó (dic 2026, lo dijo el dueño): no proponerlo.
 - Ronda de la v95: 116 bien y `tpapu`, que encontró un error de verdad: con el juego achicado en la compu (`j_big.js`), los efectos
   que mueven `#game` con `transform` (temblores, brincos) lo regresaban a su tamaño mientras duraban. Se arregló achicando con la
   propiedad `scale` (ver la v95 arriba).
