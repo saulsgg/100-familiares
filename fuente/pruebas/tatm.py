@@ -87,8 +87,10 @@ async def main():
         # ---- modo ligero: solo el gris y aparecer
         await g.evaluate('document.documentElement.classList.add("lite")')
         t=await g.evaluate('''(async()=>{const li=document.querySelector("#lteams li[data-uid]")||document.body;const t0=performance.now();const pr=ENT.fx("ce_creador",li,{p:{n:"Max"}});
-          await new Promise(r=>setTimeout(r,230));const g=[...document.querySelectorAll(".ent-a")].find(d=>getComputedStyle(d).mixBlendMode==="saturation");const op=g?+getComputedStyle(g).opacity:0;
-          const hand=!!document.querySelector(".ent-a i");await pr;return [performance.now()-t0,op,hand]})()''')
+          /* lo más gris que llega (antes se medía a los 230 ms justos y con la máquina ocupada todavía iba entrando) */
+          let op=0,hand=false,done=false;pr.then(()=>done=true);
+          while(!done&&performance.now()-t0<2500){await new Promise(r=>setTimeout(r,25));const g=[...document.querySelectorAll(".ent-a")].find(d=>getComputedStyle(d).mixBlendMode==="saturation");if(g)op=Math.max(op,+getComputedStyle(g).opacity);hand=hand||!!document.querySelector(".ent-a i")}
+          await pr;return [performance.now()-t0,op,hand]})()''')
         print("   ligero",t);ok(t[1]==1 and not t[2] and t[0]<1800,'modo ligero: solo un gris que entra y sale, sin esfera, y aparece (%d ms)'%t[0])
         await g.evaluate('document.documentElement.classList.remove("lite")')
         # ---- en la tienda/vestidor del celular: muestra chiquita, sin congelar nada
