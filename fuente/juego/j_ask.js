@@ -31,7 +31,7 @@ function tellAsk(A,m){A.uids.forEach(u=>{const p=NH.P.get(u);if(p)nhTo(p,{t:'jud
 /* el recuadro de la pantalla grande: quién contesta y lo que escribió */
 var SAYAV='',SAYAU=-1,SAYWR='',SAYBU='',SAYTI='';
 /* el título del jugador junto a su nombre (con su efecto) */
-function sayTi(t){const e=$('#sayti');if(!e)return;const n=t?lgTitle(t):'';e.hidden=!n;e.textContent=n?'«'+n+'»':'';e.className='j-sayti'+(n?titCls(t):'')}
+function sayTi(t){const e=$('#sayti');if(!e)return;const n=t?lgTitle(t):'';e.hidden=!n;titSet(e,n?t:'',n?'«'+n+'»':'',1);e.className='j-sayti'+(n?titCls(t):'')}
 /* clase de la burbuja de chat (bu_x → bu-x) para el globo de «está escribiendo» */
 const buCls=b=>typeof b==='string'&&/^bu_[a-z]+$/.test(b)?' shop-bu bu-'+b.slice(3):'';
 function showSay(t,name,st,av,p){const s=$('#say');s.style.setProperty('--tc',TCOL[t]);s.className='j-say typing';SAYAV=av||AV[t];SAYAU=pAu(p);SAYWR=p&&p.eq?p.eq.w:'';SAYBU=p&&p.eq?p.eq.bu||'':'';$('#saytb').className='j-typb'+buCls(SAYBU);SAYTI=p&&p.eq&&p.eq.t||'';sayTi(SAYTI);

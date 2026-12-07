@@ -467,6 +467,8 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 #shw .sh-side.sh-c2 .sh-pc .sh-av{margin:4px auto 8px}
 #shw .sh-side.sh-c2 .sh-pc b{font-size:20px}
 #shw .sh-side.sh-c2 .sh-pc .sh-tt{font-size:11px;margin:2px 0 4px;min-height:14px}
+/* títulos con efecto (.tit-x en cmd.css): espacio arriba para sus adornos (corona, estrellas…) sin mover nada */
+#shw .sh-pc .sh-tt{padding-top:.7em;margin-top:calc(5px - .7em)}#shw .sh-side.sh-c2 .sh-pc .sh-tt{margin-top:calc(2px - .7em)}
 #shw .sh-side.sh-c2 .sh-pc .sh-d{padding:3px 4px;margin-top:4px;border-radius:10px}
 #shw .sh-side.sh-c2 .sh-pc .sh-d strong{font-size:19px}#shw .sh-side.sh-c2 .sh-pc .sh-d strong.sh-l{font-size:15px;line-height:1.25}
 #shw .sh-side.sh-c2 .sh-pc .sh-d small{font-size:10px;margin-top:0}
@@ -488,6 +490,7 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 #shw .sh-pl .sh-av{margin:0 auto 10px}
 #shw .sh-pl b{display:block;font:400 30px 'Lilita One',Rubik,sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #shw .sh-pl span{display:block;font:800 14px Rubik,sans-serif;min-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shw .sh-pl span{padding-top:.7em;margin-top:-.7em}
 #shw .sh-pl small{display:block;font:800 13px Rubik,sans-serif;margin-top:2px}
 #shw .sh-pl .sh-why{display:block;font:800 14px Rubik,sans-serif;font-style:normal;color:#ffd23f;margin-top:5px;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 #shw .sh-hl{position:absolute;left:140px;top:70px;width:1000px;height:570px;border-radius:30px;background:linear-gradient(165deg,#3a1a50,#24102f);border:3px solid var(--hc);box-shadow:0 0 40px -6px var(--hc);overflow:hidden;opacity:0;box-sizing:border-box}

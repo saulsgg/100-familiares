@@ -147,6 +147,314 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .tit-sec::after{content:'✦';position:absolute;right:-.9em;top:-.4em;font-size:.7em;color:#ffd0d8;-webkit-text-fill-color:#ffd0d8;text-shadow:0 0 6px #ff2b4d;pointer-events:none;animation:titSpark 1.8s ease-in-out infinite}
 @keyframes titSpark{0%,100%{opacity:0;transform:scale(.4) rotate(0deg)}40%{opacity:1;transform:scale(1.1) rotate(90deg)}70%{opacity:.6;transform:scale(.8) rotate(160deg)}}
 .lite .tit-leg,.lite .tit-mit,.lite .tit-sec,.lite .tit-sec::after{animation:none;filter:none}
+/* ===================== TÍTULOS CON EFECTO PROPIO (dic 2026; titCls/titH/TXL en logros.js) =====================
+   Cada logro legendario, mítico o secreto trae el suyo: legendario = su tema y un movimiento · mítico = dos capas y
+   partículas · secreto = una historia corta. La palabra va en <t-w>: su letra de verdad es el CONTORNO (trazo grueso y una
+   sombrita abajo) y una copia encima (::after) es el RELLENO con su degradado, así se lee limpio en grande y en chiquito.
+   Si el efecto mueve letras, cada una va en su <t-l> con lo mismo. Adornos en <t-d> (sin texto). .s = chiquito (junto al
+   nombre): más discreto. .tx4/.tx5/.tx6 = la rareza que tiene hoy (si bajó, se quitan las capas de más).
+   Variables de cada tema: --x1 (color si llega sin armar), --xo (contorno), --xg (relleno), --xh (brillo de atrás).
+   Solo se anima transform, opacity, background-position o clip-path de cosas chiquitas. En ligero, tele vieja o «menos
+   movimiento» todo queda quieto en su «pose» (sin animación cada adorno ya se ve bonito). */
+.tit-x{--xo:#2a0f3a;--xh:rgba(0,0,0,0);--xg:linear-gradient(#fff,#fff);color:var(--x1,#ffd76a)!important;font-style:normal;white-space:nowrap;text-shadow:0 .06em 0 var(--xo);
+  --s4w:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'><defs><radialGradient id='g'><stop offset='0' stop-color='%23fff' stop-opacity='.85'/><stop offset='1' stop-color='%23fff' stop-opacity='0'/></radialGradient></defs><circle r='6.5' fill='url(%23g)'/><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%23fff'/></svg>");
+  --s4y:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%23ffd23f'/><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%23fffbe6' transform='scale(.5)'/></svg>");
+  --s4p:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%23ff6fb0'/><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%23fff0f7' transform='scale(.5)'/></svg>");
+  --s4a:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%2364e3f5'/><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%23fff' transform='scale(.5)'/></svg>");
+  --crw:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -19 48 36'><defs><linearGradient id='c' x2='0' y2='1'><stop offset='0' stop-color='%23fff6c4'/><stop offset='.45' stop-color='%23ffd23f'/><stop offset='1' stop-color='%23f0a000'/></linearGradient></defs><path d='M-16 10L-19.5-8L-8 0L0-13L8 0L19.5-8L16 10Z' fill='url(%23c)' stroke='%23462400' stroke-width='5' stroke-linejoin='round' paint-order='stroke'/><path d='M-16.5 7.5H16.5V13.5H-16.5Z' fill='%23f0a000' stroke='%23462400' stroke-width='4' stroke-linejoin='round' paint-order='stroke'/><circle cy='1.5' r='3.4' fill='%23ff2d8a' stroke='%23462400' stroke-width='1.8'/><circle cx='-19.5' cy='-8' r='3' fill='%23fff3b0' stroke='%23462400' stroke-width='1.8'/><circle cy='-13' r='3' fill='%23fff3b0' stroke='%23462400' stroke-width='1.8'/><circle cx='19.5' cy='-8' r='3' fill='%23fff3b0' stroke='%23462400' stroke-width='1.8'/><path d='M-11 4.5L-12.8-1.5' stroke='%23fffbe0' stroke-width='2' stroke-linecap='round'/></svg>")}
+.tit-x t-w{position:relative;z-index:0;display:inline-block;vertical-align:baseline;margin:0 .06em;white-space:nowrap;line-height:1.2;font-style:normal;font-kerning:none;font-variant-ligatures:none;
+  color:var(--xo);-webkit-text-stroke:.15em var(--xo);text-shadow:0 .07em 0 var(--xo),0 0 .45em var(--xh)}
+.tit-x t-w.s{-webkit-text-stroke-width:.12em;text-shadow:0 .05em 0 var(--xo),0 0 .3em var(--xh)}
+.tit-x t-w::before,.tit-x t-w::after,.tit-x t-l::before,.tit-x t-l::after,.tit-x t-d::before,.tit-x t-d::after{position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:0 transparent;text-shadow:none;pointer-events:none;white-space:nowrap}
+.tit-x t-w{padding-left:var(--pl,0);padding-right:var(--pr,0)}.tit-x t-w::before,.tit-x t-w::after{left:var(--pl,0);right:var(--pr,0);white-space:inherit}
+.tit-x t-g{white-space:nowrap}
+.tit-x t-w::after{content:attr(data-t);z-index:1;background:var(--xg);-webkit-background-clip:text;background-clip:text}
+.tit-x t-w.L::after{content:none}
+.tit-x t-l{position:relative;display:inline-block}
+.tit-x t-l::after{content:attr(data-c);z-index:1;background:var(--xg);-webkit-background-clip:text;background-clip:text}
+.tit-x t-d{position:absolute;z-index:3;display:block;pointer-events:none;background-repeat:no-repeat;background-position:50% 50%;background-size:contain}
+/* una copia de la palabra encima del relleno (brillos, destellos): cada efecto pone su fondo */
+.tx-rayo t-w::before,.tx-guante t-w::before,.tx-relperf t-w::before,.tx-piedad t-w::before,.tx-asalto t-w::before,.tx-barrida t-w::before,
+.tx-imparable t-w::before,.tx-rompe t-w::before,.tx-invicto t-w::before,.tx-perfecto t-w::before,.tx-luz t-w::before,.tx-muralla t-w::before,
+.tx-bicampeon t-w::before,.tx-destino t-w::before{content:attr(data-t);z-index:2;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat}
+
+/* ---------- LEGENDARIOS: su tema y un movimiento ---------- */
+/* Rayo: amarillo eléctrico con brillo turquesa; un fogonazo blanco cruza la palabra y el rayito chisporrotea */
+.tx-rayo{--x1:#ffe94a;--xo:#25135c;--xh:rgba(0,229,255,.55);--xg:linear-gradient(180deg,#fffde8 22%,#fff36a 42%,#ffd400 62%,#ffa000 86%)}
+.tx-rayo t-w{--pr:.74em}
+.tx-rayo t-w::before{background-image:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(200,255,255,.7) 45%,#fff 48.5%,#fff 51.5%,rgba(200,255,255,.7) 55%,rgba(255,255,255,0) 60%);background-size:300% 100%;background-position:100% 0;animation:txRay 3.2s cubic-bezier(.55,0,.45,1) infinite}
+@keyframes txRay{0%,60%{background-position:100% 0}78%,100%{background-position:0 0}}
+.tx-rayo t-d.b{right:.02em;top:.06em;width:.62em;height:1em;transform-origin:50% 60%;animation:txBolt 3.2s linear infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -2 26 34'><defs><linearGradient id='g' x2='0' y2='1'><stop offset='.1' stop-color='%23fffde8'/><stop offset='.45' stop-color='%23fff36a'/><stop offset='.7' stop-color='%23ffd400'/><stop offset='1' stop-color='%23ffa000'/></linearGradient></defs><path d='M13.5 1L3 17.5H9.6L6.4 29L18.5 11.4H11.8L15.6 1Z' fill='none' stroke='%2300e5ff' stroke-opacity='.35' stroke-width='9' stroke-linejoin='round'/><path d='M13.5 1L3 17.5H9.6L6.4 29L18.5 11.4H11.8L15.6 1Z' fill='url(%23g)' stroke='%2325135c' stroke-width='4.6' stroke-linejoin='round' paint-order='stroke'/><path d='M12.8 3.6L7 13.8' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/></svg>")}
+@keyframes txBolt{0%,72%{opacity:1;transform:none}73%{opacity:.25}75%{opacity:1;transform:scale(1.35) rotate(-10deg)}78%{opacity:.35;transform:scale(1.1)}81%{opacity:1;transform:scale(1.22) rotate(6deg)}90%,100%{opacity:1;transform:none}}
+/* Guante blanco: blanco perla con contorno marino; un brillo de seda pasa despacio y al final destella una estrellita */
+.tx-guante{--x1:#f4f7ff;--xo:#1a2048;--xh:rgba(170,195,255,.35);--xg:linear-gradient(180deg,#ffffff 24%,#f3f6fc 44%,#cdd7e6 64%,#93a3bf 86%)}
+.tx-guante t-w{--pr:.12em}
+.tx-guante t-w::before{background-image:linear-gradient(108deg,rgba(255,255,255,0) 38%,rgba(255,180,220,.8) 45%,rgba(255,255,255,.95) 50%,rgba(170,210,255,.85) 55%,rgba(255,255,255,0) 62%);background-size:300% 100%;background-position:100% 0;animation:txSatin 5s cubic-bezier(.45,0,.35,1) infinite}
+@keyframes txSatin{0%,24%{background-position:100% 0}70%,100%{background-position:0 0}}
+.tx-guante t-d.g{right:-.24em;top:-.28em;width:.62em;height:.62em;background-image:var(--s4w);transform:scale(.55) rotate(45deg);animation:txGlint 5s ease-out infinite}
+@keyframes txGlint{0%,62%{transform:scale(0) rotate(0)}70%{transform:scale(1.1) rotate(45deg)}82%,100%{transform:scale(0) rotate(90deg)}}
+/* Relámpago perfecto: oro con contorno y brillo morado; una barra de carga se llena de punta a punta y salta un destello */
+.tx-relperf{--x1:#ffd23f;--xo:#2d0e5a;--xh:rgba(139,92,246,.7);--xg:linear-gradient(180deg,#fff7d1 22%,#ffdf5a 42%,#ffbe1a 62%,#e08a00 86%)}
+.tx-relperf t-w::before{background-image:linear-gradient(90deg,rgba(220,200,255,.35) 0,rgba(245,238,255,.92) 40%,#fff 47.5%,#e6d8ff 48.8%,#8b5cf6 49.5%,rgba(139,92,246,0) 50%);background-size:200% 100%;background-position:100% 0;animation:txCharge 3.8s infinite}
+@keyframes txCharge{0%,34%{background-position:100% 0;opacity:1;animation-timing-function:linear}58%{background-position:0 0;opacity:1}64%{opacity:1}80%,100%{background-position:0 0;opacity:0}}
+.tx-relperf t-d.s{right:-.3em;top:-.26em;width:.6em;height:.6em;background-image:var(--s4y);transform:scale(.7) rotate(20deg);animation:txPop 3.8s ease-out infinite}
+@keyframes txPop{0%,57%{transform:scale(0) rotate(-30deg)}63%{transform:scale(1.25) rotate(20deg)}72%{transform:scale(.85) rotate(45deg)}86%,100%{transform:scale(0) rotate(90deg)}}
+/* Sin piedad: rojo de golpe con contorno casi negro; da un madrazo (se infla, se aplasta), se pone al blanco y sale una onda */
+.tx-piedad{--x1:#ff5a4a;--xo:#320006;--xh:rgba(255,40,40,.5);--xg:linear-gradient(180deg,#ffe3dc 20%,#ff7a62 40%,#ec2a22 60%,#a50c0c 86%)}
+.tx-piedad t-w{transform-origin:50% 62%;animation:txPunch 3.4s cubic-bezier(.3,0,.3,1) infinite}
+@keyframes txPunch{0%,68%{transform:none}74%{transform:scale(1.17) rotate(-3.5deg)}78%{transform:scale(.94) rotate(1.5deg)}82%{transform:scale(1.04)}86%,100%{transform:none}}
+.tx-piedad t-w::before{background-image:linear-gradient(180deg,#fff 30%,#ffe6c4 60%,#ffb08a 85%);opacity:0;animation:txWhite 3.4s infinite}
+@keyframes txWhite{0%,74%{opacity:0}77%{opacity:1}92%,100%{opacity:0}}
+.tx-piedad t-d.k{left:-.4em;right:-.4em;top:-.2em;bottom:-.2em;z-index:-1;border-radius:50%;border:.06em solid #ff6a50;opacity:0;transform:scale(.2);animation:txRing 3.4s ease-out infinite}
+@keyframes txRing{0%,76%{opacity:0;transform:scale(.2)}78%{opacity:.9}94%,100%{opacity:0;transform:scale(1.15,1.4)}}
+/* Mano de trueno: hielo turquesa a azul eléctrico; la tormenta truena: dos relámpagos que iluminan la palabra y retumba */
+.tx-trueno{--x1:#9ff6ff;--xo:#100848;--xh:rgba(90,61,255,.6);--xg:linear-gradient(180deg,#f2feff 22%,#a8f7ff 42%,#5cc6ff 62%,#5b4dff 86%)}
+.tx-trueno t-w{animation:txRumble 3.2s linear infinite}
+@keyframes txRumble{0%,62%,84%,100%{transform:none}64%{transform:translate(.035em,-.02em)}66%{transform:translate(-.035em,.02em)}68%{transform:translate(.025em,.025em)}70%{transform:translate(-.03em,-.01em)}73%{transform:translate(.02em,0)}76%{transform:translate(-.015em,.01em)}79%{transform:translate(.01em,0)}}
+.tx-trueno t-w::before{content:attr(data-t);z-index:2;color:#fff;text-shadow:0 0 .22em #d4fcff,0 0 .55em #7d6bff;opacity:0;animation:txStrobe 3.2s linear infinite}
+@keyframes txStrobe{0%,62%{opacity:0}63%{opacity:1}65.5%{opacity:.08}67%{opacity:.95}70%{opacity:.2}73.5%{opacity:.7}82%,100%{opacity:0}}
+/* El sabio: turquesa de tinta con renglón de oro; una pluma escribe la línea dorada debajo de la palabra */
+.tx-sabio{--x1:#5fe6d6;--xo:#04302d;--xh:rgba(255,210,63,.18);--xg:linear-gradient(180deg,#e8fffb 22%,#7af2e3 42%,#25bfae 62%,#0d7f76 86%)}
+.tx-sabio t-d.u{left:-.04em;right:-.04em;bottom:.02em;height:.1em;z-index:-1;border-radius:.06em;background:linear-gradient(90deg,rgba(255,210,63,0),#ffd23f .25em,#ffe27a 60%,#ffb020 calc(100% - .2em),rgba(255,176,32,0));box-shadow:0 .035em 0 #5c3d00;transform-origin:0 50%;animation:txInk 5.2s cubic-bezier(.55,0,.35,1) infinite}
+@keyframes txInk{0%,6%{transform:scaleX(0);opacity:1}44%{transform:scaleX(1)}82%{transform:scaleX(1);opacity:1}94%,100%{transform:scaleX(1);opacity:0}}
+.tx-sabio t-d.p{left:-.2em;right:.2em;bottom:-.1em;height:.4em;background:radial-gradient(circle at .2em 50%,#fff 0,#fff .035em,#fff3c4 .06em,rgba(255,210,63,.55) .1em,rgba(255,210,63,0) .18em);opacity:0;animation:txNib 5.2s cubic-bezier(.55,0,.35,1) infinite}
+@keyframes txNib{0%,6%{transform:none;opacity:0}9%{opacity:1}44%{transform:translateX(100%);opacity:1}52%,100%{transform:translateX(100%);opacity:0}}
+/* Asalto perfecto: rosa ladrón en la oscuridad, con su antifaz; la linterna del guardia barre la palabra de ida y vuelta */
+.tx-asalto{--x1:#ff6f92;--xo:#1a0820;--xh:rgba(255,59,107,.3);--xg:linear-gradient(180deg,#ffbfd0 22%,#ff5c84 42%,#d81f50 62%,#8c0f36 86%)}
+.tx-asalto t-w{--pl:1.16em}
+.tx-asalto t-w::before{background-image:radial-gradient(closest-side,#fff 0,rgba(255,242,246,.95) 35%,rgba(255,180,200,.55) 65%,rgba(255,150,180,0));background-size:1.7em 200%;background-position:50% 50%;animation:txSpot 4.6s ease-in-out infinite alternate}
+@keyframes txSpot{0%,12%{background-position:-18% 50%}88%,100%{background-position:118% 50%}}
+.tx-asalto t-d.m{left:.02em;top:.33em;width:1.04em;height:.6em;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 48 28'><path d='M3 8Q12 1 23 6Q34 1 43 8Q46 18 35 21Q27 23 23 15Q19 23 11 21Q0 18 3 8Z' fill='%233a1446' stroke='%231a0820' stroke-width='5' stroke-linejoin='round' paint-order='stroke'/><path d='M7 8Q13 4.6 19 7.6' fill='none' stroke='%23ff7aa0' stroke-width='2' stroke-linecap='round'/><ellipse cx='13' cy='12.4' rx='4.6' ry='3' fill='%23ffe2ea'/><ellipse cx='33' cy='12.4' rx='4.6' ry='3' fill='%23ffe2ea'/></svg>")}
+/* Barrida: blanco aguamarina, de rechinido de limpio; una franja limpia la palabra y le brotan tres destellos */
+.tx-barrida{--x1:#c9f7ff;--xo:#053744;--xh:rgba(34,211,238,.45);--xg:linear-gradient(180deg,#ffffff 24%,#e3fbff 44%,#8de8f7 64%,#24bcdc 86%)}
+.tx-barrida t-w::before{background-image:linear-gradient(96deg,rgba(255,255,255,0) 46%,rgba(200,250,255,.65) 48.5%,#fff 49.6%,#fff 50.4%,rgba(255,255,255,0) 52%);background-size:300% 100%;background-position:100% 0;animation:txWipe 3.8s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes txWipe{0%,6%{background-position:100% 0}34%,100%{background-position:0 0}}
+.tx-barrida t-d{width:.5em;height:.5em;background-image:var(--s4a);transform:scale(0);animation:txTw 3.8s ease-out infinite}
+.tx-barrida t-d.s1{left:-.14em;top:-.12em;transform:scale(.6);animation-delay:-3.3s}
+.tx-barrida t-d.s2{left:44%;top:.62em;animation-delay:-3.0s}
+.tx-barrida t-d.s3{right:-.2em;top:-.18em;transform:scale(.7);animation-delay:-2.7s}
+@keyframes txTw{0%,10%{transform:scale(0) rotate(0)}17%{transform:scale(1.05) rotate(45deg)}28%,100%{transform:scale(0) rotate(90deg)}}
+/* Daitaku Helios: oro de sol con el contorno azul rey de la corredora; su solecito gira al frente */
+.tx-helios{--x1:#ffc93a;--xo:#19288a;--xh:rgba(255,160,40,.5);--xg:linear-gradient(180deg,#fff8c8 22%,#ffdb4a 42%,#ffab22 62%,#ff7a1a 86%)}
+.tx-helios t-w{--pl:1.24em}
+.tx-helios t-d.s{left:.04em;top:.04em;width:1.12em;height:1.12em;animation:txSpin 10s linear infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-25 -25 50 50'><path d='M1.4 -11.9L8.2 -19.9L7.5 -9.4ZM9.4 -7.5L19.9 -8.2L11.9 -1.4ZM11.9 1.4L19.9 8.2L9.4 7.5ZM7.5 9.4L8.2 19.9L1.4 11.9ZM-1.4 11.9L-8.2 19.9L-7.5 9.4ZM-9.4 7.5L-19.9 8.2L-11.9 1.4ZM-11.9 -1.4L-19.9 -8.2L-9.4 -7.5ZM-7.5 -9.4L-8.2 -19.9L-1.4 -11.9Z' fill='%23ffa820' stroke='%2319288a' stroke-width='4.2' stroke-linejoin='round' paint-order='stroke'/><circle r='12.6' fill='%23ffd23f' stroke='%2319288a' stroke-width='4.2' paint-order='stroke'/><circle r='8.8' fill='%23ffe680'/><circle cx='-4' cy='-4.2' r='3' fill='%23fffbe8'/></svg>")}
+@keyframes txSpin{to{transform:rotate(1turn)}}
+/* Imparable: letras de brasa (aura «Racha de fuego»): la lumbre corre y respira por dentro de cada letra */
+.tx-imparable{--x1:#ff9a1a;--xo:#300a00;--xh:rgba(255,90,0,.5);--xg:linear-gradient(180deg,#ffcf73 20%,#ff8f1f 40%,#e8480a 60%,#a51d00 86%)}
+.tx-imparable t-w::before{background-image:linear-gradient(90deg,rgba(255,240,170,0) 0,rgba(255,244,180,.95) 8%,rgba(255,200,60,.3) 15%,rgba(255,240,170,0) 21%,rgba(255,236,150,.8) 31%,rgba(255,240,170,0) 38%,rgba(255,248,196,.95) 48%,rgba(255,200,60,.3) 54%,rgba(255,240,170,0) 60%,rgba(255,236,150,.85) 71%,rgba(255,240,170,0) 79%,rgba(255,248,196,.9) 90%,rgba(255,240,170,0) 100%);background-repeat:repeat-x;background-size:3.4em 100%;opacity:.75;animation:txHeat 3.4s linear infinite,txBreath 1.3s ease-in-out infinite alternate}
+@keyframes txHeat{to{background-position:3.4em 0}}
+@keyframes txBreath{from{opacity:.35}to{opacity:1}}
+/* Mata gigantes: lila de rey con contorno morado; una piedrita de resortera le tumba la coronita y la corona regresa */
+.tx-gigantes{--x1:#cdb4ff;--xo:#220a50;--xh:rgba(139,92,246,.5);--xg:linear-gradient(180deg,#f8f2ff 22%,#d8c2ff 42%,#a57cff 62%,#7442e8 86%)}
+.tx-gigantes t-d.c{left:-.3em;top:-.6em;width:.94em;height:.7em;background-image:var(--crw);transform:rotate(-16deg);transform-origin:50% 90%;animation:txCrown 4.2s cubic-bezier(.3,0,.4,1) infinite}
+@keyframes txCrown{0%,44%{transform:rotate(-16deg);opacity:1}46%{transform:translate(.03em,-.1em) rotate(-2deg);opacity:1}54%{transform:translate(-.42em,-.36em) rotate(-110deg);opacity:1}64%{transform:translate(-.72em,.5em) rotate(-230deg);opacity:0}78%{transform:translate(0,-.45em) rotate(-16deg);opacity:0}84%{transform:translate(0,.04em) rotate(-16deg);opacity:1}88%{transform:translate(0,-.06em) rotate(-16deg)}92%,100%{transform:rotate(-16deg);opacity:1}}
+.tx-gigantes t-d.p{left:-.7em;top:1em;width:.24em;height:.24em;box-shadow:0 0 0 .04em #2a1450;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4f0ff,#a89cc0 60%,#5a5070);opacity:0;animation:txPeb 4.2s cubic-bezier(.2,.6,.4,1) infinite}
+@keyframes txPeb{0%,32%{opacity:0;transform:none}34%{opacity:1}45%{opacity:1;transform:translate(.62em,-1.3em)}46%,100%{opacity:0;transform:translate(.62em,-1.3em)}}
+.tx-gigantes t-d.f{left:-.2em;top:-.66em;width:.8em;height:.8em;background-image:var(--s4w);transform:scale(0);animation:txHit 4.2s ease-out infinite}
+@keyframes txHit{0%,44%{transform:scale(0)}47%{transform:scale(1.2) rotate(30deg)}56%,100%{transform:scale(0) rotate(60deg)}}
+
+/* ---------- MÍTICOS: dos capas y partículas ---------- */
+/* Rompe ruletas: cada letra es un gajo de la ruleta (rosa, amarillo, turquesa, azul) y los colores corren como foquitos;
+   de pronto se cuartea, tiembla, truena con un destello y le saltan pedacitos */
+.tx-rompe{--x1:#ffd23f;--xo:#2a0f3a;--xh:rgba(255,92,154,.35)}
+.tx-rompe t-l::after{background:linear-gradient(180deg,#ffd6e6 4%,#ff6aa2 13%,#e23a7c 21%,#a81858 25%,#fff3b8 25%,#ffd84a 38%,#f0b000 46%,#b37800 50%,#d6fff8 50%,#52e6d2 63%,#18b2a0 71%,#0d7a6e 75%,#dde7ff 75%,#6f98ff 88%,#3a62e0 96%,#2445b0 100%);background-size:100% 400%;background-position:0 0;animation:txSeg 2s steps(4,end) infinite;animation-delay:calc(var(--i) * -.5s)}
+@keyframes txSeg{to{background-position:0 133.333%}}
+.tx-rompe t-w{animation:txShake 3.6s linear infinite}
+@keyframes txShake{0%,60%,74%,100%{transform:none}61%{transform:translate(-.05em,.02em) rotate(-1.5deg)}63%{transform:translate(.05em,-.02em) rotate(1.5deg)}65%{transform:translate(-.035em,.01em) rotate(-1deg)}67%{transform:translate(.025em,0) rotate(.6deg)}70%{transform:translate(-.01em,0)}}
+.tx-rompe t-w::before{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24' preserveAspectRatio='none'><path d='M38 0L35 6L41 10L36 15L40 19L37 24M36 15L27 18L22 24M70 0L73 5L68 9L72 14L69 24' fill='none' stroke='%23ffffff' stroke-opacity='.9' stroke-width='3.4' stroke-linejoin='round' vector-effect='non-scaling-stroke' transform='translate(.9 0)'/><path d='M38 0L35 6L41 10L36 15L40 19L37 24M36 15L27 18L22 24M70 0L73 5L68 9L72 14L69 24' fill='none' stroke='%232a0f3a' stroke-width='2.2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/></svg>");background-size:100% 100%;opacity:0;animation:txCrack 3.6s infinite}
+@keyframes txCrack{0%,60.5%{opacity:0}61%,84%{opacity:1}94%,100%{opacity:0}}
+.tx-rompe t-d.f{left:37%;top:50%;width:1em;height:1em;margin:-.5em 0 0 -.5em;background-image:var(--s4w);transform:scale(0);animation:txBurst 3.6s ease-out infinite}
+@keyframes txBurst{0%,60.5%{transform:scale(0)}62.5%{transform:scale(1.3) rotate(20deg)}74%,100%{transform:scale(0) rotate(50deg)}}
+.tx-rompe t-d.s1,.tx-rompe t-d.s2,.tx-rompe t-d.s3,.tx-rompe t-d.s4{left:37%;top:46%;width:.2em;height:.2em;margin:-.1em 0 0 -.1em;border-radius:.03em;box-shadow:0 0 0 .035em #2a0f3a;opacity:0;animation:txShard 3.6s cubic-bezier(.2,.7,.4,1) infinite}
+.tx-rompe t-d.s1{background:#ff5c9a;--sx:-.95em;--sy:-.62em}.tx-rompe t-d.s2{background:#ffd23f;--sx:.8em;--sy:-.72em}
+.tx-rompe t-d.s3{background:#3fe0cc;--sx:-.55em;--sy:.55em}.tx-rompe t-d.s4{background:#5b8cff;--sx:1.05em;--sy:.35em}
+@keyframes txShard{0%,60.5%{opacity:0;transform:none}61.5%{opacity:1;transform:rotate(45deg)}80%{opacity:1;transform:translate(var(--sx),var(--sy)) rotate(300deg)}88%,100%{opacity:0;transform:translate(var(--sx),calc(var(--sy) + .45em)) rotate(400deg)}}
+/* Invicto: acero azul y blanco (aura «Escudo de racha»); arriba se prenden 5 estrellas una por una (la racha), laten
+   juntas y un brillo de escudo dorado recorre la palabra */
+.tx-invicto{--x1:#cfe0ff;--xo:#0a1852;--xh:rgba(59,109,255,.55);--xg:linear-gradient(180deg,#ffffff 22%,#e2ecff 40%,#a8c2ff 58%,#5a82f5 76%,#2d50c8 90%)}
+.tx-invicto t-w::before{background-image:linear-gradient(110deg,rgba(255,255,255,0) 41%,rgba(255,232,160,.85) 47.5%,#fff 50%,rgba(255,232,160,.85) 52.5%,rgba(255,255,255,0) 59%);background-size:300% 100%;background-position:100% 0;animation:txShield 4s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes txShield{0%,50%{background-position:100% 0}72%,100%{background-position:0 0}}
+.tx-invicto t-d.st{left:50%;top:-.6em;width:2.9em;height:.58em;margin-left:-1.45em;animation:txStP 4s ease-out infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'><path d='M10 1.9L12.1 7.6L18.2 7.8L13.4 11.6L15.1 17.5L10 14.1L4.9 17.5L6.6 11.6L1.8 7.8L7.9 7.6ZM30 1.9L32.1 7.6L38.2 7.8L33.4 11.6L35.1 17.5L30 14.1L24.9 17.5L26.6 11.6L21.8 7.8L27.9 7.6ZM50 1.9L52.1 7.6L58.2 7.8L53.4 11.6L55.1 17.5L50 14.1L44.9 17.5L46.6 11.6L41.8 7.8L47.9 7.6ZM70 1.9L72.1 7.6L78.2 7.8L73.4 11.6L75.1 17.5L70 14.1L64.9 17.5L66.6 11.6L61.8 7.8L67.9 7.6ZM90 1.9L92.1 7.6L98.2 7.8L93.4 11.6L95.1 17.5L90 14.1L84.9 17.5L86.6 11.6L81.8 7.8L87.9 7.6Z' fill='%232a3470' stroke='%230a1852' stroke-width='3' stroke-linejoin='round' paint-order='stroke'/></svg>")}
+.tx-invicto t-d.st::before{content:'';width:100%;height:100%;clip-path:inset(0 0 0 0);animation:txStars 4s infinite;background:no-repeat 0 0/100% 100%;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'><path d='M10 1.9L12.1 7.6L18.2 7.8L13.4 11.6L15.1 17.5L10 14.1L4.9 17.5L6.6 11.6L1.8 7.8L7.9 7.6ZM30 1.9L32.1 7.6L38.2 7.8L33.4 11.6L35.1 17.5L30 14.1L24.9 17.5L26.6 11.6L21.8 7.8L27.9 7.6ZM50 1.9L52.1 7.6L58.2 7.8L53.4 11.6L55.1 17.5L50 14.1L44.9 17.5L46.6 11.6L41.8 7.8L47.9 7.6ZM70 1.9L72.1 7.6L78.2 7.8L73.4 11.6L75.1 17.5L70 14.1L64.9 17.5L66.6 11.6L61.8 7.8L67.9 7.6ZM90 1.9L92.1 7.6L98.2 7.8L93.4 11.6L95.1 17.5L90 14.1L84.9 17.5L86.6 11.6L81.8 7.8L87.9 7.6Z' fill='%23ffd23f' stroke='%235c3a00' stroke-width='3' stroke-linejoin='round' paint-order='stroke'/></svg>")}
+@keyframes txStars{0%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(5,end)}42%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes txStP{0%,42%,56%,100%{transform:none}48%{transform:scale(1.18)}}
+/* Perfecto: oro puro (aura «Círculo perfecto»); un arcoíris holográfico lo recorre sin un error y, al terminar, un aro
+   de oro se abre alrededor y saltan estrellitas */
+.tx-perfecto{--x1:#ffd23f;--xo:#472600;--xh:rgba(255,210,63,.45);--xg:linear-gradient(180deg,#fffbe8 20%,#ffe68a 40%,#ffc41f 60%,#d98a00 86%)}
+.tx-perfecto t-w::before{background-image:linear-gradient(100deg,rgba(255,92,154,0) 32%,rgba(255,92,154,.85) 38%,rgba(255,210,63,.85) 43%,rgba(95,224,106,.85) 48%,rgba(63,224,204,.85) 53%,rgba(139,92,246,.85) 58%,rgba(139,92,246,0) 64%);background-size:300% 100%;background-position:100% 0;animation:txHolo 3.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes txHolo{0%,8%{background-position:100% 0}58%,100%{background-position:0 0}}
+.tx-perfecto t-d.r{left:-.3em;right:-.3em;top:-.12em;bottom:-.12em;z-index:-1;border-radius:50%;border:.06em solid #ffd23f;box-shadow:0 0 .25em rgba(255,210,63,.55),inset 0 0 .2em rgba(255,210,63,.35);opacity:0;transform:scale(.7);animation:txHalo 3.6s ease-out infinite}
+@keyframes txHalo{0%,56%{opacity:0;transform:scale(.7)}60%{opacity:1;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.18,1.35)}}
+.tx-perfecto t-d.s1,.tx-perfecto t-d.s2,.tx-perfecto t-d.s3,.tx-perfecto t-d.s4{width:.44em;height:.44em;margin:-.22em 0 0 -.22em;transform:scale(0);animation:txStar 3.6s ease-out infinite}
+.tx-perfecto t-d.s1{left:6%;top:12%;background-image:var(--s4p);--sx:-.55em;--sy:-.45em}.tx-perfecto t-d.s2{left:94%;top:10%;background-image:var(--s4y);--sx:.55em;--sy:-.5em;transform:scale(.65) rotate(20deg)}
+.tx-perfecto t-d.s3{left:28%;top:92%;background-image:var(--s4a);--sx:-.3em;--sy:.45em}.tx-perfecto t-d.s4{left:74%;top:94%;background-image:var(--s4w);--sx:.35em;--sy:.42em}
+@keyframes txStar{0%,57%{transform:scale(0)}63%{transform:translate(calc(var(--sx) * .5),calc(var(--sy) * .5)) scale(1.1) rotate(30deg)}82%,100%{transform:translate(var(--sx),var(--sy)) scale(0) rotate(90deg)}}
+/* Y la gente dijo…: turquesa de estadio; la palabra hace «la ola» (cada letra se levanta y se pone rosa) y vuela confeti */
+.tx-gente{--x1:#3fe0cc;--xo:#06283a;--xh:rgba(255,92,154,.35);--xg:linear-gradient(180deg,#eefffc 22%,#8ff3e5 42%,#2fcab6 62%,#11968a 86%)}
+.tx-gente t-l{animation:txOla 2.8s cubic-bezier(.35,0,.25,1) infinite;animation-delay:calc(var(--i) * .075s)}
+@keyframes txOla{0%,36%,70%,100%{transform:none}48%{transform:translateY(-.22em) scale(1.06)}60%{transform:translateY(.03em)}}
+.tx-gente t-l::before{content:attr(data-c);z-index:2;background:linear-gradient(180deg,#fff0f6 22%,#ff9ccb 42%,#ff4f97 62%,#cc1a62 86%);-webkit-background-clip:text;background-clip:text;opacity:0;animation:txOlaC 2.8s ease-in-out infinite;animation-delay:calc(var(--i) * .075s)}
+@keyframes txOlaC{0%,36%,68%,100%{opacity:0}46%,52%{opacity:1}}
+.tx-gente t-d.c1,.tx-gente t-d.c2,.tx-gente t-d.c3{top:.05em;width:.17em;height:.3em;box-shadow:0 0 0 .03em rgba(6,40,58,.8);border-radius:.03em;opacity:0;animation:txConf 2.8s ease-out infinite}
+.tx-gente t-d.c1{left:16%;background:#ffd23f;--cx:-.32em;animation-delay:calc(var(--n) * .012s)}
+.tx-gente t-d.c2{left:50%;background:#ff5c9a;--cx:.12em;animation-delay:calc(var(--n) * .037s)}
+.tx-gente t-d.c3{left:84%;background:#3fe0cc;--cx:.36em;animation-delay:calc(var(--n) * .063s)}
+@keyframes txConf{0%,40%{opacity:0;transform:none}44%{opacity:1}56%{transform:translate(var(--cx),-.75em) rotate(180deg)}78%{opacity:1}92%,100%{opacity:0;transform:translate(calc(var(--cx) * 1.6),.1em) rotate(430deg)}}
+/* Remontada imposible: de verde a oro (aura «Despegue»); las letras toman impulso y despegan una tras otra mientras suben
+   flechitas por detrás */
+.tx-remontada{--x1:#6ee36a;--xo:#05331a;--xh:rgba(34,197,94,.45);--xg:linear-gradient(180deg,#fffbd8 20%,#ffe56a 36%,#a8ec6a 52%,#2fcf62 70%,#13893f 88%)}
+.tx-remontada t-l{transform-origin:50% 100%;animation:txUp 3.6s cubic-bezier(.3,0,.25,1) infinite;animation-delay:calc(var(--i) * .055s)}
+@keyframes txUp{0%,28%{transform:none}36%{transform:translateY(.07em) scaleY(.9)}46%{transform:translateY(-.26em)}56%{transform:translateY(.03em)}62%,100%{transform:none}}
+.tx-remontada t-d.a1,.tx-remontada t-d.a2,.tx-remontada t-d.a3{bottom:.04em;width:.72em;height:.58em;z-index:-1;opacity:0;animation:txRise 3.6s ease-out infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -8 20 16'><path d='M-7 5L0-3L7 5' fill='none' stroke='%2305331a' stroke-width='6.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M-7 5L0-3L7 5' fill='none' stroke='%23c6f56a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+.tx-remontada t-d.a1{left:10%}.tx-remontada t-d.a2{left:46%;animation-delay:.25s}.tx-remontada t-d.a3{left:80%;animation-delay:.5s}
+@keyframes txRise{0%,28%{opacity:0;transform:translateY(.3em)}34%{opacity:1}56%{opacity:1}70%,100%{opacity:0;transform:translateY(-1.1em)}}
+/* Velocidad luz: blanco al rojo blanco con brillo de oro; destellos de oro corren rapidísimo por las letras y por detrás
+   pasan estelas de luz */
+.tx-luz{--x1:#fff4c2;--xo:#3a2200;--xh:rgba(255,200,60,.7);--xg:linear-gradient(180deg,#ffffff 30%,#fffaf0 46%,#ffeeb0 64%,#ffd25a 88%)}
+.tx-luz t-w::before{background-image:linear-gradient(90deg,rgba(255,150,0,0) 0,rgba(255,150,0,0) 52%,rgba(255,165,20,.95) 84%,#fff 92%,rgba(255,255,255,0) 94%);background-repeat:repeat-x;background-size:2.4em 100%;opacity:.5;animation:txZip .45s linear infinite,txZipO 2.4s ease-in-out infinite}
+@keyframes txZip{to{background-position:2.4em 0}}
+@keyframes txZipO{0%,100%{opacity:0}12%,46%{opacity:1}60%{opacity:0}}
+.tx-luz t-d.c1,.tx-luz t-d.c2{left:-.4em;right:-.4em;height:.08em;z-index:-1;border-radius:.04em;background:linear-gradient(90deg,rgba(255,210,63,0),rgba(255,210,63,.9) 75%,#fff 97%,rgba(255,255,255,0)) no-repeat 0 0/1.7em 100%;opacity:0;animation:txComet 1.2s cubic-bezier(.4,0,.6,1) infinite}
+.tx-luz t-d.c1{top:.4em}.tx-luz t-d.c2{top:.8em;animation-duration:1.7s;animation-delay:-.6s}
+@keyframes txComet{0%{transform:translateX(-.9em);opacity:0}15%,75%{opacity:1}100%{transform:translateX(calc(100% - 1.7em));opacity:0}}
+/* Travieso: rosa bengala con centro amarillo (como Chispita); las letras brincan en fila, pero la segunda siempre se
+   adelanta (como en el botón) y al final chisporrotea una bengalita */
+.tx-travieso{--x1:#ff6fb8;--xo:#3a0626;--xh:rgba(255,79,163,.45);--xg:linear-gradient(180deg,#fffbe0 20%,#ffe066 34%,#ff8cc4 52%,#ff2d8a 72%,#c2126a 90%)}
+.tx-travieso t-w{--pr:.6em}
+.tx-travieso t-l{transform-origin:50% 100%;animation:txHop 3.2s cubic-bezier(.3,0,.3,1) infinite;animation-delay:calc(var(--i) * .07s)}
+.tx-travieso t-l:nth-of-type(2){animation-name:txHop2}
+@keyframes txHop{0%,26%,100%{transform:none}33%{transform:translateY(-.2em) rotate(-7deg)}40%{transform:translateY(.02em) rotate(3deg)}45%{transform:none}}
+@keyframes txHop2{0%,5%{transform:none}11%{transform:translateY(-.3em) rotate(10deg)}17%{transform:translateY(.02em) rotate(-4deg)}21%,26%{transform:none}33%{transform:translateY(-.2em) rotate(-7deg)}40%{transform:translateY(.02em) rotate(3deg)}45%,100%{transform:none}}
+.tx-travieso t-d.sp{right:0;top:.16em;width:.6em;height:.6em;animation:txSpark .5s steps(2,end) infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'><g stroke-linecap='round' stroke-width='2.2'><path d='M3 0H11M-3 0H-11M0 3V11M0-3V-11' stroke='%23ffd23f'/><path d='M2.2 2.2L7 7M-2.2-2.2L-7-7' stroke='%23ff5ca8'/><path d='M2.2-2.2L7-7M-2.2 2.2L-7 7' stroke='%23fff'/></g><circle r='2.8' fill='%23fff'/></svg>")}
+@keyframes txSpark{0%{transform:rotate(0) scale(.85)}100%{transform:rotate(45deg) scale(1.12)}}
+/* Muralla: ladrillo con sus juntas y almenas (aura «Muralla de piedra»); en las almenas se prenden 10 piedras de oro (los
+   10 duelos), llega una bola de fuego, rebota con una chispa y un brillo de escudo recorre el muro */
+.tx-muralla{--x1:#f2a27a;--xo:#351103;--xh:rgba(255,120,40,.25);--xg:linear-gradient(180deg,#ffe4d2 20%,#f5a882 40%,#d8693a 60%,#a7401c 86%)}
+.tx-muralla t-w:not(.s)::after{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' preserveAspectRatio='none'><path d='M0 9.5H20M0 19.5H20M5 0V9.5M15 10V19.5' fill='none' stroke='%23461505' stroke-opacity='.55' stroke-width='1.2' vector-effect='non-scaling-stroke'/></svg>") 0 0/.9em .9em repeat,var(--xg)}
+.tx-muralla t-w::before{background-image:linear-gradient(90deg,rgba(255,236,150,0) 40%,rgba(255,236,150,.95) 48%,#fff 50%,rgba(255,236,150,.95) 52%,rgba(255,236,150,0) 60%);background-size:300% 100%;background-position:0 0;animation:txWall 5s ease-out infinite}
+@keyframes txWall{0%,72%{background-position:0 0}88%,100%{background-position:100% 0}}
+.tx-muralla t-d.al{left:-.04em;right:-.04em;top:-.34em;height:.44em;z-index:-1;background:0 100%/.64em .44em repeat-x;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'><path d='M1.8 1H8.2V5.2H14V7.6H0V5.2H1.8Z' fill='%23c9602f' stroke='%23351103' stroke-width='1.5' stroke-linejoin='round' paint-order='stroke'/></svg>")}
+.tx-muralla t-d.al::before{content:'';width:100%;height:100%;background:0 100%/.64em .44em repeat-x;clip-path:inset(0 0 0 0);animation:txStones 5s infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'><path d='M1.8 1H8.2V5.2H1.8Z' fill='%23ffd23f' stroke='%23351103' stroke-width='1.5' stroke-linejoin='round' paint-order='stroke'/><path d='M3.2 2.4H6' stroke='%23fff6c0' stroke-width='1' stroke-linecap='round'/></svg>")}
+@keyframes txStones{0%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(10,end)}58%,100%{clip-path:inset(0 0 0 0)}}
+.tx-muralla t-d.fb{right:-.24em;top:.32em;width:.9em;height:.45em;opacity:0;animation:txFire 5s cubic-bezier(.4,0,.6,1) infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'><path d='M9 3Q24 2 36 9Q24 16 9 15Z' fill='%23ff8a1a' opacity='.55'/><path d='M9 6Q20 6 30 9Q20 12 9 12Z' fill='%23ffd23f' opacity='.85'/><circle cx='9' cy='9' r='7' fill='%23ff5a00' stroke='%23500f00' stroke-width='1.6'/><circle cx='8' cy='8' r='3.6' fill='%23ffe066'/></svg>")}
+@keyframes txFire{0%,60%{opacity:0;transform:translateX(1.7em)}62%{opacity:1}71%{opacity:1;transform:translateX(.1em)}72.5%{transform:translateX(.2em) scale(.85,1.12)}82%{opacity:1;transform:translate(1.1em,-.9em) rotate(25deg)}88%,100%{opacity:0;transform:translate(1.4em,-1.1em) rotate(30deg)}}
+.tx-muralla t-d.k{right:-.2em;top:.18em;width:.7em;height:.7em;background-image:var(--s4y);transform:scale(0);animation:txKnock 5s ease-out infinite}
+@keyframes txKnock{0%,70.5%{transform:scale(0)}72.5%{transform:scale(1.2) rotate(25deg)}82%,100%{transform:scale(0) rotate(60deg)}}
+/* Bicampeón: oro de campeón con brillo rosa (aura «Doble corona»); una coronita a cada lado (una por mes) que se mecen
+   por turnos, un brillo que recorre el oro y destellos */
+.tx-bicampeon{--x1:#ffd23f;--xo:#452000;--xh:rgba(255,45,138,.5);--xg:linear-gradient(180deg,#fffcea 18%,#ffe98c 36%,#ffc61f 56%,#e88f00 74%,#ad5c00 90%)}
+.tx-bicampeon t-w{--pl:.92em;--pr:.92em}
+.tx-bicampeon t-d.c1,.tx-bicampeon t-d.c2{top:.22em;width:.82em;height:.62em;background-image:var(--crw);transform:rotate(var(--r));animation:txBob 2.4s ease-in-out infinite}
+.tx-bicampeon t-d.c1{left:0;--r:-12deg}.tx-bicampeon t-d.c2{right:0;--r:12deg;animation-delay:-1.2s}
+@keyframes txBob{0%,100%{transform:translateY(.05em) rotate(var(--r))}50%{transform:translateY(-.14em) rotate(var(--r))}}
+.tx-bicampeon t-w::before{background-image:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,200,225,.85) 47%,#fff 50%,rgba(255,200,225,.85) 53%,rgba(255,255,255,0) 58%);background-size:300% 100%;background-position:100% 0;animation:txChamp 3.4s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes txChamp{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+.tx-bicampeon t-d.g1,.tx-bicampeon t-d.g2{width:.42em;height:.42em;transform:scale(0);animation:txTwk 2.4s ease-in-out infinite}
+.tx-bicampeon t-d.g1{left:24%;top:-.2em;background-image:var(--s4p)}.tx-bicampeon t-d.g2{right:24%;top:.86em;background-image:var(--s4w);animation-delay:-1.2s}
+@keyframes txTwk{0%,40%,100%{transform:scale(0) rotate(0)}55%{transform:scale(1) rotate(45deg)}70%{transform:scale(0) rotate(90deg)}}
+
+/* ---------- SECRETOS: una historia corta ---------- */
+/* Gemelos (aura «Espejo»): mitad rosa, mitad turquesa. Dos esferas vienen de lados contrarios por detrás de la palabra, se
+   encuentran justo al mismo tiempo en medio, revientan en un destello blanco… y los colores quedan al revés, como espejo */
+.tx-gemelos{--x1:#ff8fe8;--xo:#170828;--xh:rgba(255,255,255,.15);--xg:linear-gradient(180deg,rgba(255,255,255,.7) 18%,rgba(255,255,255,0) 50%),linear-gradient(90deg,#ff5ce1 0 25%,#22e6ff 25% 50%,#ff5ce1 50% 75%,#22e6ff 75%)}
+.tx-gemelos t-w::after{background-size:100% 100%,200% 100%;background-repeat:no-repeat;background-position:0 0,0 0;animation:txGmSw 6s linear infinite}
+@keyframes txGmSw{0%,35%{background-position:0 0,0 0}36%,85%{background-position:0 0,50% 0}86%,100%{background-position:0 0,0 0}}
+.tx-gemelos t-w::before{content:attr(data-t);z-index:2;color:#fff;text-shadow:0 0 .25em #fff,0 0 .55em #ffd6f6;opacity:0;animation:txGmW 3s ease-out infinite}
+@keyframes txGmW{0%,69%{opacity:0}71%{opacity:1}86%,100%{opacity:0}}
+.tx-gemelos t-d.a,.tx-gemelos t-d.b{left:0;right:0;top:.12em;height:.96em;z-index:-1;opacity:0;background-size:.84em .84em}
+.tx-gemelos t-d.a{background-image:radial-gradient(circle,#fff 0,#ffc2f2 9%,#ff5ce1 22%,rgba(255,92,225,.45) 40%,rgba(255,92,225,0) 70%);background-position:0 50%;animation:txOrbA 3s cubic-bezier(.5,0,.5,1) infinite}
+.tx-gemelos t-d.b{background-image:radial-gradient(circle,#fff 0,#c8fbff 9%,#22e6ff 22%,rgba(34,230,255,.45) 40%,rgba(34,230,255,0) 70%);background-position:100% 50%;animation:txOrbB 3s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes txOrbA{0%{transform:translateX(-.9em);opacity:0}8%{opacity:1}70%{transform:translateX(calc(50% - .42em));opacity:1}71%,100%{transform:translateX(calc(50% - .42em));opacity:0}}
+@keyframes txOrbB{0%{transform:translateX(.9em);opacity:0}8%{opacity:1}70%{transform:translateX(calc(.42em - 50%));opacity:1}71%,100%{transform:translateX(calc(.42em - 50%));opacity:0}}
+.tx-gemelos t-d.f{left:50%;top:50%;width:1.3em;height:1.3em;margin:-.65em 0 0 -.65em;background-image:var(--s4w);transform:scale(0);animation:txGmF 3s ease-out infinite}
+@keyframes txGmF{0%,69%{transform:scale(0)}72%{transform:scale(1.25) rotate(20deg)}84%,100%{transform:scale(0) rotate(45deg)}}
+/* Tres tristes tigres (aura «Zarpazo»): naranja de tigre con sus rayas; el tigre se agazapa y tira tres zarpazos seguidos,
+   justo a 0.333 s uno del otro: la palabra recula con cada uno y las marcas se quedan brillando un momento */
+.tx-tigres{--x1:#ffa31a;--xo:#2a0f00;--xh:rgba(255,138,0,.4);--xg:linear-gradient(180deg,#ffe8b8 20%,#ffb840 40%,#ff8c00 60%,#d45a00 86%)}
+.tx-tigres t-w:not(.s)::after{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' preserveAspectRatio='none'><g fill='%23401500' fill-opacity='.82'><path d='M2 4.6C5.5 5.6 8.5 7.8 9.6 11.4C7 9.4 4.4 8.6 1 8.4Z'/><path d='M14 4.4C16.6 5.4 18.6 7.2 19.2 9.6C17.2 8.6 15.2 8.2 13 7.8Z'/><path d='M7.4 19.6C9.6 17.6 12.2 16.2 15.6 15.6C13.2 17.4 11.4 18.8 10.4 20.8Z'/><path d='M19.6 20C21 18.6 22.4 17.8 24 17.4V20.4Z'/></g></svg>") 0 0/1.15em 100% repeat-x,var(--xg)}
+.tx-tigres t-w{animation:txTig 4s linear infinite}
+@keyframes txTig{0%,48%,58.5%,62%,66.8%,70.4%,75%,78.7%,100%{transform:none}53%{transform:scale(.97,.93) translateY(.03em)}57%{transform:translate(-.05em,.03em)}65.3%{transform:translate(-.05em,.03em)}73.6%{transform:translate(-.065em,.04em)}}
+.tx-tigres t-d.z1,.tx-tigres t-d.z2,.tx-tigres t-d.z3{top:-.12em;width:.76em;height:1.36em;transform:scale(0);transform-origin:90% 5%;animation:txClaw 4s cubic-bezier(.2,.8,.3,1) infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 52'><g fill='none' stroke-linecap='round'><g stroke='%23ff7a00' stroke-opacity='.55' stroke-width='6'><path d='M24 3Q17 24 6 48'/><path d='M29.5 9Q22.5 28 12.5 50'/><path d='M18.5 1Q12 18 2 40'/></g><g stroke='%23fff6d0' stroke-width='2.2'><path d='M24 3Q17 24 6 48'/><path d='M29.5 9Q22.5 28 12.5 50'/><path d='M18.5 1Q12 18 2 40'/></g></g></svg>")}
+.tx-tigres t-d.z1{left:2%}.tx-tigres t-d.z2{left:36%;animation-delay:.333s}.tx-tigres t-d.z3{left:70%;animation-delay:.666s}
+@keyframes txClaw{0%,55%{transform:scale(0);opacity:1}57%{transform:scale(1.05);opacity:1}62%{transform:scale(1);opacity:.95}78%{opacity:.55}92%,100%{transform:scale(1);opacity:0}}
+/* Al filo (aura «Último segundo»): acero con filo rojo; abajo 12 marquitas de reloj se apagan una por una y, en el último
+   segundo, un corte rojo y blanco parte la palabra en dos… y se vuelve a juntar */
+.tx-filo{--x1:#f1f3f7;--xo:#2b000c;--xh:rgba(255,23,68,.45);--xg:linear-gradient(180deg,#ffffff 22%,#eff2f7 42%,#c2c9d6 62%,#8c95a8 86%)}
+.tx-filo t-w{animation:txCutH 4.8s infinite}
+@keyframes txCutH{0%,71%,84.5%,100%{color:var(--xo);-webkit-text-stroke-color:var(--xo)}71.5%,84%{color:rgba(0,0,0,0);-webkit-text-stroke-color:rgba(0,0,0,0)}}
+.tx-filo t-w::after{animation:txCutF 4.8s infinite}
+@keyframes txCutF{0%,71%,84.5%,100%{opacity:1}71.5%,84%{opacity:0}}
+.tx-filo t-d.h1,.tx-filo t-d.h2{left:0;top:0;right:0;bottom:0;z-index:2;opacity:0}
+.tx-filo t-d.h1::before,.tx-filo t-d.h2::before{content:attr(data-t);right:0;white-space:inherit;color:var(--xo);-webkit-text-stroke:.15em var(--xo);text-shadow:0 .07em 0 var(--xo)}
+.tx-filo t-w.s t-d.h1::before,.tx-filo t-w.s t-d.h2::before{-webkit-text-stroke-width:.12em;text-shadow:0 .05em 0 var(--xo)}
+.tx-filo t-d.h1::after,.tx-filo t-d.h2::after{content:attr(data-t);right:0;white-space:inherit;z-index:1;background:var(--xg);-webkit-background-clip:text;background-clip:text}
+.tx-filo t-d.h1{clip-path:polygon(-10% -40%,110% -40%,110% 36.5%,-10% 64.5%);animation:txCutA 4.8s cubic-bezier(.2,.8,.3,1) infinite}
+.tx-filo t-d.h2{clip-path:polygon(-10% 64.5%,110% 36.5%,110% 140%,-10% 140%);animation:txCutB 4.8s cubic-bezier(.2,.8,.3,1) infinite}
+@keyframes txCutA{0%,71%{opacity:0;transform:none}71.5%{opacity:1;transform:none}74%,79%{opacity:1;transform:translate(-.09em,-.035em)}84%{opacity:1;transform:none}85%,100%{opacity:0;transform:none}}
+@keyframes txCutB{0%,71%{opacity:0;transform:none}71.5%{opacity:1;transform:none}74%,79%{opacity:1;transform:translate(.09em,.035em)}84%{opacity:1;transform:none}85%,100%{opacity:0;transform:none}}
+.tx-filo t-d.bl{left:-.2em;right:-.2em;top:0;bottom:0;z-index:4;background:linear-gradient(90deg,rgba(255,23,68,0),#ff1744 12%,#fff 50%,#ff1744 88%,rgba(255,23,68,0));clip-path:polygon(0 61.5%,100% 33.5%,100% 39.5%,0 67.5%);transform:scaleX(0);transform-origin:0 50%;animation:txBlade 4.8s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes txBlade{0%,70.5%{transform:scaleX(0);opacity:1}72%{transform:scaleX(1);opacity:1}79%{opacity:.7}86%,100%{transform:scaleX(1);opacity:0}}
+.tx-filo t-d.tk{left:.02em;right:.02em;bottom:-.22em;height:.16em;background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 14%,#e9edf4 14%,#e9edf4 86%,rgba(0,0,0,0) 86%) 0 0/8.3333% 100% repeat-x;clip-path:inset(0 0 0 0);animation:txTick 4.8s infinite}
+.tx-filo t-d.tk::before{content:'';left:75%;width:25%;height:100%;background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 14%,#ff2b55 14%,#ff2b55 86%,rgba(0,0,0,0) 86%) 0 0/33.333% 100% repeat-x}
+@keyframes txTick{0%{clip-path:inset(0 0 0 0);animation-timing-function:steps(12,end)}70.5%,90%{clip-path:inset(0 0 0 100%)}96%,100%{clip-path:inset(0 0 0 0)}}
+/* Ruleta del destino (aura «Rueda del destino»): lila de noche con estrellitas; una flecha de oro corre sobre las letras
+   como la de la ruleta, se va frenando… se detiene al final, la palabra se pinta de oro y sale el «×4» */
+.tx-destino{--x1:#d9c2ff;--xo:#13002c;--xh:rgba(106,27,255,.6);--xg:linear-gradient(180deg,#fdf9ff 18%,#e2d0ff 38%,#b48bff 58%,#7a3cf5 84%)}
+.tx-destino t-w:not(.s)::after{background:radial-gradient(circle,#fff 0,#fff .025em,rgba(255,255,255,0) .045em) .12em .5em/.62em .5em,radial-gradient(circle,#ffe27a 0,#ffe27a .02em,rgba(255,226,122,0) .04em) .4em .7em/.86em .64em,var(--xg)}
+.tx-destino t-w::before{background-image:linear-gradient(180deg,#fffbe6 25%,#ffd23f 60%,#ff9d00 90%);opacity:0;animation:txGold 6s ease-out infinite}
+@keyframes txGold{0%,53%{opacity:0}57%{opacity:1}80%,100%{opacity:0}}
+.tx-destino t-d.pt{left:0;right:0;top:-.5em;height:.48em;background:no-repeat 0 0/.48em .48em;transform:translateX(calc(100% - .48em));animation:txFate 6s infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'><path d='M-8-6H8L0 8Z' fill='%23ffd23f' stroke='%2313002c' stroke-width='3.6' stroke-linejoin='round' paint-order='stroke'/><path d='M-4-3.4H2' stroke='%23fff6c0' stroke-width='1.6' stroke-linecap='round'/></svg>")}
+@keyframes txFate{0%{transform:translateX(0);opacity:0;animation-timing-function:cubic-bezier(.08,.75,.2,1)}4%{opacity:1}50%{transform:translateX(calc(100% - .48em))}53%{transform:translateX(calc(100% - .6em))}56%{transform:translateX(calc(100% - .48em))}86%{opacity:1;transform:translateX(calc(100% - .48em))}92%,100%{opacity:0;transform:translateX(calc(100% - .48em))}}
+.tx-destino t-d.x4{right:-.52em;top:-.64em;width:1.05em;height:.62em;border-radius:.32em;background:linear-gradient(180deg,#5a1aa8,#2a0b5c);box-shadow:0 0 0 .055em #ffd23f,0 .06em 0 .055em #13002c,0 0 .35em rgba(255,210,63,.55);animation:txX4 6s cubic-bezier(.3,1.5,.5,1) infinite}
+.tx-destino t-d.x4::before{content:'×4';width:100%;height:100%;display:block;text-align:center;font:400 .44em/1.41 'Lilita One',Rubik,sans-serif;color:#ffd23f}
+@keyframes txX4{0%,51%{transform:scale(0) rotate(-20deg)}57%{transform:scale(1.15) rotate(6deg)}63%,86%{transform:scale(1) rotate(0)}92%,100%{transform:scale(0)}}
+/* Mente de cien (aura «Cien dijeron»): letras como foquitos del tablero de la encuesta; un «#1» rosa corre arriba y las va
+   prendiendo de turquesa; cuando están todas, el «#1» brinca y se apagan en ola */
+.tx-mente{--x1:#7ff0e0;--xo:#061e28;--xh:rgba(31,209,193,.25);--xg:linear-gradient(180deg,#d7eeec 22%,#9cc8c4 42%,#62a19b 62%,#3c7570 86%)}
+.tx-mente t-w:not(.s) t-l::after{background:radial-gradient(circle,rgba(255,255,255,.4) 0,rgba(255,255,255,.4) .025em,rgba(255,255,255,0) .045em) 0 0/.13em .13em,var(--xg)}
+.tx-mente t-l::before{content:attr(data-c);z-index:2;background:linear-gradient(180deg,#ffffff 22%,#c4fff7 40%,#3fe6d4 62%,#12a99a 86%);-webkit-background-clip:text;background-clip:text;animation:txBulb 5s linear infinite backwards;animation-delay:calc(var(--i) * 1.4s / var(--n))}
+@keyframes txBulb{0%{opacity:0}2.5%,52%{opacity:1}55%,100%{opacity:0}}
+.tx-mente t-w::before{content:attr(data-t);z-index:0;text-shadow:0 0 .25em rgba(31,209,193,.95),0 0 .6em rgba(31,209,193,.5);animation:txMGlow 5s linear infinite}
+@keyframes txMGlow{0%{opacity:0}28%,52%{opacity:1}80%,100%{opacity:0}}
+.tx-mente t-d.n1{left:0;right:0;top:-.66em;height:.58em;transform:translateX(calc(100% - 1.05em));animation:txOne 5s linear infinite}
+.tx-mente t-d.n1::before{content:'#1';width:2.1em;height:1.16em;font:400 .5em/1.16 'Lilita One',Rubik,sans-serif;text-align:center;color:#fff;background:#ff2d8a;border-radius:.58em;box-shadow:0 0 0 .1em #fff,0 .14em 0 .1em #4a0a2c;animation:txOneP 5s ease-out infinite}
+@keyframes txOne{0%{transform:translateX(0)}28%,100%{transform:translateX(calc(100% - 1.05em))}}
+@keyframes txOneP{0%{opacity:0;transform:none}3%{opacity:1}28%{transform:none}31%{transform:scale(1.5) rotate(-8deg)}35%,50%{opacity:1;transform:scale(1.12)}58%,100%{opacity:0;transform:translateY(-.9em) scale(.6)}}
+
+/* el relleno de las letras siempre va recortado a la letra (algunos efectos le ponen su «background:» completo) */
+.tit-x t-w::after,.tit-x t-l::after{-webkit-background-clip:text!important;background-clip:text!important}
+
+/* ---------- si su rareza bajó (lgR): en legendario se queda el tema y el movimiento principal, sin partículas ---------- */
+.tx4.tx-rompe t-d,.tx4.tx-invicto t-d.st,.tx4.tx-perfecto t-d,.tx4.tx-gente t-d,.tx4.tx-remontada t-d,.tx4.tx-luz t-d,.tx4.tx-travieso t-d,
+.tx4.tx-muralla t-d.fb,.tx4.tx-muralla t-d.k,.tx4.tx-bicampeon t-d.g1,.tx4.tx-bicampeon t-d.g2,
+.tx4.tx-gemelos t-d,.tx4.tx-tigres t-d.z2,.tx4.tx-tigres t-d.z3,.tx4.tx-filo t-d.tk,.tx4.tx-destino t-d.pt,.tx4.tx-mente t-d{display:none}
+.tx4.tx-rompe t-w::before,.tx4.tx-luz t-w::before,.tx4.tx-gemelos t-w::before,.tx4.tx-destino t-w::before{content:none}
+.tx5.tx-gemelos t-d.f,.tx5.tx-filo t-d.tk,.tx5.tx-destino t-d.pt,.tx5.tx-tigres t-d.z3{display:none}
+
+/* ---------- en chiquito (junto al nombre): sin lo que estorba, adornos más chicos ---------- */
+.tit-x t-w.s{--sm:1}
+.tx-piedad t-w.s t-d.k,.tx-gigantes t-w.s t-d.p,.tx-perfecto t-w.s t-d.r,.tx-gente t-w.s t-d.c1,.tx-gente t-w.s t-d.c2,.tx-gente t-w.s t-d.c3,
+.tx-bicampeon t-w.s t-d.g1,.tx-bicampeon t-w.s t-d.g2,.tx-filo t-w.s t-d.tk,.tx-destino t-w.s t-d.pt,.tx-barrida t-w.s t-d.s2,.tx-muralla t-w.s t-d.fb,.tx-muralla t-w.s t-d.k{display:none}
+.tx-invicto t-w.s t-d.st{top:-.5em;width:2.4em;height:.48em;margin-left:-1.2em}
+.tx-mente t-w.s t-d.n1{top:-.56em}
+.tx-destino t-w.s t-d.x4{right:-.4em;top:-.5em;transform:scale(.85)}
+
+/* ---------- quietos: modo ligero, teles viejas y «menos movimiento» (cada adorno se queda en su pose) ---------- */
+.lite .tit-x t-w,.lite .tit-x t-w *,.lite .tit-x t-w::before,.lite .tit-x t-w::after,.lite .tit-x t-w *::before,.lite .tit-x t-w *::after,
+.tvlow .tit-x t-w,.tvlow .tit-x t-w *,.tvlow .tit-x t-w::before,.tvlow .tit-x t-w::after,.tvlow .tit-x t-w *::before,.tvlow .tit-x t-w *::after{animation:none!important}
+@media (prefers-reduced-motion:reduce){.tit-x t-w,.tit-x t-w *,.tit-x t-w::before,.tit-x t-w::after,.tit-x t-w *::before,.tit-x t-w *::after{animation:none!important}}
 /* ===================== COSAS DE LA TIENDITA (iguales en todas las pantallas) ===================== */
 /* auras de la tienda */
 .aus-menta{box-shadow:0 0 0 3px #3fe0cc,0 0 10px #3fe0cc}
