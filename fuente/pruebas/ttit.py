@@ -94,6 +94,7 @@ async def main():
         await c2.close()
         # ---- la sala de la tele: junto al nombre
         g=await (await b.new_context(viewport={'width':1280,'height':720})).new_page(); g.on('pageerror',lambda e:errs.append('tele '+str(e)))
+        await g.add_init_script("localStorage.setItem('lite','off')")   # que la máquina ocupada no prenda sola el modo ligero (eso se revisa abajo)
         await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000); link=await g.text_content('#qrlink')
         await g.dispatch_event('body','pointerdown')
         P={}
@@ -108,7 +109,7 @@ async def main():
             rr=await g.evaluate('(e=>e?[e.className,e.textContent,!!e.querySelector("t-w.s"),e.querySelector("t-w").getBoundingClientRect().width]:null)(%s)'%q)
             ok(rr and 'tx-'+ti in rr[0] and rr[1]=='«'+nm+'»' and rr[2] and rr[3]>20,'en la sala, %s trae «%s» con su efecto en chiquito: %s'%(n,nm,rr))
         n4=await g.evaluate(NANI+'("#lteams .tit-x")')
-        ok(n4>0,'en la sala los títulos se animan (%d)'%n4)
+        ok(n4>0,'en la sala los títulos se animan (%d)'%n4+('' if n4 else ' · html: '+await g.evaluate('document.documentElement.className')))
         # que la sala no reinicie las animaciones con cada ping
         await g.evaluate('window.__tw=document.querySelector("#lteams .tit-x t-w")'); await g.wait_for_timeout(3000)
         ok(await g.evaluate('document.querySelector("#lteams .tit-x t-w")===window.__tw'),'la sala no rehace los títulos con cada ping')
