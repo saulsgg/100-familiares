@@ -1010,7 +1010,7 @@ function unlShow(l){const r=l.r,R0=RAR[r],box=$('#unl'),card=$('#unlcard');box.c
   const first=!l.x&&Object.keys(PF.ach).filter(k=>LGM[k]&&lgKept(PF,k)===r).length===1,extra=[`Título nuevo: «${l.n}»`];if(first)extra.push(`Aura ${R0.n.toLowerCase()}`);
   const hz=HORSES.find(h=>h.r===r),wr=WRITES.find(w=>w.r===r);if(first&&hz)extra.push(hz.n);if(first&&wr)extra.push(wr.n);if(r>=4&&LGAU[l.id])extra.push(`Aura, letras y burbuja propias ${LGAU[l.id].e}`);if(l.pr)extra.push(l.pr.replace(/^./,c=>c.toUpperCase()));if(l.hi)extra.push('📜 Tiene historia: búscala en tus logros');extra.push(`+${COIN.ach[r]} <i class=coin></i>`);coinTx($('#unlt'),'🎁 '+(l.x||extra.join(' · ')));
   /* (el nombre que se va escribiendo de la tarjeta de antes se corta: si no, se encimaba con el de la nueva) */
-  const nm=$('#unln');clearInterval(nm._tk);box.hidden=false;const rm=RM(),dur=[2800,3200,3800,4800,6000,7000,7200][r];
+  const nm=$('#unln');clearInterval(nm._tk);box._hd=0;box.hidden=false;const rm=RM(),dur=[2800,3200,3800,4800,6000,7000,7200][r];
   if(r>=5&&!rm){nm.textContent='';const s=r===6?'!¿#%&$@*?':'',T0=performance.now(),L=l.n.length;
     const tk=nm._tk=setInterval(()=>{const k=Math.min(L,Math.floor((performance.now()-T0)/(r===6?55:85)));nm.textContent=l.n.slice(0,k)+(r===6&&k<L?Array.from({length:Math.min(3,L-k)},()=>s[Math.floor(Math.random()*s.length)]).join(''):'');if(k>=L)clearInterval(tk)},40)}
   else nm.textContent=l.n;
@@ -1021,7 +1021,8 @@ function unlShow(l){const r=l.r,R0=RAR[r],box=$('#unl'),card=$('#unlcard');box.c
   vib([[30],[30,30,30],[40,40,80],[60,40,60,40,120],[80,50,80,50,200,60,300],[100,60,100,60,100,60,400],[200,80,60,80,60,80,500]][r]);
   if(r<=1)sf('rec',.6);else if(r<=3)sf('medf',.75);else{sf('medf',.85);later(300,()=>sf('top1',.6))}if(r===6&&AC&&!MUTED)later(150,()=>crashSnd(AC,OUT));
   clearTimeout(box._t);box._t=later(dur,unlHide)}
-function unlHide(){const box=$('#unl');if(box.hidden)return;clearTimeout(box._t);const fin=()=>{box.hidden=true;UNON=false;later(400,unlNext)};if(RM())fin();else box.animate([{opacity:1},{opacity:0}],{duration:240}).onfinish=fin}
+/* (dic 2026) dos toques seguidos ya no cierran también la tarjeta que sigue: solo cuenta el primero (box._hd) */
+function unlHide(){const box=$('#unl');if(box.hidden||box._hd)return;box._hd=1;clearTimeout(box._t);const fin=()=>{box._hd=0;box.hidden=true;UNON=false;later(400,unlNext)};if(RM())fin();else box.animate([{opacity:1},{opacity:0}],{duration:240}).onfinish=fin}
 $('#unl').addEventListener('click',unlHide);
 /* ===== hoja "Mi perfil" ===== */
 function profOpen(tab){profDraw();ptabSet(tab==='v'||tab==='l'?tab:'p');$('#prof').hidden=false;if(!RM())$('.prof-in').animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1)'})}
