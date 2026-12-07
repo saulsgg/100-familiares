@@ -1025,5 +1025,291 @@ FXP.atm=(()=>{const GL=ATM.G,GW=ATM.GW,f2=n=>(+n).toFixed(2),GOLDF='grayscale(1)
   /* si por algo no salió al romperse, cuando la ruleta ya se detuvo: un brillo de oro (no se vuelve a romper) */
   function br(o){const wh=$('#wsw');if(wh)kA(wh,[{filter:`brightness(1.7) drop-shadow(0 0 18px ${GL})`},{filter:'brightness(1) drop-shadow(0 0 0 rgba(255,211,106,0))'}],{duration:900,fill:'none'});return new Promise(r=>setTimeout(r,900))}
   return{pf,rm,br,brNow}})();
+/* ===================== «TIEMPO BORRADO» (set «Atemporal» B del creador; aprobado en la 7.ª ronda, dic 2026) =====================
+   Entrada y poderes con el motor ATB (logros.js), copiados de la propuesta aprobada (fuente/rediseno/vitrina/prop_atm7.js).
+   - En la vitrina (o.vit con o.B = el tablerito, o.wh = la ruleta) va EXACTO como en la propuesta: el tablero se copia y flota a
+     color sobre el vacío; al romperse la dimensión, la copia con el resultado queda encima de los pedazos.
+   - En el juego, sobre lo de verdad: el VACÍO va DETRÁS del juego (capa .atb-bk, debajo de #game; el marco del tablero se vuelve
+     transparente mientras dura) y lo de verdad sigue a color encima; lo que brinca (fotogramas con su estela roja, el corte, las
+     grietas) va en la capa de enfrente. Al romperse, los pedazos caen por detrás y el juego YA quedó: los puntos ya están en el
+     marcador (el que vuela se detiene y llega de golpe), la última ficha ya está destapada, la ruleta ya está rota.
+   - Ligero, tele vieja o sin backdrop-filter: un destello carmesí y ya pasó (sin esperas). */
+FXP.atmb=(()=>{const A=ATB,{CR,CRL,kA,kP,kC,f2,later,fxRect,ctr,pad,rel,ring,chroma,ghost,frm,addSh,voidL,cutOpen,vision,vcrack,resTop,flash,glow,shards,boardVoid,unaware,tf,vis,svgNS}=A;
+  const lit=o=>!!(o&&o.lite)||A.lite();
+  const rivalsHuh=e=>{if(e)kA(e,[{opacity:1},{opacity:.3},{opacity:1},{opacity:.35},{opacity:1}],{duration:560,easing:'steps(1,end)',fill:'none'})};
+  const kR=A.kR,PI=Math.PI;
+  /* ---------- en el juego ---------- */
+  /* el rectángulo de lo de verdad (marcadores, pregunta y tablero), sin salirse de la pantalla */
+  const gRect=()=>{let L=1e9,T=1e9,Rr=-1e9,B=-1e9;['#tm0','#tm1','.l2-bank','#qp','#marq'].forEach(s=>{const e=$(s);if(!e)return;const r=fxRect(e);if(!r.width)return;L=Math.min(L,r.left);T=Math.min(T,r.top);Rr=Math.max(Rr,r.right);B=Math.max(B,r.bottom)});
+    if(L>Rr)return{left:0,top:0,width:innerWidth,height:innerHeight};L=Math.max(2,L-14);T=Math.max(2,T-14);Rr=Math.min(innerWidth-2,Rr+14);B=Math.min(innerHeight-2,B+14);return{left:L,top:T,width:Rr-L,height:B-T}};
+  /* estilos de un rato que regresan como estaban */
+  const sty=L=>{const S=[];L.forEach(([e,k,v])=>{if(!e)return;S.push([e,k,e.style[k]]);e.style[k]=v});return()=>S.reverse().forEach(([e,k,v])=>{e.style[k]=v})};
+  const shOf=(e,s)=>{let b='none';try{b=getComputedStyle(e).boxShadow}catch(x){}return(b&&b!=='none'?b+',':'')+s};
+  /* mientras el tiempo está borrado: el marco del tablero transparente (entre las fichas se ve el vacío) y luz carmesí en la orilla
+     de los marcadores y las fichas (como la copia del tablero de la propuesta) */
+  const inVoid=T=>{const mq=$('#marq'),bd=$('#board'),L=[[mq,'background','transparent'],[mq,'boxShadow','none'],[bd,'background','transparent'],[bd,'boxShadow','none']];
+    ['#tm0','#tm1'].forEach(s=>{const e=$(s);if(e)L.push([e,'boxShadow',shOf(e,'0 0 24px rgba(227,23,63,.55)')])});
+    (T||[]).forEach(t=>{if(t)L.push([t,'boxShadow',shOf(t,'0 0 18px rgba(227,23,63,.6)')])});return sty(L)};
+  /* el número de un marcador (sin la cuenta de rollEl) y regresarlo al de verdad */
+  const setN=(e,v)=>{if(!e)return;e._rt=(e._rt||0)+1;e.textContent=v};
+  const resetN=e=>{if(e&&e.dataset.v!=null){e._rt=(e._rt||0)+1;e.textContent=e.dataset.v}};
+  /* los puntos que vuelan al marcador (fxHoldFly) llegan de golpe: ya pasó */
+  const land=t=>el=>{try{el&&el.getAnimations().forEach(a=>a.finish())}catch(e){}setTimeout(()=>resetN($('#ts'+t)),70)};
+  const tagA=(a)=>{if(a)a.id='atb';return a};
+  const unTag=e=>{try{e&&e.getAnimations().forEach(a=>{if(a.id==='atb')a.cancel()})}catch(x){}};
+
+  /* ---- ROBO GRANDE «Tiempo borrado»: primero ves el futuro (tu marcador ya con los puntos); el espacio se desgarra y el juego
+     flota a color sobre el vacío con el tiempo corriendo; los puntos de las fichas brincan hacia tu marcador en 3 fotogramas
+     sueltos dejando su estela roja (y el otro equipo sigue en lo suyo sin darse cuenta); la dimensión se cuartea y se rompe:
+     YA PASÓ. ~4 s ---- */
+  function stV(o,res){const B=o.B,F=fxLay('atb'),T=B.tiles,pt=B.pt[1],tm=B.tm[1],[sx,sy]=ctr(pt),em=t=>t.querySelector('em');
+    const dim=T=>T.forEach(t=>{const e=em(t);if(e)e.style.visibility='hidden';kA(t,[{opacity:.42,filter:'grayscale(.7)'},{opacity:.42,filter:'grayscale(.7)'}],{duration:3000,fill:'forwards'})});
+    const undim=T=>T.forEach(t=>{const e=em(t);if(e)e.style.visibility='';t.getAnimations().forEach(a=>a.cancel())});
+    if(lit(o)){flash(F,fxRect(B.gm),'18px',620);later(F,260,()=>{B.onBack&&B.onBack();glow(tm,900)});later(F,1100,()=>{fxDone(F);res()});return}
+    const VS=900,TO=VS+460,DT=190,CK=TO+3*DT+200,TC=CK+250,END=TC+1600;later(F,END,()=>{fxDone(F);res()});
+    const p0=pt.textContent;B.onBack&&B.onBack();const p1=pt.textContent;dim(T);const rs=resTop(F,B.gm);pt.textContent=p0;undim(T);
+    const V=boardVoid(F,B.gm,sx,sy,{tm:'.vt-tm',tile:'.vt-tile'}),ems=[].slice.call(V.g.querySelectorAll('.vt-tile.on em')),tms=[].slice.call(V.g.querySelectorAll('.vt-tm'));
+    vision(F,tm,VS,{pt:'.vt-pt',n:p1});later(F,VS,()=>V.go());
+    const ER=T.map(t=>fxRect(em(t)));let prev=[];
+    [.28,.62,.9].forEach((u,k)=>later(F,TO+k*DT,()=>{if(!V.w)return;const G2=V.G;if(!k)ems.forEach(e=>{e.style.visibility='hidden'});
+      prev.forEach(g=>ghost(g,DT*2.4));unaware(V,tms[0],k);
+      prev=T.map((t,i)=>{const r=rel(ER[i],G2),tx=sx-G2.left-r.width/2,ty=sy-G2.top-r.height/2,s=1-u*.25;
+        const g=frm(V.w,em(t),{left:r.left+(tx-r.left)*u,top:r.top+(ty-r.top)*u,width:r.width,height:r.height},`scale(${f2(s)})`);g.style.visibility='visible';addSh(g,'0 0 16px rgba(255,182,39,.7)');chroma(g,DT*.8);return g})}));
+    later(F,TO+2*DT+50,()=>{B.onBack&&B.onBack();dim(T)});later(F,CK,()=>V.crack(sx,sy));
+    later(F,TC,()=>{rs.show();V.brk(1.05,rs.c);const P2=rs.tw(pt);rivalsHuh(rs.tw(B.pt[0]));chroma(P2,620,1);
+      kA(P2,[{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:560,fill:'none'});ring(F,sx,sy,CRL,240,600,80,2);rs.end()})}
+  function stG(o,res){const t=o.t===1?1:0,pt=$('#ts'+t),tm=$('#tm'+t),pt0=$('#ts'+(1-t)),tm0=$('#tm'+(1-t)),F=fxLay('atb');if(!pt||!tm){fxDone(F);res();return}
+    const T=(typeof R!=='undefined'&&R&&R.rev?R.rev.slice(0,R.n).map((v,i)=>v?tile(i):null):[]).filter(e=>e&&e.offsetWidth),EM=T.map(t=>t.querySelector('.ap'));
+    if(lit(o)){fxHoldFly(220,land(t));fxHoldCinta(480,'');flash(F,gRect(),'18px',620);later(F,260,()=>{glow(tm,900);chroma(pt,520,1)});later(F,1100,()=>{fxDone(F);res()});return}
+    const VS=900,TO=VS+460,DT=190,CK=TO+3*DT+200,TC=CK+250,END=TC+1600,[sx,sy]=ctr(pt),GR=gRect(),rad='18px',BK=fxLay('atb atb-bk');
+    fxHoldFly(TC,land(t));fxHoldCinta(TC+300,'');
+    let un1=null,vc=null,open=0;const und=fxUndo(()=>{try{un1&&un1()}catch(e){}un1=null;EM.forEach(e=>{if(e)e.style.visibility=''});T.forEach(unTag);if(tm0)tm0.style.transform='';fxDone(BK)});
+    later(F,END,()=>{und();fxDone(F);res()});
+    let fut=o.pts||0;try{fut+=G.sc[t]}catch(e){}
+    vision(F,tm,VS,{pt:'.l2-ts',n:String(fut)});
+    const w=voidL(BK,GR,rad,{cx:sx-GR.left,cy:sy-GR.top,ms:3800});w.style.opacity='.01';
+    later(F,VS,()=>{un1=inVoid(T);cutOpen(F,w,GR,rad,sx,sy,-10,()=>{open=1})});
+    let ER=[],prev=[];
+    [.28,.62,.9].forEach((u,k)=>later(F,TO+k*DT,()=>{if(!open)return;
+      if(!k){ER=EM.map(e=>e?fxRect(e):null);EM.forEach(e=>{if(e)e.style.visibility='hidden'})}
+      prev.forEach(g=>ghost(g,DT*2.4));
+      /* el otro equipo sigue en lo suyo sin darse cuenta: su marcador brinca y deja su estela */
+      if(tm0){const g=A.fxClone(tm0,fxRect(tm0));g.style.transform='none';F.appendChild(g);ghost(g,420);tm0.style.transform=['translate(-10px,-6px)','translate(8px,-2px)','none'][k]}
+      prev=EM.map((e,i)=>{const r=ER[i];if(!e||!r||!r.width)return null;const tx=sx-r.width/2,ty=sy-r.height/2,s=1-u*.25;
+        const g=vis(e,()=>frm(F,e,{left:r.left+(tx-r.left)*u,top:r.top+(ty-r.top)*u,width:r.width,height:r.height},`scale(${f2(s)})`));addSh(g,'0 0 16px rgba(255,182,39,.7)');chroma(g,DT*.8);return g}).filter(Boolean)}));
+    later(F,CK,()=>{vc=vcrack(F,w,GR,sx,sy,{n:6,pf:BK,ncv:1})});
+    later(F,TC,()=>{try{un1&&un1()}catch(e){}un1=null;vc&&vc.go(1.05);
+      /* ya pasó: las fichas sin sus puntos (se los llevó tu marcador) y el otro equipo ni cuenta se dio */
+      T.forEach(t=>tagA(kA(t,[{opacity:.42,filter:'grayscale(.7)'},{opacity:.42,filter:'grayscale(.7)',offset:.75},{opacity:1,filter:'grayscale(0)'}],{duration:END-TC,fill:'forwards'})));
+      later(F,END-TC-380,()=>EM.forEach(e=>{if(e)e.style.visibility=''}));
+      rivalsHuh(pt0);ring(F,sx,sy,CRL,240,600,80,2);
+      later(F,80,()=>{chroma(pt,620,1);kA(pt,[{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:560,fill:'none'})})})}
+  function st(o){return new Promise(res=>{try{if(o.vit){if(o.B)stV(o,res);else res();return}stG(o,res)}catch(e){console.warn('atmb st',e);res()}})}
+
+  /* ---- REMONTADA «Las rondas que nadie vio»: ibas perdiendo; el espacio se desgarra y el juego flota en el vacío; las rondas pasan
+     de un brinco (3 fotogramas sueltos, cada uno otra ronda) y el tiempo corre cada vez más rápido; tu marcador sube a saltos
+     dejando la estela del número de antes; la dimensión se rompe: YA VAN GANANDO, con corona. ~3.6 s ---- */
+  const RD=[['2.ª RONDA','75',[['Playa',34],['Montaña',22],['Pueblo',15],['Ciudad',11]]],['3.ª RONDA','110',[['Tacos',31],['Pozole',24],['Tamales',17],['Mole',12]]],['4.ª RONDA','140',[['Futbol',36],['Box',21],['Beisbol',15],['Lucha',10]]]];
+  const pill=(F,x,y,fs)=>kP(F,`left:${f2(x)}px;top:${f2(y)}px;transform:translate(-50%,-50%);padding:${f2(fs*.45)}px ${f2(fs*.8)}px;border-radius:999px;background:rgba(26,11,36,.92);box-shadow:0 0 0 2px ${CRL},0 0 18px ${CR};font:900 ${f2(fs)}px/1 Rubik,sans-serif;color:#fff;letter-spacing:.05em;white-space:nowrap;opacity:0`,'');
+  function rmV(o,res){const B=o.B,F=fxLay('atb'),pt=B.pt[1],tm=B.tm[1],[sx,sy]=ctr(pt);
+    const fin=()=>{B.tiles.forEach((t,i)=>{const a=RD[2][2][i];if(a){t.querySelector('b').textContent=a[0];t.querySelector('em').textContent=a[1]}});pt.textContent='165'};
+    if(lit(o)){flash(F,fxRect(B.gm),'18px',620);later(F,260,()=>{fin();glow(tm,900)});later(F,1100,()=>{fxDone(F);res()});return}
+    const GO=240,TO=GO+460,DT=260,CK=TO+3*DT+120,TC=CK+250,END=TC+1700;later(F,END,()=>{fxDone(F);res()});
+    const sv=B.tiles.map(t=>[t.querySelector('b'),t.querySelector('em')].map(e=>e&&e.textContent)),p0=pt.textContent;fin();const rs=resTop(F,B.gm);
+    B.tiles.forEach((t,i)=>{const b=t.querySelector('b'),e=t.querySelector('em');if(b)b.textContent=sv[i][0];if(e)e.textContent=sv[i][1]});pt.textContent=p0;
+    const V=boardVoid(F,B.gm,sx,sy,{tm:'.vt-tm',tile:'.vt-tile',ms:4000});later(F,GO,()=>V.go());
+    const t0=fxRect(B.tm[0]),t1=fxRect(B.tm[1]),G2=V.G,lab=pill(V.el,(t0.right+t1.left)/2-G2.left,t0.top+t0.height/2-G2.top,22);
+    const my=V.g.querySelectorAll('.vt-pt')[1],on=[].slice.call(V.g.querySelectorAll('.vt-tile.on')),bd=V.g.querySelector('.vt-bd');
+    RD.forEach(([nm,sc,AA],k)=>later(F,TO+k*DT,()=>{if(!V.w)return;if(V.el.__sm)V.el.__sm.set(1.6+k*1.5,180);
+      const mr=rel(fxRect(my),G2);ghost(frm(V.w,my,mr,''),DT*2.2);
+      if(k){const lr=rel(fxRect(lab),G2),gl=A.fxClone(lab,lr);V.w.appendChild(gl);ghost(gl,DT*2)}
+      my.textContent=sc;chroma(my,DT*.8,1);lab.textContent=nm;lab.style.opacity='1';chroma(lab,DT*.7);
+      on.forEach((t,i)=>{if(!AA[i])return;t.querySelector('b').textContent=AA[i][0];t.querySelector('em').textContent=AA[i][1]});chroma(bd,DT*.6)}));
+    later(F,TO+2*DT+60,fin);later(F,CK,()=>V.crack(sx,sy,6));
+    later(F,TC,()=>{rs.show();const GK=[{opacity:1,filter:'grayscale(0)'},{opacity:.55,filter:'grayscale(.8)'}];kA(B.tm[0],GK,{duration:420,fill:'forwards'});kA(rs.tw(B.tm[0]),GK,{duration:420,fill:'forwards'});
+      V.brk(1.1,rs.c);const P2=rs.tw(pt);chroma(P2,620,1);kA(P2,[{transform:'scale(1.45)'},{transform:'scale(1)'}],{duration:620,fill:'none'});rs.end();
+      const av=tm.querySelector('.tav')||tm,ar=fxRect(av),cw=kP(F,`left:${f2(ar.left+ar.width/2)}px;top:${f2(ar.top+4)}px;font-size:40px;line-height:1;transform:translate(-50%,-100%)`,'👑');chroma(cw,600,1);
+      rivalsHuh(rs.tw(B.pt[0]));ring(F,sx,sy,CRL,fxRect(tm).width*1.2,620,80,2)})}
+  /* en el juego: las rondas de verdad (los marcadores al empezar cada ronda, G.st.atbS) desde la que iban más abajo */
+  function rmFrames(t,sc){let H=[];try{H=(G.st&&G.st.atbS||[]).filter(s=>Array.isArray(s)&&s.length>=3)}catch(e){}
+    let i0=-1,dm=0;H.forEach((s,i)=>{const d=s[2-t]-s[1+t];if(d>dm){dm=d;i0=i}});
+    const fin=sc[t]||0,low=i0>=0?H[i0][1+t]:Math.max(0,Math.round(fin*.3));
+    let fr=i0>=0?H.slice(i0+1).map(s=>({v:s[1+t],n:s[0]-1})).filter(f=>f.n>0&&f.v>low&&f.v<fin):[];
+    if(fr.length>3){const L=fr.length;fr=[0,1,2].map(k=>fr[Math.round((k+1)*L/3)-1])}
+    while(fr.length<3){const k=fr.length,a=k?fr[k-1].v:low;fr.push({v:Math.round(a+(fin-a)/(4-k)),n:0})}
+    return{low,fr}}
+  function rmG(o,res){const t=o.t===1?1:0,pt=$('#ts'+t),tm=$('#tm'+t),pt0=$('#ts'+(1-t)),tm0=$('#tm'+(1-t)),F=fxLay('atb');if(!pt||!tm){fxDone(F);res();return}
+    let sc=o.sc&&o.sc.length?o.sc:null;if(!sc)try{sc=G.sc.slice()}catch(e){sc=[0,0]}
+    if(lit(o)){flash(F,gRect(),'18px',620);later(F,260,()=>{glow(tm,900);chroma(pt,520,1)});later(F,1100,()=>{fxDone(F);res()});return}
+    const GO=240,TO=GO+460,DT=260,CK=TO+3*DT+120,TC=CK+250,END=TC+1700,[sx,sy]=ctr(pt),GR=gRect(),rad='18px',BK=fxLay('atb atb-bk'),{low,fr}=rmFrames(t,sc);
+    const T=[].slice.call(document.querySelectorAll('#board .tile')).filter(e=>e.offsetWidth),bd=$('#board');
+    let un1=null,vc=null,open=0;const und=fxUndo(()=>{try{un1&&un1()}catch(e){}un1=null;resetN(pt);resetN(pt0);unTag(tm0);fxDone(BK)});
+    later(F,END,()=>{und();fxDone(F);res()});
+    setN(pt,low);
+    const w=voidL(BK,GR,rad,{cx:sx-GR.left,cy:sy-GR.top,ms:4000});w.style.opacity='.01';
+    later(F,GO,()=>{un1=inVoid(T);cutOpen(F,w,GR,rad,sx,sy,-10,()=>{open=1})});
+    const a0=fxRect(tm0||tm),a1=fxRect(tm),L0=t?a0:a1,L1=t?a1:a0,lab=pill(F,(L0.right+L1.left)/2,L0.top+L0.height/2,kC(a1.height*.34,16,34));
+    fr.forEach((f,k)=>later(F,TO+k*DT,()=>{if(!open)return;if(w.__sm)w.__sm.set(1.6+k*1.5,180);
+      ghost(frm(F,pt,fxRect(pt),''),DT*2.2);
+      if(k&&lab.style.opacity==='1'){const gl=A.fxClone(lab,fxRect(lab));F.appendChild(gl);ghost(gl,DT*2)}
+      setN(pt,f.v);chroma(pt,DT*.8,1);if(f.n){lab.textContent=`${f.n}.ª RONDA`;lab.style.opacity='1';chroma(lab,DT*.7)}else lab.style.opacity='0';
+      if(bd)chroma(bd,DT*.6)}));
+    later(F,CK,()=>{vc=vcrack(F,w,GR,sx,sy,{n:6,pf:BK,ncv:1})});
+    later(F,TC,()=>{try{un1&&un1()}catch(e){}un1=null;lab.remove();vc&&vc.go(1.1);resetN(pt);
+      if(tm0)tagA(kA(tm0,[{opacity:1,filter:'grayscale(0)'},{opacity:.55,filter:'grayscale(.8)'}],{duration:420,fill:'forwards'}));
+      chroma(pt,620,1);kA(pt,[{transform:'scale(1.45)'},{transform:'scale(1)'}],{duration:620,fill:'none'});
+      const av=tm.querySelector('.l2-ava')||tm,ar=fxRect(av),cw=kP(F,`left:${f2(ar.left+ar.width/2)}px;top:${f2(ar.top+4)}px;font-size:${Math.round(kC(ar.height*.7,26,48))}px;line-height:1;transform:translate(-50%,-100%)`,'👑');chroma(cw,600,1);
+      rivalsHuh(pt0);ring(F,sx,sy,CRL,fxRect(tm).width*1.2,620,80,2)})}
+  function rm(o){return new Promise(res=>{try{if(o.vit){if(o.B)rmV(o,res);else res();return}rmG(o,res)}catch(e){console.warn('atmb rm',e);res()}})}
+
+  /* ---- TABLERO PERFECTO «Ya estaba destapado»: les falta la última; el espacio se desgarra y el tablero flota en el vacío; ahí la
+     última se voltea en 3 fotogramas sueltos a color (dejan su estela roja); la dimensión se rompe: YA ESTÁ destapada y todo
+     brilla. ~3.5 s. En el juego sale JUSTO al destaparla (pfNow, j_pow.js): esa ficha no se ve voltear, se voltea en el tiempo
+     borrado ---- */
+  function pfV(o,res){const B=o.B,F=fxLay('atb'),all=B.all,last=all[7],bd=B.bd,[lx,ly]=ctr(last);
+    const fin=()=>{last.className='vt-tile on';last.innerHTML='<i>8</i><b>Iguana</b><em>3</em>'};
+    if(lit(o)){flash(F,pad(fxRect(bd),10),'18px',620);later(F,240,()=>{fin();all.forEach(t=>glow(t,900))});later(F,1100,()=>{fxDone(F);res()});return}
+    const GO=240,TO=GO+440,DT=170,CK=TO+3*DT+160,TC=CK+250,END=TC+1900;later(F,END,()=>{fxDone(F);res()});
+    const c0=last.className,h0=last.innerHTML;fin();const rs=resTop(F,B.gm);last.className=c0;last.innerHTML=h0;
+    const V=boardVoid(F,B.gm,lx,ly,{tm:'.vt-tm',tile:'.vt-tile',ms:3400,deg:-14}),VT=[].slice.call(V.g.querySelectorAll('.vt-tile'));later(F,GO,()=>V.go());
+    let prev=null;
+    [['none','scaleY(.5)'],['up','scaleY(.3)'],['up','scaleY(.82)']].forEach(([k,tr],i)=>later(F,TO+i*DT,()=>{if(!V.w)return;if(!i&&VT[7])VT[7].style.visibility='hidden';ghost(prev,DT*2.4);
+      const lr=rel(fxRect(last),V.G),g=frm(V.w,k==='up'?all[6]:last,lr,tr);if(k==='up')[['i','8'],['b','Iguana'],['em','3']].forEach(([s,v])=>{const e=g.querySelector(s);if(e)e.textContent=v});
+      addSh(g,'0 0 20px rgba(227,23,63,.7)');chroma(g,DT*.8,1);prev=g}));
+    later(F,TO+2*DT+50,fin);later(F,CK,()=>V.crack(lx,ly));
+    later(F,TC,()=>{rs.show();V.brk(1,rs.c);chroma(rs.tw(last),600,1);rs.end(1700);
+      all.forEach((t,i)=>{const d=120+((i%4)*2+(i>3?1:0))*70;later(F,d,()=>{const t2=d<1700?rs.tw(t):t;chroma(t2,420);kA(t2,[{boxShadow:`0 0 0 2px ${CRL},0 0 18px ${CR}`},{boxShadow:'0 0 0 0 rgba(255,107,134,0),0 0 0 rgba(227,23,63,0)'}],{duration:700,fill:'none'})})});
+      const br=fxRect(bd),fr=kP(F,`left:${f2(br.left-10)}px;top:${f2(br.top-10)}px;width:${f2(br.width+20)}px;height:${f2(br.height+20)}px;border-radius:18px;box-shadow:0 0 0 3px ${CRL},0 0 30px ${CR}`);
+      kA(fr,[{opacity:0},{opacity:0,offset:.1},{opacity:1,offset:.22},{opacity:1,offset:.62},{opacity:0}],{duration:1800,fill:'forwards'});ring(F,lx,ly,CRL,280,620,80,2)})}
+  function pfG(o,res){const bd=$('#board');let i=o.i;if(i==null)try{i=R.lastRev}catch(e){}
+    const last=o.tile||(i!=null&&i>=0?tile(i):null),F=fxLay('atb');if(!bd||!last){fxDone(F);res();return}
+    const all=[].slice.call(bd.querySelectorAll('.tile')).filter(e=>e.offsetWidth),inn=last.querySelector('.in'),[lx,ly]=ctr(last),rows=Math.max(1,Math.ceil(all.length/2));
+    /* el award llega 1.4 s después de destapar la última (j_core.js): sus puntos y su letrero salen cuando ya pasó */
+    const AW=o.now?1400:0;
+    if(lit(o)){flash(F,pad(fxRect(bd),10),'18px',620);later(F,240,()=>all.forEach(t=>glow(t,900)));later(F,1000,()=>{fxDone(F);res()});return}
+    const GO=240,TO=GO+440,DT=170,CK=TO+3*DT+160,TC=CK+250,END=TC+1900,GR=gRect(),rad='18px',BK=fxLay('atb atb-bk');
+    fxHoldFly(Math.max(0,TC+250-AW),null);fxHoldCinta(Math.max(0,TC+450-AW),'');
+    /* la última se queda tapada (no se ve voltear) */
+    const shut=()=>{try{last.getAnimations().forEach(a=>a.cancel());inn&&inn.getAnimations().forEach(a=>a.cancel())}catch(e){}if(inn){inn.style.transition='none';inn.style.transform='none'}};
+    const open1=()=>{last.style.visibility='';if(inn){inn.style.transform='';void inn.offsetWidth;setTimeout(()=>{if(inn.style.transform==='')inn.style.transition=''},80)}};
+    shut();
+    /* su respuesta ya escrita (sin las letras que giran: eso pasó en el tiempo borrado) */
+    if(o.now&&typeof R!=='undefined'&&R&&R.q&&R.q.a&&R.q.a[i])setTimeout(()=>{try{const a=R.q.a[i],fw=last.querySelector('.l2-flw'),ap=last.querySelector('.ap');if(fw){fw.innerHTML=cellsHTML(a[0]);flwFit(fw,a[0])}if(ap)ap.innerHTML=cellsHTML(String(a[1]))}catch(e){}},430);
+    let un1=null,vc=null,open=0;const und=fxUndo(()=>{try{un1&&un1()}catch(e){}un1=null;open1();fxDone(BK)});
+    later(F,END,()=>{und();fxDone(F);res()});
+    const w=voidL(BK,GR,rad,{cx:lx-GR.left,cy:ly-GR.top,ms:3400});w.style.opacity='.01';
+    later(F,GO,()=>{un1=inVoid(all);cutOpen(F,w,GR,rad,lx,ly,-14,()=>{open=1})});
+    let prev=null;
+    [['none','scaleY(.5)'],['up','scaleY(.3)'],['up','scaleY(.82)']].forEach(([k,tr],j)=>later(F,TO+j*DT,()=>{if(!open)return;ghost(prev,DT*2.4);
+      const lr=fxRect(last),g=vis(last,()=>A.fxClone(last,lr)),gi=g.querySelector('.in');if(gi)gi.style.transform=k==='up'?'rotateX(-180deg)':'none';
+      if(!j)last.style.visibility='hidden';tf(g,lr,tr);F.appendChild(g);addSh(g,'0 0 20px rgba(227,23,63,.7)');chroma(g,DT*.8,1);prev=g}));
+    later(F,CK,()=>{vc=vcrack(F,w,GR,lx,ly,{n:6,pf:BK,ncv:1})});
+    later(F,TC,()=>{try{un1&&un1()}catch(e){}un1=null;vc&&vc.go(1);open1();chroma(last,600,1);
+      all.forEach((t,j)=>{const d=120+((j%rows)*2+(j>=rows?1:0))*70;later(F,d,()=>{chroma(t,420);kA(t,[{boxShadow:`0 0 0 2px ${CRL},0 0 18px ${CR}`},{boxShadow:'0 0 0 0 rgba(255,107,134,0),0 0 0 rgba(227,23,63,0)'}],{duration:700,fill:'none'})})});
+      const br=fxRect(bd),fr=kP(F,`left:${f2(br.left-10)}px;top:${f2(br.top-10)}px;width:${f2(br.width+20)}px;height:${f2(br.height+20)}px;border-radius:18px;box-shadow:0 0 0 3px ${CRL},0 0 30px ${CR}`);
+      kA(fr,[{opacity:0},{opacity:0,offset:.1},{opacity:1,offset:.22},{opacity:1,offset:.62},{opacity:0}],{duration:1800,fill:'forwards'});ring(F,lx,ly,CRL,280,620,80,2)})}
+  function pf(o){return new Promise(res=>{try{if(o.vit){if(o.B)pfV(o,res);else res();return}pfG(o,res)}catch(e){console.warn('atmb pf',e);res()}})}
+  function pfNow(o){return pf(Object.assign({},o,{now:1}))}
+
+  /* ---- ROMPE RULETAS «Ya estaba rota»: la ruleta gira a toda velocidad; el espacio se desgarra y a su alrededor queda un hueco
+     redondo del vacío: la ruleta queda a color, quieta, y en 3 fotogramas sueltos (cada uno más adelante en su giro) se agrieta y
+     se separa en pedazos, dejando su estela roja; la dimensión se rompe: la ruleta YA ESTÁ ROTA y sus pedazos ya van volando.
+     ~3.5 s. En el juego sale JUSTO al romperse (brNow); la ruleta de verdad sigue girando escondida y al final se vuelve a armar ---- */
+  const WC=['#ff2d8a','#5a1f86','#1fd1c1','#ffb627'],WLB=['×1','×2','×1','×3','×1','×2','×1','×4'];
+  const whHTML=()=>{const Rw=170,P=a=>`${f2(Math.cos(a*PI/180)*Rw)} ${f2(Math.sin(a*PI/180)*Rw)}`;let s='';
+    for(let i=0;i<8;i++){const a0=i*45-112.5,a1=a0+45,am=a0+22.5,lx=Math.cos(am*PI/180)*112,ly=Math.sin(am*PI/180)*112;
+      s+=`<svg class="atb-sl" data-a="${am}" viewBox="-190 -190 380 380" style="position:absolute;left:0;top:0;width:380px;height:380px;overflow:visible"><path d="M0 0 L${P(a0)} A${Rw} ${Rw} 0 0 1 ${P(a1)} Z" fill="${WC[i%4]}" stroke="#fff5f8" stroke-width="4" stroke-linejoin="round"/>`+
+        `<text x="${f2(lx)}" y="${f2(ly)}" transform="rotate(${f2(am+90)} ${f2(lx)} ${f2(ly)})" text-anchor="middle" dominant-baseline="central" font-family="Rubik,sans-serif" font-weight="900" font-size="34" fill="#fff">${WLB[i]}</text></svg>`}
+    return `<div class="atb-wh" style="position:relative;width:380px;height:380px;margin:-90px 0 -40px;transform:scale(.78)"><div class="atb-rim" style="position:absolute;left:-16px;top:-16px;width:412px;height:412px;border-radius:50%;background:#3a1650;box-shadow:0 0 0 5px #ffb627,0 0 34px rgba(255,45,138,.55)"></div>`+
+      `<div class="atb-wr" style="position:absolute;left:0;top:0;width:380px;height:380px;animation:vtSpin .55s linear infinite">${s}</div>`+
+      `<div class="atb-hub" style="position:absolute;left:160px;top:160px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffb627 60%,#c47a00);box-shadow:0 0 0 4px #fff5f8"></div>`+
+      `<div class="atb-ptr" style="position:absolute;left:170px;top:-40px;width:40px;height:48px;background:#fff5f8;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))"></div></div>`};
+  /* grietas por las orillas de los gajos (a0 = el ángulo del primer gajo) */
+  const cracks=(sz,a0)=>{let s='';for(let i=0;i<8;i++){const a=(i*45+a0)*PI/180;let d='M0 0';for(let k=1;k<=5;k++){const rr=k*34,j=(k%2?1:-1)*kR(.04,.1);d+=` L${f2(Math.cos(a+j)*rr)} ${f2(Math.sin(a+j)*rr)}`}s+=`<path d="${d}"/>`}
+    return svgNS(sz,sz,'-190 -190 380 380',`<g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px ${CR}) drop-shadow(0 0 2px #fff)">${s}</g>`,'position:absolute;left:0;top:0;overflow:visible')};
+  const angOf=el=>{try{const m=/matrix\(([^,]+),([^,]+)/.exec(getComputedStyle(el).transform);return m?Math.atan2(+m[2],+m[1])*180/PI:0}catch(e){return 0}};
+  function brV(o,res){const wh=o.wh,F=fxLay('atb'),rim=wh.querySelector('.atb-rim'),Rr=fxRect(rim),[cx,cy]=ctr(wh);
+    if(lit(o)){flash(F,pad(Rr,Rr.width*.1),'50%',620);later(F,240,()=>{chroma(wh,520,1)});later(F,1000,()=>{fxDone(F);res()});return}
+    const VR=pad(Rr,Rr.width*.24),GO=260,TO=GO+400,DT=180,CK=TO+3*DT+140,TC=CK+250,END=TC+1900;
+    later(F,END,()=>{fxDone(F);res()});
+    const w=voidL(F,VR,'50%',{sc:.8,ms:2600});w.style.opacity='.01';const wr0=rel(fxRect(wh),VR);
+    const base=angOf(wh.querySelector('.atb-wr'));
+    const mk=(d,rot,cr,jt)=>{const g=A.fxClone(wh,wr0);g.querySelector('.atb-wr').style.transform=`rotate(${f2(base+rot)}deg)`;if(cr)g.querySelector('.atb-wr').insertAdjacentHTML('beforeend',cracks(380,-112.5));
+      if(d)[].forEach.call(g.querySelectorAll('.atb-sl'),sl=>{const a=(+sl.dataset.a)*PI/180;sl.style.transform=`translate(${f2(Math.cos(a)*d)}px,${f2(Math.sin(a)*d)}px) rotate(${f2(jt?kR(-14,14):0)}deg)`});
+      addSh(g.querySelector('.atb-rim'),'0 0 46px rgba(227,23,63,.65)');g.style.opacity='0';w.appendChild(g);return g};
+    const g0=mk(0,0,0),FR=[mk(0,34,1),mk(24,70,0,1),mk(64,108,0,1)];g0.style.opacity='1';
+    later(F,GO,()=>cutOpen(F,w,VR,'50%',cx,cy,-28));
+    let prev=g0;FR.forEach((g,k)=>later(F,TO+k*DT,()=>{if(prev===g0){g0.remove()}else ghost(prev,DT*2.4);g.style.opacity='1';chroma(g,DT*.8,1);prev=g}));
+    const rs=resTop(F,wh);let vc=null;later(F,CK,()=>{vc=vcrack(F,w,VR,cx,cy,{n:5})});
+    later(F,TC,()=>{rs.show();vc&&vc.go(1.15,rs.c);const B2=e=>[e,rs.tw(e)];rs.end(1900);const wr=wh.querySelector('.atb-wr'),ang=(base+130)*PI/180;
+      B2(wr).forEach(e=>{e.style.animation='none';e.style.transform=`rotate(${f2(base+130)}deg)`});chroma(B2(wr).pop(),500,1);
+      [].forEach.call(wh.querySelectorAll('.atb-sl'),sl0=>{const a=(+sl0.dataset.a)*PI/180,d0=64,d1=d0+kR(140,240),fall=kR(160,300),gx=fall*Math.sin(ang),gy=fall*Math.cos(ang),ro=kR(-160,160);
+        B2(sl0).forEach(sl=>kA(sl,[{transform:`translate(${f2(Math.cos(a)*d0)}px,${f2(Math.sin(a)*d0)}px) rotate(${f2(ro*.15)}deg)`,opacity:1},{transform:`translate(${f2(Math.cos(a)*(d0+d1)*.55+gx*.25)}px,${f2(Math.sin(a)*(d0+d1)*.55+gy*.25)}px) rotate(${f2(ro*.6)}deg)`,opacity:1,offset:.4},
+          {transform:`translate(${f2(Math.cos(a)*d1+gx)}px,${f2(Math.sin(a)*d1+gy)}px) rotate(${f2(ro)}deg)`,opacity:0}],{duration:1500,easing:'cubic-bezier(.2,.5,.5,1)',fill:'forwards'}))});
+      const hub=wh.querySelector('.atb-hub'),ptr=wh.querySelector('.atb-ptr');
+      B2(hub).forEach(e=>kA(e,[{transform:'translate(0,0)'},{transform:'translate(0,220px) rotate(200deg)',opacity:0}],{duration:1300,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'}));
+      B2(ptr).forEach(e=>kA(e,[{transform:'translate(0,0)'},{transform:'translate(60px,260px) rotate(120deg)',opacity:0}],{duration:1400,delay:120,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'}));
+      B2(rim).forEach(e=>kA(e,[{filter:'brightness(1.8)',opacity:1},{filter:'brightness(1)',opacity:.35}],{duration:700,fill:'forwards'}));
+      shards(F,Rr,16,{s:1.3});ring(F,cx,cy,CRL,Rr.width*1.25,700,0,3);ring(F,cx,cy,A.CRW,Rr.width*.8,520,80,2)})}
+  /* en el juego: la ruleta es un canvas que gira (#wspin); se toma su foto UNA vez (sin el desenfoque de la velocidad) y los gajos
+     son esa foto recortada (8 gajos, el primero arriba, como la de verdad), con su orilla blanca como en la propuesta. Cada fotograma
+     va pintado en UN canvas (con 8 capas recortadas del tamaño de la ruleta se trababa) y cada gajo que vuela, en uno chiquito */
+  function brG(o,res){const wh=o.wheel||$('#wsw');if(!wh||!wh.offsetWidth){res();return}
+    const sp=wh.querySelector('#wspin')||wh,cv=sp.querySelector('#wcv')||sp.querySelector('canvas'),rim=$('#wrim'),ptr=$('#ptr'),F=fxLay('atb'),WR=fxRect(wh),[cx,cy]=ctr(wh),Rr=rim&&rim.offsetWidth?fxRect(rim):pad(WR,WR.width*.08);
+    if(lit(o)){flash(F,pad(Rr,Rr.width*.1),'50%',620);later(F,240,()=>{chroma(wh,520,1)});later(F,1000,()=>{fxDone(F);res()});return}
+    const VR=pad(Rr,Rr.width*.24),GO=260,TO=GO+400,DT=180,CK=TO+3*DT+140,TC=CK+250,END=TC+1900;
+    const k=wh.offsetWidth?WR.width/wh.offsetWidth:1,S=(sp.offsetWidth||wh.offsetWidth)*k,WB={left:cx-S/2,top:cy-S/2,width:S,height:S},th=angOf(sp);
+    /* la foto de la ruleta (sus colores y números), sin girar */
+    let ph=null;try{if(cv&&cv.width){ph=document.createElement('canvas');ph.width=cv.width;ph.height=cv.height;ph.getContext('2d').drawImage(cv,0,0)}}catch(e){ph=null}
+    const DPR=Math.min(2,window.devicePixelRatio||1),RG=S/2;
+    /* pinta el gajo i (en las medidas de la ruleta, el centro en 0,0 y sin girar) */
+    const wedge=(x,i)=>{const a0=(-90+i*45)*PI/180,a1=a0+PI/4;x.beginPath();x.moveTo(0,0);x.arc(0,0,RG,a0,a1);x.closePath();
+      x.save();x.clip();if(ph)x.drawImage(ph,-RG,-RG,S,S);else{x.fillStyle=WC[i%4];x.fill()}x.restore();
+      x.lineWidth=4*k;x.lineJoin='round';x.strokeStyle='#fff5f8';x.stroke()};
+    const cvs=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*DPR));c.height=Math.max(1,Math.round(h*DPR));c.style.cssText=`position:absolute;width:${f2(w)}px;height:${f2(h)}px;display:block`;const x=c.getContext('2d');x.scale(DPR,DPR);return[c,x]};
+    /* el recuadro de un gajo alrededor del centro (para su canvas chiquito) */
+    const box=i=>{const a0=-90+i*45,P=[[0,0]];for(let a=a0;a<=a0+45.01;a+=7.5)P.push([Math.cos(a*PI/180)*RG,Math.sin(a*PI/180)*RG]);const m=4*k+2;
+      const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);return{x:Math.min(...xs)-m,y:Math.min(...ys)-m,w:Math.max(...xs)-Math.min(...xs)+2*m,h:Math.max(...ys)-Math.min(...ys)+2*m}};
+    let unh=null;const und=fxUndo(()=>{if(unh){unh();unh=null}unTag(rim)});
+    const rest=()=>{und();if(!wh.isConnected)return;kA(wh,[{transform:'scale(.3) rotate(-45deg)',opacity:0},{transform:'scale(1.12) rotate(6deg)',opacity:1,offset:.7},{transform:'scale(1) rotate(0deg)',opacity:1}],{duration:780,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'none'});chroma(wh,700,1)};
+    later(F,END,()=>{rest();fxDone(F);res()});
+    /* la ruleta del juego es más grande que la de la propuesta: su lluvia de estrellas va en un lienzo de a lo más ~520 px (estirado) */
+    const w=voidL(F,VR,'50%',{sc:.8,ms:2600,sq:Math.min(1,520/Math.max(VR.width,VR.height))});w.style.opacity='.01';const wb=rel(WB,VR);
+    /* un fotograma: los 8 gajos en un canvas (separados d y un poco chuecos con jt), girados con la ruleta */
+    const mk=(d,rot,cr,jt)=>{const g=kP(w,`left:0;top:0;width:${f2(VR.width)}px;height:${f2(VR.height)}px;opacity:0`);
+      if(rim&&rim.offsetWidth){const rc=A.fxClone(rim,rel(Rr,VR));A.cpCv(rim,rc);addSh(rc,'0 0 46px rgba(227,23,63,.65)');rc.style.borderRadius='50%';g.appendChild(rc)}
+      const M=(d+40)*k,[c,x]=cvs(S+2*M,S+2*M);c.style.left=f2(wb.left-M)+'px';c.style.top=f2(wb.top-M)+'px';g.appendChild(c);
+      x.translate(S/2+M,S/2+M);x.rotate((th+rot)*PI/180);
+      for(let i=0;i<8;i++){const am=(-90+i*45+22.5)*PI/180;x.save();x.translate(Math.cos(am)*d*k,Math.sin(am)*d*k);if(jt)x.rotate(kR(-14,14)*PI/180);wedge(x,i);x.restore()}
+      const wr=kP(g,`left:${f2(wb.left)}px;top:${f2(wb.top)}px;width:${f2(S)}px;height:${f2(S)}px;transform:rotate(${f2(th+rot)}deg);transform-origin:50% 50%`);
+      if(cr)wr.insertAdjacentHTML('beforeend',cracks(f2(S),-90));
+      if(ptr){const pc=vis(ptr,()=>A.fxClone(ptr,rel(fxRect(ptr),VR)));g.appendChild(pc)}
+      return g};
+    const g0=mk(0,0,0),FR=[mk(0,34,1),mk(24,70,0,1),mk(64,108,0,1)];g0.style.opacity='1';
+    later(F,GO,()=>cutOpen(F,w,VR,'50%',cx,cy,-28,()=>{if(!unh)unh=sty([[wh,'visibility','hidden'],[ptr,'visibility','hidden']])}));
+    let prev=g0;FR.forEach((g,j)=>later(F,TO+j*DT,()=>{if(prev===g0){g0.remove()}else ghost(prev,DT*2.4);g.style.opacity='1';chroma(g,DT*.8,1);prev=g}));
+    let vc=null;later(F,CK,()=>{vc=vcrack(F,w,VR,cx,cy,{n:5})});
+    later(F,TC,()=>{/* ya está rota: sus gajos ya van volando (encima de los pedazos del vacío), la flecha se cae y el aro se apaga */
+      const top=kP(F,`left:${f2(WB.left)}px;top:${f2(WB.top)}px;width:${f2(S)}px;height:${f2(S)}px;transform:rotate(${f2(th+130)}deg);transform-origin:50% 50%`);
+      vc&&vc.go(1.15,top);const ang=(th+130)*PI/180;chroma(top,500,1);
+      for(let i=0;i<8;i++){const a=(-90+i*45+22.5)*PI/180,d0=64*k,d1=d0+kR(140,240)*k,fall=kR(160,300)*k,gx=fall*Math.sin(ang),gy=fall*Math.cos(ang),ro=kR(-160,160),bx=box(i),[sl,x]=cvs(bx.w,bx.h);
+        sl.style.left=f2(RG+bx.x)+'px';sl.style.top=f2(RG+bx.y)+'px';sl.style.transformOrigin=`${f2(-bx.x)}px ${f2(-bx.y)}px`;x.translate(-bx.x,-bx.y);wedge(x,i);top.appendChild(sl);
+        kA(sl,[{transform:`translate(${f2(Math.cos(a)*d0)}px,${f2(Math.sin(a)*d0)}px) rotate(${f2(ro*.15)}deg)`,opacity:1},{transform:`translate(${f2(Math.cos(a)*(d0+d1)*.55+gx*.25)}px,${f2(Math.sin(a)*(d0+d1)*.55+gy*.25)}px) rotate(${f2(ro*.6)}deg)`,opacity:1,offset:.4},
+          {transform:`translate(${f2(Math.cos(a)*d1+gx)}px,${f2(Math.sin(a)*d1+gy)}px) rotate(${f2(ro)}deg)`,opacity:0}],{duration:1500,easing:'cubic-bezier(.2,.5,.5,1)',fill:'forwards'})}
+      if(ptr){const pc=vis(ptr,()=>A.fxClone(ptr,fxRect(ptr)));F.appendChild(pc);kA(pc,[{transform:pc.style.transform||'none'},{transform:`translate(${f2(60*k)}px,${f2(260*k)}px) rotate(120deg)`,opacity:0}],{duration:1400,delay:120,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'})}
+      if(rim)tagA(kA(rim,[{filter:'brightness(1.8)',opacity:1},{filter:'brightness(1)',opacity:.35}],{duration:700,fill:'forwards'}));
+      shards(F,Rr,16,{s:1.3});ring(F,cx,cy,CRL,Rr.width*1.25,700,0,3);ring(F,cx,cy,A.CRW,Rr.width*.8,520,80,2)})}
+  function brNow(o){return new Promise(res=>{try{brG(o,res)}catch(e){console.warn('atmb br',e);res()}})}
+  /* si no salió al romperse (la ruleta ya se detuvo): un destello carmesí (no se vuelve a romper). En la vitrina: la de la propuesta */
+  function br(o){if(o&&o.vit&&o.wh)return new Promise(res=>{try{brV(o,res)}catch(e){res()}});
+    const wh=$('#wsw'),F=fxLay('atb');if(wh){const r=fxRect(wh);flash(F,pad(r,r.width*.06),'50%',620);later(F,200,()=>chroma(wh,520,1))}return new Promise(r=>setTimeout(()=>{fxDone(F);r()},900))}
+
+  /* ---- ENTRADA «Tiempo borrado» (ATB.ent; la corta y la de muestra: ATB.entS). Va con el reloj de las entradas (F.__ck), así
+     «Mundo detenido» también la congela ---- */
+  function ent(F,el,ms,o,lite){o=o||{};F.__ck=1;const room=(el.closest&&el.closest('.j-team'))||o.room||el.parentElement;
+    if(o.prev||ms<2500)return A.entS(el,{reveal:o.reveal,lite,ck:1});return A.ent(F,el,room,{reveal:o.reveal,lite})}
+  /* las rondas de la partida (para la remontada): el marcador al empezar cada una */
+  {const s7=startRound;startRound=function(){const r=s7.apply(this,arguments);try{if(G.st&&!G.sd){const a=Array.isArray(G.st.atbS)?G.st.atbS:(G.st.atbS=[]);a.push([+(($('#rn')||{}).textContent)||a.length+1,G.sc[0],G.sc[1]]);if(a.length>40)a.splice(0,a.length-40)}}catch(e){}return r}}
+  return{ce:'ce_creadorb',entMs:A.ENTMS,ent,st,rm,pf,pfNow,br,brNow,whHTML}})();
 Object.keys(FXP).forEach(k=>{const P=FXP[k];if(!P||!P.ent||!P.ce||!window.ENT||!ENT.X)return;const f=(F,el,ms,o,lite)=>P.ent(F,el,ms,o||{},lite);f.ms=P.entMs||3600;f.lms=P.entLms||0;ENT.X[P.ce.replace(/^ce_/,'')]=f});
 window.__j.fxp=FXP;

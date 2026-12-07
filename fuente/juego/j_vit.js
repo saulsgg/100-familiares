@@ -129,11 +129,16 @@ const VIT=(()=>{
     async ti(st){const ti=titOf()||{t:pieceName(st),c:''};await scene(`<div class="vt-ti"><span class="j-pav vt-mid${auraCls(eq().a)}">${avOf()}</span><b class="vt-nm">${E(PL.n)}</b><em class="j-ptit${ti.c}">«${E(ti.t)}»</em><div class="vt-small"><ul class="j-pl">${row(PL,1)}</ul></div></div>`,'vs-ti');await wait(3000)},
     async bu(st){const sc=await scene(`<div class="vt-chat"></div>`,'vs-bu'),ch=sc.querySelector('.vt-chat');await wait(400);
       const msgs=[[PALS[0],'¿Quién se los robó?',0]].concat((st.msg||['¡Hola!']).map(m=>[PL,m,1]));
-      for(const [p,m,me] of msgs){const d=document.createElement('div');d.className='vt-msg'+(me?' me':'');d.innerHTML=`<span class="j-pav${me?auraCls(eq().a):''}">${avSVG(p.av)}</span><span class="${me?'shop-bu '+E(st.id.replace(/^bu_/,'bu-')):'vt-pb'}"><p><b>${E(p.n)}</b>${E(m)}</p></span>`;ch.appendChild(d);
-        d.animate([{opacity:0,transform:'translateY(24px) scale(.9)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.9,.3,1.3)',fill:'both'});const p2=d.querySelector('.shop-bu p');if(p2){p2.classList.remove('tic');void p2.offsetWidth;p2.classList.add('tic');
+      /* st.fx: la burbuja trae su propio efecto al mandar (p. ej. «Tiempo borrado», ATB.bu); con st.slow se repite en cámara lenta */
+      const fx=st.fx&&!LITE()?st.fx:null;
+      const say=async(p,m,me)=>{const d=document.createElement('div');d.className='vt-msg'+(me?' me':'');d.innerHTML=`<span class="j-pav${me?auraCls(eq().a):''}">${avSVG(p.av)}</span><span class="${me?'shop-bu '+E(st.id.replace(/^bu_/,'bu-')):'vt-pb'}"><p><b>${E(p.n)}</b>${E(m)}</p></span>`;ch.appendChild(d);
+        const p2=d.querySelector('.shop-bu p');if(me&&fx&&p2){await wait(60);try{fx(p2)}catch(e){}await wait(1700);return}
+        d.animate([{opacity:0,transform:'translateY(24px) scale(.9)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.9,.3,1.3)',fill:'both'});if(p2){p2.classList.remove('tic');void p2.offsetWidth;p2.classList.add('tic');
           /* las burbujas con algo más al mandar (p. ej. «Borde de lava»: gotitas de verdad y vapor) */
-          if(!LITE())for(const k in FXP){const P=FXP[k];if(P&&P.buId===st.id&&P.bu)try{P.bu(p2)}catch(e){}}}await wait(1100)}
-      await wait(1300)},
+          if(me&&!LITE())for(const k in FXP){const P=FXP[k];if(P&&P.buId===st.id&&P.bu)try{P.bu(p2)}catch(e){}}}await wait(1100)};
+      for(const [p,m,me] of msgs)await say(p,m,me);
+      if(fx&&st.slow){await slowOn(st.slow);await say(PL,st.slowMsg||'Otra vez, más lento',1);slowOff()}
+      await wait(fx?900:1300)},
     async fo(st){await scene(`<div class="vt-fo"><span class="j-pav vt-big">${avOf(st.id)}</span></div>`,'vs-fo');await wait(3200)},
     async hz(st){const q=eq(),L=[{uid:'vt-me',name:PL.n,av:PL.av,team:0,au:q.a,hz:st.id,rt:2000},{uid:'vt-o',name:PALS[0].n,av:PALS[0].av,team:1,au:-1,hz:'',rt:2240}];
       const sc=await scene(`<div class="vt-hz"></div>`,'vs-hz'),box=sc.querySelector('.vt-hz');
@@ -182,6 +187,27 @@ const VIT=(()=>{
         {k:'pw',id:'atm_pf',fn:atmPf,d:'Tablero perfecto: el tiempo se detiene; al regresar, la última ya está y todo el tablero es de oro',slow:.45},
         {k:'pw',id:'atm_rm',fn:atmRm,d:'Remontada: el tiempo se detiene; al regresar ya van ganando y les cae una corona',slow:.45},
         {k:'pw',id:'atm_br',fn:atmBr,d:'Rompe ruletas: el tiempo se detiene con la ruleta girando; al regresar ya está rota en pedazos',slow:.45}]}}
+  /* ===== set «Atemporal» B «Tiempo borrado» (solo del creador): sus poderes con el escenario de la propuesta aprobada (el tablerito
+     de 2 marcadores y 8 fichas; la ruleta de 8 gajos de FXP.atmb.whHTML). Mismo orden que el video aprobado de la 7.ª ronda ===== */
+  {const BRB=async A=>{await scene(boardHTML(A),'vs-pw');const B=boardEls();B.pt[0].textContent='120';B.pt[1].textContent=A?'140':'40';B.onBack=()=>{B.pt[1].textContent='125'};return B};
+    const pwB=(m,A)=>async st=>{let B=await BRB(A);await wait(800);await FXP.atmb[m]({t:1,vit:1,B,lite:LITE()});await wait(900);
+      if(st.slow&&!LITE()){B=await BRB(A);await wait(400);await zoom(B.gm,1.1);await slowOn(st.slow);await FXP.atmb[m]({t:1,vit:1,B});slowOff();await wait(400);await unzoom()}};
+    const PF8=[['Perro',30],['Gato',22],['Pájaro',14],['Pez',10],['Hámster',8],['Conejo',6],['Tortuga',5]];
+    const brB=async st=>{const go=async()=>{const sc=await scene(FXP.atmb.whHTML(),'vs-pw');return sc.querySelector('.atb-wh')};let wh=await go();await wait(1100);await FXP.atmb.br({vit:1,wh,lite:LITE()});await wait(700);
+      if(st.slow&&!LITE()){wh=await go();await wait(700);await zoom(wh,1.12);await slowOn(st.slow);await FXP.atmb.br({vit:1,wh});slowOff();await wait(400);await unzoom()}};
+    const buFx=p=>{if(typeof ATB!=='undefined')ATB.bu(p)};
+    SETS.atmb={n:'Atemporal · Tiempo borrado',e:'🕰️',c:'#e3173f',c2:'#ff6b86',bg:'#0d0610',bg2:'#2a0a1c',
+      steps:[{k:'au',id:'crb',n:'Vacío carmesí',d:'Aura: el marco de la dimensión roja; el espacio se desgarra con orillas dentadas, adentro el tiempo corre y todo brinca adelante'},
+        {k:'wr',id:'creadorb',n:'El corte',words:['Tortuga','Mi abuelita'],d:'Letras: un corte parte la palabra: arriba va adelantada y abajo atrasada; brincan dos veces y de golpe se juntan',slow:.5},
+        {k:'ti',id:'tp_creadorb',n:'Atemporal (carmesí)',d:'Título: «Atemporal» en carmesí, con el brillo de la dimensión roja'},
+        {k:'bu',id:'bu_creadorb',n:'Tiempo borrado',msg:['Ni lo viste venir','Para ti ese momento no existió 😎'],fx:buFx,d:'Burbuja: al mandar, el globo no se ve llegar: brinca en fotogramas sueltos con su estela roja y ya está',slow:.5},
+        {k:'fo',id:'fo_creadorb',n:'Dimensión carmesí',d:'Fondo: la nebulosa roja con sus estrellas; de vez en cuando un corte la cruza'},
+        {k:'ce',id:'ce_creadorb',n:'Tiempo borrado',hide:1,d:'Entrada: ves el futuro; el espacio se desgarra y el tiempo corre; los demás siguen sin darse cuenta y tú llegas a saltos; la dimensión se rompe y ya estás',slow:.5},
+        {k:'pw',id:'atmb_st',fn:pwB('st'),d:'Robo grande: ves el futuro; el tablero flota sobre el vacío, los puntos brincan a tu marcador y la dimensión se rompe: ya son tuyos',slow:.5},
+        {k:'pw',id:'atmb_rm',fn:pwB('rm'),d:'Remontada: las rondas pasan de un brinco y el tiempo corre cada vez más rápido; la dimensión se rompe y ya van ganando',slow:.5},
+        {k:'pw',id:'atmb_pf',fn:pwB('pf',PF8),d:'Tablero perfecto: en el vacío la última se voltea a saltos; la dimensión se rompe y ya está destapada',slow:.5},
+        {k:'pw',id:'atmb_br',fn:brB,d:'Rompe ruletas: un hueco del vacío alrededor de la ruleta: se agrieta y se separa a saltos; la dimensión se rompe y ya está rota',slow:.5},
+        {k:'hz',id:'creador',n:'Galope congelado',d:'Caballo (el mismo de «Mundo detenido»): a media carrera el tiempo se detiene en su carril y, al regresar, ya va más adelante'}]}}
   async function play(id,o){o=o||{};const S=typeof id==='object'?id:SETS[id];if(!S)return;build(S);const me=++RUNID;
     /* si el set trae animalito (el kaiju), sale con él en todas sus escenas */
     const av0=PL.av,sa=S.steps.find(x=>x.k==='av');if(sa)PL.av=sa.id;

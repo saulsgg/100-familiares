@@ -215,6 +215,74 @@ AU.creador={n:'Atemporal',k:'creador',t:'Instante detenido',sub:'Aura del set «
   for(let k=0;k<2;k++){const a=k*180+40;i+=`<path d="${ap(126,a,a+110)}" fill="none" stroke="${G}" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>`}
   return{b:`<circle cx="100" cy="100" r="112" fill="none" stroke="${G}" stroke-opacity=".18" stroke-width="14"/><circle cx="100" cy="100" r="108" fill="none" stroke="${G}" stroke-width="2.4"/>${o}`,f:i}}};
 
+/* ===================== «TIEMPO BORRADO» · «Vacío carmesí» (set «Atemporal» B del creador; aprobado en la 7.ª ronda, dic 2026) =====================
+   Copiada tal cual de la propuesta (fuente/rediseno/vitrina/prop_atm7.js, auraB, ya con el marco angosto que pidió el dueño):
+   un anillo hecho de la dimensión roja (nebulosa y estrellas) entre dos aros finos con su halo carmesí; por fuera un aro en
+   tramos que gira al revés; adentro 3 arcos con su estela y 4 pedacitos que orbitan. Cada 4.6 s un corte de luz cruza el
+   animalito, el espacio se DESGARRA (orillas dentadas que brillan y se separan) y por la abertura se ve el negativo carmesí
+   con el tiempo que corre (rayas); todo lo que se mueve BRINCA hacia adelante (se borró ese pedazo de tiempo) y se cierra con
+   un destello y pedacitos que salen volando. Texturas: ATBT (logros.js). Lo de en medio (el negativo sobre el animalito) son 3
+   capas con mezcla de colores que no caben en ::before/::after: en grande (perfil, vestidor, vitrina) se ponen como SVG dentro
+   del animalito (atbAu, abajo) y en chiquito no hace falta (ahí la capa de enfrente no tapa el animalito, como todas). */
+{const CR='#e3173f',CRL='#ff6b86',CRW='#ffd6de',MG='#c2185b',PU='#7a1fa2',q=n=>(+n).toFixed(2);
+ let sd=1;const RN=()=>{sd=(sd*16807)%2147483647;return(sd-1)/2147483646},kR=(a,b)=>a+RN()*(b-a);
+ const AN=(at,vals,kt,dur,ex)=>`<animate attributeName="${at}" values="${vals}" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite"${ex||''}/>`;
+ const arcP=(r,a0,a1)=>{const P=a=>`${q(100+Math.cos(a*Math.PI/180)*r)} ${q(100+Math.sin(a*Math.PI/180)*r)}`;return`M${P(a0)} A${r} ${r} 0 0 1 ${P(a1)}`};
+ /* p = prefijo de los id (cada copia lleva el suyo); devuelve las defs, atrás, enfrente y las 3 capas de mezcla */
+ const mk=p=>{sd=91371;const TX=typeof ATBT!=='undefined'?ATBT:{neb:'',s1:'',s2:''},T=4.6,J=.4,E=.7,x1=6,y1=170,x2=194,y2=30,LL=Math.hypot(x2-x1,y2-y1),ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI,j0=J-.022;
+  /* giro con brinco: n vueltas de T reparten 360°; en cada una brinca s grados en E */
+  const sk=(n,s,dir)=>{const tot=360/n,v=tot-s,V=[],KT=[];let a=0;for(let i=0;i<n;i++){V.push(a);KT.push(i/n);a+=v*E;V.push(a);KT.push((i+E)/n);a+=s;V.push(a);KT.push((i+E)/n);a+=v*(1-E)}V.push(a);KT.push(1);
+    return`<animateTransform attributeName="transform" type="rotate" values="${V.map(v=>`${q(v*dir)} 100 100`).join(';')}" keyTimes="${KT.map(x=>q(x)).join(';')}" dur="${q(T*n)}s" repeatCount="indefinite"/>`};
+  let arcs='',frg='',sh='';
+  for(let k=0;k<3;k++){const a=k*120;
+    arcs+=`<path d="${arcP(110,a-24,a+28)}" fill="none" stroke="${CR}" stroke-opacity=".16" stroke-width="5" stroke-linecap="round"/>`+
+      `<path d="${arcP(110,a-12,a+40)}" fill="none" stroke="${CR}" stroke-opacity=".36" stroke-width="5.5" stroke-linecap="round"/>`+
+      `<path d="${arcP(110,a,a+52)}" fill="none" stroke="${CR}" stroke-width="6.5" stroke-linecap="round"/><path d="${arcP(110,a+6,a+46)}" fill="none" stroke="${CRW}" stroke-width="1.8" stroke-linecap="round"/>`}
+  for(let k=0;k<4;k++){const a=k*90+45,P=(d,s,o)=>{const t=(a-d)*Math.PI/180,x=100+Math.cos(t)*126,y=100+Math.sin(t)*126;return`<polygon points="0,${-s} ${q(s*.75)},${q(s*.55)} ${q(-s*.7)},${q(s*.6)}" transform="translate(${q(x)} ${q(y)}) rotate(${q(a-d+30)})" fill="url(#${p}sh)" stroke="${CRW}" stroke-width=".7" opacity="${o}"/>`};
+    frg+=P(16,6,.18)+P(8,6.5,.4)+P(0,7,1)}
+  for(let k=0;k<10;k++){const a=(k*36+(k%2)*14)*Math.PI/180,x=100+Math.cos(a)*84,y=100+Math.sin(a)*84,dx=Math.cos(a)*(46+(k%3)*14),dy=Math.sin(a)*(46+(k%3)*14),s=9+(k%3)*4;
+    sh+=`<polygon points="0,${-s} ${q(s*.8)},${q(s*.5)} ${q(-s*.6)},${q(s*.7)}" fill="url(#${p}sh)" stroke="${CRW}" stroke-width=".8" opacity="0"><animateTransform attributeName="transform" type="translate" values="${q(x)} ${q(y)};${q(x)} ${q(y)};${q(x+dx)} ${q(y+dy)};${q(x+dx)} ${q(y+dy)}" keyTimes="0;${E};${q(E+.1)};1" dur="${T}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" additive="sum" values="0;0;${120+k*20};${120+k*20}" keyTimes="0;${E};${q(E+.1)};1" dur="${T}s" repeatCount="indefinite"/>${AN('opacity','0;0;1;0;0',`0;${E};${q(E+.004)};${q(E+.1)};1`,T)}</polygon>`}
+  const defs=`<linearGradient id="${p}sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${CRW}"/><stop offset=".35" stop-color="${CRL}"/><stop offset=".7" stop-color="${MG}"/><stop offset="1" stop-color="#2a0638"/></linearGradient>`+
+    `<radialGradient id="${p}halo" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="132"><stop offset=".7" stop-color="${CR}" stop-opacity="0"/><stop offset=".8" stop-color="${CR}" stop-opacity=".5"/><stop offset=".88" stop-color="${MG}" stop-opacity=".28"/><stop offset=".98" stop-color="${PU}" stop-opacity="0"/></radialGradient>`+
+    `<radialGradient id="${p}mg" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="118"><stop offset=".83" stop-color="#000"/><stop offset=".87" stop-color="#fff"/><stop offset=".95" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>`+
+    `<mask id="${p}m" maskUnits="userSpaceOnUse" x="-40" y="-40" width="280" height="280"><circle cx="100" cy="100" r="118" fill="url(#${p}mg)"/></mask>`;
+  const back=`<circle cx="100" cy="100" r="132" fill="url(#${p}halo)"/>`+
+    `<g mask="url(#${p}m)"><g>${sk(4,26,-1)}<image href="${TX.neb}" x="-60" y="-60" width="320" height="320" preserveAspectRatio="none" opacity=".95"/></g><g>${sk(2,40,1)}<image href="${TX.s2}" x="-20" y="-20" width="240" height="240"/><image href="${TX.s1}" x="-20" y="-20" width="240" height="240"/></g></g>`+
+    `<circle cx="100" cy="100" r="101" fill="none" stroke="${CR}" stroke-opacity=".25" stroke-width="8"/><circle cx="100" cy="100" r="101" fill="none" stroke="${CRL}" stroke-width="1.6"/>`+
+    `<circle cx="100" cy="100" r="116" fill="none" stroke="${CRL}" stroke-opacity=".85" stroke-width="1.3"/>`+
+    `<g>${sk(2,50,-1)}<circle cx="100" cy="100" r="121" fill="none" stroke="${CRW}" stroke-opacity=".78" stroke-width="2.6" stroke-dasharray="30 7 5 7 51 9 4 9 18 7"/></g>`+
+    `<circle cx="100" cy="100" r="125" fill="none" stroke="${PU}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 7"/>`+
+    `<g>${sk(1,100,1)}${arcs}</g><g>${sk(2,70,1)}${frg}</g>`;
+  /* la abertura: un DESGARRE de orillas dentadas; sus orillas brillan y se separan */
+  const JN=14,jt=[],jb=[];for(let i=0;i<=JN;i++){jt.push(kR(-.25,1)*(i%2?7:3.5));jb.push(kR(-.25,1)*(i%2?3.5:7))}
+  const jx=i=>-24+(LL+48)*i/JN,HK=[0,0,4,24,175,175,0,0],HT=`0;${q(J)};${q(J+.018)};${q(J+.05)};${q(J+.1)};${E};${E};1`,KK=[0,0,1,1,1,1,0,0];
+  const jp=(h,k)=>{const P=[`-300,${q(-h)}`];for(let i=0;i<=JN;i++)P.push(`${q(jx(i))},${q(-h-jt[i]*k)}`);P.push(`${q(LL+300)},${q(-h)}`,`${q(LL+300)},${q(h)}`);
+    for(let i=JN;i>=0;i--)P.push(`${q(jx(i))},${q(h+jb[i]*k)}`);P.push(`-300,${q(h)}`);return P.join(' ')};
+  const op=id=>`<clipPath id="${id}"><polygon points="${jp(0,0)}" transform="translate(${x1} ${y1}) rotate(${q(ang)})">${AN('points',HK.map((h,i)=>jp(h,KK[i])).join(';'),HT,T)}</polygon></clipPath>`;
+  const rimP=s=>{let d='';for(let i=0;i<=JN;i++)d+=(i?'L':'M')+q(jx(i))+' '+q(s>0?-jt[i]:jb[i]);return d};
+  const rims=`<defs><clipPath id="${p}rc"><circle cx="100" cy="100" r="110"/></clipPath></defs><g clip-path="url(#${p}rc)"><g transform="translate(${x1} ${y1}) rotate(${q(ang)})">`+
+    [1,-1].map(s=>`<g opacity="0">${AN('opacity','0;0;1;1;0;0',`0;${q(J)};${q(J+.01)};${q(J+.05)};${q(J+.1)};1`,T)}<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 ${q(-s*4)};0 ${q(-s*24)};0 ${q(-s*92)};0 ${q(-s*92)}" keyTimes="0;${q(J)};${q(J+.018)};${q(J+.05)};${q(J+.1)};1" dur="${T}s" repeatCount="indefinite"/>`+
+      `<path d="${rimP(s)}" fill="none" stroke="${CR}" stroke-width="6" stroke-opacity=".55" stroke-linejoin="bevel"/><path d="${rimP(s)}" fill="none" stroke="${CRL}" stroke-width="2.6" stroke-linejoin="bevel"/><path d="${rimP(s)}" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="bevel"/></g>`).join('')+`</g></g>`;
+  /* adentro EL TIEMPO CORRE: rayas de estrellas que salen del centro */
+  let stk='';for(let i=0;i<20;i++){const a=kR(0,360),d=kR(.55,1.15),b=q(-kR(0,d)),L0=kR(12,26),c=RN()<.3?CRW:'#ffdbe3';
+    stk+=`<g transform="rotate(${q(a)} 100 100)"><line x1="100" y1="100" x2="${q(100+L0)}" y2="100" stroke="${c}" stroke-width="${q(kR(1.3,2.6))}" stroke-linecap="round" opacity="0">`+
+      `<animateTransform attributeName="transform" type="translate" values="2 0;110 0" dur="${q(d)}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.95;.95;0" keyTimes="0;.2;.7;1" dur="${q(d)}s" begin="${b}s" repeatCount="indefinite"/></line></g>`}
+  const negW=`<defs>${op(p+'bw')}</defs><g clip-path="url(#${p}bw)"><circle cx="100" cy="100" r="104" fill="#fff"/></g>`,negC=`<defs>${op(p+'bc')}</defs><g clip-path="url(#${p}bc)"><circle cx="100" cy="100" r="104" fill="${CR}"/></g>`;
+  const neb=`<defs>${op(p+'bt')}<clipPath id="${p}bk"><circle cx="100" cy="100" r="104"/></clipPath></defs><g clip-path="url(#${p}bk)"><g clip-path="url(#${p}bt)"><g opacity=".85">`+
+    `<image href="${TX.neb}" x="-20" y="-20" width="240" height="240" preserveAspectRatio="none"><animateTransform attributeName="transform" type="translate" values="0 0;-18 9" dur="${T}s" repeatCount="indefinite"/></image>`+
+    `<image href="${TX.s1}" x="0" y="0" width="200" height="200"><animateTransform attributeName="transform" type="scale" values="1;1;1.14;1.14" keyTimes="0;${J};${E};1" dur="${T}s" repeatCount="indefinite" additive="sum"/></image>`+
+    `<image href="${TX.s2}" x="0" y="0" width="200" height="200"/>${stk}</g></g></g>`;
+  const lens=(ww,fill,o)=>`<path d="M0 0 Q${q(LL/2)} ${q(-ww)} ${q(LL)} 0 Q${q(LL/2)} ${q(ww)} 0 0Z" fill="${fill}" opacity="${o}"/>`;
+  const slash=`<g transform="translate(${x1} ${y1}) rotate(${q(ang)})" opacity="0">${AN('opacity','0;0;1;1;0;0',`0;${q(j0)};${q(j0+.001)};${q(J+.05)};${q(J+.1)};1`,T)}`+
+    `<g><animateTransform attributeName="transform" type="scale" values="0 1;0 1;1 1;1 .08;1 .08" keyTimes="0;${q(j0)};${J};${q(J+.09)};1" dur="${T}s" repeatCount="indefinite"/>${lens(9,CR,.35)}${lens(5,CRL,.6)}${lens(2.4,'#fff',1)}</g>`+
+    `<circle r="7" fill="#fff" opacity=".9"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;${q(LL)} 0;${q(LL)} 0" keyTimes="0;${q(j0)};${J};1" dur="${T}s" repeatCount="indefinite"/>${AN('r','0;0;7;0;0',`0;${q(j0)};${q(J-.004)};${q(J+.02)};1`,T)}</circle></g>`;
+  const front=slash+rims+sh+`<circle cx="100" cy="100" r="104" fill="#fff" opacity="0">${AN('opacity','0;0;.55;0;0',`0;${E};${E};${q(E+.03)};1`,T)}</circle>`+
+    `<circle cx="100" cy="100" r="128" fill="none" stroke="${CRW}" stroke-width="2.5" opacity="0">${AN('opacity','0;0;1;0;0',`0;${E};${E};${q(E+.05)};1`,T)}</circle>`+
+    `<circle cx="100" cy="100" r="112" fill="none" stroke="${CRL}" stroke-width="2" opacity="0">${AN('r','112;112;112;156;156',`0;${E};${E};${q(E+.07)};1`,T)}${AN('opacity','0;0;1;0;0',`0;${E};${E};${q(E+.07)};1`,T)}</circle>`;
+  return{defs,back,front,mix:[['difference',negW],['color',negC],['screen',neb]]}};
+ AU.creadorb={n:'Tiempo borrado',k:'creadorb',t:'Vacío carmesí',sub:'Aura del set «Atemporal» («Tiempo borrado»)',em:'',snap:1.9,mk,
+  g(p,D){const m=mk(p);D.push(m.defs);return{b:m.back,f:m.front}}}}
+
 /* ===================== «LAVA» (aura del set de temporada «Kaiju volcán», 1.er lugar) =====================
    dic 2026, «Magma vivo» (la escogió el dueño en la 5.ª ronda, sin anillos): un anillo de lava viva (tramos de lava que corren a
    distinto paso sobre costra oscura), un destello que lo recorre, un pulso de calor y brasas que suben. Antes era el «Anillo de
@@ -333,7 +401,7 @@ try{const DP=new DOMParser(),XS=new XMLSerializer();still=s=>{try{const d=DP.par
 const URLS=[];const url=s=>{let u;try{u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));URLS.push(u)}catch(e){u='data:image/svg+xml,'+encodeURIComponent(s)}return 'url("'+u+'")'};
 const badge=(e,c)=>SVG('',`<circle cx="200" cy="0" r="31" fill="#1f0c2e" stroke="${c}" stroke-width="5"/><text x="200" y="12" text-anchor="middle" font-size="34" font-family="Noto Color Emoji,Apple Color Emoji,Segoe UI Emoji,sans-serif">${e}</text>`);
 const V={};let css='';
-Object.keys(AU).forEach(id=>{const a=AU[id],D=[],g=a.g('u'+id,D),dd=D.join(''),b=SVG(dd,g.b),fr=SVG(dd,g.f),sel=id==='mit'?'.aura-mit':id==='sec'?'.aura-sec':id==='creador'?'.aus-creador':a.shop?'.aus-'+id:'.aul-'+id;
+Object.keys(AU).forEach(id=>{const a=AU[id],D=[],g=a.g('u'+id,D),dd=D.join(''),b=SVG(dd,g.b),fr=SVG(dd,g.f),sel=id==='mit'?'.aura-mit':id==='sec'?'.aura-sec':id==='creador'?'.aus-creador':id==='creadorb'?'.aus-creadorb':a.shop?'.aus-'+id:'.aul-'+id;
   css+=`${sel}.auv{--auB:${url(b)};--auF:${url(fr)};--auBs:${url(still(b))};--auFs:${url(still(fr))}}`;/* (dic 2026: sin el circulito con el emoji: el dueño pidió quitar ese «mini icono» de los animalitos) */V[a.shop?'s:'+id:id]=1});
 /* las capas: atrás y enfrente del animalito (el emoji va en la capa de enfrente) */
 css='.auv{--auE:none}'+css+'.aura.auv{position:relative;isolation:isolate;box-shadow:none;animation:none}'+
@@ -360,4 +428,20 @@ css='.auv{--auE:none}'+css+'.aura.auv{position:relative;isolation:isolate;box-sh
   '.pme .prof-av.auv{margin:30px 0 34px}.vstage .vs-av{margin:26px 30px 30px 22px}';
 const st=document.createElement('style');st.id='auv-css';st.textContent=css;document.head.appendChild(st);
 window.AUV=V;
+/* «Vacío carmesí» (Tiempo borrado) en grande: sus 3 capas con mezcla de colores (el negativo carmesí que se ve sobre el animalito
+   por el desgarre) no caben en ::before/::after. En el perfil, el vestidor y la vitrina se ponen como SVG dentro del animalito
+   (.atb-au, con data-ext/data-fxk para que no las borren al redibujar), todas con el mismo reloj (setCurrentTime); entonces las
+   capas de siempre se apagan. En chiquito y en modo ligero se queda con las capas de siempre. */
+if(AU.creadorb)(()=>{const AB=AU.creadorb,BIG='.prof-av:not(.sm),.vs-av,.vt-av:not(.sm),.vit .j-pav.vt-big',HS=document.getElementsByClassName('aus-creadorb'),IN=document.getElementsByClassName('atb-au');
+  let n=0,pend=0;const ok=h=>{try{return h.classList.contains('auv')&&h.matches(BIG)&&!h.closest('.lite')}catch(e){return false}};
+  const lay=(c,st)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 320 320" style="position:absolute;left:-30%;top:-30%;width:160%;height:160%;max-width:none;display:block;border-radius:0;overflow:visible;pointer-events:none;${st}">${c}</svg>`;
+  const put=h=>{const m=AB.mk('atb'+(++n)+'_'),w=document.createElement('i');w.className='atb-au';w.setAttribute('data-ext','');w.setAttribute('data-fxk','atb');w.setAttribute('aria-hidden','true');
+    w.innerHTML=lay(`<defs>${m.defs}</defs>${m.back}`,'z-index:-1')+m.mix.map(([b,c])=>lay(c,'z-index:1;mix-blend-mode:'+b)).join('')+lay(`<defs>${m.defs}</defs>${m.front}`,'z-index:1');
+    h.appendChild(w);h.setAttribute('data-fxatb','1');const t=(performance.now()/1000)%18.4;[].forEach.call(w.children,v=>{try{v.setCurrentTime(t)}catch(e){}})};
+  const scan=()=>{pend=0;for(let i=IN.length-1;i>=0;i--){const w=IN[i],h=w.parentElement;if(!h||!h.classList.contains('aus-creadorb')||!ok(h)){if(h)h.removeAttribute('data-fxatb');w.remove()}}
+    for(let i=0;i<HS.length;i++){const h=HS[i];if(!ok(h)){h.removeAttribute('data-fxatb');continue}let has=0;for(let j=0;j<h.children.length;j++)if(h.children[j].classList.contains('atb-au')){has=1;break}if(!has)put(h)}};
+  const go=()=>{if(!pend&&(HS.length||IN.length)){pend=1;(window.requestAnimationFrame||setTimeout)(scan)}};
+  try{new MutationObserver(go).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class']})}catch(e){}
+  window.__atbAu=scan})();
+st.textContent+='.atb-au{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}.aura.auv.aus-creadorb[data-fxatb]::before,.aura.auv.aus-creadorb[data-fxatb]::after{background-image:none!important}';
 }catch(e){try{console.warn('auras',e)}catch(er){}}})();
