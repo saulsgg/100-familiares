@@ -1,5 +1,8 @@
 /* lo nuevo de cada versión (sale una vez en el celular después de actualizarse) */
-const NEWS=[{v:'botones-v93',t:['🌋 El set «Kaiju volcán» se renovó: un rayo de lava de a de veras, letras que salen del rayo, la entrada «Nace del rayo», el robo «Fundición» (las fichas se derriten en charcos de lava), el MVP «Corona de magma» y aura y burbuja nuevas.',
+const NEWS=[{v:'botones-v94',t:['🕵️ En la junta para robar ya ves en vivo lo que contesta el otro equipo: sus ✕, quién está escribiendo, qué dijo y si estaba en el tablero.',
+ '📱 Si el juego en vivo de tu celular se queda trabado en una imagen, ahora se recarga solo sin sacarte de la sala, y si tu botón se queda esperando, se acomoda solo.',
+ '🤖 Respuestas parecidas: si lo que escribes significa lo mismo que una respuesta del tablero, una IA lo revisa al momento. Si está segura, cuenta sola; si no, decide el admin.']},
+{v:'botones-v93',t:['🌋 El set «Kaiju volcán» se renovó: un rayo de lava de a de veras, letras que salen del rayo, la entrada «Nace del rayo», el robo «Fundición» (las fichas se derriten en charcos de lava), el MVP «Corona de magma» y aura y burbuja nuevas.',
  '📺 En las teles, las entradas grandes ya se notan (antes la de Lava casi no se veía), y la fila de entradas ya no se puede atorar.',
  '🧑‍⚖️ Cuando una respuesta «casi» está en el tablero, ahora solo decide el admin (en su celular o en la pantalla): los jugadores ya no votan y el juego espera a que diga.']},
 {v:'botones-v92',t:['🎄 ¡Ya empezó el evento de Navidad a Reyes (del 1 de diciembre al 6 de enero)! Misiones, racha y la ficha de evento. En los días grandes (24, 25 y 31 de diciembre, 1 y 6 de enero) hay regalo y la ficha cae más fácil.',

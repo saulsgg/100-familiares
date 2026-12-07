@@ -739,7 +739,7 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   piezas, y trae «🎬 Ver el set» (vitrina), «✨ Ponérmelo todo» (`gbWear`: cada pieza en su casilla, los poderes y el animalito) y
   «Cerrar». En el vestidor, «Mis sets» (`#vtools`, `vest2.js`) tiene el botón de la vitrina de cada set completo que tienes. Dibujo
   de la caja: provisional (CSS, `.gbox`/`.gb-*` al final de `app.css`). Prueba: `tregalo`.
-🧩 **v94 (dic 2026, rama `v94`; lo pidió el dueño)**: 3 arreglos del celular y la IA para respuestas parecidas.
+✅ **v94 (dic 2026, publicada; lo pidió el dueño)**: 3 arreglos del celular y la IA para respuestas parecidas.
 - **Junta para robar con lo que contesta el otro equipo**: antes la hoja de la junta tapaba el juego y no se veía qué decía el otro
   equipo. Ahora trae una franja en vivo (`#chatlive`, `chatLive()` en `app.js`, estilos `.chat-live`/`.cl-…` al final de `app.css`):
   sus ✕, quién contesta, los cuadritos mientras escribe (sin las letras, como en la tele), qué dijo y si estaba; vibra y brinca al
