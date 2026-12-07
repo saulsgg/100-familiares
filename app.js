@@ -996,7 +996,7 @@ function profDraw(){try{nubeDraw()}catch(e){}{const cp=$('#crep');if(cp&&cp.hidd
   morph($('#profeq'),box('av','Animalito',1,ani,orgAv)+
     box('t','Título',0,tit+titLk,org('t')+'<em>🏅 Cada logro que sacas te da su título</em>')+
     box('a','Aura',0,aur+aurLk,org('a')+tpNote('au')+'<em>🏅 Los logros legendarios o mejores traen su propia aura</em>')+
-    grp('sk','sk','Piel de tu animalito','Normal')+grp('ac','ac','Accesorio','Ninguno')+grp('fo','fo','Fondo','Normal',['fo_creador','🕰️ Túnel del tiempo'])+
+    grp('sk','sk','Piel de tu animalito','Normal')+grp('ac','ac','Accesorio','Ninguno')+grp('fo','fo','Fondo','Normal',['fo_creador','🕰️ Ciudad detenida'])+
     box('h','Caballo de carrera',0,hor+horLk,org('h'))+
     box('w','Letras de tus respuestas',0,wri+wriLk,(PF.eq.w?`<div class="prof-wrp">${wrPrev(PF.eq.w)}</div>`:'')+org('w')+tpNote('wr'))+
     grp('bu','bu','Burbuja del chat','Normal',['bu_creador','🕰️ Atemporal'],lgc('bu','bu_lg'))+grp('ce','ce','Entrada en la sala de espera','Ninguna',['ce_creador','🕰️ Atemporal']));
@@ -1034,10 +1034,10 @@ function mdDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-c
 /* ===================== PODER (dic 2026): un efecto por momento (PWM/PWR en tienda.js) =====================
    Lo que tienes se escoge (o «Ninguno»); lo que te falta sale con candado y dice de dónde sale. */
 function pwDraw(){const eqv=$('#profeq');if(!eqv)return;let d=$('#profeq [data-cat=pw]');if(!d){d=document.createElement('div');d.dataset.cat='pw';d.setAttribute('data-ext','');eqv.appendChild(d)}
-  d.hidden=VCAT!=='pw';if(d.hidden){d.innerHTML='';return}const pw=PF.eq.pw||{},col=x=>RAR[x.r]?RAR[x.r].c:'',why=x=>tpWhere('pw:'+x.id)?tpTxt('pw:'+x.id):(typeof setTxt==='function'&&setTxt('pw:'+x.id))||'🎁 Todavía no se puede conseguir';
+  d.hidden=VCAT!=='pw';if(d.hidden){d.innerHTML='';return}const pw=PF.eq.pw||{},col=x=>RAR[x.r]?RAR[x.r].c:'',why=x=>x.cre?'🕰️ Set «Atemporal»: solo para el creador del juego':tpWhere('pw:'+x.id)?tpTxt('pw:'+x.id):(typeof setTxt==='function'&&setTxt('pw:'+x.id))||'🎁 Todavía no se puede conseguir';
   d.innerHTML=`<div class="vc-hd"><button type="button" class="vc-bk" data-vback aria-label="Volver a lo que traes puesto">‹</button><h4>Poder</h4><span>Uno por momento</span></div>
     <p class="md-s">Efectos en la tele para momentos raros de la partida. Puedes combinar poderes de distintos sets. Salen como mucho 2 por partida y, si se juntan, sale el más raro.</p>`+
-    PWM.map(m=>{const L=PWR.filter(x=>x.m===m.k),mine=L.filter(x=>own('pw',x.id)),lk=L.filter(x=>!own('pw',x.id)),cur=pw[m.k]&&PWRM[pw[m.k]];
+    PWM.map(m=>{const L=PWR.filter(x=>x.m===m.k&&(!x.cre||PF.cre)),mine=L.filter(x=>own('pw',x.id)),lk=L.filter(x=>!own('pw',x.id)),cur=pw[m.k]&&PWRM[pw[m.k]];
       return `<section class="pw-m"><h5>${m.e} ${esc(m.n)}</h5><small class="pw-d">${esc(m.d)}</small><div class="md-ops">`+
         `<button type="button" class="md-op pw-op${cur?'':' on'}" data-pw="${m.k}" data-pv="" aria-pressed="${!cur}"><span class="e">∅</span><span class="t">Ninguno</span></button>`+
         mine.map(x=>{const on=!!cur&&cur.id===x.id;return `<span class="pcw"><button type="button" class="md-op pw-op${on?' on':''}" data-pw="${m.k}" data-pv="${x.id}" aria-pressed="${on}" style="--rc:${col(x)}"><span class="e">${x.e}</span><span class="t">${esc(x.n)}<small>${esc(RAR[x.r].n)}</small></span></button><button type="button" class="pc-eye" data-eye="pw" data-ev="${x.id}" aria-label="Vista previa: ${esc(x.n)}">👁</button></span>`}).join('')+
@@ -1155,7 +1155,7 @@ $('#pstat').addEventListener('click',()=>{const t=STAT_I[$('#pstat').title];if(t
 /* cuánto da cada cosa: una partida normal deja como 55–70 fichas */
 function myAvF(){return avJoin(P.av,PF.eq.sk,PF.eq.ac,foFx(PF.eq))}
 window.avOwn=id=>own('av',id);
-const own=(k,id)=>!!PF.own[k+':'+id]||(x=>!!x&&!!x.lg&&!!PF.ach[x.lg])(shopGet(k,id));
+const own=(k,id)=>!!PF.own[k+':'+id]||(x=>!!x&&!!x.lg&&!!PF.ach[x.lg])(shopGet(k,id))||(k==='pw'&&!!PF.cre&&!!PWRM[id]&&!!PWRM[id].cre);
 let COINQ=0,COINT=0;
 function coinDraw(){$$('[data-coins]').forEach(b=>b.textContent=String(PF.coin||0))}
 function coinAdd(n){n=Math.round(n);if(!(n>0))return;PF.coin=(PF.coin||0)+n;if(!PF.ge||PF.ge.code!==P.code)PF.ge={code:P.code,n:0};PF.ge.n+=n;pfSave();coinDraw();
@@ -1270,8 +1270,8 @@ coinDraw();
     if(r.e==='red'||r.e==='sinclave'){toast(r.e==='red'?'Sin conexión con el servidor: intenta otra vez.':'Todavía no está listo.');$('#creok').disabled=false;return}
     if(r.e==='bloqueado'){LS.set('cre-until',Date.now()+(r.s||60)*1000);toast('Muchos intentos. Espera un rato.');d.remove();return}
     if(!r.ok){const f=(LS.get('cre-fails',0)||0)+1;LS.set('cre-fails',f);if(f>=3){LS.set('cre-fails',0);LS.set('cre-until',Date.now()+60000);toast('Código incorrecto. Espera un minuto.')}else toast('Ese no es.');d.remove();return}LS.set('cre-fails',0);
-    d.remove();if(admKeyFmt(r.t))LS.set('cre-t',r.t);PF.cre=1;Object.assign(PF.eq,{t:'tp_creador',a:'cr',w:'creador',h:'creador',fo:'fo_creador',bu:'bu_creador',ce:'ce_creador'});PF.eq=eqClean(PF.eq);pfSave();profDraw();try{drawMe()}catch(e){}if(MODE==='play')meSend();
-    UNQ.push({id:'cre',r:6,ic:'🕰️',lab:'¡Solo para el creador!',n:'Set «Atemporal»',d:'Hiciste este juego (con ayuda de Claude)',x:'Título, aura de reloj de bolsillo, letras, caballo, túnel del tiempo, burbuja y entrada'});unlNext();later(400,()=>celebFx('ce_creador',$('#profav')))};
+    d.remove();if(admKeyFmt(r.t))LS.set('cre-t',r.t);PF.cre=1;Object.assign(PF.eq,{t:'tp_creador',a:'cr',w:'creador',h:'creador',fo:'fo_creador',bu:'bu_creador',ce:'ce_creador'});PF.eq.pw=Object.assign({},PF.eq.pw||{},{pf:'atm_pf',rm:'atm_rm',br:'atm_br'});PF.eq=eqClean(PF.eq);pfSave();profDraw();try{drawMe()}catch(e){}if(MODE==='play')meSend();
+    UNQ.push({id:'cre',r:6,ic:'🕰️',lab:'¡Solo para el creador!',n:'Set «Atemporal»',d:'Hiciste este juego (con ayuda de Claude)',x:'«Mundo detenido»: título, aura, letras, caballo, fondo, burbuja, entrada y 3 poderes'});unlNext();later(400,()=>celebFx('ce_creador',$('#profav')))};
   $('#creok').addEventListener('click',go);$('#crepin').addEventListener('keydown',e=>{if(e.key==='Enter')go()})})}
 window.__shop={PF,coinAdd,shopDraw,bkMake,bkRead,COIN};
 /* ===================== cambiar tu nombre desde el perfil ===================== */
@@ -1400,6 +1400,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.cre-r [da
   const r=await admPost('rescate-ok',{t:LS.get('cre-t',''),r:d.dataset.r,si:si?1:0,f});
   toast(r.ok?(si?`✅ Aprobado${f?` con ${f} 🪙`:''}: en unos segundos le llega a su celular`:'Rescate rechazado'):'No se pudo, intenta otra vez');creRes()});
 setInterval(()=>{if(PF.cre&&!$('#prof').hidden&&!$('#crep').hidden&&!document.activeElement.closest('#crepl'))creRes()},15000);
+/* (dic 2026) los poderes de «Mundo detenido» (set «Atemporal»): al creador se le ponen solos una vez, en las casillas que tenga vacías */
+try{if(!PF.cre&&PF.eq.pw)Object.keys(PF.eq.pw).forEach(k=>{const x=PWRM[PF.eq.pw[k]];if(x&&x.cre)delete PF.eq.pw[k]})}catch(e){}
+try{if(PF.cre&&!LS.get('cre-pw1',0)){LS.set('cre-pw1',1);PF.eq.pw=Object.assign({pf:'atm_pf',rm:'atm_rm',br:'atm_br'},PF.eq.pw||{});PF.eq=eqClean(PF.eq);pfSave()}}catch(e){}
 /* ===================== AVISOS: modo incógnito y iPhone =====================
    En incógnito todo se borra al cerrar la pestaña; en iPhone, Safari borra lo de las páginas que no abres en unos días.
    Lo seguro es instalar la app (agregar el juego a la pantalla de inicio). */

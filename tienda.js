@@ -102,7 +102,11 @@ const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
   {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta y todo se pone verde; las fichas robadas viajan a tu marcador dejando sus ecos de colores y, al llegar, sus ecos las alcanzan; luego el tiempo regresa de golpe'},
-  {id:'capri_st',m:'st',fx:'capri',r:5,e:'🔄',n:'Reinicio',d:'Al robar, la pantalla se apaga como tele vieja, una terminal roja «reinicia el sistema» y pasa los puntos a tu equipo; al prender, una mira se cierra sobre tu marcador y se queda brillando en rojo'}];
+  {id:'capri_st',m:'st',fx:'capri',r:5,e:'🔄',n:'Reinicio',d:'Al robar, la pantalla se apaga como tele vieja, una terminal roja «reinicia el sistema» y pasa los puntos a tu equipo; al prender, una mira se cierra sobre tu marcador y se queda brillando en rojo'},
+  /* set «Atemporal» («Mundo detenido»), solo del creador (cre:1; no salen en la lista de nadie más) */
+  {id:'atm_pf',m:'pf',fx:'atm',r:6,cre:1,e:'🕰️',n:'Todo en un instante',d:'El tiempo se detiene y no se ve nada; al regresar, todo el tablero ya es de oro, se apaga ficha por ficha y un marco de oro lo rodea'},
+  {id:'atm_rm',m:'rm',fx:'atm',r:6,cre:1,e:'🕰️',n:'Nadie lo vio venir',d:'El tiempo se detiene desde tu equipo; al regresar ya van ganando: lo que iban perdiendo se cae en gris, tu marcador brilla de oro y una corona les cae encima'},
+  {id:'atm_br',m:'br',fx:'atm',r:6,cre:1,e:'🕰️',n:'Nadie la vio romperse',d:'Justo al romperla, el tiempo se detiene con la ruleta a toda velocidad; al regresar ya está rota: sus pedazos vuelan con polvo de oro y luego se vuelve a armar'}];
 const PWMM={},PWRM={};PWM.forEach(x=>PWMM[x.k]=x);PWR.forEach(x=>PWRM[x.id]=x);
 /* lo que trae puesto, revisado (solo poderes que existen y en su casilla) */
 function pwClean(e){const o={};if(e&&typeof e==='object')PWM.forEach(m=>{const v=e[m.k];if(typeof v==='string'&&PWRM[v]&&PWRM[v].m===m.k)o[m.k]=v});return o}
@@ -238,8 +242,9 @@ const FOND={
   fo_oro:['<radialGradient id="fg-oro"><stop offset="0" stop-color="#fff3a8"/><stop offset=".6" stop-color="#e0a816"/><stop offset="1" stop-color="#8a5a00"/></radialGradient>','url(#fg-oro)',''],
   fo_lava:['<radialGradient id="fg-lava" cy=".9"><stop offset="0" stop-color="#ffcf3a"/><stop offset=".5" stop-color="#ff4d00"/><stop offset="1" stop-color="#5a0a00"/></radialGradient>','url(#fg-lava)',''],
   fo_galaxia:['<radialGradient id="fg-galaxia" cx=".35" cy=".3"><stop offset="0" stop-color="#7a4dff"/><stop offset=".55" stop-color="#2a1060"/><stop offset="1" stop-color="#07041a"/></radialGradient>','url(#fg-galaxia)','<g fill="#fff"><circle cx="18" cy="40" r="1.6"/><circle cx="100" cy="30" r="1.3"/><circle cx="96" cy="84" r="1.8"/><circle cx="26" cy="92" r="1.2"/><circle cx="84" cy="14" r="1.1"/><circle cx="12" cy="66" r="1"/></g>'],
-  /* «Túnel del tiempo» (set «Atemporal»): anillos de luz que pasan lento hacia ti (FOTUN la arma abajo) */
-  fo_creador:['<radialGradient id="fg-tunel" cx=".5" cy=".46" r=".62"><stop offset="0" stop-color="#2d6c8c"/><stop offset=".3" stop-color="#102a40"/><stop offset="1" stop-color="#04080f"/></radialGradient>','url(#fg-tunel)',''],
+  /* «Ciudad detenida» (set «Atemporal», «Mundo detenido»): la ciudad al atardecer; cada 6 s pasa la esfera, todo se queda gris y
+     la parvada se queda QUIETA en el aire (a media aleteada) menos de un segundo; luego sigue (FOATM la arma abajo) */
+  fo_creador:['<linearGradient id="fg-atmciu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a4a"/><stop offset=".5" stop-color="#9a4a46"/><stop offset=".78" stop-color="#f0a040"/><stop offset="1" stop-color="#1c1226"/></linearGradient>','url(#fg-atmciu)',''],
   /* del logro «Por una nariz»: cielo de fiesta con la franja de cuadros de la meta, filos dorados y confeti */
   fo_meta:['<linearGradient id="fg-meta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1660"/><stop offset=".6" stop-color="#b8226e"/><stop offset="1" stop-color="#ff2d8a"/></linearGradient><pattern id="fg-metap" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff5f8"/><rect width="5" height="5" fill="#1a0b24"/><rect x="5" y="5" width="5" height="5" fill="#1a0b24"/></pattern>','url(#fg-meta)','<rect x="0" y="78" width="120" height="20" fill="url(#fg-metap)"/><path d="M0 78h120M0 98h120" stroke="#ffb627" stroke-width="2.5"/><g fill="#ffb627"><circle cx="22" cy="30" r="2.4"/><circle cx="98" cy="22" r="2.2"/><circle cx="92" cy="50" r="1.6"/><circle cx="16" cy="58" r="1.6"/></g><g fill="#1fd1c1"><rect x="30" y="14" width="4" height="8" rx="1.4" transform="rotate(25 32 18)"/><rect x="84" y="36" width="4" height="8" rx="1.4" transform="rotate(-30 86 40)"/></g><g fill="#fff"><circle cx="60" cy="12" r="1.6"/><circle cx="104" cy="66" r="1.4"/></g>'],
   fo_arcoiris:['<linearGradient id="fg-arcoiris" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c9a"/><stop offset=".25" stop-color="#ffd23f"/><stop offset=".5" stop-color="#3fe0cc"/><stop offset=".75" stop-color="#5b8cff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>','url(#fg-arcoiris)','']};
@@ -320,11 +325,20 @@ function avGlitch(art){const D='dur="3.7s" repeatCount="indefinite"',D2='dur="2.
   s+=bolt('M150 0L132 30L146 36L120 70L134 76L104 110','0;0;1;.2;.9;0','0;.415;.42;.43;.44;.47');
   s+=bolt('M44 0L62 32L48 38L78 72L62 78L98 114','0;0;1;.3;.9;0','0;.495;.5;.507;.512;.53');
   return s}
-FOND.fo_creador[2]=(function(){const f=n=>+(+n).toFixed(2);let s='<g stroke="#43d6ef" stroke-width=".5" opacity=".2">';for(let i=0;i<16;i++){const a=i*22.5*Math.PI/180;s+=`<path d="M${f(60+Math.cos(a)*9)} ${f(55+Math.sin(a)*9)}L${f(60+Math.cos(a)*72)} ${f(55+Math.sin(a)*72)}"/>`}s+='</g>';
-  const sp='calcMode="spline" keyTimes="0;1" keySplines=".7 0 .95 .7"';
-  for(let i=0;i<6;i++){const d=i%2,bg=-(i*1.1).toFixed(2),A=(at,v,x)=>`<animate attributeName="${at}" values="${v}" dur="6.6s" begin="${bg}s" repeatCount="indefinite" ${x||''}/>`;
-    s+=`<circle cx="60" cy="55" r="${2+i*12}" fill="none" stroke="${d?'#b3a6ff':'#8ff6ff'}" stroke-width="${f(.4+i*.4)}" opacity="${f(.8-i*.1)}"${d?' stroke-dasharray="1.2 2.6"':''}>${A('r','2;80',sp)}${A('opacity','0;.9;.65;0','keyTimes="0;.22;.8;1"')}${A('stroke-width','.2;3',sp)}</circle>`}
-  return s+'<circle cx="60" cy="55" r="7" fill="#e9fdff" opacity=".3"><animate attributeName="opacity" values=".2;.5;.2" dur="3.3s" repeatCount="indefinite"/></circle>'})();
+FOND.fo_creador[2]=(function(){const f2=n=>(+n).toFixed(2),G='#ffd36a',T=6,F0=.44,F1=.62,KT='0;.4;.44;.62;.66;1',
+    AN=(at,vals,kt,dur,ex)=>`<animate attributeName="${at}" values="${vals}" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite"${ex||''}/>`;let bl='',bd='';
+  [[0,86,14,34],[14,72,12,48],[26,80,10,40],[36,64,14,56],[50,76,10,44],[60,58,16,62],[76,70,12,50],[88,78,10,42],[98,66,14,54],[112,82,8,38]].forEach(([x,y,w,h])=>{bl+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#1c1226"/>`;for(let k=0;k<3;k++)bl+=`<rect x="${x+2+(k%2)*5}" y="${y+5+k*8}" width="2.4" height="2.4" fill="${G}" opacity=".55"/>`});
+  /* tiempo «efectivo» (se detiene entre F0 y F1) */
+  const ef=u=>u<F0?u:u<F1?F0:u-(F1-F0),M=1-(F1-F0),UP='M-5 0 Q-2.6 -4 0 0 Q2.6 -4 5 0',DN='M-5 -.6 Q-2.6 2.6 0 0 Q2.6 2.6 5 -.6';
+  const flap=ph=>{const v=[],t=[],st=u=>(Math.floor(ef(u)*T/.22+ph)%2)?DN:UP;
+    for(let u=0;u<F0;u+=.03){t.push(u);v.push(st(u))}t.push(F0);v.push(st(F0));t.push(F1);v.push(st(F0));for(let u=F1+.03;u<1;u+=.03){t.push(u);v.push(st(u))}t.push(1);v.push(v[0]);
+    return`<animate attributeName="d" values="${v.join(';')}" keyTimes="${t.map(f2).join(';')}" dur="${T}s" calcMode="discrete" repeatCount="indefinite"/>`};
+  for(let i=0;i<7;i++){const xs=-14-i*12-(i%2)*6,xe=xs+180,y=12+(i%3)*6+(i>3?7:0),s=1.15+(i%3)*.2,X=u=>xs+(xe-xs)*ef(u)/M,Y=u=>y-6*Math.sin(ef(u)/M*Math.PI*1.4);
+    bd+=`<g transform="translate(${f2(X(.3))} ${f2(Y(.3))})"><animateTransform attributeName="transform" type="translate" values="${[0,.2,.4,F0,F1,.8,1].map(u=>`${f2(X(u))} ${f2(Y(u))}`).join(';')}" keyTimes="0;.2;.4;${F0};${F1};.8;1" dur="${T}s" repeatCount="indefinite"/>`+
+      `<path d="${UP}" transform="scale(${s})" fill="none" stroke="#2a1630" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${flap(i*.5)}</path></g>`}
+  return `<circle cx="88" cy="58" r="13" fill="#ffe3a0" opacity=".9"/>${bl}<g>${bd}</g>`+
+    `<circle cx="60" cy="60" r="0" fill="#808080" style="mix-blend-mode:saturation">${AN('r','0;0;92;92;0;0',KT,T)}${AN('opacity','0;1;1;1;0;0',KT,T,' calcMode="discrete"')}</circle>`+
+    `<circle cx="60" cy="60" r="0" fill="none" stroke="#fff" stroke-width="22" style="mix-blend-mode:difference">${AN('r','0;0;100;100;0;0',KT,T)}${AN('opacity','0;1;0;1;0;0',KT,T,' calcMode="discrete"')}</circle>`})();
 function avComp(id,cls){const lt=typeof avLite==='function'&&avLite(),k=id+'|'+(cls||'')+(lt?'|l':'');let svg=AVC.get(k);if(!svg){const q=avParse(id),a=AVM[q.b]||AVS3[0],F=q.f?FOND[q.f]:null,P=q.s?SKPAL[q.s]:null;
   const bg=F?F[1]:P?P[1]:a.bg,base=typeof avArt==='function'?avArt(a):a.art,art=q.s?skinArt(base,q.s):base,op=q.s==='sk_fantasma'?' opacity=".82"':'';
   svg=avBox(a,cls,bg,F,F&&F[3]==='g'&&!lt?avGlitch(art):art,op,q.c?ACC[q.c]:'');
@@ -514,67 +528,29 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     WA.L.forEach(x=>{const a=x.a;try{if(k<=0){if(a.playState!=='paused')a.pause()}else if(a.playState==='paused'){a.playbackRate=x.r*k;a.play()}else if(!a.pending)a.playbackRate=x.r*k}catch(e){}})};
   const waOn=()=>{waGrab();clearInterval(WA.iv);WA.iv=setInterval(()=>{waGrab();waRate(WA.k)},150)};
   const waOff=()=>{clearInterval(WA.iv);WA.iv=0;WA.L.forEach(x=>{const a=x.a;try{if(a.playState==='paused'){a.playbackRate=x.r;a.play()}else a.playbackRate=x.r}catch(e){}});WA.L=[];WA.k=1};
-  /* copia de la tarjeta con su estilo ya calculado (así se ve igual aunque quede fuera de la sala) */
-  function cardCopy(el){const c=el.cloneNode(true);c.innerHTML=c.innerHTML.replace(/(fg-[a-z]+-\w+)/g,'$1a');c.removeAttribute('id');
-    const A=[el].concat([].slice.call(el.querySelectorAll('*'))),B=[c].concat([].slice.call(c.querySelectorAll('*')));
-    if(A.length===B.length)A.forEach((n,i)=>{const cs=getComputedStyle(n),st=B[i].style;for(let j=0;j<cs.length;j++){const k=cs[j];if(k==='visibility'||k.indexOf('animation')===0||k.indexOf('transition')===0)continue;try{st.setProperty(k,cs.getPropertyValue(k))}catch(e){}}});
-    c.classList.remove('ent-hide','ent-wait','ent-play');c.classList.add('ent-a');return c}
-  /* reloj de bolsillo de oro (números romanos con IIII, marcas de minutos, corona y manecillas .hh/.hm) para la entrada */
-  function bigClock(cx,cy,R0){const fx=n=>+(+n).toFixed(2),RD=Math.PI/180,RN=['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'],gw=c=>c==='I'?4.4:9.6,HH=18;let nm='',tk='';
-    RN.forEach((t,k)=>{const cs=t.split(''),Wd=cs.reduce((a,c)=>a+gw(c),0)+(cs.length-1)*2;let x=-Wd/2,d='';cs.forEach(c=>{const w=gw(c);if(c==='I')d+=`M${fx(x+w/2)} 0V${HH}`;if(c==='V')d+=`M${fx(x)} 0L${fx(x+w/2)} ${HH}L${fx(x+w)} 0`;if(c==='X')d+=`M${fx(x)} 0L${fx(x+w)} ${HH}M${fx(x+w)} 0L${fx(x)} ${HH}`;x+=w+2});
-      d+=`M${fx(-Wd/2-1.5)} 0H${fx(Wd/2+1.5)}M${fx(-Wd/2-1.5)} ${HH}H${fx(Wd/2+1.5)}`;nm+=`<path transform="rotate(${k*30} ${cx} ${cy}) translate(${cx} ${cy-R0+8})" d="${d}"/>`});
-    for(let i=0;i<60;i++){const a=i*6*RD,r1=R0+30,r2=R0+(i%5?34:37);tk+=`M${fx(cx+r1*Math.sin(a))} ${fx(cy-r1*Math.cos(a))}L${fx(cx+r2*Math.sin(a))} ${fx(cy-r2*Math.cos(a))}`}
-    return `<defs><linearGradient id="bcG" gradientUnits="userSpaceOnUse" x1="${cx-R0}" y1="${cy-R0}" x2="${cx+R0}" y2="${cy+R0}"><stop offset="0" stop-color="#fff2b8"/><stop offset=".35" stop-color="#e2b04e"/><stop offset=".6" stop-color="#9a6a1e"/><stop offset="1" stop-color="#e8c060"/></linearGradient></defs>`+
-      `<circle cx="${cx}" cy="${cy}" r="${R0+42}" fill="rgba(20,12,26,.55)" stroke="url(#bcG)" stroke-width="10"/><circle cx="${cx}" cy="${cy}" r="${R0+47}" fill="none" stroke="#7a5418" stroke-width="1.5"/>`+
-      `<g stroke="#e9c46a" fill="none"><path d="${tk}" stroke-width="1.3"/><circle cx="${cx}" cy="${cy}" r="${R0+30}" stroke-width="1"/><g stroke-width="2">${nm}</g></g>`+
-      `<rect x="${cx-10}" y="${cy-R0-62}" width="20" height="12" rx="3" fill="url(#bcG)" stroke="#7a5418"/>`+
-      `<g class="hh"><path d="M${cx-3.4} ${cy}L${cx-2} ${cy-R0+30}A9 9 0 1 1 ${cx+2} ${cy-R0+30}L${cx+3.4} ${cy}Z" fill="#e9c46a" stroke="#7a5418" stroke-width="1"/></g>`+
-      `<g class="hm"><path d="M${cx-2.4} ${cy}L${cx-1.2} ${cy-R0-14}L${cx} ${cy-R0-26}L${cx+1.2} ${cy-R0-14}L${cx+2.4} ${cy}Z" fill="#f2d27a" stroke="#7a5418" stroke-width="1"/></g>`+
-      `<circle cx="${cx}" cy="${cy}" r="6" fill="#e9c46a" stroke="#7a5418"/>`}
-  function atmOff(X){if(AT!==X)return;X.L.forEach(d=>{try{d.remove()}catch(e){}});frz(false);waOff();AT=null}
+  /* ENTRADA «Mundo detenido» (set «Atemporal», aprobada al 100 % en dic 2026; motor ATM en logros.js): desde su lugar (todavía
+     vacío) se abre la esfera de oro que invierte los colores y todo se queda gris y QUIETO, también las entradas de los demás
+     (el reloj CK y todas las animaciones se frenan y quedan en el mismo cuadro). Mientras está detenido NO se ve nada; el gris
+     se contrae hacia su lugar y, cuando el tiempo regresa, su fila YA ESTÁ, de golpe, con un destello de oro, un brillo que la
+     cruza y un aro (ahí el tic). ~1.8 s. No hace fila. En modo ligero o tele vieja: un gris que entra y sale. */
+  function atmOff(X){if(AT!==X)return;try{X.S&&X.S.kill()}catch(e){}X.L.forEach(d=>{try{d.remove()}catch(e){}});frz(false);waOff();speed(1);AT=null}
   async function atm(el,o,lite){if(AT){try{o.reveal&&o.reveal()}catch(e){}return}const X={L:[]};AT=X;
-    const W=innerWidth,H=innerHeight,r=el.getBoundingClientRect(),a=avOf(el),q=a?a.getBoundingClientRect():r,ax=q.left+q.width/2,ay=q.top+q.height/2,cx=ax-r.left,cy=ay-r.top;
-    const L=(z,css,html)=>{const d=document.createElement('div');d.className='ent-a';d.setAttribute('aria-hidden','true');d.style.cssText=`position:fixed;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;z-index:${z};`+(css||'');if(html)d.innerHTML=html;document.body.appendChild(d);X.L.push(d);return d};
+    const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,T0=lite?150:300,HOLD=lite?650:480,BK=lite?150:300;
     const snd=(n,v)=>{try{o.snd&&o.snd(n,v)}catch(e){}};
-    /* 1) se frena todo y se pone gris */
-    const gray=L(98,'background:#808080;mix-blend-mode:saturation;opacity:0'),dim=L(99,'background:rgba(24,16,8,.28);opacity:0');waOn();
-    await ramp(X,lite?0:420,k=>{const e=1-Math.pow(1-k,3);gray.style.opacity=e;dim.style.opacity=e;speed(1-e);waRate(1-e)});speed(0);waRate(0);frz(true);if(AT!==X)return;
-    /* 2) tic y aparece él */
-    snd('tic',.6);const cl=cardCopy(el);cl.style.position='fixed';cl.style.left=r.left+'px';cl.style.top=r.top+'px';cl.style.width=r.width+'px';cl.style.height=r.height+'px';cl.style.margin='0';cl.style.zIndex=101;cl.style.visibility='visible';cl.style.pointerEvents='none';
-    cl.setAttribute('aria-hidden','true');document.body.appendChild(cl);X.L.push(cl);
-    if(lite){await rwait(1100)}
-    else{/* un reloj de bolsillo de oro aparece en su lugar; sus manecillas se rebobinan y, siguiendo a la grande, se
-         dibuja su tarjeta; al llegar, tic y una onda dorada leve */
-      const K=Math.max(.5,Math.min(1.3,r.height*2/118)),ck=L(103,'',`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;overflow:visible"><g transform="translate(${ax} ${ay}) scale(${K.toFixed(3)}) translate(${-ax} ${-ay})">${bigClock(ax,ay,118)}</g></svg>`),
-        cs=ck.querySelector('svg'),hM=cs.querySelector('.hm'),hH=cs.querySelector('.hh');
-      const wv=L(100,'',`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;overflow:visible"><circle cx="${ax}" cy="${ay}" r="20" fill="none" stroke="#ffe6a0" stroke-width="2.4"/><circle cx="${ax}" cy="${ay}" r="20" fill="none" stroke="#e9c46a" stroke-width="9" opacity=".18"/></svg>`),wc=[].slice.call(wv.querySelectorAll('circle'));
-      wc.forEach(c=>c.style.opacity=0);cs.style.opacity=0;cs.style.transformOrigin=`${ax}px ${ay}px`;
-      await ramp(X,180,k=>{cs.style.opacity=k;cs.style.transform=`scale(${.85+.15*k})`});if(AT!==X)return;
-      await ramp(X,620,k=>{const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,g=e*360,m=`conic-gradient(from 0deg at ${cx}px ${cy}px,#000 ${g}deg,rgba(0,0,0,0) ${g+.6}deg)`;cl.style.webkitMaskImage=m;cl.style.maskImage=m;
-        hM.setAttribute('transform',`rotate(${-e*720} ${ax} ${ay})`);hH.setAttribute('transform',`rotate(${-e*60} ${ax} ${ay})`)});
-      if(AT!==X)return;cl.style.webkitMaskImage=cl.style.maskImage='none';snd('tic',.6);
-      try{cl.animate([{transform:'scale(1)',filter:'brightness(1.6)'},{transform:'scale(1.05)',filter:'brightness(1.3)',offset:.25},{transform:'scale(1)',filter:'brightness(1)'}],{duration:450,easing:'ease-out'})}catch(e){}
-      ramp(X,760,k=>{const e=1-Math.pow(1-k,2);wc.forEach((c,i)=>{c.setAttribute('r',20+e*(i?380:420));c.style.opacity=(1-k)*(i?1:.8)})});
-      ramp(X,420,k=>{cs.style.opacity=1-k;cs.style.transform=`scale(${1+.12*k})`});
-      await rwait(420)}
-    if(AT!==X)return;
-    /* 3) el color y el tiempo regresan desde donde está él */
-    frz(false);clearInterval(WA.iv);const D=Math.hypot(Math.max(ax,W-ax),Math.max(ay,H-ay))+200;
-    const rg=lite?null:L(100,'',`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0"><circle cx="${ax}" cy="${ay}" r="0" fill="none" stroke="#ffe6a0" stroke-width="2.4" opacity=".6"/></svg>`).querySelector('circle');
-    await ramp(X,lite?0:720,k=>{const e=k*k*(3-2*k),rr=e*D,m=`radial-gradient(circle at ${ax}px ${ay}px,rgba(0,0,0,0) ${rr}px,#000 ${rr+150}px)`;gray.style.webkitMaskImage=gray.style.maskImage=m;dim.style.webkitMaskImage=dim.style.maskImage=m;
-      if(rg){rg.setAttribute('r',rr+60);rg.style.opacity=.55*(1-k)}const v=Math.min(1,k*k*1.2);speed(v);waRate(v)});
-    speed(1);waOff();if(AT!==X)return;
-    /* su tarjeta regresa a su lugar (si otra entrada de pantalla completa sigue, queda debajo hasta que termine) */
-    try{o.reveal&&o.reveal()}catch(e){}X.L.forEach(d=>{if(d!==cl)d.remove()});X.L=[cl];
-    try{cl.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'})}catch(e){}await rwait(350);atmOff(X)}
-  /* versión chiquita (vista previa de la tienda y el vestidor): la tarjeta se pone gris, la manecilla da la vuelta y regresa el color */
-  /* versión chiquita (vista previa de la tienda y el vestidor): la tarjeta se pone gris, una manecilla de oro se rebobina
-     y regresa el color con una onda dorada */
-  CARD.creador=function(el,c,ms){const{w,h,ax}=c;elAn(el,[{filter:'grayscale(0)'},{filter:'grayscale(1) brightness(.8)',offset:.15},{filter:'grayscale(1) brightness(.8)',offset:.55},{filter:'grayscale(0)'}],{duration:ms});
-    const hd=mk(c.fx,'',`left:${ax}px;top:${h/2}px;width:3px;height:${Math.min(w,h*1.6)}px;margin-left:-1.5px;transform-origin:50% 0;background:linear-gradient(#fff2b8,#e9c46a 40%,rgba(233,196,106,0));box-shadow:0 0 6px #e9c46a;border-radius:2px`);
-    an(hd,[{transform:'rotate(180deg)',opacity:0},{transform:'rotate(180deg)',opacity:1,offset:.2},{transform:'rotate(-180deg)',opacity:1,offset:.6},{transform:'rotate(-180deg)',opacity:0,offset:.7}],{duration:ms,easing:'ease-in-out'});
-    const rg=mk(c.fx,'',`left:${ax-20}px;top:${h/2-20}px;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #ffe6a0,0 0 12px #e9c46a`);
-    an(rg,[{transform:'scale(.3)',opacity:0},{transform:'scale(.3)',opacity:0,offset:.58},{transform:'scale(.6)',opacity:1,offset:.62},{transform:'scale(5)',opacity:0}],{duration:ms})};
+    waOn();const S=ATM.stop(x,y,{ms:T0,z:100,pause:false,lite:lite?true:undefined});X.S=S;X.L.push(S.F);
+    await ramp(X,T0,k=>{const e=1-Math.pow(1-k,3);speed(1-e);waRate(1-e)});if(AT!==X)return;speed(0);waRate(0);frz(true);
+    await rwait(HOLD);if(AT!==X)return;
+    await new Promise(res=>{S.back(BK,res);setTimeout(res,BK+400)});if(AT!==X)return;
+    frz(false);speed(1);waOff();
+    try{o.reveal&&o.reveal()}catch(e){}snd('tic',.6);
+    try{ATM.pop(S.F,el,{lite})}catch(e){}
+    await rwait(lite?400:780);atmOff(X)}
+  /* versión chiquita (vista previa de la tienda y el vestidor): lo mismo dentro de la tarjeta (la esfera delgada, el gris quieto
+     sin la tarjeta y, al regresar, la tarjeta ya está con su destello de oro) */
+  CARD.creador=function(el,c,ms){const r=c.r,x=r.left+r.width/2,y=r.top+r.height/2,T0=ms*.16,HOLD=ms*.32,BK=ms*.16;
+    const S=ATM.stop(x,y,{box:r,rad:c.fx.style.borderRadius||'14px',ms:T0,thin:1,pause:false,z:97});
+    elAn(el,[{opacity:1},{opacity:1,offset:.17},{opacity:0,offset:.18},{opacity:0,offset:.63},{opacity:1,offset:.64},{opacity:1}],{duration:ms,easing:'linear'});
+    tset(()=>S.back(BK,()=>{try{ATM.pop(S.F,el,{rk:1.02})}catch(e){}}),T0+HOLD);tset(()=>S.kill(),ms+40)};
   const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'🪙',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',papu:'🟢',capri:'🔴'};
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));

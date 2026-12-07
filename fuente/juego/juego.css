@@ -830,6 +830,15 @@ body.bigtxt .j-bank b,body.bigtxt .l2-bank b{font-size:1.2em}
 .vit .vt-hz{width:640px;transform:scale(1.65);transform-origin:50% 50%}
 body.vit-on #toast,body.vit-on .toast,body.vit-on .unl,body.vit-on .lite-note{display:none!important}
 .vit .vt-gm{display:flex;flex-direction:column;align-items:center;gap:26px;width:1040px;padding:22px;border-radius:26px;background:rgba(26,11,36,.75);box-shadow:inset 0 0 0 2px rgba(255,255,255,.06)}
+/* vitrina: la ruleta del poder «Rompe ruletas» (set «Atemporal») */
+.vit .vt-whs{position:relative;width:380px;height:380px;margin:20px auto 0}
+.vit .vt-rim{position:absolute;left:-16px;top:-16px;width:412px;height:412px;border-radius:50%;background:#3a1650;box-shadow:0 0 0 5px #ffb627,0 0 34px rgba(255,45,138,.55)}
+.vit .vt-wh{position:absolute;left:0;top:0;width:380px;height:380px}
+.vit .vt-wsp{position:absolute;left:0;top:0;width:100%;height:100%;animation:vtSpin .5s linear infinite}
+.vit .vt-wsp svg{display:block;width:100%;height:100%}
+.vit .vt-hub{position:absolute;left:160px;top:160px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffb627 60%,#c47a00);box-shadow:0 0 0 4px #fff5f8;z-index:2}
+.vit .vt-ptr{position:absolute;left:170px;top:-40px;width:40px;height:48px;background:#fff5f8;-webkit-clip-path:polygon(0 0,100% 0,50% 100%);clip-path:polygon(0 0,100% 0,50% 100%);z-index:2}
+@keyframes vtSpin{to{transform:rotate(360deg)}}
 .vit .vt-tms{display:flex;justify-content:space-between;width:100%}
 .vit .vt-tm{display:flex;align-items:center;gap:14px;min-width:330px;padding:10px 18px;border-radius:18px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 3px var(--tc)}
 .vit .vt-tm.t1{flex-direction:row-reverse}

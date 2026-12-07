@@ -21,7 +21,7 @@ CHECK="""(async()=>{const ids=Object.keys(window.AUV||{}),out={n:ids.length,bad:
     const us=['--auB','--auF','--auBs','--auFs'].map(k=>cs.getPropertyValue(k).trim().replace(/^url\\(["']?|["']?\\)$/g,''));
     const tx=await Promise.all(us.map(u=>fetch(u).then(r=>r.text()).catch(()=>'')));
     const nb=(a.match(/url\\(/g)||[]).length;
-    if(!/^url\\(/.test(b)||nb!==1||cs.boxShadow!=='none'||!tx.every(t=>t.includes('<svg'))||!/<animate/.test(tx[0]+tx[1])||/<animate/.test(tx[2]+tx[3]))out.bad.push(id+' '+nb+' '+cs.boxShadow)}
+    if(!/^url\\(/.test(b)||nb!==1||cs.boxShadow!=='none'||!tx.every(t=>t.includes('<svg'))||(id==='creador'?getComputedStyle(e,'::before').animationName==='none':!/<animate/.test(tx[0]+tx[1]))||/<animate/.test(tx[2]+tx[3]))out.bad.push(id+' '+nb+' '+cs.boxShadow)}
   box.remove();return JSON.stringify(out)})()"""
 async def main():
     async with async_playwright() as p:

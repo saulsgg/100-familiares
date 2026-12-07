@@ -1793,6 +1793,15 @@ body.bigtxt .j-bank b,body.bigtxt .l2-bank b{font-size:1.2em}
 .vit .vt-hz{width:640px;transform:scale(1.65);transform-origin:50% 50%}
 body.vit-on #toast,body.vit-on .toast,body.vit-on .unl,body.vit-on .lite-note{display:none!important}
 .vit .vt-gm{display:flex;flex-direction:column;align-items:center;gap:26px;width:1040px;padding:22px;border-radius:26px;background:rgba(26,11,36,.75);box-shadow:inset 0 0 0 2px rgba(255,255,255,.06)}
+/* vitrina: la ruleta del poder «Rompe ruletas» (set «Atemporal») */
+.vit .vt-whs{position:relative;width:380px;height:380px;margin:20px auto 0}
+.vit .vt-rim{position:absolute;left:-16px;top:-16px;width:412px;height:412px;border-radius:50%;background:#3a1650;box-shadow:0 0 0 5px #ffb627,0 0 34px rgba(255,45,138,.55)}
+.vit .vt-wh{position:absolute;left:0;top:0;width:380px;height:380px}
+.vit .vt-wsp{position:absolute;left:0;top:0;width:100%;height:100%;animation:vtSpin .5s linear infinite}
+.vit .vt-wsp svg{display:block;width:100%;height:100%}
+.vit .vt-hub{position:absolute;left:160px;top:160px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffb627 60%,#c47a00);box-shadow:0 0 0 4px #fff5f8;z-index:2}
+.vit .vt-ptr{position:absolute;left:170px;top:-40px;width:40px;height:48px;background:#fff5f8;-webkit-clip-path:polygon(0 0,100% 0,50% 100%);clip-path:polygon(0 0,100% 0,50% 100%);z-index:2}
+@keyframes vtSpin{to{transform:rotate(360deg)}}
 .vit .vt-tms{display:flex;justify-content:space-between;width:100%}
 .vit .vt-tm{display:flex;align-items:center;gap:14px;min-width:330px;padding:10px 18px;border-radius:18px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 3px var(--tc)}
 .vit .vt-tm.t1{flex-direction:row-reverse}
@@ -2173,45 +2182,47 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .celeb-p b.pod{position:relative;width:84px;width:clamp(44px,7vw,84px);border-radius:10px 10px 2px 2px;background:linear-gradient(rgba(255,255,255,.35),rgba(0,0,0,.25)),var(--pc,#ffd23f);box-shadow:inset 0 3px 0 rgba(255,255,255,.6),0 6px 18px rgba(0,0,0,.35)}
 .celeb-p b.pod i{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-style:normal;font-size:56px;font-size:clamp(30px,4.5vw,56px);line-height:1.1}
 .celeb-p.big{font-size:64px;font-size:clamp(36px,5vw,64px)}.celeb-p.huge{font-size:200px;font-size:clamp(90px,14vw,200px)}.celeb-p.star{font-size:26px;font-size:clamp(16px,2vw,26px)}
-/* ===================== «ATEMPORAL» (el set del creador del juego, v80) =====================
-   El aura es la de auras.js (reloj de bolsillo; va en .aus-creador). Título dorado que brilla y deja un eco; burbuja
-   antigua con filo de oro doble y un relojito cuya manecilla hace tic cada segundo (al mandar, se rebobina una vuelta);
-   letras de luz (wrAtmIn en logros.js las hace aparecer rebobinando); caballo azul de medianoche con dos ecos. */
-.tit-atm{display:inline-block;background:linear-gradient(100deg,#d9a441 0%,#ffe6a0 35%,#fff8e0 50%,#ffe6a0 65%,#d9a441 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;
-  animation:titAtmG 4.5s ease-in-out infinite,titAtmE 7s ease-in-out infinite;filter:drop-shadow(0 0 0 rgba(233,196,106,0)) drop-shadow(0 0 3px rgba(233,196,106,.5))}
-@keyframes titAtmG{0%,20%{background-position:100% 0}60%,100%{background-position:0 0}}
-@keyframes titAtmE{0%,80%,100%{filter:drop-shadow(0 0 0 rgba(233,196,106,0)) drop-shadow(0 0 3px rgba(233,196,106,.5))}84%{filter:drop-shadow(.5em 0 0 rgba(233,196,106,.4)) drop-shadow(0 0 3px rgba(233,196,106,.5))}91%{filter:drop-shadow(0 0 0 rgba(233,196,106,0)) drop-shadow(0 0 8px rgba(255,236,180,1))}}
-.chat-m .bub.bu-creador p,.shop-bu.bu-creador p{position:relative;background:linear-gradient(160deg,#2c1f35,#1a1222)!important;color:#f6ecd4!important;padding-right:34px!important;
-  box-shadow:inset 0 0 0 1.5px #d9b45a,inset 0 0 0 3.5px #1d1426,inset 0 0 0 4.5px rgba(217,180,90,.45),0 2px 10px rgba(0,0,0,.4)!important}
-.chat-m .bub.bu-creador p b,.shop-bu.bu-creador p b{color:#e9c46a!important}
-.chat-m .bub.bu-creador p::before,.shop-bu.bu-creador p::before{content:'';position:absolute;right:8px;top:6px;width:18px;height:20px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -2.5 20 22.5'><rect x='8.5' y='-2.5' width='3' height='2.2' rx='.6' fill='%23e9c46a'/><circle cx='10' cy='10' r='8.6' fill='%23140e1c' stroke='%23e9c46a' stroke-width='1.6'/><path d='M10 3.2v1.8M16.8 10H15M10 16.8V15M3.2 10H5' stroke='%23e9c46a' stroke-width='1.2'/><circle cx='10' cy='10' r='1.3' fill='%23e9c46a'/></svg>") center/100% 100% no-repeat}
-.chat-m .bub.bu-creador p::after,.shop-bu.bu-creador p::after{content:'';position:absolute;right:16.25px;top:10.6px;width:1.5px;height:6.5px;background:#f2d27a;border-radius:1px;transform-origin:50% 100%;animation:buAtm 60s steps(60) infinite}
-@keyframes buAtm{to{transform:rotate(360deg)}}
-.chat-m .bub.bu-creador.tic p::after{animation:buAtmT .62s cubic-bezier(.55,0,.35,1),buAtm 60s steps(60) .62s infinite}
-@keyframes buAtmT{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
-.chat-m .bub.bu-creador.tic p{animation:buTic .45s .62s}
-@keyframes buTic{0%{transform:scale(1);filter:brightness(1)}14%{transform:scale(1.05);filter:brightness(1.4)}30%{transform:scale(.99)}45%,100%{transform:scale(1);filter:brightness(1)}}
-.j-say.w-creador #saytx .l2-c,.wrp.w-creador .l2-c{color:#effdff;text-shadow:0 0 5px rgba(143,246,255,.9),0 0 14px rgba(67,214,239,.55);animation:wrAtm 4.5s ease-in-out infinite}
-.j-say.w-creador #saytx .l2-c:nth-child(4n+2),.wrp.w-creador .l2-c:nth-child(4n+2){animation-delay:.12s}.j-say.w-creador #saytx .l2-c:nth-child(4n+3),.wrp.w-creador .l2-c:nth-child(4n+3){animation-delay:.24s}.j-say.w-creador #saytx .l2-c:nth-child(4n),.wrp.w-creador .l2-c:nth-child(4n){animation-delay:.36s}
-@keyframes wrAtm{0%,84%,100%{color:#effdff}90%{color:#fff;text-shadow:0 0 8px #fff,0 0 20px rgba(143,246,255,.95)}}
-.hr-h.hz-creador .hr-mane,.hr-h.hz-creador .hr-tail{filter:drop-shadow(0 0 3px rgba(143,246,255,.9))}
-.hr-h.hz-creador{filter:drop-shadow(0 0 4px rgba(143,246,255,.55))}
+/* ===================== «ATEMPORAL» · «Mundo detenido» (el set del creador; aprobado al 100 %, dic 2026) =====================
+   Todo el set va en oro y su idea es una sola: el tiempo se detiene (una esfera de oro invierte los colores y todo se queda gris
+   y quieto) y, cuando regresa, lo nuevo YA ESTÁ. Aura en auras.js (AU.creador) con su movimiento aquí abajo; letras, entrada,
+   caballo y poderes con ATM (logros.js); título que a ratos se invierte y se queda gris; burbuja en la que el tiempo se detiene
+   ADENTRO del globo al mandarla; caballo de medianoche con crin de oro («Galope congelado», raceRun en avatars.js). */
+.tit-atm{display:inline-block;background:linear-gradient(100deg,#ffd36a 0%,#ffd36a 40%,#fff3c4 48%,#ffd36a 56%,#ffd36a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;
+  filter:drop-shadow(0 0 6px rgba(255,211,106,.5));animation:titAtm 4.5s linear infinite}
+@keyframes titAtm{0%{background-position:110% 0;filter:drop-shadow(0 0 6px rgba(255,211,106,.5))}66%{background-position:20% 0;filter:drop-shadow(0 0 6px rgba(255,211,106,.5))}
+  67%{background-position:20% 0;filter:invert(1) hue-rotate(180deg)}68%,82%{background-position:20% 0;filter:grayscale(1) brightness(.8)}
+  83%{background-position:20% 0;filter:invert(1) hue-rotate(180deg)}86%{background-position:18% 0;filter:drop-shadow(0 0 12px #ffd36a) brightness(1.2)}100%{background-position:-30% 0;filter:drop-shadow(0 0 6px rgba(255,211,106,.5))}}
+/* el aura «Instante detenido» (AU.creador en auras.js): todo con CSS para que el giro, el gris y el animalito vayan juntos */
+.aus-creador.auv::before{animation:atmAuB 5s linear infinite}.aus-creador.auv::after{animation:atmAuF 5s linear infinite}.aus-creador.auv>svg{animation:atmAuS 5s linear infinite}
+@keyframes atmAuB{0%{transform:rotate(0.0deg);filter:none}61.9%{transform:rotate(280.3deg);filter:none}62%{transform:rotate(280.8deg);filter:invert(1) hue-rotate(180deg)}63.4%{transform:rotate(287.1deg);filter:invert(1) hue-rotate(180deg)}63.5%{transform:rotate(287.5deg);filter:grayscale(1) sepia(.32) hue-rotate(28deg) brightness(.8) contrast(1.2)}83.9%{transform:rotate(287.5deg);filter:grayscale(1) sepia(.32) hue-rotate(28deg) brightness(.8) contrast(1.2)}84%{transform:rotate(287.5deg);filter:invert(1) hue-rotate(180deg)}85.4%{transform:rotate(293.9deg);filter:invert(1) hue-rotate(180deg)}85.5%{transform:rotate(294.3deg);filter:brightness(1.6) drop-shadow(0 0 6px #ffd36a)}92%{transform:rotate(323.8deg);filter:brightness(1) drop-shadow(0 0 0 rgba(255,211,106,0))}100%{transform:rotate(360.0deg);filter:none}}
+@keyframes atmAuF{0%{transform:rotate(-0.0deg);filter:none}61.9%{transform:rotate(-140.2deg);filter:none}62%{transform:rotate(-140.4deg);filter:invert(1) hue-rotate(180deg)}63.4%{transform:rotate(-143.5deg);filter:invert(1) hue-rotate(180deg)}63.5%{transform:rotate(-143.8deg);filter:grayscale(1) sepia(.32) hue-rotate(28deg) brightness(.8) contrast(1.2)}83.9%{transform:rotate(-143.8deg);filter:grayscale(1) sepia(.32) hue-rotate(28deg) brightness(.8) contrast(1.2)}84%{transform:rotate(-143.8deg);filter:invert(1) hue-rotate(180deg)}85.4%{transform:rotate(-146.9deg);filter:invert(1) hue-rotate(180deg)}85.5%{transform:rotate(-147.2deg);filter:brightness(1.6) drop-shadow(0 0 6px #ffd36a)}92%{transform:rotate(-161.9deg);filter:brightness(1) drop-shadow(0 0 0 rgba(255,211,106,0))}100%{transform:rotate(-180.0deg);filter:none}}
+@keyframes atmAuS{0%{filter:none}61.9%{filter:none}62%{filter:invert(1) hue-rotate(180deg)}63.4%{filter:invert(1) hue-rotate(180deg)}63.5%{filter:grayscale(1) sepia(.32) hue-rotate(28deg) brightness(.8) contrast(1.2)}83.9%{filter:grayscale(1) sepia(.32) hue-rotate(28deg) brightness(.8) contrast(1.2)}84%{filter:invert(1) hue-rotate(180deg)}85.4%{filter:invert(1) hue-rotate(180deg)}85.5%{filter:brightness(1.35)}92%{filter:brightness(1)}100%{filter:none}}
+.lite .aus-creador.auv::before,.lite .aus-creador.auv::after,.lite .aus-creador.auv>svg{animation:none}
+@media (prefers-reduced-motion:reduce){.aus-creador.auv::before,.aus-creador.auv::after,.aus-creador.auv>svg{animation:none}}
+.chat-m .bub.bu-creador p,.shop-bu.bu-creador p{position:relative;isolation:isolate;overflow:hidden;color:#fff3c4!important;border:2px solid #ffd36a;box-shadow:0 0 10px rgba(255,211,106,.4)!important;
+  background:linear-gradient(100deg,rgba(255,246,216,0) 30%,rgba(255,246,216,.55) 50%,rgba(255,246,216,0) 70%) -300% 0/45% 100% no-repeat,linear-gradient(180deg,#3a2a12,#241808)!important}
+.chat-m .bub.bu-creador p b,.shop-bu.bu-creador p b{color:#ffd36a!important}
+/* al mandarla: desde la orilla de la izquierda una esfera delgada invierte los colores y adentro del globo todo se queda gris y quieto
+   un instante; la esfera regresa y el globo sigue con un brillo de oro que lo cruza (~1.1 s) */
+.chat-m .bub.bu-creador.tic p,.shop-bu.bu-creador p.tic{animation:buAtmG 1.1s linear both}
+.chat-m .bub.bu-creador.tic p::before,.shop-bu.bu-creador p.tic::before,.chat-m .bub.bu-creador.tic p::after,.shop-bu.bu-creador p.tic::after{content:'';position:absolute;left:22px;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:2;transform:scale(0);animation:buAtmS 1.1s linear both}
+.chat-m .bub.bu-creador.tic p::before,.shop-bu.bu-creador p.tic::before{background:radial-gradient(circle closest-side,rgba(255,255,255,0) 86%,#fff 91%,#fff 97%,rgba(255,255,255,0) 100%);mix-blend-mode:difference}
+.chat-m .bub.bu-creador.tic p::after,.shop-bu.bu-creador p.tic::after{box-shadow:0 0 0 1.5px rgba(255,243,196,.9),0 0 8px #ffd36a}
+@keyframes buAtmS{0%{transform:scale(0);opacity:1;animation-timing-function:cubic-bezier(.25,.6,.45,1)}21%{transform:scale(1);opacity:1}21.1%,50.9%{transform:scale(1);opacity:0}
+  51%{transform:scale(1);opacity:1;animation-timing-function:cubic-bezier(.55,0,.75,.5)}72%{transform:scale(0);opacity:1}72.1%,100%{transform:scale(0);opacity:0}}
+@keyframes buAtmG{0%,20.9%{filter:none;background-position:-300% 0,0 0}21%,50.9%{filter:grayscale(1) sepia(.32) hue-rotate(28deg) brightness(.8) contrast(1.2);background-position:-300% 0,0 0}51%{filter:none;background-position:-300% 0,0 0}
+  72%{filter:brightness(1.35);background-position:-300% 0,0 0;animation-timing-function:cubic-bezier(.4,0,.3,1)}100%{filter:brightness(1);background-position:400% 0,0 0}}
+/* las letras: de oro claro con brillo (aparecen con wrAtmIn en logros.js) */
+.j-say.w-creador #saytx .l2-c,.wrp.w-creador .l2-c{color:#fff6dc;text-shadow:0 0 5px rgba(255,211,106,.85),0 0 14px rgba(255,180,60,.45)}
+/* el caballo «Galope congelado»: azul de medianoche con crin de oro; a media carrera se detiene el tiempo en su carril y al
+   regresar ya va más adelante (raceRun en avatars.js; su eco de oro y la estela salen de ATM) */
+.hr-h.hz-creador .hr-mane,.hr-h.hz-creador .hr-tail{filter:drop-shadow(0 0 3px rgba(255,211,106,.9))}
+.hr-h.hz-creador{filter:drop-shadow(0 0 4px rgba(255,211,106,.5))}
+.hr.frz .hr-lane *,.hr.frz .hr-lane *::before,.hr.frz .hr-lane *::after{animation-play-state:paused!important}
 .hr-echo{position:absolute;left:0;bottom:0;width:var(--hw);height:100%;pointer-events:none;color:#bff8ff;opacity:0;transition:opacity .3s}
-.hr-echo.e1{--o:.6}.hr-echo.e2{--o:.34}.hr-echo svg{filter:drop-shadow(0 0 5px #8ff6ff)}
-.hr.run .hr-lane:not(.fin) .hr-echo{opacity:var(--o)}
-.hr.run .hr-lane:not(.fin) .hr-echo.e1{animation:hrEc1 2s cubic-bezier(.3,0,.2,1) infinite}
-.hr.run .hr-lane:not(.fin) .hr-echo.e2{animation:hrEc2 2s cubic-bezier(.3,0,.2,1) infinite}
-@keyframes hrEc1{0%{transform:translateX(0)}80%{transform:translateX(-34%)}88%{transform:translateX(-36%)}96%,100%{transform:translateX(0)}}
-@keyframes hrEc2{0%{transform:translateX(0)}80%{transform:translateX(-70%)}88%{transform:translateX(-74%)}96%,100%{transform:translateX(0)}}
-.hr.run .hr-lane:not(.fin) .hr-h.hz-creador{animation:hrBob .36s linear infinite,hrAtmF 2s linear infinite}
-@keyframes hrAtmF{0%,94%{filter:drop-shadow(0 0 4px rgba(143,246,255,.55))}97%{filter:drop-shadow(0 0 10px #e9fdff) brightness(1.35)}100%{filter:drop-shadow(0 0 4px rgba(143,246,255,.55))}}
-.hr.run .hr-lane:not(.fin) .hr-echo.e1 .hr-f.f1{animation-delay:-.27s}.hr.run .hr-lane:not(.fin) .hr-echo.e1 .hr-f.f2{animation-delay:-.18s}
-.hr.run .hr-lane:not(.fin) .hr-echo.e1 .hr-f.f3{animation-delay:-.09s}.hr.run .hr-lane:not(.fin) .hr-echo.e1 .hr-f.f4{animation-delay:0s}
-.hr.run .hr-lane:not(.fin) .hr-echo.e2 .hr-f.f1{animation-delay:-.18s}.hr.run .hr-lane:not(.fin) .hr-echo.e2 .hr-f.f2{animation-delay:-.09s}
-.hr.run .hr-lane:not(.fin) .hr-echo.e2 .hr-f.f3{animation-delay:0s}.hr.run .hr-lane:not(.fin) .hr-echo.e2 .hr-f.f4{animation-delay:-.27s}
-.hr.run .hr-lane:not(.fin) .hr-echo .hr-h{animation:none}
 .lite .hr-echo{display:none}
-.lite .tit-atm,.lite .chat-m .bub.bu-creador p::after,.lite .chat-m .bub.bu-creador.tic p,.lite .wrp .l2-c{animation:none}
+.lite .tit-atm,.lite .chat-m .bub.bu-creador.tic p,.lite .shop-bu.bu-creador p.tic,.lite .chat-m .bub.bu-creador.tic p::before,.lite .chat-m .bub.bu-creador.tic p::after,.lite .shop-bu.bu-creador p.tic::before,.lite .shop-bu.bu-creador p.tic::after,.lite .wrp .l2-c{animation:none}
+.lite .chat-m .bub.bu-creador.tic p::before,.lite .chat-m .bub.bu-creador.tic p::after,.lite .shop-bu.bu-creador p.tic::before,.lite .shop-bu.bu-creador p.tic::after{display:none}
 
 /* ===== más letras, burbujas y auras de la tiendita (v45) ===== */
 .j-say.w-chicle #saytx .l2-c,.wrp.w-chicle .l2-c{color:#ff9be0;text-shadow:0 2px 0 #c2189b,0 0 10px #ffb3ec;animation:wrChi 1.4s ease-in-out infinite}@keyframes wrChi{50%{color:#ffd0f2;text-shadow:0 3px 0 #c2189b,0 0 16px #ff8ad8}}.j-say.w-chicle #saytx .l2-c:nth-child(3n+2),.wrp.w-chicle .l2-c:nth-child(3n+2){animation-delay:-0.47s}.j-say.w-chicle #saytx .l2-c:nth-child(3n),.wrp.w-chicle .l2-c:nth-child(3n){animation-delay:-0.93s}
@@ -3200,7 +3211,7 @@ function avSVG(id,cls){if(typeof avComp==='function')try{return avComp(typeof id
 const COATS=[['#b8622e','#4a2210'],['#7a4426','#2a1208'],['#e8e0d4','#9a8a78'],['#4a3426','#1a0f08'],['#e3b15c','#9a6a20'],['#c87a3e','#5a2a14']];
 const HSKIN={fuego:['#c2410c','#ffb020'],uni:['#fbf8ff','url(#hrRain)'],fant:['rgba(210,230,255,.55)','rgba(170,200,255,.75)'],
   /* de la tiendita */rosa:['#ffb3d1','#ff4f9a'],cebra:['url(#hrZeb)','#1d1d1d'],noche:['#1b1f4a','#7ab8ff'],dorado:['#f2c230','#fff3a8'],choco:['#7a4a26','#2b1a12'],hielo:['#d6f0ff','#5bb6ff'],neon:['#7cff5a','#ff2bd6'],galaxia:['#6a3cff','#c9f7ff'],
-  /* del set «Atemporal» (el creador): azul de medianoche con crin de luz; atmeco = sus ecos en la carrera */creador:['#24365a','#a8f4ff'],atmeco:['#8ff6ff','#e9fdff'],
+  /* del set «Atemporal» (el creador): azul de medianoche con crin de oro («Galope congelado»); atmeco = su eco de oro */creador:['#24365a','#ffd36a'],atmeco:['#ffd36a','#fff3c4'],
   /* del logro «Daitaku Helios»: café oscuro con crin café y azul rey */helios:['#7a4426','url(#hrHel)'],
   /* del logro «Jinete»: blanco con manchas cafés (HPIN) y crin café */pinto:['#f6f0e4','#5a3418'],
   /* del logro «Bicampeón»: dorado con crin morada, corona con piedras y destellos */corona:['#f5c518','#7b2cbf'],
@@ -3273,8 +3284,8 @@ const HCPZ=(function(){let sd=7;const rn=()=>{sd=(sd*9301+49297)%233280;return s
 function raceHTML(L,av,col,me){const A=p=>p.av&&AVM[p.av]?p.av:av[p.team],E=s=>String(s).replace(/[<>"&]/g,'');
   return `<div class="hr" role="img" aria-label="Carrera: ${L.map((p,i)=>`${i+1}. ${E(p.name)}`).join(', ')}">`+
   L.map((p,i)=>{let a=null;try{a=p.au!=null&&p.au!==-1&&p.hz!=='creador'&&p.hz!=='papu'&&p.hz!=='capri'&&auraCol(p.au)}catch(e){}
-    /* el caballo «Atemporal» deja dos ecos de sí mismo desfasados en el tiempo (en vez de la estela del aura) */
-    const ec=p.hz==='creador'?['e2','e1'].map(k=>`<span class="hr-echo ${k}">${horseSVG(i,'atmeco',0)}</span>`).join(''):'';
+    /* el caballo «Atemporal» no lleva la estela del aura: su efecto es el «Galope congelado» (raceRun) */
+    const ec='';
     /* el «Corcel cromado» (set «Papupistan») deja atrás 8 ecos (uno cada 90 ms, cada uno congelado en su paso del galope y de otro
        color, del amarillo al aguamarina) que se quedan donde pasó y se apagan (el poder de cámara lenta) */
     const ep=p.hz==='papu'?[1,2,3,4,5,6,7,8].map(k=>`<span class="hr-echo hr-pe p${k}">${horseSVG(i,'papueco',0)}</span>`).join(''):'';
@@ -3304,19 +3315,45 @@ function raceRun(box,L,anim,onFirst,el){const lanes=[...box.querySelectorAll('.h
   /* cámara lenta si los dos primeros llegaron casi juntos */
   const SL=1500,RT=.2,ts=d[0]*.78,slow=L.length>1&&L[1].rt-L[0].rt<45&&el<ts-80&&!document.documentElement.classList.contains('lite');
   const ex=f=>!slow||f<=ts?0:f<=ts+SL*RT?(f-ts)/RT-(f-ts):SL-SL*RT;
+  /* «Galope congelado» (set «Atemporal» del creador): a media carrera el tiempo se detiene en su carril (la esfera de oro, ATM en
+     logros.js) y TODA la carrera se queda quieta; al regresar el tiempo ÉL YA VA más adelante y su eco de oro se queda donde
+     estaba. Llega a la meta en su mismo tiempo (después corre un poquito más despacio), así no cambia quién gana; lo que
+     espera a la carrera se recorre lo que duró la pausa (FZ.H). */
+  const ci=L.findIndex(p=>p.hz==='creador'),FZ={tf:0,H:0};
+  if(ci>=0&&typeof ATM!=='undefined'&&!document.documentElement.classList.contains('lite')&&!document.documentElement.classList.contains('tvlow')){const tf=Math.round(Math.min(...d)*.32);if(el<tf-60&&d[ci]-tf>450){FZ.tf=tf;FZ.H=480}}
+  const xz=f=>FZ.H&&f>FZ.tf?FZ.H:0;
   hr.classList.add('run');
   lanes.forEach((l,i)=>{const o={duration:d[i],easing:'cubic-bezier(.35,0,.65,1)',fill:'forwards'},a=l.querySelector('.hr-run').animate([{left:'0%'},{left:'100%'}],o),b=l.querySelector('.hr-tr').animate([{width:'0%'},{width:'100%'}],o);
-    [a,b].forEach(x=>x.currentTime=Math.min(el,d[i]));
+    [a,b].forEach(x=>x.currentTime=Math.min(el,d[i]));l.__an=[a,b];
     if(d[i]<=el){l.classList.add('fin','still');return}
     a.finished.then(()=>{l.classList.add('fin');if(i===0){hr.classList.add('flash');if(onFirst)onFirst();if(L[1]&&L[1].rt-L[0].rt<25){hr.classList.add('photo');try{racePhoto(hr,L)}catch(e){}}}}).catch(()=>{})});
-  if(slow)setTimeout(()=>{if(!hr.isConnected)return;hr.classList.add('slow');const all=()=>{try{return hr.getAnimations({subtree:true})}catch(e){return[]}};all().forEach(x=>{try{x.playbackRate=RT}catch(e){}});
-    setTimeout(()=>{hr.classList.remove('slow');all().forEach(x=>{try{x.playbackRate=1}catch(e){}})},SL)},ts-el);
+  if(slow)setTimeout(()=>{if(!hr.isConnected)return;hr.classList.add('slow');const all=()=>{try{return hr.getAnimations({subtree:true})}catch(e){return[]}};all().forEach(x=>{try{x.playbackRate=RT*(x.__br||1)}catch(e){}});
+    setTimeout(()=>{hr.classList.remove('slow');all().forEach(x=>{try{x.playbackRate=x.__br||1}catch(e){}})},SL)},ts-el+xz(ts));
+  if(FZ.H)setTimeout(()=>{if(hr.isConnected)try{raceFreeze(hr,lanes,ci,d,FZ)}catch(e){}},FZ.tf-el);
   /* ¡arre!: tocar tu carril mientras corren */
   hr.addEventListener('pointerdown',e=>{const l=e.target.closest('.hr-lane');if(!l||!hr.classList.contains('run')||l.classList.contains('fin'))return;const now=performance.now();if(now-(l._ch||0)<260)return;l._ch=now;
     const r=l.querySelector('.hr-run'),b=document.createElement('i');b.className='hr-cheer';b.textContent=['¡Arre!','🔥','💨','¡Vamos!'][Math.floor(Math.random()*4)];r.appendChild(b);
     b.animate([{opacity:0,transform:'translate(-50%,0) scale(.5)'},{opacity:1,transform:'translate(-50%,-14px) scale(1.1)',offset:.3},{opacity:0,transform:'translate(-50%,-30px) scale(1)'}],{duration:700}).onfinish=()=>b.remove();
     const h=r.querySelector('.hr-h');if(h)h.animate([{translate:'0 0'},{translate:'0 -7px'},{translate:'0 0'}],{duration:240,easing:'ease-out'});try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}});
-  setTimeout(()=>hr.classList.remove('run'),total-el+ex(total));return{first:Math.max(0,d[0]-el+ex(d[0])),total:total-el+ex(total)}}
+  setTimeout(()=>hr.classList.remove('run'),total-el+ex(total)+xz(total));return{first:Math.max(0,d[0]-el+ex(d[0])+xz(d[0])),total:total-el+ex(total)+xz(total)}}
+/* el «Galope congelado»: la esfera delgada en su carril; cuando se cierra, la carrera entera se pausa (FZ.H ms en total) y al
+   regresar el tiempo su caballo brinca hacia adelante: su eco de oro se queda donde estaba, con una estela de oro hasta él */
+function raceFreeze(hr,lanes,ci,d,FZ){const ln=lanes[ci],run=ln&&ln.querySelector('.hr-run'),trk=ln&&(ln.querySelector('.hr-trk')||ln);if(!run||!ln.__an||ln.classList.contains('fin'))return;
+  const D0=180,BK=180,HOLD=FZ.H-BK,r0=run.getBoundingClientRect(),lr=trk.getBoundingClientRect(),h=run.querySelector('.hr-h')||run,hr0=h.getBoundingClientRect(),x0=hr0.left+hr0.width*.55,y0=hr0.top+hr0.height/2;
+  const S=ATM.stop(x0,y0,{box:{left:lr.left-4,top:lr.top-3,width:lr.width+8,height:lr.height+6},rad:10,ms:D0,thin:1,pause:false,z:9500});
+  const all=()=>lanes.reduce((A,l)=>A.concat(l.__an||[]),[]);let gh=null;
+  setTimeout(()=>{if(!hr.isConnected){S.kill();return}all().forEach(a=>{try{if(a.playState==='running')a.pause()}catch(e){}});hr.classList.add('frz');
+    try{gh=h.cloneNode(true);gh.removeAttribute('id');gh.style.cssText=`position:absolute;left:${hr0.left}px;top:${hr0.top}px;width:${hr0.width}px;height:${hr0.height}px;margin:0;opacity:0;pointer-events:none;color:#ffd36a;filter:sepia(1) saturate(3) brightness(1.35) drop-shadow(0 0 8px #ffd36a)`;S.F.appendChild(gh)}catch(e){gh=null}},D0);
+  setTimeout(()=>S.back(BK,()=>{hr.classList.remove('frz');if(!hr.isConnected){S.kill();return}
+    const [a]=ln.__an,c=+a.currentTime||0,rem=Math.max(1,d[ci]-c),J=Math.min(rem-60,d[ci]*.22);
+    all().forEach(x=>{try{if(x.playState==='paused')x.play()}catch(e){}});
+    if(J>40)ln.__an.forEach(x=>{try{x.currentTime=c+J;x.__br=(rem-J)/rem;x.playbackRate=x.__br}catch(e){}});
+    requestAnimationFrame(()=>{const h2=h.getBoundingClientRect(),x2=h2.left+h2.width*.55;
+      if(gh){gh.style.opacity='.9';ATM.A(gh,[{opacity:.9},{opacity:0}],{duration:560,fill:'forwards'})}
+      const st=ATM.P(S.F,`left:${x0}px;top:${y0-2}px;width:${Math.max(0,x2-x0)}px;height:4px;border-radius:2px;background:linear-gradient(90deg,rgba(255,211,106,0),#fff3c4 70%,#ffd36a);box-shadow:0 0 10px #ffd36a`);
+      ATM.A(st,[{opacity:1},{opacity:0}],{duration:460,fill:'forwards'});ATM.ring(S.F,x2,y0,'#ffd36a',h2.height*2.2,460,0,2);
+      ATM.A(h,[{filter:'brightness(2) drop-shadow(0 0 10px #ffd36a)'},{filter:'brightness(1) drop-shadow(0 0 0 rgba(255,211,106,0))'}],{duration:520,easing:'ease-out'})});
+    setTimeout(()=>S.kill(),900)}),D0+HOLD)}
 
 /* ===================== COMODINES: fichas redondas con icono (iguales en todas las pantallas) ===================== */
 const CMDI={
@@ -3757,92 +3794,83 @@ const WRIN={
   lgluz:{k:[{opacity:0,transform:'scale(.15)',filter:'blur(8px) brightness(5)'},{opacity:1,transform:'scale(1.05)',filter:'blur(0px) brightness(2)',offset:.5},{opacity:1,transform:'scale(1)',filter:'blur(0px) brightness(1)'}],d:260,s:18,e:'ease-out'}};
 const wrLite=()=>{try{return document.documentElement.classList.contains('lite')}catch(e){return false}};
 /* anima las letras que ya están en box con la entrada de su estilo; regresa cuándo termina (ms) o 0 si no hay entrada */
-/* LETRAS «Atemporal» (v89, la opción A sin reloj): donde va la palabra se carga una chispa de luz dorada (le llegan
-   rayitos de luz y un aro se cierra sobre ella), tiembla y ESTALLA: salen volando las letras, pedazos de cristal y
-   engranes. El tiempo se detiene (todo quieto en gris, onda dorada) y todo se rebobina: los pedazos regresan al centro y
-   se apagan en un brillo, y las letras regresan volteadas con sus ecos, de la última a la primera, se voltean y se clavan
-   (ahí suena el tic de cada letra); destello y una luz pasa por toda la palabra. Los efectos van en una capa .atx dentro
-   de la caja (encima de las fichas y debajo de las letras) que se quita sola al terminar. */
+/* ===================== «MUNDO DETENIDO» (set «Atemporal» del creador; aprobado al 100 % en dic 2026) =====================
+   El motor de todo el set (letras, entrada, burbuja, caballo y poderes). REGLA del dueño: mientras el tiempo está detenido NO se
+   ve pasar nada; cuando el tiempo regresa, lo nuevo YA ESTÁ. ATM.stop(x,y,o): desde (x,y) se abre una esfera de oro cuyo
+   cascarón invierte los colores; detrás todo se queda gris y QUIETO (se pausan las animaciones de la página que no son del
+   efecto; body.ent-frz pausa las de CSS y pone las auras quietas). o.box = solo ese rectángulo (con sus esquinas o.rad);
+   o.thin = esfera delgada (cosas chicas); o.pause:false = no pausa nada (lo hace quien lo llama); o.keep = elementos que no se
+   pausan; o.z = capa. .back(ms,fin): el gris se CONTRAE hacia (x,y) y, al cerrarse, el tiempo regresa y se llama fin().
+   ATM.pop(el): lo que «ya está» al regresar (destello de oro, brillo que lo cruza y un aro). En modo ligero, tele vieja o sin
+   backdrop-filter: solo un gris que entra y sale. */
+const ATM=(()=>{const G='#ffd36a',GW='#fff3c4',GRAY='grayscale(1) sepia(.32) hue-rotate(28deg) brightness(.8) contrast(1.2)',INV='invert(1) hue-rotate(180deg)';
+  const lite=()=>{try{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return false}};
+  const bf=(()=>{try{return CSS.supports('backdrop-filter','invert(1)')||CSS.supports('-webkit-backdrop-filter','invert(1)')}catch(e){return false}})();
+  const px=v=>typeof v==='number'?v+'px':v,f2=n=>(+n).toFixed(2);
+  const P=(par,css,html)=>{const e=document.createElement('i');e.style.cssText='position:absolute;display:block;pointer-events:none;'+css;if(html)e.innerHTML=html;par.appendChild(e);return e};
+  const A=(e,k,o)=>{try{return e.animate(k,o)}catch(x){return null}};
+  const host=z=>{const d=document.createElement('div');d.className='atm-h ent-a';d.setAttribute('aria-hidden','true');d.style.cssText=`position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:${z||95}`;document.body.appendChild(d);return d};
+  const later=(F,ms,f)=>setTimeout(()=>{if(F.isConnected)try{f()}catch(e){}},ms);
+  const SHELL=t=>t?'radial-gradient(circle closest-side,transparent 86%,#000 91%,#000 97%,transparent 100%)':'radial-gradient(circle closest-side,transparent 70%,#000 80%,#000 95%,transparent 100%)';
+  /* lo que se pausa mientras está detenido (y se reanuda en el mismo cuadro) */
+  const freeze=(F,o,extra)=>{const S={a:[],v:[],c:0};if(o.pause===false)return S;
+    try{if(document.getAnimations)S.a=document.getAnimations().filter(a=>{const t=a.effect&&a.effect.target;return t&&t.nodeType===1&&!F.contains(t)&&!(extra&&extra.contains(t))&&a.playState==='running'&&!(t.closest&&t.closest('.ent-a'))&&!(o.keep||[]).some(k=>k&&(k===t||k.contains(t)))});S.a.forEach(a=>a.pause())}catch(e){}
+    try{if(!document.body.classList.contains('ent-frz')){document.body.classList.add('ent-frz');S.c=1}}catch(e){}
+    try{[].slice.call(document.querySelectorAll('svg')).forEach(v=>{if(F.contains(v)||(v.closest&&v.closest('.ent-a'))||(v.animationsPaused&&v.animationsPaused()))return;v.pauseAnimations();S.v.push(v)})}catch(e){}return S};
+  const thaw=S=>{S.a.forEach(a=>{try{a.play()}catch(e){}});S.a=[];if(S.c){try{document.body.classList.remove('ent-frz')}catch(e){}S.c=0}S.v.forEach(v=>{try{v.unpauseAnimations()}catch(e){}});S.v=[]};
+  function stop(x,y,o){o=o||{};const own=!o.F,F=o.F||host(o.z),W=innerWidth,H=innerHeight,b=o.box,D=o.ms||300,ox=b?b.left:0,oy=b?b.top:0,bw=b?b.width:W,bh=b?b.height:H,L=o.lite!=null?!!o.lite:(lite()||!bf);
+    let gray,Pn=F,S={a:[],v:[],c:0};
+    if(L){/* sencillo: una capa gris (mezcla «saturación») directo en la página, recortada a la caja si hay */
+      gray=document.createElement('div');gray.className='ent-a';gray.setAttribute('aria-hidden','true');
+      gray.style.cssText=`position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:${o.z||95};background:#808080;mix-blend-mode:saturation;opacity:0`+(b?`;clip-path:inset(${f2(b.top)}px ${f2(W-b.left-b.width)}px ${f2(H-b.top-b.height)}px ${f2(b.left)}px round ${px(o.rad||18)})`:'');
+      document.body.appendChild(gray);A(gray,[{opacity:0},{opacity:1}],{duration:Math.min(150,D),fill:'forwards'});
+      setTimeout(()=>{S=freeze(F,o,gray)},Math.min(150,D))}
+    else{const far=Math.hypot(Math.max(x-ox,ox+bw-x),Math.max(y-oy,oy+bh-y)),SZ=far*(o.thin?2.2:2.7),GS=o.thin?.94:.76;
+      /* ojo: una máscara o filtro en el contenedor rompe el backdrop-filter de adentro; por eso la caja solo recorta */
+      if(b)Pn=P(F,`left:${f2(b.left)}px;top:${f2(b.top)}px;width:${f2(b.width)}px;height:${f2(b.height)}px;overflow:hidden;border-radius:${px(o.rad||18)}`);
+      const GD=`backdrop-filter:${GRAY};-webkit-backdrop-filter:${GRAY};background:rgba(40,48,18,.1)`;
+      gray=P(Pn,`left:0;top:0;width:100%;height:100%;${GD};opacity:0`);
+      const disc=(s,c)=>P(Pn,`left:${f2(x-ox-s/2)}px;top:${f2(y-oy-s/2)}px;width:${f2(s)}px;height:${f2(s)}px;border-radius:50%;transform:scale(0);`+c);
+      const SH=`backdrop-filter:${INV};-webkit-backdrop-filter:${INV};-webkit-mask-image:${SHELL(o.thin)};mask-image:${SHELL(o.thin)}`,
+        RIM=o.thin?`box-shadow:0 0 0 1.5px rgba(255,243,196,.9),0 0 8px ${G}`:`box-shadow:0 0 0 2px rgba(255,243,196,.8),0 0 22px ${G}`;
+      const sweep=(inw,ms,ez)=>{const gc=disc(SZ*GS,GD),sh=disc(SZ,SH),rm=disc(SZ,RIM),kf=inw?[{transform:'scale(1)'},{transform:'scale(0)'}]:[{transform:'scale(0)'},{transform:'scale(1)'}];
+        [gc,sh,rm].forEach(e=>A(e,kf,{duration:ms,easing:ez,fill:'forwards'}));later(F,ms+30,()=>[gc,sh,rm].forEach(e=>e.remove()))};
+      sweep(0,D,'cubic-bezier(.25,.6,.45,1)');
+      setTimeout(()=>{gray.style.opacity='1';S=freeze(F,o)},D);
+      o.sweep=sweep}
+    let gone=false;
+    const api={F,lite:L,back(ms,fin){if(gone)return;ms=ms||260;if(L)A(gray,[{opacity:1},{opacity:0}],{duration:Math.min(150,ms),fill:'forwards'});else{gray.style.opacity='0';o.sweep(1,ms,'cubic-bezier(.55,0,.75,.5)')}
+        setTimeout(()=>{if(gone)return;thaw(S);if(L)gray.remove();if(Pn!==F)setTimeout(()=>Pn.remove(),40);try{fin&&fin()}catch(e){}},L?Math.min(150,ms):ms)},
+      kill(){gone=true;thaw(S);try{gray.remove()}catch(e){}if(own)try{F.remove()}catch(e){}}};
+    return api}
+  /* el brillo que cruza algo una vez (franja de luz recortada a su forma) y un aro que se abre */
+  const glint=(F,r,rad,d,dur)=>{const b=P(F,`left:${f2(r.left)}px;top:${f2(r.top)}px;width:${f2(r.width)}px;height:${f2(r.height)}px;border-radius:${px(rad||12)};overflow:hidden`),
+      s=P(b,`left:0;top:-20%;width:${f2(Math.max(30,r.width*.18))}px;height:140%;background:linear-gradient(90deg,rgba(255,246,216,0),rgba(255,246,216,.85),rgba(255,246,216,0));transform:translateX(-120%) skewX(-20deg)`);
+    A(s,[{transform:'translateX(-120%) skewX(-20deg)'},{transform:`translateX(${f2(r.width*1.2)}px) skewX(-20deg)`}],{duration:dur||320,delay:d||0,easing:'cubic-bezier(.4,0,.3,1)',fill:'both'});return b};
+  const ring=(F,x,y,c,s,dur,d,w)=>{const e=P(F,`left:${f2(x-s/2)}px;top:${f2(y-s/2)}px;width:${f2(s)}px;height:${f2(s)}px;border-radius:50%;border:${w||2}px solid ${c};box-shadow:0 0 12px ${c};opacity:0`);
+    A(e,[{transform:'scale(.05)',opacity:0},{transform:'scale(.1)',opacity:1,offset:.08},{transform:'scale(1)',opacity:0}],{duration:dur||500,delay:d||0,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});return e};
+  /* «ya está»: aparece de golpe con un destello de oro, un brillo que lo cruza y un aro */
+  const pop=(F,el,o)=>{o=o||{};if(!el)return;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;let rad='12px';try{rad=getComputedStyle(el).borderRadius||rad}catch(e){}
+    A(el,[{filter:`brightness(2.3) drop-shadow(0 0 14px ${G})`},{filter:'brightness(1) drop-shadow(0 0 0 rgba(255,211,106,0))'}],{duration:o.ms||560,easing:'ease-out'});
+    if(o.lite)return;const e=P(F,`left:${f2(r.left)}px;top:${f2(r.top)}px;width:${f2(r.width)}px;height:${f2(r.height)}px;border-radius:${rad};box-shadow:0 0 0 2px ${GW},0 0 18px rgba(255,211,106,.75)`);
+    A(e,[{opacity:1,transform:'scale(1.05)'},{opacity:0,transform:'scale(1)'}],{duration:620,fill:'forwards'});
+    glint(F,r,rad,30,380);ring(F,x,y,G,Math.max(r.width,r.height)*(o.rk||1.15),620,0,2)};
+  return{G,GW,GRAY,INV,lite,bf,host,stop,pop,glint,ring,P,A,later,freeze,thaw}})();
+/* LETRAS «Mundo detenido» (aprobadas al 100 %, dic 2026): al escribir, el tiempo se detiene (la esfera de oro invierte y todo se
+   queda gris y quieto) y NO se ve nada; el gris se contrae y, cuando el tiempo regresa, las letras YA ESTÁN, de golpe, con un
+   destello de oro, un brillo que cruza la palabra y dos aros (ahí suena el tic). ~1.6 s. */
 function wrAtmIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
-  /* si ya estaba corriendo en esta caja (p. ej. al tocarla otra vez), se quita lo de antes */
-  const old=box.__atm;if(old){old.a.forEach(a=>{try{a.cancel()}catch(e){}});old.t.forEach(clearTimeout);old.r()}
-  [].slice.call(box.querySelectorAll('.atx')).forEach(e=>e.remove());
-  const R=(a,b)=>a+Math.random()*(b-a),fx=v=>+(+v).toFixed(3),RD=Math.PI/180,st=Math.min(70,n>1?1500/(n-1):70),d=950;
-  const TI=480,BD=340,FZ=460,TF=TI+BD+FZ,LAND=TF+Math.round((n-1)*st)+d,TP=TF+Math.min(820,Math.round((LAND-TF)*.6)),sh=Math.min(45,600/n),TEND=LAND+n*sh+420;
-  const AN=[],TM=[],ps=cs.map(el=>[el.style.position,el.style.zIndex]);
-  const A=(el,kf,o)=>{try{const a=el.animate(kf,o);AN.push(a);return a}catch(e){return null}},W=(t,f)=>TM.push(setTimeout(f,t));
-  if(getComputedStyle(box).position==='static')box.style.position='relative';
-  const fs=parseFloat(getComputedStyle(cs[0]).fontSize)||16;
-  /* dónde está cada letra respecto al centro de la caja (con offsetLeft: no le afectan las animaciones ni la escala) */
-  const bw=box.clientWidth||box.offsetWidth,bh=box.clientHeight||box.offsetHeight;const bR=box.getBoundingClientRect(),sc=box.offsetWidth?bR.width/box.offsetWidth||1:1;
-  const pos=el=>{let x=0,y=0,e=el;while(e&&e!==box){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}
-    if(e===box)return [(bw/2-(x+el.offsetWidth/2))/fs,(bh/2-(y+el.offsetHeight/2))/fs];
-    const r=el.getBoundingClientRect();return [(bR.left+bR.width/2-(r.left+r.width/2))/sc/fs,(bR.top+bR.height/2-(r.top+r.height/2))/sc/fs]};
-  const GR=(g,b)=>`grayscale(${g}) brightness(${b})`,tf=(x,y,r,s,k)=>`translate(${fx(x)}em,${fx(y)}em) rotate(${fx(r)}deg) scaleX(${s}) scale(${k})`;
-  /* ===== capa de efectos ===== */
-  const ov=document.createElement('span');ov.className='atx';ov.style.cssText=`position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:1;font-size:${fs}px`;
-  box.insertBefore(ov,box.firstChild);
-  const mk=(html,css)=>{const e=document.createElement('span');e.style.cssText='position:absolute;left:0;top:0;display:block;'+css;e.innerHTML=html||'';ov.appendChild(e);return e};
-  const ring=(t,c,w,s)=>{const e=mk('',`width:1em;height:1em;margin:-.5em 0 0 -.5em;border-radius:50%;border:${w}em solid ${c};opacity:0`);
-    A(e,[{transform:'scale(.2)',opacity:0},{transform:'scale(.2)',opacity:1,offset:.001},{transform:`scale(${s||5.5})`,opacity:0}],{duration:700,delay:t,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'})};
-  const flash=(t,sz,c)=>{const e=mk('',`width:${sz}em;height:${sz}em;margin:-${sz/2}em 0 0 -${sz/2}em;border-radius:50%;background:radial-gradient(circle,#fff 0,${c} 30%,rgba(255,210,120,0) 70%);opacity:0`);
-    A(e,[{transform:'scale(.2)',opacity:0},{transform:'scale(.4)',opacity:1,offset:.15},{transform:'scale(1.6)',opacity:0}],{duration:380,delay:t,easing:'ease-out',fill:'both'})};
-  /* 1) la carga: una chispa de luz que crece y tiembla, rayitos que le llegan de todos lados y aros que se cierran */
-  const D0=TI+90,o0=t=>fx(t/D0);
-  const core=mk('',`width:1.6em;height:1.6em;margin:-.8em 0 0 -.8em;border-radius:50%;background:radial-gradient(circle,#fff 0,#fff3c8 18%,rgba(255,206,96,.7) 40%,rgba(255,180,60,0) 70%);opacity:0`);
-  const cj=[];for(let k=0;k<6;k++)cj.push({transform:`translate(${fx(R(-.05,.05))}em,${fx(R(-.05,.05))}em) scale(${fx(.85+k*.07)})`,opacity:1,offset:o0(TI-200+k*32)});
-  A(core,[{transform:'translate(0,0) scale(0)',opacity:0},{transform:'translate(0,0) scale(.6)',opacity:1,offset:o0(130)},{transform:'translate(0,0) scale(.7)',opacity:1,offset:o0(TI-230)},...cj,
-    {transform:'translate(0,0) scale(1.3)',opacity:1,offset:o0(TI)},{transform:'translate(0,0) scale(2.2)',opacity:0}],{duration:D0,fill:'both'});
-  const cr=(t,s,c)=>{const e=mk('',`width:${s}em;height:${s}em;margin:-${s/2}em 0 0 -${s/2}em;border-radius:50%;border:.07em solid ${c};box-shadow:0 0 .2em ${c};opacity:0`);
-    A(e,[{transform:'scale(1.1)',opacity:0},{transform:'scale(.9)',opacity:.95,offset:.3},{transform:'scale(.1)',opacity:.4,offset:.97},{transform:'scale(.1)',opacity:0}],{duration:TI-t,delay:t,easing:'cubic-bezier(.5,0,.9,.5)',fill:'both'})};
-  cr(0,3.6,'#ffd27a');cr(130,2.6,'rgba(143,246,255,.9)');
-  for(let k=0;k<14;k++){const a=k/14*360+R(-10,10),ds=R(1.9,3),t0=R(0,170),len=R(.35,.65),c=k%3?'#ffe9a8':'#8ff6ff',
-    e=mk('',`width:${fx(len)}em;height:.1em;margin-top:-.05em;border-radius:.05em;background:linear-gradient(90deg,#fff,${c} 30%,rgba(255,255,255,0));box-shadow:0 0 .12em ${c};transform-origin:0 50%;opacity:0`);
-    A(e,[{transform:`rotate(${fx(a)}deg) translateX(${fx(ds)}em) scaleX(.4)`,opacity:0},{transform:`rotate(${fx(a)}deg) translateX(${fx(ds*.8)}em) scaleX(1)`,opacity:1,offset:.25},
-      {transform:`rotate(${fx(a)}deg) translateX(.1em) scaleX(.3)`,opacity:1,offset:.9},{transform:`rotate(${fx(a)}deg) translateX(0) scaleX(.1)`,opacity:0}],{duration:TI-50-t0,delay:t0,easing:'cubic-bezier(.5,0,.9,.6)',fill:'both'})}
-  /* 2) estalla; 3) el tiempo se detiene (ondas); al final, destello */
-  flash(TI,2.6,'#ffe9a8');ring(TI,'#fff3c8',.1,4.2);ring(TI+BD,'#ffd27a',.07);ring(TI+BD+110,'rgba(230,230,240,.85)',.04);flash(LAND-60,2.2,'#ffd27a');
-  /* pedazos de cristal y engranes: salen con el estallido, se quedan quietos en gris, regresan al centro y se apagan */
-  const gear=c=>{let p='';for(let k=0;k<8;k++){const a=k*45*RD,b=a+22.5*RD;p+=`${k?'L':'M'}${fx(10+Math.cos(a-.2)*9.5)} ${fx(10+Math.sin(a-.2)*9.5)}L${fx(10+Math.cos(a+.2)*9.5)} ${fx(10+Math.sin(a+.2)*9.5)}L${fx(10+Math.cos(b-.25)*7)} ${fx(10+Math.sin(b-.25)*7)}L${fx(10+Math.cos(b+.25)*7)} ${fx(10+Math.sin(b+.25)*7)}`}
-    return `<svg viewBox="0 0 20 20" width="100%" height="100%"><path d="${p}Z" fill="${c}" stroke="#7a4a08" stroke-width="1"/><circle cx="10" cy="10" r="2.6" fill="#140a22" stroke="#7a4a08" stroke-width=".8"/></svg>`};
-  const shard=(c,s)=>{const pts=[[R(0,6),R(0,8)],[R(14,20),R(0,6)],[R(8,20),R(14,20)],[R(0,6),R(12,20)]].slice(0,Math.random()<.5?3:4).map(p=>p.map(fx).join(' ')).join(' ');
-    return `<svg viewBox="0 0 20 20" width="100%" height="100%"><polygon points="${pts}" fill="${c}" stroke="${s}" stroke-width="1.1" stroke-linejoin="round"/></svg>`};
-  const PCS=[];for(let k=0;k<11;k++)PCS.push([shard(k%3?'rgba(200,250,255,.75)':'#f2b53a',k%3?'#fff':'#7a4a08'),R(.2,.34)]);for(let k=0;k<5;k++)PCS.push([gear(k%2?'#ffd27a':'#e0a030'),R(.3,.44)]);
-  PCS.forEach(([h,s],k)=>{const e=mk(h,`width:${fx(s)}em;height:${fx(s)}em;margin:-${fx(s/2)}em 0 0 -${fx(s/2)}em;opacity:0`),a=k/PCS.length*Math.PI*2+R(-.25,.25),ds=R(1.5,3.2),px=Math.cos(a)*ds*1.35,py=Math.sin(a)*ds*.9,rr=R(240,720)*(Math.random()<.5?-1:1),T2=TP+R(-60,60);
-    const p=(x,y,r,k2)=>`translate(${fx(x)}em,${fx(y)}em) rotate(${fx(r)}deg) scale(${k2})`;
-    A(e,[{transform:p(0,0,0,.3),opacity:0,filter:GR(0,1.4)},{transform:p(0,0,0,.3),opacity:0,filter:GR(0,1.4),offset:fx(TI/T2),easing:'cubic-bezier(.12,.75,.3,1)'},
-      {transform:p(px,py,rr,1),opacity:1,filter:GR(0,1.3),offset:fx((TI+BD)/T2)},{transform:p(px,py,rr,1),opacity:1,filter:GR(1,.75),offset:fx((TI+BD+80)/T2)},
-      {transform:p(px,py,rr,1),opacity:1,filter:GR(1,.75),offset:fx(TF/T2),easing:'cubic-bezier(.55,0,.8,.4)'},{transform:p(px*1.06,py*1.06,rr*1.04,1),opacity:1,filter:GR(0,1.9),offset:fx((TF+90)/T2),easing:'cubic-bezier(.5,0,.75,0)'},
-      {transform:p(0,0,0,.4),opacity:0,filter:GR(0,2.2)}],{duration:T2,fill:'both'})});
-  const gl=mk('',`width:2em;height:2em;margin:-1em 0 0 -1em;border-radius:50%;background:radial-gradient(circle,rgba(255,240,200,.95) 0,rgba(255,206,96,.45) 35%,rgba(255,180,60,0) 70%);opacity:0`);
-  A(gl,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)',offset:.35},{opacity:0,transform:'scale(1.5)'}],{duration:520,delay:TP-160,easing:'ease-out',fill:'both'});
-  /* ===== las letras: salen disparadas del centro, se detienen en gris y rebobinan ===== */
-  let end=0;
-  cs.forEach((el,i)=>{const q=pos(el),dx=q[0],dy=q[1];
-    const dl=TF+Math.round((n-1-i)*st),T=dl+d,a=R(0,Math.PI*2),dist=R(2.4,3.8),ox=Math.cos(a)*dist,oy=Math.sin(a)*dist*.75,cv=R(.35,.6)*(Math.random()<.5?-1:1),r0=R(140,260)*(Math.random()<.5?-1:1);
-    /* los ecos van hacia donde venía la letra (en sus propias medidas, porque va volteada y girada) */
-    const echo=(x,y,r,s,o)=>{if(o<=0)return '0 0 5px rgba(143,246,255,.9),0 0 14px rgba(67,214,239,.55)';const t=-r*RD,lx=(x*Math.cos(t)-y*Math.sin(t))*s,ly=x*Math.sin(t)+y*Math.cos(t),k=.32;
-      return `${fx(lx*k)}em ${fx(ly*k)}em 0 rgba(143,246,255,${o}),${fx(lx*k*2)}em ${fx(ly*k*2)}em 0 rgba(143,246,255,${fx(o/2)}),0 0 5px rgba(143,246,255,.9)`};
-    const at=t=>fx(t/T),bx=(dx-ox)*.55,by=(dy-oy)*.55;
-    const kf=[{offset:0,opacity:0,transform:tf(dx,dy,0,1,.2),textShadow:echo(0,0,0,1,0),filter:GR(0,3)},
-      {offset:at(TI),opacity:0,transform:tf(dx,dy,0,1,.2),textShadow:echo(0,0,0,1,0),filter:GR(0,3),easing:'cubic-bezier(.12,.75,.3,1)'},
-      /* sale disparada y se voltea en el aire */
-      {offset:at(TI+BD),opacity:1,transform:tf(ox,oy,r0,-1,1.25),textShadow:echo(bx,by,r0,-1,.55),filter:GR(0,1.9)},
-      /* el tiempo se detiene: gris y quieta */
-      {offset:at(TI+BD+80),opacity:1,transform:tf(ox,oy,r0,-1,1.25),textShadow:echo(bx*.5,by*.5,r0,-1,.3),filter:GR(1,.78)},
-      {offset:at(dl),opacity:1,transform:tf(ox,oy,r0,-1,1.25),textShadow:echo(bx*.5,by*.5,r0,-1,.3),filter:GR(1,.78),easing:'ease-out'},
-      /* rebobina */
-      {offset:at(dl+d*.1),opacity:1,transform:tf(ox*1.05,oy*1.05,r0*1.04,-1,1.22),textShadow:echo(ox,oy,r0,-1,.5),filter:GR(0,2.1),easing:'cubic-bezier(.55,0,.85,.45)'},
-      {offset:at(dl+d*.38),opacity:1,transform:tf(ox*.5-oy*cv,oy*.5+ox*cv,r0*.45,-1,1.12),textShadow:echo(ox*.5-oy*cv,oy*.5+ox*cv,r0*.45,-1,.45),filter:GR(0,1.6),easing:'cubic-bezier(.4,0,.6,1)'},
-      {offset:at(dl+d*.68),opacity:1,transform:tf(ox*.1,oy*.1,r0*.08,-1,1.06),textShadow:echo(ox*.1,oy*.1,r0*.08,-1,.25),filter:GR(0,1.4),easing:'ease-out'},
-      {offset:at(dl+d*.82),opacity:1,transform:tf(0,0,0,1,1.18),textShadow:echo(0,0,0,1,0),filter:GR(0,2.3)},
-      {offset:1,opacity:1,transform:tf(0,0,0,1,1),textShadow:echo(0,0,0,1,0),filter:GR(0,1)}];
-    el.style.position='relative';el.style.zIndex='2';
-    A(el,kf,{duration:T,fill:'backwards'});if(snd)W(dl+d*.82,snd);end=Math.max(end,T)});
-  cs.forEach((el,i)=>A(el,[{filter:'brightness(1)'},{filter:'brightness(2.4)',textShadow:'0 0 8px #fff,0 0 22px rgba(143,246,255,1)',offset:.35},{filter:'brightness(1)'}],{duration:340,delay:end+60+Math.round(i*sh)}));
-  const fin=()=>{ov.remove();cs.forEach((el,i)=>{el.style.position=ps[i][0];el.style.zIndex=ps[i][1]});if(box.__atm===me)box.__atm=null};
-  const me={a:AN,t:TM,r:fin};box.__atm=me;W(TEND+200,fin);
-  return end+60+Math.round(n*sh)+340}
+  /* si ya estaba corriendo en esta caja (p. ej. al tocarla otra vez en el vestidor), se quita lo de antes */
+  const old=box.__atm;if(old)old.r();
+  const R=box.getBoundingClientRect(),cx=R.left+R.width/2,cy=R.top+R.height/2,T0=240,HOLD=460,BK=300,END=T0+HOLD+BK+640,TM=[],W=(t,f)=>TM.push(setTimeout(f,t));
+  const vis=cs.map(el=>el.style.opacity);cs.forEach(el=>{el.style.opacity='0'});
+  const S=ATM.stop(cx,cy,{ms:T0,z:200});
+  W(T0+HOLD,()=>S.back(BK,()=>{cs.forEach((el,i)=>{el.style.opacity=vis[i];ATM.A(el,[{filter:`brightness(2.6) drop-shadow(0 0 10px ${ATM.G})`},{filter:'brightness(1) drop-shadow(0 0 0 rgba(255,211,106,0))'}],{duration:600,easing:'ease-out'})});
+    if(!S.lite){const r2=box.getBoundingClientRect();ATM.glint(S.F,{left:r2.left-4,top:r2.top-4,width:r2.width+8,height:r2.height+8},16,20,420);ATM.ring(S.F,cx,cy,ATM.G,r2.width*1.05,620,0,2);ATM.ring(S.F,cx,cy,ATM.GW,r2.width*.62,480,70,1.5)}
+    if(snd)try{snd()}catch(e){}}));
+  const fin=()=>{TM.forEach(clearTimeout);S.kill();cs.forEach((el,i)=>{el.style.opacity=vis[i]});if(box.__atm===me)box.__atm=null};
+  const me={r:fin};box.__atm=me;W(END+60,fin);
+  return T0+HOLD+BK+600}
 /* LETRAS «Papupistan» (v91; antes «Letras glitch», mismo id 'glitch' para que nadie pierda nada). Es el poder del set del
    mismo nombre. v6 (dic 2026, lo pidió el dueño con una imagen del poder de cámara lenta: «primero llegan las letras dejando los
    ecos a su paso y, cuando llegan, el eco termina el recorrido», con su paleta):
@@ -4201,50 +4229,18 @@ AU.mente={n:'Mente de cien',lg:'En la Ronda Relámpago, que todas tus respuestas
   return{b,f:head+bu}}};
 
 
-/* ===================== «ATEMPORAL» (el set del creador del juego, v80) =====================
-   Reloj de bolsillo antiguo alrededor del animalito: esfera de esmalte oscuro con números romanos (IIII como los
-   relojes de antes), bisel de oro moleteado y corona arriba. Sus dos manecillas de oro giran en sentido horario, se
-   detienen de golpe (el oro se pone gris y sale una onda), giran al revés, se vuelven a detener y siguen; al seguir,
-   el oro regresa con una onda rápida. Enfrente solo el reflejo del cristal. Va en la clase de siempre (.aus-creador). */
-AU.creador={n:'Atemporal',k:'creador',t:'Reloj de bolsillo',sub:'Aura del set «Atemporal»',em:'',snap:2.6,
- g(p,D){const T=10,GD='#e9c46a',GL='#fff0b8',GK='#7a5418',GR='#bdbdbd';
-  /* un ciclo de 10 s: horario → se detiene → al revés → se detiene → horario otra vez */
-  const K='0;.26;.42;.66;.8;1',KS='.5 0 1 1;0 0 1 1;.5 0 1 1;0 0 1 1;.45 0 .4 1';
-  const rot=v=>`<animateTransform attributeName="transform" type="rotate" values="${v.map(a=>a+' 100 100').join(';')}" keyTimes="${K}" calcMode="spline" keySplines="${KS}" dur="${T}s" ${RG}/>`;
-  /* mientras está detenido el oro se vuelve gris (como foto vieja) */
-  const FK='0;.26;.29;.42;.45;.66;.69;.8;.83;1',fz=(a,b)=>`values="${[a,a,b,b,a,a,b,b,a,a].join(';')}" keyTimes="${FK}" dur="${T}s" ${RG}`;
-  const col=(a,b,at='fill')=>`<animate attributeName="${at}" ${fz(a,b)}/>`;
-  D.push(`<linearGradient id="${p}G" gradientUnits="userSpaceOnUse" x1="10" y1="-50" x2="190" y2="250"><stop offset="0" stop-color="#fff2b8"/><stop offset=".3" stop-color="#e2b04e"/><stop offset=".55" stop-color="#9a6a1e"/><stop offset=".8" stop-color="#e8c060"/><stop offset="1" stop-color="#7a5418"/></linearGradient>`,
-    `<linearGradient id="${p}S" gradientUnits="userSpaceOnUse" x1="10" y1="-50" x2="190" y2="250"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".3" stop-color="#bdbdbd"/><stop offset=".55" stop-color="#6e6e6e"/><stop offset=".8" stop-color="#c4c4c4"/><stop offset="1" stop-color="#5a5a5a"/></linearGradient>`,
-    `<radialGradient id="${p}E" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="140"><stop offset=".7" stop-color="#241a30"/><stop offset="1" stop-color="#120c1a"/></radialGradient>`);
-  const ring=(r0,r1)=>`M${100-r1} 100a${r1} ${r1} 0 1 0 ${2*r1} 0a${r1} ${r1} 0 1 0 ${-2*r1} 0ZM${100-r0} 100a${r0} ${r0} 0 1 1 ${2*r0} 0a${r0} ${r0} 0 1 1 ${-2*r0} 0Z`;
-  /* esfera de esmalte oscuro */
-  let b=`<path d="${ring(99,140)}" fill="url(#${p}E)" fill-rule="evenodd"/>`;
-  /* vía de minutos (dos rayitas y 60 marcas) */
-  let tk='';for(let i=0;i<60;i++){const[x0,y0]=pol(131,i*6),[x1,y1]=pol(i%5?134.5:136,i*6);tk+=`M${x0} ${y0}L${x1} ${y1}`}
-  b+=`<g stroke="${GD}" fill="none">${col(GD,GR,'stroke')}<circle cx="100" cy="100" r="131" stroke-width=".8"/><circle cx="100" cy="100" r="136" stroke-width=".8"/><path d="${tk}" stroke-width="1"/><circle cx="100" cy="100" r="103" stroke-width="1" opacity=".6"/></g>`;
-  /* números romanos con barra arriba y abajo, mirando hacia afuera */
-  const RN=['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'],gw=c=>c==='I'?3.4:7.6,H=14,R0=111;
-  let nm='';RN.forEach((s,k)=>{const L=s.split(''),W=L.reduce((a,c)=>a+gw(c),0)+(L.length-1)*1.6;let x=-W/2,d='';
-    L.forEach(c=>{const w=gw(c);if(c==='I')d+=`M${f(x+w/2)} 0V${H}`;if(c==='V')d+=`M${f(x)} 0L${f(x+w/2)} ${H}L${f(x+w)} 0`;if(c==='X')d+=`M${f(x)} 0L${f(x+w)} ${H}M${f(x+w)} 0L${f(x)} ${H}`;x+=w+1.6});
-    d+=`M${f(-W/2-1.2)} 0H${f(W/2+1.2)}M${f(-W/2-1.2)} ${H}H${f(W/2+1.2)}`;
-    nm+=`<path transform="rotate(${k*30} 100 100) translate(100 ${100-R0-H})" d="${d}"/>`});
-  b+=`<g stroke="${GD}" stroke-width="1.5" fill="none" stroke-linecap="square">${col(GD,GR,'stroke')}${nm}</g>`;
-  /* bisel de oro con canto moleteado y la corona arriba */
-  let kn='';for(let i=0;i<120;i++){const[x0,y0]=pol(150,i*3),[x1,y1]=pol(153.5,i*3);kn+=`M${x0} ${y0}L${x1} ${y1}`}
-  b+=`<path d="${ring(140,150)}" fill="url(#${p}G)" fill-rule="evenodd"/><path d="${ring(140,150)}" fill="url(#${p}S)" fill-rule="evenodd" opacity="0"><animate attributeName="opacity" ${fz('0','1')}/></path>`;
-  b+=`<g stroke="${GK}" fill="none">${col(GK,'#4a4a4a','stroke')}<path d="${kn}" stroke-width="1.4"/><circle cx="100" cy="100" r="140" stroke-width="1.2"/><circle cx="100" cy="100" r="150" stroke-width="1"/><circle cx="100" cy="100" r="144.5" stroke="${GL}" stroke-width=".6" opacity=".5"/></g>`;
-  b+=`<g fill="${GD}" stroke="${GK}" stroke-width="1">${col(GD,GR)}<rect x="93" y="-59" width="14" height="9" rx="2"/><rect x="96" y="-50.5" width="8" height="4"/></g>`;
-  /* manecillas de oro: la de los minutos larga y fina; la de las horas con su argolla */
-  const hand=(d,base,v,ev)=>`<g${ev?' fill-rule="evenodd"':''} fill="${GD}" stroke="${GK}" stroke-width=".9">${col(GD,GR)}${col(GK,'#4a4a4a','stroke')}<path d="${d}"/>${rot(v.map(a=>a+base))}</g>`;
-  b+=hand('M97.4 96L98.4 -2.5A7.4 7.4 0 1 1 101.6 -2.5L102.6 96ZM100 -15.8A4.6 4.6 0 1 0 100 -6.6A4.6 4.6 0 1 0 100 -15.8Z',300,[0,40,40,-30,-30,0],1);
-  b+=hand('M98.2 96L99.2 -28L100 -38L100.8 -28L101.8 96Z',60,[0,330,330,-90,-90,360]);
-  /* el aro del animalito y las ondas: al detenerse sale una onda gris; al seguir, una dorada rápida */
-  b+=`<circle cx="100" cy="100" r="100.5" fill="none" stroke="${GD}" stroke-width="2.2">${col(GD,'#d0d0d0','stroke')}</circle>`;
-  const wave=(t,d,c,w0)=>{const k=`0;${f(t-.001)};${t};${f(t+d)};1`;return `<circle cx="100" cy="100" r="102" fill="none" stroke="${c}" opacity="0"><animate attributeName="r" values="102;102;102;158;158" keyTimes="${k}" dur="${T}s" ${RG}/><animate attributeName="opacity" values="0;0;.85;0;0" keyTimes="${k}" dur="${T}s" ${RG}/><animate attributeName="stroke-width" values="${w0};${w0};${w0};.5;.5" keyTimes="${k}" dur="${T}s" ${RG}/></circle>`};
-  b+=wave(.26,.12,'#f0f0f0',5)+wave(.66,.12,'#f0f0f0',5)+wave(.42,.05,GL,3.5)+wave(.8,.05,GL,3.5);
-  /* enfrente: solo el reflejo del cristal */
-  return{b,f:`<path d="${arc(147,296,336)}" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".55"/><path d="${arc(99,292,338)}" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".35"/>`}}};
+/* ===================== «ATEMPORAL» · «Instante detenido» (el set del creador; «Mundo detenido», aprobado al 100 %, dic 2026) =====================
+   El aro de oro y dos anillos de arcos finos que giran en sentidos contrarios; cada 5 s los colores se invierten un instante,
+   TODO se queda gris y quieto (también el animalito) menos de un segundo, se vuelve a invertir y sigue con un brillo de oro.
+   Ojo: aquí no va con animaciones SMIL dentro de la imagen (no se pueden sincronizar con el gris del animalito): la imagen es
+   quieta y lo que se mueve va con animaciones de CSS en la misma clase (.aus-creador: ::before gira a la derecha, ::after a la
+   izquierda y el animalito se pone gris), así las tres van siempre juntas. Las reglas están en ATMCSS (abajo). */
+AU.creador={n:'Atemporal',k:'creador',t:'Instante detenido',sub:'Aura del set «Atemporal»',em:'',snap:3.4,
+ g(p,D){const G='#ffd36a',GW='#fff3c4',ap=(r,a0,a1)=>{const P=a=>`${f(100+Math.cos(a*Math.PI/180)*r)} ${f(100+Math.sin(a*Math.PI/180)*r)}`;return`M${P(a0)} A${r} ${r} 0 0 1 ${P(a1)}`};
+  let o='',i='';
+  for(let k=0;k<3;k++){const a=k*120;o+=`<path d="${ap(118,a,a+78)}" fill="none" stroke="${G}" stroke-width="3.2" stroke-linecap="round"/><path d="${ap(118,a+8,a+70)}" fill="none" stroke="${GW}" stroke-width="1" stroke-linecap="round"/>`}
+  for(let k=0;k<2;k++){const a=k*180+40;i+=`<path d="${ap(126,a,a+110)}" fill="none" stroke="${G}" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>`}
+  return{b:`<circle cx="100" cy="100" r="112" fill="none" stroke="${G}" stroke-opacity=".18" stroke-width="14"/><circle cx="100" cy="100" r="108" fill="none" stroke="${G}" stroke-width="2.4"/>${o}`,f:i}}};
 
 /* ===================== «LAVA» (aura del set de temporada «Kaiju volcán», 1.er lugar; dic 2026) =====================
    Antes era un anillo con franjas que giraba (parecía de tigre). Ahora: un anillo de magma (lava que brilla y corre por
@@ -4379,7 +4375,8 @@ Object.keys(AU).forEach(id=>{const a=AU[id],D=[],g=a.g('u'+id,D),dd=D.join(''),b
 /* las capas: atrás y enfrente del animalito (el emoji va en la capa de enfrente) */
 css='.auv{--auE:none}'+css+'.aura.auv{position:relative;isolation:isolate;box-shadow:none;animation:none}'+
   '.auv::before,.auv::after{content:""!important;display:block!important;position:absolute!important;left:-30%!important;top:-30%!important;right:auto!important;bottom:auto!important;width:160%!important;height:160%!important;'+
-  'border-radius:0!important;background:none!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;pointer-events:none!important;animation:none!important;filter:none!important;font-size:0!important;transform:none!important}'+
+  'border-radius:0!important;background:none!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;pointer-events:none!important;font-size:0!important}'+
+  '.auv:not(.aus-creador)::before,.auv:not(.aus-creador)::after{animation:none!important;filter:none!important;transform:none!important}'+
   '.auv::before{z-index:-1!important;background-image:var(--auB)!important}.auv::after{z-index:1!important;background-image:var(--auE),var(--auF)!important}'+
   '.lite .auv::before{background-image:var(--auBs)!important}.lite .auv::after{background-image:var(--auE),var(--auFs)!important}'+
   /* en chiquito no va el emoji (no se alcanza a ver) y en los puntitos del vestidor solo la capa de atrás */
@@ -4506,7 +4503,11 @@ const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
   {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta y todo se pone verde; las fichas robadas viajan a tu marcador dejando sus ecos de colores y, al llegar, sus ecos las alcanzan; luego el tiempo regresa de golpe'},
-  {id:'capri_st',m:'st',fx:'capri',r:5,e:'🔄',n:'Reinicio',d:'Al robar, la pantalla se apaga como tele vieja, una terminal roja «reinicia el sistema» y pasa los puntos a tu equipo; al prender, una mira se cierra sobre tu marcador y se queda brillando en rojo'}];
+  {id:'capri_st',m:'st',fx:'capri',r:5,e:'🔄',n:'Reinicio',d:'Al robar, la pantalla se apaga como tele vieja, una terminal roja «reinicia el sistema» y pasa los puntos a tu equipo; al prender, una mira se cierra sobre tu marcador y se queda brillando en rojo'},
+  /* set «Atemporal» («Mundo detenido»), solo del creador (cre:1; no salen en la lista de nadie más) */
+  {id:'atm_pf',m:'pf',fx:'atm',r:6,cre:1,e:'🕰️',n:'Todo en un instante',d:'El tiempo se detiene y no se ve nada; al regresar, todo el tablero ya es de oro, se apaga ficha por ficha y un marco de oro lo rodea'},
+  {id:'atm_rm',m:'rm',fx:'atm',r:6,cre:1,e:'🕰️',n:'Nadie lo vio venir',d:'El tiempo se detiene desde tu equipo; al regresar ya van ganando: lo que iban perdiendo se cae en gris, tu marcador brilla de oro y una corona les cae encima'},
+  {id:'atm_br',m:'br',fx:'atm',r:6,cre:1,e:'🕰️',n:'Nadie la vio romperse',d:'Justo al romperla, el tiempo se detiene con la ruleta a toda velocidad; al regresar ya está rota: sus pedazos vuelan con polvo de oro y luego se vuelve a armar'}];
 const PWMM={},PWRM={};PWM.forEach(x=>PWMM[x.k]=x);PWR.forEach(x=>PWRM[x.id]=x);
 /* lo que trae puesto, revisado (solo poderes que existen y en su casilla) */
 function pwClean(e){const o={};if(e&&typeof e==='object')PWM.forEach(m=>{const v=e[m.k];if(typeof v==='string'&&PWRM[v]&&PWRM[v].m===m.k)o[m.k]=v});return o}
@@ -4642,8 +4643,9 @@ const FOND={
   fo_oro:['<radialGradient id="fg-oro"><stop offset="0" stop-color="#fff3a8"/><stop offset=".6" stop-color="#e0a816"/><stop offset="1" stop-color="#8a5a00"/></radialGradient>','url(#fg-oro)',''],
   fo_lava:['<radialGradient id="fg-lava" cy=".9"><stop offset="0" stop-color="#ffcf3a"/><stop offset=".5" stop-color="#ff4d00"/><stop offset="1" stop-color="#5a0a00"/></radialGradient>','url(#fg-lava)',''],
   fo_galaxia:['<radialGradient id="fg-galaxia" cx=".35" cy=".3"><stop offset="0" stop-color="#7a4dff"/><stop offset=".55" stop-color="#2a1060"/><stop offset="1" stop-color="#07041a"/></radialGradient>','url(#fg-galaxia)','<g fill="#fff"><circle cx="18" cy="40" r="1.6"/><circle cx="100" cy="30" r="1.3"/><circle cx="96" cy="84" r="1.8"/><circle cx="26" cy="92" r="1.2"/><circle cx="84" cy="14" r="1.1"/><circle cx="12" cy="66" r="1"/></g>'],
-  /* «Túnel del tiempo» (set «Atemporal»): anillos de luz que pasan lento hacia ti (FOTUN la arma abajo) */
-  fo_creador:['<radialGradient id="fg-tunel" cx=".5" cy=".46" r=".62"><stop offset="0" stop-color="#2d6c8c"/><stop offset=".3" stop-color="#102a40"/><stop offset="1" stop-color="#04080f"/></radialGradient>','url(#fg-tunel)',''],
+  /* «Ciudad detenida» (set «Atemporal», «Mundo detenido»): la ciudad al atardecer; cada 6 s pasa la esfera, todo se queda gris y
+     la parvada se queda QUIETA en el aire (a media aleteada) menos de un segundo; luego sigue (FOATM la arma abajo) */
+  fo_creador:['<linearGradient id="fg-atmciu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a4a"/><stop offset=".5" stop-color="#9a4a46"/><stop offset=".78" stop-color="#f0a040"/><stop offset="1" stop-color="#1c1226"/></linearGradient>','url(#fg-atmciu)',''],
   /* del logro «Por una nariz»: cielo de fiesta con la franja de cuadros de la meta, filos dorados y confeti */
   fo_meta:['<linearGradient id="fg-meta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1660"/><stop offset=".6" stop-color="#b8226e"/><stop offset="1" stop-color="#ff2d8a"/></linearGradient><pattern id="fg-metap" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff5f8"/><rect width="5" height="5" fill="#1a0b24"/><rect x="5" y="5" width="5" height="5" fill="#1a0b24"/></pattern>','url(#fg-meta)','<rect x="0" y="78" width="120" height="20" fill="url(#fg-metap)"/><path d="M0 78h120M0 98h120" stroke="#ffb627" stroke-width="2.5"/><g fill="#ffb627"><circle cx="22" cy="30" r="2.4"/><circle cx="98" cy="22" r="2.2"/><circle cx="92" cy="50" r="1.6"/><circle cx="16" cy="58" r="1.6"/></g><g fill="#1fd1c1"><rect x="30" y="14" width="4" height="8" rx="1.4" transform="rotate(25 32 18)"/><rect x="84" y="36" width="4" height="8" rx="1.4" transform="rotate(-30 86 40)"/></g><g fill="#fff"><circle cx="60" cy="12" r="1.6"/><circle cx="104" cy="66" r="1.4"/></g>'],
   fo_arcoiris:['<linearGradient id="fg-arcoiris" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c9a"/><stop offset=".25" stop-color="#ffd23f"/><stop offset=".5" stop-color="#3fe0cc"/><stop offset=".75" stop-color="#5b8cff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>','url(#fg-arcoiris)','']};
@@ -4724,11 +4726,20 @@ function avGlitch(art){const D='dur="3.7s" repeatCount="indefinite"',D2='dur="2.
   s+=bolt('M150 0L132 30L146 36L120 70L134 76L104 110','0;0;1;.2;.9;0','0;.415;.42;.43;.44;.47');
   s+=bolt('M44 0L62 32L48 38L78 72L62 78L98 114','0;0;1;.3;.9;0','0;.495;.5;.507;.512;.53');
   return s}
-FOND.fo_creador[2]=(function(){const f=n=>+(+n).toFixed(2);let s='<g stroke="#43d6ef" stroke-width=".5" opacity=".2">';for(let i=0;i<16;i++){const a=i*22.5*Math.PI/180;s+=`<path d="M${f(60+Math.cos(a)*9)} ${f(55+Math.sin(a)*9)}L${f(60+Math.cos(a)*72)} ${f(55+Math.sin(a)*72)}"/>`}s+='</g>';
-  const sp='calcMode="spline" keyTimes="0;1" keySplines=".7 0 .95 .7"';
-  for(let i=0;i<6;i++){const d=i%2,bg=-(i*1.1).toFixed(2),A=(at,v,x)=>`<animate attributeName="${at}" values="${v}" dur="6.6s" begin="${bg}s" repeatCount="indefinite" ${x||''}/>`;
-    s+=`<circle cx="60" cy="55" r="${2+i*12}" fill="none" stroke="${d?'#b3a6ff':'#8ff6ff'}" stroke-width="${f(.4+i*.4)}" opacity="${f(.8-i*.1)}"${d?' stroke-dasharray="1.2 2.6"':''}>${A('r','2;80',sp)}${A('opacity','0;.9;.65;0','keyTimes="0;.22;.8;1"')}${A('stroke-width','.2;3',sp)}</circle>`}
-  return s+'<circle cx="60" cy="55" r="7" fill="#e9fdff" opacity=".3"><animate attributeName="opacity" values=".2;.5;.2" dur="3.3s" repeatCount="indefinite"/></circle>'})();
+FOND.fo_creador[2]=(function(){const f2=n=>(+n).toFixed(2),G='#ffd36a',T=6,F0=.44,F1=.62,KT='0;.4;.44;.62;.66;1',
+    AN=(at,vals,kt,dur,ex)=>`<animate attributeName="${at}" values="${vals}" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite"${ex||''}/>`;let bl='',bd='';
+  [[0,86,14,34],[14,72,12,48],[26,80,10,40],[36,64,14,56],[50,76,10,44],[60,58,16,62],[76,70,12,50],[88,78,10,42],[98,66,14,54],[112,82,8,38]].forEach(([x,y,w,h])=>{bl+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#1c1226"/>`;for(let k=0;k<3;k++)bl+=`<rect x="${x+2+(k%2)*5}" y="${y+5+k*8}" width="2.4" height="2.4" fill="${G}" opacity=".55"/>`});
+  /* tiempo «efectivo» (se detiene entre F0 y F1) */
+  const ef=u=>u<F0?u:u<F1?F0:u-(F1-F0),M=1-(F1-F0),UP='M-5 0 Q-2.6 -4 0 0 Q2.6 -4 5 0',DN='M-5 -.6 Q-2.6 2.6 0 0 Q2.6 2.6 5 -.6';
+  const flap=ph=>{const v=[],t=[],st=u=>(Math.floor(ef(u)*T/.22+ph)%2)?DN:UP;
+    for(let u=0;u<F0;u+=.03){t.push(u);v.push(st(u))}t.push(F0);v.push(st(F0));t.push(F1);v.push(st(F0));for(let u=F1+.03;u<1;u+=.03){t.push(u);v.push(st(u))}t.push(1);v.push(v[0]);
+    return`<animate attributeName="d" values="${v.join(';')}" keyTimes="${t.map(f2).join(';')}" dur="${T}s" calcMode="discrete" repeatCount="indefinite"/>`};
+  for(let i=0;i<7;i++){const xs=-14-i*12-(i%2)*6,xe=xs+180,y=12+(i%3)*6+(i>3?7:0),s=1.15+(i%3)*.2,X=u=>xs+(xe-xs)*ef(u)/M,Y=u=>y-6*Math.sin(ef(u)/M*Math.PI*1.4);
+    bd+=`<g transform="translate(${f2(X(.3))} ${f2(Y(.3))})"><animateTransform attributeName="transform" type="translate" values="${[0,.2,.4,F0,F1,.8,1].map(u=>`${f2(X(u))} ${f2(Y(u))}`).join(';')}" keyTimes="0;.2;.4;${F0};${F1};.8;1" dur="${T}s" repeatCount="indefinite"/>`+
+      `<path d="${UP}" transform="scale(${s})" fill="none" stroke="#2a1630" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${flap(i*.5)}</path></g>`}
+  return `<circle cx="88" cy="58" r="13" fill="#ffe3a0" opacity=".9"/>${bl}<g>${bd}</g>`+
+    `<circle cx="60" cy="60" r="0" fill="#808080" style="mix-blend-mode:saturation">${AN('r','0;0;92;92;0;0',KT,T)}${AN('opacity','0;1;1;1;0;0',KT,T,' calcMode="discrete"')}</circle>`+
+    `<circle cx="60" cy="60" r="0" fill="none" stroke="#fff" stroke-width="22" style="mix-blend-mode:difference">${AN('r','0;0;100;100;0;0',KT,T)}${AN('opacity','0;1;0;1;0;0',KT,T,' calcMode="discrete"')}</circle>`})();
 function avComp(id,cls){const lt=typeof avLite==='function'&&avLite(),k=id+'|'+(cls||'')+(lt?'|l':'');let svg=AVC.get(k);if(!svg){const q=avParse(id),a=AVM[q.b]||AVS3[0],F=q.f?FOND[q.f]:null,P=q.s?SKPAL[q.s]:null;
   const bg=F?F[1]:P?P[1]:a.bg,base=typeof avArt==='function'?avArt(a):a.art,art=q.s?skinArt(base,q.s):base,op=q.s==='sk_fantasma'?' opacity=".82"':'';
   svg=avBox(a,cls,bg,F,F&&F[3]==='g'&&!lt?avGlitch(art):art,op,q.c?ACC[q.c]:'');
@@ -4918,67 +4929,29 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     WA.L.forEach(x=>{const a=x.a;try{if(k<=0){if(a.playState!=='paused')a.pause()}else if(a.playState==='paused'){a.playbackRate=x.r*k;a.play()}else if(!a.pending)a.playbackRate=x.r*k}catch(e){}})};
   const waOn=()=>{waGrab();clearInterval(WA.iv);WA.iv=setInterval(()=>{waGrab();waRate(WA.k)},150)};
   const waOff=()=>{clearInterval(WA.iv);WA.iv=0;WA.L.forEach(x=>{const a=x.a;try{if(a.playState==='paused'){a.playbackRate=x.r;a.play()}else a.playbackRate=x.r}catch(e){}});WA.L=[];WA.k=1};
-  /* copia de la tarjeta con su estilo ya calculado (así se ve igual aunque quede fuera de la sala) */
-  function cardCopy(el){const c=el.cloneNode(true);c.innerHTML=c.innerHTML.replace(/(fg-[a-z]+-\w+)/g,'$1a');c.removeAttribute('id');
-    const A=[el].concat([].slice.call(el.querySelectorAll('*'))),B=[c].concat([].slice.call(c.querySelectorAll('*')));
-    if(A.length===B.length)A.forEach((n,i)=>{const cs=getComputedStyle(n),st=B[i].style;for(let j=0;j<cs.length;j++){const k=cs[j];if(k==='visibility'||k.indexOf('animation')===0||k.indexOf('transition')===0)continue;try{st.setProperty(k,cs.getPropertyValue(k))}catch(e){}}});
-    c.classList.remove('ent-hide','ent-wait','ent-play');c.classList.add('ent-a');return c}
-  /* reloj de bolsillo de oro (números romanos con IIII, marcas de minutos, corona y manecillas .hh/.hm) para la entrada */
-  function bigClock(cx,cy,R0){const fx=n=>+(+n).toFixed(2),RD=Math.PI/180,RN=['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'],gw=c=>c==='I'?4.4:9.6,HH=18;let nm='',tk='';
-    RN.forEach((t,k)=>{const cs=t.split(''),Wd=cs.reduce((a,c)=>a+gw(c),0)+(cs.length-1)*2;let x=-Wd/2,d='';cs.forEach(c=>{const w=gw(c);if(c==='I')d+=`M${fx(x+w/2)} 0V${HH}`;if(c==='V')d+=`M${fx(x)} 0L${fx(x+w/2)} ${HH}L${fx(x+w)} 0`;if(c==='X')d+=`M${fx(x)} 0L${fx(x+w)} ${HH}M${fx(x+w)} 0L${fx(x)} ${HH}`;x+=w+2});
-      d+=`M${fx(-Wd/2-1.5)} 0H${fx(Wd/2+1.5)}M${fx(-Wd/2-1.5)} ${HH}H${fx(Wd/2+1.5)}`;nm+=`<path transform="rotate(${k*30} ${cx} ${cy}) translate(${cx} ${cy-R0+8})" d="${d}"/>`});
-    for(let i=0;i<60;i++){const a=i*6*RD,r1=R0+30,r2=R0+(i%5?34:37);tk+=`M${fx(cx+r1*Math.sin(a))} ${fx(cy-r1*Math.cos(a))}L${fx(cx+r2*Math.sin(a))} ${fx(cy-r2*Math.cos(a))}`}
-    return `<defs><linearGradient id="bcG" gradientUnits="userSpaceOnUse" x1="${cx-R0}" y1="${cy-R0}" x2="${cx+R0}" y2="${cy+R0}"><stop offset="0" stop-color="#fff2b8"/><stop offset=".35" stop-color="#e2b04e"/><stop offset=".6" stop-color="#9a6a1e"/><stop offset="1" stop-color="#e8c060"/></linearGradient></defs>`+
-      `<circle cx="${cx}" cy="${cy}" r="${R0+42}" fill="rgba(20,12,26,.55)" stroke="url(#bcG)" stroke-width="10"/><circle cx="${cx}" cy="${cy}" r="${R0+47}" fill="none" stroke="#7a5418" stroke-width="1.5"/>`+
-      `<g stroke="#e9c46a" fill="none"><path d="${tk}" stroke-width="1.3"/><circle cx="${cx}" cy="${cy}" r="${R0+30}" stroke-width="1"/><g stroke-width="2">${nm}</g></g>`+
-      `<rect x="${cx-10}" y="${cy-R0-62}" width="20" height="12" rx="3" fill="url(#bcG)" stroke="#7a5418"/>`+
-      `<g class="hh"><path d="M${cx-3.4} ${cy}L${cx-2} ${cy-R0+30}A9 9 0 1 1 ${cx+2} ${cy-R0+30}L${cx+3.4} ${cy}Z" fill="#e9c46a" stroke="#7a5418" stroke-width="1"/></g>`+
-      `<g class="hm"><path d="M${cx-2.4} ${cy}L${cx-1.2} ${cy-R0-14}L${cx} ${cy-R0-26}L${cx+1.2} ${cy-R0-14}L${cx+2.4} ${cy}Z" fill="#f2d27a" stroke="#7a5418" stroke-width="1"/></g>`+
-      `<circle cx="${cx}" cy="${cy}" r="6" fill="#e9c46a" stroke="#7a5418"/>`}
-  function atmOff(X){if(AT!==X)return;X.L.forEach(d=>{try{d.remove()}catch(e){}});frz(false);waOff();AT=null}
+  /* ENTRADA «Mundo detenido» (set «Atemporal», aprobada al 100 % en dic 2026; motor ATM en logros.js): desde su lugar (todavía
+     vacío) se abre la esfera de oro que invierte los colores y todo se queda gris y QUIETO, también las entradas de los demás
+     (el reloj CK y todas las animaciones se frenan y quedan en el mismo cuadro). Mientras está detenido NO se ve nada; el gris
+     se contrae hacia su lugar y, cuando el tiempo regresa, su fila YA ESTÁ, de golpe, con un destello de oro, un brillo que la
+     cruza y un aro (ahí el tic). ~1.8 s. No hace fila. En modo ligero o tele vieja: un gris que entra y sale. */
+  function atmOff(X){if(AT!==X)return;try{X.S&&X.S.kill()}catch(e){}X.L.forEach(d=>{try{d.remove()}catch(e){}});frz(false);waOff();speed(1);AT=null}
   async function atm(el,o,lite){if(AT){try{o.reveal&&o.reveal()}catch(e){}return}const X={L:[]};AT=X;
-    const W=innerWidth,H=innerHeight,r=el.getBoundingClientRect(),a=avOf(el),q=a?a.getBoundingClientRect():r,ax=q.left+q.width/2,ay=q.top+q.height/2,cx=ax-r.left,cy=ay-r.top;
-    const L=(z,css,html)=>{const d=document.createElement('div');d.className='ent-a';d.setAttribute('aria-hidden','true');d.style.cssText=`position:fixed;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;z-index:${z};`+(css||'');if(html)d.innerHTML=html;document.body.appendChild(d);X.L.push(d);return d};
+    const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,T0=lite?150:300,HOLD=lite?650:480,BK=lite?150:300;
     const snd=(n,v)=>{try{o.snd&&o.snd(n,v)}catch(e){}};
-    /* 1) se frena todo y se pone gris */
-    const gray=L(98,'background:#808080;mix-blend-mode:saturation;opacity:0'),dim=L(99,'background:rgba(24,16,8,.28);opacity:0');waOn();
-    await ramp(X,lite?0:420,k=>{const e=1-Math.pow(1-k,3);gray.style.opacity=e;dim.style.opacity=e;speed(1-e);waRate(1-e)});speed(0);waRate(0);frz(true);if(AT!==X)return;
-    /* 2) tic y aparece él */
-    snd('tic',.6);const cl=cardCopy(el);cl.style.position='fixed';cl.style.left=r.left+'px';cl.style.top=r.top+'px';cl.style.width=r.width+'px';cl.style.height=r.height+'px';cl.style.margin='0';cl.style.zIndex=101;cl.style.visibility='visible';cl.style.pointerEvents='none';
-    cl.setAttribute('aria-hidden','true');document.body.appendChild(cl);X.L.push(cl);
-    if(lite){await rwait(1100)}
-    else{/* un reloj de bolsillo de oro aparece en su lugar; sus manecillas se rebobinan y, siguiendo a la grande, se
-         dibuja su tarjeta; al llegar, tic y una onda dorada leve */
-      const K=Math.max(.5,Math.min(1.3,r.height*2/118)),ck=L(103,'',`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;overflow:visible"><g transform="translate(${ax} ${ay}) scale(${K.toFixed(3)}) translate(${-ax} ${-ay})">${bigClock(ax,ay,118)}</g></svg>`),
-        cs=ck.querySelector('svg'),hM=cs.querySelector('.hm'),hH=cs.querySelector('.hh');
-      const wv=L(100,'',`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;overflow:visible"><circle cx="${ax}" cy="${ay}" r="20" fill="none" stroke="#ffe6a0" stroke-width="2.4"/><circle cx="${ax}" cy="${ay}" r="20" fill="none" stroke="#e9c46a" stroke-width="9" opacity=".18"/></svg>`),wc=[].slice.call(wv.querySelectorAll('circle'));
-      wc.forEach(c=>c.style.opacity=0);cs.style.opacity=0;cs.style.transformOrigin=`${ax}px ${ay}px`;
-      await ramp(X,180,k=>{cs.style.opacity=k;cs.style.transform=`scale(${.85+.15*k})`});if(AT!==X)return;
-      await ramp(X,620,k=>{const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,g=e*360,m=`conic-gradient(from 0deg at ${cx}px ${cy}px,#000 ${g}deg,rgba(0,0,0,0) ${g+.6}deg)`;cl.style.webkitMaskImage=m;cl.style.maskImage=m;
-        hM.setAttribute('transform',`rotate(${-e*720} ${ax} ${ay})`);hH.setAttribute('transform',`rotate(${-e*60} ${ax} ${ay})`)});
-      if(AT!==X)return;cl.style.webkitMaskImage=cl.style.maskImage='none';snd('tic',.6);
-      try{cl.animate([{transform:'scale(1)',filter:'brightness(1.6)'},{transform:'scale(1.05)',filter:'brightness(1.3)',offset:.25},{transform:'scale(1)',filter:'brightness(1)'}],{duration:450,easing:'ease-out'})}catch(e){}
-      ramp(X,760,k=>{const e=1-Math.pow(1-k,2);wc.forEach((c,i)=>{c.setAttribute('r',20+e*(i?380:420));c.style.opacity=(1-k)*(i?1:.8)})});
-      ramp(X,420,k=>{cs.style.opacity=1-k;cs.style.transform=`scale(${1+.12*k})`});
-      await rwait(420)}
-    if(AT!==X)return;
-    /* 3) el color y el tiempo regresan desde donde está él */
-    frz(false);clearInterval(WA.iv);const D=Math.hypot(Math.max(ax,W-ax),Math.max(ay,H-ay))+200;
-    const rg=lite?null:L(100,'',`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0"><circle cx="${ax}" cy="${ay}" r="0" fill="none" stroke="#ffe6a0" stroke-width="2.4" opacity=".6"/></svg>`).querySelector('circle');
-    await ramp(X,lite?0:720,k=>{const e=k*k*(3-2*k),rr=e*D,m=`radial-gradient(circle at ${ax}px ${ay}px,rgba(0,0,0,0) ${rr}px,#000 ${rr+150}px)`;gray.style.webkitMaskImage=gray.style.maskImage=m;dim.style.webkitMaskImage=dim.style.maskImage=m;
-      if(rg){rg.setAttribute('r',rr+60);rg.style.opacity=.55*(1-k)}const v=Math.min(1,k*k*1.2);speed(v);waRate(v)});
-    speed(1);waOff();if(AT!==X)return;
-    /* su tarjeta regresa a su lugar (si otra entrada de pantalla completa sigue, queda debajo hasta que termine) */
-    try{o.reveal&&o.reveal()}catch(e){}X.L.forEach(d=>{if(d!==cl)d.remove()});X.L=[cl];
-    try{cl.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'})}catch(e){}await rwait(350);atmOff(X)}
-  /* versión chiquita (vista previa de la tienda y el vestidor): la tarjeta se pone gris, la manecilla da la vuelta y regresa el color */
-  /* versión chiquita (vista previa de la tienda y el vestidor): la tarjeta se pone gris, una manecilla de oro se rebobina
-     y regresa el color con una onda dorada */
-  CARD.creador=function(el,c,ms){const{w,h,ax}=c;elAn(el,[{filter:'grayscale(0)'},{filter:'grayscale(1) brightness(.8)',offset:.15},{filter:'grayscale(1) brightness(.8)',offset:.55},{filter:'grayscale(0)'}],{duration:ms});
-    const hd=mk(c.fx,'',`left:${ax}px;top:${h/2}px;width:3px;height:${Math.min(w,h*1.6)}px;margin-left:-1.5px;transform-origin:50% 0;background:linear-gradient(#fff2b8,#e9c46a 40%,rgba(233,196,106,0));box-shadow:0 0 6px #e9c46a;border-radius:2px`);
-    an(hd,[{transform:'rotate(180deg)',opacity:0},{transform:'rotate(180deg)',opacity:1,offset:.2},{transform:'rotate(-180deg)',opacity:1,offset:.6},{transform:'rotate(-180deg)',opacity:0,offset:.7}],{duration:ms,easing:'ease-in-out'});
-    const rg=mk(c.fx,'',`left:${ax-20}px;top:${h/2-20}px;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #ffe6a0,0 0 12px #e9c46a`);
-    an(rg,[{transform:'scale(.3)',opacity:0},{transform:'scale(.3)',opacity:0,offset:.58},{transform:'scale(.6)',opacity:1,offset:.62},{transform:'scale(5)',opacity:0}],{duration:ms})};
+    waOn();const S=ATM.stop(x,y,{ms:T0,z:100,pause:false,lite:lite?true:undefined});X.S=S;X.L.push(S.F);
+    await ramp(X,T0,k=>{const e=1-Math.pow(1-k,3);speed(1-e);waRate(1-e)});if(AT!==X)return;speed(0);waRate(0);frz(true);
+    await rwait(HOLD);if(AT!==X)return;
+    await new Promise(res=>{S.back(BK,res);setTimeout(res,BK+400)});if(AT!==X)return;
+    frz(false);speed(1);waOff();
+    try{o.reveal&&o.reveal()}catch(e){}snd('tic',.6);
+    try{ATM.pop(S.F,el,{lite})}catch(e){}
+    await rwait(lite?400:780);atmOff(X)}
+  /* versión chiquita (vista previa de la tienda y el vestidor): lo mismo dentro de la tarjeta (la esfera delgada, el gris quieto
+     sin la tarjeta y, al regresar, la tarjeta ya está con su destello de oro) */
+  CARD.creador=function(el,c,ms){const r=c.r,x=r.left+r.width/2,y=r.top+r.height/2,T0=ms*.16,HOLD=ms*.32,BK=ms*.16;
+    const S=ATM.stop(x,y,{box:r,rad:c.fx.style.borderRadius||'14px',ms:T0,thin:1,pause:false,z:97});
+    elAn(el,[{opacity:1},{opacity:1,offset:.17},{opacity:0,offset:.18},{opacity:0,offset:.63},{opacity:1,offset:.64},{opacity:1}],{duration:ms,easing:'linear'});
+    tset(()=>S.back(BK,()=>{try{ATM.pop(S.F,el,{rk:1.02})}catch(e){}}),T0+HOLD);tset(()=>S.kill(),ms+40)};
   const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'🪙',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',papu:'🟢',capri:'🔴'};
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
@@ -6916,6 +6889,11 @@ window.__onBigSteal=b=>{try{const S=pwSt();if(!b||!S||S.mid)return;const p=b.uid
 /* rompe ruletas: quien la rompió, cuando ya se detuvo (wStopped lo llama la ruleta al parar; j_wheel.js) */
 {const w0=wStopped;wStopped=function(m){try{const u=R&&R.brkBy,S=pwSt();if(u&&S&&!S.mid){const p=NH.P.get(u),x=pwOf(p,'br');if(x){S.mid=1;later(500,()=>pwGo({p,x},'br',{t:p.team,m}))}}}catch(e){}
   return w0.apply(this,arguments)}}
+/* rompe ruletas de un set que sale JUSTO al romperse (FXP[fx].brNow, p. ej. «Mundo detenido»): en lugar de la rotura de siempre */
+{const b0=wBreakFx;wBreakFx=function(stage,wheel,o){try{const u=typeof R!=='undefined'&&R&&R.brkBy,S=pwSt();if(u&&S&&!S.mid){const p=NH.P.get(u),x=pwOf(p,'br');
+    if(x&&typeof FXP[x.fx].brNow==='function'){S.mid=1;const S2=S;S2.L.push(['br',p.uid,x.id]);saveG();
+      Promise.resolve(FXP[x.fx].brNow({p,t:p.team,lite:fxLite(),id:x.id,stage,wheel,fx:o})).catch(()=>{});return}}}catch(e){}
+  return b0.apply(this,arguments)}}
 /* por una nariz: ganó el botón en una foto final; sale cuando su caballo ya llegó y se ve la foto (j_core.js, netCard) */
 {const n0=netCard;netCard=function(res,again){const was=BZ.card,r=n0.apply(this,arguments);try{if(!again&&!was&&res&&res.kind!=='foul'&&res.list&&res.list[0]&&lgPhoto(res.list,res.list[0].uid)){
     const S=pwSt(),p=NH.P.get(res.list[0].uid),x=pwOf(p,'pn');if(S&&!S.mid&&x){S.mid=1;const st=G.st;later(Math.max(400,(BZ.cardEnd||0)-performance.now()-1800),()=>{if(G.st===st)pwGo({p,x},'pn',{t:p.team,ms:res.list[1].rt-res.list[0].rt})})}}}catch(e){}
@@ -6940,7 +6918,7 @@ let PWW=null;
 /* al cortar el final (saltar) o empezar otra ronda, se quitan los efectos que sigan */
 {const c0=shClose;shClose=function(){try{fxStop()}catch(e){}return c0.apply(this,arguments)}}
 {const s6=startRound;startRound=function(){try{fxStop()}catch(e){}return s6.apply(this,arguments)}}
-window.__j.pow={ws:m=>wStopped(m),nc:r=>netCard(r),of:pwOf,team:pwTeam,clean:pwCleanWin,pick:pwEndPick,go:pwGo,st:pwSt,pwr:PWRM,sets:TPSETS,get fx(){return FXP},set fx(v){FXP=v}};
+window.__j.pow={ws:m=>wStopped(m),bk:function(){return wBreakFx.apply(this,arguments)},nc:r=>netCard(r),of:pwOf,team:pwTeam,clean:pwCleanWin,pick:pwEndPick,go:pwGo,st:pwSt,pwr:PWRM,sets:TPSETS,get fx(){return FXP},set fx(v){FXP=v}};
 
 /* ===================== MOTOR DE EFECTOS DE LA TELE (dic 2026) =====================
    Regla del dueño (dic 2026): NADA de modelos animados en pantalla (ni el kaiju, ni su cabeza, ni su sombra; el modelo
@@ -7819,6 +7797,84 @@ FXP.capri=(()=>{
       if(t-bt>75){bt=t;B=[];if(Math.random()<.8){const s=Math.random(),P=edge(r,s,s+kR(.05,.12),7);B.push([P,1.7]);branch(P,1,30).forEach(b=>B.push([b,1]))}}
       B.forEach(P=>bolt(x,P[0],P[1],.95));for(let n=Math.floor(dt*20+Math.random()*.5);n>0;n--){const p=per(r,Math.random());E.p({x:p[0],y:p[1],vx:kR(-60,60),vy:kR(-90,10),g:200,life:kR(300,600),s:kR(1.4,2.4),a:1,spr:'rspark'})}return true})})})}
   return{ce:'ce_capri',entMs:2900,ent,st,h:{zig,branch,line,bolt,per,edge,ring,wave,noise,slices}}})();
+/* ===================== «MUNDO DETENIDO» (set «Atemporal», solo del creador; aprobado al 100 % en dic 2026) =====================
+   Motor ATM (logros.js). Regla del dueño: mientras el tiempo está detenido NO se ve pasar nada; cuando el tiempo regresa, lo
+   nuevo YA ESTÁ. Poderes: pf tablero perfecto, rm remontada y br rompe ruletas (este sale justo al romperse: brNow, lo llama
+   j_pow.js en lugar de la rotura de siempre). o.bd/o.sc/o.all/o.last/o.rv/o.old/o.onBack: para la vitrina (j_vit.js). */
+FXP.atm=(()=>{const GL=ATM.G,GW=ATM.GW,f2=n=>(+n).toFixed(2),GOLDF='grayscale(1) sepia(1) saturate(3.4) hue-rotate(-8deg) brightness(1.22) contrast(1.05)';
+  const ctr=el=>{const r=fxRect(el);return[r.left+r.width/2,r.top+r.height/2,r]};
+  /* detiene el tiempo desde (x,y) dentro de la capa F; si se corta (saltar el final, otra ronda) todo regresa a la normalidad */
+  const halt=(F,x,y,o)=>{const S=ATM.stop(x,y,Object.assign({F},o||{})),un=fxUndo(()=>S.kill());return{S,un}};
+  const fin=(F,res,un,ms)=>setTimeout(()=>{try{un()}catch(e){}fxDone(F);res()},ms);
+  const rad=el=>{try{return getComputedStyle(el).borderRadius||'12px'}catch(e){return'12px'}};
+  /* ---- TABLERO PERFECTO «Todo en un instante»: el tiempo se detiene; al regresar, TODO el tablero ya es de oro (se apaga ficha
+     por ficha con un brillo) y un marco de oro lo rodea. ~2.9 s ---- */
+  function pf(o){return new Promise(res=>{const lite=!!o.lite,bd=o.bd||$('#board');if(!bd){res();return}
+    const all=(o.all||(typeof R!=='undefined'&&R?R.rev.slice(0,R.n).map((v,i)=>tile(i)):[])).filter(e=>e&&e.offsetWidth>0);
+    const F=fxLay('atm'),[bx,by,br]=ctr(bd),[lx,ly]=o.last?ctr(o.last):[bx,by],T0=lite?150:300,HOLD=lite?600:520,BK=lite?150:300;
+    const{S,un}=halt(F,lx,ly,{ms:T0,lite});fin(F,res,un,T0+HOLD+BK+1900);
+    setTimeout(()=>S.back(BK,()=>{try{o.onBack&&o.onBack()}catch(e){}
+      if(lite){all.forEach(t=>kA(t,[{boxShadow:`0 0 0 3px ${GL},0 0 18px ${GL}`},{boxShadow:'0 0 0 0 rgba(255,211,106,0)'}],{duration:1200,fill:'none'}));return}
+      all.forEach((t,i)=>{const r=fxRect(t),rr=rad(t),g=kP(F,`left:${f2(r.left)}px;top:${f2(r.top)}px;width:${f2(r.width)}px;height:${f2(r.height)}px;border-radius:${rr};backdrop-filter:${GOLDF};-webkit-backdrop-filter:${GOLDF};box-shadow:0 0 0 2px ${GW},0 0 16px rgba(255,211,106,.6)`),
+          d=520+((i%4)*2+(i>=4?1:0))*80;kA(g,[{opacity:1},{opacity:1,offset:d/1500},{opacity:0}],{duration:1500,fill:'forwards'});setTimeout(()=>{if(F.isConnected)ATM.glint(F,r,parseFloat(rr)||12,0,300)},d-140)});
+      kA(bd,[{filter:'brightness(1.5)'},{filter:'brightness(1)'}],{duration:600,fill:'none'});
+      ATM.ring(F,lx,ly,GL,280,620,0,2);ATM.ring(F,bx,by,GL,br.width*1.05,900,100,2);
+      const fr=kP(F,`left:${f2(br.left-10)}px;top:${f2(br.top-10)}px;width:${f2(br.width+20)}px;height:${f2(br.height+20)}px;border-radius:18px;box-shadow:0 0 0 3px ${GL},0 0 30px ${GL}`);
+      kA(fr,[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.6},{opacity:0}],{duration:1800,fill:'forwards'})}),T0+HOLD)})}
+  /* ---- REMONTADA «Nadie lo vio venir»: el tiempo se detiene desde tu equipo; al regresar ya van ganando: lo que iban perdiendo
+     se queda en gris y se cae, tu marcador brilla de oro, corona sobre tu equipo y el otro equipo se apaga sin saber qué pasó. ~2.9 s ---- */
+  function rm(o){return new Promise(res=>{const lite=!!o.lite,t=o.t===1?1:0,sc=o.sc&&o.sc.nodeType?o.sc:$('#ts'+t),tm=o.sc&&o.sc.nodeType?(o.sc.closest&&o.sc.closest('.vt-tm'))||o.sc:$('#tm'+t)||sc,
+      rv=o.rv||$('#tm'+(1-t)),rs=o.rs||$('#ts'+(1-t));if(!sc||!tm){res();return}
+    const F=fxLay('atm'),[sx,sy,tr]=ctr(tm),T0=lite?150:300,HOLD=lite?600:560,BK=lite?150:300;
+    const{S,un}=halt(F,sx,sy,{ms:T0,lite});fin(F,res,un,T0+HOLD+BK+1900);
+    let dfx=o.old;if(dfx==null)try{dfx=((typeof G!=='undefined'&&G&&G.st&&G.st.dfx)||[])[t]}catch(e){}
+    setTimeout(()=>S.back(BK,()=>{try{o.onBack&&o.onBack()}catch(e){}
+      kA(sc,[{transform:'scale(1.5)',filter:`drop-shadow(0 0 16px ${GL}) brightness(1.5)`},{transform:'scale(1)',filter:'drop-shadow(0 0 0 rgba(255,211,106,0)) brightness(1)'}],{duration:720,easing:'cubic-bezier(.2,.7,.3,1)',fill:'none'});
+      if(rv)kA(rv,[{opacity:1,filter:'grayscale(0)'},{opacity:.55,filter:'grayscale(.8)',offset:.15},{opacity:.55,filter:'grayscale(.8)',offset:.8},{opacity:1,filter:'grayscale(0)'}],{duration:2000,fill:'none'});
+      if(rs)kA(rs,[{opacity:1},{opacity:.3},{opacity:1},{opacity:.35},{opacity:1}],{duration:560,easing:'steps(1,end)',fill:'none'});
+      if(lite){kA(tm,[{boxShadow:`0 0 0 3px ${GL},0 0 20px ${GL}`},{boxShadow:'0 0 0 0 rgba(255,211,106,0)'}],{duration:1300,fill:'none'});return}
+      const pr=fxRect(sc);
+      if(dfx){const old=kP(F,`left:${f2(pr.left+pr.width/2)}px;top:${f2(pr.top+pr.height/2)}px;font:900 ${Math.round(Math.max(22,pr.height*.8))}px/1 Rubik,sans-serif;color:#cfc6b0;filter:grayscale(1);text-shadow:0 2px 0 #3a3226;white-space:nowrap`,typeof dfx==='number'?'−'+dfx:String(dfx));
+        kA(old,[{opacity:.95,transform:'translate(-50%,-50%) translateY(0) rotate(0deg)'},{opacity:0,transform:'translate(-50%,-50%) translateY(56px) rotate(-14deg)'}],{duration:800,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'})}
+      const av=tm.querySelector('.tav,.l2-ava,.j-pav')||tm,ar=fxRect(av),cw=kP(F,`left:${f2(ar.left+ar.width/2)}px;top:${f2(ar.top+4)}px;font-size:${Math.round(Math.max(26,Math.min(44,ar.height*.7)))}px;line-height:1;filter:drop-shadow(0 0 10px ${GL})`,'👑');
+      kA(cw,[{opacity:0,transform:'translate(-50%,-100%) scale(1.7)'},{opacity:1,transform:'translate(-50%,-100%) scale(1)',offset:.15},{opacity:1,transform:'translate(-50%,-100%) scale(1)',offset:.85},{opacity:0,transform:'translate(-50%,-100%) scale(1)'}],{duration:1900,fill:'forwards'});
+      const rim=kP(F,`left:${f2(tr.left)}px;top:${f2(tr.top)}px;width:${f2(tr.width)}px;height:${f2(tr.height)}px;border-radius:${rad(tm)};box-shadow:0 0 0 3px ${GL},0 0 26px ${GL}`);kA(rim,[{opacity:1},{opacity:1,offset:.55},{opacity:0}],{duration:1600,fill:'forwards'});
+      ATM.glint(F,tr,parseFloat(rad(tm))||16,0,440);ATM.ring(F,sx,sy,GL,tr.width*1.3,720,0,2);ATM.ring(F,sx,sy,GW,tr.width*.9,560,90,1.5)}),T0+HOLD)})}
+  /* ---- ROMPE RULETAS «Nadie la vio romperse»: justo al romperse, el tiempo se detiene con la ruleta a toda velocidad (se queda
+     quieta y gris); al regresar ya está ROTA: sus 8 rebanadas ya van volando separadas y caen, con polvo de oro y aros; luego se
+     vuelve a armar. La ruleta de verdad sigue girando escondida (no cambia el resultado). ~2.9 s ---- */
+  /* foto de la ruleta (con lo que traen sus canvas) */
+  const snap=(el,r)=>{const c=fxClone(el,r),a=el.querySelectorAll('canvas'),b=c.querySelectorAll('canvas');
+    for(let i=0;i<a.length&&i<b.length;i++){try{b[i].width=a[i].width;b[i].height=a[i].height;b[i].getContext('2d').drawImage(a[i],0,0)}catch(e){}}return c};
+  const dup=el=>{const c=el.cloneNode(true),a=el.querySelectorAll('canvas'),b=c.querySelectorAll('canvas');for(let i=0;i<a.length&&i<b.length;i++){try{b[i].width=a[i].width;b[i].height=a[i].height;b[i].getContext('2d').drawImage(a[i],0,0)}catch(e){}}return c};
+  const angOf=el=>{try{const m=/matrix\(([^,]+),([^,]+)/.exec(getComputedStyle(el).transform);return m?Math.atan2(+m[2],+m[1])*180/Math.PI:0}catch(e){return 0}};
+  function brNow(o){return new Promise(res=>{const lite=!!o.lite,wh=o.wheel||$('#wsw');if(!wh||!wh.offsetWidth){res();return}
+    const sp=o.spin||wh.querySelector('#wspin,.vt-wsp')||wh,F=fxLay('atm'),[cx,cy,wr]=ctr(wh),T0=lite?150:300,HOLD=lite?600:520,BK=lite?150:300,n=o.n||8;
+    const shot=snap(wh,wr),th=angOf(sp);F.appendChild(shot);wh.style.visibility='hidden';
+    const back=()=>{wh.style.visibility=''};const{S,un}=halt(F,cx,cy,{ms:T0,lite});const un2=fxUndo(back);
+    if(!lite)F.insertBefore(shot,F.firstChild);
+    setTimeout(()=>{try{un2()}catch(e){}try{un()}catch(e){}fxDone(F);res()},T0+HOLD+BK+2100);
+    setTimeout(()=>S.back(BK,()=>{try{o.onBack&&o.onBack()}catch(e){}try{o.fx&&o.fx.shake&&o.fx.shake(18)}catch(e){}
+      const rest=()=>{if(!wh.isConnected)return;back();kA(wh,[{transform:'scale(.3) rotate(-45deg)',opacity:0},{transform:'scale(1.12) rotate(6deg)',opacity:1,offset:.7},{transform:'scale(1) rotate(0deg)',opacity:1}],{duration:780,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'none'});
+        kA(wh,[{filter:`brightness(1.8) drop-shadow(0 0 16px ${GL})`},{filter:'brightness(1) drop-shadow(0 0 0 rgba(255,211,106,0))'}],{duration:900,fill:'none'})};
+      if(lite){shot.remove();kA(wh,[{filter:`brightness(1.6) drop-shadow(0 0 12px ${GL})`},{filter:'none'}],{duration:800,fill:'none'});back();return}
+      /* las rebanadas (cada una es la foto recortada a su gajo) ya van volando */
+      const W=wr.width,P=(a,k)=>`${f2(50+Math.cos(a)*k)}% ${f2(50+Math.sin(a)*k)}%`;
+      for(let i=0;i<n;i++){const a0=(-90+i*360/n+th)*Math.PI/180,a1=a0+2*Math.PI/n,am=(a0+a1)/2,pts=['50% 50%'];for(let j=0;j<=6;j++)pts.push(P(a0+(a1-a0)*j/6,74));
+        const c=dup(shot);c.style.clipPath=c.style.webkitClipPath=`polygon(${pts.join(',')})`;F.appendChild(c);
+        const d0=kR(.1,.18)*W,d1=d0+kR(.38,.6)*W,fall=kR(.4,.75)*W,ro=kR(-160,160),k=c.__k||1,hw=f2(wr.width/k/2),hh=f2(wr.height/k/2),
+          T=(x,y,r)=>`translate(${f2(x)}px,${f2(y)}px) scale(${f2(k)}) translate(${hw}px,${hh}px) rotate(${f2(r)}deg) translate(-${hw}px,-${hh}px)`;
+        c.style.transformOrigin='0 0';
+        kA(c,[{transform:T(Math.cos(am)*d0,Math.sin(am)*d0,ro*.1),opacity:1},{transform:T(Math.cos(am)*(d0+d1)*.55,Math.sin(am)*(d0+d1)*.55+fall*.25,ro*.55),opacity:1,offset:.4},
+          {transform:T(Math.cos(am)*d1,Math.sin(am)*d1+fall,ro),opacity:0}],{duration:1500,easing:'cubic-bezier(.2,.5,.5,1)',fill:'forwards'})}
+      shot.remove();
+      for(let i=0;i<40;i++){const a=kR(0,6.28),d=kR(.1,.65)*W,s=kR(3,7),e=kP(F,`left:${f2(cx)}px;top:${f2(cy)}px;width:${f2(s)}px;height:${f2(s)}px;border-radius:50%;background:${i%3?GL:GW};box-shadow:0 0 6px ${GL}`);
+        kA(e,[{transform:`translate(${f2(Math.cos(a)*W*.08)}px,${f2(Math.sin(a)*W*.08)}px)`,opacity:1},{transform:`translate(${f2(Math.cos(a)*d)}px,${f2(Math.sin(a)*d+kR(.15,.4)*W)}px)`,opacity:0}],{duration:kR(800,1400),easing:'cubic-bezier(.2,.6,.4,1)',fill:'forwards'})}
+      ATM.ring(F,cx,cy,GL,W*1.3,700,0,3);ATM.ring(F,cx,cy,GW,W*.8,520,80,2);
+      setTimeout(rest,1500)}),T0+HOLD)})}
+  /* si por algo no salió al romperse, cuando la ruleta ya se detuvo: un brillo de oro (no se vuelve a romper) */
+  function br(o){const wh=$('#wsw');if(wh)kA(wh,[{filter:`brightness(1.7) drop-shadow(0 0 18px ${GL})`},{filter:'brightness(1) drop-shadow(0 0 0 rgba(255,211,106,0))'}],{duration:900,fill:'none'});return new Promise(r=>setTimeout(r,900))}
+  return{pf,rm,br,brNow}})();
 Object.keys(FXP).forEach(k=>{const P=FXP[k];if(!P||!P.ent||!P.ce||!window.ENT||!ENT.X)return;const f=(F,el,ms,o,lite)=>P.ent(F,el,ms,o||{},lite);f.ms=P.entMs||3600;ENT.X[P.ce.replace(/^ce_/,'')]=f});
 window.__j.fxp=FXP;
 
@@ -7923,7 +7979,7 @@ const VIT=(()=>{
   function slowOff(){if(!V)return;TS.set(1);V.slow.hidden=true;V.d.classList.remove('slowmo')}
   const eq=st=>{const S=V.S,o={};S.steps.forEach(s=>{if(s.k==='au')o.a=s.id;if(s.k==='ti')o.t=s.id;if(s.k==='wr')o.w=s.id;if(s.k==='fo')o.fo=s.id;if(s.k==='bu')o.bu=s.id;if(s.k==='hz')o.h=s.id});return o};
   const avOf=(fo)=>{if(fo&&typeof avComp==='function')try{return avComp(avJoin(PL.av,'','',fo))}catch(e){}return avSVG(PL.av)};
-  const titOf=()=>{const q=eq(),x=q.t&&typeof SHOPM!=='undefined'&&SHOPM['ti:'+q.t];return x?{t:x.n,c:titCls(q.t)}:null};
+  const titOf=()=>{const q=eq(),x=q.t&&((typeof SHOPM!=='undefined'&&SHOPM['ti:'+q.t])||(typeof TPTIT!=='undefined'&&TPTIT[q.t]));return x?{t:x.n,c:titCls(q.t)}:null};
   const row=(p,me)=>{const q=me?eq():{},ti=me?titOf():null;return `<li class="${me?'vt-me':''}" data-uid="${me?'vt-me':E(p.n)}"><span class="j-pav${me?auraCls(q.a):''}">${avSVG(p.av)}</span><span class="j-pn"><span>${E(p.n)}${ti?` <em class="j-ptit${ti.c}">«${E(ti.t)}»</em>`:''}</span><small class="good">Listo</small></span></li>`};
   const sala=(me)=>`<div class="vt-sala"><div class="j-team" style="--tc:#1fd1c1"><header><span class="tav">${avSVG('xolo')}</span><div class="j-tnw"><b class="vt-tn">Los Dorados</b><small>3 jugadores</small></div></header><ul class="j-pl">${PALS.map(p=>row(p)).join('')}${me?row(PL,1):''}</ul></div></div>`;
 
@@ -7940,8 +7996,9 @@ const VIT=(()=>{
   /* ===== las escenas ===== */
   const SC={
     async ce(st){const sc=await scene(sala(1),'vs-ce'),li=()=>sc.querySelector('.vt-me'),room=sc.querySelector('.vt-sala'),q=eq(),ti=titOf();
-      const go=async()=>{const el=li();if(!el)return;await ENT.fx(st.id,el,{room,snd:(n,v)=>{try{sfr(n,v)}catch(e){}},p:{n:PL.n,t:ti?ti.t:'',tc:ti?ti.c.trim():'',av:PL.av,au:q.a}})};
-      li().style.opacity='0';await wait(600);li().style.opacity='';await go();await wait(400);
+      /* st.hide: su fila no se ve hasta que la entrada la «revela» (como en la sala de verdad) */
+      const go=async()=>{const el=li();if(!el)return;if(st.hide)el.style.opacity='0';await ENT.fx(st.id,el,{room,snd:(n,v)=>{try{sfr(n,v)}catch(e){}},p:{n:PL.n,t:ti?ti.t:'',tc:ti?ti.c.trim():'',av:PL.av,au:q.a},reveal:st.hide?()=>{el.style.opacity=''}:undefined});el.style.opacity=''};
+      li().style.opacity='0';await wait(600);if(!st.hide)li().style.opacity='';await go();await wait(400);
       if(st.slow&&!LITE()){await zoom(li(),1.22,650,330);await slowOn(st.slow);await go();slowOff();await wait(300);await unzoom()}await wait(400)},
     async av(st){await scene(`<div class="vt-au"><span class="j-pav vt-big">${avSVG(st.id)}</span><div class="vt-small"><small>Así se ve en la sala</small><ul class="j-pl">${row(PL,1)}</ul></div></div>`,'vs-au');await wait(4600)},
     async au(st){await scene(`<div class="vt-au"><span class="j-pav vt-big${auraCls(st.id)}">${avOf()}</span><div class="vt-small"><small>Así se ve en la sala</small><ul class="j-pl">${row(PL,1)}</ul></div></div>`,'vs-au');await wait(5000)},
@@ -7975,6 +8032,33 @@ const VIT=(()=>{
       <ul class="vt-list">${S.steps.map(s=>`<li><small>${E(CAT[s.k])}</small>${E(pieceName(s))}</li>`).join('')}</ul></div></div>`,'vs-end');
       V.cap.querySelector('b').innerHTML=`${E(S.e)} Set «${E(S.n)}» completo`;V.cap.querySelector('span').textContent=`${S.steps.length} piezas`;V.cap.hidden=false;await wait(4200)}
   };
+  /* ===== set «Atemporal» («Mundo detenido», solo del creador): sus 3 poderes con su propio escenario ===== */
+  {const run2=async(st,mk,go)=>{await scene(mk(),'vs-pw');await wait(900);await go();await wait(800);
+      if(st.slow&&!LITE()){await scene(mk(),'vs-pw');await wait(500);await zoom(V.sc.querySelector('.vt-gm,.vt-whs'),1.1);await slowOn(st.slow);await go();slowOff();await wait(300);await unzoom()}};
+    const PF7=[['Perro',30],['Gato',22],['Pájaro',14],['Pez',10],['Hámster',8],['Conejo',6],['Tortuga',5]];
+    const atmPf=st=>run2(st,()=>boardHTML(PF7),async()=>{const B=boardEls(),last=B.all[7],pt=B.pt[1];pt.textContent='40';
+      await FXP.atm.pf({t:1,bd:B.bd,all:B.all,last,lite:LITE(),vit:1,onBack:()=>{last.className='vt-tile on';last.innerHTML='<i>8</i><b>Iguana</b><em>3</em>';roll(pt,40,138,B.tm[1],500)}})});
+    const atmRm=st=>run2(st,()=>boardHTML(),async()=>{const B=boardEls(),pt=B.pt[1];B.pt[0].textContent='120';pt.textContent='40';
+      await FXP.atm.rm({t:1,sc:pt,rv:B.tm[0],rs:B.pt[0],old:'40',lite:LITE(),vit:1,onBack:()=>{pt.textContent='165'}})});
+    /* la ruleta: 8 gajos (el primero empieza arriba, como la de verdad) que giran a toda velocidad */
+    const WC=['#ff2d8a','#5a1f86','#1fd1c1','#ffb627'],WLB=['×1','×2','×1','×3','×1','×2','×1','×4'],f2=n=>(+n).toFixed(2);
+    const wheel=()=>{const R=170,P=a=>`${f2(Math.cos(a*Math.PI/180)*R)} ${f2(Math.sin(a*Math.PI/180)*R)}`;let s='';
+      for(let i=0;i<8;i++){const a0=-90+i*45,a1=a0+45,am=a0+22.5,lx=Math.cos(am*Math.PI/180)*112,ly=Math.sin(am*Math.PI/180)*112;
+        s+=`<path d="M0 0 L${P(a0)} A${R} ${R} 0 0 1 ${P(a1)} Z" fill="${WC[i%4]}" stroke="#fff5f8" stroke-width="4" stroke-linejoin="round"/><text x="${f2(lx)}" y="${f2(ly)}" transform="rotate(${f2(am+90)} ${f2(lx)} ${f2(ly)})" text-anchor="middle" dominant-baseline="central" font-family="Rubik,sans-serif" font-weight="900" font-size="34" fill="#fff">${WLB[i]}</text>`}
+      return `<div class="vt-whs"><div class="vt-rim"></div><div class="vt-wh"><div class="vt-wsp"><svg viewBox="-190 -190 380 380">${s}</svg></div></div><div class="vt-hub"></div><div class="vt-ptr"></div></div>`};
+    const atmBr=st=>run2(st,wheel,async()=>{const w=V.sc.querySelector('.vt-wh');
+      await FXP.atm.brNow({wheel:w,spin:w.querySelector('.vt-wsp'),lite:LITE(),vit:1,fx:{shake:n=>{try{w.parentNode.animate([{transform:'translate(0,0)'},{transform:`translate(${n/2}px,${-n/3}px)`},{transform:`translate(${-n/2}px,${n/3}px)`},{transform:'translate(0,0)'}],{duration:320})}catch(e){}}}});await wait(900)});
+    SETS.atm={n:'Atemporal',e:'🕰️',c:'#ffd36a',c2:'#fff3c4',bg:'#0d0a06',bg2:'#2e2410',
+      steps:[{k:'ce',id:'ce_creador',n:'Mundo detenido',hide:1,d:'Entrada: el tiempo se detiene con tu lugar vacío; al regresar, ya estás ahí',slow:.45},
+        {k:'au',id:'cr',n:'Instante detenido',d:'Aura: el anillo de oro gira; de pronto el tiempo se detiene (todo gris y quieto) y vuelve a correr'},
+        {k:'wr',id:'creador',n:'Ya estaban escritas',words:['Tortuga','Pájaro'],d:'Letras: el tiempo se detiene y, cuando regresa, tu respuesta ya está escrita',slow:.45},
+        {k:'ti',id:'tp_creador',n:'Atemporal',d:'Título: oro que brilla y, a ratos, se queda gris un instante'},
+        {k:'bu',id:'bu_creador',n:'Globo detenido',msg:['Nadie lo vio 🕰️'],d:'Burbuja: al mandar, el tiempo se detiene dentro del globo y el mensaje ya está'},
+        {k:'fo',id:'fo_creador',n:'Ciudad detenida',d:'Fondo: la parvada cruza el atardecer y se queda quieta en el aire cuando pasa la esfera'},
+        {k:'hz',id:'creador',n:'Galope congelado',d:'Caballo: a media carrera el tiempo se detiene en su carril y, al regresar, ya va más adelante (llega en su tiempo de verdad)'},
+        {k:'pw',id:'atm_pf',fn:atmPf,d:'Tablero perfecto: el tiempo se detiene; al regresar, la última ya está y todo el tablero es de oro',slow:.45},
+        {k:'pw',id:'atm_rm',fn:atmRm,d:'Remontada: el tiempo se detiene; al regresar ya van ganando y les cae una corona',slow:.45},
+        {k:'pw',id:'atm_br',fn:atmBr,d:'Rompe ruletas: el tiempo se detiene con la ruleta girando; al regresar ya está rota en pedazos',slow:.45}]}}
   async function play(id,o){o=o||{};const S=typeof id==='object'?id:SETS[id];if(!S)return;build(S);const me=++RUNID;
     /* si el set trae animalito (el kaiju), sale con él en todas sus escenas */
     const av0=PL.av,sa=S.steps.find(x=>x.k==='av');if(sa)PL.av=sa.id;

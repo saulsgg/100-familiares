@@ -99,7 +99,7 @@ const VIT=(()=>{
   function slowOff(){if(!V)return;TS.set(1);V.slow.hidden=true;V.d.classList.remove('slowmo')}
   const eq=st=>{const S=V.S,o={};S.steps.forEach(s=>{if(s.k==='au')o.a=s.id;if(s.k==='ti')o.t=s.id;if(s.k==='wr')o.w=s.id;if(s.k==='fo')o.fo=s.id;if(s.k==='bu')o.bu=s.id;if(s.k==='hz')o.h=s.id});return o};
   const avOf=(fo)=>{if(fo&&typeof avComp==='function')try{return avComp(avJoin(PL.av,'','',fo))}catch(e){}return avSVG(PL.av)};
-  const titOf=()=>{const q=eq(),x=q.t&&typeof SHOPM!=='undefined'&&SHOPM['ti:'+q.t];return x?{t:x.n,c:titCls(q.t)}:null};
+  const titOf=()=>{const q=eq(),x=q.t&&((typeof SHOPM!=='undefined'&&SHOPM['ti:'+q.t])||(typeof TPTIT!=='undefined'&&TPTIT[q.t]));return x?{t:x.n,c:titCls(q.t)}:null};
   const row=(p,me)=>{const q=me?eq():{},ti=me?titOf():null;return `<li class="${me?'vt-me':''}" data-uid="${me?'vt-me':E(p.n)}"><span class="j-pav${me?auraCls(q.a):''}">${avSVG(p.av)}</span><span class="j-pn"><span>${E(p.n)}${ti?` <em class="j-ptit${ti.c}">«${E(ti.t)}»</em>`:''}</span><small class="good">Listo</small></span></li>`};
   const sala=(me)=>`<div class="vt-sala"><div class="j-team" style="--tc:#1fd1c1"><header><span class="tav">${avSVG('xolo')}</span><div class="j-tnw"><b class="vt-tn">Los Dorados</b><small>3 jugadores</small></div></header><ul class="j-pl">${PALS.map(p=>row(p)).join('')}${me?row(PL,1):''}</ul></div></div>`;
 
@@ -116,8 +116,9 @@ const VIT=(()=>{
   /* ===== las escenas ===== */
   const SC={
     async ce(st){const sc=await scene(sala(1),'vs-ce'),li=()=>sc.querySelector('.vt-me'),room=sc.querySelector('.vt-sala'),q=eq(),ti=titOf();
-      const go=async()=>{const el=li();if(!el)return;await ENT.fx(st.id,el,{room,snd:(n,v)=>{try{sfr(n,v)}catch(e){}},p:{n:PL.n,t:ti?ti.t:'',tc:ti?ti.c.trim():'',av:PL.av,au:q.a}})};
-      li().style.opacity='0';await wait(600);li().style.opacity='';await go();await wait(400);
+      /* st.hide: su fila no se ve hasta que la entrada la «revela» (como en la sala de verdad) */
+      const go=async()=>{const el=li();if(!el)return;if(st.hide)el.style.opacity='0';await ENT.fx(st.id,el,{room,snd:(n,v)=>{try{sfr(n,v)}catch(e){}},p:{n:PL.n,t:ti?ti.t:'',tc:ti?ti.c.trim():'',av:PL.av,au:q.a},reveal:st.hide?()=>{el.style.opacity=''}:undefined});el.style.opacity=''};
+      li().style.opacity='0';await wait(600);if(!st.hide)li().style.opacity='';await go();await wait(400);
       if(st.slow&&!LITE()){await zoom(li(),1.22,650,330);await slowOn(st.slow);await go();slowOff();await wait(300);await unzoom()}await wait(400)},
     async av(st){await scene(`<div class="vt-au"><span class="j-pav vt-big">${avSVG(st.id)}</span><div class="vt-small"><small>Así se ve en la sala</small><ul class="j-pl">${row(PL,1)}</ul></div></div>`,'vs-au');await wait(4600)},
     async au(st){await scene(`<div class="vt-au"><span class="j-pav vt-big${auraCls(st.id)}">${avOf()}</span><div class="vt-small"><small>Así se ve en la sala</small><ul class="j-pl">${row(PL,1)}</ul></div></div>`,'vs-au');await wait(5000)},
@@ -151,6 +152,33 @@ const VIT=(()=>{
       <ul class="vt-list">${S.steps.map(s=>`<li><small>${E(CAT[s.k])}</small>${E(pieceName(s))}</li>`).join('')}</ul></div></div>`,'vs-end');
       V.cap.querySelector('b').innerHTML=`${E(S.e)} Set «${E(S.n)}» completo`;V.cap.querySelector('span').textContent=`${S.steps.length} piezas`;V.cap.hidden=false;await wait(4200)}
   };
+  /* ===== set «Atemporal» («Mundo detenido», solo del creador): sus 3 poderes con su propio escenario ===== */
+  {const run2=async(st,mk,go)=>{await scene(mk(),'vs-pw');await wait(900);await go();await wait(800);
+      if(st.slow&&!LITE()){await scene(mk(),'vs-pw');await wait(500);await zoom(V.sc.querySelector('.vt-gm,.vt-whs'),1.1);await slowOn(st.slow);await go();slowOff();await wait(300);await unzoom()}};
+    const PF7=[['Perro',30],['Gato',22],['Pájaro',14],['Pez',10],['Hámster',8],['Conejo',6],['Tortuga',5]];
+    const atmPf=st=>run2(st,()=>boardHTML(PF7),async()=>{const B=boardEls(),last=B.all[7],pt=B.pt[1];pt.textContent='40';
+      await FXP.atm.pf({t:1,bd:B.bd,all:B.all,last,lite:LITE(),vit:1,onBack:()=>{last.className='vt-tile on';last.innerHTML='<i>8</i><b>Iguana</b><em>3</em>';roll(pt,40,138,B.tm[1],500)}})});
+    const atmRm=st=>run2(st,()=>boardHTML(),async()=>{const B=boardEls(),pt=B.pt[1];B.pt[0].textContent='120';pt.textContent='40';
+      await FXP.atm.rm({t:1,sc:pt,rv:B.tm[0],rs:B.pt[0],old:'40',lite:LITE(),vit:1,onBack:()=>{pt.textContent='165'}})});
+    /* la ruleta: 8 gajos (el primero empieza arriba, como la de verdad) que giran a toda velocidad */
+    const WC=['#ff2d8a','#5a1f86','#1fd1c1','#ffb627'],WLB=['×1','×2','×1','×3','×1','×2','×1','×4'],f2=n=>(+n).toFixed(2);
+    const wheel=()=>{const R=170,P=a=>`${f2(Math.cos(a*Math.PI/180)*R)} ${f2(Math.sin(a*Math.PI/180)*R)}`;let s='';
+      for(let i=0;i<8;i++){const a0=-90+i*45,a1=a0+45,am=a0+22.5,lx=Math.cos(am*Math.PI/180)*112,ly=Math.sin(am*Math.PI/180)*112;
+        s+=`<path d="M0 0 L${P(a0)} A${R} ${R} 0 0 1 ${P(a1)} Z" fill="${WC[i%4]}" stroke="#fff5f8" stroke-width="4" stroke-linejoin="round"/><text x="${f2(lx)}" y="${f2(ly)}" transform="rotate(${f2(am+90)} ${f2(lx)} ${f2(ly)})" text-anchor="middle" dominant-baseline="central" font-family="Rubik,sans-serif" font-weight="900" font-size="34" fill="#fff">${WLB[i]}</text>`}
+      return `<div class="vt-whs"><div class="vt-rim"></div><div class="vt-wh"><div class="vt-wsp"><svg viewBox="-190 -190 380 380">${s}</svg></div></div><div class="vt-hub"></div><div class="vt-ptr"></div></div>`};
+    const atmBr=st=>run2(st,wheel,async()=>{const w=V.sc.querySelector('.vt-wh');
+      await FXP.atm.brNow({wheel:w,spin:w.querySelector('.vt-wsp'),lite:LITE(),vit:1,fx:{shake:n=>{try{w.parentNode.animate([{transform:'translate(0,0)'},{transform:`translate(${n/2}px,${-n/3}px)`},{transform:`translate(${-n/2}px,${n/3}px)`},{transform:'translate(0,0)'}],{duration:320})}catch(e){}}}});await wait(900)});
+    SETS.atm={n:'Atemporal',e:'🕰️',c:'#ffd36a',c2:'#fff3c4',bg:'#0d0a06',bg2:'#2e2410',
+      steps:[{k:'ce',id:'ce_creador',n:'Mundo detenido',hide:1,d:'Entrada: el tiempo se detiene con tu lugar vacío; al regresar, ya estás ahí',slow:.45},
+        {k:'au',id:'cr',n:'Instante detenido',d:'Aura: el anillo de oro gira; de pronto el tiempo se detiene (todo gris y quieto) y vuelve a correr'},
+        {k:'wr',id:'creador',n:'Ya estaban escritas',words:['Tortuga','Pájaro'],d:'Letras: el tiempo se detiene y, cuando regresa, tu respuesta ya está escrita',slow:.45},
+        {k:'ti',id:'tp_creador',n:'Atemporal',d:'Título: oro que brilla y, a ratos, se queda gris un instante'},
+        {k:'bu',id:'bu_creador',n:'Globo detenido',msg:['Nadie lo vio 🕰️'],d:'Burbuja: al mandar, el tiempo se detiene dentro del globo y el mensaje ya está'},
+        {k:'fo',id:'fo_creador',n:'Ciudad detenida',d:'Fondo: la parvada cruza el atardecer y se queda quieta en el aire cuando pasa la esfera'},
+        {k:'hz',id:'creador',n:'Galope congelado',d:'Caballo: a media carrera el tiempo se detiene en su carril y, al regresar, ya va más adelante (llega en su tiempo de verdad)'},
+        {k:'pw',id:'atm_pf',fn:atmPf,d:'Tablero perfecto: el tiempo se detiene; al regresar, la última ya está y todo el tablero es de oro',slow:.45},
+        {k:'pw',id:'atm_rm',fn:atmRm,d:'Remontada: el tiempo se detiene; al regresar ya van ganando y les cae una corona',slow:.45},
+        {k:'pw',id:'atm_br',fn:atmBr,d:'Rompe ruletas: el tiempo se detiene con la ruleta girando; al regresar ya está rota en pedazos',slow:.45}]}}
   async function play(id,o){o=o||{};const S=typeof id==='object'?id:SETS[id];if(!S)return;build(S);const me=++RUNID;
     /* si el set trae animalito (el kaiju), sale con él en todas sus escenas */
     const av0=PL.av,sa=S.steps.find(x=>x.k==='av');if(sa)PL.av=sa.id;

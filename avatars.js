@@ -405,7 +405,7 @@ function avSVG(id,cls){if(typeof avComp==='function')try{return avComp(typeof id
 const COATS=[['#b8622e','#4a2210'],['#7a4426','#2a1208'],['#e8e0d4','#9a8a78'],['#4a3426','#1a0f08'],['#e3b15c','#9a6a20'],['#c87a3e','#5a2a14']];
 const HSKIN={fuego:['#c2410c','#ffb020'],uni:['#fbf8ff','url(#hrRain)'],fant:['rgba(210,230,255,.55)','rgba(170,200,255,.75)'],
   /* de la tiendita */rosa:['#ffb3d1','#ff4f9a'],cebra:['url(#hrZeb)','#1d1d1d'],noche:['#1b1f4a','#7ab8ff'],dorado:['#f2c230','#fff3a8'],choco:['#7a4a26','#2b1a12'],hielo:['#d6f0ff','#5bb6ff'],neon:['#7cff5a','#ff2bd6'],galaxia:['#6a3cff','#c9f7ff'],
-  /* del set «Atemporal» (el creador): azul de medianoche con crin de luz; atmeco = sus ecos en la carrera */creador:['#24365a','#a8f4ff'],atmeco:['#8ff6ff','#e9fdff'],
+  /* del set «Atemporal» (el creador): azul de medianoche con crin de oro («Galope congelado»); atmeco = su eco de oro */creador:['#24365a','#ffd36a'],atmeco:['#ffd36a','#fff3c4'],
   /* del logro «Daitaku Helios»: café oscuro con crin café y azul rey */helios:['#7a4426','url(#hrHel)'],
   /* del logro «Jinete»: blanco con manchas cafés (HPIN) y crin café */pinto:['#f6f0e4','#5a3418'],
   /* del logro «Bicampeón»: dorado con crin morada, corona con piedras y destellos */corona:['#f5c518','#7b2cbf'],
@@ -478,8 +478,8 @@ const HCPZ=(function(){let sd=7;const rn=()=>{sd=(sd*9301+49297)%233280;return s
 function raceHTML(L,av,col,me){const A=p=>p.av&&AVM[p.av]?p.av:av[p.team],E=s=>String(s).replace(/[<>"&]/g,'');
   return `<div class="hr" role="img" aria-label="Carrera: ${L.map((p,i)=>`${i+1}. ${E(p.name)}`).join(', ')}">`+
   L.map((p,i)=>{let a=null;try{a=p.au!=null&&p.au!==-1&&p.hz!=='creador'&&p.hz!=='papu'&&p.hz!=='capri'&&auraCol(p.au)}catch(e){}
-    /* el caballo «Atemporal» deja dos ecos de sí mismo desfasados en el tiempo (en vez de la estela del aura) */
-    const ec=p.hz==='creador'?['e2','e1'].map(k=>`<span class="hr-echo ${k}">${horseSVG(i,'atmeco',0)}</span>`).join(''):'';
+    /* el caballo «Atemporal» no lleva la estela del aura: su efecto es el «Galope congelado» (raceRun) */
+    const ec='';
     /* el «Corcel cromado» (set «Papupistan») deja atrás 8 ecos (uno cada 90 ms, cada uno congelado en su paso del galope y de otro
        color, del amarillo al aguamarina) que se quedan donde pasó y se apagan (el poder de cámara lenta) */
     const ep=p.hz==='papu'?[1,2,3,4,5,6,7,8].map(k=>`<span class="hr-echo hr-pe p${k}">${horseSVG(i,'papueco',0)}</span>`).join(''):'';
@@ -509,19 +509,45 @@ function raceRun(box,L,anim,onFirst,el){const lanes=[...box.querySelectorAll('.h
   /* cámara lenta si los dos primeros llegaron casi juntos */
   const SL=1500,RT=.2,ts=d[0]*.78,slow=L.length>1&&L[1].rt-L[0].rt<45&&el<ts-80&&!document.documentElement.classList.contains('lite');
   const ex=f=>!slow||f<=ts?0:f<=ts+SL*RT?(f-ts)/RT-(f-ts):SL-SL*RT;
+  /* «Galope congelado» (set «Atemporal» del creador): a media carrera el tiempo se detiene en su carril (la esfera de oro, ATM en
+     logros.js) y TODA la carrera se queda quieta; al regresar el tiempo ÉL YA VA más adelante y su eco de oro se queda donde
+     estaba. Llega a la meta en su mismo tiempo (después corre un poquito más despacio), así no cambia quién gana; lo que
+     espera a la carrera se recorre lo que duró la pausa (FZ.H). */
+  const ci=L.findIndex(p=>p.hz==='creador'),FZ={tf:0,H:0};
+  if(ci>=0&&typeof ATM!=='undefined'&&!document.documentElement.classList.contains('lite')&&!document.documentElement.classList.contains('tvlow')){const tf=Math.round(Math.min(...d)*.32);if(el<tf-60&&d[ci]-tf>450){FZ.tf=tf;FZ.H=480}}
+  const xz=f=>FZ.H&&f>FZ.tf?FZ.H:0;
   hr.classList.add('run');
   lanes.forEach((l,i)=>{const o={duration:d[i],easing:'cubic-bezier(.35,0,.65,1)',fill:'forwards'},a=l.querySelector('.hr-run').animate([{left:'0%'},{left:'100%'}],o),b=l.querySelector('.hr-tr').animate([{width:'0%'},{width:'100%'}],o);
-    [a,b].forEach(x=>x.currentTime=Math.min(el,d[i]));
+    [a,b].forEach(x=>x.currentTime=Math.min(el,d[i]));l.__an=[a,b];
     if(d[i]<=el){l.classList.add('fin','still');return}
     a.finished.then(()=>{l.classList.add('fin');if(i===0){hr.classList.add('flash');if(onFirst)onFirst();if(L[1]&&L[1].rt-L[0].rt<25){hr.classList.add('photo');try{racePhoto(hr,L)}catch(e){}}}}).catch(()=>{})});
-  if(slow)setTimeout(()=>{if(!hr.isConnected)return;hr.classList.add('slow');const all=()=>{try{return hr.getAnimations({subtree:true})}catch(e){return[]}};all().forEach(x=>{try{x.playbackRate=RT}catch(e){}});
-    setTimeout(()=>{hr.classList.remove('slow');all().forEach(x=>{try{x.playbackRate=1}catch(e){}})},SL)},ts-el);
+  if(slow)setTimeout(()=>{if(!hr.isConnected)return;hr.classList.add('slow');const all=()=>{try{return hr.getAnimations({subtree:true})}catch(e){return[]}};all().forEach(x=>{try{x.playbackRate=RT*(x.__br||1)}catch(e){}});
+    setTimeout(()=>{hr.classList.remove('slow');all().forEach(x=>{try{x.playbackRate=x.__br||1}catch(e){}})},SL)},ts-el+xz(ts));
+  if(FZ.H)setTimeout(()=>{if(hr.isConnected)try{raceFreeze(hr,lanes,ci,d,FZ)}catch(e){}},FZ.tf-el);
   /* ¡arre!: tocar tu carril mientras corren */
   hr.addEventListener('pointerdown',e=>{const l=e.target.closest('.hr-lane');if(!l||!hr.classList.contains('run')||l.classList.contains('fin'))return;const now=performance.now();if(now-(l._ch||0)<260)return;l._ch=now;
     const r=l.querySelector('.hr-run'),b=document.createElement('i');b.className='hr-cheer';b.textContent=['¡Arre!','🔥','💨','¡Vamos!'][Math.floor(Math.random()*4)];r.appendChild(b);
     b.animate([{opacity:0,transform:'translate(-50%,0) scale(.5)'},{opacity:1,transform:'translate(-50%,-14px) scale(1.1)',offset:.3},{opacity:0,transform:'translate(-50%,-30px) scale(1)'}],{duration:700}).onfinish=()=>b.remove();
     const h=r.querySelector('.hr-h');if(h)h.animate([{translate:'0 0'},{translate:'0 -7px'},{translate:'0 0'}],{duration:240,easing:'ease-out'});try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}});
-  setTimeout(()=>hr.classList.remove('run'),total-el+ex(total));return{first:Math.max(0,d[0]-el+ex(d[0])),total:total-el+ex(total)}}
+  setTimeout(()=>hr.classList.remove('run'),total-el+ex(total)+xz(total));return{first:Math.max(0,d[0]-el+ex(d[0])+xz(d[0])),total:total-el+ex(total)+xz(total)}}
+/* el «Galope congelado»: la esfera delgada en su carril; cuando se cierra, la carrera entera se pausa (FZ.H ms en total) y al
+   regresar el tiempo su caballo brinca hacia adelante: su eco de oro se queda donde estaba, con una estela de oro hasta él */
+function raceFreeze(hr,lanes,ci,d,FZ){const ln=lanes[ci],run=ln&&ln.querySelector('.hr-run'),trk=ln&&(ln.querySelector('.hr-trk')||ln);if(!run||!ln.__an||ln.classList.contains('fin'))return;
+  const D0=180,BK=180,HOLD=FZ.H-BK,r0=run.getBoundingClientRect(),lr=trk.getBoundingClientRect(),h=run.querySelector('.hr-h')||run,hr0=h.getBoundingClientRect(),x0=hr0.left+hr0.width*.55,y0=hr0.top+hr0.height/2;
+  const S=ATM.stop(x0,y0,{box:{left:lr.left-4,top:lr.top-3,width:lr.width+8,height:lr.height+6},rad:10,ms:D0,thin:1,pause:false,z:9500});
+  const all=()=>lanes.reduce((A,l)=>A.concat(l.__an||[]),[]);let gh=null;
+  setTimeout(()=>{if(!hr.isConnected){S.kill();return}all().forEach(a=>{try{if(a.playState==='running')a.pause()}catch(e){}});hr.classList.add('frz');
+    try{gh=h.cloneNode(true);gh.removeAttribute('id');gh.style.cssText=`position:absolute;left:${hr0.left}px;top:${hr0.top}px;width:${hr0.width}px;height:${hr0.height}px;margin:0;opacity:0;pointer-events:none;color:#ffd36a;filter:sepia(1) saturate(3) brightness(1.35) drop-shadow(0 0 8px #ffd36a)`;S.F.appendChild(gh)}catch(e){gh=null}},D0);
+  setTimeout(()=>S.back(BK,()=>{hr.classList.remove('frz');if(!hr.isConnected){S.kill();return}
+    const [a]=ln.__an,c=+a.currentTime||0,rem=Math.max(1,d[ci]-c),J=Math.min(rem-60,d[ci]*.22);
+    all().forEach(x=>{try{if(x.playState==='paused')x.play()}catch(e){}});
+    if(J>40)ln.__an.forEach(x=>{try{x.currentTime=c+J;x.__br=(rem-J)/rem;x.playbackRate=x.__br}catch(e){}});
+    requestAnimationFrame(()=>{const h2=h.getBoundingClientRect(),x2=h2.left+h2.width*.55;
+      if(gh){gh.style.opacity='.9';ATM.A(gh,[{opacity:.9},{opacity:0}],{duration:560,fill:'forwards'})}
+      const st=ATM.P(S.F,`left:${x0}px;top:${y0-2}px;width:${Math.max(0,x2-x0)}px;height:4px;border-radius:2px;background:linear-gradient(90deg,rgba(255,211,106,0),#fff3c4 70%,#ffd36a);box-shadow:0 0 10px #ffd36a`);
+      ATM.A(st,[{opacity:1},{opacity:0}],{duration:460,fill:'forwards'});ATM.ring(S.F,x2,y0,'#ffd36a',h2.height*2.2,460,0,2);
+      ATM.A(h,[{filter:'brightness(2) drop-shadow(0 0 10px #ffd36a)'},{filter:'brightness(1) drop-shadow(0 0 0 rgba(255,211,106,0))'}],{duration:520,easing:'ease-out'})});
+    setTimeout(()=>S.kill(),900)}),D0+HOLD)}
 
 /* ===================== COMODINES: fichas redondas con icono (iguales en todas las pantallas) ===================== */
 const CMDI={

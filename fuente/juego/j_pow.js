@@ -34,6 +34,11 @@ window.__onBigSteal=b=>{try{const S=pwSt();if(!b||!S||S.mid)return;const p=b.uid
 /* rompe ruletas: quien la rompió, cuando ya se detuvo (wStopped lo llama la ruleta al parar; j_wheel.js) */
 {const w0=wStopped;wStopped=function(m){try{const u=R&&R.brkBy,S=pwSt();if(u&&S&&!S.mid){const p=NH.P.get(u),x=pwOf(p,'br');if(x){S.mid=1;later(500,()=>pwGo({p,x},'br',{t:p.team,m}))}}}catch(e){}
   return w0.apply(this,arguments)}}
+/* rompe ruletas de un set que sale JUSTO al romperse (FXP[fx].brNow, p. ej. «Mundo detenido»): en lugar de la rotura de siempre */
+{const b0=wBreakFx;wBreakFx=function(stage,wheel,o){try{const u=typeof R!=='undefined'&&R&&R.brkBy,S=pwSt();if(u&&S&&!S.mid){const p=NH.P.get(u),x=pwOf(p,'br');
+    if(x&&typeof FXP[x.fx].brNow==='function'){S.mid=1;const S2=S;S2.L.push(['br',p.uid,x.id]);saveG();
+      Promise.resolve(FXP[x.fx].brNow({p,t:p.team,lite:fxLite(),id:x.id,stage,wheel,fx:o})).catch(()=>{});return}}}catch(e){}
+  return b0.apply(this,arguments)}}
 /* por una nariz: ganó el botón en una foto final; sale cuando su caballo ya llegó y se ve la foto (j_core.js, netCard) */
 {const n0=netCard;netCard=function(res,again){const was=BZ.card,r=n0.apply(this,arguments);try{if(!again&&!was&&res&&res.kind!=='foul'&&res.list&&res.list[0]&&lgPhoto(res.list,res.list[0].uid)){
     const S=pwSt(),p=NH.P.get(res.list[0].uid),x=pwOf(p,'pn');if(S&&!S.mid&&x){S.mid=1;const st=G.st;later(Math.max(400,(BZ.cardEnd||0)-performance.now()-1800),()=>{if(G.st===st)pwGo({p,x},'pn',{t:p.team,ms:res.list[1].rt-res.list[0].rt})})}}}catch(e){}
@@ -58,4 +63,4 @@ let PWW=null;
 /* al cortar el final (saltar) o empezar otra ronda, se quitan los efectos que sigan */
 {const c0=shClose;shClose=function(){try{fxStop()}catch(e){}return c0.apply(this,arguments)}}
 {const s6=startRound;startRound=function(){try{fxStop()}catch(e){}return s6.apply(this,arguments)}}
-window.__j.pow={ws:m=>wStopped(m),nc:r=>netCard(r),of:pwOf,team:pwTeam,clean:pwCleanWin,pick:pwEndPick,go:pwGo,st:pwSt,pwr:PWRM,sets:TPSETS,get fx(){return FXP},set fx(v){FXP=v}};
+window.__j.pow={ws:m=>wStopped(m),bk:function(){return wBreakFx.apply(this,arguments)},nc:r=>netCard(r),of:pwOf,team:pwTeam,clean:pwCleanWin,pick:pwEndPick,go:pwGo,st:pwSt,pwr:PWRM,sets:TPSETS,get fx(){return FXP},set fx(v){FXP=v}};

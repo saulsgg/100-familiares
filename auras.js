@@ -202,50 +202,18 @@ AU.mente={n:'Mente de cien',lg:'En la Ronda Relámpago, que todas tus respuestas
   return{b,f:head+bu}}};
 
 
-/* ===================== «ATEMPORAL» (el set del creador del juego, v80) =====================
-   Reloj de bolsillo antiguo alrededor del animalito: esfera de esmalte oscuro con números romanos (IIII como los
-   relojes de antes), bisel de oro moleteado y corona arriba. Sus dos manecillas de oro giran en sentido horario, se
-   detienen de golpe (el oro se pone gris y sale una onda), giran al revés, se vuelven a detener y siguen; al seguir,
-   el oro regresa con una onda rápida. Enfrente solo el reflejo del cristal. Va en la clase de siempre (.aus-creador). */
-AU.creador={n:'Atemporal',k:'creador',t:'Reloj de bolsillo',sub:'Aura del set «Atemporal»',em:'',snap:2.6,
- g(p,D){const T=10,GD='#e9c46a',GL='#fff0b8',GK='#7a5418',GR='#bdbdbd';
-  /* un ciclo de 10 s: horario → se detiene → al revés → se detiene → horario otra vez */
-  const K='0;.26;.42;.66;.8;1',KS='.5 0 1 1;0 0 1 1;.5 0 1 1;0 0 1 1;.45 0 .4 1';
-  const rot=v=>`<animateTransform attributeName="transform" type="rotate" values="${v.map(a=>a+' 100 100').join(';')}" keyTimes="${K}" calcMode="spline" keySplines="${KS}" dur="${T}s" ${RG}/>`;
-  /* mientras está detenido el oro se vuelve gris (como foto vieja) */
-  const FK='0;.26;.29;.42;.45;.66;.69;.8;.83;1',fz=(a,b)=>`values="${[a,a,b,b,a,a,b,b,a,a].join(';')}" keyTimes="${FK}" dur="${T}s" ${RG}`;
-  const col=(a,b,at='fill')=>`<animate attributeName="${at}" ${fz(a,b)}/>`;
-  D.push(`<linearGradient id="${p}G" gradientUnits="userSpaceOnUse" x1="10" y1="-50" x2="190" y2="250"><stop offset="0" stop-color="#fff2b8"/><stop offset=".3" stop-color="#e2b04e"/><stop offset=".55" stop-color="#9a6a1e"/><stop offset=".8" stop-color="#e8c060"/><stop offset="1" stop-color="#7a5418"/></linearGradient>`,
-    `<linearGradient id="${p}S" gradientUnits="userSpaceOnUse" x1="10" y1="-50" x2="190" y2="250"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".3" stop-color="#bdbdbd"/><stop offset=".55" stop-color="#6e6e6e"/><stop offset=".8" stop-color="#c4c4c4"/><stop offset="1" stop-color="#5a5a5a"/></linearGradient>`,
-    `<radialGradient id="${p}E" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="140"><stop offset=".7" stop-color="#241a30"/><stop offset="1" stop-color="#120c1a"/></radialGradient>`);
-  const ring=(r0,r1)=>`M${100-r1} 100a${r1} ${r1} 0 1 0 ${2*r1} 0a${r1} ${r1} 0 1 0 ${-2*r1} 0ZM${100-r0} 100a${r0} ${r0} 0 1 1 ${2*r0} 0a${r0} ${r0} 0 1 1 ${-2*r0} 0Z`;
-  /* esfera de esmalte oscuro */
-  let b=`<path d="${ring(99,140)}" fill="url(#${p}E)" fill-rule="evenodd"/>`;
-  /* vía de minutos (dos rayitas y 60 marcas) */
-  let tk='';for(let i=0;i<60;i++){const[x0,y0]=pol(131,i*6),[x1,y1]=pol(i%5?134.5:136,i*6);tk+=`M${x0} ${y0}L${x1} ${y1}`}
-  b+=`<g stroke="${GD}" fill="none">${col(GD,GR,'stroke')}<circle cx="100" cy="100" r="131" stroke-width=".8"/><circle cx="100" cy="100" r="136" stroke-width=".8"/><path d="${tk}" stroke-width="1"/><circle cx="100" cy="100" r="103" stroke-width="1" opacity=".6"/></g>`;
-  /* números romanos con barra arriba y abajo, mirando hacia afuera */
-  const RN=['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'],gw=c=>c==='I'?3.4:7.6,H=14,R0=111;
-  let nm='';RN.forEach((s,k)=>{const L=s.split(''),W=L.reduce((a,c)=>a+gw(c),0)+(L.length-1)*1.6;let x=-W/2,d='';
-    L.forEach(c=>{const w=gw(c);if(c==='I')d+=`M${f(x+w/2)} 0V${H}`;if(c==='V')d+=`M${f(x)} 0L${f(x+w/2)} ${H}L${f(x+w)} 0`;if(c==='X')d+=`M${f(x)} 0L${f(x+w)} ${H}M${f(x+w)} 0L${f(x)} ${H}`;x+=w+1.6});
-    d+=`M${f(-W/2-1.2)} 0H${f(W/2+1.2)}M${f(-W/2-1.2)} ${H}H${f(W/2+1.2)}`;
-    nm+=`<path transform="rotate(${k*30} 100 100) translate(100 ${100-R0-H})" d="${d}"/>`});
-  b+=`<g stroke="${GD}" stroke-width="1.5" fill="none" stroke-linecap="square">${col(GD,GR,'stroke')}${nm}</g>`;
-  /* bisel de oro con canto moleteado y la corona arriba */
-  let kn='';for(let i=0;i<120;i++){const[x0,y0]=pol(150,i*3),[x1,y1]=pol(153.5,i*3);kn+=`M${x0} ${y0}L${x1} ${y1}`}
-  b+=`<path d="${ring(140,150)}" fill="url(#${p}G)" fill-rule="evenodd"/><path d="${ring(140,150)}" fill="url(#${p}S)" fill-rule="evenodd" opacity="0"><animate attributeName="opacity" ${fz('0','1')}/></path>`;
-  b+=`<g stroke="${GK}" fill="none">${col(GK,'#4a4a4a','stroke')}<path d="${kn}" stroke-width="1.4"/><circle cx="100" cy="100" r="140" stroke-width="1.2"/><circle cx="100" cy="100" r="150" stroke-width="1"/><circle cx="100" cy="100" r="144.5" stroke="${GL}" stroke-width=".6" opacity=".5"/></g>`;
-  b+=`<g fill="${GD}" stroke="${GK}" stroke-width="1">${col(GD,GR)}<rect x="93" y="-59" width="14" height="9" rx="2"/><rect x="96" y="-50.5" width="8" height="4"/></g>`;
-  /* manecillas de oro: la de los minutos larga y fina; la de las horas con su argolla */
-  const hand=(d,base,v,ev)=>`<g${ev?' fill-rule="evenodd"':''} fill="${GD}" stroke="${GK}" stroke-width=".9">${col(GD,GR)}${col(GK,'#4a4a4a','stroke')}<path d="${d}"/>${rot(v.map(a=>a+base))}</g>`;
-  b+=hand('M97.4 96L98.4 -2.5A7.4 7.4 0 1 1 101.6 -2.5L102.6 96ZM100 -15.8A4.6 4.6 0 1 0 100 -6.6A4.6 4.6 0 1 0 100 -15.8Z',300,[0,40,40,-30,-30,0],1);
-  b+=hand('M98.2 96L99.2 -28L100 -38L100.8 -28L101.8 96Z',60,[0,330,330,-90,-90,360]);
-  /* el aro del animalito y las ondas: al detenerse sale una onda gris; al seguir, una dorada rápida */
-  b+=`<circle cx="100" cy="100" r="100.5" fill="none" stroke="${GD}" stroke-width="2.2">${col(GD,'#d0d0d0','stroke')}</circle>`;
-  const wave=(t,d,c,w0)=>{const k=`0;${f(t-.001)};${t};${f(t+d)};1`;return `<circle cx="100" cy="100" r="102" fill="none" stroke="${c}" opacity="0"><animate attributeName="r" values="102;102;102;158;158" keyTimes="${k}" dur="${T}s" ${RG}/><animate attributeName="opacity" values="0;0;.85;0;0" keyTimes="${k}" dur="${T}s" ${RG}/><animate attributeName="stroke-width" values="${w0};${w0};${w0};.5;.5" keyTimes="${k}" dur="${T}s" ${RG}/></circle>`};
-  b+=wave(.26,.12,'#f0f0f0',5)+wave(.66,.12,'#f0f0f0',5)+wave(.42,.05,GL,3.5)+wave(.8,.05,GL,3.5);
-  /* enfrente: solo el reflejo del cristal */
-  return{b,f:`<path d="${arc(147,296,336)}" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".55"/><path d="${arc(99,292,338)}" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".35"/>`}}};
+/* ===================== «ATEMPORAL» · «Instante detenido» (el set del creador; «Mundo detenido», aprobado al 100 %, dic 2026) =====================
+   El aro de oro y dos anillos de arcos finos que giran en sentidos contrarios; cada 5 s los colores se invierten un instante,
+   TODO se queda gris y quieto (también el animalito) menos de un segundo, se vuelve a invertir y sigue con un brillo de oro.
+   Ojo: aquí no va con animaciones SMIL dentro de la imagen (no se pueden sincronizar con el gris del animalito): la imagen es
+   quieta y lo que se mueve va con animaciones de CSS en la misma clase (.aus-creador: ::before gira a la derecha, ::after a la
+   izquierda y el animalito se pone gris), así las tres van siempre juntas. Las reglas están en ATMCSS (abajo). */
+AU.creador={n:'Atemporal',k:'creador',t:'Instante detenido',sub:'Aura del set «Atemporal»',em:'',snap:3.4,
+ g(p,D){const G='#ffd36a',GW='#fff3c4',ap=(r,a0,a1)=>{const P=a=>`${f(100+Math.cos(a*Math.PI/180)*r)} ${f(100+Math.sin(a*Math.PI/180)*r)}`;return`M${P(a0)} A${r} ${r} 0 0 1 ${P(a1)}`};
+  let o='',i='';
+  for(let k=0;k<3;k++){const a=k*120;o+=`<path d="${ap(118,a,a+78)}" fill="none" stroke="${G}" stroke-width="3.2" stroke-linecap="round"/><path d="${ap(118,a+8,a+70)}" fill="none" stroke="${GW}" stroke-width="1" stroke-linecap="round"/>`}
+  for(let k=0;k<2;k++){const a=k*180+40;i+=`<path d="${ap(126,a,a+110)}" fill="none" stroke="${G}" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>`}
+  return{b:`<circle cx="100" cy="100" r="112" fill="none" stroke="${G}" stroke-opacity=".18" stroke-width="14"/><circle cx="100" cy="100" r="108" fill="none" stroke="${G}" stroke-width="2.4"/>${o}`,f:i}}};
 
 /* ===================== «LAVA» (aura del set de temporada «Kaiju volcán», 1.er lugar; dic 2026) =====================
    Antes era un anillo con franjas que giraba (parecía de tigre). Ahora: un anillo de magma (lava que brilla y corre por
@@ -380,7 +348,8 @@ Object.keys(AU).forEach(id=>{const a=AU[id],D=[],g=a.g('u'+id,D),dd=D.join(''),b
 /* las capas: atrás y enfrente del animalito (el emoji va en la capa de enfrente) */
 css='.auv{--auE:none}'+css+'.aura.auv{position:relative;isolation:isolate;box-shadow:none;animation:none}'+
   '.auv::before,.auv::after{content:""!important;display:block!important;position:absolute!important;left:-30%!important;top:-30%!important;right:auto!important;bottom:auto!important;width:160%!important;height:160%!important;'+
-  'border-radius:0!important;background:none!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;pointer-events:none!important;animation:none!important;filter:none!important;font-size:0!important;transform:none!important}'+
+  'border-radius:0!important;background:none!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;pointer-events:none!important;font-size:0!important}'+
+  '.auv:not(.aus-creador)::before,.auv:not(.aus-creador)::after{animation:none!important;filter:none!important;transform:none!important}'+
   '.auv::before{z-index:-1!important;background-image:var(--auB)!important}.auv::after{z-index:1!important;background-image:var(--auE),var(--auF)!important}'+
   '.lite .auv::before{background-image:var(--auBs)!important}.lite .auv::after{background-image:var(--auE),var(--auFs)!important}'+
   /* en chiquito no va el emoji (no se alcanza a ver) y en los puntitos del vestidor solo la capa de atrás */

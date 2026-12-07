@@ -165,6 +165,14 @@ async def main():
           R.brkBy=A.uid;__j.pow.ws(4);await w(800);o.push(__pwc.length-n0);              // ya salió uno durante el juego
           return o})()""")
         ok(r==[0,'br:Ana',1],'rompe ruletas: sale el de quien la rompió y solo si trae ese poder; después ya no sale otro: %s'%r)
+        # (dic 2026) un rompe ruletas que sale JUSTO al romperse (brNow, «Mundo detenido»): en lugar de la rotura de siempre
+        r=await g.evaluate("""(async()=>{const W=__j.pow.pwr,S=__j.pow.st(),R=__j.R,A=[...__j.NH.P.values()].find(p=>p.name==='Ana'),F=__j.pow.fx,w=ms=>new Promise(r=>setTimeout(r,ms)),o=[];
+          F.tbn={br:()=>null,brNow:x=>{__pwc.push(['brNow',x.p.name,!!x.wheel]);return null}};W.t_bn={id:'t_bn',m:'br',fx:'tbn',r:3};A.eq=Object.assign({},A.eq,{pw:{br:'t_bn'}});
+          const st=document.querySelector('#wst'),wh=document.querySelector('#wsw'),n0=__pwc.length;S.mid=0;R.brkBy=A.uid;__j.pow.bk(st,wh,{});await w(150);
+          o.push(__pwc.slice(n0).map(x=>x.slice(0,3).join(':')).join(),!!st.querySelector('.wbrk'));
+          R.brkBy=A.uid;__j.pow.ws(4);await w(700);o.push(__pwc.length-n0);   // y al detenerse ya no sale otra vez
+          S.mid=1;__j.pow.bk(st,wh,{});await w(150);o.push(!!st.querySelector('.wbrk'));return o})()""")
+        ok(r==['brNow:Ana:true',False,1,True],'rompe ruletas «justo al romperse»: sale en lugar de la rotura de siempre y no se repite al detenerse; si ya salió otro poder, rotura normal: %s'%r)
         r=await g.evaluate("""(async()=>{const S=__j.pow.st(),P=[...__j.NH.P.values()],A=P.find(p=>p.name==='Ana'),B=P.find(p=>p.name==='Beto'),n0=__pwc.length,w=ms=>new Promise(r=>setTimeout(r,ms)),o=[];
           const res=d=>({kind:'ok',win:B.team,list:[{uid:B.uid,name:'Beto',team:B.team,rt:200},{uid:A.uid,name:'Ana',team:A.team,rt:200+d}]});
           S.mid=0;__j.BZ.card=false;__j.pow.nc(res(80));__j.BZ.st='off';await w(4500);o.push(__pwc.length-n0);   // por 80 ms: no es foto final

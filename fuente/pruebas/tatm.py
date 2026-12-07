@@ -58,9 +58,10 @@ async def main():
         ok(f1 and f2 and f1[1]=='paused' and f1[0]==f2[0],'la entrada de Hugo se queda en pausa a media acción (no se corta): %s'%f1)
         ok(b0 and f1[0]>b0[0] and f1[0]<3600,'…en el mismo punto donde iba (iba en %s ms y se congeló en %s ms)'%(b0 and b0[0],f1[0]))
         ok(await g.evaluate('!!document.querySelector(".ent-full")'),'su pantalla completa sigue ahí (no se quitó)')
-        gr=await g.evaluate('[...document.querySelectorAll(".ent-a")].map(d=>getComputedStyle(d).mixBlendMode).filter(m=>m==="saturation").length')
-        ok(gr==1,'todo se pone gris')
-        ok(await g.evaluate('[...document.querySelectorAll(".ent-a")].some(d=>/Max/.test(d.textContent))'),'y aparece la tarjeta de Max encima, en color')
+        # (dic 2026, «Mundo detenido») el gris es la esfera de oro (backdrop-filter) o, en ligero, la capa «saturación»
+        gr=await g.evaluate('[...document.querySelectorAll(".ent-a")].some(d=>getComputedStyle(d).mixBlendMode==="saturation"||[...d.querySelectorAll("i")].some(i=>/grayscale/.test(getComputedStyle(i).backdropFilter||getComputedStyle(i).webkitBackdropFilter||"")))')
+        ok(gr,'todo se pone gris')
+        ok(await g.evaluate('[...document.querySelectorAll("#lteams li.ent-hide")].some(l=>l.textContent.includes("Max"))') and not await g.evaluate('[...document.querySelectorAll(".ent-a")].some(d=>/Max/.test(d.textContent))'),'y mientras está detenido NO se ve a Max (su lugar sigue vacío)')
         await g.screenshot(path='atm_congela.png')
         await until(g,'!document.body.classList.contains("ent-frz")&&ENT.rate()===1',4000)
         f3=await g.evaluate(BIG); await g.wait_for_timeout(250); f4=await g.evaluate(BIG); m3=await g.evaluate('[__tw.playState,Math.round(__tw.currentTime),document.getElementById("tcss").getAnimations().map(a=>a.playState+":"+Math.round(a.currentTime)).join()]')
@@ -74,7 +75,7 @@ async def main():
         fz=[x['t'] for x in r if x['frz']]; full=[x['t'] for x in r if x['full']]; room=[x['t'] for x in r if x['room']]
         dfz=(max(fz)-min(fz)) if fz else 0; dfull=(max(full)-min(full)) if full else 0
         print('   congelado %d ms · pantalla completa de Hugo %d ms · la de Ana empezó %s ms después'%(dfz,dfull,room and full and room[0]-max(full)))
-        ok(1000<=dfz<=2200,'la entrada de Max dura ~2 s (%d ms congelado)'%dfz)
+        ok(500<=dfz<=1500,'el tiempo se queda detenido ~0.8 s (%d ms congelado)'%dfz)
         ok(dfull>=3600+dfz*.5,'la de Hugo duró lo suyo más lo que estuvo congelada (%d ms)'%dfull)
         ok(room and full and room[0]>max(full)+350,'la que esperaba en la fila (Ana) salió después, con su medio segundo')
         ok(all(x['q']>=1 for x in r if x['frz']),'mientras, la fila se esperó')
@@ -86,9 +87,9 @@ async def main():
         # ---- modo ligero: solo el gris y aparecer
         await g.evaluate('document.documentElement.classList.add("lite")')
         t=await g.evaluate('''(async()=>{const li=document.querySelector("#lteams li[data-uid]")||document.body;const t0=performance.now();const pr=ENT.fx("ce_creador",li,{p:{n:"Max"}});
-          await new Promise(r=>setTimeout(r,60));const g=[...document.querySelectorAll(".ent-a")].find(d=>getComputedStyle(d).mixBlendMode==="saturation");const op=g?+getComputedStyle(g).opacity:0;
+          await new Promise(r=>setTimeout(r,230));const g=[...document.querySelectorAll(".ent-a")].find(d=>getComputedStyle(d).mixBlendMode==="saturation");const op=g?+getComputedStyle(g).opacity:0;
           const hand=!!document.querySelector(".ent-a i");await pr;return [performance.now()-t0,op,hand]})()''')
-        ok(t[1]==1 and not t[2] and t[0]<1800,'modo ligero: el gris de una vez, sin manecilla, y aparece (%d ms)'%t[0])
+        print("   ligero",t);ok(t[1]==1 and not t[2] and t[0]<1800,'modo ligero: solo un gris que entra y sale, sin esfera, y aparece (%d ms)'%t[0])
         await g.evaluate('document.documentElement.classList.remove("lite")')
         # ---- en la tienda/vestidor del celular: muestra chiquita, sin congelar nada
         A=P['Max']; await A.evaluate('document.querySelector("#unl")&&(document.querySelector("#unl").hidden=true)')

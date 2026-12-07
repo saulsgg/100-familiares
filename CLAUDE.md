@@ -515,6 +515,23 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     regresar), entrada, robo grande y poderes nuevos en vez del MVP: Remontada, Tablero perfecto y Rompe ruletas (solo A). Ojo
     técnico: `backdrop-filter` no respeta el `clip-path` del mismo elemento (se abre con `scaleY`) y se rompe si un padre lleva
     máscara, filtro, opacidad o `clip-path`; para teñir de rojo algo claro, primero oscurecer (`brightness`) y luego `sepia`.
+  - ✅ **Atemporal A «Mundo detenido», YA EN EL JUEGO** (dic 2026, aprobado al 100 %; en la rama, sin publicar): motor `ATM` en
+    `logros.js` (`ATM.stop(x,y,o)`: esfera de oro cuyo cascarón invierte los colores y detrás todo gris y QUIETO —pausa las
+    animaciones con `getAnimations`, `body.ent-frz` y los SVG—; `.back(ms,fin)` contrae el gris y regresa el tiempo; `ATM.pop` =
+    «ya está» con destello, brillo y aro; en ligero/tele vieja/sin `backdrop-filter`: una capa gris «saturación»). Regla: mientras
+    el tiempo está detenido NO se ve nada; al regresar, lo nuevo YA ESTÁ. Piezas con los ids de siempre: letras `wrAtmIn`, aura
+    `AU.creador` «Instante detenido» (imágenes quietas + keyframes CSS `atmAuB/F/S` en `cmd.css`, porque el SMIL de adentro no se
+    puede sincronizar; la regla general de auras excluye `.aus-creador`), título `.tit-atm`, burbuja `bu_creador` (la esfera dentro
+    del globo con `.tic`), fondo `fo_creador` «Ciudad detenida» (`fg-atmciu`; la parvada se queda quieta en el aire), caballo
+    «Galope congelado» (`raceFreeze` en `avatars.js`: a media carrera se detiene su carril y al regresar ya va adelante; brinca y se
+    alenta para llegar en su tiempo real), entrada `ENT.atm` (`atm()` en `tienda.js`: frena el reloj `CK` y todo con `waOn`;
+    `CARD.creador` = versión chica) y 3 poderes solo del creador (`cre:1` en `PWR`: `atm_pf` «Todo en un instante», `atm_rm`
+    «Nadie lo vio venir», `atm_br` «Nadie la vio romperse»; `FXP.atm` en `j_fxp.js`). El rompe ruletas sale JUSTO al romperse:
+    `brNow` (j_pow.js envuelve `wBreakFx`; foto de la ruleta con sus canvas, 8 gajos con `clip-path`; la de verdad sigue girando
+    escondida). `own()` en `app.js` los da al creador, se le ponen solos una vez (`cre-pw1`), a nadie más le salen y si los traía
+    se le quitan. Vitrina `VIT.SETS.atm` (`?vit=atm`; `st.hide` = su fila no se ve hasta que la entrada la revela) → video
+    `fuente/rediseno/vitrina/atm.mp4`. Pruebas: `tatm`, `tatm2` (nueva), `taura`, `tpow`. **B «Tiempo borrado»** sigue en
+    propuesta (5.ª ronda pendiente); cuando se apruebe, el creador tendrá los dos.
   - 📨 **Kaiju volcán (Lava), 2.ª ronda** (dic 2026; el dueño pidió rehacerlo todo con el nivel de Papupistan/Caprini, menos el robo
     que derrite, y que las letras salgan de un «rayo atómico de lava»): `prop_lava2.js` → `lava2.mp4`. A «Aliento atómico» (cristales de
     ámbar que se encienden uno por uno y el rayo de lava) / B «Corazón del volcán» (costra que se rompe, pisadas que agrietan, erupción,

@@ -676,5 +676,83 @@ FXP.capri=(()=>{
       if(t-bt>75){bt=t;B=[];if(Math.random()<.8){const s=Math.random(),P=edge(r,s,s+kR(.05,.12),7);B.push([P,1.7]);branch(P,1,30).forEach(b=>B.push([b,1]))}}
       B.forEach(P=>bolt(x,P[0],P[1],.95));for(let n=Math.floor(dt*20+Math.random()*.5);n>0;n--){const p=per(r,Math.random());E.p({x:p[0],y:p[1],vx:kR(-60,60),vy:kR(-90,10),g:200,life:kR(300,600),s:kR(1.4,2.4),a:1,spr:'rspark'})}return true})})})}
   return{ce:'ce_capri',entMs:2900,ent,st,h:{zig,branch,line,bolt,per,edge,ring,wave,noise,slices}}})();
+/* ===================== «MUNDO DETENIDO» (set «Atemporal», solo del creador; aprobado al 100 % en dic 2026) =====================
+   Motor ATM (logros.js). Regla del dueño: mientras el tiempo está detenido NO se ve pasar nada; cuando el tiempo regresa, lo
+   nuevo YA ESTÁ. Poderes: pf tablero perfecto, rm remontada y br rompe ruletas (este sale justo al romperse: brNow, lo llama
+   j_pow.js en lugar de la rotura de siempre). o.bd/o.sc/o.all/o.last/o.rv/o.old/o.onBack: para la vitrina (j_vit.js). */
+FXP.atm=(()=>{const GL=ATM.G,GW=ATM.GW,f2=n=>(+n).toFixed(2),GOLDF='grayscale(1) sepia(1) saturate(3.4) hue-rotate(-8deg) brightness(1.22) contrast(1.05)';
+  const ctr=el=>{const r=fxRect(el);return[r.left+r.width/2,r.top+r.height/2,r]};
+  /* detiene el tiempo desde (x,y) dentro de la capa F; si se corta (saltar el final, otra ronda) todo regresa a la normalidad */
+  const halt=(F,x,y,o)=>{const S=ATM.stop(x,y,Object.assign({F},o||{})),un=fxUndo(()=>S.kill());return{S,un}};
+  const fin=(F,res,un,ms)=>setTimeout(()=>{try{un()}catch(e){}fxDone(F);res()},ms);
+  const rad=el=>{try{return getComputedStyle(el).borderRadius||'12px'}catch(e){return'12px'}};
+  /* ---- TABLERO PERFECTO «Todo en un instante»: el tiempo se detiene; al regresar, TODO el tablero ya es de oro (se apaga ficha
+     por ficha con un brillo) y un marco de oro lo rodea. ~2.9 s ---- */
+  function pf(o){return new Promise(res=>{const lite=!!o.lite,bd=o.bd||$('#board');if(!bd){res();return}
+    const all=(o.all||(typeof R!=='undefined'&&R?R.rev.slice(0,R.n).map((v,i)=>tile(i)):[])).filter(e=>e&&e.offsetWidth>0);
+    const F=fxLay('atm'),[bx,by,br]=ctr(bd),[lx,ly]=o.last?ctr(o.last):[bx,by],T0=lite?150:300,HOLD=lite?600:520,BK=lite?150:300;
+    const{S,un}=halt(F,lx,ly,{ms:T0,lite});fin(F,res,un,T0+HOLD+BK+1900);
+    setTimeout(()=>S.back(BK,()=>{try{o.onBack&&o.onBack()}catch(e){}
+      if(lite){all.forEach(t=>kA(t,[{boxShadow:`0 0 0 3px ${GL},0 0 18px ${GL}`},{boxShadow:'0 0 0 0 rgba(255,211,106,0)'}],{duration:1200,fill:'none'}));return}
+      all.forEach((t,i)=>{const r=fxRect(t),rr=rad(t),g=kP(F,`left:${f2(r.left)}px;top:${f2(r.top)}px;width:${f2(r.width)}px;height:${f2(r.height)}px;border-radius:${rr};backdrop-filter:${GOLDF};-webkit-backdrop-filter:${GOLDF};box-shadow:0 0 0 2px ${GW},0 0 16px rgba(255,211,106,.6)`),
+          d=520+((i%4)*2+(i>=4?1:0))*80;kA(g,[{opacity:1},{opacity:1,offset:d/1500},{opacity:0}],{duration:1500,fill:'forwards'});setTimeout(()=>{if(F.isConnected)ATM.glint(F,r,parseFloat(rr)||12,0,300)},d-140)});
+      kA(bd,[{filter:'brightness(1.5)'},{filter:'brightness(1)'}],{duration:600,fill:'none'});
+      ATM.ring(F,lx,ly,GL,280,620,0,2);ATM.ring(F,bx,by,GL,br.width*1.05,900,100,2);
+      const fr=kP(F,`left:${f2(br.left-10)}px;top:${f2(br.top-10)}px;width:${f2(br.width+20)}px;height:${f2(br.height+20)}px;border-radius:18px;box-shadow:0 0 0 3px ${GL},0 0 30px ${GL}`);
+      kA(fr,[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.6},{opacity:0}],{duration:1800,fill:'forwards'})}),T0+HOLD)})}
+  /* ---- REMONTADA «Nadie lo vio venir»: el tiempo se detiene desde tu equipo; al regresar ya van ganando: lo que iban perdiendo
+     se queda en gris y se cae, tu marcador brilla de oro, corona sobre tu equipo y el otro equipo se apaga sin saber qué pasó. ~2.9 s ---- */
+  function rm(o){return new Promise(res=>{const lite=!!o.lite,t=o.t===1?1:0,sc=o.sc&&o.sc.nodeType?o.sc:$('#ts'+t),tm=o.sc&&o.sc.nodeType?(o.sc.closest&&o.sc.closest('.vt-tm'))||o.sc:$('#tm'+t)||sc,
+      rv=o.rv||$('#tm'+(1-t)),rs=o.rs||$('#ts'+(1-t));if(!sc||!tm){res();return}
+    const F=fxLay('atm'),[sx,sy,tr]=ctr(tm),T0=lite?150:300,HOLD=lite?600:560,BK=lite?150:300;
+    const{S,un}=halt(F,sx,sy,{ms:T0,lite});fin(F,res,un,T0+HOLD+BK+1900);
+    let dfx=o.old;if(dfx==null)try{dfx=((typeof G!=='undefined'&&G&&G.st&&G.st.dfx)||[])[t]}catch(e){}
+    setTimeout(()=>S.back(BK,()=>{try{o.onBack&&o.onBack()}catch(e){}
+      kA(sc,[{transform:'scale(1.5)',filter:`drop-shadow(0 0 16px ${GL}) brightness(1.5)`},{transform:'scale(1)',filter:'drop-shadow(0 0 0 rgba(255,211,106,0)) brightness(1)'}],{duration:720,easing:'cubic-bezier(.2,.7,.3,1)',fill:'none'});
+      if(rv)kA(rv,[{opacity:1,filter:'grayscale(0)'},{opacity:.55,filter:'grayscale(.8)',offset:.15},{opacity:.55,filter:'grayscale(.8)',offset:.8},{opacity:1,filter:'grayscale(0)'}],{duration:2000,fill:'none'});
+      if(rs)kA(rs,[{opacity:1},{opacity:.3},{opacity:1},{opacity:.35},{opacity:1}],{duration:560,easing:'steps(1,end)',fill:'none'});
+      if(lite){kA(tm,[{boxShadow:`0 0 0 3px ${GL},0 0 20px ${GL}`},{boxShadow:'0 0 0 0 rgba(255,211,106,0)'}],{duration:1300,fill:'none'});return}
+      const pr=fxRect(sc);
+      if(dfx){const old=kP(F,`left:${f2(pr.left+pr.width/2)}px;top:${f2(pr.top+pr.height/2)}px;font:900 ${Math.round(Math.max(22,pr.height*.8))}px/1 Rubik,sans-serif;color:#cfc6b0;filter:grayscale(1);text-shadow:0 2px 0 #3a3226;white-space:nowrap`,typeof dfx==='number'?'−'+dfx:String(dfx));
+        kA(old,[{opacity:.95,transform:'translate(-50%,-50%) translateY(0) rotate(0deg)'},{opacity:0,transform:'translate(-50%,-50%) translateY(56px) rotate(-14deg)'}],{duration:800,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'})}
+      const av=tm.querySelector('.tav,.l2-ava,.j-pav')||tm,ar=fxRect(av),cw=kP(F,`left:${f2(ar.left+ar.width/2)}px;top:${f2(ar.top+4)}px;font-size:${Math.round(Math.max(26,Math.min(44,ar.height*.7)))}px;line-height:1;filter:drop-shadow(0 0 10px ${GL})`,'👑');
+      kA(cw,[{opacity:0,transform:'translate(-50%,-100%) scale(1.7)'},{opacity:1,transform:'translate(-50%,-100%) scale(1)',offset:.15},{opacity:1,transform:'translate(-50%,-100%) scale(1)',offset:.85},{opacity:0,transform:'translate(-50%,-100%) scale(1)'}],{duration:1900,fill:'forwards'});
+      const rim=kP(F,`left:${f2(tr.left)}px;top:${f2(tr.top)}px;width:${f2(tr.width)}px;height:${f2(tr.height)}px;border-radius:${rad(tm)};box-shadow:0 0 0 3px ${GL},0 0 26px ${GL}`);kA(rim,[{opacity:1},{opacity:1,offset:.55},{opacity:0}],{duration:1600,fill:'forwards'});
+      ATM.glint(F,tr,parseFloat(rad(tm))||16,0,440);ATM.ring(F,sx,sy,GL,tr.width*1.3,720,0,2);ATM.ring(F,sx,sy,GW,tr.width*.9,560,90,1.5)}),T0+HOLD)})}
+  /* ---- ROMPE RULETAS «Nadie la vio romperse»: justo al romperse, el tiempo se detiene con la ruleta a toda velocidad (se queda
+     quieta y gris); al regresar ya está ROTA: sus 8 rebanadas ya van volando separadas y caen, con polvo de oro y aros; luego se
+     vuelve a armar. La ruleta de verdad sigue girando escondida (no cambia el resultado). ~2.9 s ---- */
+  /* foto de la ruleta (con lo que traen sus canvas) */
+  const snap=(el,r)=>{const c=fxClone(el,r),a=el.querySelectorAll('canvas'),b=c.querySelectorAll('canvas');
+    for(let i=0;i<a.length&&i<b.length;i++){try{b[i].width=a[i].width;b[i].height=a[i].height;b[i].getContext('2d').drawImage(a[i],0,0)}catch(e){}}return c};
+  const dup=el=>{const c=el.cloneNode(true),a=el.querySelectorAll('canvas'),b=c.querySelectorAll('canvas');for(let i=0;i<a.length&&i<b.length;i++){try{b[i].width=a[i].width;b[i].height=a[i].height;b[i].getContext('2d').drawImage(a[i],0,0)}catch(e){}}return c};
+  const angOf=el=>{try{const m=/matrix\(([^,]+),([^,]+)/.exec(getComputedStyle(el).transform);return m?Math.atan2(+m[2],+m[1])*180/Math.PI:0}catch(e){return 0}};
+  function brNow(o){return new Promise(res=>{const lite=!!o.lite,wh=o.wheel||$('#wsw');if(!wh||!wh.offsetWidth){res();return}
+    const sp=o.spin||wh.querySelector('#wspin,.vt-wsp')||wh,F=fxLay('atm'),[cx,cy,wr]=ctr(wh),T0=lite?150:300,HOLD=lite?600:520,BK=lite?150:300,n=o.n||8;
+    const shot=snap(wh,wr),th=angOf(sp);F.appendChild(shot);wh.style.visibility='hidden';
+    const back=()=>{wh.style.visibility=''};const{S,un}=halt(F,cx,cy,{ms:T0,lite});const un2=fxUndo(back);
+    if(!lite)F.insertBefore(shot,F.firstChild);
+    setTimeout(()=>{try{un2()}catch(e){}try{un()}catch(e){}fxDone(F);res()},T0+HOLD+BK+2100);
+    setTimeout(()=>S.back(BK,()=>{try{o.onBack&&o.onBack()}catch(e){}try{o.fx&&o.fx.shake&&o.fx.shake(18)}catch(e){}
+      const rest=()=>{if(!wh.isConnected)return;back();kA(wh,[{transform:'scale(.3) rotate(-45deg)',opacity:0},{transform:'scale(1.12) rotate(6deg)',opacity:1,offset:.7},{transform:'scale(1) rotate(0deg)',opacity:1}],{duration:780,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'none'});
+        kA(wh,[{filter:`brightness(1.8) drop-shadow(0 0 16px ${GL})`},{filter:'brightness(1) drop-shadow(0 0 0 rgba(255,211,106,0))'}],{duration:900,fill:'none'})};
+      if(lite){shot.remove();kA(wh,[{filter:`brightness(1.6) drop-shadow(0 0 12px ${GL})`},{filter:'none'}],{duration:800,fill:'none'});back();return}
+      /* las rebanadas (cada una es la foto recortada a su gajo) ya van volando */
+      const W=wr.width,P=(a,k)=>`${f2(50+Math.cos(a)*k)}% ${f2(50+Math.sin(a)*k)}%`;
+      for(let i=0;i<n;i++){const a0=(-90+i*360/n+th)*Math.PI/180,a1=a0+2*Math.PI/n,am=(a0+a1)/2,pts=['50% 50%'];for(let j=0;j<=6;j++)pts.push(P(a0+(a1-a0)*j/6,74));
+        const c=dup(shot);c.style.clipPath=c.style.webkitClipPath=`polygon(${pts.join(',')})`;F.appendChild(c);
+        const d0=kR(.1,.18)*W,d1=d0+kR(.38,.6)*W,fall=kR(.4,.75)*W,ro=kR(-160,160),k=c.__k||1,hw=f2(wr.width/k/2),hh=f2(wr.height/k/2),
+          T=(x,y,r)=>`translate(${f2(x)}px,${f2(y)}px) scale(${f2(k)}) translate(${hw}px,${hh}px) rotate(${f2(r)}deg) translate(-${hw}px,-${hh}px)`;
+        c.style.transformOrigin='0 0';
+        kA(c,[{transform:T(Math.cos(am)*d0,Math.sin(am)*d0,ro*.1),opacity:1},{transform:T(Math.cos(am)*(d0+d1)*.55,Math.sin(am)*(d0+d1)*.55+fall*.25,ro*.55),opacity:1,offset:.4},
+          {transform:T(Math.cos(am)*d1,Math.sin(am)*d1+fall,ro),opacity:0}],{duration:1500,easing:'cubic-bezier(.2,.5,.5,1)',fill:'forwards'})}
+      shot.remove();
+      for(let i=0;i<40;i++){const a=kR(0,6.28),d=kR(.1,.65)*W,s=kR(3,7),e=kP(F,`left:${f2(cx)}px;top:${f2(cy)}px;width:${f2(s)}px;height:${f2(s)}px;border-radius:50%;background:${i%3?GL:GW};box-shadow:0 0 6px ${GL}`);
+        kA(e,[{transform:`translate(${f2(Math.cos(a)*W*.08)}px,${f2(Math.sin(a)*W*.08)}px)`,opacity:1},{transform:`translate(${f2(Math.cos(a)*d)}px,${f2(Math.sin(a)*d+kR(.15,.4)*W)}px)`,opacity:0}],{duration:kR(800,1400),easing:'cubic-bezier(.2,.6,.4,1)',fill:'forwards'})}
+      ATM.ring(F,cx,cy,GL,W*1.3,700,0,3);ATM.ring(F,cx,cy,GW,W*.8,520,80,2);
+      setTimeout(rest,1500)}),T0+HOLD)})}
+  /* si por algo no salió al romperse, cuando la ruleta ya se detuvo: un brillo de oro (no se vuelve a romper) */
+  function br(o){const wh=$('#wsw');if(wh)kA(wh,[{filter:`brightness(1.7) drop-shadow(0 0 18px ${GL})`},{filter:'brightness(1) drop-shadow(0 0 0 rgba(255,211,106,0))'}],{duration:900,fill:'none'});return new Promise(r=>setTimeout(r,900))}
+  return{pf,rm,br,brNow}})();
 Object.keys(FXP).forEach(k=>{const P=FXP[k];if(!P||!P.ent||!P.ce||!window.ENT||!ENT.X)return;const f=(F,el,ms,o,lite)=>P.ent(F,el,ms,o||{},lite);f.ms=P.entMs||3600;ENT.X[P.ce.replace(/^ce_/,'')]=f});
 window.__j.fxp=FXP;
