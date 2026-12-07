@@ -38,7 +38,7 @@ async def main():
             sent.append(json.loads(route.request.post_data or '{}'));await route.fulfill(status=200,content_type='application/json',body=json.dumps({'ok':1,'n':1}),headers={'access-control-allow-origin':'*'})
         await g.route('**/cuenta/bzst',rt)
         await g.evaluate("localStorage.setItem('cf-local','1')")
-        await g.reload();await until(g,'__j.NH.net&&__j.NH.net.up',10000)
+        await g.reload();await until(g,'__j.bzst&&__j.bzst.BZQ',10000)  # con cf-local no hace falta que se conecte: el envío lo contesta la ruta de arriba
         await g.evaluate('__j.bzst.bzqSend()');await g.wait_for_timeout(800)
         b0=sent[0] if sent else {}
         txt=json.dumps(b0)
