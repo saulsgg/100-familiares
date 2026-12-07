@@ -564,7 +564,7 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     la sala es el vacío), robo grande (visión del futuro a color y los puntos que brincan), remontada «Las rondas que nadie vio» (sin
     película: las rondas pasan de un brinco y el marcador sube a saltos), tablero perfecto y rompe ruletas (hueco redondo del vacío
     alrededor de la ruleta). Caballo: el «Galope congelado» de la A.
-  - 📨 **Atemporal B NUEVO «Cortes en el espacio» (demo rápida, dic 2026; reemplaza a «Tiempo borrado»)**: el dueño pidió cambiar la idea
+  - 📨 **Atemporal B NUEVO «Cortes en el espacio» (demo rápida, dic 2026; ❌ NO se quedó)**: el dueño pidió cambiar la idea
     de la B por los cortes en el espacio y el momento en que el tiempo se congela y todo se quiebra como vidrio (inspirado en cierto poder
     de un videojuego de acción; **sin nombres, sin espada, sin ropa ni frases**, puros efectos; aclaró que NO es como el tiempo detenido de
     la A: no hay esfera ni gris, el tiempo simplemente se queda quieto). `prop_yam.js` (set `yam`) → `yam.mp4`, 4 piezas: aura «Filo azul»,
@@ -574,6 +574,26 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     pedazos caen girando en 3D y debajo ya pasó). `glass` = copia congelada (filtro `FZ`, SVG pausados con `still`) partida con `polysOf`
     (recorta el rectángulo con cada línea) en pedazos del tamaño de su caja (`clip-path`), con brillo de vidrio y orillas de luz. Si le
     gusta: título, burbuja, fondo, caballo y poderes con el mismo estilo, y versión ligera.
+    ❌ Al dueño no le convenció: «el problema de este último es que solo tiene un ataque… mejor me quedo con el de King Crimson,
+    ve mejorándolo mucho más». Se queda solo como demo; de ella se reusó la técnica de romper en pedazos (`polysOf`).
+  - 📨 **Atemporal B «Tiempo borrado», 7.ª ronda** (dic 2026; «ve mejorándolo mucho más»): `prop_atm7.js` (set `atm7`) → `atm7.mp4`.
+    Se arma con un script (`build.py` en la carpeta de borradores) a partir de `prop_atm6.js` más el código nuevo. Lo nuevo:
+    - **El desgarre** (`rip`): el tiempo borrado ya no se abre en una franja recta; el espacio se rasga con orillas dentadas que
+      brillan y se separan (también en el aura, con SMIL: la abertura es un `polygon` cuyos `points` se animan, y sus orillas).
+    - **El tiempo corre** (`stream`): adentro del vacío, estrellas que pasan como rayas desde donde se abrió (lienzo; `set(v,ms)`
+      cambia la velocidad: en la remontada va cada vez más rápido). En el aura, rayas SMIL.
+    - **Los demás siguen sin darse cuenta** (`unaware`): en la sala los animalitos de los otros brincan y dejan su estela; en el
+      tablero el marcador del otro equipo.
+    - **La dimensión se rompe** (`vcrack`): al regresar el tiempo le corren grietas carmesí y cae en pedazos 3D; debajo ya pasó.
+      Ojo técnico (se midió): copiar con `fxClone` y luego `cloneNode` de esas copias es MUY lento (la rotura tardaba 0.6–2.6 s);
+      ahora los pedazos son solo las capas del vacío (`w.__vn`, sin lo de encima) y lo de verdad ya con el resultado va en UNA copia
+      (`resTop`) armada AL PRINCIPIO (antes de que algo se mueva: se pone el resultado, se copia y se regresa, todo en el mismo
+      instante, sin que se vea) y que al romperse queda ENCIMA de los pedazos; los brillos van en su gemela (`tw`). Así la rotura
+      tarda <0.1 s. Los pedazos conservan la forma del vacío (`clip-path:inset(0 round …)` y sus orillas recortadas igual).
+    - La entrada también empieza **viendo el futuro** (`vision`, como el robo). En la ruleta, sus gajos salen volando encima de
+      los pedazos (se animan la ruleta y su copia de encima).
+    Piezas: aura (con el desgarre), letras A/B (igual que la 6.ª: que escoja), título, burbuja y fondo como en la 6.ª, entrada, robo
+    grande, remontada, tablero perfecto y rompe ruletas. Caballo: el «Galope congelado» de la A.
   - 📨 **Kaiju volcán (Lava), 2.ª ronda** (dic 2026; el dueño pidió rehacerlo todo con el nivel de Papupistan/Caprini, menos el robo
     que derrite, y que las letras salgan de un «rayo atómico de lava»): `prop_lava2.js` → `lava2.mp4`. A «Aliento atómico» (cristales de
     ámbar que se encienden uno por uno y el rayo de lava) / B «Corazón del volcán» (costra que se rompe, pisadas que agrietan, erupción,
