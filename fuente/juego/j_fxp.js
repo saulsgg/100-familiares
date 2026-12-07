@@ -409,6 +409,47 @@ FXP.lava=(()=>{
       for(;k<want;k++){const big=k%5===0;E.p({x:kR(-.05,1.05)*W,y:kR(-40,-5),vx:kR(-50,50),vy:kR(220,420),g:kR(80,160),dr:.2,life:kR(1700,2500),s:big?kR(7,12):kR(3,5.5),a:1,fl:1,ph:kR(0,6),spr:'glow',tr:big?.06:.04,col:'#ff9a30',lit:big?.8:0})}
       return true})})}
 
+  /* ===== ENTRADA LIGERA (teles y modo ligero; dic 2026: en la tele la de antes era solo un brillito en el renglón y no se veía) =====
+     lo mismo que la grande pero solo con piezas que se mueven con transform y opacity (lo más barato para las teles viejas): la sala se
+     oscurece, el rayo cruza la sala a la altura de tu fila (un golpe de luz donde pega), se recoge hacia tu lugar y detrás de él sale tu
+     tarjeta con el borde al rojo vivo, que se enfría. Sin partículas ni filtros. Todo con el reloj de las entradas (ENT.reg / kTm). */
+  function entLite(F,el,ms,o,lb,LI,reg){const Tm=kTm(F),R=fxRect(el),rm=o.room?fxRect(o.room):{left:0,top:0,width:innerWidth,height:innerHeight},
+      cy=R.top+R.height/2,BH=Math.max(16,R.height*.7),x0=Math.min(0,rm.left)-20,L=Math.max(40,R.right+BH*.3-x0),M=v=>kC(v,0,1);
+    /* tiempos (fracción de ms): carga → disparo → sostiene → se recoge sobre tu fila → se enfría */
+    const T1=.12,T2=.24,T3=.5,T4=.68;
+    try{o.reveal&&o.reveal()}catch(e){}
+    const dk=kP(F,`left:${rm.left-40}px;top:${rm.top-40}px;width:${rm.width+80}px;height:${rm.height+80}px;background:rgba(14,4,2,.55)`);
+    kA(dk,[{opacity:0},{opacity:1,offset:T1},{opacity:1,offset:T4},{opacity:0}],{duration:ms,easing:'linear'});
+    /* la carga en la orilla izquierda */
+    const cg=kP(F,`left:${x0-BH}px;top:${cy-BH*1.5}px;width:${BH*3}px;height:${BH*3}px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,220,1),rgba(255,170,60,.8) 30%,rgba(255,80,10,.35) 55%,rgba(255,60,0,0) 70%)`);
+    kA(cg,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1)',offset:T1},{opacity:.9,transform:'scale(.8)',offset:T2},{opacity:0,transform:'scale(.4)',offset:T3},{opacity:0,transform:'scale(.4)'}],{duration:ms,easing:'linear'});
+    /* el rayo: una barra con el degradado de la lava (centro blanco, amarillo, naranja y orillas rojas) y su resplandor */
+    const wrap=kP(F,`left:${x0}px;top:${cy-BH/2}px;width:${L}px;height:${BH}px;transform-origin:0 50%`),
+      bm=kP(wrap,`left:0;top:0;width:100%;height:100%;border-radius:${BH/2}px;transform-origin:100% 50%;`+
+        `background:linear-gradient(to bottom,rgba(150,20,0,0),#c2280a 12%,#ff6a14 28%,#ffc23a 40%,#fffbe6 50%,#ffc23a 60%,#ff6a14 72%,#c2280a 88%,rgba(150,20,0,0));`+
+        `box-shadow:0 0 ${BH*.6}px ${BH*.25}px rgba(255,100,20,.55)`);
+    kA(wrap,[{transform:'scaleX(0)',opacity:1},{transform:'scaleX(0)',opacity:1,offset:T1},{transform:'scaleX(1)',opacity:1,offset:T2},{transform:'scaleX(1)',opacity:1}],{duration:ms,easing:'linear'});
+    /* sostiene (late un poco de grueso) y se recoge: la cola corre hacia tu fila y luego sobre ella */
+    const kIn=R.width/L,KB=[{transform:'scaleX(1) scaleY(1)',opacity:1},{transform:'scaleX(1) scaleY(1)',offset:T2}];
+    for(let i=1;i<=4;i++)KB.push({transform:`scaleX(1) scaleY(${i%2?1.18:.9})`,offset:T2+(T3-T2)*i/5});
+    KB.push({transform:'scaleX(1) scaleY(1)',opacity:1,offset:T3},{transform:`scaleX(${kIn.toFixed(4)}) scaleY(.9)`,opacity:1,offset:T3+(T4-T3)*.45},
+      {transform:'scaleX(.02) scaleY(.6)',opacity:1,offset:T4},{transform:'scaleX(0) scaleY(.4)',opacity:0,offset:M(T4+.04)},{transform:'scaleX(0) scaleY(.4)',opacity:0});
+    kA(bm,KB,{duration:ms,easing:'ease-in-out'});
+    /* el golpe de luz donde pega el rayo (la orilla derecha de tu fila) y el soplido al final */
+    const hs=BH*3.2,hit=kP(F,`left:${R.right-hs/2}px;top:${cy-hs/2}px;width:${hs}px;height:${hs}px;border-radius:50%;background:radial-gradient(circle,rgba(255,252,230,1),rgba(255,190,80,.85) 25%,rgba(255,90,20,.4) 50%,rgba(255,60,0,0) 70%)`);
+    kA(hit,[{opacity:0,transform:'scale(.2)'},{opacity:0,transform:'scale(.2)',offset:T2-.02},{opacity:1,transform:'scale(1.15)',offset:T2+.03},{opacity:.8,transform:'scale(.85)',offset:T3},
+      {opacity:.9,transform:'scale(1)',offset:T4},{opacity:1,transform:'scale(1.4)',offset:M(T4+.05)},{opacity:0,transform:'scale(1.8)',offset:M(T4+.2)},{opacity:0}],{duration:ms,easing:'linear'});
+    /* tu tarjeta: escondida hasta que la cola del rayo pasa sobre ella, sale encendida y se enfría */
+    LI.push(reg(el.animate([{opacity:0},{opacity:0,offset:T3+(T4-T3)*.4},{opacity:1,offset:T4},{opacity:1}],{duration:ms,fill:'none',easing:'linear'})));
+    /* el borde forjado al rojo vivo: anillo con resplandor (por fuera, en la capa) que se apaga con opacity */
+    const rg=kP(F,`left:${R.left}px;top:${R.top}px;width:${R.width}px;height:${R.height}px;box-sizing:border-box;border-radius:${getComputedStyle(el).borderTopLeftRadius||'12px'};`+
+      `border:${Math.max(3,Math.round(R.height*.07))}px solid #ffb43a;box-shadow:0 0 ${BH*.5}px ${BH*.15}px rgba(255,110,20,.85),inset 0 0 ${BH*.45}px rgba(255,120,30,.75)`);
+    kA(rg,[{opacity:0},{opacity:0,offset:T3+(T4-T3)*.35},{opacity:1,offset:T4},{opacity:.85,offset:M(T4+.12)},{opacity:0}],{duration:ms,easing:'linear'});
+    /* el calor de adentro (lo que ya tenía la de antes) mientras se enfría */
+    reg(kA(lb,[{boxShadow:'inset 0 0 0 0 rgba(0,0,0,0),inset 0 0 0 0 rgba(0,0,0,0)'},{boxShadow:'inset 0 0 0 0 rgba(0,0,0,0),inset 0 0 0 0 rgba(0,0,0,0)',offset:T4},
+      {boxShadow:'inset 0 0 0 4px #d9480f,inset 0 0 14px 4px rgba(255,120,30,.75)',offset:M(T4+.06)},{boxShadow:'inset 0 0 0 0 rgba(0,0,0,0),inset 0 0 0 0 rgba(0,0,0,0)'}],{duration:ms,fill:'forwards'}));
+    kSnd('lava:carga',0,.8);Tm(ms*T1,()=>kSnd('lava:aliento',0,1));Tm(ms*T4,()=>kSnd('lava:pisoton',0,.85))}
+
   /* ===== ENTRADA (ce_kaiju): «Nace del rayo» (5.ª ronda, aprobada) =====
      la sala se oscurece y la luz se carga en la orilla; el rayo cruza la sala a la altura de tu fila y luego se recoge: su cola corre
      hacia la punta hasta el inicio de tu fila y SIGUE sobre ella; por donde se va yendo deja el borde de tu tarjeta forjado al rojo vivo
@@ -427,8 +468,7 @@ FXP.lava=(()=>{
     el.setAttribute('data-fxlv','');el.insertBefore(lb,el.firstChild);
     let done=false;const LI=[],clean=()=>{if(done)return;done=true;lb.remove();el.removeAttribute('data-fxlv');LI.forEach(a=>{try{a&&a.cancel()}catch(e){}})};
     const chk=setInterval(()=>{if(!F.isConnected||!el.isConnected){clean();clearInterval(chk)}},250);Tm(ms-20,()=>{clean();clearInterval(chk)});
-    if(lite){try{o.reveal&&o.reveal()}catch(e){}const zl=ms/3600;Tm(780*zl,()=>kSnd('lava:pisoton',0,.85));
-      reg(kA(lb,[{boxShadow:'inset 0 0 0 0 rgba(0,0,0,0),inset 0 0 0 0 rgba(0,0,0,0)'},{boxShadow:'inset 0 0 0 4px #d9480f,inset 0 0 12px 4px rgba(255,120,30,.75)',offset:.25},{boxShadow:'inset 0 0 0 4px #d9480f,inset 0 0 12px 4px rgba(255,120,30,.75)',offset:.75},{boxShadow:'inset 0 0 0 0 rgba(0,0,0,0),inset 0 0 0 0 rgba(0,0,0,0)'}],{duration:ms,fill:'forwards'}));return}
+    if(lite){entLite(F,el,ms,o,lb,LI,reg);return}
     const R=fxRect(el),rm=o.room?fxRect(o.room):{left:0,top:0,width:innerWidth,height:innerHeight},cy=R.top+R.height/2,ox=-60,
       CH=950*z,GR=230*z,HO=480*z,CO=300*z,FG=950*z,TAIL=170*z,TB=GR+HO,TF=TB+CO,TE=TF+FG,BD=TE+TAIL,
       A0=R.height*.62,A1=R.height*.5,sx=R.left-ox,ex=R.right+R.height*.05-ox,M=v=>kC(v/ms,0,1);
@@ -487,7 +527,7 @@ FXP.lava=(()=>{
     for(let i=0;i<4;i++)later(F,400+i*160,()=>steam(E,kR(r.left+10,r.right-10),r.top+4,.55))}
 
   window.__lavaWr=wr;
-  return{ce:'ce_kaiju',entMs:4900,st,mv,cl,ent,wr,bu,buId:'bu_kaiju'}})();
+  return{ce:'ce_kaiju',entMs:4900,entLms:3200,st,mv,cl,ent,wr,bu,buId:'bu_kaiju'}})();
 
 
 /* ===================== ENTRADA «ARCOÍRIS» (mítica; demo dic 2026) =====================
@@ -985,5 +1025,5 @@ FXP.atm=(()=>{const GL=ATM.G,GW=ATM.GW,f2=n=>(+n).toFixed(2),GOLDF='grayscale(1)
   /* si por algo no salió al romperse, cuando la ruleta ya se detuvo: un brillo de oro (no se vuelve a romper) */
   function br(o){const wh=$('#wsw');if(wh)kA(wh,[{filter:`brightness(1.7) drop-shadow(0 0 18px ${GL})`},{filter:'brightness(1) drop-shadow(0 0 0 rgba(255,211,106,0))'}],{duration:900,fill:'none'});return new Promise(r=>setTimeout(r,900))}
   return{pf,rm,br,brNow}})();
-Object.keys(FXP).forEach(k=>{const P=FXP[k];if(!P||!P.ent||!P.ce||!window.ENT||!ENT.X)return;const f=(F,el,ms,o,lite)=>P.ent(F,el,ms,o||{},lite);f.ms=P.entMs||3600;ENT.X[P.ce.replace(/^ce_/,'')]=f});
+Object.keys(FXP).forEach(k=>{const P=FXP[k];if(!P||!P.ent||!P.ce||!window.ENT||!ENT.X)return;const f=(F,el,ms,o,lite)=>P.ent(F,el,ms,o||{},lite);f.ms=P.entMs||3600;f.lms=P.entLms||0;ENT.X[P.ce.replace(/^ce_/,'')]=f});
 window.__j.fxp=FXP;

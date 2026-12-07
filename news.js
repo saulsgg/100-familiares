@@ -1,5 +1,7 @@
 /* lo nuevo de cada versión (sale una vez en el celular después de actualizarse) */
-const NEWS=[{v:'botones-v92',t:['🎄 ¡Ya empezó el evento de Navidad a Reyes (del 1 de diciembre al 6 de enero)! Misiones, racha y la ficha de evento. En los días grandes (24, 25 y 31 de diciembre, 1 y 6 de enero) hay regalo y la ficha cae más fácil.',
+const NEWS=[{v:'botones-v93',t:['🌋 El set «Kaiju volcán» se renovó: un rayo de lava de a de veras, letras que salen del rayo, la entrada «Nace del rayo», el robo «Fundición» (las fichas se derriten en charcos de lava), el MVP «Corona de magma» y aura y burbuja nuevas.',
+ '📺 En las teles, las entradas grandes ya se notan (antes la de Lava casi no se veía), y la fila de entradas ya no se puede atorar.']},
+{v:'botones-v92',t:['🎄 ¡Ya empezó el evento de Navidad a Reyes (del 1 de diciembre al 6 de enero)! Misiones, racha y la ficha de evento. En los días grandes (24, 25 y 31 de diciembre, 1 y 6 de enero) hay regalo y la ficha cae más fácil.',
  '🛍️ Tienda del evento: gorro navideño, astas de reno, piel de caramelo, fondo de papel picado, burbuja de bastón de caramelo y dos títulos. Solo se compran mientras dure el evento.',
  '👨‍👩‍👧 Pregunta del día: ya ves quién de tu grupo contestó y, en cuanto contestas, qué dijeron todos (Familia y Amigos juntos).',
  '🔊 Volumen de la música y de los efectos por separado: en la tele (Ajustes o el botón 🔊 en pleno juego) y en tu celular (Mi perfil → «Este aparato»).',

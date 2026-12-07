@@ -560,7 +560,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
      se contrae hacia su lugar y, cuando el tiempo regresa, su fila YA ESTÁ, de golpe, con un destello de oro, un brillo que la
      cruza y un aro (ahí el tic). ~1.8 s. No hace fila. En modo ligero o tele vieja: un gris que entra y sale. */
   function atmOff(X){if(AT!==X)return;try{X.S&&X.S.kill()}catch(e){}X.L.forEach(d=>{try{d.remove()}catch(e){}});frz(false);waOff();speed(1);AT=null}
-  async function atm(el,o,lite){if(AT){try{o.reveal&&o.reveal()}catch(e){}return}const X={L:[]};AT=X;
+  async function atm(el,o,lite){if(AT){try{o.reveal&&o.reveal()}catch(e){}return}const X={L:[]};AT=X;setTimeout(()=>{if(AT===X){atmOff(X);try{o.reveal&&o.reveal()}catch(e){}}},6000);
     const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,T0=lite?150:300,HOLD=lite?650:480,BK=lite?150:300;
     const snd=(n,v)=>{try{o.snd&&o.snd(n,v)}catch(e){}};
     waOn();const S=ATM.stop(x,y,{ms:T0,z:100,pause:false,lite:lite?true:undefined});X.S=S;X.L.push(S.F);
@@ -581,7 +581,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
     if(t===4&&!o.prev)return atm(el,o,lite);
-    let ms=o.ms||(t>=2&&!o.prev&&XFX[k]&&XFX[k].ms)||MS[Math.min(t,3)];if(o.prev)ms=Math.min(ms,1600);if(lite)ms=Math.min(ms,[800,1000,1200,2200][Math.min(t,3)]);
+    let ms=o.ms||(t>=2&&!o.prev&&XFX[k]&&XFX[k].ms)||MS[Math.min(t,3)];if(o.prev)ms=Math.min(ms,1600);if(lite)ms=Math.min(ms,(t>=3&&!o.prev&&!o.short&&XFX[k]&&XFX[k].lms)||[800,1000,1200,2200][Math.min(t,3)]);
     const X={L:[]},snd=(n,v)=>{try{o.snd&&o.snd(n,v)}catch(e){}};
     if(o.prev||t<=1){const c=card(X,el,t===1);if(t===4)c.fx.className+=' ent-a';
       if(lite){flash(el,'#ffb627',ms);const e=mk(c.fx,ICO[k]||'✨',`font-size:${Math.min(40,c.h*.7)}px`);an(e,[{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(.5)`,opacity:0},{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(1)`,opacity:1,offset:.3},{transform:`translate(${c.w-70}px,${c.h*.15}px) scale(1)`,opacity:0}],{duration:ms})}

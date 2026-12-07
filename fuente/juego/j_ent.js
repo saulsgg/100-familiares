@@ -45,19 +45,23 @@ function entArrive(p,ce,t,k){const it={uid:p.uid,ce,t,k:k||p.uid+'|'+ce,short:fa
   /* si se cambió de entrada mientras esperaba en la fila, sale solo la nueva */
   ENTQ.q=ENTQ.q.filter(x=>{if(x.uid!==p.uid)return true;delete ENTQ.pend[x.k];return false});
   /* las de tarjeta y «Atemporal» (el set del dueño: no hace fila, congela a las demás) salen luego luego */
-  if(t<=1||t===4){entPlay(it);return}
+  if(t<=1||t===4){entPlay(it).catch(()=>{});return}
   ENTQ.q.push(it);ENTQ.st[p.uid]='wait';if(ENTQ.q.length>2)ENTQ.q.forEach(x=>x.short=true);drawLobby();entPump()}
 async function entPump(){if(ENTQ.busy)return;const it=ENTQ.q.shift();if(!it)return;ENTQ.busy=true;const g=ENTQ.gen;
   try{await entPlay(it)}catch(e){}
-  await (ENT.wait?ENT.wait(500):new Promise(r=>setTimeout(r,500)));if(g!==ENTQ.gen)return;   /* con el reloj de las entradas: si alguien congela el tiempo, también se espera */
+  /* con el reloj de las entradas (si alguien congela el tiempo, también se espera), pero nunca más de 3 s de verdad: la fila no se atora */
+  await Promise.race([ENT.wait?ENT.wait(500):new Promise(r=>setTimeout(r,500)),new Promise(r=>setTimeout(r,3000))]);if(g!==ENTQ.gen)return;   /* con el reloj de las entradas: si alguien congela el tiempo, también se espera */
   ENTQ.busy=false;entPump()}
 async function entPlay(it){const p=NH.P.get(it.uid);if(!p||it.gen!==ENTQ.gen){delete ENTQ.st[it.uid];delete ENTQ.pend[it.k];return}
   ENTQ.st[it.uid]=it.t>=3?'hide':'play';drawLobby();
   const li=$(`#lteams li[data-uid="${CSS&&CSS.escape?CSS.escape(it.uid):it.uid}"]`),show=()=>{if(ENTQ.st[it.uid]==='hide'){ENTQ.st[it.uid]='play';drawLobby()}};
   let seen=false;
-  if(li&&!$('#lobby').hidden){const ti=pTit(p);
-    await ENT.fx(it.ce,li,{ms:it.short?1500:0,short:it.short,room:$('#lobby .j-lin'),snd:(n,v)=>sfr(n,v),reveal:show,
-      p:{n:p.name,t:ti,tc:ti&&p.eq?titCls(p.eq.t).trim():'',av:pAv(p),au:pAu(p)}});seen=!$('#lobby').hidden}
+  /* a prueba de errores (dic 2026: a una jugadora no se le veía la de Lava): si el efecto truena o se tarda de más, su tarjeta
+     sale igual (nunca se queda escondida) y la fila sigue; lo que no se alcanzó a ver se vuelve a intentar */
+  if(li&&!$('#lobby').hidden){const t0=Date.now();try{const ti=pTit(p);
+    await Promise.race([ENT.fx(it.ce,li,{ms:it.short?1500:0,short:it.short,room:$('#lobby .j-lin'),snd:(n,v)=>sfr(n,v),reveal:show,
+      p:{n:p.name,t:ti,tc:ti&&p.eq?titCls(p.eq.t).trim():'',av:pAv(p),au:pAu(p)}}),new Promise(r=>setTimeout(r,12000))]);seen=!$('#lobby').hidden}
+    catch(e){seen=!$('#lobby').hidden&&Date.now()-t0>1500}show()}
   if(it.gen===ENTQ.gen){delete ENTQ.st[it.uid];delete ENTQ.pend[it.k];
     /* se anota hasta que de verdad se vio; si no se pudo (no estaba su tarjeta o se tapó la sala), se intenta otra vez luego */
     if(seen)entMark(it.k);else ENTQ.cool[it.k]=Date.now()+3000;
