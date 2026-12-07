@@ -431,7 +431,7 @@ function verReload(why,m){const f=$('#gvf'),now=performance.now();if(!f||!f.data
 document.addEventListener('visibilitychange',()=>{VW.pend=0});
 setInterval(()=>{if(MODE!=='play')return;const now=performance.now(),f=$('#gvf');
   if(gvOn()&&!document.hidden&&f&&f.dataset.on){if(VERok&&VW.pend&&now-VW.pend>6000)verReload('frozen');else if(!VERok&&VW.at&&now-VW.at>15000){VW.at=now;verReload('noload')}}
-  const stuck=(P.phase==='go'||P.phase==='sent'||P.phase==='early')&&GV&&['play','steal','done','end'].includes(GV.ph);
+  const stuck=(P.phase==='wait'||P.phase==='go'||P.phase==='sent'||P.phase==='early')&&GV&&['play','steal','done','end'].includes(GV.ph);
   if(stuck){if(!VW.stk)VW.stk=now;else if(now-VW.stk>6000){VW.stk=0;clearPT();P.phase='idle';hideRes();showPad();try{psend({t:'vlog',k:'pad'})}catch(e){}}}else VW.stk=0},2000);
 /* sonidos que pide la pantalla del juego en vivo */
 function sfR(n,vol,rate){if(!AC||!BUF[n])return;try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[n];s.playbackRate.value=rate||1;g.gain.value=vol==null?.85:vol;s.connect(g);g.connect(OUT);s.start()}catch(e){}}
