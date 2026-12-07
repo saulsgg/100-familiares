@@ -531,7 +531,25 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     escondida). `own()` en `app.js` los da al creador, se le ponen solos una vez (`cre-pw1`), a nadie más le salen y si los traía
     se le quitan. Vitrina `VIT.SETS.atm` (`?vit=atm`; `st.hide` = su fila no se ve hasta que la entrada la revela) → video
     `fuente/rediseno/vitrina/atm.mp4`. Pruebas: `tatm`, `tatm2` (nueva), `taura`, `tpow`. **B «Tiempo borrado»** sigue en
-    propuesta (5.ª ronda pendiente); cuando se apruebe, el creador tendrá los dos.
+    propuesta (ver la 5.ª ronda abajo); cuando se apruebe, el creador tendrá los dos (los dos son solo del creador).
+  - 📨 **Atemporal B «Tiempo borrado», 5.ª ronda** (dic 2026; de la 4.ª dijo: el corte que invierte a rojo del aura le encantó pero
+    el rayo era feo; en las letras el vacío salía como un rectángulo grande —que sea del tamaño de cada letra— y la dimensión roja con
+    más detalle; el título se queda; la burbuja sin puntitos ni rayo; el fondo era muy simple; la entrada sin el rayito; el robo le
+    gustó mucho; cambiar la remontada; faltaba el rompe ruletas): `prop_atm5.js` (set `atm5`) → `atm5.mp4`. Lo nuevo: la **dimensión
+    roja** con detalle (`TEX`: nebulosa carmesí de 320² con zonas moradas y vetas rosas hecha con ruido que se repite sin costuras, y
+    dos capas de estrellas; `dimEl` = la nebulosa QUIETA, `starL` = las estrellas que se mueven con `transform` en una capa ENCIMA);
+    adentro las cosas solo como **contornos de luz** (`wire()`: copia con `fxClone` y el filtro SVG `#a5w`, que saca las orillas de la
+    luminosidad y les da brillo carmesí); el vacío con la **forma de lo que se borra** (`win` con el radio de cada cosa: cada letra, el
+    globo, tu fila, el tablero, la ruleta); se entra con un **corte** limpio (`corte`: lente de luz que se dibuja y se adelgaza, sin
+    rayos) o con un parpadeo que **invierte** (`inv`, `backdrop-filter`) y se sale de golpe (destello de colores `chroma`, pedazos
+    `shards`). Piezas: aura «Vacío carmesí», letras, título (igual), burbuja, fondo «Dimensión carmesí», entrada, robo grande (con la
+    «visión del futuro» `vision`), remontada nueva «La parte borrada» (una tira de película con las rondas; se borran las de en medio
+    y el inicio se junta con el final), tablero perfecto «Ya estaba destapado» y rompe ruletas «Ya estaba rota». Caballo: el
+    «Galope congelado» de la A u otro propio. **Ojo con la fluidez** (se midió en cuadros por segundo): un `filter:url(#…)` en algo
+    con `will-change` o en su propia capa lo vuelve a calcular cada cuadro (bajó a 5 cps); y si DEBAJO del filtro algo se repinta
+    (un `background-position` animado) también (15 cps): la nebulosa quieta y lo que se mueve encima con `transform`. Las copias
+    caras (`fxClone` del tablero ~110 ms + el filtro) se arman antes, escondidas con `opacity:.01`, y se destapan al momento
+    (`boardVoid`, la sala de la entrada, la ruleta); si no, el parpadeo se queda congelado.
   - 📨 **Kaiju volcán (Lava), 2.ª ronda** (dic 2026; el dueño pidió rehacerlo todo con el nivel de Papupistan/Caprini, menos el robo
     que derrite, y que las letras salgan de un «rayo atómico de lava»): `prop_lava2.js` → `lava2.mp4`. A «Aliento atómico» (cristales de
     ámbar que se encienden uno por uno y el rayo de lava) / B «Corazón del volcán» (costra que se rompe, pisadas que agrietan, erupción,
