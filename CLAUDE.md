@@ -1198,6 +1198,11 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
     tapando su celular con la mano. Al destapar, sus cinco respuestas eran idénticas, hasta con la misma falta de ortografía.
     Nadie les creyó que no se habían copiado. Si a ti y a tu compañero les pasa lo mismo, ya saben lo que se siente.»
 
+### Demos guardadas como parche (dic 2026)
+Las demos que esperan su visto bueno y que tocan el código del juego están en `fuente/rediseno/parches/` (`titulos.patch`,
+`atmb.patch`, `burrito.patch`, ver su `LEEME.txt`): se aplican con `git apply -3` cuando las apruebe. Sus videos e imágenes ya
+están en su carpeta de `fuente/rediseno/` (`titulos2/`, `vitrina/atmb.mp4`, `burrito/`).
+
 ### Lo que falló
 (se va agregando)
 - Ronda completa de la noche (rama de trabajo, antes de clasificatoria/evolución): 87 bien y 3 que fallaron: `taura` y `tpow`

@@ -1,0 +1,232 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index c8d342e..e284467 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -810,6 +810,15 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
+   `finHide` también quita la función. `ver.html` (la pantalla dentro del celular) sigue con su final de antes (`j_fin.js`; su
+   `#fin` lo pone `mkver.py`). Pruebas que cambiaron porque esperaban las medallas en la tele: `te2v`, `tskip` (ahora prende el
+   final nuevo para votar que se salte) y `tfin` (solo imprime).
++📨 **Burrito de posada (nivel 30 del Pase de Navidad), demo en la rama `burrito`, esperando su visto bueno** (dic 2026): el dueño mandó
++la imagen de Gemini (`fuente/burrito/ref/burrito.jpg`: burrito gris con copete oscuro, nochebuena en la oreja, sarape y farolito). Se
++dibujó como los demás animalitos (`AV1.burrito` en `avatars.js`, estilo 1, con las piezas de siempre: `blob`, `eI`, `ck`, `body`), con la
++forma y los colores de la imagen y de fondo la noche con foquitos de posada; el farolito no se puso (en chiquito no se entendía).
++Decisión chica: no se usó el calcado del kaiju (contorno negro): así combina con los otros animalitos. Va en `AVSHOP` (`ps:'2026-12'`) y
++en `SHOP` (`k:'av'`, `ns:1,ps:30,pm:'2026-12'`, para que diga de dónde sale). Se da al llegar al nivel 30 (`PSETS['2026-12'].av.id`,
++`pavGive` en `diario.js`) y a quien ya había llegado (`PF.rw['pav:'+mes]`). En el pase ya sale dibujado (`.ps-avi`). Capturas:
++`fuente/rediseno/burrito/` (`junto_a_3.png` = junto a 3 animalitos en grande y en chiquito; `junto.html` las arma). Pruebas: `tpase`, `tani` (27).
++
+ 📨 **Esperando al dueño** (el logo ya quedó): el **logo nuevo de la app** (le pareció feo el de ahora; 1.ª muestra A «La burbuja»,
+ B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html` y `logo/opciones.png`: **no le gustaron**;
+ 2.ª muestra con los animalitos: D «La familia del tablero», E «La placa del ajolote», F «El botón y sus fans» en
+diff --git a/app.css b/app.css
+index 2e813e1..8114f16 100644
+--- a/app.css
++++ b/app.css
+@@ -1473,3 +1473,6 @@ body.gvn-on #v-play.gvon #cmdbar{margin-right:56px}
+ .lite .ps-ban.nav::before,.lite .ps-bar.cane i{animation:none}
+ .tabbar .tb-ret.on em{color:var(--pink)}
+ @media (max-width:340px){.tb-bub{width:52px;height:52px}.tabbar .tb-bub svg{left:11px;top:11px;width:30px;height:30px}.tabbar .tb-ret{margin-top:-26px}}
++/* el animalito del pase (cuando ya está dibujado: el burrito de posada del Pase de Navidad) */
++.ps-avi{display:block;width:64px;height:64px}.ps-avi svg{width:100%;height:100%;display:block}
++.ps-next .ps-avi{width:84px;height:84px}
+diff --git a/avatars.js b/avatars.js
+index 27fdd7a..e1df9b7 100644
+--- a/avatars.js
++++ b/avatars.js
+@@ -252,6 +252,31 @@ A.cacomixtle={bg:'#24365e',deco:'<path d="M164 34 a20 20 0 1 0 12 30 a15 15 0 1
+  <path d="M100 141 v4 M100 145 q-6 5 -11 0 M100 145 q6 5 11 0" fill="none" stroke="#2a1e16" stroke-width="3" stroke-linecap="round"/>
+  ${sh(70,82,11,5,-30,.45)}${ck(128,42,'#ff8fa0',.5)}`})()};
+ 
++/* ---------- Burrito de posada (premio del nivel 30 del Pase de Navidad; dibujo hecho sobre la imagen de referencia del dueño,
++   fuente/burrito/ref/burrito.jpg: burrito gris con orejas largas, copete oscuro, flor de nochebuena y sarape) ---------- */
++A.burrito={bg:'#2c3576',deco:'<path d="M-6 52 Q50 82 100 70 T206 50" fill="none" stroke="#1b2257" stroke-width="2.5"/>'+
++ '<g stroke="#1b2257" stroke-width="1.5"><circle cx="18" cy="62" r="5.5" fill="#ff5a6e"/><circle cx="48" cy="72" r="5.5" fill="#ffd23f"/><circle cx="152" cy="64" r="5.5" fill="#4fd17f"/><circle cx="182" cy="54" r="5.5" fill="#ff5a6e"/></g>'+
++ '<g fill="#fff3c4"><circle cx="30" cy="118" r="2.2"/><circle cx="172" cy="112" r="2.4"/><circle cx="160" cy="24" r="1.8"/><circle cx="40" cy="26" r="1.6"/></g>',art:(()=>{
++ const O='#5d5670',F='#a9a6b4',S='#918da0';
++ const ear=`<g transform="rotate(-15 72 78)"><ellipse cx="72" cy="50" rx="16.5" ry="36" fill="${F}" stroke="${O}" stroke-width="5"/><ellipse cx="73" cy="54" rx="8" ry="25" fill="#f4aaa0"/></g>`;
++ const pet=(a,l,c)=>`<path d="M0 0 C${l*.32} -${l*.22} ${l*.74} -${l*.12} ${l} 0 C${l*.74} ${l*.12} ${l*.32} ${l*.22} 0 0Z" transform="rotate(${a})" fill="${c}" stroke="#8c1622" stroke-width="2.6" stroke-linejoin="round"/>`;
++ const flor=`<g transform="translate(140 76)">${[0,72,144,216,288].map(a=>pet(a+36,20,'#c81f2c')).join('')}${[0,72,144,216,288].map(a=>pet(a,24,'#e8323d')).join('')}<circle r="5" fill="#ffd23f" stroke="#8c1622" stroke-width="2"/><circle cx="-1.5" cy="-1.5" r="1.6" fill="#fff6c0"/></g>`;
++ return `${ear}${MI(ear)}
++ ${body(F,O,'#f2e4c4',198,54,38)}
++ <path d="M114 166 C134 156 158 160 170 170 L174 194 C152 199 130 199 114 194 Z" fill="#d8323a" stroke="#8c1622" stroke-width="4.5" stroke-linejoin="round"/>
++ <path d="M115 176 C136 168 158 170 171 179" fill="none" stroke="#fff6e8" stroke-width="3.5"/><path d="M115 184 C136 176 158 178 172 187" fill="none" stroke="#2e9a52" stroke-width="6"/>
++ ${blob('buh',E(100,118,54,48),F,O,`<ellipse cx="116" cy="160" rx="70" ry="28" fill="${S}"/>`)}
++ <path d="M80 70 C84 56 102 50 116 56 C124 60 128 68 126 78 L119 72 C118 79 114 85 108 88 L104 77 C100 84 94 88 86 90 C88 84 88 79 85 75 C81 76 77 79 75 84 C74 78 76 73 80 70Z" fill="#45404e" stroke="#2a2731" stroke-width="3.2" stroke-linejoin="round"/>
++ <path d="M90 62 C97 58 106 58 112 61" fill="none" stroke="#6a6474" stroke-width="2.6" stroke-linecap="round"/>
++ ${flor}
++ ${sh(68,98,12,5,-30)}
++ <ellipse cx="100" cy="144" rx="35" ry="25" fill="#f2e4c4" stroke="#cdb88e" stroke-width="3"/>
++ <ellipse cx="89" cy="135" rx="4" ry="3" fill="#5d4636"/><ellipse cx="111" cy="135" rx="4" ry="3" fill="#5d4636"/>
++ <path d="M87 150 Q100 161 113 150" fill="none" stroke="#5d4636" stroke-width="3.5" stroke-linecap="round"/>
++ ${eI(79,112,12,'#8a4a22')}${eI(121,112,12,'#8a4a22')}
++ <path d="M68 96 Q75 92 82 95 M118 95 Q125 92 132 96" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
++ ${ck(130,40,'#ff6f8a',.55)}
++`})()};
+ A.pinguino={bg:'#3aa0e0',deco:'<g fill="#e8f6ff"><path d="M0 160 l30 -22 l26 18 l30 -26 l40 30 l30 -16 l44 22 v34 h-200z" opacity=".85"/></g>',art:(()=>{const O='#14182a',F='#2b3048';
+  const fl=`<path d="M56 158 C40 168 34 186 40 200 C52 192 60 180 64 168Z" fill="${F}" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>`;
+  return `${body(F,O,null,198,54,40)}<ellipse cx="100" cy="204" rx="34" ry="30" fill="#fff"/>${fl}${MI(fl)}
+@@ -380,7 +405,8 @@ const AVSHOP=[
+   {id:'panda',n:'Panda',shop:1,snd:'armadillo'},
+   {id:'dragon',n:'Dragón',shop:1,snd:'kaiju'},
+   {id:'fenix',n:'Fénix',shop:1,snd:'guacamaya'},
+-  {id:'lava',n:'Kaiju Lava',shop:1,tp:1,snd:'kaiju'}].map(a=>Object.assign(a,AV1[a.id]));
++  {id:'lava',n:'Kaiju Lava',shop:1,tp:1,snd:'kaiju'},
++  {id:'burrito',n:'Burrito de posada',shop:1,ps:'2026-12',snd:'venado'}].map(a=>Object.assign(a,AV1[a.id]));
+ 
+ AVSHOP.forEach(a=>AVS3.push(a));
+ /* animalitos que se cambiaron por otro: quien traía el de antes recibe el nuevo (el kaiju secreto ahora es el cacomixtle) */
+diff --git a/diario.js b/diario.js
+index 3b8e607..4da8955 100644
+--- a/diario.js
++++ b/diario.js
+@@ -96,7 +96,7 @@ const PXL=120,PMAX=30;
+ const pcoin=l=>Math.round((60+(l-1)*140/(PMAX-1))/5)*5;
+ const PTIT={10:'ti:ti_pase1',20:'ti:ti_pase2',30:'ti:ti_pase3'};
+ function passOf(m){const S=psSetOf(m),L=[];for(let l=1;l<=PMAX;l++){const r={l,c:pcoin(l)};if(l%5===0)r.est=1;
+-    if(S){if(typeof S[l]==='string'&&itemOf(S[l])){r.it=S[l];r.big=1}if(S.av&&S.av.l===l){r.av=S.av.n;r.big=1}}else if(PTIT[l])r.it=PTIT[l];L.push(r)}return L}
++    if(S){if(typeof S[l]==='string'&&itemOf(S[l])){r.it=S[l];r.big=1}if(S.av&&S.av.l===l){r.av=S.av.n;r.big=1;r.avid=S.av.id&&typeof AVM!=='undefined'&&AVM[S.av.id]&&AVM[S.av.id].art?S.av.id:''}}else if(PTIT[l])r.it=PTIT[l];L.push(r)}return L}
+ const pxp=()=>Math.max(0,(+PF.c.pxp||0)-(+PF.mi.pb||0)),plv=()=>Math.min(PMAX,Math.floor(pxp()/PXL));
+ /* después de un rescate de perfil sus contadores viejos llegan de golpe: las misiones y el pase cuentan desde ahora (lo ya
+    cobrado se respeta: el pase se queda en el nivel más alto que ya cobró este mes) para que no se cobren solos (dic 2026) */
+@@ -108,7 +108,11 @@ window.__diaRebase=rebase;
+ const PSEQ={bu:'bu',wr:'w',ti:'t',fo:'fo',au:'a',ce:'ce',hz:'h',sk:'sk',ac:'ac'};
+ function wearNew(key){const[g,id]=String(key).split(':'),e=PSEQ[g];if(!e||!PF.eq)return false;const v=PF.eq[e];if(!(v===''||v==null||v===-1))return false;
+   PF.eq[e]=id;PF.eq=eqClean(PF.eq);if(PF.eq[e]!==id)return false;try{B.drawMe()}catch(x){}try{B.meSend()}catch(x){}return true}
+-function passCheck(){roll();const m=PF.mi.pm,lv=plv(),T=psTema(m),mes=MESES[+String(m).slice(5,7)-1]||'';let n=0;const sum={L:[],c:0,x:''};
++/* el animalito del nivel 30: se da al llegar y, a quien llegó antes de que estuviera dibujado (PF.rw['pav:'+mes]), en cuanto existe */
++function pavGive(m,l,cx){const S=psSetOf(m),id=S&&S.av&&S.av.id;if(!id||typeof AVM==='undefined'||!AVM[id]||!AVM[id].art||PF.own['av:'+id])return;
++  PF.own['av:'+id]=1;const T=psTema(m),mes=MESES[+String(m).slice(5,7)-1]||'';
++  B.UNQ.push({id:'pase',r:6,ic:'🎁',lab:`¡Completaste el ${T.p}!`,n:S.av.n,d:`Nivel ${l} · animalito exclusivo del pase de ${mes}`,x:(cx||'')+'Búscalo en tus animalitos'})}
++function passCheck(){roll();Object.keys(PF.rw).forEach(k=>{if(k.slice(0,4)==='pav:'){const m=k.slice(4),S=psSetOf(m);if(S&&S.av)pavGive(m,S.av.l,'')}});const m=PF.mi.pm,lv=plv(),T=psTema(m),mes=MESES[+String(m).slice(5,7)-1]||'';let n=0;const sum={L:[],c:0,x:''};
+   /* en un nivel grande primero sale su premio y después la estampa (stDrop enseña su aviso en cuanto cae) */
+   passOf(m).forEach(r=>{if(r.l>lv)return;const id='ps:'+m+':'+r.l,late=r.big&&!PF.rw['pp:'+m+':'+r.l];let x='',fresh=false;
+     if(!PF.rw[id]){PF.rw[id]=Date.now();n++;fresh=true;B.coinAdd(r.c);
+@@ -117,7 +121,7 @@ function passCheck(){roll();const m=PF.mi.pm,lv=plv(),T=psTema(m),mes=MESES[+Str
+     if(late){PF.rw['pp:'+m+':'+r.l]=Date.now();n++;const cx=fresh?`+${r.c} <i class=coin></i>${x} · `:'';
+       if(r.it){const it=itemOf(r.it),had=!!PF.own[r.it];PF.own[r.it]=1;const on=!had&&wearNew(r.it);
+         B.UNQ.push({id:'pase',r:Math.min(5,((it&&it.r)||3)+1),ic:T.e,lab:`¡Premio del ${T.p}!`,n:it?pnm(r.it):'Premio',d:`Nivel ${r.l} · solo en el pase de ${mes}`,x:cx+(had?'Ya lo tenías':on?'✨ Ya te lo pusimos':'Búscalo en el vestidor')})}
+-      if(r.av){PF.rw['pav:'+m]=Date.now();B.UNQ.push({id:'pase',r:6,ic:'❔',lab:`¡Completaste el ${T.p}!`,n:r.av,d:'Muy pronto: todavía lo estamos dibujando',x:(r.it?'':cx)+'Ya quedó guardado: te llega en cuanto esté listo'})}
++      if(r.av){PF.rw['pav:'+m]=Date.now();if(r.avid)pavGive(m,r.l,r.it?'':cx);else B.UNQ.push({id:'pase',r:6,ic:'❔',lab:`¡Completaste el ${T.p}!`,n:r.av,d:'Muy pronto: todavía lo estamos dibujando',x:(r.it?'':cx)+'Ya quedó guardado: te llega en cuanto esté listo'})}
+       if(fresh&&r.est)stDrop('pase');
+       return}
+     if(fresh){sum.L.push(r.l);sum.c+=r.c;sum.x+=x}});
+@@ -299,7 +303,7 @@ function tabSem(){const L=missions().filter(x=>x.g==='mw');return `<section clas
+    grandes se tocan para verlos en el probador 👁), los premios grandes juntos y cómo se ganan las estrellas */
+ const ORN='<svg viewBox="0 0 84 92" aria-hidden="true"><path d="M34 6h16v9H34z" fill="#c9a23a" stroke="#6b4a10" stroke-width="2"/><path d="M42 0a5 5 0 1 1 0 .1" fill="none" stroke="#c9a23a" stroke-width="2.5"/><circle cx="42" cy="54" r="37" fill="#d81b3c" stroke="#7a1022" stroke-width="3"/><path d="M8 48q34 14 68 0" stroke="#ffd23f" stroke-width="5" fill="none"/><path d="M8 62q34 14 68 0" stroke="#ffd23f" stroke-width="3" fill="none" opacity=".7"/><ellipse cx="28" cy="38" rx="9" ry="6" fill="#fff" opacity=".45" transform="rotate(-30 28 38)"/></svg>';
+ const PSDESC={bu:'Así se ven tus mensajes en el chat.',wr:'Así se ven tus respuestas en la tele.',ti:'Sale junto a tu nombre.',fo:'El fondo de tu animalito.',au:'Brilla alrededor de tu animalito.',ce:'Así llegas a la sala de la tele.',hz:'Tu caballo en la carrera del botón.'};
+-function psPv(r){if(r.av&&!r.it)return '<span class="ps-sil" aria-hidden="true">?</span>';if(r.it){const it=itemOf(r.it);let h='';try{h=it?B.shopPrev(it):''}catch(e){}return h||'🎁'}
++function psPv(r){if(r.av&&!r.it&&r.avid)return `<span class="ps-avi">${avSVG(r.avid,'ps-avs')}</span>`;if(r.av&&!r.it)return '<span class="ps-sil" aria-hidden="true">?</span>';if(r.it){const it=itemOf(r.it);let h='';try{h=it?B.shopPrev(it):''}catch(e){}return h||'🎁'}
+   return r.est?'<span class="ps-ic" aria-hidden="true">🧩</span>':'<span class="ps-ic" aria-hidden="true"><i class=coin></i></span>'}
+ function tabPase(){const m=PF.mi.pm,T=psTema(m),S=psSetOf(m),P=passOf(m),xp=pxp(),lv=plv(),in1=xp-lv*PXL,nav=+String(m).slice(5,7)===12;
+   const[y,mo]=String(m).split('-').map(Number),last=new Date(y,mo,0).getDate(),dd=+today().slice(8,10),left=Math.max(0,last-dd),mes=MESES[mo-1]||'';
+@@ -315,11 +319,11 @@ function tabPase(){const m=PF.mi.pm,T=psTema(m),S=psSetOf(m),P=passOf(m),xp=pxp(
+   /* la fila de premios: uno por casilla (el nivel 30 de diciembre trae dos: el título y el animalito) */
+   const R=[];P.forEach(r=>{if(r.it)R.push({r,it:r.it});if(r.av)R.push({r,av:r.av});if(!r.it&&!r.av)R.push({r})});
+   const card=({r,it,av})=>{const got=!!PF.rw['ps:'+m+':'+r.l]&&(!r.big||!!PF.rw['pp:'+m+':'+r.l]),st=got?' ok':r.l===lv+1?' now':'',big=r.big&&(it||av);
+-    const nm=it?pnm(it):av?av:r.est?'Estampa':'Monedas',sub=big?(av&&!it?'muy pronto':mes):`+${r.c} monedas`;
+-    return `<li class="ps-rw${st}${big?' big':''}${av?' ex':''}"${big&&it?` data-pstry="${esc(it)}" role="button" tabindex="0"`:''}>${big?'<span class="ps-tag">SOLO PASE</span>':''}<span class="ps-n">${r.l}</span><span class="ps-pv">${psPv(av?{av}:it?{it}:r)}</span><b>${esc(nm)}</b><small>${sub}</small></li>`};
++    const nm=it?pnm(it):av?av:r.est?'Estampa':'Monedas',sub=big?(av&&!it&&!r.avid?'muy pronto':mes):`+${r.c} monedas`;
++    return `<li class="ps-rw${st}${big?' big':''}${av?' ex':''}"${big&&it?` data-pstry="${esc(it)}" role="button" tabindex="0"`:''}>${big?'<span class="ps-tag">SOLO PASE</span>':''}<span class="ps-n">${r.l}</span><span class="ps-pv">${psPv(av?{av,avid:r.avid}:it?{it}:r)}</span><b>${esc(nm)}</b><small>${sub}</small></li>`};
+   const trk=`<div class="ps-trk" id="pstrk"><ol>${R.map(card).join('')}</ol></div>`;
+   const bigs=R.filter(x=>x.r.big),grid=bigs.length?`<h4 class="ps-h">🎁 Los premios grandes <small>solo en el pase de ${mes}: no se venden y no vuelven</small></h4><ol class="ps-grid">${bigs.map(card).join('')}</ol>`+
+-    (S&&S.av?`<section class="ps-next ex"><span class="ps-pv"><span class="ps-sil" aria-hidden="true">?</span></span><div><small>Nivel ${S.av.l}</small><b>${esc(S.av.n)}: muy pronto</b><span>Todavía lo estamos dibujando. Si llegas al nivel ${S.av.l} este mes, te lo guardamos y te llega en cuanto esté listo.</span></div></section>`:''):
++    (S&&S.av&&!(typeof AVM!=='undefined'&&AVM[S.av.id]&&AVM[S.av.id].art)?`<section class="ps-next ex"><span class="ps-pv"><span class="ps-sil" aria-hidden="true">?</span></span><div><small>Nivel ${S.av.l}</small><b>${esc(S.av.n)}: muy pronto</b><span>Todavía lo estamos dibujando. Si llegas al nivel ${S.av.l} este mes, te lo guardamos y te llega en cuanto esté listo.</span></div></section>`:''):
+     `<p class="dia-s">🏷️ Títulos del pase: ${Object.keys(PTIT).map(l=>`nivel ${l} «${esc((itemOf(PTIT[l])||{}).n||'')}»`).join(' · ')}.</p>`;
+   const e=evNow();
+   return head+next+trk+`<p class="dia-s ps-how">⭐ Juega (25, +15 si ganas), cumple misiones (40 del día, 150 de la semana${e&&e.big?', 80 las del evento':''}) y contesta la pregunta del día (20). Monedas en todos los niveles y una estampa cada 5.</p>`+grid}
+diff --git a/fuente/pruebas/tani.py b/fuente/pruebas/tani.py
+index d162e1a..e89a400 100644
+--- a/fuente/pruebas/tani.py
++++ b/fuente/pruebas/tani.py
+@@ -2,7 +2,7 @@ import os,sys
+ HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(os.path.join(HERE,'..','..'))+'/';sys.path.insert(0,HERE)
+ CHROME={'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else {}
+ from pinprueba import PIN,CRE
+-# Animalitos rediseñados (paso 5, estilo 1): los 26 (con el kaiju Lava de temporada) se dibujan recortados al círculo, cada copia con sus propios id,
++# Animalitos rediseñados (paso 5, estilo 1): los 27 (con el kaiju Lava de temporada y el burrito del pase) se dibujan recortados al círculo, cada copia con sus propios id,
+ # con piel, accesorio y fondo de la tienda; los que se mueven (kaiju, Chispita) se quedan quietos en el modo ligero.
+ import asyncio
+ from playwright.async_api import async_playwright
+@@ -30,16 +30,16 @@ async def main():
+         await A.goto('http://127.0.0.1:8790/index.html'); await A.wait_for_timeout(2000)
+         import json
+         L=await A.evaluate("JSON.stringify(AVS3.map(a=>({id:a.id,bg:a.bg})))"); C=CHK%L
+-        r=json.loads(await A.evaluate(C)); ok(r['n']==26 and not r['bad'],f"celular: los 26 animalitos con su recorte, piel, accesorio y fondo, sin id repetidos: {r['bad'][:4]}")
++        r=json.loads(await A.evaluate(C)); ok(r["n"]==27 and not r['bad'],f"celular: los 27 animalitos con su recorte, piel, accesorio y fondo, sin id repetidos: {r['bad'][:4]}")
+         ok(r['anim']>0,'los que se mueven traen su animación')
+         await A.evaluate("document.documentElement.classList.add('lite')")
+         r2=json.loads(await A.evaluate(C)); ok(r2['anim']==0 and not r2['bad'],'en modo ligero se quedan quietos')
+         await A.evaluate("document.documentElement.classList.remove('lite')")
+         ok(await A.evaluate("!!AVM.potra&&/>1<\\/text>/.test(AVM.potra.art)"),'la Potranca sigue corriendo con el número 1 (pista del acertijo)')
+-        ok(await A.evaluate("AVS3.filter(a=>!a.secret&&!a.lg&&!a.shop).length===17&&AVSHOP.filter(a=>!a.tp).length===5&&AVSHOP.some(a=>a.id==='lava'&&a.tp)"),'17 normales, 3 secretos o de logro, 5 de la tienda y el kaiju Lava de temporada')
++        ok(await A.evaluate("AVS3.filter(a=>!a.secret&&!a.lg&&!a.shop).length===17&&AVSHOP.filter(a=>!a.tp&&!a.ps).length===5&&AVSHOP.some(a=>a.id==='lava'&&a.tp)&&AVSHOP.some(a=>a.id==='burrito'&&a.ps)"),'17 normales, 3 secretos o de logro, 5 de la tienda, el kaiju Lava de temporada y el burrito del pase')
+         g=await (await b.new_context(viewport={'width':1280,'height':720})).new_page(); g.on('pageerror',lambda e:errs.append('tele '+str(e)))
+         await g.goto('http://127.0.0.1:8790/juego.html?modo=celulares&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000)
+-        r=json.loads(await g.evaluate(C)); ok(r['n']==26 and not r['bad'],f"tele: los 26 bien dibujados: {r['bad'][:4]}")
++        r=json.loads(await g.evaluate(C)); ok(r["n"]==27 and not r['bad'],f"tele: los 27 bien dibujados: {r['bad'][:4]}")
+         ok(await g.evaluate("document.querySelectorAll('.j-tav svg clipPath, #lobby svg clipPath').length>0||document.querySelectorAll('svg clipPath[id^=fg-avc]').length>0"),'en la sala de la tele ya salen los dibujos nuevos')
+         await g.evaluate("(()=>{const d=document.createElement('div');d.id='hz';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1a0b24;display:flex;flex-wrap:wrap;gap:6px;padding:10px';d.innerHTML=%s.map(a=>`<div style=\"width:118px;height:118px\">${avSVG(a.id)}</div>`).join('');document.body.appendChild(d)})()"%L)
+         await g.wait_for_timeout(300); await g.screenshot(path='ani_todos.png'); await g.evaluate("document.querySelector('#hz').remove()")
+diff --git a/fuente/pruebas/tpase.py b/fuente/pruebas/tpase.py
+index 1b68cb1..d3e17eb 100644
+--- a/fuente/pruebas/tpase.py
++++ b/fuente/pruebas/tpase.py
+@@ -59,16 +59,16 @@ async def main():
+         ok(await q.evaluate('document.querySelector("#diatabs [aria-pressed=true]").dataset.dt==="pase"'),'tocar el pase en chiquito abre la pestaña del pase')
+         # 3) diciembre = «Pase de Navidad» con sus premios
+         d=await q.evaluate('''(()=>{const B=document.querySelector("#diabody");return {t:B.textContent,rw:B.querySelectorAll(".ps-trk .ps-rw").length,tag:B.querySelectorAll(".ps-trk .ps-tag").length,
+-          orn:!!B.querySelector(".ps-orb.orn"),cane:!!B.querySelector(".ps-bar.cane"),sil:!!B.querySelector(".ps-sil"),nx:!!B.querySelector(".ps-next[data-pstry]"),
++          orn:!!B.querySelector(".ps-orb.orn"),cane:!!B.querySelector(".ps-bar.cane"),sil:!!B.querySelector(".ps-avi svg"),nx:!!B.querySelector(".ps-next[data-pstry]"),
+           big:__dia.PASS.filter(r=>r.big).map(r=>r.l),c1:__dia.PASS[0].c,c30:__dia.PASS[29].c,est:__dia.PASS.filter(r=>r.est).map(r=>r.l)}})()''')
+         ok('Pase de Navidad' in d['t'] and 'quedan 21 días' in d['t'],'diciembre es el «Pase de Navidad» y dice cuántos días quedan')
+         ok(d['orn'] and d['cane'],'el nivel va en una esfera y la barra es de bastón de caramelo')
+         ok(d['rw']==31 and d['tag']==9,f'la fila trae los 30 niveles (+ el animalito) y los 9 premios exclusivos marcados ({d["rw"]}, {d["tag"]})')
+         ok(d['big']==[4,8,12,16,20,24,27,30],f'premios grandes en los niveles {d["big"]}')
+         ok(d['c1']==60 and d['c30']==200 and d['est']==[5,10,15,20,25,30],f'fichas de {d["c1"]} a {d["c30"]} y estampa cada 5')
+-        for w in ['Esfera navideña','Bastón de caramelo','Duende del Tablero','Noche de posada','Luces de posada','Nevada','Reno','Leyenda del Pase de Navidad','Animalito exclusivo de Navidad','muy pronto']:
++        for w in ['Esfera navideña','Bastón de caramelo','Duende del Tablero','Noche de posada','Luces de posada','Nevada','Reno','Leyenda del Pase de Navidad','Burrito de posada']:
+             if w not in d['t']: ok(False,f'falta «{w}» en el pase')
+-        ok(d['sil'] and d['nx'],'el animalito sale en silueta con «?» y el siguiente premio grande se puede ver')
++        ok(d['sil'] and d['nx'],'el burrito del nivel 30 ya sale dibujado y el siguiente premio grande se puede ver')
+         # de dónde sale cada pieza (vestidor y sets)
+         d=await q.evaluate('''(()=>{const B=%s,E=%s,o=[];for(const l in B){const[k,id]=B[l].split(":"),t="🎟️ Pase de Navidad · nivel "+l+" · diciembre 2026";
+           const a=cosOrigin(E[k],id,__bt.PF),s=setTxt(B[l]);if(a!==t||s!==t)o.push([B[l],a,s])}return o})()'''%(json.dumps(BIG),json.dumps(EQ)))
+@@ -112,7 +112,10 @@ async def main():
+         d=await q.evaluate('''(()=>{const P=__bt.PF,B=%s;return {all:Object.values(B).every(k=>P.own[k]),pav:!!P.rw["pav:2026-12"],lv:__dia.plv(),
+           nq:__bt.UNQ.filter(u=>u.id==="pase").length,cards:__bt.UNQ.map(u=>u.n)}})()'''%json.dumps(BIG))
+         ok(d['all'] and d['lv']==30,'al nivel 30 ya tienes todas las piezas del pase')
+-        ok(d['pav'] and any('Animalito' in (n or '') for n in d['cards']),'el animalito exclusivo queda guardado para dártelo cuando exista')
++        ok(d['pav'] and any('Burrito' in (n or '') for n in d['cards']) and await q.evaluate('!!__bt.PF.own["av:burrito"]&&avList([]).some(a=>a.id==="burrito")'),'al nivel 30 te llega el burrito de posada y sale en tus animalitos')
++        # a quien llegó al nivel 30 antes de que estuviera dibujado, le llega solo
++        await unlClear(q); await q.evaluate('delete __bt.PF.own["av:burrito"];__dia.check()'); await q.wait_for_timeout(300)
++        ok(await q.evaluate('!!__bt.PF.own["av:burrito"]') and await _u(q,'__bt.UNQ.some(u=>u.n==="Burrito de posada")||document.querySelector("#unln").textContent.includes("Burrito")',4000),'a quien ya había llegado al nivel 30 también le llega el burrito')
+         await unlClear(q)
+         # se vuelve a revisar y no se cobra dos veces
+         c1=await q.evaluate('__bt.PF.coin');await q.evaluate('__dia.check()');ok(await q.evaluate('__bt.PF.coin')==c1,'no se cobra dos veces')
+diff --git a/tienda.js b/tienda.js
+index 84f2506..93c1c9b 100644
+--- a/tienda.js
++++ b/tienda.js
+@@ -64,7 +64,7 @@ const SHOP=[
+   {id:'bu_pnav',k:'bu',r:3,n:'Burbuja «Esfera navideña»',ns:1,ps:4,pm:'2026-12'},{id:'pnav',k:'wr',r:4,n:'Letras «Bastón de caramelo»',ns:1,ps:8,pm:'2026-12'},
+   {id:'ti_duende',k:'ti',r:3,n:'Duende del Tablero',ns:1,ps:12,pm:'2026-12',c:' tit-pnav'},{id:'fo_posada',k:'fo',r:4,n:'Fondo «Noche de posada»',ns:1,ps:16,pm:'2026-12'},
+   {id:'au_pnav',k:'au',r:5,n:'Aura «Luces de posada»',ns:1,ps:20,pm:'2026-12'},{id:'ce_pnav',k:'ce',r:4,n:'Entrada: «Nevada»',ns:1,ps:24,pm:'2026-12'},
+-  {id:'pnav',k:'hz',r:4,n:'Caballo «Reno»',ns:1,ps:27,pm:'2026-12'},{id:'ti_pnav',k:'ti',r:5,n:'Leyenda del Pase de Navidad',ns:1,ps:30,pm:'2026-12',c:' tit-pnavl'},
++  {id:'pnav',k:'hz',r:4,n:'Caballo «Reno»',ns:1,ps:27,pm:'2026-12'},{id:'burrito',k:'av',r:5,n:'Burrito de posada',ns:1,ps:30,pm:'2026-12'},{id:'ti_pnav',k:'ti',r:5,n:'Leyenda del Pase de Navidad',ns:1,ps:30,pm:'2026-12',c:' tit-pnavl'},
+   /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
+   {id:'au_kaiju',k:'au',r:5,n:'Aura «Magma vivo»',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras «Salen del rayo»',ns:1,tp:1},
+   {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja «Borde de lava»',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: «Nace del rayo»',ns:1,tp:1},
+@@ -208,11 +208,11 @@ const PSTEMA=[{n:'Reyes y Año Nuevo',p:'Pase de Reyes y Año Nuevo',e:'👑',c:
+   {n:'Vacaciones',p:'Pase de Vacaciones',e:'🏖️',c:['#1f7ad1','#ffd23f']},{n:'Regreso a clases',p:'Pase de Regreso a clases',e:'🎒',c:['#5a2a8a','#1fd1c1']},
+   {n:'Fiestas Patrias',p:'Pase de Fiestas Patrias',e:'🇲🇽',c:['#0d6b3a','#c8102e']},{n:'Halloween',p:'Pase de Halloween',e:'🎃',c:['#2a0f3a','#ff7a00']},
+   {n:'Día de Muertos',p:'Pase del Día de Muertos',e:'💀',c:['#4a1a66','#ff8a1a']},{n:'Navidad',p:'Pase de Navidad',e:'🎄',c:['#165a38','#7a1424']}];
+-const PSETS={'2026-12':{4:'bu:bu_pnav',8:'wr:pnav',12:'ti:ti_duende',16:'fo:fo_posada',20:'au:au_pnav',24:'ce:ce_pnav',27:'hz:pnav',30:'ti:ti_pnav',av:{l:30,n:'Animalito exclusivo de Navidad'}}};
++const PSETS={'2026-12':{4:'bu:bu_pnav',8:'wr:pnav',12:'ti:ti_duende',16:'fo:fo_posada',20:'au:au_pnav',24:'ce:ce_pnav',27:'hz:pnav',30:'ti:ti_pnav',av:{l:30,n:'Burrito de posada',id:'burrito'}}};
+ const psTema=m=>PSTEMA[(+String(m||'').slice(5,7)||1)-1]||PSTEMA[0];
+ const psSetOf=m=>PSETS[m]||null;
+ /* de qué pase sale una pieza ('bu:bu_pnav' → texto) o '' */
+-function psTxt(key){for(const m in PSETS){const S=PSETS[m];for(const l in S)if(S[l]===key)return `🎟️ ${psTema(m).p} · nivel ${l} · ${TPMES[+m.slice(5)-1]} ${m.slice(0,4)}`}return ''}
++function psTxt(key){for(const m in PSETS){const S=PSETS[m];if(S.av&&S.av.id&&key==='av:'+S.av.id)return `🎟️ ${psTema(m).p} · nivel ${S.av.l} · ${TPMES[+m.slice(5)-1]} ${m.slice(0,4)}`;for(const l in S)if(S[l]===key)return `🎟️ ${psTema(m).p} · nivel ${l} · ${TPMES[+m.slice(5)-1]} ${m.slice(0,4)}`}return ''}
+ /* las piezas de un pase que todavía se puede jugar (este mes o uno que viene): en el vestidor salen con candado */
+ function psLive(x){if(!x||!x.pm)return false;let d;try{d=typeof evToday==='function'?evToday():new Date()}catch(e){d=new Date()}return x.pm>=shopDay(d).slice(0,7)}
+ /* estampas (plan grande, dic 2026): las piezas de las colecciones ya no se venden, caen (diario.js) */

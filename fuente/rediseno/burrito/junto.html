@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#1a0b24;color:#fff;font:16px sans-serif">
+<script src="../../../avatars.js"></script><script src="../../../tienda.js"></script>
+<div id=r style="padding:16px"></div>
+<script>
+const L=(location.hash?location.hash.slice(1).split(','):['burrito','ajolote','cacomixtle','venado']);
+let h='<div style="display:flex;gap:18px;align-items:end">';
+L.forEach(id=>h+=`<div style="text-align:center"><div style="width:220px;height:220px">${avSVG(id,'x')}</div>${id}</div>`);
+h+='</div><div style="display:flex;gap:14px;margin-top:18px;align-items:center">';
+L.forEach(id=>h+=`<div style="width:56px;height:56px">${avSVG(id,'x')}</div>`);
+L.forEach(id=>h+=`<div style="width:30px;height:30px">${avSVG(id,'x')}</div>`);
+h+='</div><div style="margin-top:18px"><img src="../../burrito/ref/burrito.jpg" style="height:220px"></div>';
+document.getElementById('r').innerHTML=h;document.querySelectorAll('svg.x').forEach(s=>{s.style.width='100%';s.style.height='100%'});
+</script>

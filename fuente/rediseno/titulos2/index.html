@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Títulos con efecto propio · 2.ª versión</title>
+<!-- Muestra (no es parte del juego): usa los estilos y el armador DE VERDAD del juego (cmd.css, logros.js: titCls/titH).
+     ?v=1 = acomodo del video (una sección a la vez, 1280×720) · ?lite=1 = modo ligero (todo quieto) · ?s=leg|mit|sec|ant = solo esa -->
+<link rel="stylesheet" href="../../../cmd.css">
+<style>
+@font-face{font-family:'Lilita One';src:url(../../../fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:'Rubik';src:url(../../../fonts/rubik-700.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Rubik';src:url(../../../fonts/rubik-800.woff2) format('woff2');font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--disp:'Lilita One',Rubik,sans-serif}
+html{background:#120818}
+body{font-family:Rubik,sans-serif;color:#fff5f8;width:1280px;margin:0 auto}
+.pg{position:relative;width:1280px;height:720px;overflow:hidden;padding:20px 26px;
+  background:radial-gradient(60% 50% at 12% 0,rgba(255,45,138,.16),rgba(255,45,138,0)),radial-gradient(50% 50% at 100% 100%,rgba(31,209,193,.12),rgba(31,209,193,0)),#1a0b24}
+.hd{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.hd h1{font:400 32px var(--disp)}.hd h1 em{color:#ff2d8a;font-style:normal}
+.hd p{font:700 14.5px Rubik;color:#c8a8d6}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.cell{position:relative;background:#2a1238;border-radius:18px;padding:12px 14px 10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);display:flex;flex-direction:column;min-width:0}
+.cell h3{font:800 11.5px Rubik;letter-spacing:.06em;text-transform:uppercase;color:#a983bf;display:flex;justify-content:space-between}
+.cell h3 i{font-style:normal;color:#ff7ab8}
+.big{flex:1;display:flex;align-items:center;justify-content:center;padding-top:14px;min-height:74px;font:800 30px Rubik,sans-serif}
+.g3 .big{font-size:36px}.sec .big{font-size:40px;min-height:104px}
+.row{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.06);font:700 15px Rubik,sans-serif;margin-top:8px}
+.row .j-pav{flex:none;display:block;width:30px;height:30px;margin-right:2px}.row .j-pav svg{width:100%;height:100%}.row .j-pav.aura{border-radius:50%}
+.row .nm{min-width:0}
+.row .j-ptit{font-style:normal;font-size:.78em;color:#ffd76a;font-weight:800}
+.cell p{font:700 11.5px/1.3 Rubik;color:#c8a8d6;margin-top:7px;min-height:30px}
+/* «Antes y ahora» */
+.ant{display:grid;grid-template-columns:150px 1fr 1fr;gap:12px 14px;align-items:stretch}
+.ant .lb{display:flex;align-items:center;font:400 22px var(--disp);color:#ffb627}
+.ant .lb small{display:block;font:700 12.5px Rubik;color:#c8a8d6}
+.ant .col{font:400 24px var(--disp);text-align:center;color:#c8a8d6}
+.ant .cell .big{font-size:34px}
+.ant .old{opacity:1}
+.lob{margin:14px 0 0 164px}.lob>b{display:block;font:400 18px var(--disp);color:#c8a8d6;margin-bottom:6px}
+#lobg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px}#lobg .row{margin:0}
+.tag{position:absolute;right:12px;top:10px;font:800 11px Rubik;padding:2px 8px;border-radius:8px;background:#3a1a4e;color:#c8a8d6}
+.tag.nw{background:#ff2d8a;color:#fff}
+/* video: una sección a la vez */
+body.vid{width:1280px;height:720px;overflow:hidden}
+body.vid .pg{position:absolute;left:0;top:0;opacity:0;transition:opacity .35s}
+body.vid .pg.on{opacity:1}
+</style></head><body>
+
+<section class="pg" id="ant">
+  <div class="hd"><h1>Títulos <em>con efecto propio</em> · antes y ahora</h1><p>Antes, todos los de una rareza se veían igual. Ahora cada logro trae el suyo.</p></div>
+  <div class="ant" id="antg"></div>
+  <div class="lob"><b>Así se ven junto al nombre (la sala de la tele)</b><div id="lobg"></div></div>
+</section>
+<section class="pg" id="leg">
+  <div class="hd"><h1>Legendarios</h1><p>Su tema y un movimiento sencillo</p></div>
+  <div class="grid g4" id="gleg"></div>
+</section>
+<section class="pg" id="mit">
+  <div class="hd"><h1>Míticos</h1><p>Dos capas y partículas</p></div>
+  <div class="grid g3" id="gmit"></div>
+</section>
+<section class="pg sec" id="sec">
+  <div class="hd"><h1>Secretos</h1><p>Lo mejor: una historia corta en cada uno</p></div>
+  <div class="grid g3" id="gsec"></div>
+</section>
+
+<script src="../../../avatars.js"></script>
+<script src="../../../logros.js"></script>
+<script src="../../../auras.js"></script>
+<script src="../../../tienda.js"></script>
+<script>
+const Q=new URLSearchParams(location.search);
+if(Q.get('lite')==='1')document.documentElement.classList.add('lite');
+const D={rayo:['ajolote','Un fogonazo cruza la palabra y el rayito chisporrotea'],guante:['zorro','Brillo de seda de punta a punta y una estrellita'],
+ relperf:['quetzal','Una barra de carga se llena y salta un destello'],piedad:['jaguar','Da el madrazo: se infla, se pone al blanco y sale la onda'],
+ trueno:['coyote','Truena: dos relámpagos la iluminan y retumba'],sabio:['tortuga','Una pluma escribe su renglón de oro'],
+ asalto:['tlacuache','Con su antifaz; la linterna del guardia la barre'],barrida:['pinguino','Una franja la deja limpia y le brotan destellos'],
+ helios:['potra','Oro de sol con el azul de la corredora; su sol gira'],imparable:['xolo','Letras de brasa: la lumbre corre por dentro'],
+ gigantes:['armadillo','Una piedrita le tumba la corona… y regresa'],
+ rompe:['mono','Cada letra es un gajo de la ruleta; se cuartea y truena'],invicto:['venado','Se prenden 5 estrellas, una por partida, y brilla el escudo'],
+ perfecto:['flamenco','Un arcoíris la recorre sin un error y se abre un aro de oro'],gente:['guacamaya','Hace «la ola» (cada letra se levanta y se pone rosa) y vuela confeti'],
+ remontada:['iguana','Las letras toman impulso y despegan; suben flechitas'],luz:['colibri','Destellos rapidísimos y estelas de luz por detrás'],
+ travieso:['chispita','Brincan en fila… pero la segunda siempre se adelanta'],muralla:['tortuga','Se prenden 10 piedras de oro y una bola de fuego rebota'],
+ bicampeon:['panda','Dos coronitas, una por mes, que se mecen por turnos'],
+ gemelos:['ajolote','Dos esferas se encuentran justo en medio… y los colores quedan al revés'],
+ tigres:['jaguar','Tres zarpazos, justo a 0.333 s uno del otro'],filo:['colibri','Las marquitas se apagan y en el último segundo un corte la parte'],
+ destino:['monarca','La flecha corre, se frena… se detiene y sale el ×4'],mente:['ajolote','Un «#1» va prendiendo las letras como foquitos del tablero']};
+const NM=['Ana','Beto','Caro','Dani','Eli','Fer','Gabo','Iris','Juan','Karla','Leo'];
+const tt=id=>'«'+lgTitle(id)+'»';
+function cell(id,k){const [av,d]=D[id];const r=RAR[LGM[id].r];
+  return `<div class="cell"><h3><span>${esc0(LGM[id].n)}</span><i>${r.n}</i></h3>
+  <div class="big"><span class="${titCls(id).trim()}">${titH(id,tt(id),0)}</span></div>
+  <div class="row"><span class="j-pav${auraCls('lg_'+id)}">${avSVG(av)}</span><span class="nm">${NM[k%NM.length]} <em class="j-ptit${titCls(id)}">${titH(id,tt(id),1)}</em></span></div>
+  <p>${d}</p></div>`}
+function esc0(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}
+const L=['rayo','guante','relperf','piedad','trueno','sabio','asalto','barrida','helios','imparable','gigantes'],
+ M=['rompe','invicto','perfecto','gente','remontada','luz','travieso','muralla','bicampeon'],S=['gemelos','tigres','filo','destino','mente'];
+document.getElementById('gleg').innerHTML=L.map(cell).join('');
+document.getElementById('gmit').innerHTML=M.map(cell).join('');
+document.getElementById('gsec').innerHTML=S.map(cell).join('');
+/* antes (la clase vieja de su rareza) y ahora */
+const A=[['rayo','tit-leg','Legendario'],['invicto','tit-mit','Mítico'],['tigres','tit-sec','Secreto']];
+document.getElementById('antg').innerHTML='<div></div><div class="col">Antes</div><div class="col">Ahora</div>'+A.map(([id,old,rn],k)=>`<div class="lb"><span>${rn}<small>${esc0(LGM[id].n)}</small></span></div>
+ <div class="cell"><span class="tag">igual para todos los ${rn.toLowerCase()}s</span><div class="big"><span class="${old}">${tt(id)}</span></div>
+  <div class="row"><span class="j-pav${auraCls('lg_'+id)}">${avSVG(D[id][0])}</span><span class="nm">${NM[k]} <em class="j-ptit ${old}">${tt(id)}</em></span></div></div>
+ <div class="cell"><span class="tag nw">el suyo</span><div class="big"><span class="${titCls(id).trim()}">${titH(id,tt(id),0)}</span></div>
+  <div class="row"><span class="j-pav${auraCls('lg_'+id)}">${avSVG(D[id][0])}</span><span class="nm">${NM[k]} <em class="j-ptit${titCls(id)}">${titH(id,tt(id),1)}</em></span></div></div>`).join('');
+document.getElementById('lobg').innerHTML=['gigantes','helios','luz','gemelos','destino','mente'].map((id,k)=>`<div class="row"><span class="j-pav${auraCls('lg_'+id)}">${avSVG(D[id][0])}</span><span class="nm">${NM[k+3]} <em class="j-ptit${titCls(id)}">${titH(id,tt(id),1)}</em></span></div>`).join('');
+/* que los nombres largos quepan en su tarjeta (achica la letra de esa tarjeta) */
+function fit(){document.querySelectorAll('.cell .big').forEach(b=>{const s=b.firstElementChild;if(!s)return;b.style.fontSize='';const max=b.clientWidth-40;let f=parseFloat(getComputedStyle(b).fontSize);
+  while(s.getBoundingClientRect().width>max&&f>14){f-=1;b.style.fontSize=f+'px'}})}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);fit();
+/* acomodo */
+const only=Q.get('s');if(only)document.querySelectorAll('.pg').forEach(p=>{if(p.id!==only)p.remove()});
+if(Q.get('v')==='1'){document.body.classList.add('vid');const P=[...document.querySelectorAll('.pg')],T=(Q.get('t')||'6,9,9,10').split(',').map(Number);let i=0;
+  const go=()=>{P.forEach((p,k)=>p.classList.toggle('on',k===i));if(i<P.length-1)setTimeout(()=>{i++;go()},(T[i]||8)*1000);else window.__done=1};
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{fit();window.__go=1;go()},300))}
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+Demos que esperan el visto bueno del dueño (dic 2026), guardadas como parches para que no se pierdan.
+No son parte del juego: se aplican cuando las apruebe, con  git apply -3 fuente/rediseno/parches/<nombre>.patch
+(-3 usa la base de git si el código ya cambió desde que se hicieron), y luego python3 fuente/juego/build.py.
+Los videos, imágenes y scripts de las demos ya están en su carpeta de fuente/rediseno (el parche solo trae el código del juego).
+
+- titulos.patch : títulos con efecto propio (legendario, mítico, secreto y Atemporal). Video: fuente/rediseno/titulos2/ (grabar_titulos2.py).
+- atmb.patch    : Atemporal B «Tiempo borrado» en el juego (letras «El corte», aura con desgarre, entrada, robo, remontada,
+                  tablero perfecto y rompe ruletas del creador). Video: fuente/rediseno/vitrina/atmb.mp4 (grabar.py atmb).
+- burrito.patch : animalito «Burrito de posada» (premio del nivel 30 del Pase de Navidad), calcado de la imagen del dueño.
+                  Imágenes: fuente/rediseno/burrito/ (junto.html).
