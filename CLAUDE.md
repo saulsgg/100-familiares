@@ -594,6 +594,11 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
       los pedazos (se animan la ruleta y su copia de encima).
     Piezas: aura (con el desgarre), letras A/B (igual que la 6.ª: que escoja), título, burbuja y fondo como en la 6.ª, entrada, robo
     grande, remontada, tablero perfecto y rompe ruletas. Caballo: el «Galope congelado» de la A.
+    ✅ **APROBADO (dic 2026: «te quedó increíble», «ya no le toques a los efectos de nada, está perfecto»)**. Escogió las letras
+    **B «El corte»**. Único cambio: el **marco del aura más angosto** (hecho en `prop_atm7.js`: la banda de la dimensión roja ahora va
+    de r 98 a 118 en vez de 98 a 132, y los aros, el halo, los arcos y los pedacitos que orbitan se acercaron; las animaciones,
+    iguales). Lo que vio «lento» en la entrada y el robo es la repetición en cámara lenta de la vitrina y los brincos a propósito
+    del tiempo borrado (no es error). **Falta: pasarlo al juego** con los ids del creador (como la A; el creador tendrá los dos).
   - 📨 **Kaiju volcán (Lava), 2.ª ronda** (dic 2026; el dueño pidió rehacerlo todo con el nivel de Papupistan/Caprini, menos el robo
     que derrite, y que las letras salgan de un «rayo atómico de lava»): `prop_lava2.js` → `lava2.mp4`. A «Aliento atómico» (cristales de
     ámbar que se encienden uno por uno y el rayo de lava) / B «Corazón del volcán» (costra que se rompe, pisadas que agrietan, erupción,

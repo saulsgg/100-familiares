@@ -184,23 +184,23 @@
       return`<animateTransform attributeName="transform" type="rotate" values="${V.map(v=>`${q(v*dir)} 100 100`).join(';')}" keyTimes="${KT.map(x=>q(x)).join(';')}" dur="${q(T*n)}s" repeatCount="indefinite"/>`};
     let arcs='',frg='',sh='';
     for(let k=0;k<3;k++){const a=k*120;
-      arcs+=`<path d="${arcP(114,a-24,a+28)}" fill="none" stroke="${CR}" stroke-opacity=".16" stroke-width="5" stroke-linecap="round"/>`+
-        `<path d="${arcP(114,a-12,a+40)}" fill="none" stroke="${CR}" stroke-opacity=".36" stroke-width="5.5" stroke-linecap="round"/>`+
-        `<path d="${arcP(114,a,a+52)}" fill="none" stroke="${CR}" stroke-width="6.5" stroke-linecap="round"/><path d="${arcP(114,a+6,a+46)}" fill="none" stroke="${CRW}" stroke-width="1.8" stroke-linecap="round"/>`}
-    for(let k=0;k<4;k++){const a=k*90+45,P=(d,s,o)=>{const t=(a-d)*Math.PI/180,x=100+Math.cos(t)*147,y=100+Math.sin(t)*147;return`<polygon points="0,${-s} ${q(s*.75)},${q(s*.55)} ${q(-s*.7)},${q(s*.6)}" transform="translate(${q(x)} ${q(y)}) rotate(${q(a-d+30)})" fill="url(#a6-sh)" stroke="${CRW}" stroke-width=".7" opacity="${o}"/>`};
+      arcs+=`<path d="${arcP(110,a-24,a+28)}" fill="none" stroke="${CR}" stroke-opacity=".16" stroke-width="5" stroke-linecap="round"/>`+
+        `<path d="${arcP(110,a-12,a+40)}" fill="none" stroke="${CR}" stroke-opacity=".36" stroke-width="5.5" stroke-linecap="round"/>`+
+        `<path d="${arcP(110,a,a+52)}" fill="none" stroke="${CR}" stroke-width="6.5" stroke-linecap="round"/><path d="${arcP(110,a+6,a+46)}" fill="none" stroke="${CRW}" stroke-width="1.8" stroke-linecap="round"/>`}
+    for(let k=0;k<4;k++){const a=k*90+45,P=(d,s,o)=>{const t=(a-d)*Math.PI/180,x=100+Math.cos(t)*126,y=100+Math.sin(t)*126;return`<polygon points="0,${-s} ${q(s*.75)},${q(s*.55)} ${q(-s*.7)},${q(s*.6)}" transform="translate(${q(x)} ${q(y)}) rotate(${q(a-d+30)})" fill="url(#a6-sh)" stroke="${CRW}" stroke-width=".7" opacity="${o}"/>`};
       frg+=P(16,6,.18)+P(8,6.5,.4)+P(0,7,1)}
     for(let k=0;k<10;k++){const a=(k*36+(k%2)*14)*Math.PI/180,x=100+Math.cos(a)*84,y=100+Math.sin(a)*84,dx=Math.cos(a)*(46+(k%3)*14),dy=Math.sin(a)*(46+(k%3)*14),s=9+(k%3)*4;
       sh+=`<polygon points="0,${-s} ${q(s*.8)},${q(s*.5)} ${q(-s*.6)},${q(s*.7)}" fill="url(#a6-sh)" stroke="${CRW}" stroke-width=".8" opacity="0"><animateTransform attributeName="transform" type="translate" values="${q(x)} ${q(y)};${q(x)} ${q(y)};${q(x+dx)} ${q(y+dy)};${q(x+dx)} ${q(y+dy)}" keyTimes="0;${E};${q(E+.1)};1" dur="${T}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" additive="sum" values="0;0;${120+k*20};${120+k*20}" keyTimes="0;${E};${q(E+.1)};1" dur="${T}s" repeatCount="indefinite"/>${AN('opacity','0;0;1;0;0',`0;${E};${q(E+.004)};${q(E+.1)};1`,T)}</polygon>`}
     const defs=`<defs><linearGradient id="a6-sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${CRW}"/><stop offset=".35" stop-color="${CRL}"/><stop offset=".7" stop-color="${MG}"/><stop offset="1" stop-color="#2a0638"/></linearGradient>`+
-      `<radialGradient id="a6-halo" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="150"><stop offset=".6" stop-color="${CR}" stop-opacity="0"/><stop offset=".72" stop-color="${CR}" stop-opacity=".5"/><stop offset=".82" stop-color="${MG}" stop-opacity=".28"/><stop offset=".98" stop-color="${PU}" stop-opacity="0"/></radialGradient>`+
-      `<radialGradient id="a6-mg" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="132"><stop offset=".74" stop-color="#000"/><stop offset=".79" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>`+
-      `<mask id="a6-m" maskUnits="userSpaceOnUse" x="-40" y="-40" width="280" height="280"><circle cx="100" cy="100" r="132" fill="url(#a6-mg)"/></mask></defs>`;
-    const back=defs+`<circle cx="100" cy="100" r="150" fill="url(#a6-halo)"/>`+
+      `<radialGradient id="a6-halo" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="132"><stop offset=".7" stop-color="${CR}" stop-opacity="0"/><stop offset=".8" stop-color="${CR}" stop-opacity=".5"/><stop offset=".88" stop-color="${MG}" stop-opacity=".28"/><stop offset=".98" stop-color="${PU}" stop-opacity="0"/></radialGradient>`+
+      `<radialGradient id="a6-mg" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="118"><stop offset=".83" stop-color="#000"/><stop offset=".87" stop-color="#fff"/><stop offset=".95" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>`+
+      `<mask id="a6-m" maskUnits="userSpaceOnUse" x="-40" y="-40" width="280" height="280"><circle cx="100" cy="100" r="118" fill="url(#a6-mg)"/></mask></defs>`;
+    const back=defs+`<circle cx="100" cy="100" r="132" fill="url(#a6-halo)"/>`+
       `<g mask="url(#a6-m)"><g>${sk(4,26,-1)}<image href="${TEX.neb}" x="-60" y="-60" width="320" height="320" preserveAspectRatio="none" opacity=".95"/></g><g>${sk(2,40,1)}<image href="${TEX.s2}" x="-20" y="-20" width="240" height="240"/><image href="${TEX.s1}" x="-20" y="-20" width="240" height="240"/></g></g>`+
       `<circle cx="100" cy="100" r="101" fill="none" stroke="${CR}" stroke-opacity=".25" stroke-width="8"/><circle cx="100" cy="100" r="101" fill="none" stroke="${CRL}" stroke-width="1.6"/>`+
-      `<circle cx="100" cy="100" r="128" fill="none" stroke="${CRL}" stroke-opacity=".85" stroke-width="1.3"/>`+
-      `<g>${sk(2,50,-1)}<circle cx="100" cy="100" r="137" fill="none" stroke="${CRW}" stroke-opacity=".78" stroke-width="3" stroke-dasharray="34 8 6 8 58 10 4 10 20 8"/></g>`+
-      `<circle cx="100" cy="100" r="142" fill="none" stroke="${PU}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 7"/>`+
+      `<circle cx="100" cy="100" r="116" fill="none" stroke="${CRL}" stroke-opacity=".85" stroke-width="1.3"/>`+
+      `<g>${sk(2,50,-1)}<circle cx="100" cy="100" r="121" fill="none" stroke="${CRW}" stroke-opacity=".78" stroke-width="2.6" stroke-dasharray="30 7 5 7 51 9 4 9 18 7"/></g>`+
+      `<circle cx="100" cy="100" r="125" fill="none" stroke="${PU}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 7"/>`+
       `<g>${sk(1,100,1)}${arcs}</g><g>${sk(2,70,1)}${frg}</g>`;
     /* la abertura del corte (como en la 5.ª ronda) */
     /* 7.ª ronda: la abertura es un DESGARRE de orillas dentadas (como en las piezas grandes): sus orillas brillan y se separan */
