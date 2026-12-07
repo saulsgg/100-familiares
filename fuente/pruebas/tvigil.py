@@ -37,7 +37,7 @@ async def main():
         f=None
         for k in range(40):
             f=await fr(A)
-            if f and await f.evaluate('typeof apply==="function"&&typeof V!=="undefined"'): break
+            if f and await f.evaluate('document.readyState==="complete"&&!!document.querySelector("#ts0")'): break
             await A.wait_for_timeout(250)
         ok(bool(f),'el celular trae el juego en vivo (ver.html)')
         # 1) la tele repite la vista aunque no cambie nada (cada 3 s)
@@ -45,16 +45,17 @@ async def main():
         await A.wait_for_timeout(7000); n=await f.evaluate('window.__n')
         ok(n>=2,f'sin cambios, en 7 s le llegaron {n} vistas repetidas (si una se pierde, se pone al día sola)')
         # 2) una parte que truena ya no congela lo demás
-        await f.evaluate('window.__marca=1;window.hudPanel=()=>{throw new Error("prueba: falla una parte")}')
+        # el código de ver.html va en un bloque: cambiar window.apply no lo toca. Para que una parte truene se le quita lo que usa
+        await f.evaluate('window.__marca=1;document.querySelector("#rn").remove();0')
         await g.evaluate('__j.G.sc[1]=37'); await A.wait_for_timeout(1200)
         ok(await f.evaluate('document.querySelector("#ts1").textContent.trim()')=='37','aunque una parte truene, el marcador del juego en vivo se sigue actualizando')
         # 3) si truena seguido, se recarga sola (una vez)
         for k in range(4): await g.evaluate(f'__j.G.sc[0]={10+k}'); await A.wait_for_timeout(1700)
         got=False
-        for k in range(30):
+        for k in range(60):
             f2=await fr(A)
             try:
-                if f2 and await f2.evaluate('typeof V!=="undefined"&&!window.__marca'): got=True; break
+                if f2 and await f2.evaluate('document.readyState==="complete"&&!!document.querySelector("#ts0")&&!window.__marca'): got=True; break
             except Exception: pass
             await A.wait_for_timeout(300)
         ok(got,'si la vista truena seguido, se recarga sola')
@@ -63,13 +64,15 @@ async def main():
         ok(await f.evaluate('document.querySelector("#ts0").textContent.trim()')=='13','la vista recargada trae el marcador al día')
         # 4) si se congela (deja de contestar), también
         await A.wait_for_timeout(20500)
-        await f.evaluate('window.__marca=1;window.apply=()=>{}')
+        # congelada: la vista deja de hablar con el celular (se le cambia «parent», que el navegador deja reemplazar): ya no
+        # acepta lo que le llega ni contesta ver-ok, como si se hubiera trabado
+        await f.evaluate('window.__marca=1;window.parent={postMessage(){}};0')
         await g.evaluate('__j.G.sc[0]=55')
         got=False
-        for k in range(40):
+        for k in range(60):
             f2=await fr(A)
             try:
-                if f2 and await f2.evaluate('typeof V!=="undefined"&&!window.__marca&&document.querySelector("#ts0").textContent.trim()==="55"'): got=True; break
+                if f2 and await f2.evaluate('document.readyState==="complete"&&!!document.querySelector("#ts0")&&!window.__marca&&document.querySelector("#ts0").textContent.trim()==="55"'): got=True; break
             except Exception: pass
             await A.wait_for_timeout(400)
         ok(got,'si la vista se congela (no contesta), en unos segundos se recarga y se pone al día')

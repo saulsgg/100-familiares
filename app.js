@@ -425,7 +425,7 @@ function verSend(v){const f=$('#gvf');if(isFinite(P.hoff))v._d=performance.timeO
    mensaje; si en 6 s no contestó lo que se le mandó (se congeló) o truena 3 veces en 15 s, se recarga sola sin salir de la sala
    (como mucho una vez cada 20 s; por errores, una vez cada 2 min: lo demás de la vista se sigue actualizando igual) y la tele lo anota en el registro de red de la sala. Y si el botón de este celular se quedó
    esperando mientras la tele ya está en otra cosa (se perdió el aviso), se acomoda solo. */
-const VW={pend:0,errs:[],rl:0,at:0,stk:0,n:0};
+const VW={pend:0,errs:[],rl:-1e9,erl:-1e9,at:0,stk:0,n:0};
 function verReload(why,m){const f=$('#gvf'),now=performance.now();if(!f||!f.dataset.on||now-VW.rl<20000)return false;VW.rl=now;VW.n++;VW.pend=0;VW.errs=[];VERok=false;VW.at=now;
   try{psend({t:'vlog',k:why,m:String(m||'').slice(0,100),n:VW.n})}catch(e){}f.src='about:blank';later(60,()=>{f.src='ver.html'});return true}
 document.addEventListener('visibilitychange',()=>{VW.pend=0});
@@ -438,7 +438,7 @@ function sfR(n,vol,rate){if(!AC||!BUF[n])return;try{const s=AC.createBufferSourc
 addEventListener('message',e=>{const f=$('#gvf');if(!f||e.source!==f.contentWindow)return;const d=e.data||{};
   if(d.t==='ver-listo'){VERok=true;VW.pend=0;VW.at=0;if(GV)verSend(GV);return}
   if(d.t==='ver-ok'){VW.pend=0;return}
-  if(d.t==='ver-err'){const now=performance.now();VW.errs=VW.errs.filter(x=>now-x<15000);VW.errs.push(now);if(VW.errs.length>=3&&now-(VW.erl||-1e9)>120000&&verReload('err',d.m))VW.erl=now;return}
+  if(d.t==='ver-err'){const now=performance.now();VW.errs=VW.errs.filter(x=>now-x<15000);VW.errs.push(now);if(VW.errs.length>=3&&now-VW.erl>120000&&verReload('err',d.m))VW.erl=now;return}
   if(d.t==='snd'&&gvOn()&&typeof d.n==='string'){if(d.n==='boing')boing();else{if(!BUF[d.n])loadOne(d.n);sfR(d.n,+d.vol||.85,+d.rate||1)}}});
 function gvDraw(v){const old=GV;GV=v;gvShow();verSend(v);drawCmdBar();if(!$('#chat').hidden){chatRev();chatLive()}$('#v-play').classList.toggle('ingame',!!v.ph);if(!$('#ask').hidden)drawAskRev();if(!v.on)return;const snd=false;
   [0,1].forEach(t=>{$('#gvs'+t).textContent=v.sc[t];if(P.st)$('#gva'+t).innerHTML=avSVG(P.st.av[t]);

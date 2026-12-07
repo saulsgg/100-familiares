@@ -1,6 +1,6 @@
 # IA para respuestas parecidas (v94): la tele le pregunta al servidor (/ia/juzgar) solo cuando lo que escribieron no sale igual.
 # Aquí el servidor se imita: «alto» cuenta sola, «medio» decide el admin, «bajo» es ✕, y si no contesta sigue como siempre.
-import os,sys,json
+import os,sys,json,time
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(os.path.join(HERE,'..','..'))+'/';sys.path.insert(0,HERE)
 CHROME={'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else {}
 from pinprueba import PIN,CRE
@@ -15,14 +15,15 @@ bad=[]
 def ok(c,msg):
     print(('ok  ' if c else 'MAL ')+msg)
     if not c: bad.append(msg)
-FAKE={'lomito':(0,'alto'),'minino':(1,'medio'),'zzqq':(-1,'bajo'),'perrito':(0,'alto')}
-SEEN=[]
+FAKE={'xoloitzcuintle':(0,'alto'),'felino':(1,'medio'),'zzqq':(-1,'bajo'),'sabueso':(0,'alto')}
+# ojo: palabras que el comparador NO acepta solo (lomito, minino, perrito… ya son sinónimos en j_match.js y no llegan a la IA)
+SEEN=[];TREQ={}
 async def ia(route):
     rq=route.request
     if rq.method=='OPTIONS':
         return await route.fulfill(status=204,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST,OPTIONS','Access-Control-Allow-Headers':'content-type'})
     b=json.loads(rq.post_data or '{}'); SEEN.append(b)
-    if b.get('t','').lower()=='lento': await asyncio.sleep(6)
+    if b.get('t','').lower()=='lento': TREQ['lento']=time.time(); await asyncio.sleep(12)
     i,s=FAKE.get(b.get('t','').lower(),(-1,'bajo'))
     await route.fulfill(status=200,headers={'Access-Control-Allow-Origin':'*','content-type':'application/json'},body=json.dumps({'i':i,'s':s}))
 async def answer(g,P,txt):
@@ -59,20 +60,20 @@ async def main():
         await until(g,'__j.R&&__j.R.phase==="play"&&__j.R.ctl===0',12000); await g.wait_for_timeout(1000)
         await g.evaluate("(()=>{const R=__j.R,L=['Perro','Gato','Pájaro','Tortuga','Pez','Hámster','Iguana','Ratón'];for(let i=0;i<R.n;i++)R.q.a[i]=[L[i%L.length],40-i*4,[]]})()")
         # 1) «alto»: cuenta sola
-        await answer(g,[A],'lomito')
-        await until(g,'__j.R.rev[0]',10000); ok(True,'«lomito»: la IA está segura → se destapa «Perro» sola')
+        await answer(g,[A],'xoloitzcuintle')
+        await until(g,'__j.R.rev[0]',10000); ok(True,'«xoloitzcuintle»: la IA está segura → se destapa «Perro» sola')
         ok('🤖' in (await g.text_content('#note') or ''),'la tele avisa que lo dijo la IA')
         ok(len(SEEN)>=1 and set(SEEN[-1].keys())<={'q','t','a'} and 'Ana' not in json.dumps(SEEN[-1]) and 'Perro' in SEEN[-1]['a'][0],'a la IA solo le llega la pregunta, lo que escribieron y las respuestas (nada de nombres)')
         # 2) «medio»: decide el admin
         await g.wait_for_timeout(2500)
-        await answer(g,[A],'minino')
+        await answer(g,[A],'felino')
         await until(g,"!!document.querySelector('#arbm')&&!document.querySelector('#arbm').hidden",10000)
-        ok('IA' in (await g.text_content('#arbmv')),'«minino»: la IA no está segura → pregunta «¿Cuenta?» y decide el admin')
+        ok('IA' in (await g.text_content('#arbmv')),'«felino»: la IA no está segura → pregunta «¿Cuenta?» y decide el admin')
         await g.click('#arbm [data-arb="1"]'); await until(g,'__j.R.rev[1]',6000); ok(True,'el admin dijo que sí → «Gato»')
         # 3) una que ya salió: «ya salió»
         await g.wait_for_timeout(2500); x0=await g.evaluate('__j.R.x||0')
-        await answer(g,[A],'perrito')
-        await until(g,f'(__j.R.x||0)>{x0}',10000); ok(True,'«perrito» (ya había salido «Perro») cuenta como «ya salió» (✕)')
+        await answer(g,[A],'sabueso')
+        await until(g,f'(__j.R.x||0)>{x0}',10000); ok(True,'«sabueso» (ya había salido «Perro») cuenta como «ya salió» (✕)')
         # 4) «bajo»: ✕ normal
         await g.wait_for_timeout(2500); x0=await g.evaluate('__j.R.x||0')
         n0=len(SEEN)
@@ -83,10 +84,11 @@ async def main():
         if await g.evaluate('__j.R.phase==="play"'): await answer(g,[A],'nada')
         await until(g,'__j.R.phase==="steal"||__j.R.phase==="done"',12000)
         if await g.evaluate('__j.R.phase==="steal"'):
-            await until(B,OPEN,12000); import time; t0=time.time()
+            await until(B,OPEN,12000)
             await B.click('#aski'); await B.keyboard.type('lento',delay=25); await B.keyboard.press('Enter')
-            await until(g,'__j.R.phase!=="steal"',15000); el=time.time()-t0
-            ok(el<9,f'si la IA tarda, a los 4 s se sigue como siempre (tardó {el:.1f} s)')
+            await until(g,'__j.R.phase!=="steal"',20000); el=time.time()-TREQ.get('lento',time.time())
+            # la IA de mentira tarda 12 s: si la tele la esperara, tardaría 12 s o más; a los 4 s debe seguir como siempre
+            ok('lento' in TREQ and el<9,f'si la IA tarda, a los 4 s se sigue como siempre (desde la pregunta a la IA: {el:.1f} s; la IA tardaba 12 s)')
         print('preguntas a la IA:',len(SEEN))
         print('errores',errs)
         if bad or errs: print('NO PASÓ')
