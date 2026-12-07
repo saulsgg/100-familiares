@@ -36,17 +36,27 @@ RUNF="""window.__fxRun=async k=>{const A=__j.fxp.atmb,P=(__j.NH.P.get('atbx')||{
   else if(k==='ent'){const li=document.querySelector('#lteams li[data-uid]');p=ENT.fx('ce_creadorb',li,{p:{n:'Max'}})}
   await Promise.race([Promise.resolve(p),w(8000)]);const f=s();if(k==='pf')__j.efx.fly(0,1);await w(400);return JSON.stringify({base,f})}"""
 async def smooth(pg,k,n):
-    for a in range(3):
+    busy=0
+    for a in range(4):
         r=json.loads(await pg.evaluate('__fxRun(%s)'%json.dumps(k))); b,f=r['base'],r['f']
-        good=f['fps']>=max(12,b['fps']*.5) and f['gap']<=max(300,b['gap']*2.5)
         print('   %s, intento %d: sin el efecto %s · con el efecto %s'%(k,a+1,b,f))
+        if b['fps']<20:
+            # la máquina está tan ocupada (otras pruebas) que ni sin el efecto llega a 20 cuadros: así no se puede medir;
+            # se espera un rato y se vuelve a intentar
+            busy+=1; await pg.wait_for_timeout(8000); continue
+        good=f['fps']>=max(12,b['fps']*.5) and f['gap']<=max(300,b['gap']*2.5)
         if not good and k=='br':
             # romper la ruleta es lo más pesado (la ruleta del juego es más grande que la de la propuesta y el vacío la rodea):
             # se compara también con el rompe ruletas de «Mundo detenido» (aprobado y en el juego), corrido justo después;
             # con la máquina ocupada va a ~55-60 % de sus cuadros (en la tele de la sala siempre sale la versión sencilla)
             x=json.loads(await pg.evaluate('__fxRun("brA")'))['f']; print('      el de «Mundo detenido» en ese momento: %s'%x)
             good=f['fps']>=max(8,x['fps']*.5) and f['gap']<=max(400,x['gap']*2.5)
+        last=(good,f,b)
         if good: break
+    else:
+        if busy==4:
+            print('AVISO %s: la máquina estuvo demasiado ocupada para medir los cuadros por segundo (no cuenta como falla)'%n); return
+    good,f,b=last
     ok(good,n+': sin trabarse (cuadros por segundo con el efecto contra la tele sin él, en ese momento): %s contra %s'%(f,b))
 B_EQ={'a':'crb','t':'tp_creadorb','w':'creadorb','fo':'fo_creadorb','bu':'bu_creadorb','ce':'ce_creadorb'}
 # corre un poder en la tele y mide: cuánto duró (mientras hubo capas suyas), si se trabó, si se abrió el vacío detrás del juego

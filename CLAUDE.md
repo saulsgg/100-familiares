@@ -619,7 +619,9 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     (`sq` de `voidL` → `q` de `stream`) y las copias de `ATB` (`inl`) no le copian el estilo calculado a lo de adentro de los
     dibujos SVG (los animalitos: la copia de la sala tardaba ~450 ms). Ligero, tele vieja o sin `backdrop-filter`: un destello carmesí
     cortito y lo nuevo ya está. Mini demo del vestidor: `pdAtb` (`vest2.js`). Vitrina `VIT.SETS.atmb` (`?vit=atmb`) → video
-    `fuente/rediseno/vitrina/atmb.mp4`. Prueba: `tatmb` (también `taura`, que ya cuenta 24 auras).
+    `fuente/rediseno/vitrina/atmb.mp4`. Prueba: `tatmb` (también `taura`, que ya cuenta 24 auras); mide los cuadros por
+    segundo de cada efecto contra la tele sin él en ese momento (el rompe ruletas, también contra el de «Mundo detenido») y, si la
+    máquina está tan ocupada que ni sin el efecto llega a 20, lo dice con `AVISO` sin contarlo como falla.
   - 📨 **Kaiju volcán (Lava), 2.ª ronda** (dic 2026; el dueño pidió rehacerlo todo con el nivel de Papupistan/Caprini, menos el robo
     que derrite, y que las letras salgan de un «rayo atómico de lava»): `prop_lava2.js` → `lava2.mp4`. A «Aliento atómico» (cristales de
     ámbar que se encienden uno por uno y el rayo de lava) / B «Corazón del volcán» (costra que se rompe, pisadas que agrietan, erupción,
