@@ -2350,6 +2350,27 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .lite .tit-capri,.lite .chat-m .bub.bu-capri p,.lite .chat-m .bub.bu-capri p::after,.lite .shop-bu.bu-capri p,.lite .shop-bu.bu-capri p::after{animation:none}
 .lite .chat-m .bub.bu-capri p::after,.lite .shop-bu.bu-capri p::after{opacity:0}
 .lite .hr-cpz,.lite .hr-cpt{display:none}
+/* ===================== PASE DE NAVIDAD (dic 2026; premios grandes del pase de diciembre, dibujos provisionales) ===================== */
+/* letras «Bastón de caramelo»: blancas con orilla roja y rojas con orilla blanca, que se van turnando como bastón */
+.j-say.w-pnav #saytx .l2-c,.wrp.w-pnav .l2-c{color:#fff;text-shadow:-1px -1px 0 #c8102e,1px -1px 0 #c8102e,-1px 1px 0 #c8102e,1px 1px 0 #c8102e,0 2px 0 #7a0a1c,0 0 10px rgba(255,59,92,.55);animation:wrPnav 1.6s steps(1,end) infinite}
+.j-say.w-pnav #saytx .l2-c:nth-child(2n),.wrp.w-pnav .l2-c:nth-child(2n){animation-delay:-.8s}
+@keyframes wrPnav{0%{color:#fff;text-shadow:-1px -1px 0 #c8102e,1px -1px 0 #c8102e,-1px 1px 0 #c8102e,1px 1px 0 #c8102e,0 2px 0 #7a0a1c,0 0 10px rgba(255,59,92,.55)}50%{color:#ff3b5c;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 2px 0 #7a0a1c,0 0 10px rgba(255,255,255,.45)}}
+.wrp.w-pnav b{filter:drop-shadow(0 0 5px rgba(255,59,92,.45))}
+.lite .j-say.w-pnav #saytx .l2-c,.lite .wrp.w-pnav .l2-c{animation:none}
+.lite .j-say.w-pnav #saytx .l2-c:nth-child(2n),.lite .wrp.w-pnav .l2-c:nth-child(2n){color:#ff3b5c;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 2px 0 #7a0a1c}
+/* burbuja «Esfera navideña»: roja con brillo, filo dorado, su tapita arriba y un brillo que la cruza */
+.chat-m .bub.bu-pnav p,.shop-bu.bu-pnav p{position:relative;background:radial-gradient(70% 60% at 22% 18%,rgba(255,255,255,.35),transparent 60%),linear-gradient(#d4153a,#8a0b20);color:#fff;box-shadow:inset 0 0 0 2px #ffd23f,0 0 0 1.5px #5a0614,0 0 12px rgba(255,59,92,.4)}
+.chat-m .bub.bu-pnav p::before,.shop-bu.bu-pnav p::before{content:'';position:absolute;top:-7px;left:14px;width:12px;height:8px;border-radius:3px 3px 1px 1px;background:linear-gradient(#ffe680,#c9a23a);box-shadow:0 0 0 1.5px #5a0614}
+.chat-m .bub.bu-pnav p::after,.shop-bu.bu-pnav p::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%) no-repeat;background-size:250% 100%;animation:buPnav 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes buPnav{0%,55%{background-position:130% 0}100%{background-position:-130% 0}}
+.chat-m .bub.bu-pnav p b{color:#ffe680}
+.lite .chat-m .bub.bu-pnav p::after,.lite .shop-bu.bu-pnav p::after{animation:none;opacity:0}
+/* títulos: «Duende del Tablero» (verde y rojo que se turnan) y «Leyenda del Pase de Navidad» (oro que destella) */
+.tit-pnav{color:#c9ffd8!important;text-shadow:0 0 .3em rgba(47,210,122,.75),.05em .05em 0 #c8102e;animation:titPnav 2.4s ease-in-out infinite}
+@keyframes titPnav{50%{color:#ffe0e6;text-shadow:0 0 .35em rgba(255,59,92,.8),.05em .05em 0 #1f8a4c}}
+.tit-pnavl{color:#fff3b0!important;text-shadow:0 0 .3em #ffd23f,0 0 .7em rgba(255,59,92,.5),.05em .06em 0 #8a1a10;animation:titPnavl 3s ease-in-out infinite}
+@keyframes titPnavl{50%{text-shadow:0 0 .45em #fff,0 0 .9em rgba(47,210,122,.6),.05em .06em 0 #8a1a10}}
+.lite .tit-pnav,.lite .tit-pnavl{animation:none}
 
 /* ===== modo ligero: sin luces ni adornos pesados (lo importante se sigue viendo) ===== */
 .lite .marq canvas.l,.lite .rim canvas.l{animation:none!important;opacity:0!important}
@@ -2525,7 +2546,7 @@ body.ver{overflow-x:hidden}
 
 <script>
 {
-const APPV='botones-v94';
+const APPV='botones-v95';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={mute:false,music:'baja',gm:'j1',anime:true,order:'orden'};const view=()=>'tablero';let introOn=false;let flowTok=0;
@@ -3177,7 +3198,8 @@ const HSKIN={fuego:['#c2410c','#ffb020'],uni:['#fbf8ff','url(#hrRain)'],fant:['r
   /* del logro «Jinete»: blanco con manchas cafés (HPIN) y crin café */pinto:['#f6f0e4','#5a3418'],
   /* del logro «Bicampeón»: dorado con crin morada, corona con piedras y destellos */corona:['#f5c518','#7b2cbf'],
   /* del set «Papupistan»: cromado oscuro con crin verde; papueco = sus ecos en la carrera (v8: rosa-morado; al irse quedando atrás pasan a cian, hrPe en cmd.css) */papu:['#2c3440','#3dff8a'],papueco:['#f33ff3','#f896f8'],
-  /* del set «Caprini»: casi negro con crin roja; en la carrera lo rodea su campo magnético con rayos (HCPZ) */capri:['#24121a','#ff2a3a']};
+  /* del set «Caprini»: casi negro con crin roja; en la carrera lo rodea su campo magnético con rayos (HCPZ) */capri:['#24121a','#ff2a3a'],
+  /* premio del Pase de Navidad (dic 2026): «Reno», café con crin crema, astas, mantilla roja con orilla de peluche y un cascabel */pnav:['#9a5b32','#f3e6cf']};
 /* oscurece un color #rrggbb (contornos y patas de atrás); si no es un color simple, usa el de repuesto */
 const hxDk=(c,f,d)=>{const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return d;const n=parseInt(m[1],16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*f).toString(16).padStart(2,'0')).join('')};
 /* galope: [rodilla, casco] medidos desde la cadera (h) o el hombro (f); las patas del otro lado van un cuadro adelantadas */
@@ -3193,7 +3215,7 @@ const HSIL='M118 100 C112 76 140 66 170 70 C200 72 226 74 238 78 C246 62 262 44 
 const HPIN='<path d="M118 96 C126 74 152 70 170 78 C176 96 166 118 146 124 C130 128 118 116 118 96Z M196 120 C206 104 232 104 242 116 C246 132 230 146 210 144 C198 142 192 132 196 120Z M250 70 C258 56 276 52 284 62 C280 78 268 92 256 96 C248 88 246 78 250 70Z M290 32 C298 26 310 28 314 36 C308 42 298 44 290 42Z" fill="#8a5230"/>';
 const HBODY='M118 100 C112 76 140 66 170 70 C200 72 226 74 248 86 C266 96 264 132 244 142 C214 154 160 152 132 146 C112 140 108 118 118 100Z';
 /* i: número de caballo (su pelaje si no trae uno especial) · hz: caballo especial · num: número en la mantilla · vb: recorte (p. ej. solo la cabeza) */
-function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxDk(c,.45,'#2a0f3a'),fc=hxDk(c,.78,c),mo=hxDk(m,.62,'#2a0f3a'),hel=hz==='helios',bt=hel?'#2f5bff':'';
+function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxDk(c,.45,'#2a0f3a'),fc=hxDk(c,.78,c),mo=hxDk(m,.62,'#2a0f3a'),hel=hz==='helios',rn=hz==='pnav',bt=hel?'#2f5bff':'';
   const leg=(f,far)=>{const q=f==='fs'?'fs':far?HK[(HK.indexOf(f)+1)%4]:f,P=HLEG[q];return far?hLeg(150,140,P.h,fc,O,bt)+hLeg(226,138,P.f,fc,O,bt):hLeg(134,138,P.h,c,O,bt)+hLeg(240,134,P.f,c,O,bt)};
   const legs=far=>Object.keys(HLEG).map(f=>`<g class="hr-f ${f}">${leg(f,far)}</g>`).join('');
   const defs=(hz==='uni'?'<linearGradient id="hrRain" x1="0" x2="1"><stop offset="0" stop-color="#ff5ce1"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#3fe0cc"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>':'')+
@@ -3213,11 +3235,13 @@ function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxD
   <path d="M118 100 C112 76 140 66 170 70 C200 72 226 74 238 78 C246 62 262 44 280 36 C292 24 310 26 320 40 C332 54 342 66 340 76 C338 86 324 88 312 80 C304 76 296 70 292 68 C284 82 274 100 262 120 C266 132 256 140 244 142 C214 154 160 152 132 146 C112 140 108 118 118 100Z" fill="none" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
   ${hz==='noche'?'<g fill="#fff6b0"><circle cx="140" cy="112" r="3.5"/><circle cx="214" cy="128" r="2.6"/><circle cx="232" cy="104" r="2.2"/><circle cx="128" cy="130" r="2"/></g>':''}
   ${legs(0)}
-  <path d="M150 74h56l6 40h-66z" fill="${hel?'#1f3fbf':'currentColor'}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M149 106h63" stroke="${hel||hz==='corona'?'#ffd23f':'rgba(255,255,255,.45)'}" stroke-width="6"/>
+  <path d="M150 74h56l6 40h-66z" fill="${hel?'#1f3fbf':rn?'#c8102e':'currentColor'}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M149 106h63" stroke="${hel||hz==='corona'?'#ffd23f':rn?'#1f8a4c':'rgba(255,255,255,.45)'}" stroke-width="6"/>
+  ${rn?'<path d="M146 115h68" stroke="#fff" stroke-width="10" stroke-linecap="round"/><g fill="#fff" opacity=".9"><circle cx="152" cy="118" r="4"/><circle cx="166" cy="119" r="4"/><circle cx="180" cy="118" r="4"/><circle cx="194" cy="119" r="4"/><circle cx="208" cy="118" r="4"/></g><g transform="translate(160 82)"><path d="M0 0C-6-5-12-3-13 2C-8 1-5 4-4 7C-2 3 1 2 0 0Z" fill="#2fb36a" stroke="#0f4a2a" stroke-width="2"/><path d="M0 0C6-5 12-3 13 2C8 1 5 4 4 7C2 3-1 2 0 0Z" fill="#2fb36a" stroke="#0f4a2a" stroke-width="2"/><circle cy="1" r="3.4" fill="#ff3b5c" stroke="#7a0a1c" stroke-width="1.6"/></g>':''}
   ${hel?sun:num?`<text x="179" y="102" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="30" fill="#fff" stroke="${O}" stroke-width="5" paint-order="stroke">${num}</text>`:''}
   <path d="M166 72C172 62 192 62 198 72" fill="#5a2a14" stroke="${O}" stroke-width="5"/>
   <path class="hr-mane" d="M282 32C266 36 256 48 248 64C242 76 236 88 228 94C232 82 222 84 218 76C228 70 224 62 232 56C222 52 232 40 240 38C234 30 248 26 258 28C254 18 272 16 284 28Z" fill="${m}" stroke="${mo}" stroke-width="5" stroke-linejoin="round"/>
   ${hel?'<path d="M268 34C258 42 250 54 244 66" stroke="#3d6bff" stroke-width="4" fill="none" stroke-linecap="round"/>':''}
+  ${rn?'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M286 30C282 16 276 6 262 -2M279 14L264 14M276 8L280 -4M294 28C298 14 306 6 318 0M300 16L314 18M304 10L304 -2" stroke="#3a1e0c" stroke-width="10"/><path d="M286 30C282 16 276 6 262 -2M279 14L264 14M276 8L280 -4M294 28C298 14 306 6 318 0M300 16L314 18M304 10L304 -2" stroke="#c9915a" stroke-width="5"/></g>':''}
   <path d="M282 30L280 10L294 26Z" fill="${c}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M284 26L283 15L290 24Z" fill="#ffb3c8"/>
   <path d="M286 34C296 28 304 32 304 40C298 38 292 40 288 44Z" fill="${m}" stroke="${mo}" stroke-width="4" stroke-linejoin="round"/>
   ${hz==='uni'?'<path d="M296 30L314 2L305 34Z" fill="#ffe27a" stroke="#c47a00" stroke-width="3" stroke-linejoin="round"/>':''}
@@ -3228,7 +3252,8 @@ function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxD
   <ellipse cx="331" cy="72" rx="3.4" ry="2.6" fill="${O}"/><path d="M322 83q8 4 14-1" stroke="${O}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
   <ellipse cx="303" cy="65" rx="6" ry="3.6" fill="#ff7aa6" opacity=".5"/>
   <g fill="none" stroke-linecap="round"><path d="M284 40C286 54 290 64 296 72L308 77M323 44L308 77" stroke="${O}" stroke-width="9"/><path d="M284 40C286 54 290 64 296 72L308 77M323 44L308 77" stroke="#ffd23f" stroke-width="5"/></g>
-  <circle cx="296" cy="72" r="4.5" fill="#fff3b0" stroke="${O}" stroke-width="2.5"/></svg>`}
+  <circle cx="296" cy="72" r="4.5" fill="#fff3b0" stroke="${O}" stroke-width="2.5"/>
+  ${rn?'<path d="M246 84C256 96 270 104 284 104" fill="none" stroke="#c8102e" stroke-width="7" stroke-linecap="round"/><g transform="translate(264 104)"><circle r="7.5" fill="#ffd23f" stroke="#8a5a00" stroke-width="2.4"/><path d="M-4 1h8" stroke="#8a5a00" stroke-width="2"/><circle cx="-2.4" cy="-3" r="2" fill="#fff8d0"/></g>':''}</svg>`}
 /* el campo del «Corcel magnético» (set «Caprini»): líneas de campo que corren alrededor y rayos rojos que chisporrotean
    (cambian de forma cada ~80 ms y se prenden a ratos); mismo viewBox que el caballo. Solo SMIL (sirve en Chrome 79). */
 const HCPZ=(function(){let sd=7;const rn=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
@@ -3423,6 +3448,7 @@ const LOGROS=[
   {id:'chismoso',r:0,n:'Chismoso',d:'Manda 10 mensajes en las juntas',k:'msgs',goal:10},
   {id:'giro',r:0,n:'Primer giro',d:'Gira la ruleta por primera vez',k:'spins',goal:1},
   {id:'manoamano',r:0,n:'Mano a mano',d:'Juega tu primer Cara a cara',k:'cara',goal:1},
+  {id:'colocado',r:0,n:'Colocado',d:'Termina tus 5 partidas de colocación de la clasificatoria',k:'rkpl',f:p=>p&&p.rk&&p.rk.pl>=RKPL?1:0,goal:1},
   {id:'veloz',r:1,n:'Dedo veloz',d:'Gana el botón 5 veces',k:'bz',goal:5},
   {id:'ladron',r:1,n:'Ladronzuelo',d:'Atina una respuesta en un robo',k:'steals',goal:1},
   {id:'fiel',r:1,n:'Fiel',d:'Juega 5 partidas',k:'games',goal:5},
@@ -3432,6 +3458,7 @@ const LOGROS=[
   {id:'ruletero',r:1,n:'Ruletero',d:'Gira la ruleta 25 veces',k:'spins',goal:25},
   {id:'duelista',r:1,n:'Duelista',d:'Gana 3 duelos de Cara a cara',k:'duel',goal:3},
   {id:'doscasas',r:1,n:'Dos casas',d:'Juega en los dos grupos: Familia y Amigos',k:'casas',set:'grp',goal:2},
+  {id:'mancuerna',r:1,n:'Buena mancuerna',d:'Gana 3 partidas en el mismo equipo con la misma persona',k:'dw',f:p=>lgDuo(p,'dw_'),goal:3},
   {id:'cazador',r:2,n:'Cazador de la #1',d:'Atina la respuesta #1 diez veces',k:'ones',goal:10},
   {id:'ganador',r:2,n:'Ganador',d:'Gana 3 partidas',k:'wins',goal:3},
   {id:'colmena',r:2,n:'Mente colmena',d:'Atina justo después de una junta de tu equipo',k:'hive',goal:1},
@@ -3441,6 +3468,8 @@ const LOGROS=[
   {id:'nariz',r:2,n:'Por una nariz',d:'Gana el botón en una foto final (el 2° llega a menos de 0.025 s)',k:'photo',goal:1,pr:'fondo «Línea de meta»'},
   {id:'racha',r:2,n:'En racha',d:'Gana el botón 3 veces seguidas en una partida',k:'bzrun',goal:3},
   {id:'temporadista',r:2,n:'Temporadista',d:'Juega en 3 temporadas distintas (3 meses diferentes)',k:'temps',set:'tms',goal:3},
+  {id:'pasemagia',r:2,n:'Pase de magia',d:'Tu compañero gana el botón y tú atinas una respuesta en esa ronda (5 veces)',k:'pmag',goal:5},
+  {id:'sangre',r:2,n:'Sangre dorada',d:'Llega a Oro en la clasificatoria',k:'rktop',f:p=>p&&p.rk&&p.rk.top>=2?1:0,goal:1},
   {id:'rey',r:3,n:'Rey del botón',d:'Gana el botón 50 veces',k:'bz',goal:50},
   {id:'maestro',r:3,n:'Robo maestro',d:'Atina 5 robos',k:'steals',goal:5},
   {id:'limpio',r:3,n:'Tablero limpio',d:'Tu equipo destapa todo el tablero sin ninguna ✕',k:'clean',goal:1},
@@ -3448,6 +3477,8 @@ const LOGROS=[
   {id:'triunfador',r:3,n:'Triunfador',d:'Gana 10 partidas',k:'wins',goal:10},
   {id:'jinete',r:3,n:'Jinete',d:'Gana 5 fotos finales con el botón',k:'photo',goal:5,pr:'caballo «Pinto»'},
   {id:'podio',r:3,n:'Podio',d:'Queda entre los 3 primeros de una temporada',k:'podio',set:'tp',goal:1,pr:'entrada «Podio»'},
+  {id:'unamugre',r:3,n:'Uña y mugre',d:'Juega 25 partidas en el mismo equipo con la misma persona',k:'dg',f:p=>lgDuo(p,'dg_'),goal:25},
+  {id:'escalador',r:3,n:'Escalador',d:'Sube 3 divisiones de la clasificatoria en un mismo mes',k:'rkesc',f:p=>p&&p.rk?Math.max(0,p.rk.esc|0):0,goal:3},
   {id:'rayo',r:4,n:'Rayo',d:'Gana el botón en menos de 0.18 s',k:'rayo',goal:1},
   {id:'guante',r:4,n:'Guante blanco',d:'Atina 3 robos en una sola partida',k:'steal3',goal:1},
   {id:'relperf',r:4,n:'Relámpago perfecto',d:'Haz 150 puntos o más tú solo en la Ronda Relámpago',k:'fm150',goal:1},
@@ -3462,6 +3493,7 @@ const LOGROS=[
       {n:'El nombre del sol',p:'Helios es el sol en griego. En una junta, escríbele a tu equipo el nombre del sol.'}]},
   {id:'imparable',r:4,n:'Imparable',d:'Gana el botón 5 veces seguidas en una partida',k:'bzrun',goal:5},
   {id:'gigantes',r:4,n:'Mata gigantes',d:'Gana un Cara a cara contra el campeón de la temporada (el de la corona 👑)',k:'giant',goal:1},
+  {id:'rachaliga',r:4,n:'Racha de liga',d:'Gana 5 partidas de clasificatoria seguidas',k:'rkws',f:p=>p&&p.rk?Math.max(0,p.rk.wsm|0):0,goal:5},
   {id:'rompe',r:5,n:'Rompe ruletas',d:'Rompe la ruleta',k:'brk',goal:1},
   {id:'invicto',r:5,n:'Invicto',d:'Gana 5 partidas seguidas',k:'streak',goal:5},
   {id:'perfecto',r:5,n:'Perfecto',d:'Gana una partida sin que tu equipo tenga ni una ✕',k:'perfect',goal:1},
@@ -3471,6 +3503,8 @@ const LOGROS=[
   {id:'travieso',r:5,n:'Travieso',d:'Tócale al botón antes del ¡YA! 60 veces',k:'fouls',goal:60,pr:'animalito mítico «Chispita», el ayudante travieso'},
   {id:'muralla',r:5,n:'Muralla',d:'Gana 10 Cara a cara seguidos (sin perder ni empatar ninguno)',k:'duelMax',goal:10},
   {id:'bicampeon',r:5,n:'Bicampeón',d:'Queda en 1er lugar de la temporada dos meses seguidos',k:'camps',f:p=>lgCamps(p&&p.tp),goal:2,pr:'caballo «Corona de oro»'},
+  {id:'imbatible',r:5,n:'Dupla imbatible',d:'Gana 5 partidas seguidas en el mismo equipo con la misma persona',k:'dwm',f:p=>lgDuo(p,'dwm_'),goal:5},
+  {id:'mvpliga',r:5,n:'MVP de la liga',d:'Sé el MVP en 15 partidas de clasificatoria',k:'rkmvp',f:p=>p&&p.rk?Math.max(0,p.rk.mvp|0):0,goal:15},
   {id:'gemelos',r:6,n:'Gemelos',d:'Tocar el botón en el mismo milisegundo que alguien del otro equipo',k:'twin',goal:1,
     hi:'Cuentan que la primera noche que se jugó, dos primos tocaron el botón tan al mismo tiempo que la pantalla se quedó pensando quién había ganado. Desde entonces el botón se acuerda de cada pareja que lo vuelve a hacer.'},
   {id:'tigres',r:6,n:'Tres tristes tigres',d:'Tocar el botón en exactamente 0.333 s',k:'t333',goal:1,
@@ -3480,7 +3514,11 @@ const LOGROS=[
   {id:'destino',r:6,n:'Ruleta del destino',d:'Romper la ruleta y que caiga en ×4',k:'brk4',goal:1,
     hi:'La ruleta guarda un secreto: cuando alguien la rompe, a veces el destino la deja caer en el ×4. Muy poca gente lo ha visto con sus propios ojos.'},
   {id:'mente',r:6,n:'Mente de cien',d:'En la Ronda Relámpago, que todas tus respuestas sean la número 1',k:'mente',goal:1,
-    hi:'Dicen que cuando se levantaron las encuestas de este juego hubo alguien que contestó igualito que la mayoría en todas las preguntas. Nunca se supo quién fue. Si en la Ronda Relámpago todas tus respuestas son la número 1, a lo mejor eras tú.'}];
+    hi:'Dicen que cuando se levantaron las encuestas de este juego hubo alguien que contestó igualito que la mayoría en todas las preguntas. Nunca se supo quién fue. Si en la Ronda Relámpago todas tus respuestas son la número 1, a lo mejor eras tú.'},
+  {id:'almas',r:6,n:'Almas gemelas',d:'En la Ronda Relámpago, tú y tu compañero contestan lo mismo en las 5 preguntas',k:'almas',goal:1,
+    hi:'Cuentan que en una posada dos primos jugaron la Ronda Relámpago lado a lado, cada quien tapando su celular con la mano. Al destapar, sus cinco respuestas eran idénticas, hasta con la misma falta de ortografía. Nadie les creyó que no se habían copiado. Si a ti y a tu compañero les pasa lo mismo, ya saben lo que se siente.'},
+  {id:'seissiete',r:6,n:'Seis siete',d:'En una partida de clasificatoria, en el mismo equipo, uno atina exactamente 6 respuestas y el otro exactamente 7',k:'sxs',goal:1,pr:'título «Six» (al de 6) o «Seven» (al de 7)',
+    hi:'Dicen que el número de la mala suerte no existe para los que juegan en pareja: hubo una vez dos que, sin ponerse de acuerdo, terminaron la partida uno con seis atinadas y el otro con siete. Desde entonces uno es «Six», el otro es «Seven», y cuando juegan juntos se nota.'}];
 /* rareza que tenía un logro antes de cambiarlo de lugar (a quien ya lo tenía se le respeta y se le compensa) */
 const OLDR={remontada:6};
 const LGM={};LOGROS.forEach(l=>LGM[l.id]=l);
@@ -3496,7 +3534,11 @@ function lgCount(p,e,v){v=v||{};const c=p.c,add=k=>{c[k]=(c[k]||0)+1};
     /* botones ganados seguidos en una partida (se guarda la mejor racha) */
     case 'bzrun':{const n=Math.min(99,Math.floor(+v.n||0));if(n>(c.bzrun||0))c.bzrun=n;return true}
     /* el robo más grande que has contestado (para «Mi tarjeta») */
-    case 'robo':{const n=Math.min(99999,Math.floor(+v.pts||0));if(n>(c.roboMax||0))c.roboMax=n;return true}}
+    case 'robo':{const n=Math.min(99999,Math.floor(+v.pts||0));if(n>(c.roboMax||0))c.roboMax=n;return true}
+    /* «Pase de magia»: tu compañero ganó el botón y tú atinaste en esa ronda */
+    case 'pmag':add('pmag');return true;
+    /* «Seis siete»: tú atinaste 6 (o 7) y alguien de tu equipo 7 (o 6) en una partida de clasificatoria; sx6/sx7 dan el título «Six»/«Seven» */
+    case 'sxs':add('sxs');if(v.n===6||v.n===7)add('sx'+v.n);return true}
   return false}
 /* cuánto llevas de un logro: un contador (k), cuántas cosas distintas (set: grupos, meses, temporadas con premio) o una cuenta (f) */
 function lgVal(p,l){p=p||{};const c=p.c||{};if(l.f)return +l.f(p)||0;if(l.set){const o=p[l.set];return o&&typeof o==='object'?Object.keys(o).length:0}
@@ -3506,7 +3548,18 @@ function lgCamps(tp){tp=tp&&typeof tp==='object'?tp:{};const M=Object.keys(tp).f
   let best=0,run=0;M.forEach((x,i)=>{run=i&&x===M[i-1]+1?run+1:i&&x===M[i-1]?run:1;best=Math.max(best,run)});return best}
 /* al terminar una partida: en qué grupo (Familia o Amigos) y en qué temporada (mes) jugaste */
 function lgGame(p,v){v=v||{};if(v.grp==='fam'||v.grp==='ami'){p.grp=p.grp&&typeof p.grp==='object'?p.grp:{};p.grp[v.grp]=1}
-  if(typeof v.m==='string'&&/^\d{4}-\d{2}$/.test(v.m)){p.tms=p.tms&&typeof p.tms==='object'?p.tms:{};p.tms[v.m]=1}}
+  if(typeof v.m==='string'&&/^\d{4}-\d{2}$/.test(v.m)){p.tms=p.tms&&typeof p.tms==='object'?p.tms:{};p.tms[v.m]=1}
+  lgPair(p,v)}
+/* parejas (dic 2026): «las mismas dos personas en el mismo equipo». La pantalla manda en gend pu = los id de tus compañeros de
+   equipo (con 3 en el equipo, cada uno cuenta como pareja). Por compañero: partidas juntos c['dg_'+id], ganadas juntos c['dw_'+id]
+   y la mejor racha de ganadas seguidas juntos c['dwm_'+id] (entre aparatos se queda la más alta: psMx en nube.js); la racha que va
+   en curso es de cada aparato (p.dws, como p.drun). Empatar no la corta. */
+const lgPid=x=>typeof x==='string'&&/^[\w-]{3,40}$/.test(x);
+function lgPair(p,v){const L=Array.isArray(v.pu)?v.pu.filter(lgPid).slice(0,7):[];if(!L.length)return;const c=p.c=p.c||{};
+  p.dws=p.dws&&typeof p.dws==='object'&&!Array.isArray(p.dws)?p.dws:{};
+  L.forEach(id=>{c['dg_'+id]=(+c['dg_'+id]||0)+1;if(v.won){c['dw_'+id]=(+c['dw_'+id]||0)+1;p.dws[id]=(+p.dws[id]||0)+1;c['dwm_'+id]=Math.max(+c['dwm_'+id]||0,p.dws[id])}else if(!v.tie)p.dws[id]=0})}
+/* lo más que llevas con una misma pareja (pre = 'dg_', 'dw_' o 'dwm_') */
+function lgDuo(p,pre){const c=p&&p.c||{};let m=0;for(const k in c)if(k.slice(0,pre.length)===pre)m=Math.max(m,+c[k]||0);return m}
 /* ganaste el botón en una foto final: el 2° llegó a menos de 25 ms (igual que la foto de la carrera) */
 const lgPhoto=(list,uid)=>!!(list&&list[0]&&list[1]&&list[0].uid===uid&&list[1].rt-list[0].rt<25);
 /* ===================== RAREZA QUE SE AJUSTA SOLA =====================
@@ -3536,7 +3589,7 @@ const rarCensus=p=>({a:Object.keys(p&&p.ach||{}).filter(k=>LGM[k]),g:+(p&&p.c&&p
 const HORSES=[{id:'',n:'Normal',r:-1},{id:'fuego',n:'Caballo de fuego',r:4},{id:'uni',n:'Unicornio arcoíris',r:5},{id:'fant',n:'Caballo fantasma',r:6},{id:'helios',n:'Daitaku Helios',r:-1,lg:'helios'},{id:'pinto',n:'Pinto',r:-1,lg:'jinete'},{id:'corona',n:'Corona de oro',r:-1,lg:'bicampeon'}];
 const WRITES=[{id:'',n:'Normales',r:-1},{id:'oro',n:'Letras de oro',r:5},{id:'rayo',n:'Letras de rayo',r:6}];
 /* títulos que no salen de logros: el de campeón de temporada (lo da la pantalla) y los de la tienda */
-const TPTIT={tp_campeon:{n:'Campeón de temporada',r:5,c:' tit-camp'},tp_torneo:{n:'Campeón del torneo',r:5,c:' tit-camp'},tp_creador:{n:'Atemporal',r:6,c:' tit-atm'},tp_diamante:{n:'Diamante',r:5,c:' tit-dia'},tp_67:{n:'6-7',r:6,c:' tit-67'}};
+const TPTIT={tp_campeon:{n:'Campeón de temporada',r:5,c:' tit-camp'},tp_torneo:{n:'Campeón del torneo',r:5,c:' tit-camp'},tp_creador:{n:'Atemporal',r:6,c:' tit-atm'},tp_diamante:{n:'Diamante',r:5,c:' tit-dia'},tp_67:{n:'6-7',r:6,c:' tit-67'},tp_six:{n:'Six',r:6,c:' tit-67'},tp_seven:{n:'Seven',r:6,c:' tit-67'}};
 /* ===== CLASIFICATORIA (plan grande, dic 2026; demo): rangos por puntos de rango (RP). Bronce a Diamante con 3 divisiones
    (III, II, I) de 50 RP cada una y arriba de todo «6-7». Lo comparten el celular (clas.js) y la tele (j_clas.js). ===== */
 const RKT=[{k:'br',n:'Bronce',c:'#d08a4e',e:'🥉'},{k:'pl',n:'Plata',c:'#cfd8e3',e:'🥈'},{k:'or',n:'Oro',c:'#ffd23f',e:'🥇'},{k:'pt',n:'Platino',c:'#5ee0d0',e:'💠'},{k:'di',n:'Diamante',c:'#8fb8ff',e:'💎'},{k:'67',n:'6-7',c:'#ff2d8a',e:'🔥'}];
@@ -3552,18 +3605,23 @@ function rkBadge(r,sm){if(!r)return '';const t=r.t|0;if(!(t>=0&&t<RKT.length))re
 const RKPRZ=[40,80,120,200,300,500];
 function rkNorm(r,m){r=r&&typeof r==='object'?r:{};r.s=typeof r.s==='string'&&/^\d{4}-\d{2}$/.test(r.s)?r.s:m;r.rp=Math.max(0,Math.floor(+r.rp||0));r.pl=Math.max(0,Math.min(RKPL,r.pl|0));
   r.pr=Math.max(0,Math.min(2,r.pr|0));r.best=Math.max(r.rp,Math.floor(+r.best||0));r.top=r.top==null?-1:Math.max(-1,Math.min(5,r.top|0));r.n=Math.max(0,r.n|0);
-  r.ids=Array.isArray(r.ids)?r.ids.filter(x=>typeof x==='string').slice(-30):[];r.past=r.past&&typeof r.past==='object'&&!Array.isArray(r.past)?r.past:{};return r}
+  r.ids=Array.isArray(r.ids)?r.ids.filter(x=>typeof x==='string').slice(-30):[];
+  /* logros de la clasificatoria: racha de ganadas (ws, la mejor wsm), veces MVP, divisiones que subiste en el mes (esc, la mejor) desde s0 */
+  ['ws','wsm','mvp','esc'].forEach(k=>r[k]=Math.max(0,Math.floor(+r[k]||0)));r.s0=r.s0==null?r.rp:Math.max(0,Math.floor(+r.s0||0));r.past=r.past&&typeof r.past==='object'&&!Array.isArray(r.past)?r.past:{};return r}
 /* cambio de mes: insignia con lo más alto que llegaste y los puntos a la mitad; devuelve {s,b,c} si hubo premio */
 function rkRoll(r,m){if(r.s===m)return null;let o=null;
   if(r.n>0&&r.pl>=RKPL){const b=rkOf(r.best);r.past[r.s]={t:b.t,d:b.d};o={s:r.s,b,c:RKPRZ[b.t]||0}}
-  r.s=m;r.rp=Math.floor(r.rp/2);r.best=r.rp;r.n=0;r.pr=0;return o}
+  r.s=m;r.rp=Math.floor(r.rp/2);r.best=r.rp;r.s0=r.rp;r.n=0;r.pr=0;return o}
 /* lo que una partida le hace al rango: colocación (doble al ganar, mitad al perder), protección al subir y títulos */
-function rkGame(r,cp){const b0=rkOf(r.rp),pl0=r.pl,plc=pl0<RKPL;let d=Math.max(-12,Math.min(40,cp|0)),prot=0;
+function rkGame(r,cp,x){x=x||{};const b0=rkOf(r.rp),pl0=r.pl,plc=pl0<RKPL;let d=Math.max(-12,Math.min(40,cp|0)),prot=0;
   if(plc){d=d>0?d*2:Math.round(d/2);r.pl++}
   let rp=Math.max(0,r.rp+d);
   if(!plc&&d<0&&r.pr>0&&b0.t>0&&rp<rkTierFl(b0.t)){rp=rkTierFl(b0.t);r.pr--;prot=1}
   const a=rkOf(rp);if(!plc&&a.t>b0.t)r.pr=2;
   r.rp=rp;r.n++;r.best=Math.max(r.best,rp);const t0=r.top;if(r.pl>=RKPL)r.top=Math.max(r.top,a.t);
+  /* para los logros: x.w = 1 ganó, 0 empate, -1 perdió · x.mvp = fue el MVP. Las divisiones cuentan desde que terminas la colocación */
+  if(x.w>0){r.ws=(r.ws|0)+1;r.wsm=Math.max(r.wsm|0,r.ws)}else if(x.w<0)r.ws=0;if(x.mvp)r.mvp=(r.mvp|0)+1;
+  const dv=q=>Math.floor(Math.min(q,RKTOP)/RKDIV);if(r.pl>=RKPL){if(plc)r.s0=rp;else r.esc=Math.max(r.esc|0,dv(rp)-dv(r.s0|0))}
   const up=r.pl>=RKPL&&!plc&&(a.t>b0.t||a.t===b0.t&&a.d<b0.d),dn=!plc&&(a.t<b0.t||a.t===b0.t&&a.d>b0.d),done=plc&&r.pl>=RKPL;
   return{d,b0,a,plc,done,up,dn,prot,pl:r.pl,dia:r.top>=4&&t0<4,s67:r.top>=5&&t0<5}}
 /* lo que se enseña de tu rango (en la sala y en la presentación) */
@@ -3648,6 +3706,11 @@ const LGAU={
   gigantes:{c:['#8b5cf6','#ffd23f'],e:'⚔️',t:1.6,lw:['#d9c2ff','#ffd23f']},
   muralla:{c:['#c2522a','#e8d9c4'],e:'🧱',g:'repeating-conic-gradient(#c2522a 0 13deg,#5a2412 13deg 15deg)',s:7,t:1.8,lw:['#ffb08a','#e8d9c4']},
   bicampeon:{c:['#ffd23f','#ff2d8a'],e:'🏆',g:'conic-gradient(#ffd23f,#fff3a8,#ffb020,#ff2d8a,#ffd23f)',s:2.2,t:1.4,lw:['#ffe27a','#ff8fc4']},
+  rachaliga:{c:['#ff2d8a','#ffd23f'],e:'📈',t:1.1,lw:['#ff8fc4','#ffe27a']},
+  imbatible:{c:['#1fd1c1','#ff2d8a'],e:'🤝',g:'conic-gradient(#1fd1c1 0 25%,#ff2d8a 0 50%,#1fd1c1 0 75%,#ff2d8a 0)',s:2.4,t:1.6,lw:['#9ff3e8','#ff9bd1']},
+  mvpliga:{c:['#ffd23f','#8fb8ff'],e:'🏅',g:'conic-gradient(from 0deg,#ffd23f,#fff3a8 15%,#8fb8ff 35%,#ffd23f 55%,#3b6dff 75%,#ffd23f)',s:2.8,t:1.3,lw:['#ffe27a','#c9dcff']},
+  almas:{c:['#ff9bd1','#9ff3e8'],e:'💞',g:'conic-gradient(#ff9bd1 0 50%,#9ff3e8 0)',s:3.2,t:2.2,lw:['#ffd0e8','#d6fff8']},
+  seissiete:{c:['#ff2d8a','#1fd1c1'],e:'6️⃣',g:'conic-gradient(#ff2d8a 0 46%,#0c0420 0 54%,#1fd1c1 0 100%)',s:1.8,t:.9,lw:['#ff8fc4','#9ff3e8']},
   mente:{c:['#1fd1c1','#ff2d8a'],e:'🧠',g:'conic-gradient(from 0deg,#0c0420,#1fd1c1,#ff2d8a 10%,#0c0420 20%,#1fd1c1)',s:3,lw:['#9ff3e8','#ff9bd1']},
   luz:{c:['#fffbe6','#ffd23f'],e:'💫',g:'conic-gradient(from 0deg,#fffbe6,#ffd23f 12%,#fff0 25%,#fffbe6 37%,#ffd23f 50%,#fff0 62%,#fffbe6 75%,#ffd23f 87%,#fffbe6)',s:1.2,t:.8,lw:['#fffbe6','#ffd23f']}};
 (function(){if(typeof document==='undefined'||!document.head)return;let s='';
@@ -3698,12 +3761,12 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
   if(x.tp)return tpTxt(x.k+':'+x.id);
   if(x.ev){const e=typeof EVM!=='undefined'&&EVM[x.ev];const en=e?e.e+' '+e.n:'evento';if(x.tok)return `🎟️ Exclusivo del evento «${en}»: solo con la ficha de evento (muy rara)`;const m=e&&e.msn&&e.msn.find(z=>z.it===x.k+':'+x.id);if(m)return `${e.e} Misión del evento «${e.n}»: ${m.t}`;const r=e&&e.rch&&e.rch.find(z=>z[2]===x.k+':'+x.id);if(r)return `${e.e} Racha del evento «${e.n}»: juega ${r[0]} días seguidos`;return `${e?e.e:'🎉'} Premio del evento «${e?e.n:''}»`}
   if(x.set&&typeof setTxt==='function')return setTxt(x.k+':'+x.id)||(x.set==='capri'?'🎁 Regalo especial · set «Caprini»':'🎁 Regalo especial · set «Papupistan»');
-  if(x.ps)return `🎫 Pase de temporada: nivel ${x.ps}`;
+  if(x.ps){const t=x.pm&&typeof psTxt==='function'?psTxt(x.k+':'+x.id):'';return t||`🎫 Pase del mes: nivel ${x.ps} (en los meses sin premios propios)`}
   if(x.est){let c=null;try{c=COLS.find(o=>o.it.includes(x.k+':'+x.id))}catch(e){}
     return `🧩 Estampa`+(c?` de la colección «${c.n}» ${c.ic}`:'')+`: ya no se compra, sale de premio en misiones, la racha diaria, la pregunta del día o al terminar una partida`}
   if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
   let c=null;try{c=COLS.find(o=>o.it.includes(x.k+':'+x.id))}catch(e){}
-  return `🛒 De la tiendita (${x.p} fichas)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
+  return `🛒 De la tiendita (${x.p} monedas)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
 
 /* ===================== CÓMO APARECEN LAS LETRAS DE CADA ESTILO EN EL TABLERO =====================
    Cada estilo tiene su propia entrada (sin estilo se queda el tablero que gira).
@@ -3725,6 +3788,7 @@ const WRIN={
   holo:{k:[{opacity:0,transform:'scaleY(0)',filter:'hue-rotate(0deg) brightness(2.2)'},{opacity:.65,transform:'scaleY(1.25)',filter:'hue-rotate(180deg) brightness(1.6)',offset:.5},{opacity:.4,transform:'scaleY(1.1)',offset:.65},{opacity:1,transform:'scaleY(1)',filter:'hue-rotate(360deg) brightness(1)'}],d:640,s:40,or:'50% 100%',e:'ease-out'},
   /* kaiju «Lava», «Salen del rayo» (dic 2026, aprobadas): el rayo de lava barre la palabra y cada letra sale justo por donde pasa (wrLavaIn, abajo) */
   kaiju:{f:(b,snd)=>wrLavaIn(b,snd)},
+  pnav:{k:[{opacity:0,transform:'translateY(-95%) rotate(-28deg)'},{opacity:1,transform:'translateY(8%) rotate(12deg)',offset:.55},{transform:'translateY(-3%) rotate(-6deg)',offset:.78},{opacity:1,transform:'translateY(0) rotate(0deg)'}],d:560,s:50,or:'50% 0%',e:'ease-out'},
   creador:{f:(b,snd)=>wrAtmIn(b,snd)},   /* «Atemporal»: aparecen rebobinando (wrAtmIn, abajo) */
   glitch:{f:(b,snd)=>wrPapuIn(b,snd)},
   capri:{f:(b,snd)=>wrCapIn(b,snd)},   /* «Letras hackeadas» del set «Caprini» (demo, dic 2026; wrCapIn, abajo) */   /* «Papupistan» (v91, antes «glitch»): el poder de cámara lenta con ecos verdes (wrPapuIn, abajo) */
@@ -3751,6 +3815,11 @@ const WRIN={
   lgimparable:{k:[{opacity:0,transform:'translateX(-130%) scale(.6)',filter:'brightness(2.4)'},{opacity:1,transform:'translateX(10%) scale(1.18)',filter:'brightness(1.5)',offset:.6},{opacity:1,transform:'translateX(0) scale(1)',filter:'brightness(1)'}],d:340,s:26,e:'ease-out'},
   lggigantes:{k:[{opacity:0,transform:'scale(.1)'},{opacity:1,transform:'scale(1.75)',offset:.5},{transform:'scale(.88)',offset:.78},{opacity:1,transform:'scale(1)'}],d:620,s:60},
   lgbicampeon:{k:[{opacity:0,transform:'translateY(-90%) rotate(-20deg) scale(.5)'},{opacity:1,transform:'translateY(8%) rotate(6deg) scale(1.15)',offset:.6},{opacity:1,transform:'translateY(0) rotate(0deg) scale(1)'}],d:520,s:50,o:'pair'},
+  lgrachaliga:{k:[{opacity:0,transform:'translateY(90%) scale(.7)'},{opacity:1,transform:'translateY(-18%) scale(1.12)',offset:.6},{opacity:1,transform:'translateY(0) scale(1)'}],d:380,s:38,e:'ease-out'},
+  lgimbatible:{k:[{opacity:0,transform:'translateX(-60%)'},{opacity:1,transform:'translateX(6%)',offset:.7},{opacity:1,transform:'translateX(0)'}],d:420,s:45,o:'pair'},
+  lgmvpliga:{k:[{opacity:0,transform:'scale(.2) rotate(-30deg)',filter:'brightness(3)'},{opacity:1,transform:'scale(1.25) rotate(6deg)',filter:'brightness(1.6)',offset:.6},{opacity:1,transform:'scale(1) rotate(0deg)',filter:'brightness(1)'}],d:480,s:50},
+  lgalmas:{k:[{opacity:0,transform:'translateY(-40%) scale(.8)',filter:'blur(3px)'},{opacity:.7,transform:'translateY(4%) scale(1.04)',filter:'blur(0px)',offset:.7},{opacity:1,transform:'none',filter:'blur(0px)'}],d:600,s:55,o:'pair'},
+  lgseissiete:{k:[{opacity:0,transform:'translateY(-110%) rotate(-12deg)'},{opacity:1,transform:'translateY(8%) rotate(4deg)',offset:.6},{transform:'translateY(-4%) rotate(-2deg)',offset:.8},{opacity:1,transform:'none'}],d:440,s:67,e:'ease-in'},
   lgmente:{k:[{opacity:0,transform:'scale(2.2)',filter:'blur(4px)'},{opacity:.6,transform:'scale(.9)',filter:'blur(0px)',offset:.6},{opacity:1,transform:'scale(1)',filter:'blur(0px)'}],d:520,s:40,o:'rnd'},
   lgmuralla:{k:[{opacity:0,transform:'translateY(-130%)'},{opacity:1,transform:'translateY(0)',offset:.7},{transform:'translateY(-7%)',offset:.85},{opacity:1,transform:'translateY(0)'}],d:420,s:55,o:'pair',e:'ease-in',sh:1},
   lgluz:{k:[{opacity:0,transform:'scale(.15)',filter:'blur(8px) brightness(5)'},{opacity:1,transform:'scale(1.05)',filter:'blur(0px) brightness(2)',offset:.5},{opacity:1,transform:'scale(1)',filter:'blur(0px) brightness(1)'}],d:260,s:18,e:'ease-out'}};
@@ -4236,6 +4305,25 @@ AU.navidad={n:'Nevada mágica',k:'navidad',shop:1,t:'Nevada mágica',sub:'Exclus
   let bulbs='';const C=['#ff3b5c','#2fd27a','#ffd23f'];for(let i=0;i<18;i++){const[x,y]=pol(106,i*20);bulbs+=`<circle cx="${x}" cy="${y}" r="4.6" fill="${C[i%3]}" stroke="#123d24" stroke-width="1.2" opacity=".35">${A('opacity','.35;1;.35',1.8,`begin="${f(i*.1)}s"`)}</circle>`}
   const[sx,sy]=pol(132,0);
   return{b,f:`<g>${flakes}${spin(40)}</g>${bulbs}<g transform="translate(${sx} ${sy})"><g>${star5(0,0,15,'#ffd23f','#8a6410')}${AT('scale','.85;1.12;.85',1.6)}</g></g>`}}};
+/* premio del pase de diciembre (dic 2026; dibujo provisional): «Luces de posada»: una guirnalda de foquitos de colores que se
+   prenden en ola (como las series de las posadas), una tira de papel picado arriba que se mece y destellos dorados */
+AU.pnav={n:'Luces de posada',k:'pnav',shop:1,t:'Luces de posada',sub:'Premio del Pase de Navidad (nivel 20)',em:'',snap:1.2,
+ d:'Una <b>guirnalda de foquitos</b> de colores que se prenden en ola, una <b>tira de papel picado</b> arriba que se mece y <b>destellos dorados</b> que parpadean.',
+ g(p,D){const N=20,COL=['#ff3b5c','#ffd23f','#2fd27a','#3fa9ff','#ff7ad1'];
+  /* el cordón ondulado (verde oscuro) */
+  let cd='';for(let i=0;i<=120;i++){const a=i*3,r=106+4*Math.sin(a*R*N);const[x,y]=pol(r,a);cd+=(i?'L':'M')+x+' '+y}
+  const b=`${halo(p,D,'#ffcf6a',106,148,.55)}<g>${halo(p,D,'#ff7ad1',112,150,.25)}${A('opacity','.5;1;.5',2.4)}</g><path d="${cd}Z" fill="none" stroke="#123d24" stroke-width="5"/><path d="${cd}Z" fill="none" stroke="#2f8a4c" stroke-width="2.2"/>`;
+  /* foquitos: la gota apunta hacia afuera; la luz de cada uno se prende en ola */
+  let bl='';for(let i=0;i<N;i++){const a=i*360/N+9,c=COL[i%COL.length],[x,y]=pol(108,a),bg=f(-i*.12);
+   bl+=`<g transform="translate(${x} ${y}) rotate(${f(a)})"><circle cy="-8" r="11" fill="${c}" opacity=".2">${A('opacity','.08;.55;.08',2.4,`begin="${bg}s"`)}</circle>`+
+    `<rect x="-3.4" y="-1" width="6.8" height="4.6" rx="1.2" fill="#123d24"/><path d="M0 -15C5.5 -11 5.5 -4 3.2 -1H-3.2C-5.5 -4 -5.5 -11 0 -15Z" fill="${c}" stroke="#2b1840" stroke-width="1.4">${A('fill',`${mix(c,'#2b1840',.45)};${c};${mix(c,'#ffffff',.5)};${c};${mix(c,'#2b1840',.45)}`,2.4,`begin="${bg}s"`)}</path>`+
+    `<ellipse cx="-1.6" cy="-9" rx="1.3" ry="3" fill="#fff" opacity=".7"/></g>`}
+  /* papel picado arriba: banderitas que se mecen */
+  let pp='';const PC=['#ff2d8a','#ffd23f','#1fd1c1','#ff8a1a','#a46bff'];for(let i=0;i<7;i++){const a=-48+i*16,[x,y]=pol(138-6*Math.sin((a+56)/112*Math.PI),a);
+   pp+=`<g transform="translate(${x} ${y}) rotate(${f(a)})"><g><path d="M-7 0H7V13L4.6 10.8L2.3 13L0 10.8L-2.3 13L-4.6 10.8L-7 13Z" fill="${PC[i%5]}" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cy="5.6" r="2" fill="#2b1840" opacity=".55"/>${AT('rotate','-8;8;-8',f(2.2+rnd(i)*.8),`begin="${f(-i*.3)}s"`)}</g></g>`}
+  const ca=[];for(let i=0;i<=24;i++){const a=-56+i*112/24,[x,y]=pol(138-6*Math.sin((i/24)*Math.PI),a);ca.push(x+' '+y)}
+  let sp='';[[70,140],[160,140],[250,136],[300,142],[205,146]].forEach(([a,r],i)=>{const[x,y]=pol(r,a);sp+=`<g transform="translate(${x} ${y})"><g>${star4(0,0,8,i%2?'#fff6c8':'#ffd23f')}${AT('scale','.2;1.1;.2',1.8,`begin="${f(-i*.45)}s"`)}</g></g>`});
+  return{b,f:`<path d="M${ca.join('L')}" fill="none" stroke="#2b1840" stroke-width="1.6"/>${pp}${bl}${sp}`}}};
 /* set «Papupistan» (v91; dibujo provisional): implante de circuito verde con datos que corren y una mira que gira y se
    detiene; cada 4 s el poder se activa: el aro deja 3 ecos (turquesa, verde y lima) que se quedan atrás y se apagan. */
 AU.papu={n:'Implante de neón',k:'papu',shop:1,t:'Implante de neón',sub:'Aura del set «Papupistan»',em:'',snap:1.25,
@@ -4408,6 +4496,12 @@ const SHOP=[
   {id:'fo_papel',k:'fo',r:3,n:'Fondo de papel picado',ns:1,ev:'navidad',evs:1},{id:'ti_navidad',k:'ti',r:3,n:'Espíritu Navideño',ns:1,ev:'navidad'},{id:'ti_reyes',k:'ti',r:4,n:'Rey Mago del Tablero',ns:1,ev:'navidad'},{id:'ti_posada',k:'ti',r:2,n:'Alma de la Posada',ns:1,ev:'navidad'},
   /* pase de temporada (plan grande): títulos de los niveles 10, 20 y 30 */
   {id:'ti_pase1',k:'ti',r:2,n:'Pasajero Frecuente',ns:1,ps:10},{id:'ti_pase2',k:'ti',r:3,n:'Coleccionista de Estrellas',ns:1,ps:20},{id:'ti_pase3',k:'ti',r:4,n:'Leyenda del Pase',ns:1,ps:30},
+  /* pase del mes con su tema (dic 2026): los premios grandes solo salen en el pase de su mes (ps = nivel, pm = mes, PSETS
+     abajo): no se venden y, si no se alcanzan ese mes, ya no vuelven. Dibujos sencillos y provisionales (ver CLAUDE.md) */
+  {id:'bu_pnav',k:'bu',r:3,n:'Burbuja «Esfera navideña»',ns:1,ps:4,pm:'2026-12'},{id:'pnav',k:'wr',r:4,n:'Letras «Bastón de caramelo»',ns:1,ps:8,pm:'2026-12'},
+  {id:'ti_duende',k:'ti',r:3,n:'Duende del Tablero',ns:1,ps:12,pm:'2026-12',c:' tit-pnav'},{id:'fo_posada',k:'fo',r:4,n:'Fondo «Noche de posada»',ns:1,ps:16,pm:'2026-12'},
+  {id:'au_pnav',k:'au',r:5,n:'Aura «Luces de posada»',ns:1,ps:20,pm:'2026-12'},{id:'ce_pnav',k:'ce',r:4,n:'Entrada: «Nevada»',ns:1,ps:24,pm:'2026-12'},
+  {id:'pnav',k:'hz',r:4,n:'Caballo «Reno»',ns:1,ps:27,pm:'2026-12'},{id:'ti_pnav',k:'ti',r:5,n:'Leyenda del Pase de Navidad',ns:1,ps:30,pm:'2026-12',c:' tit-pnavl'},
   /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
   {id:'au_kaiju',k:'au',r:5,n:'Aura «Magma vivo»',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras «Salen del rayo»',ns:1,tp:1},
   {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja «Borde de lava»',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: «Nace del rayo»',ns:1,tp:1},
@@ -4540,6 +4634,24 @@ function tpWhere(key){for(const m of TPM){const S=TPSETS[m],pl=[1,2,3].filter(i=
 const TPMES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 function tpTxt(key){const w=tpWhere(key);if(!w)return`👑 Premio de temporada (set «${TPSET.n}»)`;const mes=TPMES[+w.m.slice(5)-1]+' '+w.m.slice(0,4);
   return`👑 Premio de la temporada de ${mes} (set «${w.n}»): `+(w.pl.length===1&&w.pl[0]===1?'solo para el 1er lugar':w.pl.map(i=>i+'°').join(' y ')+' lugar')}
+/* ===================== PASE DEL MES (dic 2026, lo pidió el dueño) =====================
+   Cada mes su pase tiene el tema de su fecha desde el día 1 (PSTEMA: nombre, emoji y sus dos colores). Los meses con premios
+   propios (PSETS['AAAA-MM'] = {nivel:'g:id', av:{l,n}}) los dan en esos niveles; los demás siguen con los títulos 10, 20 y 30 de
+   siempre. av = animalito exclusivo que todavía no está dibujado (necesita la imagen de Gemini del dueño): a quien llega a su
+   nivel se le guarda en PF.rw['pav:'+mes] para dárselo cuando exista. Lo lleva diario.js (passOf/passCheck). */
+const PSTEMA=[{n:'Reyes y Año Nuevo',p:'Pase de Reyes y Año Nuevo',e:'👑',c:['#3a2a7a','#c9a23a']},{n:'Amor y Amistad',p:'Pase de Amor y Amistad',e:'💘',c:['#c4106a','#ff7ab8']},
+  {n:'Primavera',p:'Pase de Primavera',e:'🌸',c:['#2e8a50','#ff9ec7']},{n:'Día del Niño',p:'Pase del Día del Niño',e:'🧸',c:['#e0700a','#ffd23f']},
+  {n:'Día de las Mamás',p:'Pase del Día de las Mamás',e:'🌷',c:['#c2185b','#ffb3c7']},{n:'Verano futbolero',p:'Pase del Verano futbolero',e:'⚽',c:['#0d6b3a','#1fd1c1']},
+  {n:'Vacaciones',p:'Pase de Vacaciones',e:'🏖️',c:['#1f7ad1','#ffd23f']},{n:'Regreso a clases',p:'Pase de Regreso a clases',e:'🎒',c:['#5a2a8a','#1fd1c1']},
+  {n:'Fiestas Patrias',p:'Pase de Fiestas Patrias',e:'🇲🇽',c:['#0d6b3a','#c8102e']},{n:'Halloween',p:'Pase de Halloween',e:'🎃',c:['#2a0f3a','#ff7a00']},
+  {n:'Día de Muertos',p:'Pase del Día de Muertos',e:'💀',c:['#4a1a66','#ff8a1a']},{n:'Navidad',p:'Pase de Navidad',e:'🎄',c:['#165a38','#7a1424']}];
+const PSETS={'2026-12':{4:'bu:bu_pnav',8:'wr:pnav',12:'ti:ti_duende',16:'fo:fo_posada',20:'au:au_pnav',24:'ce:ce_pnav',27:'hz:pnav',30:'ti:ti_pnav',av:{l:30,n:'Animalito exclusivo de Navidad'}}};
+const psTema=m=>PSTEMA[(+String(m||'').slice(5,7)||1)-1]||PSTEMA[0];
+const psSetOf=m=>PSETS[m]||null;
+/* de qué pase sale una pieza ('bu:bu_pnav' → texto) o '' */
+function psTxt(key){for(const m in PSETS){const S=PSETS[m];for(const l in S)if(S[l]===key)return `🎟️ ${psTema(m).p} · nivel ${l} · ${TPMES[+m.slice(5)-1]} ${m.slice(0,4)}`}return ''}
+/* las piezas de un pase que todavía se puede jugar (este mes o uno que viene): en el vestidor salen con candado */
+function psLive(x){if(!x||!x.pm)return false;let d;try{d=typeof evToday==='function'?evToday():new Date()}catch(e){d=new Date()}return x.pm>=shopDay(d).slice(0,7)}
 /* estampas (plan grande, dic 2026): las piezas de las colecciones ya no se venden, caen (diario.js) */
 COLS.forEach(c=>c.it.forEach(k=>{const[g,id]=k.split(':');const x=SHOP.find(y=>y.k===g&&y.id===id);if(x)x.est=1}));
 const SHOPM={};SHOP.forEach(x=>{x.p=PRICE[x.r];SHOPM[x.k+':'+x.id]=x;if(!SHOPM[x.id])SHOPM[x.id]=x});
@@ -4593,6 +4705,9 @@ const ACC={
 const FOND={
   /* tienda del evento de Navidad (provisional): papel picado y la estrella (la «Noche de posada» es premio del pase) */
   fo_papel:['<linearGradient id="fg-posada" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1442"/><stop offset="1" stop-color="#4a1d5e"/></linearGradient>','url(#fg-posada)','<path d="M0 8Q60 20 120 8" fill="none" stroke="#fff5f8" stroke-width="1" opacity=".7"/><path d="M2 9.4h17v14l-2.8-2.4l-2.9 2.4l-2.8-2.4l-2.8 2.4l-2.9-2.4l-2.8 2.4z" fill="#ff2d8a" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cx="10.5" cy="15.4" r="2.2" fill="#1b1442"/><path d="M22 11.6h17v14l-2.8-2.4l-2.9 2.4l-2.8-2.4l-2.8 2.4l-2.9-2.4l-2.8 2.4z" fill="#ffd23f" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cx="30.5" cy="17.6" r="2.2" fill="#1b1442"/><path d="M42 12.9h17v14l-2.8-2.4l-2.9 2.4l-2.8-2.4l-2.8 2.4l-2.9-2.4l-2.8 2.4z" fill="#1fd1c1" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cx="50.5" cy="18.9" r="2.2" fill="#1b1442"/><path d="M62 12.8h17v14l-2.8-2.4l-2.9 2.4l-2.8-2.4l-2.8 2.4l-2.9-2.4l-2.8 2.4z" fill="#ff8a1a" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cx="70.5" cy="18.8" r="2.2" fill="#1b1442"/><path d="M82 11.4h17v14l-2.8-2.4l-2.9 2.4l-2.8-2.4l-2.8 2.4l-2.9-2.4l-2.8 2.4z" fill="#5fe06a" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cx="90.5" cy="17.4" r="2.2" fill="#1b1442"/><path d="M102 9.2h17v14l-2.8-2.4l-2.9 2.4l-2.8-2.4l-2.8 2.4l-2.9-2.4l-2.8 2.4z" fill="#a46bff" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cx="110.5" cy="15.2" r="2.2" fill="#1b1442"/><path d="M18 52l2.2 5.6l5.8 2.2l-5.8 2.2l-2.2 5.8l-2.2-5.8l-5.8-2.2l5.8-2.2z" fill="#ffe680"/><g fill="#ffd23f"><circle cx="104" cy="96" r="1.8"/><circle cx="12" cy="100" r="1.5"/><circle cx="110" cy="58" r="1.3"/></g>'],
+  /* premio del pase de diciembre (dic 2026; dibujo provisional): noche de posada con farolitos de papel que se mecen, estrellas
+     que parpadean y nevada suave */
+  fo_posada:['<linearGradient id="fg-pnoche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1440"/><stop offset=".6" stop-color="#2a1458"/><stop offset="1" stop-color="#4a1440"/></linearGradient><radialGradient id="fg-pnluz"><stop offset="0" stop-color="#ffd27a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>','url(#fg-pnoche)','<circle cx="60" cy="18" r="52" fill="url(#fg-pnluz)"/><path d="M-2 9Q60 34 122 9" fill="none" stroke="#2b1840" stroke-width="1.6"/><g transform="translate(22 16)"><g><path d="M0 0v4" stroke="#2b1840" stroke-width="1.2"/><rect x="-4" y="3.6" width="8" height="2.6" rx="1" fill="#2b1840"/><ellipse cx="0" cy="13" rx="8" ry="8.4" fill="#ff2d8a" stroke="#2b1840" stroke-width="1.4"/><path d="M-4 6.4Q-6.4 13 -4 19.6M0 4.8v16.4M4 6.4Q6.4 13 4 19.6" fill="none" stroke="#b0105e" stroke-width="1"/><ellipse cx="0" cy="13" rx="4.2" ry="5.4" fill="#fff3b0" opacity=".5"><animate attributeName="opacity" values=".3;.85;.3" dur="2.4s" begin="0s" repeatCount="indefinite"/></ellipse><rect x="-4" y="20" width="8" height="2.6" rx="1" fill="#2b1840"/><path d="M0 22.6v4" stroke="#ffd23f" stroke-width="1.6" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-7;7;-7" dur="3.2s" begin="0s" repeatCount="indefinite"/></g></g><g transform="translate(60 20.4)"><g><path d="M0 0v4" stroke="#2b1840" stroke-width="1.2"/><rect x="-4" y="3.6" width="8" height="2.6" rx="1" fill="#2b1840"/><ellipse cx="0" cy="13" rx="8" ry="8.4" fill="#ffd23f" stroke="#2b1840" stroke-width="1.4"/><path d="M-4 6.4Q-6.4 13 -4 19.6M0 4.8v16.4M4 6.4Q6.4 13 4 19.6" fill="none" stroke="#c98a00" stroke-width="1"/><ellipse cx="0" cy="13" rx="4.2" ry="5.4" fill="#fff3b0" opacity=".5"><animate attributeName="opacity" values=".3;.85;.3" dur="2.4s" begin="-1.1s" repeatCount="indefinite"/></ellipse><rect x="-4" y="20" width="8" height="2.6" rx="1" fill="#2b1840"/><path d="M0 22.6v4" stroke="#ffd23f" stroke-width="1.6" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-7;7;-7" dur="3.2s" begin="-1.1s" repeatCount="indefinite"/></g></g><g transform="translate(98 16)"><g><path d="M0 0v4" stroke="#2b1840" stroke-width="1.2"/><rect x="-4" y="3.6" width="8" height="2.6" rx="1" fill="#2b1840"/><ellipse cx="0" cy="13" rx="8" ry="8.4" fill="#1fd1c1" stroke="#2b1840" stroke-width="1.4"/><path d="M-4 6.4Q-6.4 13 -4 19.6M0 4.8v16.4M4 6.4Q6.4 13 4 19.6" fill="none" stroke="#0b7f95" stroke-width="1"/><ellipse cx="0" cy="13" rx="4.2" ry="5.4" fill="#fff3b0" opacity=".5"><animate attributeName="opacity" values=".3;.85;.3" dur="2.4s" begin="-2.2s" repeatCount="indefinite"/></ellipse><rect x="-4" y="20" width="8" height="2.6" rx="1" fill="#2b1840"/><path d="M0 22.6v4" stroke="#ffd23f" stroke-width="1.6" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-7;7;-7" dur="3.2s" begin="-2.2s" repeatCount="indefinite"/></g></g><path d="M12 53Q12.90 57.10 17 58Q12.90 58.90 12 63Q11.10 58.90 7 58Q11.10 57.10 12 53Z" fill="#fff6c8"><animate attributeName="opacity" values=".25;1;.25" dur="2s" begin="0s" repeatCount="indefinite"/></path><path d="M108 42Q108.72 45.28 112 46Q108.72 46.72 108 50Q107.28 46.72 104 46Q107.28 45.28 108 42Z" fill="#fff6c8"><animate attributeName="opacity" values=".25;1;.25" dur="2s" begin="-0.7s" repeatCount="indefinite"/></path><path d="M100 80.6Q100.61 83.39 103.4 84Q100.61 84.61 100 87.4Q99.39 84.61 96.6 84Q99.39 83.39 100 80.6Z" fill="#fff6c8"><animate attributeName="opacity" values=".25;1;.25" dur="2s" begin="-1.3s" repeatCount="indefinite"/></path><path d="M18 89Q18.54 91.46 21 92Q18.54 92.54 18 95Q17.46 92.54 15 92Q17.46 91.46 18 89Z" fill="#fff6c8"><animate attributeName="opacity" values=".25;1;.25" dur="2s" begin="-0.4s" repeatCount="indefinite"/></path><g fill="#fff" opacity=".85"><circle cx="10" cy="34" r="1.4"/><circle cx="30" cy="48" r="1.1"/><circle cx="104" cy="30" r="1.3"/><circle cx="112" cy="62" r="1.1"/><circle cx="8" cy="78" r="1.2"/><circle cx="116" cy="92" r="1.4"/><circle cx="20" cy="104" r="1.1"/><circle cx="96" cy="108" r="1.2"/><animateTransform attributeName="transform" type="translate" values="0 -8;3 8" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;.85;0" dur="5s" repeatCount="indefinite"/></g>'],
   fo_selva:['<linearGradient id="fg-selva" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7be07f"/><stop offset="1" stop-color="#0f6b3a"/></linearGradient>','url(#fg-selva)','<g fill="#0b4d2a" opacity=".5"><path d="M4 70c10-14 22-16 30-14c-10 4-18 12-22 24z"/><path d="M116 70c-10-14-22-16-30-14c10 4 18 12 22 24z"/><path d="M30 104c4-12 14-16 22-14c-8 2-14 8-16 18z"/></g>'],
   fo_dulce:['<linearGradient id="fg-dulce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0f4"/><stop offset="1" stop-color="#ff7ccf"/></linearGradient>','url(#fg-dulce)','<g fill="#fff" opacity=".7"><circle cx="20" cy="30" r="3"/><circle cx="98" cy="24" r="2.5"/><circle cx="102" cy="92" r="3"/><circle cx="16" cy="88" r="2.5"/></g>'],
   fo_noche:['<radialGradient id="fg-noche" cx=".7" cy=".2"><stop offset="0" stop-color="#2c3f8f"/><stop offset="1" stop-color="#070b26"/></radialGradient>','url(#fg-noche)','<circle cx="96" cy="26" r="8" fill="#fff6c8" opacity=".9"/><g fill="#fff"><circle cx="20" cy="36" r="1.4"/><circle cx="30" cy="98" r="1.2"/><circle cx="104" cy="80" r="1.5"/><circle cx="72" cy="12" r="1"/><circle cx="14" cy="66" r="1"/></g>'],
@@ -4732,7 +4847,7 @@ function celebFx(kind,el){if(!el||!document.body)return;const rm=window.matchMed
       P(`<b class="pod" style="height:${Math.round(34+46*h)}px;--pc:${c}"><i>${ic}</i></b>`,x,r.bottom,[{transform:'translate(-50%,0)',opacity:0},{transform:'translate(-50%,-100%)',opacity:1,offset:.25},{transform:'translate(-50%,-100%)',opacity:1,offset:.85},{transform:'translate(-50%,-100%)',opacity:0}],2600)},[200,0,400][j]));
     setTimeout(()=>{for(let i=0;i<30*N;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,v=90+Math.random()*170;P(`<b style="background:${cols[i%6]}"></b>`,cx,r.bottom-60,[{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v+150}px)) rotate(${Math.random()*720}deg)`,opacity:0}],1500+Math.random()*500)}},650)}
   setTimeout(()=>lay.remove(),3400)}
-const CEIC={ce_creador:'🕰️',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'<i class=coin></i>',ce_pinata:'🪅',ce_kaiju:'🌋',ce_podio:'🏆'};
+const CEIC={ce_creador:'🕰️',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'<i class=coin></i>',ce_pinata:'🪅',ce_kaiju:'🌋',ce_podio:'🏆',ce_pnav:'❄️'};
 /* ===================== ENTRADAS (v75) =====================
    Lo que antes eran las celebraciones del botón (mismos id «ce_…»: nadie pierde nada) ahora son entradas: salen en la sala
    de espera de la tele cuando llegas (nunca durante el juego; la fila y cuándo hay entrada están en fuente/juego/j_ent.js).
@@ -4851,7 +4966,17 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
       const bo=mk(c.fx,'',`left:${w-bh}px;top:${h/2-bh}px;width:${bh*2}px;height:${bh*2}px;border-radius:50%;background:radial-gradient(circle,#fffbe6,rgba(255,179,71,.8) 30%,rgba(255,106,20,0) 70%)`);
       an(bo,[{opacity:0,transform:'scale(.3)'},{opacity:0,transform:'scale(.3)',offset:.78},{opacity:1,transform:'scale(1.2)',offset:.84},{opacity:0,transform:'scale(1.6)'}],{duration:ms});
       if(el!==document.body&&el!==document.documentElement)tset(()=>elAn(el,[{filter:'brightness(2.4) sepia(0) saturate(0)'},{filter:'brightness(1.6) sepia(1) saturate(4)',offset:.35},{filter:'brightness(1) sepia(0) saturate(1)'}],{duration:ms*.6}),ms*.42)},
-    creador(el,c,ms){CARD.corona(el,c,ms);tset(()=>CARD.confeti(el,c,ms*.6),ms*.3)}
+    creador(el,c,ms){CARD.corona(el,c,ms);tset(()=>CARD.confeti(el,c,ms*.6),ms*.3)},
+    /* «Nevada» (premio del pase de diciembre, dic 2026; provisional): cae una nevada sobre su tarjeta, se pone fresca de azul, de su
+       animalito revientan copos y arriba se le queda un gorrito de nieve que se derrite al final */
+    pnav(el,c,ms){const{w,h,ax}=c,k=sc(c,1);flash(el,'#bfe6ff',ms);
+      const fr=mk(c.fx,'',`width:${w}px;height:${h}px;border-radius:inherit;background:linear-gradient(180deg,rgba(191,230,255,.4),rgba(124,196,255,.12) 60%,transparent)`);an(fr,[{opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.75},{opacity:0}],{duration:ms});
+      for(let i=0;i<30;i++){const x=R(-10,w+10),s=R(4,9)*k,big=i%5===0,e=mk(c.fx,big?'❄':'',big?`color:#fff;font-size:${R(12,18)*k}px;text-shadow:0 0 6px #bfe6ff`:`width:${s}px;height:${s}px;border-radius:50%;background:#fff;box-shadow:0 0 5px #cfeaff`);
+        an(e,[{transform:`translate(${x}px,${-24*k}px) rotate(0deg)`,opacity:0},{transform:`translate(${x+R(-10,10)}px,${h*.4}px) rotate(${R(-90,90)}deg)`,opacity:1,offset:.45},{transform:`translate(${x+R(-18,18)}px,${h+12}px) rotate(${R(-180,180)}deg)`,opacity:0}],{duration:ms*R(.6,.9),delay:R(0,ms*.25),easing:'linear'})}
+      const cap=mk(c.fx,'',`left:${w*.06}px;top:${-7*k}px;width:${w*.88}px;height:${12*k}px;border-radius:${10*k}px ${10*k}px ${6*k}px ${6*k}px;background:linear-gradient(#fff,#dff1ff);box-shadow:0 2px 0 rgba(124,196,255,.6),0 0 10px rgba(255,255,255,.6);transform-origin:50% 100%`);
+      an(cap,[{transform:'scaleX(.1) scaleY(.2)',opacity:0},{transform:'scaleX(.1) scaleY(.2)',opacity:0,offset:.3},{transform:'scaleX(1) scaleY(1)',opacity:1,offset:.5},{transform:'scaleX(1) scaleY(1)',opacity:1,offset:.85},{transform:'scaleX(1) scaleY(.3)',opacity:0}],{duration:ms});
+      tset(()=>{bounce(el,ms*.5);for(let i=0;i<12;i++){const a=i/12*Math.PI*2,e=mk(c.fx,'❄',`color:#fff;font-size:${R(9,14)*k}px;text-shadow:0 0 6px #7cc4ff`),r=R(26,44)*k;
+        an(e,[{transform:`translate(${ax}px,${h/2}px) scale(.3)`,opacity:1},{transform:`translate(${ax+Math.cos(a)*r}px,${h/2+Math.sin(a)*r*.7}px) scale(1) rotate(90deg)`,opacity:0}],{duration:ms*.45,easing:'cubic-bezier(.1,.8,.3,1)'})}},ms*.35)}
   };
   /* ---- mítica: toma toda la sala un instante, con su luz ---- */
   const ROOM={
@@ -4926,7 +5051,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     const S=ATM.stop(x,y,{box:r,rad:c.fx.style.borderRadius||'14px',ms:T0,thin:1,pause:false,z:97});
     elAn(el,[{opacity:1},{opacity:1,offset:.17},{opacity:0,offset:.18},{opacity:0,offset:.63},{opacity:1,offset:.64},{opacity:1}],{duration:ms,easing:'linear'});
     tset(()=>S.back(BK,()=>{try{ATM.pop(S.F,el,{rk:1.02})}catch(e){}}),T0+HOLD);tset(()=>S.kill(),ms+40)};
-  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'<i class=coin></i>',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',papu:'🟢',capri:'🔴'};
+  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'<i class=coin></i>',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',papu:'🟢',capri:'🔴',pnav:'❄️'};
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
     if(t===4&&!o.prev)return atm(el,o,lite);
@@ -4982,7 +5107,8 @@ const EVM={};EVS.forEach(e=>EVM[e.id]=e);
    31 de dic. (b). Del 27 al 31 (shop) las piezas 1 a buy que falten se compran ahí mismo a price fichas. Lo lleva diario.js. */
 const SETCH={};   /* dic 2026: «Papupistan» ya no va por misiones (es regalo, ver SETG en tienda.js); la cadena se queda para otros sets */
 /* de qué misión de cadena sale una pieza ('ti:ti_papu' → texto) o '' */
-function setTxt(key){for(const id in SETCH){const S=SETCH[id],i=S.msn.findIndex(z=>z.it===key);if(i>=0)return `${S.e} Misión ${i+1} de ${S.msn.length} de «${S.n}» (diciembre): ${S.msn[i].t}`+(i<S.buy?` · del 27 al 31 de dic. también se compra (${S.price} fichas)`:'')}
+function setTxt(key){for(const id in SETCH){const S=SETCH[id],i=S.msn.findIndex(z=>z.it===key);if(i>=0)return `${S.e} Misión ${i+1} de ${S.msn.length} de «${S.n}» (diciembre): ${S.msn[i].t}`+(i<S.buy?` · del 27 al 31 de dic. también se compra (${S.price} monedas)`:'')}
+  const ps=typeof psTxt==='function'?psTxt(key):'';if(ps)return ps;
   const g=typeof setGOf==='function'?setGOf(key):'';return g?`🎁 Regalo especial · set «${SETG[g].n}» (solo lo regala el creador)`:''}
 const evLS=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 (function(){try{const m=/[?&]ev=([a-z0-9]+)/.exec(location.search);if(m)localStorage.setItem('ev-test',m[1])}catch(e){}})();

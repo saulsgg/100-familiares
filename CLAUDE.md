@@ -76,7 +76,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   dentro de un bloque `{ … }`: lo nuevo se pega antes de `window.__bt={H,P,WP,UPD,updCheck,AD};\n}`.
   - **Celular nuevo** (rediseño «Rosa mexicano»): `#v-home` tiene dos pestañas, `#hinicio` y `#hjugar` (`homeTab()`,
     `HTAB`), y abajo la barra `#tabbar` (está fuera de `#v-home` y solo se ve con `body[data-v=home]`; `show()` pone
-    `data-v`). Tienda (`#shop`) y Perfil (`#prof`) son páginas completas encima; `navSync()` marca la pestaña. El perfil
+    `data-v`). Tienda (`#shop`) y Perfil (`#prof`) son páginas completas encima; `navSync()` marca la pestaña. Desde «Retos»
+    la barra tiene 5 botones: Inicio, Jugar, **Retos** (en medio, más grande, con globito `#tbretn`; abre `#dia` de
+    `diario.js`), Tienda y Perfil (ver «Retos y pase del mes»). El perfil
     tiene pestañas (`ptabSet()`, `[data-ptab=p|v|l]`; `data-prof="v"` o `"l"` abre directo esa): **para tocar algo del
     vestidor (`#profeq`) primero hay que abrir `[data-ptab=v]` y luego su casilla `#vslots [data-vcat=G]`** (v75; las pruebas
     ya lo hacen). El vestidor tiene 10 secciones
@@ -159,7 +161,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   guardados) y `Cuentas` (nombres únicos, PIN con sal, aprobar aparatos nuevos, y `/cuenta/censo`: cuántos jugadores
   tienen cada logro, solo números). Se publica solo con `.github/workflows/servidor.yml` al cambiar `servidor/`
   (usa los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`).
-- **Logros** (`logros.js`): 57 logros (7 com, 9 poc, 9 rar, 7 epi, 11 leg, 9 mit, 5 sec). Los secretos traen historia (`hi`).
+- **Logros** (`logros.js`): 68 logros (8 com, 10 poc, 11 rar, 9 epi, 12 leg, 11 mit, 7 sec; los 11 de pareja y clasificatoria
+  desde dic 2026, ver «Logros de dupla»). Los secretos traen historia (`hi`).
   Rareza que se ajusta sola: `RADJ`/`lgR()` con el conteo del servidor (solo baja, máx. 2 escalones, ver `RCAP`/`RMIN`).
   Cada perfil guarda `achr` (rareza con la que sacó cada logro: se queda con sus cosméticos) y `achc` (hasta dónde ya se
   le compensó). Si cambias un logro de rareza a mano, ponlo en `OLDR` para que se compense a quien ya lo tenía.
@@ -399,7 +402,7 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   (Ya no: ahora es regalo, ver «Sets de regalo» abajo.) **Cómo se ganaba**: `SETCH` en `eventos.js` = cadena de 7 misiones (una nueva cada 3 días desde el 6 de dic.; cuentan desde que
   se abren; lógica `ch…` en `diario.js`, tarjeta en «Hoy», guardado en `PF.mi.ch` y `PF.rw['ch:papu:i']`); del 27 al 31 de dic.
   las piezas 1 a 5 se compran a 1500 🪙; el aura y el poder solo con misiones. `setTxt()` dice de dónde sale cada pieza.
-  Sin sonidos todavía (se escogen como los de Lava). Prueba: `tpapu` (también `taura`, que ya cuenta 23 auras con la de Caprini; la versión quieta de las auras quita también `animateMotion`).
+  Sin sonidos todavía (se escogen como los de Lava). Prueba: `tpapu` (también `taura`, que ya cuenta 24 auras con la de Caprini y la del pase de Navidad; la versión quieta de las auras quita también `animateMotion`).
   🔁 **Papupistan v2 (dic 2026, lo pidió el dueño: «más fotogramas, alineados, fluidos, como el Sandevistan»)**: los ecos ya no son
   copias rellenas (se amontonaban como un bloque verde) sino **ecos de luz** (`wire()` en `FXP.papu`, `j_fxp.js`: solo contorno de
   color, letras y dibujos teñidos, del aguamarina al amarillo con `EC(u)`). Robo: 12 ecos por ficha dibujan el camino al marcador
@@ -764,6 +767,27 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   mil preguntas; en el plan gratis, si se acaba, solo deja de contestar). **Ojo**: la IA no corre en `wrangler dev` sin la llave
   de la cuenta; para las pruebas del servidor usar `npx wrangler dev -c wrangler.local.toml` (igual, sin la IA). Prueba: `tia`
   (imita al servidor).
+  **Listo para cambiar a Claude (dic 2026, apagado)**: `iaPedir()` en `servidor/src/index.js` usa la librería oficial
+  (`@anthropic-ai/sdk`, en `servidor/package.json`; la publicación hace `npm ci`) con `claude-haiku-5-5` solo si en Cloudflare están
+  el secreto `ANTHROPIC_API_KEY` (`npx wrangler secret put ANTHROPIC_API_KEY`) **y** la variable `IA_MOTOR = "claude"` (en `[vars]`
+  de `wrangler.toml`); si no, o si Claude falla, la de Cloudflare. Para probar el servidor en local ahora hace falta
+  `(cd servidor && npm install)` antes de `wrangler dev`.
+✅ **v95 (dic 2026, lo pidió el dueño: «sin pantalla es prácticamente injugable», «el celular se congela»)**:
+- **Vista propia del celular** en el modo «cada quien en su celular»: ya no se carga la copia de la tele (`ver.html` en el `iframe`
+  `#gvf`, pesada y la que se trababa); el celular arma su vista con lo que manda la tele (`gvDraw`/`gvNat`/`gvFl`/`gvCin` en `app.js`,
+  estilos al final de `app.css`, `#v-play.gvn`): marcador, «Ronda N de M · Vale ×N» (y el premio en la 1.ª ronda), pregunta, quién
+  contesta con su animalito y sus cuadritos mientras escribe, qué dijo y si estaba (`#gvwho`), tablero con pistas (`.gv-hn`), ✕ y
+  reloj, aviso de robo (`#gvbn`), la junta del otro equipo (`#gvjt`), avisos grandes como la cinta de la tele (`#gvcin`: ¡Robo!,
+  ¡Prepárense!, +puntos, comodines, pregunta de oro, ganaron) y la Ronda Relámpago (`#gvfl`: quién contesta, cuánto lleva y, al
+  destapar, las respuestas con sus puntos). La ruleta, el botón, el final (`#finph`) y la junta ya eran propios del celular. En
+  Mi perfil → «📱 El juego en tu celular» (`#gvncard`, `gvnSet`) se puede regresar a «📺 Como en la tele» (`bt-gvn=0`). Las pruebas
+  viejas van con la de antes (`pinprueba.py` pone `bt-gvn=0`); la nueva: `tcelv`. Arreglo de paso: el botón para cerrar la vitrina
+  usaba la clase `.gv-x` igual que los ✕ del celular (ahora `.gvit .gv-x`), y los animalitos del marcador ya no se redibujan con
+  cada mensaje de la tele.
+- **Compu con la ventana bajita** (`j_big.js`, al final): el juego mide ~1030 px de alto (1120 en 1920 de ancho); si no cabe, se
+  achica todo junto con `transform` (como la sala) y un margen negativo (con `display:flow-root` en el body para que no se salga),
+  así siempre se ven «Vale ×N», el marcador, la pregunta, el tablero y los botones sin mover la barra. No aplica en la tele (`tvlow`)
+  ni en `ver.html`. Ojo: las pruebas a 1280×720 ya corren con el juego achicado (~0.7). Prueba: `tfit`.
 🧩 **v92 (dic 2026, en la rama de trabajo `v92`; sin subir la versión)**: 4 arreglos que pidió el dueño.
 - **Volumen por aparato** (Música y Efectos, de 0 a 100, de entrada 70; la barra va al cuadrado). Tele: `volGet/volSet/volG` en
   `fuente/game/src/new.js` (llaves `j-vmus`/`j-vfx`; en la vitrina dentro del celular, `?vitsolo=1`, las del celular `bt-…`). Las
@@ -889,6 +913,7 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   no cuentan para el pase ni el evento (para que no se haga trampa).
 - **Pase**: uno por mes, 30 niveles de 120 ⭐ (`PF.c.pxp` − base del mes). Premios: fichas en todos, estampa cada 5, títulos
   «Pasajero Frecuente» (10), «Coleccionista de Estrellas» (20) y «Leyenda del Pase» (30; +500). Si ya tenías el título, +150.
+  (Desde «Retos» cada mes tiene su tema y los meses con premios propios no dan esos títulos: ver «Retos y pase del mes».)
 - **Pregunta del día**: 20 🪙 y 20 ⭐; racha = días seguidos contestando; cada 7 días +200 🪙 y una estampa. Durante Navidad
   salen preguntas navideñas. Los nombres de tu grupo salen junto a su respuesta (con la llave del grupo que da la tele).
 - **Estampas = las piezas de las colecciones** (ya no salen en la tienda: `x.est`). Caen: misión del día 15 %, de la semana
@@ -930,6 +955,47 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
     la versión del juego tiene que verse mucho mejor (video antes de publicar).
   - Papupistan v9: «ya está bien por ahora».
   - El conductor se ve después. No entendió lo de la «foto del resumen del botón» (ver «¿El botón es parejo?»): se le explicó.
+- 🧪 **Retos y pase del mes** (dic 2026, rama `retos`, sale de la demo aprobada `fuente/rediseno/v91/hoy_pase.html`):
+  - **Barra**: «Retos» va en medio (`#tabbar [data-htab=retos]`, `.tb-ret`/`.tb-bub`, sale 30 px arriba de la barra; por eso
+    `--navx` = 26 px se suma al espacio de abajo del inicio, el perfil, el aviso y el toast). Globito `#tbretn` = pregunta del día
+    sin contestar + misiones a punto (80 % o más) + pase con nivel nuevo sin ver (`pend()`/`hiDia()` en `diario.js`; lo visto
+    del pase en `bt-psv`); las pestañas de adentro con algo pendiente llevan puntito (`.dot`). Se marca mientras `#dia` está
+    abierta (`navSync()` en `app.js` también mira `#dia`); tocar otro botón de la barra la cierra. Todo lo que el jugador veía
+    como «Hoy» dice «Retos» y la pestaña «Hoy» se llama «Del día» (los id siguen igual: `#dia`, `data-dt="hoy"`, `__dia.open('hoy')`).
+  - **Inicio**: arriba, debajo del logo, el recordatorio de la pregunta del día (`#hidia.hqd`, con la pregunta en `#hidiat`); se
+    quita cuando ya la contestaste. La fila «Hoy» de abajo ya no existe (se repetía con la barra).
+  - **«Del día»**: pregunta del día, racha, el pase en chiquito (`psMini()`, abre la pestaña del pase), misiones de hoy con un
+    atajo a las de la semana (`[data-dtgo]`), cadena de misiones (si hay) y avisos.
+  - **Pase del mes con tema**: `PSTEMA` (12 meses: «Pase de Reyes y Año Nuevo» … «Pase de Navidad», con emoji y 2 colores) y
+    `PSETS` (premios propios por mes) en `tienda.js` (`psTema`, `psSetOf`, `psTxt`, `psLive`). Fichas por nivel de 60 a 200
+    (`pcoin`), estampa cada 5. Los meses sin premios propios siguen con los títulos 10/20/30 (quien ya los tiene se los queda);
+    los meses con premios dan sus piezas (`passOf`/`passCheck` en `diario.js`): fichas en `PF.rw['ps:mes:nivel']` y pieza aparte
+    en `'pp:mes:nivel'` (así quien cobró las fichas antes de «Retos» también recibe la pieza). Cada pieza sale con su animación
+    de desbloqueo y se pone sola si su casilla está vacía (`wearNew`); un título del pase no quita el que ya traes puesto; en
+    un nivel grande con estampa, primero sale el premio y luego la estampa; los niveles de solo fichas se juntan en una tarjeta.
+    `check()` solo redibuja «Retos» si algo cambió (si no, se borraría lo que estés escribiendo); el globito se pone al día siempre.
+    Pantalla (`tabPase()`): tarjeta con el nivel (en diciembre en una esfera, si no en una medalla de sus colores), barra (de
+    bastón de caramelo en diciembre), cuándo termina y cuántos días quedan, el siguiente premio grande en grande, la fila de
+    premios que se desliza (`#pstrk`, se acomoda en el nivel que sigue), los premios grandes juntos y cómo se ganan las
+    estrellas. Los premios grandes se tocan para verlos en el probador 👁 (`[data-pstry]` → `__vtry`).
+  - **Premios de diciembre 2026** (`ps:12`/`pm:'2026-12'` en `SHOP`, `ns:1`: no se venden y no vuelven; dibujos provisionales):
+    4 burbuja «Esfera navideña» (`bu_pnav`, `.bu-pnav`), 8 letras «Bastón de caramelo» (`wr:pnav`, `.w-pnav`, `WRIN.pnav`),
+    12 título «Duende del Tablero» (`ti_duende`, `.tit-pnav`), 16 fondo «Noche de posada» (`FOND.fo_posada`), 20 aura «Luces de
+    posada» (`AU.pnav`, `.aus-pnav`), 24 entrada «Nevada» (`ce_pnav`, `CARD.pnav`), 27 caballo «Reno» (`HSKIN.pnav`, astas y
+    cascabel en `horseSVG`), 30 título «Leyenda del Pase de Navidad» (`ti_pnav`, `.tit-pnavl`) + **animalito exclusivo**.
+    Cada pieza dice «🎟️ Pase de Navidad · nivel N · diciembre 2026» (`cosOrigin` y `setTxt`); en el vestidor salen con candado en
+    «🎟️ Del pase de este mes» solo mientras el pase se puede jugar.
+  - ⏳ **PENDIENTE: el animalito exclusivo de Navidad no tiene dibujo** (personaje: hace falta la imagen de referencia del dueño
+    en Gemini y el método de «Ilustraciones nuevas»). En el pase sale en silueta con «?» y «muy pronto». A quien llega al nivel
+    30 se le anota `PF.rw['pav:2026-12']`: cuando exista el animalito, darle `av:<id>` (p. ej. en `tpFix` o al abrir) a todos los
+    que tengan esa marca, y ponerlo en `PSETS['2026-12'].av`.
+  - Prueba: `tpase` (en la ronda completa); `taura` cuenta 24 auras.
+  - 📨 **Video de la demo** (esperando el visto bueno del dueño, porque los premios son arte nuevo y provisional):
+    `fuente/rediseno/retos/retos.mp4` y la foto `retos.png` (inicio y pase lado a lado); los graba
+    `fuente/rediseno/retos/retos_grabar.py` (celular de 390×844: la barra, «Del día», el «Pase de Navidad» con su fila de premios,
+    el aura que se desbloquea en el nivel 20 y cada premio en grande en el probador; 37 s, revisado con una hoja de cuadros).
+  - Arreglo de paso (`unlShow` en `app.js`): en las tarjetas de desbloqueo míticas o más el nombre se va escribiendo; si se cerraba una
+    y salía otra, el nombre de la de antes se seguía escribiendo encima de la nueva. Ahora se corta (`#unln._tk`).
 - **Cumpleaños**: al abrir el vestidor sale la tarjetita (día y mes; «Ahora no» no vuelve a preguntar). Ese día: +300 🪙,
   marco dorado con 🎂 en la sala de la tele y mañanitas (`sounds/musica/mananitas.mp3`, del arreglo propio) una vez al día.
 - **Avisos**: con «periodicsync» del sw.js (sin servidor de push): el celular deja su estado en la caché `bt-estado`. Solo
@@ -1105,6 +1171,29 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
     dos ganan el logro; el de 6 lleva el título «Six» y el de 7 «Seven», y cuando están juntos sus cosas interactúan (como «Dupla
     imbatible»: sus auras se unen y su entrada sale junta, con su propio tema del 6 y el 7). Con eso quedan 68 logros (8 com, 10 poc,
     11 rar, 9 epi, 12 leg, 11 mit, 7 sec). Las interacciones son algo visual nuevo: demo antes de publicar.
+  - 🧩 **Hechos (dic 2026, rama `logros2`, sin publicar: las auras son provisionales)**. Cómo se cuentan:
+    - **Pareja** = cualquiera de tu mismo equipo (con 3 en el equipo, cada compañero cuenta como pareja). La tele manda en `gend`
+      `pu` = los id de tus compañeros (`q.local?q.puid:q.uid`); `lgPair()` en `logros.js` (lo llama `lgGame`) lleva por compañero
+      `c['dg_'+id]` (partidas juntos), `c['dw_'+id]` (ganadas juntos) y `c['dwm_'+id]` (la mejor racha de ganadas seguidas juntos;
+      entre aparatos se queda la más alta: `psMx()` en `nube.js`; la racha en curso es de cada aparato, `p.dws`, y empatar no la corta).
+      `lgDuo(p,pre)` = lo más que llevas con una misma pareja. «Buena mancuerna» (3 ganadas), «Uña y mugre» (25 partidas) y «Dupla
+      imbatible» (racha de 5) usan `f` con `lgDuo`.
+    - **Pase de magia** (`pmag`): la tele anota quién ganó el botón de la ronda (`R.bzW` en el `NH.on.result` de `j_stats.js`) y, si
+      atina alguien de su equipo que no es él (no en el robo), le manda `pmag` una vez por ronda.
+    - **Almas gemelas** (`almas` en el aviso `fm`, `j_flash.js`): las dos tandas de un equipo son de dos personas distintas y en las 5
+      contestaron la misma respuesta del tablero o el mismo texto (`mNorm`); se les da a los dos.
+    - **Clasificatoria**: `rkGame(r,cp,{w,mvp})` lleva en `PF.rk` la racha de ganadas (`ws`, la mejor `wsm`), las veces MVP (`mvp`) y
+      las divisiones que subiste en el mes (`esc`, la mejor; cuentan desde que terminas la colocación o desde que empieza el mes, `s0`).
+      La tele manda `w` y `mvp` en el aviso `clas` (`clasSend`). «Colocado» (`rk.pl` = 5), «Sangre dorada» (`rk.top` ≥ 2 = Oro).
+    - **Seis siete** (`sxs`): al terminar la partida de clasificatoria (`clasEnd`), si en un equipo alguien atinó exactamente 6 y otro
+      exactamente 7, a todos esos les llega `sxs` con su número (`c.sx6`/`c.sx7`); los títulos `tp_six` «Six» y `tp_seven` «Seven»
+      (`TPTIT`, estilo `.tit-67`) salen en el vestidor con `c.sx6`/`c.sx7`.
+    - Auras y letras de los 5 legendarios o más (`rachaliga`, `imbatible`, `mvpliga`, `almas`, `seissiete`): provisionales con
+      `LGAU`/`WRIN` (las de siempre: colores y animación de entrada). **Falta (visual, con demo antes)**: su dibujo como las otras 18
+      (`AU` en `auras.js`) y las **interacciones de pareja** de «Dupla imbatible» y «Seis siete» (auras unidas con un hilo de luz y
+      entrada juntos; 📨 **demo rápida** en `fuente/rediseno/dupla/`: `dupla.js` = `DPL.link(u1,u2,'imb'|'s67')` hilo de luz turquesa-rosa
+      con un pulso que viaja (o, en «Seis siete», dos hebras que se trenzan con el «6» y el «7») y `DPL.ent()` = las dos tarjetas salen al
+      mismo tiempo cuando el hilo se junta en el centro; video `dupla.mp4` con `grabar.py <puerto>`; esperando su visto bueno). Prueba: `tlgd` (en `correr_todas.sh`; también `tlgn`, `tlgb`, `trar` y `tvest` ya cuentan 68).
   - Historia de «Almas gemelas» (`hi`): «Cuentan que en una posada dos primos jugaron la Ronda Relámpago lado a lado, cada quien
     tapando su celular con la mano. Al destapar, sus cinco respuestas eran idénticas, hasta con la misma falta de ortografía.
     Nadie les creyó que no se habían copiado. Si a ti y a tu compañero les pasa lo mismo, ya saben lo que se siente.»
@@ -1621,7 +1710,12 @@ falte a quien ya ganó).
   ✅ Ya aplicado en la rama de trabajo (ver el punto 5 del PLAN NUEVO).
 
 ## Pendiente para el rediseño (punto 4)
-✅ Todo lo de esta lista ya se rehízo en la v73 (se deja como referencia de los diseños escogidos).
+⏳ **Nuevo («Retos», provisional)**: los premios del «Pase de Navidad» (burbuja «Esfera navideña», letras «Bastón de caramelo»,
+títulos «Duende del Tablero» y «Leyenda del Pase de Navidad», fondo «Noche de posada», aura «Luces de posada», entrada «Nevada»
+y caballo «Reno»), el botón grande de «Retos» y la pantalla del pase (esfera, guirnalda, barra de bastón) son dibujos sencillos
+hechos a mano; se pulen en el rediseño. El animalito exclusivo del pase espera la imagen del dueño.
+
+✅ Todo lo de abajo ya se rehízo en la v73 (se deja como referencia de los diseños escogidos).
 Dibujos que se rehicieron al final:
 - **Kaiju del set de temporada** (`aus-kaiju`, letras `kaiju`, `bu_kaiju`, `ce_kaiju` y el animalito secreto `kaiju`):
   el dueño mandó una imagen de referencia (kaiju rechoncho y simpático, de pie con los brazos abiertos, escamas,

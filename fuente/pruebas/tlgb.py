@@ -94,7 +94,7 @@ async def main():
         ok(await A.evaluate('!!document.querySelector("#profeq [data-g=a][data-v=lg_mente]")'),'Ana ya tiene el aura propia de «Mente de cien»')
         await B.evaluate("ENT.fx('ce_podio',document.querySelector('#profav'),{prev:1})"); await B.wait_for_timeout(500); await B.screenshot(path='lgb_podio.png')
         await A.click('[data-ptab=l]'); await A.wait_for_timeout(200)
-        n=await A.text_content('#lgsumt'); ok(n.endswith('de 57 logros'),'la lista de logros dice: '+n)
+        n=await A.text_content('#lgsumt'); ok(n.endswith('de 68 logros'),'la lista de logros dice: '+n)
         sec=await A.evaluate('(()=>{const e=[...document.querySelectorAll("#proflg .prof-lg.ok")].find(x=>x.textContent.includes("Mente de cien"));return e?e.textContent:""})()')
         ok('📜' in sec and 'encuestas' in sec,'el secreto ya dice su historia')
         await A.evaluate('(()=>{const e=[...document.querySelectorAll("#proflg .prof-lg.ok")].find(x=>x.textContent.includes("Mente de cien"));e.scrollIntoView()})()'); await A.wait_for_timeout(200); await A.screenshot(path='lgb_secreto.png')

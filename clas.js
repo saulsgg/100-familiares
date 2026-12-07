@@ -25,8 +25,8 @@ const pub=()=>rkPub(rk());
 {const x0=window.__btX;window.__btX=()=>{const o=x0?x0():{};try{const p=pub();if(p)o.rk=p}catch(e){}return o}}
 /* llega el resultado de una partida */
 HX.clas=m=>{if(!m||typeof m.id!=='string')return;roll();const r=rk();if(r.ids.includes(m.id))return;r.ids.push(m.id);
-  const o=rkGame(r,m.cp);if(o.dia)B.toast('💎 ¡Desbloqueaste el título «Diamante»!');if(o.s67)B.toast('🔥 ¡Desbloqueaste el título «6-7»!');
-  B.pfSave();try{B.meSend()}catch(e){}
+  const o=rkGame(r,m.cp,{w:m.w|0,mvp:m.mvp?1:0});if(o.dia)B.toast('💎 ¡Desbloqueaste el título «Diamante»!');if(o.s67)B.toast('🔥 ¡Desbloqueaste el título «6-7»!');
+  B.pfSave();try{B.pfCheck()}catch(e){}try{B.meSend()}catch(e){}
   setTimeout(()=>show(Object.assign({m},o)),1200);draw()};
 /* la tarjeta del resultado (con la animación de ascenso) */
 function show(o,n){{const u=$('#unl');if(u&&!u.hidden&&getComputedStyle(u).display!=='none'&&(n|0)<12){setTimeout(()=>show(o,(n|0)+1),1500);return}}let v=$('#rkres');if(!v){v=document.createElement('div');v.id='rkres';v.className='rkres';v.setAttribute('role','dialog');document.body.appendChild(v)}

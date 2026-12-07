@@ -18,4 +18,4 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Todavía no están las llaves de Cloudflare en los secretos del repo."; exit 0; fi
-          cd servidor && npx --yes wrangler@4 deploy 2>&1 | sed -E 's#https://[^ ]*workers\.dev#(dirección oculta)#g'
+          cd servidor && npm ci --no-audit --no-fund && npx --yes wrangler@4 deploy 2>&1 | sed -E 's#https://[^ ]*workers\.dev#(dirección oculta)#g'

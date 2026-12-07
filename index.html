@@ -32,9 +32,10 @@
 <!-- ============ INICIO (pestañas Inicio y Jugar; Tienda y Perfil son #shop y #prof) ============ -->
 <main id="v-home" class="view">
   <section class="htab" id="hinicio" aria-label="Inicio">
-    <header class="hi"><button type="button" class="hi-av" id="hiav" data-prof="p" aria-label="Mi perfil"></button><div class="hi-t"><b id="hihi">¡Hola!</b><small id="hitt"></small></div><button type="button" class="coinb" data-shop="1" aria-label="Tus fichas: abrir la tiendita"><i class=coin></i> <b data-coins>0</b></button></header>
+    <header class="hi"><button type="button" class="hi-av" id="hiav" data-prof="p" aria-label="Mi perfil"></button><div class="hi-t"><b id="hihi">¡Hola!</b><small id="hitt"></small></div><button type="button" class="coinb" data-shop="1" aria-label="Tus monedas: abrir la tiendita"><i class=coin></i> <b data-coins>0</b></button></header>
     <div class="hroom" id="hiroom" hidden><button type="button" class="hrow hroom-go" id="hiroomb"><i aria-hidden="true">🎮</i><span><b>Sigues en la sala <span id="hiroomc"></span></b><small>Toca aquí para volver a la partida</small></span><em aria-hidden="true">›</em></button><button type="button" class="ghost sm hroom-x" id="hiroomx">Salir de la sala</button></div>
     <div class="logo" aria-label="100 Familiares Dijeron"><b>100</b><span>Familiares</span><em>dijeron</em></div>
+    <button type="button" class="hqd" id="hidia" data-dia="hoy"><i class="hqd-c" aria-hidden="true">📅</i><span><b>Pregunta del día</b><small id="hidiat"></small></span><em aria-hidden="true">Contestar</em></button>
     <div class="hcards">
       <a class="hcard hc-cont" id="contcard" href="juego.html" hidden>
         <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="59" rx="20" ry="3" fill="rgba(0,0,0,.35)"/><circle cx="32" cy="30" r="26" fill="#35e08a" stroke="#2b1840" stroke-width="3"/><circle cx="32" cy="30" r="20" fill="#0c6643" stroke="#2b1840" stroke-width="2.5"/><path d="M27 19.5v21l17-10.5z" fill="#fff8ec" stroke="#2b1840" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="24" cy="20" rx="6" ry="3" fill="#fff" opacity=".35" transform="rotate(-24 24 20)"/></svg>
@@ -58,7 +59,6 @@
       <button type="button" class="hcard hc-join" data-go="join"><span class="hc-tx"><b>Unirme a<br>una partida</b><small>Escanea el QR o escribe el código que te pasen.</small></span><svg class="hc-ill" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(8 60 60)"><rect x="30" y="14" width="56" height="96" rx="12" fill="#2a0f3a"/><rect x="36" y="24" width="44" height="74" rx="6" fill="#fff"/><g fill="#2a0f3a"><rect x="41" y="31" width="13" height="13" rx="2"/><rect x="62" y="31" width="13" height="13" rx="2"/><rect x="41" y="52" width="13" height="13" rx="2"/><rect x="62" y="55" width="5" height="5"/><rect x="70" y="52" width="5" height="5"/><rect x="66" y="60" width="9" height="5"/></g><rect x="41" y="74" width="34" height="16" rx="5" fill="#ff2d8a"/><text x="58" y="86" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="11" fill="#fff">ENTRAR</text></g></svg></button>
     </div>
     <button type="button" class="hrow hev" id="hiev" data-dia="ev" hidden><i aria-hidden="true" id="hievi">🎉</i><span><b id="hievt">Evento</b><small id="hievs"></small></span><em aria-hidden="true">›</em></button>
-    <button type="button" class="hrow hdia" id="hidia" data-dia="hoy"><i aria-hidden="true">📅</i><span><b>Hoy</b><small id="hidiat">Pregunta del día, misiones y pase</small></span><em class="hdia-dot" id="hidiad" aria-hidden="true"></em><em aria-hidden="true">›</em></button>
     <div class="hduo">
       <button type="button" class="hmini" data-prof="l" id="hilg"><small>Tus logros</small><b id="hilgn">0 de 0</b><span>Toca para verlos</span><i aria-hidden="true">🏅</i></button>
       <button type="button" class="hmini" data-shop="1" id="hivit"><small>Vitrina de hoy</small><b id="hivitn">La tiendita</b><span id="hivits">Cambia todos los días</span><i aria-hidden="true">✨</i></button>
@@ -73,7 +73,7 @@
     </div>
   </section>
   <section class="htab" id="hjugar" hidden aria-label="Jugar">
-    <header class="hhd"><b>Jugar</b><button type="button" class="coinb" data-shop="1" aria-label="Tus fichas: abrir la tiendita"><i class=coin></i> <b data-coins>0</b></button></header>
+    <header class="hhd"><b>Jugar</b><button type="button" class="coinb" data-shop="1" aria-label="Tus monedas: abrir la tiendita"><i class=coin></i> <b data-coins>0</b></button></header>
     <p class="hsub">Únete a la partida que se ve en la tele.</p>
     <button type="button" class="hscan" id="scanb"><span class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><svg viewBox="0 0 56 56"><g fill="#fff"><rect x="2" y="2" width="20" height="20" rx="4"/><rect x="34" y="2" width="20" height="20" rx="4"/><rect x="2" y="34" width="20" height="20" rx="4"/><rect x="34" y="34" width="8" height="8"/><rect x="46" y="34" width="8" height="8"/><rect x="40" y="46" width="14" height="8"/></g><g fill="#0b8f95"><rect x="8" y="8" width="8" height="8"/><rect x="40" y="8" width="8" height="8"/><rect x="8" y="40" width="8" height="8"/></g></svg></span><b>Escanear el QR</b><small>Apunta la cámara al cuadro de la tele</small></button>
     <form id="joinf" class="joinf" hidden autocomplete="off">
@@ -123,7 +123,7 @@
 <main id="v-play" class="view" hidden>
   <header class="pbar">
     <span class="me" id="me"></span>
-    <button type="button" class="coinb" id="mecoin" data-shop="1" aria-label="Tus fichas: abrir la tiendita"><i class=coin></i> <b data-coins>0</b></button>
+    <button type="button" class="coinb" id="mecoin" data-shop="1" aria-label="Tus monedas: abrir la tiendita"><i class=coin></i> <b data-coins>0</b></button>
     <span class="pill" id="pstat" role="button" tabindex="0">Conectando…</span>
     <button type="button" class="admk" id="mutek" aria-label="Silenciar este celular" aria-pressed="false">🔊</button>
     <button type="button" class="admk" id="admk" aria-label="Modo anfitrión">🔑</button>
@@ -136,6 +136,11 @@
     </div>
     <div class="gv-q"><small id="gvr">Ronda 1</small><p id="gvq">Esperando la pregunta…</p></div>
     <p class="gv-say" id="gvsay" hidden></p>
+    <div class="gv-who" id="gvwho" hidden><i id="gvwav"></i><div><b id="gvwn"></b><p id="gvwt"></p></div></div>
+    <p class="gv-bn" id="gvbn" hidden></p>
+    <p class="gv-jt" id="gvjt" hidden></p>
+    <div class="gv-fl" id="gvfl" hidden></div>
+    <div class="gv-cin" id="gvcin" hidden aria-live="polite"><b id="gvcinb"></b><small id="gvcins"></small></div>
     <ol class="gv-board" id="gvboard"></ol>
     <div class="gv-foot">
       <div class="gv-x" id="gvx" aria-label="Errores"><i></i><i></i><i></i></div>
@@ -245,7 +250,7 @@
   </div></section>
   <section class="unl" id="unl" hidden aria-live="assertive"><div class="unl-bg" aria-hidden="true"></div><div class="unl-card" id="unlcard"><small id="unlr"></small><div class="unl-ic" id="unlic" aria-hidden="true"></div><b id="unln"></b><p id="unld"></p><span class="unl-t" id="unlt"></span></div></section>
   <section class="prof" id="prof" hidden role="dialog" aria-modal="true" aria-labelledby="proft"><div class="prof-in">
-    <header class="prof-h"><b class="prof-ttl">Perfil</b><button type="button" class="coinb" data-shop="1" aria-label="Tus fichas: abrir la tiendita"><i class=coin></i> <b data-coins>0</b></button><button type="button" class="prof-x" id="profx" aria-label="Cerrar">✕</button></header>
+    <header class="prof-h"><b class="prof-ttl">Perfil</b><button type="button" class="coinb" data-shop="1" aria-label="Tus monedas: abrir la tiendita"><i class=coin></i> <b data-coins>0</b></button><button type="button" class="prof-x" id="profx" aria-label="Cerrar">✕</button></header>
     <nav class="ptabs" role="tablist" aria-label="Partes de tu perfil"><button type="button" role="tab" data-ptab="p" aria-selected="true">Mi perfil</button><button type="button" role="tab" data-ptab="v" aria-selected="false">Vestidor</button><button type="button" role="tab" data-ptab="l" aria-selected="false">Logros</button></nav>
     <div class="ptab" id="ptab-p" role="tabpanel">
       <div class="pme"><button type="button" class="prof-av" id="profav" aria-label="Cambiar tu animalito"></button><b id="proft"></b><small id="proftt"></small>
@@ -256,14 +261,15 @@
       <button type="button" class="hrow plg palb" data-dia="alb"><i aria-hidden="true">🧩</i><span><b>Álbum de estampas</b><small id="palbn">Las estampas caen en misiones, la pregunta del día y al jugar</small></span><em aria-hidden="true">›</em></button>
       <h3 class="psec">Este aparato</h3>
       <div class="pcard" id="volcard"><b class="pcard-h">🔊 Volumen de este aparato</b><label class="volr"><b>🎵 Música</b><input type="range" min="0" max="100" step="5" data-pvol="m" aria-label="Volumen de la música"><output data-pvolo="m">70 %</output></label><label class="volr"><b>🔔 Efectos</b><input type="range" min="0" max="100" step="5" data-pvol="f" aria-label="Volumen de los efectos"><output data-pvolo="f">70 %</output></label><p class="prof-bkp">Se queda guardado en este aparato. Los efectos son los sonidos del juego aquí; la música es la de las vitrinas de los sets. Para silenciar a media partida está el 🔊 de arriba.</p></div>
+      <div class="pcard" id="gvncard"><b class="pcard-h">📱 El juego en tu celular</b><p class="prof-bkp">Cuando juegan «cada quien en su celular». La vista del celular es ligera y no se traba; la de «Como en la tele» se ve igualita a la pantalla grande, pero pesa más y en algunos celulares se puede trabar.</p><div class="prof-bk"><button type="button" class="ghost sm" id="gvnb" aria-pressed="true">📱 Vista del celular</button><button type="button" class="ghost sm" id="gvtb" aria-pressed="false">📺 Como en la tele</button></div></div>
       <h3 class="psec">Tu cuenta</h3>
       <div class="pcard" id="nubecard"><b class="pcard-h">☁️ Copia en la nube</b><p class="prof-bkp" id="nubest">Revisando…</p><div class="prof-bk"><button type="button" class="ghost sm" id="nubego">☁️ Guardar ahora</button></div></div>
-      <div class="pcard"><b class="pcard-h">📦 Pasar tu perfil a otro celular</b><p class="prof-bkp">Así no pierdes tus logros, tus fichas ni lo que compraste si cambias de celular.</p><div class="prof-bk"><button type="button" class="ghost sm" id="bkout1">📤 Sacar mi código</button><button type="button" class="ghost sm" id="bkin1">📥 Tengo un código</button></div></div>
+      <div class="pcard"><b class="pcard-h">📦 Pasar tu perfil a otro celular</b><p class="prof-bkp">Así no pierdes tus logros, tus monedas ni lo que compraste si cambias de celular.</p><div class="prof-bk"><button type="button" class="ghost sm" id="bkout1">📤 Sacar mi código</button><button type="button" class="ghost sm" id="bkin1">📥 Tengo un código</button></div></div>
       <div class="pcard"><b class="pcard-h">📱 Tu cuenta en varios aparatos</b><p class="prof-bkp">Ponle un PIN a tu cuenta y entra desde otro aparato con tu nombre y PIN; el aparato que ya tienes te pregunta si lo dejas entrar.</p><div class="prof-bk"><button type="button" class="ghost sm" id="accpin">🔐 Ponerle PIN</button><button type="button" class="ghost sm" id="accin">📲 Entrar a mi cuenta aquí</button></div><div class="ps-box" id="accbox" hidden></div></div>
       <div class="pcard"><b class="pcard-h">🔗 Código de rescate</b><p class="prof-bkp">Por si pierdes tu aparato: con este código recuperas tu cuenta en otro (no se lo pases a nadie).</p><div class="prof-bk"><button type="button" class="ghost sm" id="psmk">🔗 Ver mi código</button><button type="button" class="ghost sm" id="psin">📥 Tengo el código del otro</button></div>
     <div class="ps-box" id="psbox" hidden></div></div>
       <div class="pcard"><b class="pcard-h">🛟 ¿Perdiste tu perfil?</b><p class="prof-bkp">Si se te borró (por ejemplo, por jugar en modo incógnito), pide un rescate con tu nombre de antes: el creador del juego lo aprueba desde su celular.</p><div class="prof-bk"><button type="button" class="ghost sm" id="rescb">🛟 Recuperar mi perfil</button></div><div class="ps-box" id="rescbox" hidden></div></div>
-    <div id="crep" hidden><h3>👑 Panel del creador</h3><p class="prof-bkp">Rescates de perfil que piden los jugadores. Apruébalos solo si es la persona (pregúntale en persona).</p><div class="ps-box" id="crepl"></div><h3>🎁 Regalar fichas</h3><p class="prof-bkp">Le llegan al jugador la próxima vez que abra el juego.</p><form id="cregf" class="cre-g" autocomplete="off"><input id="cregn" maxlength="14" placeholder="Nombre del jugador"><input id="cregc" type="number" min="1" max="5000" step="1" placeholder="Fichas" inputmode="numeric"><button class="ghost sm" type="submit" id="cregb">Regalar</button></form><h3>🎁 Regalar set</h3><p class="prof-bkp">Cualquier set completo (todas sus piezas y sus poderes), también los de temporada. Le llega en una caja de regalo con tu mensaje la próxima vez que abra el juego.</p><form id="csetf" class="cre-g" autocomplete="off"><input id="csetn" maxlength="14" placeholder="Nombre del jugador"><select id="csets"><option value="papu">🟢 Papupistan</option><option value="capri">🔴 Caprini</option></select><input id="csetm" maxlength="160" placeholder="Tu mensaje (opcional)"><button class="ghost sm" type="submit" id="csetb">Regalar</button></form><h3>🏅 Dar logros</h3><p class="prof-bkp">Escribe el jugador, revisa qué tiene guardado y marca los logros que le quieras dar. Le llegan la próxima vez que abra el juego (sin fichas).</p><div class="cre-g"><input id="creln" maxlength="14" placeholder="Nombre del jugador" autocomplete="off"><button type="button" class="ghost sm" id="crelv">🔎 Ver qué tiene</button></div><p class="prof-bkp" id="crelinfo"></p><div class="cre-lg" id="crell"></div><button type="button" class="ghost sm" id="crelb">Dar logros</button><h3>📅 Pregunta del día</h3><p class="prof-bkp">Lo que más contestó la gente en los últimos días (sin nombres). Sirve para armar preguntas nuevas.</p><button type="button" class="ghost sm" id="cretop">📊 Ver respuestas</button><div class="cre-top" id="cretopl"></div></div>
+    <div id="crep" hidden><h3>👑 Panel del creador</h3><p class="prof-bkp">Rescates de perfil que piden los jugadores. Apruébalos solo si es la persona (pregúntale en persona).</p><div class="ps-box" id="crepl"></div><h3>🎁 Regalar monedas</h3><p class="prof-bkp">Le llegan al jugador la próxima vez que abra el juego.</p><form id="cregf" class="cre-g" autocomplete="off"><input id="cregn" maxlength="14" placeholder="Nombre del jugador"><input id="cregc" type="number" min="1" max="5000" step="1" placeholder="Monedas" inputmode="numeric"><button class="ghost sm" type="submit" id="cregb">Regalar</button></form><h3>🎁 Regalar set</h3><p class="prof-bkp">Cualquier set completo (todas sus piezas y sus poderes), también los de temporada. Le llega en una caja de regalo con tu mensaje la próxima vez que abra el juego.</p><form id="csetf" class="cre-g" autocomplete="off"><input id="csetn" maxlength="14" placeholder="Nombre del jugador"><select id="csets"><option value="papu">🟢 Papupistan</option><option value="capri">🔴 Caprini</option></select><input id="csetm" maxlength="160" placeholder="Tu mensaje (opcional)"><button class="ghost sm" type="submit" id="csetb">Regalar</button></form><h3>🏅 Dar logros</h3><p class="prof-bkp">Escribe el jugador, revisa qué tiene guardado y marca los logros que le quieras dar. Le llegan la próxima vez que abra el juego (sin monedas).</p><div class="cre-g"><input id="creln" maxlength="14" placeholder="Nombre del jugador" autocomplete="off"><button type="button" class="ghost sm" id="crelv">🔎 Ver qué tiene</button></div><p class="prof-bkp" id="crelinfo"></p><div class="cre-lg" id="crell"></div><button type="button" class="ghost sm" id="crelb">Dar logros</button><h3>📅 Pregunta del día</h3><p class="prof-bkp">Lo que más contestó la gente en los últimos días (sin nombres). Sirve para armar preguntas nuevas.</p><button type="button" class="ghost sm" id="cretop">📊 Ver respuestas</button><div class="cre-top" id="cretopl"></div></div>
     </div>
     <div class="ptab" id="ptab-v" role="tabpanel" hidden>
       <div class="vstage"><button type="button" class="vs-av" id="vsav" aria-label="Cambiar tu animalito"></button><div class="vs-t"><b id="vsnm"></b><small id="vstt"></small><span id="vsbu"></span></div></div>
@@ -277,16 +283,16 @@
     </div>
   </div></section>
   <section class="prof dia" id="dia" hidden role="dialog" aria-modal="true" aria-labelledby="diat"><div class="prof-in">
-    <header class="prof-h"><span class="shop-ic" aria-hidden="true">📅</span><div><b id="diat">Hoy</b><small id="diasub"></small></div><span class="coinb"><i class=coin></i> <b data-coins>0</b></span><button type="button" class="prof-x" id="diax" aria-label="Cerrar">✕</button></header>
-    <nav class="dia-tabs" id="diatabs"><button type="button" data-dt="hoy" aria-pressed="true">Hoy</button><button type="button" data-dt="sem" aria-pressed="false">Semana</button><button type="button" data-dt="pase" aria-pressed="false">Pase</button><button type="button" data-dt="ev" aria-pressed="false" hidden>Evento</button><button type="button" data-dt="alb" aria-pressed="false">Álbum</button></nav>
+    <header class="prof-h"><span class="shop-ic" aria-hidden="true">📅</span><div><b id="diat">Retos</b><small id="diasub"></small></div><span class="coinb"><i class=coin></i> <b data-coins>0</b></span><button type="button" class="prof-x" id="diax" aria-label="Cerrar">✕</button></header>
+    <nav class="dia-tabs" id="diatabs"><button type="button" data-dt="hoy" aria-pressed="true">Del día</button><button type="button" data-dt="sem" aria-pressed="false">Semana</button><button type="button" data-dt="pase" aria-pressed="false">Pase</button><button type="button" data-dt="ev" aria-pressed="false" hidden>Evento</button><button type="button" data-dt="alb" aria-pressed="false">Álbum</button></nav>
     <div class="dia-body" id="diabody"></div>
   </div></section>
   <section class="prof shop" id="shop" hidden role="dialog" aria-modal="true" aria-labelledby="shopt"><div class="prof-in">
     <header class="prof-h"><span class="shop-ic" aria-hidden="true">🛒</span><div><b id="shopt">La tiendita</b><small id="shopcd"></small></div><span class="coinb"><i class=coin></i> <b data-coins>0</b></span><button type="button" class="prof-x" id="shopx" aria-label="Cerrar">✕</button></header>
     <p class="shop-s">Cosas de adorno para presumir (no ayudan a ganar). Cambia todos los días a medianoche y es solo tuya: a cada quien le sale distinta. Lo más raro casi no sale.</p>
     <div class="shop-ev" id="shopev" hidden></div><div class="shop-g" id="shopg"></div>
-    <h3 class="shop-ct">🧩 Álbum de colecciones <small>junta todas las estampitas y te ganas fichas</small></h3><ul class="shop-col" id="shopcol"></ul>
-    <details class="shop-d"><summary><i class=coin></i> ¿Cómo gano fichas?</summary><ul id="shopern"></ul></details>
+    <h3 class="shop-ct">🧩 Álbum de colecciones <small>junta todas las estampitas y te ganas monedas</small></h3><ul class="shop-col" id="shopcol"></ul>
+    <details class="shop-d"><summary><i class=coin></i> ¿Cómo gano monedas?</summary><ul id="shopern"></ul></details>
     <details class="shop-d"><summary>🎲 ¿Qué tan seguido sale cada cosa?</summary><div id="shopodds"></div></details>
     <button type="button" class="ghost sm shop-me" data-prof="v">🎒 Ponerme lo que ya tengo</button>
   </div></section>
@@ -328,6 +334,7 @@
 <nav class="tabbar" id="tabbar" aria-label="Secciones">
   <button type="button" data-htab="inicio" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7v8.5a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5a1.5 1.5 0 0 1-1.5-1.5z"/></svg><em>Inicio</em></button>
   <button type="button" data-htab="jugar"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="17.5" rx="9" ry="3.5"/><path d="M3 17.5v-2.2M21 17.5v-2.2"/><path d="M6.5 15.2V12c0-1.6 2.5-2.8 5.5-2.8s5.5 1.2 5.5 2.8v3.2"/><path d="M6.5 12c0 1.6 2.5 2.8 5.5 2.8s5.5-1.2 5.5-2.8"/><path d="M12 3.5v3M9 4.5l1 2M15 4.5l-1 2"/></svg><em>Jugar</em></button>
+  <button type="button" data-htab="retos" data-dia="hoy" class="tb-ret"><span class="tb-bub"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9.5 14.5l2 2 3.5-4"/></svg><i class="tb-n" id="tbretn" hidden></i></span><em>Retos</em></button>
   <button type="button" data-htab="tienda" data-shop="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.6 4h12.8L20 9.5"/><path d="M4 9.5h16v1.2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0 2.7 2.7 0 0 1-5.3 0z"/><path d="M5.2 13.3V20h13.6v-6.7"/><path d="M10 20v-4.2h4V20"/></svg><em>Tienda</em></button>
   <button type="button" data-htab="perfil" data-prof="p"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.9-4.2 4-6.3 7.5-6.3s6.6 2.1 7.5 6.3"/></svg><em>Perfil</em></button>
 </nav>

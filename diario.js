@@ -6,7 +6,7 @@
    - Pregunta del día (QDQ en eventos.js): da fichas y racha; cada 7 días seguidos, premio grande. Lo que contestó tu grupo
      se ve con el servidor propio (/cuenta/dia y /cuenta/diaver, con la llave del grupo que da la tele).
    - Estampas (las piezas de las colecciones): ya no se venden; caen en misiones, la racha, la pregunta del día y a veces
-     al terminar una partida. Las repetidas se cambian por fichas.
+     al terminar una partida. Las repetidas se cambian por monedas.
    - Eventos (eventos.js): regalo por entrar cada día (fechas chicas); misiones, racha, ficha de evento y secreto (grandes).
    - Cumpleaños (solo día y mes), avisos inteligentes (sw.js) y lo que se le manda a la tele en «x» (hello/me).
    Lo que se guarda: PF.mi (bases; gana el aparato más nuevo), PF.rw (premios ya dados), PF.qd (respuestas), PF.bd. */
@@ -52,7 +52,8 @@ function check(){if(CHK)return;CHK=1;try{roll();const got=[];
     const est=x.g==='mw'||Math.random()<(x.g==='me'?.5:.15)?stDrop('misión'):null;if(est)extra+=` · 🧩 ${est.n}`;
     if(x.g==='me')tokRoll('m');
     B.UNQ.push({id:'mis',r:x.g==='md'?1:x.g==='mw'?2:3,ic:'✅',lab:x.g==='md'?'¡Misión del día!':x.g==='mw'?'¡Misión de la semana!':'¡Misión del evento!',n:x.t,d:'¡Cumplida!',x:`+${x.c} <i class=coin></i> · +${x.xp} ⭐ del pase${extra}`})});
-  evStreak();passCheck();if(chCheck())draw();if(got.length){save();B.unlNext();draw()}else save();notifPrep()}finally{CHK=0}}
+  /* se redibuja solo si algo cambió (así no se borra lo que estés escribiendo); el globito de «Retos» siempre */
+  evStreak();const pn=passCheck(),cc=chCheck();if(got.length){save();B.unlNext()}else save();if(got.length||pn||cc)draw();else hiDia();notifPrep()}finally{CHK=0}}
 
 /* ===================== SETS CON CADENA DE MISIONES (v91: «Papupistan», SETCH en eventos.js) =====================
    Una misión a la vez: la siguiente se abre cuando terminaste la anterior y ya llegó su día (una nueva cada 3 días). Cada una
@@ -84,24 +85,51 @@ function chHTML(){let h='';for(const id in SETCH){const S=SETCH[id];if(!chOn(S))
           (done||own?'<i>✅</i>':shop&&i<S.buy?`<button type="button" class="ghost sm" data-chbuy="${id}:${i}"><i class=coin></i> ${S.price}</button>`:`<i>${cur?'🔓':'🔒'}</i>`)+`</li>`}).join('')}</ol>
       ${shop?`<p class="dia-s">Para que nadie se quede sin él: hasta el ${dd(S.b)} las piezas 1 a ${S.buy} que te falten se compran aquí. El aura y el poder, solo con misiones.</p>`:`<p class="dia-s">Del ${dd(S.shop)} al ${dd(S.b)}, las piezas 1 a ${S.buy} que te falten también se podrán comprar.</p>`}</section>`}
   return h}
-/* ===================== PASE DE TEMPORADA (gratis; uno por mes) ===================== */
+/* ===================== PASE DEL MES (gratis; uno por mes, cada uno con su tema: PSTEMA y PSETS en tienda.js) =====================
+   30 niveles de 120 ⭐. Fichas en todos (de 60 a 200; antes de «Retos» eran de 45 a 185) y una estampa cada 5. Los meses con
+   premios propios (PSETS) dan sus piezas en sus niveles: solo en ese pase (no se venden y no vuelven) y, si la casilla de la
+   pieza está vacía, se pone sola. Los meses sin premios propios siguen con los títulos de siempre en los niveles 10, 20 y 30
+   (si ya lo tenías, +150). Las fichas de cada nivel se anotan en PF.rw['ps:'+mes+':'+nivel] y la pieza aparte en 'pp:…' (así
+   quien ya cobró las fichas de ese nivel antes de «Retos» también recibe su pieza). El animalito exclusivo (todavía sin dibujo)
+   se guarda en PF.rw['pav:'+mes] para dárselo cuando exista. */
 const PXL=120,PMAX=30;
-const PASS=(()=>{const L=[];for(let l=1;l<=PMAX;l++){let r={l,c:l*5+40};if(l%5===0)r={l,est:1,c:60};if(l===10)r={l,it:'ti:ti_pase1',c:100};if(l===20)r={l,it:'ti:ti_pase2',c:150};if(l===30)r={l,it:'ti:ti_pase3',c:500};L.push(r)}return L})();
+const pcoin=l=>Math.round((60+(l-1)*140/(PMAX-1))/5)*5;
+const PTIT={10:'ti:ti_pase1',20:'ti:ti_pase2',30:'ti:ti_pase3'};
+function passOf(m){const S=psSetOf(m),L=[];for(let l=1;l<=PMAX;l++){const r={l,c:pcoin(l)};if(l%5===0)r.est=1;
+    if(S){if(typeof S[l]==='string'&&itemOf(S[l])){r.it=S[l];r.big=1}if(S.av&&S.av.l===l){r.av=S.av.n;r.big=1}}else if(PTIT[l])r.it=PTIT[l];L.push(r)}return L}
 const pxp=()=>Math.max(0,(+PF.c.pxp||0)-(+PF.mi.pb||0)),plv=()=>Math.min(PMAX,Math.floor(pxp()/PXL));
 /* después de un rescate de perfil sus contadores viejos llegan de golpe: las misiones y el pase cuentan desde ahora (lo ya
    cobrado se respeta: el pase se queda en el nivel más alto que ya cobró este mes) para que no se cobren solos (dic 2026) */
 function rebase(){roll();const mi=PF.mi,s=snap(),mx=o=>{const r=Object.assign({},s);if(o&&typeof o==='object')for(const k in r)r[k]=Math.max(r[k],+o[k]||0);return r};
   mi.bd=mx(mi.bd);mi.bw=mx(mi.bw);if(mi.ek)mi.be=mx(mi.be);
-  let top=0;PASS.forEach(r=>{if(PF.rw['ps:'+mi.pm+':'+r.l])top=Math.max(top,r.l)});mi.pb=Math.max(+mi.pb||0,(+PF.c.pxp||0)-top*PXL);save()}
+  let top=0;for(let l=1;l<=PMAX;l++)if(PF.rw['ps:'+mi.pm+':'+l])top=l;mi.pb=Math.max(+mi.pb||0,(+PF.c.pxp||0)-top*PXL);save()}
 window.__diaRebase=rebase;
-function passCheck(){roll();const m=PF.mi.pm,lv=plv();let n=0;
-  PASS.forEach(r=>{if(r.l>lv)return;const id='ps:'+m+':'+r.l;if(PF.rw[id])return;PF.rw[id]=Date.now();n++;let x=`+${r.c} <i class=coin></i>`;B.coinAdd(r.c);
-    if(r.it){if(!PF.own[r.it]){PF.own[r.it]=1;const it=itemOf(r.it);if(it)x+=` · ${it.n}`}else{B.coinAdd(150);x+=' · +150 <i class=coin></i> (ya tenías el título)'}}
-    if(r.est){const s=stDrop('pase');if(s)x+=` · 🧩 ${s.n}`}
-    B.UNQ.push({id:'pase',r:r.l%10===0?4:r.l%5===0?2:1,ic:'🎫',lab:'¡Subiste de nivel en el pase!',n:'Nivel '+r.l,d:mesTxt(m),x})});
-  if(n){save();B.unlNext()}}
+/* la pieza nueva se pone sola si esa casilla está vacía */
+const PSEQ={bu:'bu',wr:'w',ti:'t',fo:'fo',au:'a',ce:'ce',hz:'h',sk:'sk',ac:'ac'};
+function wearNew(key){const[g,id]=String(key).split(':'),e=PSEQ[g];if(!e||!PF.eq)return false;const v=PF.eq[e];if(!(v===''||v==null||v===-1))return false;
+  PF.eq[e]=id;PF.eq=eqClean(PF.eq);if(PF.eq[e]!==id)return false;try{B.drawMe()}catch(x){}try{B.meSend()}catch(x){}return true}
+function passCheck(){roll();const m=PF.mi.pm,lv=plv(),T=psTema(m),mes=MESES[+String(m).slice(5,7)-1]||'';let n=0;const sum={L:[],c:0,x:''};
+  /* en un nivel grande primero sale su premio y después la estampa (stDrop enseña su aviso en cuanto cae) */
+  passOf(m).forEach(r=>{if(r.l>lv)return;const id='ps:'+m+':'+r.l,late=r.big&&!PF.rw['pp:'+m+':'+r.l];let x='',fresh=false;
+    if(!PF.rw[id]){PF.rw[id]=Date.now();n++;fresh=true;B.coinAdd(r.c);
+      if(r.est&&!late){const s=stDrop('pase');if(s)x+=` · 🧩 ${s.n}`}
+      if(r.it&&!r.big){if(!PF.own[r.it]){PF.own[r.it]=1;const it=itemOf(r.it);if(it)x+=` · 🏷️ ${it.n}`}else{B.coinAdd(150);x+=' · +150 <i class=coin></i> (ya tenías el título)'}}}
+    if(late){PF.rw['pp:'+m+':'+r.l]=Date.now();n++;const cx=fresh?`+${r.c} <i class=coin></i>${x} · `:'';
+      if(r.it){const it=itemOf(r.it),had=!!PF.own[r.it];PF.own[r.it]=1;const on=!had&&wearNew(r.it);
+        B.UNQ.push({id:'pase',r:Math.min(5,((it&&it.r)||3)+1),ic:T.e,lab:`¡Premio del ${T.p}!`,n:it?pnm(r.it):'Premio',d:`Nivel ${r.l} · solo en el pase de ${mes}`,x:cx+(had?'Ya lo tenías':on?'✨ Ya te lo pusimos':'Búscalo en el vestidor')})}
+      if(r.av){PF.rw['pav:'+m]=Date.now();B.UNQ.push({id:'pase',r:6,ic:'❔',lab:`¡Completaste el ${T.p}!`,n:r.av,d:'Muy pronto: todavía lo estamos dibujando',x:(r.it?'':cx)+'Ya quedó guardado: te llega en cuanto esté listo'})}
+      if(fresh&&r.est)stDrop('pase');
+      return}
+    if(fresh){sum.L.push(r.l);sum.c+=r.c;sum.x+=x}});
+  if(sum.L.length){const a=sum.L[0],z=sum.L[sum.L.length-1];
+    B.UNQ.push({id:'pase',r:sum.L.some(l=>l%10===0)?4:sum.L.some(l=>l%5===0)?2:1,ic:T.e,lab:'¡Subiste de nivel en el pase!',n:a===z?'Nivel '+a:`Niveles ${a} a ${z}`,d:T.p,x:`+${sum.c} <i class=coin></i>${sum.x}`})}
+  if(n){save();B.unlNext()}return n}
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const mesTxt=m=>'Pase de '+(MESES[+String(m).split('-')[1]-1]||'');
+/* nombre del premio para el jugador ('ti:ti_duende' → «Título «Duende del Tablero»») */
+function pnm(key){const it=itemOf(key);if(!it)return '';const g=String(key).split(':')[0];return g==='ti'?`Título «${it.n}»`:g==='ce'?it.n.replace(/^Entrada:\s*/,'Entrada '):it.n}
+/* ¿subiste de nivel y no has visto el pase? (el globito de «Retos» y el puntito de la pestaña) */
+const psSeen=()=>{const o=O(LS.get('bt-psv',{}));return o.m===PF.mi.pm?+o.l||0:0};
+const psUnseen=()=>plv()>psSeen();
 
 /* ===================== ESTAMPAS (piezas de las colecciones) ===================== */
 const itemOf=k=>{const[g,id]=String(k).split(':');return shopGet(g,id)};
@@ -248,21 +276,53 @@ function qdGrpHTML(a){const me=PF.nm||(B.P&&B.P.name)||'';
   if(!L.length)return `<p class="dia-s">👀 Todavía nadie más de tu grupo contesta. ¡Diles!</p>`;
   if(!a)return `<p class="dia-s">👀 Ya contestaron: <b>${L.slice(0,12).map(x=>esc(x[0]||'Alguien')).join(', ')}</b>${L.length>12?'…':''}. Contesta para ver qué dijeron.</p>`;
   return `<h4 class="dia-gh">👨‍👩‍👧 Lo que dijo tu grupo</h4><ul class="dia-grp">${L.slice(0,30).map(x=>`<li><b>${esc(x[0]||'Alguien')}</b> ${esc(x[1]||'')}</li>`).join('')}</ul>`}
-function tabHoy(){const q=qdOf(),a=PF.qd[today()],s=qdStreak(),L=missions().filter(x=>x.g==='md');
-  const nx=7-(s%7||7)+ (s%7===0&&s>0&&a?7:0);
-  return `<section class="dia-card dia-qd"><h3>📅 Pregunta del día</h3><p class="dia-q">${esc(q.q)}</p>`+
+function tabHoy(){const q=qdOf(),a=PF.qd[today()],s=qdStreak(),L=missions(),md=L.filter(x=>x.g==='md'),mw=L.filter(x=>x.g==='mw');
+  return `<section class="dia-card dia-qd"><h3>📅 Pregunta del día <small>+20 <i class=coin></i> · +20 ⭐</small></h3><p class="dia-q">${esc(q.q)}</p>`+
     (a?`<p class="dia-mine">Tú dijiste: <b>${esc(a)}</b></p>`
-      :`<form class="dia-f" id="qdf"><input id="qdi" maxlength="40" placeholder="Tu respuesta…" autocomplete="off" enterkeyhint="send" aria-label="Tu respuesta"><button type="submit" class="big">Contestar</button></form><p class="dia-s">Da 20 <i class=coin></i>. Lo que contestes lo ve tu grupo y sirve para inventar preguntas nuevas.</p>`)+
+      :`<form class="dia-f" id="qdf"><input id="qdi" maxlength="40" placeholder="Tu respuesta…" autocomplete="off" enterkeyhint="send" aria-label="Tu respuesta"><button type="submit" class="big">Contestar</button></form><p class="dia-s">Lo que contestes lo ve tu grupo y sirve para inventar preguntas nuevas.</p>`)+
     qdGrpHTML(a)+
     `<p class="dia-rch">🔥 Racha: <b>${s} ${s===1?'día':'días'}</b> · ${a?'¡Vuelve mañana!':'Contesta hoy para no perderla'} · cada 7 días seguidos: <b>+200 <i class=coin></i> y una estampa</b>${s?` (faltan ${7-(s%7)||7})`:''}</p></section>`+
-    `<section class="dia-card"><h3>✅ Misiones de hoy <small>cambian a medianoche</small></h3><ul class="dia-ms">${misHTML(L)}</ul></section>`+
+    psMini()+
+    `<section class="dia-card"><h3>✅ Misiones de hoy <small>cambian a medianoche</small></h3><ul class="dia-ms">${misHTML(md)}</ul>`+
+    `<button type="button" class="dia-lnk" data-dtgo="sem">📆 Semana: ${mw.filter(x=>x.done).length} de ${mw.length} misiones · toca para verlas <span aria-hidden="true">›</span></button></section>`+
     chHTML()+
     `<section class="dia-card dia-nt"><h3>🔔 Avisos</h3><p class="dia-s">Máximo uno al día y nunca de noche: tienda nueva, tu cumpleaños o una misión a punto de lograrse.</p>${LS.get('bt-notif',0)?'<p class="dia-s">✅ Prendidos en este celular.</p>':'<button type="button" class="ghost sm" id="ntfon">Prender avisos</button>'}</section>`}
+/* el pase en chiquito (en «Del día»): nivel, cuánto falta y qué sigue; al tocarlo abre la pestaña del pase */
+function psNext(m,lv){const P=passOf(m);return P.find(r=>r.big&&r.l>lv)||P.find(r=>(r.it||r.est)&&r.l>lv)||null}
+const psNm=r=>r.it?pnm(r.it):r.av?r.av:r.est?'una estampa':'';
+function psMini(){const m=PF.mi.pm,T=psTema(m),lv=plv(),in1=pxp()-lv*PXL,nx=psNext(m,lv);
+  const tx=lv>=PMAX?'¡Completaste el pase!':`${in1} de ${PXL} ⭐ para el nivel ${lv+1}`+(nx?(nx.l===lv+1?` · ¡ahí te toca ${esc(psNm(nx))}!`:` · en el nivel ${nx.l}: ${esc(psNm(nx))}`):'');
+  return `<button type="button" class="dia-card dia-psm" data-dtgo="pase" style="--p1:${T.c[0]};--p2:${T.c[1]}"><span class="dia-psl" aria-hidden="true">${lv}</span><span class="dia-pst"><b>${esc(T.p)}</b><small>${tx}</small></span><span class="dia-psg" aria-hidden="true">›</span></button>`}
 function tabSem(){const L=missions().filter(x=>x.g==='mw');return `<section class="dia-card"><h3>📆 Misiones de la semana <small>cambian el lunes</small></h3><ul class="dia-ms">${misHTML(L)}</ul><p class="dia-s">Cada misión de la semana da además una estampa.</p></section>`}
-function tabPase(){const xp=pxp(),lv=plv(),m=PF.mi.pm,in1=xp-lv*PXL;
-  return `<section class="dia-card dia-ps"><h3>🎫 ${mesTxt(m)} <small>gratis · se reinicia cada mes</small></h3><div class="dia-pl"><b>Nivel ${lv}</b><span>${lv>=PMAX?'¡Completaste el pase!':in1+' de '+PXL+' ⭐ para el nivel '+(lv+1)}</span></div>${bar(lv>=PMAX?1:in1,lv>=PMAX?1:PXL)}
-    <p class="dia-s">⭐ salen de jugar (25, +15 si ganas), las misiones (40 del día, 150 de la semana) y la pregunta del día (20).</p>
-    <ol class="dia-pass">${PASS.map(r=>{const got=!!PF.rw['ps:'+m+':'+r.l],it=r.it&&itemOf(r.it);return `<li class="${got?'ok':r.l<=lv?'':'lk'}${r.it?' big':''}"><b>${r.l}</b><span>${it?'🏷️ Título':r.est?'🧩 Estampa':'<i class=coin></i>'} <small>+${r.c} <i class=coin></i></small></span>${got?'<i>✅</i>':''}</li>`}).join('')}</ol>${(()=>{const T=PASS.filter(r=>r.it&&itemOf(r.it));return T.length?`<p class="dia-s dia-pst">🏷️ Títulos del pase: ${T.map(r=>`nivel ${r.l} «${esc(itemOf(r.it).n)}»`).join(' · ')}</p>`:''})()}</section>`}
+/* el pase: tarjeta grande (nivel en una esfera de pino en diciembre o en una medalla con los colores del tema, barra de bastón
+   de caramelo o de sus colores, cuándo termina), el siguiente premio grande en grande, la fila de premios que se desliza (los
+   grandes se tocan para verlos en el probador 👁), los premios grandes juntos y cómo se ganan las estrellas */
+const ORN='<svg viewBox="0 0 84 92" aria-hidden="true"><path d="M34 6h16v9H34z" fill="#c9a23a" stroke="#6b4a10" stroke-width="2"/><path d="M42 0a5 5 0 1 1 0 .1" fill="none" stroke="#c9a23a" stroke-width="2.5"/><circle cx="42" cy="54" r="37" fill="#d81b3c" stroke="#7a1022" stroke-width="3"/><path d="M8 48q34 14 68 0" stroke="#ffd23f" stroke-width="5" fill="none"/><path d="M8 62q34 14 68 0" stroke="#ffd23f" stroke-width="3" fill="none" opacity=".7"/><ellipse cx="28" cy="38" rx="9" ry="6" fill="#fff" opacity=".45" transform="rotate(-30 28 38)"/></svg>';
+const PSDESC={bu:'Así se ven tus mensajes en el chat.',wr:'Así se ven tus respuestas en la tele.',ti:'Sale junto a tu nombre.',fo:'El fondo de tu animalito.',au:'Brilla alrededor de tu animalito.',ce:'Así llegas a la sala de la tele.',hz:'Tu caballo en la carrera del botón.'};
+function psPv(r){if(r.av&&!r.it)return '<span class="ps-sil" aria-hidden="true">?</span>';if(r.it){const it=itemOf(r.it);let h='';try{h=it?B.shopPrev(it):''}catch(e){}return h||'🎁'}
+  return r.est?'<span class="ps-ic" aria-hidden="true">🧩</span>':'<span class="ps-ic" aria-hidden="true"><i class=coin></i></span>'}
+function tabPase(){const m=PF.mi.pm,T=psTema(m),S=psSetOf(m),P=passOf(m),xp=pxp(),lv=plv(),in1=xp-lv*PXL,nav=+String(m).slice(5,7)===12;
+  const[y,mo]=String(m).split('-').map(Number),last=new Date(y,mo,0).getDate(),dd=+today().slice(8,10),left=Math.max(0,last-dd),mes=MESES[mo-1]||'';
+  LS.set('bt-psv',{m,l:lv});
+  const msg=lv>=PMAX?'¡Completaste el pase!':lv>=25?'¡Ya casi!':lv>=15?'¡Vas volando!':lv>=1?'¡Vas muy bien!':'¡A jugar!';
+  const head=`<section class="ps-ban${nav?' nav':''}" style="--p1:${T.c[0]};--p2:${T.c[1]}">${nav?'<span class="ps-garl" aria-hidden="true"></span>':`<span class="ps-bge" aria-hidden="true">${T.e}</span>`}
+    <h3>${esc(T.p.replace(/^(Pase (?:de|del) )/,'$1§')).replace('§','<em>')}</em></h3><p>${T.e} ${mes.replace(/^./,c=>c.toUpperCase())} · gratis · ${PMAX} niveles${S?' · los premios grandes son exclusivos':''}</p>
+    <div class="ps-lv"><span class="ps-orb${nav?' orn':''}">${nav?ORN:''}<small>NIVEL</small><b>${lv}</b></span><div class="ps-r"><b>${msg}</b><small>${lv>=PMAX?'Llegaste al nivel '+PMAX:`${in1} de ${PXL} ⭐ para el nivel ${lv+1}`}</small>
+      <span class="ps-bar${nav?' cane':''}"><i style="width:${lv>=PMAX?100:Math.round(100*in1/PXL)}%"></i></span><small>Termina el ${last} de ${mes} · ${left?`quedan ${left} ${left===1?'día':'días'}`:'¡hoy es el último día!'}</small></div></div></section>`;
+  const nx=psNext(m,lv);let next='';
+  if(nx){const g=nx.it?nx.it.split(':')[0]:'';next=`<section class="ps-next${nx.big?' big':''}"${nx.big&&nx.it?` data-pstry="${esc(nx.it)}"`:''}><span class="ps-pv">${psPv(nx)}</span><div><small>${nx.big?'Siguiente premio grande':'Siguiente premio'} · nivel ${nx.l}</small><b>${esc(nx.av&&!nx.it?nx.av:psNm(nx).replace(/^una /,'Una '))}</b><span>${nx.av&&!nx.it?'Muy pronto: todavía lo estamos dibujando. Solo para quien termine el pase.':nx.big?esc(PSDESC[g]||'')+` Solo en el pase de ${mes}.`:nx.est?'Te sale una estampa nueva para tu álbum.':'Un título para presumir.'}${nx.big&&nx.it?' <i class="ps-eye">👁 Tócalo para verlo</i>':''}</span></div></section>`}
+  else if(S)next=`<section class="ps-next done"><span class="ps-pv"><span class="ps-ic">🏆</span></span><div><small>${esc(T.p)}</small><b>¡Ya tienes todos los premios grandes!</b><span>Sigue jugando: cada nivel da monedas.</span></div></section>`;
+  /* la fila de premios: uno por casilla (el nivel 30 de diciembre trae dos: el título y el animalito) */
+  const R=[];P.forEach(r=>{if(r.it)R.push({r,it:r.it});if(r.av)R.push({r,av:r.av});if(!r.it&&!r.av)R.push({r})});
+  const card=({r,it,av})=>{const got=!!PF.rw['ps:'+m+':'+r.l]&&(!r.big||!!PF.rw['pp:'+m+':'+r.l]),st=got?' ok':r.l===lv+1?' now':'',big=r.big&&(it||av);
+    const nm=it?pnm(it):av?av:r.est?'Estampa':'Monedas',sub=big?(av&&!it?'muy pronto':mes):`+${r.c} monedas`;
+    return `<li class="ps-rw${st}${big?' big':''}${av?' ex':''}"${big&&it?` data-pstry="${esc(it)}" role="button" tabindex="0"`:''}>${big?'<span class="ps-tag">SOLO PASE</span>':''}<span class="ps-n">${r.l}</span><span class="ps-pv">${psPv(av?{av}:it?{it}:r)}</span><b>${esc(nm)}</b><small>${sub}</small></li>`};
+  const trk=`<div class="ps-trk" id="pstrk"><ol>${R.map(card).join('')}</ol></div>`;
+  const bigs=R.filter(x=>x.r.big),grid=bigs.length?`<h4 class="ps-h">🎁 Los premios grandes <small>solo en el pase de ${mes}: no se venden y no vuelven</small></h4><ol class="ps-grid">${bigs.map(card).join('')}</ol>`+
+    (S&&S.av?`<section class="ps-next ex"><span class="ps-pv"><span class="ps-sil" aria-hidden="true">?</span></span><div><small>Nivel ${S.av.l}</small><b>${esc(S.av.n)}: muy pronto</b><span>Todavía lo estamos dibujando. Si llegas al nivel ${S.av.l} este mes, te lo guardamos y te llega en cuanto esté listo.</span></div></section>`:''):
+    `<p class="dia-s">🏷️ Títulos del pase: ${Object.keys(PTIT).map(l=>`nivel ${l} «${esc((itemOf(PTIT[l])||{}).n||'')}»`).join(' · ')}.</p>`;
+  const e=evNow();
+  return head+next+trk+`<p class="dia-s ps-how">⭐ Juega (25, +15 si ganas), cumple misiones (40 del día, 150 de la semana${e&&e.big?', 80 las del evento':''}) y contesta la pregunta del día (20). Monedas en todos los niveles y una estampa cada 5.</p>`+grid}
 function tabEv(){const e=evNow();if(!e)return '<p class="dia-s">Ahorita no hay evento.</p>';const left=evLeft(e);
   if(!e.big)return `<section class="dia-card"><h3>${e.e} ${esc(e.n)}</h3><p class="dia-s">Entra cada día del evento y llévate un regalo.${left?` Quedan ${left} ${left===1?'día':'días'}.`:' ¡Hoy es el último día!'}</p></section>`;
   const L=missions().filter(x=>x.g==='me'),n=evStreakN(),k=evKey(e),tok=!!PF.own[e.item],egg=!!PF.rw['egg:'+k];
@@ -273,22 +333,33 @@ function tabEv(){const e=evNow();if(!e)return '<p class="dia-s">Ahorita no hay e
     `<section class="dia-card"><h3>🔥 Racha del evento: ${n} ${n===1?'día':'días'}</h3><p class="dia-s">Juega una partida cada día del evento.</p><ol class="dia-rch2">${e.rch.map(([d,c,it])=>`<li class="${PF.rw['evr:'+k+':'+d]?'ok':''}"><b>${d}</b><small>${it?'🏷️ '+esc((itemOf(it)||{}).n||''):'+'+c+' <i class=coin></i>'}</small></li>`).join('')}</ol></section>`+
     `<section class="dia-card dia-egg${egg?' ok':''}"><h3>🥚 Secreto del evento</h3><p class="dia-s">${egg?'✅ ¡Lo encontraste! Shhh… no le digas a nadie.':esc(e.egg.h)+` Si lo encuentras: <b>+${e.egg.c} <i class=coin></i></b>.`}</p></section>`}
 function tabAlb(){const n=EST.filter(x=>PF.own[x.k]).length;
-  return `<section class="dia-card"><h3>🧩 Álbum de estampas <small>${n} de ${EST.length}</small></h3>${bar(n,EST.length)}<p class="dia-s">Las estampas ya no se compran: caen en las misiones, la racha diaria, la pregunta del día y, con suerte, al terminar una partida. Las repetidas se cambian por fichas. Completa una colección y te ganas su premio.</p></section>`+
+  return `<section class="dia-card"><h3>🧩 Álbum de estampas <small>${n} de ${EST.length}</small></h3>${bar(n,EST.length)}<p class="dia-s">Las estampas ya no se compran: caen en las misiones, la racha diaria, la pregunta del día y, con suerte, al terminar una partida. Las repetidas se cambian por monedas. Completa una colección y te ganas su premio.</p></section>`+
     COLS.map(c=>{const got=c.it.filter(k=>PF.own[k]).length,done=!!PF.col[c.id];return `<section class="dia-card dia-col${done?' ok':''}"><h3>${c.ic} ${esc(c.n)} <small>${got} de ${c.it.length}${done?' · ✅ completa':` · premio ${c.c} <i class=coin></i>`}</small></h3><ul class="dia-est">${c.it.map(k=>{const x=itemOf(k),h=!!PF.own[k];return `<li class="${h?'ok':'lk'}"><b>${h?'🧩':'❔'}</b><small>${h&&x?esc(x.n):'???'}</small></li>`}).join('')}</ul></section>`}).join('')}
+/* lo pendiente: la pregunta del día sin contestar, misiones a punto (80 % o más) y niveles del pase sin ver (globito de «Retos») */
+const near=L=>L.filter(x=>!x.done&&x.p<x.n&&x.p/x.n>=.8).length;
+function pend(){const L=missions();return (PF.qd[today()]?0:1)+near(L)+(psUnseen()?1:0)}
 function draw(){const box=$('#diabody');if(!box||$('#dia').hidden){hiDia();return}const e=evNow();$('#diatabs [data-dt=ev]').hidden=!e;if(DT==='ev'&&!e)DT='hoy';
   $$('#diatabs [data-dt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dt===DT)));
   box.innerHTML=DT==='sem'?tabSem():DT==='pase'?tabPase():DT==='ev'?tabEv():DT==='alb'?tabAlb():tabHoy();
-  $('#diasub').textContent=e?e.e+' '+e.n:'Misiones, pase y pregunta del día';
+  const left=e?evLeft(e):0;$('#diasub').textContent=e?`${e.e} ${e.n}${e.big?` · ${left?`quedan ${left} ${left===1?'día':'días'}`:'¡último día!'}`:''}`:'Misiones y pase del mes';
   const f=$('#qdf');if(f)f.addEventListener('submit',ev=>{ev.preventDefault();qdSend($('#qdi').value)});const nb=$('#ntfon');if(nb)nb.onclick=notifOn;
+  const tk=$('#pstrk');if(tk){const c=$('.ps-rw.now',tk)||[...$$('.ps-rw.ok',tk)].pop();if(c)tk.scrollLeft=Math.max(0,c.offsetLeft-tk.clientWidth*.3)}
   try{B.coinDraw()}catch(er){}hiDia()}
-function open(t){DT=t||DT;const s=$('#dia');s.hidden=false;draw();eggPlace();qdLoad();if(!RM())$('.prof-in',s).animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1)'})}
-/* tarjetas del inicio */
-function hiDia(){const b=$('#hidia');if(!b)return;const L=missions(),md=L.filter(x=>x.g==='md'),dn=md.filter(x=>x.done).length,a=!!PF.qd[today()];
-  $('#hidiat').textContent=`${a?'✅':'📅'} Pregunta del día · ${dn} de ${md.length} misiones · Pase nivel ${plv()}`;$('#hidiad').hidden=a&&dn===md.length;
+function open(t){DT=t||DT;const s=$('#dia'),was=!s.hidden;s.hidden=false;draw();eggPlace();qdLoad();if(!was&&!RM())$('.prof-in',s).animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1)'})}
+/* inicio: arriba, el recordatorio de la pregunta del día (se va cuando ya la contestaste); en la barra, el globito de «Retos» */
+function hiDia(){const L=missions(),a=!!PF.qd[today()],b=$('#hidia');
+  if(b){b.hidden=a;if(!a){const t=$('#hidiat');if(t)t.textContent='«'+qdOf().q+'»'}}
+  const n=(a?0:1)+near(L)+(psUnseen()?1:0),g=$('#tbretn');if(g){g.hidden=!n;g.textContent=n>9?'9+':String(n);const rb=g.closest('button');if(rb)rb.setAttribute('aria-label',n?`Retos: ${n} ${n===1?'pendiente':'pendientes'}`:'Retos')}
+  const dot=(k,on)=>{const t=$('#diatabs [data-dt='+k+']');if(t)t.classList.toggle('dot',!!on)};
+  dot('hoy',!a||near(L.filter(x=>x.g==='md')));dot('sem',near(L.filter(x=>x.g==='mw')));dot('pase',psUnseen());dot('ev',near(L.filter(x=>x.g==='me')));
   const e=evNow(),c=$('#hiev');if(c){c.hidden=!e;if(e){$('#hievi').textContent=e.e;$('#hievt').textContent=e.n;$('#hievs').textContent=e.big?(PF.own[e.item]?'✅ Ya tienes la ficha · ':'')+`Misiones, racha y ficha de evento · ${evLeft(e)?'quedan '+evLeft(e)+' días':'¡último día!'}`:'¡Regalo por entrar cada día!'}}}
 document.addEventListener('click',ev=>{const cb=ev.target.closest('[data-chbuy]');if(cb){const[id,i]=cb.dataset.chbuy.split(':');chBuy(id,+i);return}});
-document.addEventListener('click',ev=>{const t=ev.target.closest('[data-dia]');if(t){open(t.dataset.dia||'hoy');return}const b=ev.target.closest('#diatabs [data-dt]');if(b){DT=b.dataset.dt;draw();eggPlace()}
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-dia]');if(t){if(t.closest('#tabbar')&&!$('#dia').hidden)return;open(t.dataset.dia||'hoy');return}
+  const b=ev.target.closest('#diatabs [data-dt]');if(b){DT=b.dataset.dt;draw();eggPlace()}
+  const g=ev.target.closest('#dia [data-dtgo]');if(g){DT=g.dataset.dtgo;draw();eggPlace();const pi=$('#dia .prof-in');if(pi)pi.scrollTop=0;return}
+  const pt=ev.target.closest('#dia [data-pstry]');if(pt){const k=pt.dataset.pstry,[gg,id]=k.split(':');if(window.__vtry&&PSEQ[gg])try{window.__vtry(PSEQ[gg],id,PF.own[k]?'':psTxt(k))}catch(er){}return}
   if(ev.target.closest('#diax')||ev.target.closest('#tabbar')){const s=$('#dia');if(s)s.hidden=true}});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Enter'&&ev.key!==' ')return;const pt=ev.target.closest&&ev.target.closest('#dia [data-pstry]');if(pt){ev.preventDefault();pt.click()}});
 /* el vestidor pregunta el cumpleaños (una vez) */
 {const pr=$('#prof');if(pr)new MutationObserver(()=>{if(pr.hidden)return;later(500,()=>{const v=$('#prof [data-ptab=v]');if(!pr.hidden&&v&&(v.getAttribute('aria-selected')==='true'||v.getAttribute('aria-pressed')==='true'||v.classList.contains('on')))bdAsk()});eggPlace()}).observe(pr,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('click',ev=>{if(ev.target.closest('#prof [data-ptab=v]'))later(400,bdAsk)})}
@@ -322,9 +393,9 @@ document.addEventListener('click',ev=>{const pv=ev.target.closest('[data-evpv]')
   if(!b)return;const k=b.dataset.evbuy,it=SHOPM[k],e=evNow();if(!it||!it.evs)return;
   if(PF.own[k]){if(!evOn(it)){PF.eq[EVSHK[it.k]]=it.id;PF.eq=eqClean(PF.eq);save();try{B.drawMe()}catch(x){}try{B.meSend()}catch(x){}toast('¡Listo! Ya lo traes puesto');evShopDraw()}return}
   if(!e||e.id!==it.ev){toast('La tienda del evento ya cerró.');evShopDraw();return}
-  if((PF.coin||0)<it.p){toast(`Te faltan ${it.p-(PF.coin||0)} fichas. ¡Sigue jugando!`);return}
+  if((PF.coin||0)<it.p){toast(`Te faltan ${it.p-(PF.coin||0)} monedas. ¡Sigue jugando!`);return}
   if(b.dataset.sure!=='1'){b.dataset.sure='1';b.classList.add('sure');b.textContent=`¿Comprar por ${it.p}? Toca otra vez`;clearTimeout(b._t);b._t=later(3500,()=>{if(b.isConnected)evShopDraw()});return}
   PF.coin-=it.p;PF.own[k]=1;save();try{B.coinDraw()}catch(x){}evShopDraw();toast(`¡${it.n} ya es tuyo! Toca «Ponértelo» para usarlo`)});
 {const g=$('#shopg');if(g&&window.MutationObserver)new MutationObserver(()=>{const a=$('#shopev');if(a){const h=evShopHTML();if(a.innerHTML!==h)a.innerHTML=h;a.hidden=!h}}).observe(g,{childList:true})}
-window.__dia={open,draw,check,missions,chCur,chRoll,chCheck,chBuy,stDrop,tokRoll,qdSend,pxp,plv,EST,PASS,evStreakN,qdStreak};
+window.__dia={open,draw,check,missions,chCur,chRoll,chCheck,chBuy,stDrop,tokRoll,qdSend,pxp,plv,EST,get PASS(){return passOf(PF.mi.pm)},passOf,pend,psUnseen,evStreakN,qdStreak};
 })();

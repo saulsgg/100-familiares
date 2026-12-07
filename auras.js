@@ -232,6 +232,25 @@ AU.navidad={n:'Nevada mágica',k:'navidad',shop:1,t:'Nevada mágica',sub:'Exclus
   let bulbs='';const C=['#ff3b5c','#2fd27a','#ffd23f'];for(let i=0;i<18;i++){const[x,y]=pol(106,i*20);bulbs+=`<circle cx="${x}" cy="${y}" r="4.6" fill="${C[i%3]}" stroke="#123d24" stroke-width="1.2" opacity=".35">${A('opacity','.35;1;.35',1.8,`begin="${f(i*.1)}s"`)}</circle>`}
   const[sx,sy]=pol(132,0);
   return{b,f:`<g>${flakes}${spin(40)}</g>${bulbs}<g transform="translate(${sx} ${sy})"><g>${star5(0,0,15,'#ffd23f','#8a6410')}${AT('scale','.85;1.12;.85',1.6)}</g></g>`}}};
+/* premio del pase de diciembre (dic 2026; dibujo provisional): «Luces de posada»: una guirnalda de foquitos de colores que se
+   prenden en ola (como las series de las posadas), una tira de papel picado arriba que se mece y destellos dorados */
+AU.pnav={n:'Luces de posada',k:'pnav',shop:1,t:'Luces de posada',sub:'Premio del Pase de Navidad (nivel 20)',em:'',snap:1.2,
+ d:'Una <b>guirnalda de foquitos</b> de colores que se prenden en ola, una <b>tira de papel picado</b> arriba que se mece y <b>destellos dorados</b> que parpadean.',
+ g(p,D){const N=20,COL=['#ff3b5c','#ffd23f','#2fd27a','#3fa9ff','#ff7ad1'];
+  /* el cordón ondulado (verde oscuro) */
+  let cd='';for(let i=0;i<=120;i++){const a=i*3,r=106+4*Math.sin(a*R*N);const[x,y]=pol(r,a);cd+=(i?'L':'M')+x+' '+y}
+  const b=`${halo(p,D,'#ffcf6a',106,148,.55)}<g>${halo(p,D,'#ff7ad1',112,150,.25)}${A('opacity','.5;1;.5',2.4)}</g><path d="${cd}Z" fill="none" stroke="#123d24" stroke-width="5"/><path d="${cd}Z" fill="none" stroke="#2f8a4c" stroke-width="2.2"/>`;
+  /* foquitos: la gota apunta hacia afuera; la luz de cada uno se prende en ola */
+  let bl='';for(let i=0;i<N;i++){const a=i*360/N+9,c=COL[i%COL.length],[x,y]=pol(108,a),bg=f(-i*.12);
+   bl+=`<g transform="translate(${x} ${y}) rotate(${f(a)})"><circle cy="-8" r="11" fill="${c}" opacity=".2">${A('opacity','.08;.55;.08',2.4,`begin="${bg}s"`)}</circle>`+
+    `<rect x="-3.4" y="-1" width="6.8" height="4.6" rx="1.2" fill="#123d24"/><path d="M0 -15C5.5 -11 5.5 -4 3.2 -1H-3.2C-5.5 -4 -5.5 -11 0 -15Z" fill="${c}" stroke="#2b1840" stroke-width="1.4">${A('fill',`${mix(c,'#2b1840',.45)};${c};${mix(c,'#ffffff',.5)};${c};${mix(c,'#2b1840',.45)}`,2.4,`begin="${bg}s"`)}</path>`+
+    `<ellipse cx="-1.6" cy="-9" rx="1.3" ry="3" fill="#fff" opacity=".7"/></g>`}
+  /* papel picado arriba: banderitas que se mecen */
+  let pp='';const PC=['#ff2d8a','#ffd23f','#1fd1c1','#ff8a1a','#a46bff'];for(let i=0;i<7;i++){const a=-48+i*16,[x,y]=pol(138-6*Math.sin((a+56)/112*Math.PI),a);
+   pp+=`<g transform="translate(${x} ${y}) rotate(${f(a)})"><g><path d="M-7 0H7V13L4.6 10.8L2.3 13L0 10.8L-2.3 13L-4.6 10.8L-7 13Z" fill="${PC[i%5]}" stroke="#2b1840" stroke-width="1.2" stroke-linejoin="round"/><circle cy="5.6" r="2" fill="#2b1840" opacity=".55"/>${AT('rotate','-8;8;-8',f(2.2+rnd(i)*.8),`begin="${f(-i*.3)}s"`)}</g></g>`}
+  const ca=[];for(let i=0;i<=24;i++){const a=-56+i*112/24,[x,y]=pol(138-6*Math.sin((i/24)*Math.PI),a);ca.push(x+' '+y)}
+  let sp='';[[70,140],[160,140],[250,136],[300,142],[205,146]].forEach(([a,r],i)=>{const[x,y]=pol(r,a);sp+=`<g transform="translate(${x} ${y})"><g>${star4(0,0,8,i%2?'#fff6c8':'#ffd23f')}${AT('scale','.2;1.1;.2',1.8,`begin="${f(-i*.45)}s"`)}</g></g>`});
+  return{b,f:`<path d="M${ca.join('L')}" fill="none" stroke="#2b1840" stroke-width="1.6"/>${pp}${bl}${sp}`}}};
 /* set «Papupistan» (v91; dibujo provisional): implante de circuito verde con datos que corren y una mira que gira y se
    detiene; cada 4 s el poder se activa: el aro deja 3 ecos (turquesa, verde y lima) que se quedan atrás y se apagan. */
 AU.papu={n:'Implante de neón',k:'papu',shop:1,t:'Implante de neón',sub:'Aura del set «Papupistan»',em:'',snap:1.25,

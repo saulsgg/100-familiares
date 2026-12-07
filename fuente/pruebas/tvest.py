@@ -85,7 +85,7 @@ async def main():
         sm=await A.text_content('#vslots [data-vcat=md] small'); ok('🕵️ 1' in sm,'la casilla de «Mi tarjeta» dice lo que trae: '+sm)
         # ---- logros compactos
         await A.click('[data-ptab=l]'); await A.wait_for_timeout(300)
-        st=await A.text_content('#lgsumt'); ok(st.endswith('de 57 logros'),'resumen: '+st)
+        st=await A.text_content('#lgsumt'); ok(st.endswith('de 68 logros'),'resumen: '+st)
         nn=await A.evaluate('document.querySelectorAll("#proflg .lgc-near .prof-lg").length'); ok(1<=nn<=6,'«Cerca de lograrlos»: %d'%nn)
         ok(await A.evaluate('[...document.querySelectorAll("#proflg .lgc-near .prof-lg")].every(x=>!x.classList.contains("ok"))'),'ahí solo salen los que faltan')
         ok(await A.evaluate('[...document.querySelectorAll("#proflg details.prof-rg")].every(x=>!x.open)'),'por rareza salen cerrados')
@@ -98,7 +98,7 @@ async def main():
         ok(await A.evaluate('document.querySelectorAll("#proflg .prof-lg.ok").length')==k and await A.evaluate('document.querySelectorAll("#proflg .prof-lg:not(.ok)").length')==0,'filtro «Los tengo»: %d'%k)
         await A.click('#lgf [data-lf=sec]'); await A.wait_for_timeout(250)
         s=await A.evaluate('[...document.querySelectorAll("#proflg .prof-lg")].map(x=>x.querySelector("b").textContent)')
-        ok(len(s)==5 and all(x.startswith('???') for x in s),'filtro «Secretos»: 5 sin decir cuáles')
+        ok(len(s)==7 and all(x.startswith('???') for x in s),'filtro «Secretos»: 7 sin decir cuáles')
         await A.click('#lgf [data-lf=near]'); await A.wait_for_timeout(250)
         await A.screenshot(path='vest_lg.png')
         # ---- al recargar, todo sigue

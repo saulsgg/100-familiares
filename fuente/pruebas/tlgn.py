@@ -122,7 +122,7 @@ async def main():
         ok(await B.evaluate("document.querySelector('#profav').className.includes('aul-muralla')"),'el aura de «Muralla» se ve en el perfil')
         await B.evaluate("document.querySelector('#vslots [data-vcat=w]').click()"); await B.click('#profeq [data-g=w][data-v=lgimparable]'); await B.wait_for_timeout(900)
         await B.click('[data-ptab=l]'); await B.wait_for_timeout(200)
-        n=await B.text_content('#lgsumt'); ok(n.endswith('de 57 logros'),'la lista de logros dice: '+n)
+        n=await B.text_content('#lgsumt'); ok(n.endswith('de 68 logros'),'la lista de logros dice: '+n)
         await B.screenshot(path='lgn_logros.png')
         # ---- quien juega desde la pantalla con su perfil también los cuenta
         await g.evaluate("localStorage.setItem('bt-prof',JSON.stringify({c:{},ach:{}}))")

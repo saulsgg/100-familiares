@@ -10,3 +10,19 @@ bigApply();try{drawCfg()}catch(e){}
 function bigRefit(){try{if(R)R.rev.forEach((v,i)=>{if(!v)return;const f=$(`#board .tile[data-i="${i}"] .l2-flw`);if(f)flwFit(f,R.q.a[i][0])})}catch(e){}}
 $('#tab-aj').addEventListener('click',e=>{const b=e.target.closest('.j-cfg[data-k="big"] button');if(b)later(0,()=>{bigApply();bigRefit()})});
 window.__j.big={bigApply,set(v){CFG.big=v?1:0;saveCfg();drawCfg();bigApply();bigRefit()},rv:i=>reveal(i)};
+
+/* Compu con la ventana bajita (lo pidió el dueño, dic 2026: «tengo que mover la barra y a veces no veo de cuánto es la ronda»): el juego
+   mide ~1030 px de alto y, si la ventana es más bajita, la página se recorría al tablero y se escondían el marcador y «Vale ×N». Ahora, si
+   no cabe de alto, se achica todo junto (transform, como la sala, para que los efectos midan bien las fichas) y siempre se ve completo sin
+   mover la barra. En la tele (tvlow: teles y Chrome viejo) y en ver.html no se toca. */
+(function(){const G=document.getElementById('game');if(!G||document.documentElement.classList.contains('tvlow')||document.body.classList.contains('ver'))return;
+  let K=1,raf=0;
+  function off(){if(K!==1){G.style.transform='';G.style.transformOrigin='';G.style.marginBottom='';G.classList.remove('j-fit');document.body.style.display=''}K=1}
+  function fit(){raf=0;const H=G.offsetHeight,vh=innerHeight;if(!H||!vh)return off();let k=Math.min(1,vh/H);if(k>.985)k=1;k=Math.max(.5,k);
+    if(k===1)return off();
+    /* el margen negativo quita el alto que sobra; flow-root en el body para que ese margen no se «salga» del body */
+    K=k;G.style.transformOrigin='50% 0';G.style.transform='scale('+k.toFixed(3)+')';G.style.marginBottom=(-Math.round(H*(1-k)))+'px';G.classList.add('j-fit');document.body.style.display='flow-root';
+    if(scrollY>0&&document.documentElement.scrollHeight<=innerHeight+2)scrollTo(0,0)}
+  const go=()=>{if(!raf)raf=requestAnimationFrame(fit)};
+  addEventListener('resize',go);try{new ResizeObserver(go).observe(G)}catch(e){setInterval(go,1000)}go();
+  try{window.__j.fit=()=>K}catch(e){}})();
