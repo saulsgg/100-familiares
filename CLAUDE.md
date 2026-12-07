@@ -530,8 +530,8 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     `brNow` (j_pow.js envuelve `wBreakFx`; foto de la ruleta con sus canvas, 8 gajos con `clip-path`; la de verdad sigue girando
     escondida). `own()` en `app.js` los da al creador, se le ponen solos una vez (`cre-pw1`), a nadie más le salen y si los traía
     se le quitan. Vitrina `VIT.SETS.atm` (`?vit=atm`; `st.hide` = su fila no se ve hasta que la entrada la revela) → video
-    `fuente/rediseno/vitrina/atm.mp4`. Pruebas: `tatm`, `tatm2` (nueva), `taura`, `tpow`. **B «Tiempo borrado»** sigue en
-    propuesta (ver la 5.ª ronda abajo); cuando se apruebe, el creador tendrá los dos (los dos son solo del creador).
+    `fuente/rediseno/vitrina/atm.mp4`. Pruebas: `tatm`, `tatm2` (nueva), `taura`, `tpow`. **B «Tiempo borrado»** ya está en el
+    juego también (ver la 7.ª ronda abajo): el creador tiene los dos y escoge pieza por pieza.
   - 📨 **Atemporal B «Tiempo borrado», 5.ª ronda** (dic 2026; de la 4.ª dijo: el corte que invierte a rojo del aura le encantó pero
     el rayo era feo; en las letras el vacío salía como un rectángulo grande —que sea del tamaño de cada letra— y la dimensión roja con
     más detalle; el título se queda; la burbuja sin puntitos ni rayo; el fondo era muy simple; la entrada sin el rayito; el robo le
@@ -598,7 +598,28 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     **B «El corte»**. Único cambio: el **marco del aura más angosto** (hecho en `prop_atm7.js`: la banda de la dimensión roja ahora va
     de r 98 a 118 en vez de 98 a 132, y los aros, el halo, los arcos y los pedacitos que orbitan se acercaron; las animaciones,
     iguales). Lo que vio «lento» en la entrada y el robo es la repetición en cámara lenta de la vitrina y los brincos a propósito
-    del tiempo borrado (no es error). **Falta: pasarlo al juego** con los ids del creador (como la A; el creador tendrá los dos).
+    del tiempo borrado (no es error).
+    ✅ **YA EN EL JUEGO** (dic 2026; en la rama, sin publicar): igual que la propuesta, solo acomodado a lo de verdad. Solo del creador
+    (como la A): en el vestidor cada pieza B va junto a la A como «🕰️ Tiempo borrado» y se escoge pieza por pieza; a quien ya era
+    creador no se le cambia nada de lo puesto, solo un aviso una vez (`cre-b1`); al meter el código se le pone la A, como antes.
+    Ids: aura `crb` (`AU.creadorb` en `auras.js`, clase `.aus-creadorb`; en grande —perfil, vestidor, vitrina— sus 3 capas con
+    mezcla de colores van como SVG dentro del animalito, `.atb-au`), letras `creadorb` (`WRIN.creadorb` → «El corte», `ATB.wr`),
+    título `tp_creadorb` (`.tit-atmb`), fondo `fo_creadorb` («Dimensión carmesí», `FOND` en `tienda.js`), burbuja `bu_creadorb`
+    (`ATB.bu`; `chatAdd` en `app.js`), entrada `ce_creadorb` (tier 3; `FXP.atmb.ent` → `ATB.ent`, la corta y la de muestra
+    `ATB.entS`; `CARD.creadorb`) y poderes `atmb_st` «Tiempo borrado», `atmb_rm` «Las rondas que nadie vio», `atmb_pf` «Ya estaba
+    destapado» y `atmb_br` «Ya estaba rota» (`fx:'atmb'`, `cre:1` en `PWR`). Caballo: el «Galope congelado» de la A (`h:'creador'`).
+    Motor `ATB` en `logros.js` (lo comparten celular y tele; las texturas, chiquitas y ya hechas, en `ATBT`, las pone
+    `fuente/rediseno/vitrina/atb_tex.py`), efectos de la tele en `FXP.atmb` (`j_fxp.js`): en el juego el vacío va DETRÁS de lo de
+    verdad (capa `.kai-l.atb-bk`, entre el fondo y `#game`; el marco del tablero se vuelve transparente un rato), el tablero perfecto
+    sale JUSTO al destapar la última (`pfNow`, gancho en `reveal` de `j_pow.js`: esa ficha no se ve voltear), la remontada usa los
+    marcadores reales de cada ronda (`G.st.atbS`, se anotan al empezar cada ronda) y el rompe ruletas, la foto de la ruleta en 8
+    gajos (la de verdad se esconde y al final se vuelve a ver). **Ojo con la fluidez** (la ruleta del juego es más grande que la de
+    la propuesta): los gajos de cada fotograma van pintados en UN canvas y cada gajo que vuela en uno chiquito (con 8 capas con
+    `clip-path` del tamaño de la ruleta se trababa), la lluvia de estrellas de ese vacío va en un lienzo de a lo más ~520 px
+    (`sq` de `voidL` → `q` de `stream`) y las copias de `ATB` (`inl`) no le copian el estilo calculado a lo de adentro de los
+    dibujos SVG (los animalitos: la copia de la sala tardaba ~450 ms). Ligero, tele vieja o sin `backdrop-filter`: un destello carmesí
+    cortito y lo nuevo ya está. Mini demo del vestidor: `pdAtb` (`vest2.js`). Vitrina `VIT.SETS.atmb` (`?vit=atmb`) → video
+    `fuente/rediseno/vitrina/atmb.mp4`. Prueba: `tatmb` (también `taura`, que ya cuenta 24 auras).
   - 📨 **Kaiju volcán (Lava), 2.ª ronda** (dic 2026; el dueño pidió rehacerlo todo con el nivel de Papupistan/Caprini, menos el robo
     que derrite, y que las letras salgan de un «rayo atómico de lava»): `prop_lava2.js` → `lava2.mp4`. A «Aliento atómico» (cristales de
     ámbar que se encienden uno por uno y el rayo de lava) / B «Corazón del volcán» (costra que se rompe, pisadas que agrietan, erupción,

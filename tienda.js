@@ -112,7 +112,12 @@ const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'
   /* set «Atemporal» («Mundo detenido»), solo del creador (cre:1; no salen en la lista de nadie más) */
   {id:'atm_pf',m:'pf',fx:'atm',r:6,cre:1,e:'🕰️',n:'Todo en un instante',d:'El tiempo se detiene y no se ve nada; al regresar, todo el tablero ya es de oro, se apaga ficha por ficha y un marco de oro lo rodea'},
   {id:'atm_rm',m:'rm',fx:'atm',r:6,cre:1,e:'🕰️',n:'Nadie lo vio venir',d:'El tiempo se detiene desde tu equipo; al regresar ya van ganando: lo que iban perdiendo se cae en gris, tu marcador brilla de oro y una corona les cae encima'},
-  {id:'atm_br',m:'br',fx:'atm',r:6,cre:1,e:'🕰️',n:'Nadie la vio romperse',d:'Justo al romperla, el tiempo se detiene con la ruleta a toda velocidad; al regresar ya está rota: sus pedazos vuelan con polvo de oro y luego se vuelve a armar'}];
+  {id:'atm_br',m:'br',fx:'atm',r:6,cre:1,e:'🕰️',n:'Nadie la vio romperse',d:'Justo al romperla, el tiempo se detiene con la ruleta a toda velocidad; al regresar ya está rota: sus pedazos vuelan con polvo de oro y luego se vuelve a armar'},
+  /* la B del set, «Tiempo borrado» (también solo del creador; motor ATB en logros.js, efectos en FXP.atmb de j_fxp.js) */
+  {id:'atmb_st',m:'st',fx:'atmb',r:6,cre:1,e:'🕰️',n:'Tiempo borrado',d:'Primero ves el futuro; luego el espacio se desgarra y el juego flota sobre el vacío carmesí; los puntos brincan a tu marcador y la dimensión se rompe: ya son tuyos'},
+  {id:'atmb_rm',m:'rm',fx:'atmb',r:6,cre:1,e:'🕰️',n:'Las rondas que nadie vio',d:'El espacio se desgarra y las rondas pasan de un brinco mientras el tiempo corre cada vez más rápido; la dimensión se rompe y ya van ganando, con corona'},
+  {id:'atmb_pf',m:'pf',fx:'atmb',r:6,cre:1,e:'🕰️',n:'Ya estaba destapado',d:'En el vacío la última respuesta se voltea a saltos; la dimensión se rompe y ya está destapada, con todo el tablero brillando'},
+  {id:'atmb_br',m:'br',fx:'atmb',r:6,cre:1,e:'🕰️',n:'Ya estaba rota',d:'Justo al romperla, un hueco del vacío rodea la ruleta: se agrieta y se separa a saltos; la dimensión se rompe y ya está rota (luego se vuelve a armar)'}];
 const PWMM={},PWRM={};PWM.forEach(x=>PWMM[x.k]=x);PWR.forEach(x=>PWRM[x.id]=x);
 /* lo que trae puesto, revisado (solo poderes que existen y en su casilla) */
 function pwClean(e){const o={};if(e&&typeof e==='object')PWM.forEach(m=>{const v=e[m.k];if(typeof v==='string'&&PWRM[v]&&PWRM[v].m===m.k)o[m.k]=v});return o}
@@ -350,6 +355,27 @@ FOND.fo_creador[2]=(function(){const f2=n=>(+n).toFixed(2),G='#ffd36a',T=6,F0=.4
   return `<circle cx="88" cy="58" r="13" fill="#ffe3a0" opacity=".9"/>${bl}<g>${bd}</g>`+
     `<circle cx="60" cy="60" r="0" fill="#808080" style="mix-blend-mode:saturation">${AN('r','0;0;92;92;0;0',KT,T)}${AN('opacity','0;1;1;1;0;0',KT,T,' calcMode="discrete"')}</circle>`+
     `<circle cx="60" cy="60" r="0" fill="none" stroke="#fff" stroke-width="22" style="mix-blend-mode:difference">${AN('r','0;0;100;100;0;0',KT,T)}${AN('opacity','0;1;0;1;0;0',KT,T,' calcMode="discrete"')}</circle>`})();
+/* «Dimensión carmesí» (fo_creadorb, el fondo de «Tiempo borrado», la B del set del creador; aprobado en la 7.ª ronda, dic 2026):
+   la nebulosa carmesí y dos capas de estrellas que corren y BRINCAN adelante cada 5 s (se borró un pedazo de tiempo), estrellas que
+   salen del centro y, justo en el brinco, un corte de luz que cruza y un destello. Igual que la propuesta (prop_atm7.js, fondoB);
+   las texturas son las de ATBT (logros.js). */
+FOND.fo_creadorb=(function(){const TX=typeof ATBT!=='undefined'?ATBT:{neb:'',s1:'',s2:''},CR='#e3173f',CRL='#ff6b86',CRW='#ffd6de',T=5,J=.62,q=n=>(+n).toFixed(2),N=8;
+  const AN=(at,vals,kt,dur)=>`<animate attributeName="${at}" values="${vals}" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite"/>`;
+  const mv=(dx,dy,jx,jy)=>{const v=[],kt=[];for(let k=0;k<N;k++){const bx=k*(dx+jx),by=k*(dy+jy);v.push(`${q(bx)} ${q(by)}`,`${q(bx+dx*J)} ${q(by+dy*J)}`,`${q(bx+dx*J+jx)} ${q(by+dy*J+jy)}`);kt.push(q(k/N),q((k+J)/N),q((k+J)/N))}
+    v.push(`${q(N*(dx+jx))} ${q(N*(dy+jy))}`);kt.push(1);return`<animateTransform attributeName="patternTransform" type="translate" values="${v.join(';')}" keyTimes="${kt.join(';')}" dur="${N*T}s" repeatCount="indefinite"/>`};
+  let st='';
+  for(let i=0;i<18;i++){const a=i*2.39996,d0=4+(i*7)%18,d1=d0+74,x0=60+Math.cos(a)*d0,y0=60+Math.sin(a)*d0,x1=60+Math.cos(a)*d1,y1=60+Math.sin(a)*d1,r=.45+(i%3)*.35,c=i%4?CRW:'#fff',b=q(-((i*1.37)%T));
+    const A=(at,v)=>`<animate attributeName="${at}" values="${v}" dur="${T}s" begin="${b}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".55 0 1 1"/>`;
+    st+=`<circle r="${r}" fill="${c}">${A('cx',`${q(x0)};${q(x1)}`)}${A('cy',`${q(y0)};${q(y1)}`)}<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.85;1" dur="${T}s" begin="${b}s" repeatCount="indefinite"/></circle>`}
+  const x1=-6,y1=92,x2=126,y2=26,LL=Math.hypot(x2-x1,y2-y1),ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI,j0=J-.02;
+  const lens=(ww,fill,o)=>`<path d="M0 0 Q${q(LL/2)} ${q(-ww)} ${q(LL)} 0 Q${q(LL/2)} ${q(ww)} 0 0Z" fill="${fill}" opacity="${o}"/>`;
+  return [`<pattern id="fg-atbn" patternUnits="userSpaceOnUse" width="120" height="120"><image href="${TX.neb}" width="120" height="120" preserveAspectRatio="none"/>${mv(-10,0,-5,0)}</pattern>`+
+      `<pattern id="fg-atbsa" patternUnits="userSpaceOnUse" width="80" height="80"><image href="${TX.s1}" width="80" height="80"/>${mv(-12,6,-8,4)}</pattern>`+
+      `<pattern id="fg-atbsb" patternUnits="userSpaceOnUse" width="120" height="120"><image href="${TX.s2}" width="120" height="120"/>${mv(-9,9,-6,6)}</pattern>`+
+      `<radialGradient id="fg-atbv" cx=".5" cy=".5" r=".62"><stop offset=".55" stop-color="#0a0006" stop-opacity="0"/><stop offset="1" stop-color="#0a0006" stop-opacity=".7"/></radialGradient>`,'url(#fg-atbn)',
+    `<rect width="120" height="120" fill="url(#fg-atbsa)"/><rect width="120" height="120" fill="url(#fg-atbsb)"/>${st}<rect width="120" height="120" fill="url(#fg-atbv)"/>`+
+    `<g transform="translate(${x1} ${y1}) rotate(${q(ang)})" opacity="0">${AN('opacity','0;0;1;1;0;0',`0;${q(j0)};${q(j0+.001)};${q(J+.03)};${q(J+.07)};1`,T)}<g><animateTransform attributeName="transform" type="scale" values="0 1;0 1;1 1;1 .1;1 .1" keyTimes="0;${q(j0)};${J};${q(J+.06)};1" dur="${T}s" repeatCount="indefinite"/>${lens(4.5,CR,.4)}${lens(2.6,CRL,.6)}${lens(1.1,'#fff',1)}</g></g>`+
+    `<rect width="120" height="120" fill="${CRL}" opacity="0">${AN('opacity','0;0;.4;0;0',`0;${J};${J};${q(J+.05)};1`,T)}</rect>`]})();
 function avComp(id,cls){const lt=typeof avLite==='function'&&avLite(),k=id+'|'+(cls||'')+(lt?'|l':'');let svg=AVC.get(k);if(!svg){const q=avParse(id),a=AVM[q.b]||AVS3[0],F=q.f?FOND[q.f]:null,P=q.s?SKPAL[q.s]:null;
   const bg=F?F[1]:P?P[1]:a.bg,base=typeof avArt==='function'?avArt(a):a.art,art=q.s?skinArt(base,q.s):base,op=q.s==='sk_fantasma'?' opacity=".82"':'';
   svg=avBox(a,cls,bg,F,F&&F[3]==='g'&&!lt?avGlitch(art):art,op,q.c?ACC[q.c]:'');
@@ -383,7 +409,7 @@ function celebFx(kind,el){if(!el||!document.body)return;const rm=window.matchMed
       P(`<b class="pod" style="height:${Math.round(34+46*h)}px;--pc:${c}"><i>${ic}</i></b>`,x,r.bottom,[{transform:'translate(-50%,0)',opacity:0},{transform:'translate(-50%,-100%)',opacity:1,offset:.25},{transform:'translate(-50%,-100%)',opacity:1,offset:.85},{transform:'translate(-50%,-100%)',opacity:0}],2600)},[200,0,400][j]));
     setTimeout(()=>{for(let i=0;i<30*N;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,v=90+Math.random()*170;P(`<b style="background:${cols[i%6]}"></b>`,cx,r.bottom-60,[{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v+150}px)) rotate(${Math.random()*720}deg)`,opacity:0}],1500+Math.random()*500)}},650)}
   setTimeout(()=>lay.remove(),3400)}
-const CEIC={ce_creador:'🕰️',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'🪙',ce_pinata:'🪅',ce_kaiju:'🌋',ce_podio:'🏆'};
+const CEIC={ce_creador:'🕰️',ce_creadorb:'🕰️',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'🪙',ce_pinata:'🪅',ce_kaiju:'🌋',ce_podio:'🏆'};
 /* ===================== ENTRADAS (v75) =====================
    Lo que antes eran las celebraciones del botón (mismos id «ce_…»: nadie pierde nada) ahora son entradas: salen en la sala
    de espera de la tele cuando llegas (nunca durante el juego; la fila y cuándo hay entrada están en fuente/juego/j_ent.js).
@@ -408,7 +434,7 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     /* al reanudar: play() la deja «pendiente» un cuadro; si en ese cuadro se le vuelve a cambiar la velocidad, Chrome la
        sigue dejando pendiente y no avanza mientras la velocidad sube (se quedaba quieta y luego seguía de golpe) */
     CK.A.forEach(a=>{try{if(CK.rate<=0){if(a.playState!=='paused')a.pause()}else if(a.playState==='paused'){a.playbackRate=CK.rate;a.play()}else if(!a.pending)a.playbackRate=CK.rate}catch(e){}})}
-  const tier=id=>{if(id==='ce_creador')return 4;const x=typeof SHOPM!=='undefined'&&SHOPM['ce:'+id];return !x?-1:x.tp||x.r>=6?3:x.r===5?2:x.r===4?1:0};
+  const tier=id=>{if(id==='ce_creador')return 4;if(id==='ce_creadorb')return 3;const x=typeof SHOPM!=='undefined'&&SHOPM['ce:'+id];return !x?-1:x.tp||x.r>=6?3:x.r===5?2:x.r===4?1:0};
   const lay=(X,c)=>{const d=document.createElement('div');d.className='ent-l '+c;d.setAttribute('aria-hidden','true');document.body.appendChild(d);X.L.push(d);RUN.push(d);return d};
   /* con varios cuadros, la curva va en cada tramo (si no, la curva se come los tiempos) */
   const an=(e,k,o)=>{o=Object.assign({fill:'forwards',easing:'ease-out'},o);if(k.length>2){const ez=o.easing;o.easing='linear';k=k.map(f=>Object.assign({easing:ez},f))}try{return reg(e.animate(k,o))}catch(x){return null}};
@@ -562,7 +588,9 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     const S=ATM.stop(x,y,{box:r,rad:c.fx.style.borderRadius||'14px',ms:T0,thin:1,pause:false,z:97});
     elAn(el,[{opacity:1},{opacity:1,offset:.17},{opacity:0,offset:.18},{opacity:0,offset:.63},{opacity:1,offset:.64},{opacity:1}],{duration:ms,easing:'linear'});
     tset(()=>S.back(BK,()=>{try{ATM.pop(S.F,el,{rk:1.02})}catch(e){}}),T0+HOLD);tset(()=>S.kill(),ms+40)};
-  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'🪙',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',papu:'🟢',capri:'🔴'};
+  /* «Tiempo borrado» (la B del set del creador) en chiquito: el corte, el vacío y la fila que llega en 2 fotogramas (ATB.entS en logros.js) */
+  CARD.creadorb=function(el){try{ATB.entS(el,{})}catch(e){}};
+  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'🪙',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',creadorb:'🕰️',papu:'🟢',capri:'🔴'};
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
     if(t===4&&!o.prev)return atm(el,o,lite);

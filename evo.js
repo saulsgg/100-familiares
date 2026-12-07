@@ -15,7 +15,7 @@ const HX=window.__btXh=window.__btXh||{};
 const MSL=[0,60,180],GAIN={g:3,w:4,h:1,hm:5,th:4,thm:16};
 /* la llave de maestría del aura (vacía si no es legendaria o más) */
 function auKey(a){if(Number.isInteger(a))return a>=4&&a<RAR.length?'r'+a:'';if(typeof a!=='string'||!a)return '';
-  if(a===CRE.a)return a;if(lgAu(a))return lgKept(PF,a.slice(3))>=4?a:'';const s=shopIt('au',a);return s&&s.r>=4?a:''}
+  if(a===CRE.a||a===CREB.a)return a;if(lgAu(a))return lgKept(PF,a.slice(3))>=4?a:'';const s=shopIt('au',a);return s&&s.r>=4?a:''}
 function theme(k){if(k.slice(0,3)==='lg_'){const l=LGM[k.slice(3)];if(l)return{n:l.d,v:p=>+lgVal(p,l)||0}}
   if(k==='r4')return{n:'Gana el botón',v:p=>+(p.c||{}).bz||0};if(k==='r5')return{n:'Atina la respuesta #1',v:p=>+(p.c||{}).ones||0};
   if(k==='r6')return{n:'Haz robos',v:p=>+(p.c||{}).steals||0};return{n:'Atina respuestas',v:p=>+(p.c||{}).hits||0}}

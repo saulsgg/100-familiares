@@ -39,6 +39,16 @@ window.__onBigSteal=b=>{try{const S=pwSt();if(!b||!S||S.mid)return;const p=b.uid
     if(x&&typeof FXP[x.fx].brNow==='function'){S.mid=1;const S2=S;S2.L.push(['br',p.uid,x.id]);saveG();
       Promise.resolve(FXP[x.fx].brNow({p,t:p.team,lite:fxLite(),id:x.id,stage,wheel,fx:o})).catch(()=>{});return}}}catch(e){}
   return b0.apply(this,arguments)}}
+/* tablero perfecto de un set que sale JUSTO al destapar la última (FXP[fx].pfNow, p. ej. «Tiempo borrado»: esa ficha se voltea en el
+   tiempo borrado); los demás salen al terminar la ronda (award, arriba). R.lastRev = la última que se destapó. Con el juego en los
+   celulares (j_cel.js) la ficha de verdad se destapa unos ms después (synced, para que todos la vean a la vez): el efecto sale justo
+   en ese momento (antes de que se pinte el primer cuadro de la ficha volteando) */
+{let arm=null;const pfFire=()=>{const a=arm;if(!a||!R||!R.rev[a.i])return;arm=null;clearTimeout(a.to);
+    try{const S=pwSt();if(S){S.L.push(['pf',a.w.p.uid,a.w.x.id]);saveG()}Promise.resolve(FXP[a.w.x.fx].pfNow({p:a.w.p,t:a.w.p.team,lite:fxLite(),id:a.w.x.id,i:a.i,tile:tile(a.i)})).catch(()=>{})}catch(e){}};
+  if(typeof synced==='function'){const sy0=synced;synced=function(kind,go,ann){return sy0.call(this,kind,function(){const r=go.apply(this,arguments);if(arm)pfFire();return r},ann)}}
+  const r0=reveal;reveal=function(i,quiet){try{if(R&&!R.rev[i]&&!(R.pend&&R.pend['r'+i])){R.lastRev=i;if(!quiet&&!R.sd&&!R.pwPf&&R.phase==='play'&&!(R.x>0)&&R.n>1&&R.rev.slice(0,R.n).filter(Boolean).length===R.n-1){
+      const S=pwSt(),c=S&&!S.mid?pwTeam(R.ctl,'pf'):null;if(c&&typeof FXP[c.x.fx].pfNow==='function'){R.pwPf=1;S.mid=1;if(arm)clearTimeout(arm.to);arm={i,w:c,to:setTimeout(()=>{arm=null},4000)}}}}}catch(e){}
+  const r=r0.apply(this,arguments);if(arm)pfFire();return r}}
 /* por una nariz: ganó el botón en una foto final; sale cuando su caballo ya llegó y se ve la foto (j_core.js, netCard) */
 {const n0=netCard;netCard=function(res,again){const was=BZ.card,r=n0.apply(this,arguments);try{if(!again&&!was&&res&&res.kind!=='foul'&&res.list&&res.list[0]&&lgPhoto(res.list,res.list[0].uid)){
     const S=pwSt(),p=NH.P.get(res.list[0].uid),x=pwOf(p,'pn');if(S&&!S.mid&&x){S.mid=1;const st=G.st;later(Math.max(400,(BZ.cardEnd||0)-performance.now()-1800),()=>{if(G.st===st)pwGo({p,x},'pn',{t:p.team,ms:res.list[1].rt-res.list[0].rt})})}}}catch(e){}

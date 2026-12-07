@@ -50,7 +50,7 @@ async def prep(ctx):
     await ctx.add_init_script("try{if(localStorage.getItem('j-e2')===null)localStorage.setItem('j-e2','0')}catch(e){}")
     # (plan grande, dic 2026) la tarjetita del cumpleaños y los eventos de temporada (decoración, piñata, regalos) también
     # se apagan; tdia y tev los prenden (quitan bt-bdno / ponen ev-test=navidad); la pregunta de oro también (toro la prende)
-    await ctx.add_init_script("try{if(localStorage.getItem('bt-bdno')===null)localStorage.setItem('bt-bdno','1');if(localStorage.getItem('ev-test')===null)localStorage.setItem('ev-test','off');if(localStorage.getItem('j-oro')===null)localStorage.setItem('j-oro','0');if(localStorage.getItem('j-c2v')===null)localStorage.setItem('j-c2v','0');if(localStorage.getItem('bt-tuto')===null)localStorage.setItem('bt-tuto','1')}catch(e){}")
+    await ctx.add_init_script("try{if(localStorage.getItem('bt-bdno')===null)localStorage.setItem('bt-bdno','1');if(localStorage.getItem('ev-test')===null)localStorage.setItem('ev-test','off');if(localStorage.getItem('j-oro')===null)localStorage.setItem('j-oro','0');if(localStorage.getItem('j-c2v')===null)localStorage.setItem('j-c2v','0');if(localStorage.getItem('bt-tuto')===null)localStorage.setItem('bt-tuto','1');if(localStorage.getItem('cre-b1')===null)localStorage.setItem('cre-b1','1')}catch(e){}")
     return ctx
 
 

@@ -247,6 +247,27 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .lite .tit-atm,.lite .chat-m .bub.bu-creador.tic p,.lite .shop-bu.bu-creador p.tic,.lite .chat-m .bub.bu-creador.tic p::before,.lite .chat-m .bub.bu-creador.tic p::after,.lite .shop-bu.bu-creador p.tic::before,.lite .shop-bu.bu-creador p.tic::after,.lite .wrp .l2-c{animation:none}
 .lite .chat-m .bub.bu-creador.tic p::before,.lite .chat-m .bub.bu-creador.tic p::after,.lite .shop-bu.bu-creador p.tic::before,.lite .shop-bu.bu-creador p.tic::after{display:none}
 
+/* ===================== «ATEMPORAL» B · «Tiempo borrado» (el set B del creador; aprobado en la 7.ª ronda, dic 2026) =====================
+   Todo en carmesí: un corte de luz desgarra el espacio, detrás queda el vacío (nebulosa, estrellas y el tiempo que corre) y lo que
+   se mueve brinca en fotogramas sueltos con su estela roja. Motor ATB en logros.js (letras, burbuja, entrada); aura en auras.js
+   (AU.creadorb); fondo FOND.fo_creadorb (tienda.js); poderes FXP.atmb (j_fxp.js). Título igual que en la propuesta: letras de la
+   dimensión roja con estrellas que corren y, cada 4 s, se borra un instante y brinca adelante. La burbuja (con la nebulosa) va en
+   logros.js (#atb-css) porque lleva la textura. */
+.tit-atmb{display:inline-block;background:radial-gradient(circle,#fff 0 1px,rgba(255,255,255,0) 1.6px) 0 0/23px 19px,radial-gradient(circle,#ffd6de 0 1px,rgba(255,214,222,0) 1.6px) 7px 9px/31px 27px,
+    repeating-linear-gradient(100deg,#7a1fa2 0,#c2185b 60px,#e3173f 95px,#ff6b86 120px,#c2185b 150px,#7a1fa2 200px);
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-stroke:1px rgba(255,214,222,.55);
+  animation:atbTi 4s linear infinite,atbTiS 4s steps(1,end) infinite}
+@keyframes atbTi{0%{background-position:0 0,7px 9px,0 0}100%{background-position:-46px 38px,-55px 63px,-200px 0}}
+@keyframes atbTiS{0%,66%{opacity:1;transform:none;filter:drop-shadow(0 0 8px rgba(227,23,63,.75))}67%,70%{opacity:0;transform:none;filter:drop-shadow(0 0 8px rgba(227,23,63,.75))}
+  71%{opacity:1;transform:translateX(16px);filter:drop-shadow(-16px 0 0 rgba(255,107,134,.5)) drop-shadow(5px 0 0 rgba(120,220,255,.6))}75%{opacity:1;transform:translateX(16px);filter:drop-shadow(-8px 0 0 rgba(255,107,134,.25)) drop-shadow(0 0 12px #e3173f)}
+  78%,100%{opacity:1;transform:none;filter:drop-shadow(0 0 8px rgba(227,23,63,.75))}}
+.lite .tit-atmb{animation:none;filter:drop-shadow(0 0 6px rgba(227,23,63,.6))}
+@media (prefers-reduced-motion:reduce){.tit-atmb{animation:none}}
+/* las letras ya puestas: blancas rosadas con brillo carmesí (llegan con el corte, wrAtbIn) */
+.j-say.w-creadorb #saytx .l2-c,.wrp.w-creadorb .l2-c{color:#ffe6ea;text-shadow:0 0 5px rgba(227,23,63,.85),0 0 14px rgba(194,24,91,.5)}
+/* en el juego el vacío va DETRÁS de lo de verdad (que sigue a color encima): su capa queda entre el fondo y el juego */
+.kai-l.atb-bk{z-index:1}
+
 /* ===== más letras, burbujas y auras de la tiendita (v45) ===== */
 .j-say.w-chicle #saytx .l2-c,.wrp.w-chicle .l2-c{color:#ff9be0;text-shadow:0 2px 0 #c2189b,0 0 10px #ffb3ec;animation:wrChi 1.4s ease-in-out infinite}@keyframes wrChi{50%{color:#ffd0f2;text-shadow:0 3px 0 #c2189b,0 0 16px #ff8ad8}}.j-say.w-chicle #saytx .l2-c:nth-child(3n+2),.wrp.w-chicle .l2-c:nth-child(3n+2){animation-delay:-0.47s}.j-say.w-chicle #saytx .l2-c:nth-child(3n),.wrp.w-chicle .l2-c:nth-child(3n){animation-delay:-0.93s}
 .j-say.w-tiza #saytx .l2-c,.wrp.w-tiza .l2-c{color:#f4f4ea;opacity:.92;text-shadow:1px 1px 0 rgba(255,255,255,.25),-1px 0 1px rgba(255,255,255,.3)}
