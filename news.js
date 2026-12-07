@@ -1,5 +1,10 @@
 /* lo nuevo de cada versión (sale una vez en el celular después de actualizarse) */
-const NEWS=[{v:'botones-v90',nube:1,t:['🎨 Logo nuevo de la app: el 100 dorado con «Familiares dijeron», igual que las letras del juego.',
+const NEWS=[{v:'botones-v91',t:['🃏 Con los comodines nuevos o la clasificatoria, antes de la presentación cada equipo vota desde el celular 2 de sus 3 comodines (si no se ponen de acuerdo, decide una ruleta).',
+ '🎁 Regalos especiales: el creador del juego puede regalarte un set completo con un mensaje. Llega en una caja de regalo que se abre al tocarla, y ahí mismo puedes ver su vitrina o ponértelo todo.',
+ '🎬 En el vestidor, «Mis sets» trae la vitrina de cada set completo que tengas: cada pieza con su momento, en grande y en cámara lenta.',
+ '📋 Las respuestas largas del tablero ya se leen bien, y tu aura se ve del tamaño correcto en todos lados.',
+ '📶 Tu celular sigue intentando la conexión directa con la pantalla aunque al principio no se pueda.']},
+{v:'botones-v90',nube:1,t:['🎨 Logo nuevo de la app: el 100 dorado con «Familiares dijeron», igual que las letras del juego.',
  '☁️ En Perfil → «Tu cuenta» → «☁️ Copia en la nube» ahora ves cuándo se guardó tu perfil por última vez, y puedes tocar «Guardar ahora».',
  {ios:0,s:'📱 Si tienes el juego instalado, el icono nuevo sale solo en unos días.'},
  {ios:1,s:'🍎 En iPhone el icono nuevo es opcional: el juego funciona igual con el de antes. Para verlo hay que quitar la app de la pantalla de inicio y volver a agregarla, y al quitarla el iPhone borra todo lo que el juego guardó en este celular.'},
