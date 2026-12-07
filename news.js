@@ -1,5 +1,11 @@
 /* lo nuevo de cada versión (sale una vez en el celular después de actualizarse) */
-const NEWS=[{v:'botones-v91',t:['🃏 Con los comodines nuevos o la clasificatoria, antes de la presentación cada equipo vota desde el celular 2 de sus 3 comodines (si no se ponen de acuerdo, decide una ruleta).',
+const NEWS=[{v:'botones-v92',t:['🎄 ¡Ya empezó el evento de Navidad a Reyes (del 1 de diciembre al 6 de enero)! Misiones, racha y la ficha de evento. En los días grandes (24, 25 y 31 de diciembre, 1 y 6 de enero) hay regalo y la ficha cae más fácil.',
+ '🛍️ Tienda del evento: gorro navideño, astas de reno, piel de caramelo, fondo de papel picado, burbuja de bastón de caramelo y dos títulos. Solo se compran mientras dure el evento.',
+ '👨‍👩‍👧 Pregunta del día: ya ves quién de tu grupo contestó y, en cuanto contestas, qué dijeron todos (Familia y Amigos juntos).',
+ '🔊 Volumen de la música y de los efectos por separado: en la tele (Ajustes o el botón 🔊 en pleno juego) y en tu celular (Mi perfil → «Este aparato»).',
+ '🏠 Al terminar la partida, tu celular trae «Volver al inicio» sin salirte de la sala, y las fichas ya tienen su moneda dibujada.',
+ '🏆 En la tele, el final nuevo: el MVP, el SVP y los mejores momentos, y al cerrar, el marcador con la foto de los ganadores.']},
+{v:'botones-v91',t:['🃏 Con los comodines nuevos o la clasificatoria, antes de la presentación cada equipo vota desde el celular 2 de sus 3 comodines (si no se ponen de acuerdo, decide una ruleta).',
  '🎁 Regalos especiales: el creador del juego puede regalarte un set completo con un mensaje. Llega en una caja de regalo que se abre al tocarla, y ahí mismo puedes ver su vitrina o ponértelo todo.',
  '🎬 En el vestidor, «Mis sets» trae la vitrina de cada set completo que tengas: cada pieza con su momento, en grande y en cámara lenta.',
  '📋 Las respuestas largas del tablero ya se leen bien, y tu aura se ve del tamaño correcto en todos lados.',
