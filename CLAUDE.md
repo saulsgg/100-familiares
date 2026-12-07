@@ -651,6 +651,17 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     ficha y sale una raya brillante). Video: `fuente/rediseno/vitrina/lava5_robo.mp4`.
     ✅ **Lava quedó APROBADO completo** (dic 2026: «excelente, ya quedó el kaiju»). Falta pasarlo al juego con los ids de siempre
     (`WRIN.kaiju`, `ENT.X.kaiju`/`FXP.lava.ent`, `AU.kaiju`, `bu_kaiju`, `FXP.lava.mv`, `FXP.lava.st`) y rehacer la vitrina `lava`.
+    ✅ **Publicado en la v93** (dic 2026; el dueño avisó que a la 1.ª de noviembre «no se le ha visto» su entrada desde hace varios
+    parches). La causa: la tele siempre va en modo ligero (`errbox.js` pone `tvlow` y `lite-auto`) y en ligero la entrada de Lava era
+    solo un brillito dentro de su renglón (2.2 s): desde el sillón no se notaba. Arreglo: **entrada ligera propia** `entLite` en
+    `FXP.lava` (`j_fxp.js`): la sala se oscurece, se carga la luz en la orilla, un rayo (barra con el degradado de la lava) cruza la
+    sala a la altura de su fila con un golpe de luz donde pega, late, se recoge sobre su fila y detrás sale su tarjeta con el borde al
+    rojo vivo que se enfría; solo piezas con `transform`/`opacity` (sin lienzo ni filtros) y con el reloj de las entradas. Dura 3.2 s
+    (`entLms` → `XFX[k].lms`: en ligero, una entrada de pantalla completa puede pedir durar más que el tope de 2.2 s; no en la versión
+    corta de la fila). Además la **fila de entradas ya no se puede atorar** (`j_ent.js`): si un efecto truena o se tarda más de 12 s, la
+    tarjeta sale igual (`show()`) y la fila sigue; la espera entre una y otra nunca pasa de 3 s de verdad; y «Atemporal» (`atm()` en
+    `tienda.js`) a los 6 s regresa solo el tiempo si algo falló a medias. Prueba: `tent3` (en `correr_todas.sh`). Ojo en las pruebas:
+    para prender el modo ligero, `localStorage lite='on'` (no '1').
     🧩 **YA EN EL JUEGO (dic 2026, rama `lava-juego`, sin publicar)**, con los ids de siempre (nadie pierde nada). Todo en `FXP.lava`
     (`j_fxp.js`): `beam()` = el rayo de la 4.ª/5.ª ronda (rebanadas, punta con bola de luz, orillas que ondulan, cola en punta y apagado
     que se deshace) con **gotitas de caricatura** (`blob`, lista propia que se dibuja con `E.d`; `ED` las registra fuera del cuadro),
