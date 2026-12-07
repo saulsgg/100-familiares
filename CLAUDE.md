@@ -696,7 +696,8 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   celular regresa solo al juego. Prueba: `tmenu`.
 - **Final de la tele**: el final nuevo (MVP, SVP y momentos, `j_show.js`) ES el final; el viejo (corona, animalitos, medallas y
   momentos) ya no sale en la tele. Al terminar (o saltarlo) queda el **cierre** (`finCierre`, `#fin.j-cierre` en `body.html`:
-  quién ganó, marcador, premio, foto de los campeones y los botones de siempre; con `j-e2=0` o en ligero sale directo). La foto
+  quién ganó, marcador, premio, foto de los campeones y los botones de siempre; con `j-e2=0` sale directo, y en ligero la
+  función va en su versión quieta y el cierre sin animación ni confeti). La foto
   que llega a media función sale en una esquina del escenario (`finPicStage`, `#shpic`) y luego en grande en el cierre;
   `finHide` también quita la función. `ver.html` (la pantalla dentro del celular) sigue con su final de antes (`j_fin.js`; su
   `#fin` lo pone `mkver.py`). Pruebas que cambiaron porque esperaban las medallas en la tele: `te2v`, `tskip` (ahora prende el
