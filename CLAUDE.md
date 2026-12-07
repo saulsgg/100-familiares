@@ -1019,7 +1019,7 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   (`j_voz.js`) le cambie la cara con cada frase.
 - **Logros de dupla** («desde mítico, con esa misma dupla sus cosas interactúan»): **no se hicieron** (necesitan dibujos
   de cómo interactúan las auras; queda para cuando el dueño diga cómo los quiere).
-  📨 **Propuesta mandada (dic 2026), esperando al dueño** («pareja» = las mismas dos personas en el mismo equipo):
+  ✅ **Aprobada (dic 2026): «sí a todos»** («pareja» = las mismas dos personas en el mismo equipo):
   - De pareja: poc «Buena mancuerna» (ganen 3 partidas juntos) · rar «Pase de magia» (tu compañero gana el botón y tú
     atinas la respuesta, 5 veces) · epi «Uña y mugre» (jueguen 25 partidas juntos) · mit «Dupla imbatible» (ganen 5
     partidas seguidas juntos; extra: si los dos están en la sala, sus auras se unen con un hilo de luz y su entrada sale
@@ -1028,6 +1028,11 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
     (sube 3 divisiones en un mismo mes) · leg «Racha de liga» (gana 5 de clasificatoria seguidas) · mit «MVP de la liga»
     (sé MVP en 15 partidas de clasificatoria) · sec «Seis siete» (termina una partida de clasificatoria con exactamente
     67 RP). Con todos serían 67 logros.
+  - **Cambios del dueño**: «Seis siete» pasa a **épico** («es pura suerte»): después de una partida de clasificatoria, tus puntos de
+    rango quedan exactamente en 67. Con eso quedan 68 logros (8 com, 10 poc, 11 rar, 10 epi, 12 leg, 11 mit, 6 sec).
+  - Historia de «Almas gemelas» (`hi`): «Cuentan que en una posada dos primos jugaron la Ronda Relámpago lado a lado, cada quien
+    tapando su celular con la mano. Al destapar, sus cinco respuestas eran idénticas, hasta con la misma falta de ortografía.
+    Nadie les creyó que no se habían copiado. Si a ti y a tu compañero les pasa lo mismo, ya saben lo que se siente.»
 
 ### Lo que falló
 (se va agregando)
