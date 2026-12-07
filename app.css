@@ -1477,3 +1477,6 @@ body.gvn-on #v-play.gvon #cmdbar{margin-right:56px}
 .lite .ps-ban.nav::before,.lite .ps-bar.cane i{animation:none}
 .tabbar .tb-ret.on em{color:var(--pink)}
 @media (max-width:340px){.tb-bub{width:52px;height:52px}.tabbar .tb-bub svg{left:11px;top:11px;width:30px;height:30px}.tabbar .tb-ret{margin-top:-26px}}
+/* el animalito del pase (cuando ya está dibujado: el burrito de posada del Pase de Navidad) */
+.ps-avi{display:block;width:64px;height:64px}.ps-avi svg{width:100%;height:100%;display:block}
+.ps-next .ps-avi{width:84px;height:84px}

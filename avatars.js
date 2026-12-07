@@ -252,6 +252,31 @@ A.cacomixtle={bg:'#24365e',deco:'<path d="M164 34 a20 20 0 1 0 12 30 a15 15 0 1 
  <path d="M100 141 v4 M100 145 q-6 5 -11 0 M100 145 q6 5 11 0" fill="none" stroke="#2a1e16" stroke-width="3" stroke-linecap="round"/>
  ${sh(70,82,11,5,-30,.45)}${ck(128,42,'#ff8fa0',.5)}`})()};
 
+/* ---------- Burrito de posada (premio del nivel 30 del Pase de Navidad; dibujo hecho sobre la imagen de referencia del dueño,
+   fuente/burrito/ref/burrito.jpg: burrito gris con orejas largas, copete oscuro, flor de nochebuena y sarape) ---------- */
+A.burrito={bg:'#2c3576',deco:'<path d="M-6 52 Q50 82 100 70 T206 50" fill="none" stroke="#1b2257" stroke-width="2.5"/>'+
+ '<g stroke="#1b2257" stroke-width="1.5"><circle cx="18" cy="62" r="5.5" fill="#ff5a6e"/><circle cx="48" cy="72" r="5.5" fill="#ffd23f"/><circle cx="152" cy="64" r="5.5" fill="#4fd17f"/><circle cx="182" cy="54" r="5.5" fill="#ff5a6e"/></g>'+
+ '<g fill="#fff3c4"><circle cx="30" cy="118" r="2.2"/><circle cx="172" cy="112" r="2.4"/><circle cx="160" cy="24" r="1.8"/><circle cx="40" cy="26" r="1.6"/></g>',art:(()=>{
+ const O='#5d5670',F='#a9a6b4',S='#918da0';
+ const ear=`<g transform="rotate(-15 72 78)"><ellipse cx="72" cy="50" rx="16.5" ry="36" fill="${F}" stroke="${O}" stroke-width="5"/><ellipse cx="73" cy="54" rx="8" ry="25" fill="#f4aaa0"/></g>`;
+ const pet=(a,l,c)=>`<path d="M0 0 C${l*.32} -${l*.22} ${l*.74} -${l*.12} ${l} 0 C${l*.74} ${l*.12} ${l*.32} ${l*.22} 0 0Z" transform="rotate(${a})" fill="${c}" stroke="#8c1622" stroke-width="2.6" stroke-linejoin="round"/>`;
+ const flor=`<g transform="translate(140 76)">${[0,72,144,216,288].map(a=>pet(a+36,20,'#c81f2c')).join('')}${[0,72,144,216,288].map(a=>pet(a,24,'#e8323d')).join('')}<circle r="5" fill="#ffd23f" stroke="#8c1622" stroke-width="2"/><circle cx="-1.5" cy="-1.5" r="1.6" fill="#fff6c0"/></g>`;
+ return `${ear}${MI(ear)}
+ ${body(F,O,'#f2e4c4',198,54,38)}
+ <path d="M114 166 C134 156 158 160 170 170 L174 194 C152 199 130 199 114 194 Z" fill="#d8323a" stroke="#8c1622" stroke-width="4.5" stroke-linejoin="round"/>
+ <path d="M115 176 C136 168 158 170 171 179" fill="none" stroke="#fff6e8" stroke-width="3.5"/><path d="M115 184 C136 176 158 178 172 187" fill="none" stroke="#2e9a52" stroke-width="6"/>
+ ${blob('buh',E(100,118,54,48),F,O,`<ellipse cx="116" cy="160" rx="70" ry="28" fill="${S}"/>`)}
+ <path d="M80 70 C84 56 102 50 116 56 C124 60 128 68 126 78 L119 72 C118 79 114 85 108 88 L104 77 C100 84 94 88 86 90 C88 84 88 79 85 75 C81 76 77 79 75 84 C74 78 76 73 80 70Z" fill="#45404e" stroke="#2a2731" stroke-width="3.2" stroke-linejoin="round"/>
+ <path d="M90 62 C97 58 106 58 112 61" fill="none" stroke="#6a6474" stroke-width="2.6" stroke-linecap="round"/>
+ ${flor}
+ ${sh(68,98,12,5,-30)}
+ <ellipse cx="100" cy="144" rx="35" ry="25" fill="#f2e4c4" stroke="#cdb88e" stroke-width="3"/>
+ <ellipse cx="89" cy="135" rx="4" ry="3" fill="#5d4636"/><ellipse cx="111" cy="135" rx="4" ry="3" fill="#5d4636"/>
+ <path d="M87 150 Q100 161 113 150" fill="none" stroke="#5d4636" stroke-width="3.5" stroke-linecap="round"/>
+ ${eI(79,112,12,'#8a4a22')}${eI(121,112,12,'#8a4a22')}
+ <path d="M68 96 Q75 92 82 95 M118 95 Q125 92 132 96" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
+ ${ck(130,40,'#ff6f8a',.55)}
+`})()};
 A.pinguino={bg:'#3aa0e0',deco:'<g fill="#e8f6ff"><path d="M0 160 l30 -22 l26 18 l30 -26 l40 30 l30 -16 l44 22 v34 h-200z" opacity=".85"/></g>',art:(()=>{const O='#14182a',F='#2b3048';
  const fl=`<path d="M56 158 C40 168 34 186 40 200 C52 192 60 180 64 168Z" fill="${F}" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>`;
  return `${body(F,O,null,198,54,40)}<ellipse cx="100" cy="204" rx="34" ry="30" fill="#fff"/>${fl}${MI(fl)}
@@ -380,7 +405,8 @@ const AVSHOP=[
   {id:'panda',n:'Panda',shop:1,snd:'armadillo'},
   {id:'dragon',n:'Dragón',shop:1,snd:'kaiju'},
   {id:'fenix',n:'Fénix',shop:1,snd:'guacamaya'},
-  {id:'lava',n:'Kaiju Lava',shop:1,tp:1,snd:'kaiju'}].map(a=>Object.assign(a,AV1[a.id]));
+  {id:'lava',n:'Kaiju Lava',shop:1,tp:1,snd:'kaiju'},
+  {id:'burrito',n:'Burrito de posada',shop:1,ps:'2026-12',snd:'venado'}].map(a=>Object.assign(a,AV1[a.id]));
 
 AVSHOP.forEach(a=>AVS3.push(a));
 /* animalitos que se cambiaron por otro: quien traía el de antes recibe el nuevo (el kaiju secreto ahora es el cacomixtle) */

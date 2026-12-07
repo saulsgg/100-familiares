@@ -59,16 +59,16 @@ async def main():
         ok(await q.evaluate('document.querySelector("#diatabs [aria-pressed=true]").dataset.dt==="pase"'),'tocar el pase en chiquito abre la pestaña del pase')
         # 3) diciembre = «Pase de Navidad» con sus premios
         d=await q.evaluate('''(()=>{const B=document.querySelector("#diabody");return {t:B.textContent,rw:B.querySelectorAll(".ps-trk .ps-rw").length,tag:B.querySelectorAll(".ps-trk .ps-tag").length,
-          orn:!!B.querySelector(".ps-orb.orn"),cane:!!B.querySelector(".ps-bar.cane"),sil:!!B.querySelector(".ps-sil"),nx:!!B.querySelector(".ps-next[data-pstry]"),
+          orn:!!B.querySelector(".ps-orb.orn"),cane:!!B.querySelector(".ps-bar.cane"),sil:!!B.querySelector(".ps-avi svg"),nx:!!B.querySelector(".ps-next[data-pstry]"),
           big:__dia.PASS.filter(r=>r.big).map(r=>r.l),c1:__dia.PASS[0].c,c30:__dia.PASS[29].c,est:__dia.PASS.filter(r=>r.est).map(r=>r.l)}})()''')
         ok('Pase de Navidad' in d['t'] and 'quedan 21 días' in d['t'],'diciembre es el «Pase de Navidad» y dice cuántos días quedan')
         ok(d['orn'] and d['cane'],'el nivel va en una esfera y la barra es de bastón de caramelo')
         ok(d['rw']==31 and d['tag']==9,f'la fila trae los 30 niveles (+ el animalito) y los 9 premios exclusivos marcados ({d["rw"]}, {d["tag"]})')
         ok(d['big']==[4,8,12,16,20,24,27,30],f'premios grandes en los niveles {d["big"]}')
         ok(d['c1']==60 and d['c30']==200 and d['est']==[5,10,15,20,25,30],f'fichas de {d["c1"]} a {d["c30"]} y estampa cada 5')
-        for w in ['Esfera navideña','Bastón de caramelo','Duende del Tablero','Noche de posada','Luces de posada','Nevada','Reno','Leyenda del Pase de Navidad','Animalito exclusivo de Navidad','muy pronto']:
+        for w in ['Esfera navideña','Bastón de caramelo','Duende del Tablero','Noche de posada','Luces de posada','Nevada','Reno','Leyenda del Pase de Navidad','Burrito de posada']:
             if w not in d['t']: ok(False,f'falta «{w}» en el pase')
-        ok(d['sil'] and d['nx'],'el animalito sale en silueta con «?» y el siguiente premio grande se puede ver')
+        ok(d['sil'] and d['nx'],'el burrito del nivel 30 ya sale dibujado y el siguiente premio grande se puede ver')
         # de dónde sale cada pieza (vestidor y sets)
         d=await q.evaluate('''(()=>{const B=%s,E=%s,o=[];for(const l in B){const[k,id]=B[l].split(":"),t="🎟️ Pase de Navidad · nivel "+l+" · diciembre 2026";
           const a=cosOrigin(E[k],id,__bt.PF),s=setTxt(B[l]);if(a!==t||s!==t)o.push([B[l],a,s])}return o})()'''%(json.dumps(BIG),json.dumps(EQ)))
@@ -112,7 +112,10 @@ async def main():
         d=await q.evaluate('''(()=>{const P=__bt.PF,B=%s;return {all:Object.values(B).every(k=>P.own[k]),pav:!!P.rw["pav:2026-12"],lv:__dia.plv(),
           nq:__bt.UNQ.filter(u=>u.id==="pase").length,cards:__bt.UNQ.map(u=>u.n)}})()'''%json.dumps(BIG))
         ok(d['all'] and d['lv']==30,'al nivel 30 ya tienes todas las piezas del pase')
-        ok(d['pav'] and any('Animalito' in (n or '') for n in d['cards']),'el animalito exclusivo queda guardado para dártelo cuando exista')
+        ok(d['pav'] and any('Burrito' in (n or '') for n in d['cards']) and await q.evaluate('!!__bt.PF.own["av:burrito"]&&avList([]).some(a=>a.id==="burrito")'),'al nivel 30 te llega el burrito de posada y sale en tus animalitos')
+        # a quien llegó al nivel 30 antes de que estuviera dibujado, le llega solo
+        await unlClear(q); await q.evaluate('delete __bt.PF.own["av:burrito"];__dia.check()'); await q.wait_for_timeout(300)
+        ok(await q.evaluate('!!__bt.PF.own["av:burrito"]') and await _u(q,'__bt.UNQ.some(u=>u.n==="Burrito de posada")||document.querySelector("#unln").textContent.includes("Burrito")',4000),'a quien ya había llegado al nivel 30 también le llega el burrito')
         await unlClear(q)
         # se vuelve a revisar y no se cobra dos veces
         c1=await q.evaluate('__bt.PF.coin');await q.evaluate('__dia.check()');ok(await q.evaluate('__bt.PF.coin')==c1,'no se cobra dos veces')

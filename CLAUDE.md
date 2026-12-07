@@ -857,6 +857,15 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   `finHide` también quita la función. `ver.html` (la pantalla dentro del celular) sigue con su final de antes (`j_fin.js`; su
   `#fin` lo pone `mkver.py`). Pruebas que cambiaron porque esperaban las medallas en la tele: `te2v`, `tskip` (ahora prende el
   final nuevo para votar que se salte) y `tfin` (solo imprime).
+📨 **Burrito de posada (nivel 30 del Pase de Navidad), demo en la rama `burrito`, esperando su visto bueno** (dic 2026): el dueño mandó
+la imagen de Gemini (`fuente/burrito/ref/burrito.jpg`: burrito gris con copete oscuro, nochebuena en la oreja, sarape y farolito). Se
+dibujó como los demás animalitos (`AV1.burrito` en `avatars.js`, estilo 1, con las piezas de siempre: `blob`, `eI`, `ck`, `body`), con la
+forma y los colores de la imagen y de fondo la noche con foquitos de posada; el farolito no se puso (en chiquito no se entendía).
+Decisión chica: no se usó el calcado del kaiju (contorno negro): así combina con los otros animalitos. Va en `AVSHOP` (`ps:'2026-12'`) y
+en `SHOP` (`k:'av'`, `ns:1,ps:30,pm:'2026-12'`, para que diga de dónde sale). Se da al llegar al nivel 30 (`PSETS['2026-12'].av.id`,
+`pavGive` en `diario.js`) y a quien ya había llegado (`PF.rw['pav:'+mes]`). En el pase ya sale dibujado (`.ps-avi`). Capturas:
+`fuente/rediseno/burrito/` (`junto_a_3.png` = junto a 3 animalitos en grande y en chiquito; `junto.html` las arma). Pruebas: `tpase`, `tani` (27).
+
 📨 **Esperando al dueño** (el logo ya quedó): el **logo nuevo de la app** (le pareció feo el de ahora; 1.ª muestra A «La burbuja»,
 B «Los ceros que hablan», C «La placa del tablero» en `fuente/rediseno/logo.html` y `logo/opciones.png`: **no le gustaron**;
 2.ª muestra con los animalitos: D «La familia del tablero», E «La placa del ajolote», F «El botón y sus fans» en

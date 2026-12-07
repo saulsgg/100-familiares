@@ -64,7 +64,7 @@ const SHOP=[
   {id:'bu_pnav',k:'bu',r:3,n:'Burbuja «Esfera navideña»',ns:1,ps:4,pm:'2026-12'},{id:'pnav',k:'wr',r:4,n:'Letras «Bastón de caramelo»',ns:1,ps:8,pm:'2026-12'},
   {id:'ti_duende',k:'ti',r:3,n:'Duende del Tablero',ns:1,ps:12,pm:'2026-12',c:' tit-pnav'},{id:'fo_posada',k:'fo',r:4,n:'Fondo «Noche de posada»',ns:1,ps:16,pm:'2026-12'},
   {id:'au_pnav',k:'au',r:5,n:'Aura «Luces de posada»',ns:1,ps:20,pm:'2026-12'},{id:'ce_pnav',k:'ce',r:4,n:'Entrada: «Nevada»',ns:1,ps:24,pm:'2026-12'},
-  {id:'pnav',k:'hz',r:4,n:'Caballo «Reno»',ns:1,ps:27,pm:'2026-12'},{id:'ti_pnav',k:'ti',r:5,n:'Leyenda del Pase de Navidad',ns:1,ps:30,pm:'2026-12',c:' tit-pnavl'},
+  {id:'pnav',k:'hz',r:4,n:'Caballo «Reno»',ns:1,ps:27,pm:'2026-12'},{id:'burrito',k:'av',r:5,n:'Burrito de posada',ns:1,ps:30,pm:'2026-12'},{id:'ti_pnav',k:'ti',r:5,n:'Leyenda del Pase de Navidad',ns:1,ps:30,pm:'2026-12',c:' tit-pnavl'},
   /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
   {id:'au_kaiju',k:'au',r:5,n:'Aura «Magma vivo»',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras «Salen del rayo»',ns:1,tp:1},
   {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja «Borde de lava»',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: «Nace del rayo»',ns:1,tp:1},
@@ -213,11 +213,11 @@ const PSTEMA=[{n:'Reyes y Año Nuevo',p:'Pase de Reyes y Año Nuevo',e:'👑',c:
   {n:'Vacaciones',p:'Pase de Vacaciones',e:'🏖️',c:['#1f7ad1','#ffd23f']},{n:'Regreso a clases',p:'Pase de Regreso a clases',e:'🎒',c:['#5a2a8a','#1fd1c1']},
   {n:'Fiestas Patrias',p:'Pase de Fiestas Patrias',e:'🇲🇽',c:['#0d6b3a','#c8102e']},{n:'Halloween',p:'Pase de Halloween',e:'🎃',c:['#2a0f3a','#ff7a00']},
   {n:'Día de Muertos',p:'Pase del Día de Muertos',e:'💀',c:['#4a1a66','#ff8a1a']},{n:'Navidad',p:'Pase de Navidad',e:'🎄',c:['#165a38','#7a1424']}];
-const PSETS={'2026-12':{4:'bu:bu_pnav',8:'wr:pnav',12:'ti:ti_duende',16:'fo:fo_posada',20:'au:au_pnav',24:'ce:ce_pnav',27:'hz:pnav',30:'ti:ti_pnav',av:{l:30,n:'Animalito exclusivo de Navidad'}}};
+const PSETS={'2026-12':{4:'bu:bu_pnav',8:'wr:pnav',12:'ti:ti_duende',16:'fo:fo_posada',20:'au:au_pnav',24:'ce:ce_pnav',27:'hz:pnav',30:'ti:ti_pnav',av:{l:30,n:'Burrito de posada',id:'burrito'}}};
 const psTema=m=>PSTEMA[(+String(m||'').slice(5,7)||1)-1]||PSTEMA[0];
 const psSetOf=m=>PSETS[m]||null;
 /* de qué pase sale una pieza ('bu:bu_pnav' → texto) o '' */
-function psTxt(key){for(const m in PSETS){const S=PSETS[m];for(const l in S)if(S[l]===key)return `🎟️ ${psTema(m).p} · nivel ${l} · ${TPMES[+m.slice(5)-1]} ${m.slice(0,4)}`}return ''}
+function psTxt(key){for(const m in PSETS){const S=PSETS[m];if(S.av&&S.av.id&&key==='av:'+S.av.id)return `🎟️ ${psTema(m).p} · nivel ${S.av.l} · ${TPMES[+m.slice(5)-1]} ${m.slice(0,4)}`;for(const l in S)if(S[l]===key)return `🎟️ ${psTema(m).p} · nivel ${l} · ${TPMES[+m.slice(5)-1]} ${m.slice(0,4)}`}return ''}
 /* las piezas de un pase que todavía se puede jugar (este mes o uno que viene): en el vestidor salen con candado */
 function psLive(x){if(!x||!x.pm)return false;let d;try{d=typeof evToday==='function'?evToday():new Date()}catch(e){d=new Date()}return x.pm>=shopDay(d).slice(0,7)}
 /* estampas (plan grande, dic 2026): las piezas de las colecciones ya no se venden, caen (diario.js) */
