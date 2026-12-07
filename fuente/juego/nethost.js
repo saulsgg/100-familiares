@@ -51,6 +51,7 @@ function nhMsg(topic,m){const uid=String(m.u||'').slice(0,40);if(!uid)return;
   if(m.t==='bye'){nhDrop(pl);NH.P.delete(uid);NH.on.players();nhState();return}
   if(m.t==='rtc-offer'){nhRTC(pl,m);return}
   /* v91: el celular no logró la conexión directa: queda en el registro de red qué caminos encontró cada lado */
+  if(m.t==='vlog'){if(NH.net){const k=String(m.k||'');NH.net.note(`${pl.name}: ${k==='pad'?'su botón se quedó esperando y se acomodó solo':'el juego en vivo de su celular se recargó solo'+(k==='frozen'?' (se había congelado)':k==='err'?' (falló: '+String(m.m||'').slice(0,80)+')':k==='noload'?' (no cargaba)':'')}`)}return}
   if(m.t==='rtc-fail'){if(NH.net)NH.net.note(`${pl.name}: sin conexión directa, va por servidor (celular: ${String(m.c||'?').slice(0,40)}; esta pantalla: ${String(pl.pc&&pl.pc.localDescription?rtcTypes(pl.pc.localDescription.sdp):'?')}${m.s?'; '+String(m.s).slice(0,12):''})`);return}
   if(m.t==='typing'||m.t==='answer'){NH.on.msg(pl,m);return}
   if(m.t==='wthrow'){NH.on.wthrow(pl,m);return}

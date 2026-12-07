@@ -70,47 +70,53 @@ function ckSync(c,stopX){if(!c)return;
   else if(!c.run&&CK.run){if(c.left<=0)ckTimeout();else ckStop(stopX?'x':'ok')}
   else if(c.run&&CK.run&&Math.abs(CK.left-c.left)>1){CK.left=c.left;hand(CK.tot-CK.left,true);ckDraw('run')}
   else if(!c.run&&!CK.run&&c.left===c.tot&&(CK.done||CK.left!==CK.tot)&&!CK.big)ckReset()}
-/* cada mensaje de la pantalla del juego */
+/* cada mensaje de la pantalla del juego.
+   v94: cada parte va por separado (VS): si una truena, las demás se siguen actualizando (antes, un error a la mitad dejaba
+   el juego en vivo congelado en una imagen). Al terminar le avisa al celular (ver-ok) y, si algo tronó, ver-err: el celular
+   recarga esta vista si se queda sin contestar o si truena seguido. */
+let VERRN=0,VERRT=0,VAPN=0;
+function verErr(e){VERRN++;const now=performance.now();if(now-VERRT<1500)return;VERRT=now;try{parent.postMessage({t:'ver-err',m:String(e&&e.message||e).slice(0,140)},'*')}catch(x){}}
+const VS=f=>{try{f()}catch(e){verErr(e)}};
 function apply(v){const first=!V;
   /* hora de la pantalla grande → hora de este celular, y cuánto tardó en llegar este mensaje */
-  VD=isFinite(v._d)?v._d-performance.timeOrigin:null;VLAG=VD!=null&&isFinite(v.hts)?Math.max(0,Math.min(700,performance.now()-(v.hts+VD))):0;
-  if(Array.isArray(v.names))v.names.forEach((n,t)=>{if(n&&NAMES[t]!==n){NAMES[t]=n;$$('.l2-tn')[t].textContent=n}});
-  if(Array.isArray(v.av)&&(first||v.av.join()!==AV.join())){AV=v.av.slice();[0,1].forEach(t=>$('#av'+t).innerHTML=avSVG(AV[t]))}
-  $('#rn').textContent=v.sd?'Desempate':(v.rn||1)+(v.rr?' de '+v.rr:'');
+  VS(()=>{VD=isFinite(v._d)?v._d-performance.timeOrigin:null;VLAG=VD!=null&&isFinite(v.hts)?Math.max(0,Math.min(700,performance.now()-(v.hts+VD))):0});
+  VS(()=>{if(Array.isArray(v.names))v.names.forEach((n,t)=>{if(n&&NAMES[t]!==n){NAMES[t]=n;const e=$$('.l2-tn')[t];if(e)e.textContent=n}})});
+  VS(()=>{if(Array.isArray(v.av)&&(first||v.av.join()!==AV.join())){AV=v.av.slice();[0,1].forEach(t=>$('#av'+t).innerHTML=avSVG(AV[t]))}});
+  VS(()=>{$('#rn').textContent=v.sd?'Desempate':(v.rn||1)+(v.rr?' de '+v.rr:'')});
   /* nueva ronda o nueva pregunta */
   const q=v.q||'';
-  if(q!==VQ){F.tok++;VREV=new Set();VHINT=new Set();VXS=v.xs||0;VSAY=null;hideSay();drawX(v.x||0);
+  if(q!==VQ){VQ=q;VS(()=>{F.tok++;VREV=new Set();VHINT=new Set();VXS=v.xs||0;VSAY=null;hideSay();drawX(v.x||0);
     if(!q){qIdle();drawBoard(v.n||6);if(!CK.run)ckReset()}
-    else{drawBoard(v.n||6);if(!first&&v.ph==='q'){scrollTo({top:0,behavior:'smooth'});qReveal(q)}else qShowNow(q)}
-    VQ=q}
-  const mu=$('#mult');if(v.m&&v.ph&&v.ph!=='wheel'){mu.hidden=false;$('#multv').textContent='×'+v.m;mu.classList.toggle('x4',v.m===4)}else mu.hidden=true;
+    else{drawBoard(v.n||6);if(!first&&v.ph==='q'){scrollTo({top:0,behavior:'smooth'});qReveal(q)}else qShowNow(q)}})}
+  VS(()=>{const mu=$('#mult');if(v.m&&v.ph&&v.ph!=='wheel'){mu.hidden=false;$('#multv').textContent='×'+v.m;mu.classList.toggle('x4',v.m===4)}else mu.hidden=true});
   /* fichas destapadas */
-  (v.rev||[]).forEach(([i,text,pts])=>{if(VREV.has(i))return;VREV.add(i);revealT(i,text,pts,first?'now':(v.ph==='done'&&VPH==='done')?'quiet':'anim')});
+  (v.rev||[]).forEach(([i,text,pts])=>{if(VREV.has(i))return;VREV.add(i);VS(()=>revealT(i,text,pts,first?'now':(v.ph==='done'&&VPH==='done')?'quiet':'anim'))});
   /* errores */
-  const xs=v.xs||0;if(xs>VXS&&!first)strikeFx();VXS=xs;drawX(v.x||0);
+  const xs=v.xs||0;VS(()=>{if(xs>VXS&&!first)strikeFx()});VXS=xs;VS(()=>drawX(v.x||0));
   /* turno, robo y final */
-  if(v.ph==='steal'){setTurn(1-v.ctl,true);if(VPH!=='steal'&&!first){document.body.classList.add('steal');cinta('¡ROBO!',`${losN(1-v.ctl,1)} tienen una sola oportunidad`,'c-pink')}else document.body.classList.add('steal')}
-  else{document.body.classList.remove('steal');setTurn(v.ph==='play'?v.ctl:-1,false)}
-  bankTo(v.bank||0,v.m||1);
-  /* puntos para un equipo: vuelan del banco al marcador */
-  if(v.aw&&v.aw.id!==VAW){VAW=v.aw.id;if(!first)awardFx(v.aw)}
-  if(Array.isArray(v.sc)&&!FLY)[0,1].forEach(t=>{if(SC[t]!==v.sc[t]){SC[t]=v.sc[t];scoreTo(t,v.sc[t],!first)}});
-  if(v.ph==='end'&&VPH!=='end'&&!first){const[a,b]=v.sc,w=a===b?-1:a>b?0:1;cinta(w<0?'¡EMPATE!':`¡GANARON ${losN(w).toUpperCase()}!`,`${NAMES[0]} ${a} · ${NAMES[1]} ${b}`,w<0?'c-pink':w?'c-gold':'c-teal');
-    later(300,()=>{sfr('top1',.9);confetti()});later(1400,()=>sfr('pts',.8));if(w>=0){bump($('#tm'+w),1.12);stage('team',{el:$('#tm'+w),c:TCOL[w]});later(2500,stIdle)}}
+  VS(()=>{if(v.ph==='steal'){setTurn(1-v.ctl,true);if(VPH!=='steal'&&!first){document.body.classList.add('steal');cinta('¡ROBO!',`${losN(1-v.ctl,1)} tienen una sola oportunidad`,'c-pink')}else document.body.classList.add('steal')}
+    else{document.body.classList.remove('steal');setTurn(v.ph==='play'?v.ctl:-1,false)}});
+  VS(()=>bankTo(v.bank||0,v.m||1));
+  /* puntos para un equipo: vuelan del banco al marcador (si la animación no regresó en 4 s, el marcador se pone al día igual) */
+  if(v.aw&&v.aw.id!==VAW){VAW=v.aw.id;if(!first)VS(()=>awardFx(v.aw))}
+  if(FLY&&performance.now()-FLY>4000)FLY=0;
+  VS(()=>{if(Array.isArray(v.sc)&&!FLY)[0,1].forEach(t=>{if(SC[t]!==v.sc[t]){SC[t]=v.sc[t];scoreTo(t,v.sc[t],!first)}})});
+  VS(()=>{if(v.ph==='end'&&VPH!=='end'&&!first){const[a,b]=v.sc,w=a===b?-1:a>b?0:1;cinta(w<0?'¡EMPATE!':`¡GANARON ${losN(w).toUpperCase()}!`,`${NAMES[0]} ${a} · ${NAMES[1]} ${b}`,w<0?'c-pink':w?'c-gold':'c-teal');
+    later(300,()=>{sfr('top1',.9);confetti()});later(1400,()=>sfr('pts',.8));if(w>=0){bump($('#tm'+w),1.12);stage('team',{el:$('#tm'+w),c:TCOL[w]});later(2500,stIdle)}}});
   /* dos errores: se preparan para robar */
-  const wn=v.warn==null?-1:v.warn;$$('.l2-team').forEach((e,k)=>{e.classList.toggle('ready',k===wn);if(k===wn)$('.l2-turn',e).textContent=v.hud?'🕵️ Platicando':'¡Prepárense!'});const s3=$$('#xslots .xslot')[2];if(s3)s3.classList.toggle('next',wn>=0);
-  if(wn>=0&&(!V||V.warn!==wn)&&!first){cinta(`¡PREPÁRENSE, ${NAMES[wn].toUpperCase()}!`,'Una ✕ más y pueden robar los puntos',wn?'c-gold':'c-teal');sfr('grow',.5);bump($('#tm'+wn),1.12)}
+  VS(()=>{const wn=v.warn==null?-1:v.warn;$$('.l2-team').forEach((e,k)=>{e.classList.toggle('ready',k===wn);if(k===wn)$('.l2-turn',e).textContent=v.hud?'🕵️ Platicando':'¡Prepárense!'});const s3=$$('#xslots .xslot')[2];if(s3)s3.classList.toggle('next',wn>=0);
+    if(wn>=0&&(!V||V.warn!==wn)&&!first){cinta(`¡PREPÁRENSE, ${NAMES[wn].toUpperCase()}!`,'Una ✕ más y pueden robar los puntos',wn?'c-gold':'c-teal');sfr('grow',.5);bump($('#tm'+wn),1.12)}});
   /* comodines: tarjetas, pistas, avisos y junta */
-  if(v.cmd){const k=JSON.stringify(v.cmd);if(k!==VCMD){const old=VCMD?JSON.parse(VCMD):null;VCMD=k;drawCmdsV(v.cmd,old)}}
-  (v.hints||[]).forEach(([i,L])=>{if(VHINT.has(i))return;VHINT.add(i);hintOnV(i,L,!first)});
-  if(v.cev&&v.cev.id!==VCEV){const was=VCEV;VCEV=v.cev.id;if(!first&&was!==undefined)cevFx(v.cev)}
-  chatV(v.chat);hudPanel(v.hud||null);flDraw(v.fl||null);
+  if(v.cmd){const k=JSON.stringify(v.cmd);if(k!==VCMD){const old=VCMD?JSON.parse(VCMD):null;VCMD=k;VS(()=>drawCmdsV(v.cmd,old))}}
+  (v.hints||[]).forEach(([i,L])=>{if(VHINT.has(i))return;VHINT.add(i);VS(()=>hintOnV(i,L,!first))});
+  if(v.cev&&v.cev.id!==VCEV){const was=VCEV;VCEV=v.cev.id;if(!first&&was!==undefined)VS(()=>cevFx(v.cev))}
+  VS(()=>chatV(v.chat));VS(()=>hudPanel(v.hud||null));VS(()=>flDraw(v.fl||null));
   /* premio y ceremonia del final */
-  const pz=v.pz||'';$('#pzchip').hidden=!pz;$('#pzt').textContent=pz;
-  if(v.fin&&!VFIN){VFIN=1;const f=v.fin;if(first)finShow(f);else later(2700,()=>{if(V&&V.fin)finShow(f)})}else if(!v.fin&&VFIN){VFIN=0;finHide()}
-  saySync(v.say||null,v);
-  ckSync(v.ck,xs>(V?V.xs||0:0)||(v.say&&(v.say.cls==='miss'||v.say.cls==='time')));
-  VPH=v.ph||'';V=v}
+  VS(()=>{const pz=v.pz||'';$('#pzchip').hidden=!pz;$('#pzt').textContent=pz});
+  if(v.fin&&!VFIN){VFIN=1;const f=v.fin;if(first)VS(()=>finShow(f));else later(2700,()=>{if(V&&V.fin)VS(()=>finShow(f))})}else if(!v.fin&&VFIN){VFIN=0;VS(finHide)}
+  VS(()=>saySync(v.say||null,v));
+  VS(()=>ckSync(v.ck,xs>(V?V.xs||0:0)||(v.say&&(v.say.cls==='miss'||v.say.cls==='time'))));
+  VPH=v.ph||'';V=v;VAPN++;try{parent.postMessage({t:'ver-ok',n:VAPN},'*')}catch(e){}}
 addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data;if(d&&d.t==='view'&&d.v)apply(d.v)});
 new ResizeObserver(()=>marquee($('#marq'))).observe($('#marq'));
 ckBuild();ckReset();qIdle();drawBoard(6);[0,1].forEach(t=>$('#av'+t).innerHTML=avSVG(AV[t]));stInit();
@@ -129,7 +135,7 @@ function cevFx(e){sfr('cmd',.9);const big=e.k==='p'?'💡 ¡PISTA!':e.k==='s'?'�
 function chatV(c){const p=$('#jchat');if(!p)return;if(!c){p.hidden=true;return}p.hidden=false;p.style.setProperty('--tc',TCOL[c.t]);$('#jchn').textContent=`💬 Junta de ${losN(c.t)}`;ringSet($('#jchr'),c.left,30);talkAvs($('#jchav'),c.ps||[],c.ty,null)}
 
 function awardFx(aw){const{t,pts,why}=aw;
-  if(pts>0){FLY=1;flyChip($('#bv'),$('#ts'+t),'+'+pts,t?'gold':'teal',800,()=>{FLY=0;SC[t]+=pts;scoreTo(t,SC[t],true);bump($('#tm'+t),1.08);sfr('pts',.85);stage('team',{el:$('#tm'+t),c:TCOL[t]});later(1800,stIdle)})}
+  if(pts>0){FLY=performance.now()||1;flyChip($('#bv'),$('#ts'+t),'+'+pts,t?'gold':'teal',800,()=>{FLY=0;SC[t]=V&&Array.isArray(V.sc)?V.sc[t]:SC[t]+pts;scoreTo(t,SC[t],true);bump($('#tm'+t),1.08);sfr('pts',.85);stage('team',{el:$('#tm'+t),c:TCOL[t]});later(1800,stIdle)})}
   cinta(pts>0?`¡+${pts} para ${NAMES[t]}!`:why,pts>0?why:'',t?'c-gold':'c-teal')}
 /* avisos por adelantado de la pantalla grande: se muestran a la misma hora que allá */
 function evRun(e,late){if(!V)return;VLAG=Math.max(0,Math.min(700,late||0));

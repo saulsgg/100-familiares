@@ -2,6 +2,10 @@ name = "cien-familiares"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
 
+# IA de Cloudflare (Workers AI, lo gratis del día) para revisar respuestas parecidas (/ia/juzgar, v94)
+[ai]
+binding = "AI"
+
 [[durable_objects.bindings]]
 name = "RELEVO"
 class_name = "Relevo"

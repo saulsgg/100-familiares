@@ -1,0 +1,17 @@
+# Igual que wrangler.toml pero SIN la IA (la IA de Cloudflare no corre en local sin la llave de la cuenta):
+# para las pruebas, `npx wrangler dev -c wrangler.local.toml`. Ahí /ia/juzgar contesta {e:"sin-ia"} y la tele sigue como siempre.
+name = "cien-familiares"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[[durable_objects.bindings]]
+name = "RELEVO"
+class_name = "Relevo"
+
+[[durable_objects.bindings]]
+name = "CUENTAS"
+class_name = "Cuentas"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Relevo", "Cuentas"]

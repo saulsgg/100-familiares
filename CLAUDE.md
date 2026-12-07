@@ -194,7 +194,8 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
      Falla si imprime `NO PASÓ`, `MAL`, `Traceback` o `errores [...]` con algo dentro.
    - Todas (~60 min): `fuente/pruebas/correr_todas.sh` (desde dic 2026 también cuenta como falla una línea que empieza con `MAL `).
    - Las de servidor propio (`tacc`, `tcf`, `tcf2`, `trar`, `tgrp`, `tresc`, `tpin`), con datos limpios:
-     `cd servidor && rm -rf .wrangler/state && npx wrangler dev --port 8787 --var ARRANQUE_KH:<la huella que imprime tpin>`;
+     `cd servidor && rm -rf .wrangler/state && npx wrangler dev -c wrangler.local.toml --port 8787 --var ARRANQUE_KH:<la huella que imprime tpin>`
+     (desde la v94 con `-c wrangler.local.toml`: el `wrangler.toml` trae la IA de Cloudflare, que en local no arranca sin la llave);
      las pruebas ponen `localStorage cf-local=1`. Sin `cf-local` las pruebas no mandan el conteo de logros al servidor de verdad.
 4. Publica: sube la versión en `sw.js` (`const V='botones-vNN'`), en `version.js` y en `version.txt` (sin salto de línea), y
    agrega la novedad arriba en `news.js` (`NEWS[0].v` debe ser igual a esa versión). **Después de subir la versión vuelve
@@ -738,6 +739,31 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   piezas, y trae «🎬 Ver el set» (vitrina), «✨ Ponérmelo todo» (`gbWear`: cada pieza en su casilla, los poderes y el animalito) y
   «Cerrar». En el vestidor, «Mis sets» (`#vtools`, `vest2.js`) tiene el botón de la vitrina de cada set completo que tienes. Dibujo
   de la caja: provisional (CSS, `.gbox`/`.gb-*` al final de `app.css`). Prueba: `tregalo`.
+🧩 **v94 (dic 2026, rama `v94`; lo pidió el dueño)**: 3 arreglos del celular y la IA para respuestas parecidas.
+- **Junta para robar con lo que contesta el otro equipo**: antes la hoja de la junta tapaba el juego y no se veía qué decía el otro
+  equipo. Ahora trae una franja en vivo (`#chatlive`, `chatLive()` en `app.js`, estilos `.chat-live`/`.cl-…` al final de `app.css`):
+  sus ✕, quién contesta, los cuadritos mientras escribe (sin las letras, como en la tele), qué dijo y si estaba; vibra y brinca al
+  destapar o tachar. Sale aunque la junta esté chiquita, y la hoja de robo es más bajita (62 % del alto) para ver el juego arriba.
+  Usa `GV.say` (lo de `sayV()` de la tele). Prueba: `tjlive`.
+- **Vigilante del juego en vivo** (el dueño: «a veces se traba en una imagen»): (1) `ver.html` arma cada parte de la vista por
+  separado (`VS` en `j_ver.js`): si una truena, las demás se siguen actualizando (antes un error a la mitad congelaba todo); el
+  marcador ya no se queda esperando una animación que no regresó (`FLY` con hora, 4 s). (2) `ver.html` contesta `ver-ok` a cada
+  vista y `ver-err` si algo truena; el celular (`VW`/`verReload` en `app.js`) la recarga sola sin salir de la sala si en 6 s no
+  contestó (congelada) o si no cargó en 15 s (máx. una vez cada 20 s), o si truena 3 veces en 15 s (máx. una vez cada 2 min).
+  (3) Si el botón del celular se quedó esperando mientras la tele ya está en otra cosa (se perdió el aviso), se acomoda solo a
+  los 6 s. (4) La tele repite la vista cada 3 s aunque no cambie (`LASTVT` en `j_cel.js`), así un aviso perdido se arregla solo.
+  Todo se anota en el registro de red de la sala (`vlog` → `NH.net.note` en `nethost.js`): así, si vuelve a pasar, se ve cuándo
+  y por qué. Prueba: `tvigil`.
+- **IA para respuestas parecidas** (`fuente/juego/j_ia.js`, envuelve `judge`; servidor `/ia/juzgar` en `servidor/src/index.js`
+  con Workers AI `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, binding `AI` en `wrangler.toml`): cuando lo que escribieron no sale
+  igual en el tablero, la tele pregunta (4 s máx.). «alto» = cuenta sola (o «ya salió» si esa ya estaba) y la tele avisa «🤖 …»;
+  «medio» = decide el admin («¿Cuenta?» con el texto de la IA); «bajo», sin internet, sin IA o tarda = como siempre. Solo se manda
+  la pregunta, lo que escribieron y las respuestas (con 2 formas de cada una), nunca nombres. El servidor limita a 40 por minuto
+  por lugar y recuerda lo ya preguntado. No aplica en el Cara a cara ni en la Ronda Relámpago. Opción en Ajustes «🤖 La IA revisa
+  las respuestas parecidas» (`CFG.ia`, prendida de entrada). Gratis con lo del día de Workers AI (10 000 «neuronas» al día, unas
+  mil preguntas; en el plan gratis, si se acaba, solo deja de contestar). **Ojo**: la IA no corre en `wrangler dev` sin la llave
+  de la cuenta; para las pruebas del servidor usar `npx wrangler dev -c wrangler.local.toml` (igual, sin la IA). Prueba: `tia`
+  (imita al servidor).
 🧩 **v92 (dic 2026, en la rama de trabajo `v92`; sin subir la versión)**: 4 arreglos que pidió el dueño.
 - **Volumen por aparato** (Música y Efectos, de 0 a 100, de entrada 70; la barra va al cuadrado). Tele: `volGet/volSet/volG` en
   `fuente/game/src/new.js` (llaves `j-vmus`/`j-vfx`; en la vitrina dentro del celular, `?vitsolo=1`, las del celular `bt-…`). Las
