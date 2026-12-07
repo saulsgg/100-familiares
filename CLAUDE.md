@@ -504,6 +504,17 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     y raya— ya está el resultado). Todo corto: letras ~1 s, entrada ~1.1-1.4 s, robo ~1.5 s, MVP ~1.5-1.8 s. Sin frases, nombres ni
     personajes de la serie, sin relojes. Piezas: aura, letras, título, burbuja, fondo, entrada, robo grande y MVP; el caballo
     «Galope congelado» se queda.
+  - 📨 **Atemporal, 4.ª ronda** (dic 2026; de la 3.ª dijo: en A nada debe verse mientras el tiempo está detenido —al regresar, el
+    gris se contrae y lo nuevo YA está—, el robo debe tener más sentido, sin MVP sino otros poderes, el caballo tenía fallas, el aura
+    sin rombos ni luces, el título bien, la burbuja con la esfera adentro del globo y el fondo sin rombos; B rehecho por completo,
+    más vistoso, que de verdad borre el tiempo): `prop_atm4.js` (set `atm4`) → `atm4.mp4`. A «Mundo detenido» (`stopWorld(F,x,y,o)`
+    con `box`/`rad`/`thin`; `popA` = aparece con destello dorado al regresar el tiempo) / B «Tiempo borrado» (`voidOn`: una grieta
+    se abre en un vacío carmesí con nebulosa y estrellas que se alejan; lo que pasa son fotogramas sueltos que brincan (`frames`,
+    `ghost`), a veces una «visión del futuro» (`vision`) y al final el vacío se rompe en pedazos con un corte blanco). Piezas: aura,
+    letras, título, burbuja, fondo, caballo (★ arreglado: carrera a 0.42, burbuja de tiempo detenido solo en su carril y brinco al
+    regresar), entrada, robo grande y poderes nuevos en vez del MVP: Remontada, Tablero perfecto y Rompe ruletas (solo A). Ojo
+    técnico: `backdrop-filter` no respeta el `clip-path` del mismo elemento (se abre con `scaleY`) y se rompe si un padre lleva
+    máscara, filtro, opacidad o `clip-path`; para teñir de rojo algo claro, primero oscurecer (`brightness`) y luego `sepia`.
   - 📨 **Kaiju volcán (Lava), 2.ª ronda** (dic 2026; el dueño pidió rehacerlo todo con el nivel de Papupistan/Caprini, menos el robo
     que derrite, y que las letras salgan de un «rayo atómico de lava»): `prop_lava2.js` → `lava2.mp4`. A «Aliento atómico» (cristales de
     ámbar que se encienden uno por uno y el rayo de lava) / B «Corazón del volcán» (costra que se rompe, pisadas que agrietan, erupción,
