@@ -35,12 +35,12 @@ const VIT=(()=>{
     lava:{n:'Kaiju volcán',e:'🌋',c:'#ff6b1a',c2:'#ffd23f',bg:'#120605',bg2:'#3a120a',
       steps:[
         {k:'av',id:'lava',n:'Kaiju «Lava»',d:'El kaiju como tu animalito: respira, le laten los ojos, echa vapor y ruge'},
-        {k:'ce',id:'ce_kaiju',d:'El borde de tu fila se calienta, da un destello y se vuelve lava que corre',slow:.5},
-        {k:'au',id:'au_kaiju',n:'Anillo de magma',d:'Un anillo de magma con rayos morados y cristales de ámbar'},
-        {k:'wr',id:'kaiju',n:'Lava viva',d:'Tus respuestas brotan al rojo blanco, rebotan y se enfrían como lava',words:['Tortuga','Mi abuelita']},
-        {k:'bu',id:'bu_kaiju',d:'Tus mensajes con la cabeza del kaiju y vetas de lava',msg:['¡Ese robo quemó!','Agárrense que viene la lava']},
-        {k:'pw',id:'lava_st',d:'Robo grande: las fichas robadas se derriten en un charco de lava, se enfrían como costra y se rompen; los puntos vuelan con fuego a tu marcador',slow:.45},
-        {k:'pw',id:'lava_mv',d:'MVP: un aliento de lava sale de tu tarjeta hacia el cielo',slow:.5},
+        {k:'ce',id:'ce_kaiju',hide:1,d:'La sala se oscurece, el rayo de lava cruza a la altura de tu fila y, al recogerse, va forjando el borde de tu tarjeta al rojo vivo; tu tarjeta sale detrás y se enfría',slow:.4},
+        {k:'au',id:'au_kaiju',d:'Un anillo de lava viva que corre, con un destello que lo recorre y brasas que suben'},
+        {k:'wr',id:'kaiju',d:'El rayo de lava barre tu respuesta y cada letra sale justo por donde pasa, al rojo blanco, y se enfría escurriendo',words:['Tortuga','Mi abuelita'],slow:.45},
+        {k:'bu',id:'bu_kaiju',d:'El borde de tus mensajes es lava que corre; al mandar, el globo se pone al rojo blanco y escurre gotitas',msg:['¡Ese robo quemó!','Agárrense que viene la lava']},
+        {k:'pw',id:'lava_st',d:'Robo grande: el rayo sale de tu logo y barre las fichas robadas; se vuelven lava, gotean a un charco y tu marcador se forja con el total nuevo',slow:.45,lift:50},
+        {k:'pw',id:'lava_mv',d:'MVP: tres anillos de lava suben y giran alrededor de tu tarjeta, se cierran sobre ella y estalla; te queda una corona de flamitas'},
         {k:'pw',id:'lava_cl',d:'Ganar sin que les roben: destello, temblor y lluvia de brasas'}]}
   };
   const $v=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -130,7 +130,9 @@ const VIT=(()=>{
     async bu(st){const sc=await scene(`<div class="vt-chat"></div>`,'vs-bu'),ch=sc.querySelector('.vt-chat');await wait(400);
       const msgs=[[PALS[0],'¿Quién se los robó?',0]].concat((st.msg||['¡Hola!']).map(m=>[PL,m,1]));
       for(const [p,m,me] of msgs){const d=document.createElement('div');d.className='vt-msg'+(me?' me':'');d.innerHTML=`<span class="j-pav${me?auraCls(eq().a):''}">${avSVG(p.av)}</span><span class="${me?'shop-bu '+E(st.id.replace(/^bu_/,'bu-')):'vt-pb'}"><p><b>${E(p.n)}</b>${E(m)}</p></span>`;ch.appendChild(d);
-        d.animate([{opacity:0,transform:'translateY(24px) scale(.9)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.9,.3,1.3)',fill:'both'});const p2=d.querySelector('.shop-bu p');if(p2){p2.classList.remove('tic');void p2.offsetWidth;p2.classList.add('tic')}await wait(1100)}
+        d.animate([{opacity:0,transform:'translateY(24px) scale(.9)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.9,.3,1.3)',fill:'both'});const p2=d.querySelector('.shop-bu p');if(p2){p2.classList.remove('tic');void p2.offsetWidth;p2.classList.add('tic');
+          /* las burbujas con algo más al mandar (p. ej. «Borde de lava»: gotitas de verdad y vapor) */
+          if(!LITE())for(const k in FXP){const P=FXP[k];if(P&&P.buId===st.id&&P.bu)try{P.bu(p2)}catch(e){}}}await wait(1100)}
       await wait(1300)},
     async fo(st){await scene(`<div class="vt-fo"><span class="j-pav vt-big">${avOf(st.id)}</span></div>`,'vs-fo');await wait(3200)},
     async hz(st){const q=eq(),L=[{uid:'vt-me',name:PL.n,av:PL.av,team:0,au:q.a,hz:st.id,rt:2000},{uid:'vt-o',name:PALS[0].n,av:PALS[0].av,team:1,au:-1,hz:'',rt:2240}];
@@ -138,12 +140,13 @@ const VIT=(()=>{
       box.innerHTML=raceHTML(L,[PL.av,PALS[0].av],['#ff2d8a','#1fd1c1']);await wait(500);try{raceRun(box,L,!LITE())}catch(e){}await wait(3600)},
     async pw(st){const pw=typeof PWRM!=='undefined'&&PWRM[st.id];if(!pw||!FXP[pw.fx]||!FXP[pw.fx][pw.m])return wait(400);
       if(pw.m==='mv')return SC.mv(st,FXP[pw.fx].mv);
-      const A=BA,brd=boardHTML;
+      /* st.lift: sube el tablerito (px) para que lo que gotea abajo (el charco de Lava) no tape el letrero */
+      const A=BA,brd=()=>st.lift?boardHTML().replace('<div class="vt-gm">',`<div class="vt-gm" style="position:relative;top:${-st.lift}px">`):boardHTML();
       const run=async()=>{const sc=V.sc,bd=sc.querySelector('.vt-bd'),tm=sc.querySelector('.vt-tm.t1'),pt=tm.querySelector('.vt-pt'),tiles=[...sc.querySelectorAll('.vt-tile.on')],tot=A.reduce((s,a)=>s+a[1],0);
         pt.textContent='40';const back=()=>roll(pt,40,40+tot,tm);
         await FXP[pw.fx][pw.m]({t:1,pts:tot,bd,sc:pt,tiles,gm:[sc.querySelector('.vt-gm')],vit:1,lite:LITE(),onBack:back,el:sc.querySelector('.vt-tm.t1 .tav')})};
       await scene(brd(),'vs-pw');await wait(900);await run();await wait(700);
-      if(st.slow&&!LITE()){await scene(brd(),'vs-pw');await wait(500);await zoom(V.sc.querySelector('.vt-gm'),1.12);await slowOn(st.slow);await run();slowOff();await wait(300);await unzoom()}},
+      if(st.slow&&!LITE()){await scene(brd(),'vs-pw');await wait(500);await zoom(V.sc.querySelector('.vt-gm'),1.12,0,270-(st.lift||0));await slowOn(st.slow);await run();slowOff();await wait(300);await unzoom()}},
     /* MVP: su tarjeta del final, en grande */
     async mv(st,f){await scene(mvpHTML(),'vs-mv');await wait(700);const el=V.sc.querySelector('.vt-mvp');try{await f({el,lite:LITE(),vit:1})}catch(e){}await wait(600);
       if(st.slow&&!LITE()){await scene(mvpHTML(),'vs-mv');await wait(400);await zoom(V.sc.querySelector('.vt-mvp'),1.15);await slowOn(st.slow);try{await f({el:V.sc.querySelector('.vt-mvp'),lite:false,vit:1})}catch(e){}slowOff();await wait(300);await unzoom()}},

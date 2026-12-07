@@ -467,7 +467,7 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   Nombre» y qué hace: entrada en una mini sala, aura en grande (y en chiquito), letras en grande, título, burbuja en un chat,
   fondo, caballo en carrera y el poder en un tablerito propio (`FXP.<set>.st` acepta `o.bd/o.sc/o.tiles/o.gm`, `o.vit` y
   `o.onBack`). Lo mejor se repite en **cámara lenta con zoom**: `TS` frena de verdad toda la página (performance.now, esperas,
-  cuadros y animaciones) mientras la vitrina está abierta. Sets en `VIT.SETS` (`{n,e,c,c2,bg,bg2,steps:[{k,id,d,slow}]}`).
+  cuadros y animaciones) mientras la vitrina está abierta. Sets en `VIT.SETS` (`{n,e,c,c2,bg,bg2,steps:[{k,id,d,slow}]}`; en un poder, `lift` sube el tablerito esos px para que lo que gotea no tape el letrero).
   Se abre con `VIT.play('papu')` o `juego.html?vit=papu`; el video: `python3 fuente/rediseno/vitrina/grabar.py papu` →
   `fuente/rediseno/vitrina/papu.mp4`. Sets con vitrina: `papu`, `capri` y `lava` (el set del 1.er lugar de noviembre, con su
   animalito: paso `av`). **En el celular** (`vitOpen(id)` en `app.js`): `juego.html?vit=<id>&vitsolo=1` en un `iframe` (`#gvit`,
@@ -651,6 +651,28 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     ficha y sale una raya brillante). Video: `fuente/rediseno/vitrina/lava5_robo.mp4`.
     ✅ **Lava quedó APROBADO completo** (dic 2026: «excelente, ya quedó el kaiju»). Falta pasarlo al juego con los ids de siempre
     (`WRIN.kaiju`, `ENT.X.kaiju`/`FXP.lava.ent`, `AU.kaiju`, `bu_kaiju`, `FXP.lava.mv`, `FXP.lava.st`) y rehacer la vitrina `lava`.
+    🧩 **YA EN EL JUEGO (dic 2026, rama `lava-juego`, sin publicar)**, con los ids de siempre (nadie pierde nada). Todo en `FXP.lava`
+    (`j_fxp.js`): `beam()` = el rayo de la 4.ª/5.ª ronda (rebanadas, punta con bola de luz, orillas que ondulan, cola en punta y apagado
+    que se deshace) con **gotitas de caricatura** (`blob`, lista propia que se dibuja con `E.d`; `ED` las registra fuera del cuadro),
+    `charge` (anillos de la carga), `boom` (estallido con `lava:explosion`), `drip`/`steam`. Piezas: **letras** «Salen del rayo»
+    (`wr`; `WRIN.kaiju` → `wrLavaIn` en `logros.js`: cada letra se destapa con `clip-path` hasta donde va la punta; `box.__lvw` cancela
+    lo de antes) · **entrada** «Nace del rayo» (`ent`, `entMs` 4900; el primer hijo de la capa es el reloj, así «Atemporal» la congela;
+    la cola del rayo se recoge sobre la fila y detrás se forja el borde al rojo que se enfría; la fila sale detrás del rastro con
+    animaciones WAAPI registradas con `ENT.reg`, porque `domMorph` borra los estilos del `li`; versión chica `CARD.kaiju` en
+    `tienda.js`) · **robo grande** «Fundición» (`st`, ~8 a 10 s con 4 fichas: carga en el logo, UN barrido de la punta por la orilla de las
+    fichas más lejanas al logo, cada ficha que cruza el cuerpo del rayo se vuelve lava que corre —capa `div.fx-lmo` dentro de `.face.back`
+    (un `div`: un `<i>` lo agarra `.vit .vt-tile i`), clase `fx-lft` en la ficha— y se escurre con `melter` a un charco por columna; las letras quedan de lava `.fx-llv` y todo se enfría
+    al rosa; el marcador se forja con el total nuevo (`forge`). En la tele el logo va arriba de la pregunta: si el barrido de arriba
+    abajo no cruza todas las fichas, la punta sigue por abajo hacia el lado del logo (camino en L, `PT`/`tipAt`) y el barrido dura más
+    (hasta 3.4 s); así cada robada se derrite. En el juego la ficha de los puntos vuela **escondida** (`fxHoldFly`) y
+    llega cuando el número se forja, y el letrero espera hasta entonces (`fxHoldCinta(FO+800)`). Acepta `o.t/bd/sc/tiles/vit/onBack`
+    para la vitrina; las clases se ponen solas con `lcss()`) · **MVP** «Corona de magma» (`mv`, 5 s, sin rayo) · **aura** «Magma vivo»
+    (`AU.kaiju` en `auras.js`, sin anillos; `LVT` ya no se usa) · **burbuja** «Borde de lava» (`.bu-kaiju` en `cmd.css`; al mandar
+    hace `tic` como la del creador; en la vitrina además gotea y echa vapor con `FXP.lava.bu`). `cl` (ganar sin robos) se quedó igual. Mini demos
+    del vestidor (`pdPlay` en `vest2.js`) y vitrina `VIT.SETS.lava` (`?vit=lava`) con lo nuevo → `fuente/rediseno/vitrina/lava.mp4`.
+    Sonidos: solo los `FXSND['lava:…']` de siempre (el MVP ya no usa `lava:aliento`). Ligero/tele vieja: las versiones simples de antes.
+    Pruebas: `tpow` (sonidos del MVP), `tregalo` (nombre del MVP), más las de siempre.
+    (Lo de abajo es el robo de antes, ya reemplazado por «Fundición».)
     ✅ **Robo grande mejorado, ya en el juego** (`FXP.lava.st`, dic 2026): primero se calientan las orillas de la ficha (sombra de adentro)
     y salen sus grietas; luego toda al rojo y se escurre; sus gotas caen pesadas a **un charco de lava por columna** (debajo de la ficha de
     más abajo, porque las fichas van pegadas) con burbujas que revientan y ondas; la ficha regresa ya como costra quemada, el charco se
