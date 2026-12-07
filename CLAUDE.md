@@ -176,9 +176,11 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
     legendario, título normal). `titH(id,texto,chiquito)` arma lo de adentro (`TXL` en `logros.js` dice qué adornos lleva y
     si va letra por letra): `<t-w>` con la palabra (su letra de verdad es el CONTORNO y una copia `::after` el RELLENO con
     degradado, así se lee limpio en grande y en chiquito), `<t-l>` por letra y adornos `<t-d>` vacíos (el `textContent` no
-    cambia y las «» van afuera). `titSet(el,id,texto,chiquito)` lo pone solo si cambió (para que no se reinicie). Estilos al
+    cambia y las «» van afuera; con letra por letra, cada palabra va en un `<t-g>` que no se parte). `titSet(el,id,texto,chiquito)`
+    lo pone solo si cambió (para que no se reinicie) y `titFit(el,ancho)` le achica la letra (hasta 62 %) si no cabe: lo usan
+    la sala, el vestidor y la presentación (`shEl` en `j_show.js`; mide sin la escala del escenario). Estilos al
     final de los de títulos en `cmd.css` (`.tx-<id>`, variables `--xo` contorno, `--xg` relleno, `--xh` brillo, `--pl`
-    espacio a la izquierda); en `.lite`, `.tvlow` y «menos movimiento» todo quieto en su pose. Dónde se usan: perfil
+    y `--pr` espacio a los lados, para que la copia quede encima); en `.lite`, `.tvlow` y «menos movimiento» todo quieto en su pose. Dónde se usan: perfil
     (`#proftt`) y vestidor (`#vstt`) en grande; en chiquito tu barra (`#me`), el inicio (`#hitt`), «Mi tarjeta», el probador
     (`vest2.js`), la sala de la tele (`j_sala.js`), quien contesta (`sayTi`), la presentación (`presCard`, grande con 1 fila)
     y el final (`j_show.js`; `presP` manda `tid`). Donde el renglón recorta (`overflow:hidden`) se le da espacio arriba

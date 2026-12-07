@@ -2070,17 +2070,18 @@ button.ctk:active .ctk-d{transform:scale(.88)}
    Variables de cada tema: --x1 (color si llega sin armar), --xo (contorno), --xg (relleno), --xh (brillo de atrás).
    Solo se anima transform, opacity, background-position o clip-path de cosas chiquitas. En ligero, tele vieja o «menos
    movimiento» todo queda quieto en su «pose» (sin animación cada adorno ya se ve bonito). */
-.tit-x{--xo:#2a0f3a;--xh:rgba(0,0,0,0);--xg:linear-gradient(#fff,#fff);color:var(--x1,#ffd76a)!important;font-style:normal;white-space:nowrap;
+.tit-x{--xo:#2a0f3a;--xh:rgba(0,0,0,0);--xg:linear-gradient(#fff,#fff);color:var(--x1,#ffd76a)!important;font-style:normal;white-space:nowrap;text-shadow:0 .06em 0 var(--xo);
   --s4w:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'><defs><radialGradient id='g'><stop offset='0' stop-color='%23fff' stop-opacity='.85'/><stop offset='1' stop-color='%23fff' stop-opacity='0'/></radialGradient></defs><circle r='6.5' fill='url(%23g)'/><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%23fff'/></svg>");
   --s4y:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%23ffd23f'/><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%23fffbe6' transform='scale(.5)'/></svg>");
   --s4p:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%23ff6fb0'/><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%23fff0f7' transform='scale(.5)'/></svg>");
   --s4a:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%2364e3f5'/><path d='M0-11.5C.8-3 3-.8 11.5 0C3 .8.8 3 0 11.5C-.8 3-3 .8-11.5 0C-3-.8-.8-3 0-11.5Z' fill='%23fff' transform='scale(.5)'/></svg>");
-  --crw:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-21 -17 42 32'><path d='M-15 9L-18-7L-8-1L0-12L8-1L18-7L15 9Z' fill='%23ffd23f' stroke='%23462400' stroke-width='3' stroke-linejoin='round'/><path d='M-15 7.5H15V12.5H-15Z' fill='%23f0a400' stroke='%23462400' stroke-width='2.6' stroke-linejoin='round'/><circle cy='1.5' r='3' fill='%23ff2d8a' stroke='%23462400' stroke-width='1.5'/><circle cx='-18' cy='-7' r='2.6' fill='%23fff3b0' stroke='%23462400' stroke-width='1.5'/><circle cy='-12' r='2.6' fill='%23fff3b0' stroke='%23462400' stroke-width='1.5'/><circle cx='18' cy='-7' r='2.6' fill='%23fff3b0' stroke='%23462400' stroke-width='1.5'/><path d='M-11 4.5L-12.5-1' stroke='%23fff8d8' stroke-width='1.8' stroke-linecap='round'/></svg>")}
-.tit-x t-w{position:relative;z-index:0;display:inline-block;vertical-align:baseline;white-space:nowrap;line-height:1.2;font-style:normal;font-kerning:none;font-variant-ligatures:none;
+  --crw:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -19 48 36'><defs><linearGradient id='c' x2='0' y2='1'><stop offset='0' stop-color='%23fff6c4'/><stop offset='.45' stop-color='%23ffd23f'/><stop offset='1' stop-color='%23f0a000'/></linearGradient></defs><path d='M-16 10L-19.5-8L-8 0L0-13L8 0L19.5-8L16 10Z' fill='url(%23c)' stroke='%23462400' stroke-width='5' stroke-linejoin='round' paint-order='stroke'/><path d='M-16.5 7.5H16.5V13.5H-16.5Z' fill='%23f0a000' stroke='%23462400' stroke-width='4' stroke-linejoin='round' paint-order='stroke'/><circle cy='1.5' r='3.4' fill='%23ff2d8a' stroke='%23462400' stroke-width='1.8'/><circle cx='-19.5' cy='-8' r='3' fill='%23fff3b0' stroke='%23462400' stroke-width='1.8'/><circle cy='-13' r='3' fill='%23fff3b0' stroke='%23462400' stroke-width='1.8'/><circle cx='19.5' cy='-8' r='3' fill='%23fff3b0' stroke='%23462400' stroke-width='1.8'/><path d='M-11 4.5L-12.8-1.5' stroke='%23fffbe0' stroke-width='2' stroke-linecap='round'/></svg>")}
+.tit-x t-w{position:relative;z-index:0;display:inline-block;vertical-align:baseline;margin:0 .06em;white-space:nowrap;line-height:1.2;font-style:normal;font-kerning:none;font-variant-ligatures:none;
   color:var(--xo);-webkit-text-stroke:.15em var(--xo);text-shadow:0 .07em 0 var(--xo),0 0 .45em var(--xh)}
 .tit-x t-w.s{-webkit-text-stroke-width:.12em;text-shadow:0 .05em 0 var(--xo),0 0 .3em var(--xh)}
 .tit-x t-w::before,.tit-x t-w::after,.tit-x t-l::before,.tit-x t-l::after,.tit-x t-d::before,.tit-x t-d::after{position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:0 transparent;text-shadow:none;pointer-events:none;white-space:nowrap}
-.tit-x t-w{padding-left:var(--pl,0)}.tit-x t-w::before,.tit-x t-w::after{left:var(--pl,0)}
+.tit-x t-w{padding-left:var(--pl,0);padding-right:var(--pr,0)}.tit-x t-w::before,.tit-x t-w::after{left:var(--pl,0);right:var(--pr,0);white-space:inherit}
+.tit-x t-g{white-space:nowrap}
 .tit-x t-w::after{content:attr(data-t);z-index:1;background:var(--xg);-webkit-background-clip:text;background-clip:text}
 .tit-x t-w.L::after{content:none}
 .tit-x t-l{position:relative;display:inline-block}
@@ -2094,25 +2095,24 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 /* ---------- LEGENDARIOS: su tema y un movimiento ---------- */
 /* Rayo: amarillo eléctrico con brillo turquesa; un fogonazo blanco cruza la palabra y el rayito chisporrotea */
 .tx-rayo{--x1:#ffe94a;--xo:#25135c;--xh:rgba(0,229,255,.55);--xg:linear-gradient(180deg,#fffde8 22%,#fff36a 42%,#ffd400 62%,#ffa000 86%)}
-.tx-rayo t-w{padding-right:.56em}
-.tx-rayo t-w::before{background-image:linear-gradient(100deg,rgba(255,255,255,0) 43%,rgba(220,255,255,.6) 46.5%,#fff 49%,#fff 51%,rgba(220,255,255,.6) 53.5%,rgba(255,255,255,0) 57%);background-size:300% 100%;background-position:100% 0;animation:txRay 3.2s cubic-bezier(.55,0,.45,1) infinite}
-@keyframes txRay{0%,64%{background-position:100% 0}76%,100%{background-position:0 0}}
-.tx-rayo t-d.b{right:.02em;top:.1em;width:.48em;height:.84em;transform-origin:50% 60%;animation:txBolt 3.2s linear infinite;
-  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -1 16 21'><path d='M8 1.2L2.2 10.4h4.1L4.6 17.8l6.2-10H6.6L9 1.2z' fill='none' stroke='%2300e5ff' stroke-opacity='.45' stroke-width='4' stroke-linejoin='round'/><path d='M8 1.2L2.2 10.4h4.1L4.6 17.8l6.2-10H6.6L9 1.2z' fill='%23fff36a' stroke='%2325135c' stroke-width='1.5' stroke-linejoin='round'/><path d='M7.3 3.2L4.7 8.3' stroke='%23fff' stroke-width='1.1' stroke-linecap='round'/></svg>")}
+.tx-rayo t-w{--pr:.74em}
+.tx-rayo t-w::before{background-image:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(200,255,255,.7) 45%,#fff 48.5%,#fff 51.5%,rgba(200,255,255,.7) 55%,rgba(255,255,255,0) 60%);background-size:300% 100%;background-position:100% 0;animation:txRay 3.2s cubic-bezier(.55,0,.45,1) infinite}
+@keyframes txRay{0%,60%{background-position:100% 0}78%,100%{background-position:0 0}}
+.tx-rayo t-d.b{right:.02em;top:.06em;width:.62em;height:1em;transform-origin:50% 60%;animation:txBolt 3.2s linear infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -2 26 34'><defs><linearGradient id='g' x2='0' y2='1'><stop offset='.1' stop-color='%23fffde8'/><stop offset='.45' stop-color='%23fff36a'/><stop offset='.7' stop-color='%23ffd400'/><stop offset='1' stop-color='%23ffa000'/></linearGradient></defs><path d='M13.5 1L3 17.5H9.6L6.4 29L18.5 11.4H11.8L15.6 1Z' fill='none' stroke='%2300e5ff' stroke-opacity='.35' stroke-width='9' stroke-linejoin='round'/><path d='M13.5 1L3 17.5H9.6L6.4 29L18.5 11.4H11.8L15.6 1Z' fill='url(%23g)' stroke='%2325135c' stroke-width='4.6' stroke-linejoin='round' paint-order='stroke'/><path d='M12.8 3.6L7 13.8' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/></svg>")}
 @keyframes txBolt{0%,72%{opacity:1;transform:none}73%{opacity:.25}75%{opacity:1;transform:scale(1.35) rotate(-10deg)}78%{opacity:.35;transform:scale(1.1)}81%{opacity:1;transform:scale(1.22) rotate(6deg)}90%,100%{opacity:1;transform:none}}
 /* Guante blanco: blanco perla con contorno marino; un brillo de seda pasa despacio y al final destella una estrellita */
 .tx-guante{--x1:#f4f7ff;--xo:#1a2048;--xh:rgba(170,195,255,.35);--xg:linear-gradient(180deg,#ffffff 24%,#f3f6fc 44%,#cdd7e6 64%,#93a3bf 86%)}
-.tx-guante t-w{padding-right:.12em}
+.tx-guante t-w{--pr:.12em}
 .tx-guante t-w::before{background-image:linear-gradient(108deg,rgba(255,255,255,0) 38%,rgba(255,180,220,.8) 45%,rgba(255,255,255,.95) 50%,rgba(170,210,255,.85) 55%,rgba(255,255,255,0) 62%);background-size:300% 100%;background-position:100% 0;animation:txSatin 5s cubic-bezier(.45,0,.35,1) infinite}
 @keyframes txSatin{0%,24%{background-position:100% 0}70%,100%{background-position:0 0}}
 .tx-guante t-d.g{right:-.24em;top:-.28em;width:.62em;height:.62em;background-image:var(--s4w);transform:scale(.55) rotate(45deg);animation:txGlint 5s ease-out infinite}
 @keyframes txGlint{0%,62%{transform:scale(0) rotate(0)}70%{transform:scale(1.1) rotate(45deg)}82%,100%{transform:scale(0) rotate(90deg)}}
 /* Relámpago perfecto: oro con contorno y brillo morado; una barra de carga se llena de punta a punta y salta un destello */
 .tx-relperf{--x1:#ffd23f;--xo:#2d0e5a;--xh:rgba(139,92,246,.7);--xg:linear-gradient(180deg,#fff7d1 22%,#ffdf5a 42%,#ffbe1a 62%,#e08a00 86%)}
-.tx-relperf t-w{padding-right:.46em}
 .tx-relperf t-w::before{background-image:linear-gradient(90deg,rgba(220,200,255,.35) 0,rgba(245,238,255,.92) 40%,#fff 47.5%,#e6d8ff 48.8%,#8b5cf6 49.5%,rgba(139,92,246,0) 50%);background-size:200% 100%;background-position:100% 0;animation:txCharge 3.8s infinite}
 @keyframes txCharge{0%,34%{background-position:100% 0;opacity:1;animation-timing-function:linear}58%{background-position:0 0;opacity:1}64%{opacity:1}80%,100%{background-position:0 0;opacity:0}}
-.tx-relperf t-d.s{right:-.06em;top:-.1em;width:.56em;height:.56em;background-image:var(--s4y);transform:scale(.7) rotate(20deg);animation:txPop 3.8s ease-out infinite}
+.tx-relperf t-d.s{right:-.3em;top:-.26em;width:.6em;height:.6em;background-image:var(--s4y);transform:scale(.7) rotate(20deg);animation:txPop 3.8s ease-out infinite}
 @keyframes txPop{0%,57%{transform:scale(0) rotate(-30deg)}63%{transform:scale(1.25) rotate(20deg)}72%{transform:scale(.85) rotate(45deg)}86%,100%{transform:scale(0) rotate(90deg)}}
 /* Sin piedad: rojo de golpe con contorno casi negro; da un madrazo (se infla, se aplasta), se pone al blanco y sale una onda */
 .tx-piedad{--x1:#ff5a4a;--xo:#320006;--xh:rgba(255,40,40,.5);--xg:linear-gradient(180deg,#ffe3dc 20%,#ff7a62 40%,#ec2a22 60%,#a50c0c 86%)}
@@ -2136,11 +2136,11 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 @keyframes txNib{0%,6%{transform:none;opacity:0}9%{opacity:1}44%{transform:translateX(100%);opacity:1}52%,100%{transform:translateX(100%);opacity:0}}
 /* Asalto perfecto: rosa ladrón en la oscuridad, con su antifaz; la linterna del guardia barre la palabra de ida y vuelta */
 .tx-asalto{--x1:#ff6f92;--xo:#1a0820;--xh:rgba(255,59,107,.3);--xg:linear-gradient(180deg,#ffbfd0 22%,#ff5c84 42%,#d81f50 62%,#8c0f36 86%)}
-.tx-asalto t-w{--pl:.86em}
+.tx-asalto t-w{--pl:1.16em}
 .tx-asalto t-w::before{background-image:radial-gradient(closest-side,#fff 0,rgba(255,242,246,.95) 35%,rgba(255,180,200,.55) 65%,rgba(255,150,180,0));background-size:1.7em 200%;background-position:50% 50%;animation:txSpot 4.6s ease-in-out infinite alternate}
 @keyframes txSpot{0%,12%{background-position:-18% 50%}88%,100%{background-position:118% 50%}}
-.tx-asalto t-d.m{left:0;top:.36em;width:.74em;height:.4em;
-  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 22'><path d='M2 7Q10 1 20 6Q30 1 38 7Q40 16 31 18Q24 19 20 13Q16 19 9 18Q0 16 2 7Z' fill='%23361040' stroke='%231a0820' stroke-width='2.4' stroke-linejoin='round'/><path d='M5 7.5Q11 4 18 7.5' fill='none' stroke='%23ff7a9c' stroke-width='1.6' stroke-linecap='round'/><ellipse cx='11.5' cy='11' rx='4.2' ry='2.7' fill='%23ffd6e0'/><ellipse cx='28.5' cy='11' rx='4.2' ry='2.7' fill='%23ffd6e0'/></svg>")}
+.tx-asalto t-d.m{left:.02em;top:.33em;width:1.04em;height:.6em;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 48 28'><path d='M3 8Q12 1 23 6Q34 1 43 8Q46 18 35 21Q27 23 23 15Q19 23 11 21Q0 18 3 8Z' fill='%233a1446' stroke='%231a0820' stroke-width='5' stroke-linejoin='round' paint-order='stroke'/><path d='M7 8Q13 4.6 19 7.6' fill='none' stroke='%23ff7aa0' stroke-width='2' stroke-linecap='round'/><ellipse cx='13' cy='12.4' rx='4.6' ry='3' fill='%23ffe2ea'/><ellipse cx='33' cy='12.4' rx='4.6' ry='3' fill='%23ffe2ea'/></svg>")}
 /* Barrida: blanco aguamarina, de rechinido de limpio; una franja limpia la palabra y le brotan tres destellos */
 .tx-barrida{--x1:#c9f7ff;--xo:#053744;--xh:rgba(34,211,238,.45);--xg:linear-gradient(180deg,#ffffff 24%,#e3fbff 44%,#8de8f7 64%,#24bcdc 86%)}
 .tx-barrida t-w::before{background-image:linear-gradient(96deg,rgba(255,255,255,0) 46%,rgba(200,250,255,.65) 48.5%,#fff 49.6%,#fff 50.4%,rgba(255,255,255,0) 52%);background-size:300% 100%;background-position:100% 0;animation:txWipe 3.8s cubic-bezier(.5,0,.5,1) infinite}
@@ -2152,9 +2152,9 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 @keyframes txTw{0%,10%{transform:scale(0) rotate(0)}17%{transform:scale(1.05) rotate(45deg)}28%,100%{transform:scale(0) rotate(90deg)}}
 /* Daitaku Helios: oro de sol con el contorno azul rey de la corredora; su solecito gira al frente */
 .tx-helios{--x1:#ffc93a;--xo:#19288a;--xh:rgba(255,160,40,.5);--xg:linear-gradient(180deg,#fff8c8 22%,#ffdb4a 42%,#ffab22 62%,#ff7a1a 86%)}
-.tx-helios t-w{--pl:.96em}
-.tx-helios t-d.s{left:0;top:.16em;width:.84em;height:.84em;animation:txSpin 10s linear infinite;
-  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-21 -21 42 42'><path d='M9.8-1.9L19 0L9.8 1.9ZM9.5 3.3L13.4 7.7L7.5 6.6ZM6.6 7.5L9.5 16.5L3.3 9.5ZM1.9 9.8L0 15.5L-1.9 9.8ZM-3.3 9.5L-9.5 16.5L-6.6 7.5ZM-7.5 6.6L-13.4 7.7L-9.5 3.3ZM-9.8 1.9L-19 0L-9.8-1.9ZM-9.5-3.3L-13.4-7.8L-7.5-6.6ZM-6.6-7.5L-9.5-16.5L-3.3-9.5ZM-1.9-9.8L0-15.5L1.9-9.8ZM3.3-9.5L9.5-16.5L6.6-7.5ZM7.5-6.6L13.4-7.8L9.5-3.3Z' fill='%23ffb020' stroke='%2319288a' stroke-width='1.7' stroke-linejoin='round'/><circle r='10' fill='%23ffd84a' stroke='%2319288a' stroke-width='2.4'/><circle r='6.5' fill='%23ffe680'/><circle cx='-3.2' cy='-3.4' r='2.6' fill='%23fffbe0'/></svg>")}
+.tx-helios t-w{--pl:1.24em}
+.tx-helios t-d.s{left:.04em;top:.04em;width:1.12em;height:1.12em;animation:txSpin 10s linear infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-25 -25 50 50'><path d='M1.4 -11.9L8.2 -19.9L7.5 -9.4ZM9.4 -7.5L19.9 -8.2L11.9 -1.4ZM11.9 1.4L19.9 8.2L9.4 7.5ZM7.5 9.4L8.2 19.9L1.4 11.9ZM-1.4 11.9L-8.2 19.9L-7.5 9.4ZM-9.4 7.5L-19.9 8.2L-11.9 1.4ZM-11.9 -1.4L-19.9 -8.2L-9.4 -7.5ZM-7.5 -9.4L-8.2 -19.9L-1.4 -11.9Z' fill='%23ffa820' stroke='%2319288a' stroke-width='4.2' stroke-linejoin='round' paint-order='stroke'/><circle r='12.6' fill='%23ffd23f' stroke='%2319288a' stroke-width='4.2' paint-order='stroke'/><circle r='8.8' fill='%23ffe680'/><circle cx='-4' cy='-4.2' r='3' fill='%23fffbe8'/></svg>")}
 @keyframes txSpin{to{transform:rotate(1turn)}}
 /* Imparable: letras de brasa (aura «Racha de fuego»): la lumbre corre y respira por dentro de cada letra */
 .tx-imparable{--x1:#ff9a1a;--xo:#300a00;--xh:rgba(255,90,0,.5);--xg:linear-gradient(180deg,#ffcf73 20%,#ff8f1f 40%,#e8480a 60%,#a51d00 86%)}
@@ -2163,11 +2163,11 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 @keyframes txBreath{from{opacity:.35}to{opacity:1}}
 /* Mata gigantes: lila de rey con contorno morado; una piedrita de resortera le tumba la coronita y la corona regresa */
 .tx-gigantes{--x1:#cdb4ff;--xo:#220a50;--xh:rgba(139,92,246,.5);--xg:linear-gradient(180deg,#f8f2ff 22%,#d8c2ff 42%,#a57cff 62%,#7442e8 86%)}
-.tx-gigantes t-d.c{left:-.18em;top:-.4em;width:.66em;height:.5em;background-image:var(--crw);transform:rotate(-16deg);transform-origin:50% 90%;animation:txCrown 4.2s cubic-bezier(.3,0,.4,1) infinite}
+.tx-gigantes t-d.c{left:-.3em;top:-.6em;width:.94em;height:.7em;background-image:var(--crw);transform:rotate(-16deg);transform-origin:50% 90%;animation:txCrown 4.2s cubic-bezier(.3,0,.4,1) infinite}
 @keyframes txCrown{0%,44%{transform:rotate(-16deg);opacity:1}46%{transform:translate(.03em,-.1em) rotate(-2deg);opacity:1}54%{transform:translate(-.42em,-.36em) rotate(-110deg);opacity:1}64%{transform:translate(-.72em,.5em) rotate(-230deg);opacity:0}78%{transform:translate(0,-.45em) rotate(-16deg);opacity:0}84%{transform:translate(0,.04em) rotate(-16deg);opacity:1}88%{transform:translate(0,-.06em) rotate(-16deg)}92%,100%{transform:rotate(-16deg);opacity:1}}
-.tx-gigantes t-d.p{left:-.64em;top:1.04em;width:.17em;height:.17em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4f0ff,#a89cc0 60%,#5a5070);opacity:0;animation:txPeb 4.2s cubic-bezier(.2,.6,.4,1) infinite}
+.tx-gigantes t-d.p{left:-.7em;top:1em;width:.24em;height:.24em;box-shadow:0 0 0 .04em #2a1450;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4f0ff,#a89cc0 60%,#5a5070);opacity:0;animation:txPeb 4.2s cubic-bezier(.2,.6,.4,1) infinite}
 @keyframes txPeb{0%,32%{opacity:0;transform:none}34%{opacity:1}45%{opacity:1;transform:translate(.62em,-1.3em)}46%,100%{opacity:0;transform:translate(.62em,-1.3em)}}
-.tx-gigantes t-d.f{left:-.14em;top:-.56em;width:.62em;height:.62em;background-image:var(--s4w);transform:scale(0);animation:txHit 4.2s ease-out infinite}
+.tx-gigantes t-d.f{left:-.2em;top:-.66em;width:.8em;height:.8em;background-image:var(--s4w);transform:scale(0);animation:txHit 4.2s ease-out infinite}
 @keyframes txHit{0%,44%{transform:scale(0)}47%{transform:scale(1.2) rotate(30deg)}56%,100%{transform:scale(0) rotate(60deg)}}
 
 /* ---------- MÍTICOS: dos capas y partículas ---------- */
@@ -2191,10 +2191,10 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .tx-invicto{--x1:#cfe0ff;--xo:#0a1852;--xh:rgba(59,109,255,.55);--xg:linear-gradient(180deg,#ffffff 22%,#e2ecff 40%,#a8c2ff 58%,#5a82f5 76%,#2d50c8 90%)}
 .tx-invicto t-w::before{background-image:linear-gradient(110deg,rgba(255,255,255,0) 41%,rgba(255,232,160,.85) 47.5%,#fff 50%,rgba(255,232,160,.85) 52.5%,rgba(255,255,255,0) 59%);background-size:300% 100%;background-position:100% 0;animation:txShield 4s cubic-bezier(.5,0,.5,1) infinite}
 @keyframes txShield{0%,50%{background-position:100% 0}72%,100%{background-position:0 0}}
-.tx-invicto t-d.st{left:50%;top:-.5em;width:2.3em;height:.46em;margin-left:-1.15em;animation:txStP 4s ease-out infinite;
-  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'><path d='M10 1.9L12.1 7.6L18.2 7.8L13.4 11.6L15.1 17.5L10 14.1L4.9 17.5L6.6 11.6L1.8 7.8L7.9 7.6ZM30 1.9L32.1 7.6L38.2 7.8L33.4 11.6L35.1 17.5L30 14.1L24.9 17.5L26.6 11.6L21.8 7.8L27.9 7.6ZM50 1.9L52.1 7.6L58.2 7.8L53.4 11.6L55.1 17.5L50 14.1L44.9 17.5L46.6 11.6L41.8 7.8L47.9 7.6ZM70 1.9L72.1 7.6L78.2 7.8L73.4 11.6L75.1 17.5L70 14.1L64.9 17.5L66.6 11.6L61.8 7.8L67.9 7.6ZM90 1.9L92.1 7.6L98.2 7.8L93.4 11.6L95.1 17.5L90 14.1L84.9 17.5L86.6 11.6L81.8 7.8L87.9 7.6Z' fill='%232a3470' stroke='%230a1852' stroke-width='1.8' stroke-linejoin='round'/></svg>")}
+.tx-invicto t-d.st{left:50%;top:-.6em;width:2.9em;height:.58em;margin-left:-1.45em;animation:txStP 4s ease-out infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'><path d='M10 1.9L12.1 7.6L18.2 7.8L13.4 11.6L15.1 17.5L10 14.1L4.9 17.5L6.6 11.6L1.8 7.8L7.9 7.6ZM30 1.9L32.1 7.6L38.2 7.8L33.4 11.6L35.1 17.5L30 14.1L24.9 17.5L26.6 11.6L21.8 7.8L27.9 7.6ZM50 1.9L52.1 7.6L58.2 7.8L53.4 11.6L55.1 17.5L50 14.1L44.9 17.5L46.6 11.6L41.8 7.8L47.9 7.6ZM70 1.9L72.1 7.6L78.2 7.8L73.4 11.6L75.1 17.5L70 14.1L64.9 17.5L66.6 11.6L61.8 7.8L67.9 7.6ZM90 1.9L92.1 7.6L98.2 7.8L93.4 11.6L95.1 17.5L90 14.1L84.9 17.5L86.6 11.6L81.8 7.8L87.9 7.6Z' fill='%232a3470' stroke='%230a1852' stroke-width='3' stroke-linejoin='round' paint-order='stroke'/></svg>")}
 .tx-invicto t-d.st::before{content:'';width:100%;height:100%;clip-path:inset(0 0 0 0);animation:txStars 4s infinite;background:no-repeat 0 0/100% 100%;
-  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'><path d='M10 1.9L12.1 7.6L18.2 7.8L13.4 11.6L15.1 17.5L10 14.1L4.9 17.5L6.6 11.6L1.8 7.8L7.9 7.6ZM30 1.9L32.1 7.6L38.2 7.8L33.4 11.6L35.1 17.5L30 14.1L24.9 17.5L26.6 11.6L21.8 7.8L27.9 7.6ZM50 1.9L52.1 7.6L58.2 7.8L53.4 11.6L55.1 17.5L50 14.1L44.9 17.5L46.6 11.6L41.8 7.8L47.9 7.6ZM70 1.9L72.1 7.6L78.2 7.8L73.4 11.6L75.1 17.5L70 14.1L64.9 17.5L66.6 11.6L61.8 7.8L67.9 7.6ZM90 1.9L92.1 7.6L98.2 7.8L93.4 11.6L95.1 17.5L90 14.1L84.9 17.5L86.6 11.6L81.8 7.8L87.9 7.6Z' fill='%23ffd23f' stroke='%235c3a00' stroke-width='1.8' stroke-linejoin='round'/></svg>")}
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'><path d='M10 1.9L12.1 7.6L18.2 7.8L13.4 11.6L15.1 17.5L10 14.1L4.9 17.5L6.6 11.6L1.8 7.8L7.9 7.6ZM30 1.9L32.1 7.6L38.2 7.8L33.4 11.6L35.1 17.5L30 14.1L24.9 17.5L26.6 11.6L21.8 7.8L27.9 7.6ZM50 1.9L52.1 7.6L58.2 7.8L53.4 11.6L55.1 17.5L50 14.1L44.9 17.5L46.6 11.6L41.8 7.8L47.9 7.6ZM70 1.9L72.1 7.6L78.2 7.8L73.4 11.6L75.1 17.5L70 14.1L64.9 17.5L66.6 11.6L61.8 7.8L67.9 7.6ZM90 1.9L92.1 7.6L98.2 7.8L93.4 11.6L95.1 17.5L90 14.1L84.9 17.5L86.6 11.6L81.8 7.8L87.9 7.6Z' fill='%23ffd23f' stroke='%235c3a00' stroke-width='3' stroke-linejoin='round' paint-order='stroke'/></svg>")}
 @keyframes txStars{0%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(5,end)}42%,100%{clip-path:inset(0 0 0 0)}}
 @keyframes txStP{0%,42%,56%,100%{transform:none}48%{transform:scale(1.18)}}
 /* Perfecto: oro puro (aura «Círculo perfecto»); un arcoíris holográfico lo recorre sin un error y, al terminar, un aro
@@ -2208,18 +2208,13 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .tx-perfecto t-d.s1{left:6%;top:12%;background-image:var(--s4p);--sx:-.55em;--sy:-.45em}.tx-perfecto t-d.s2{left:94%;top:10%;background-image:var(--s4y);--sx:.55em;--sy:-.5em;transform:scale(.65) rotate(20deg)}
 .tx-perfecto t-d.s3{left:28%;top:92%;background-image:var(--s4a);--sx:-.3em;--sy:.45em}.tx-perfecto t-d.s4{left:74%;top:94%;background-image:var(--s4w);--sx:.35em;--sy:.42em}
 @keyframes txStar{0%,57%{transform:scale(0)}63%{transform:translate(calc(var(--sx) * .5),calc(var(--sy) * .5)) scale(1.1) rotate(30deg)}82%,100%{transform:translate(var(--sx),var(--sy)) scale(0) rotate(90deg)}}
-/* Y la gente dijo…: turquesa de estadio; la palabra hace «la ola» (cada letra se levanta y se pone rosa), detrás saltan
-   las barras de la bocina y vuela confeti */
+/* Y la gente dijo…: turquesa de estadio; la palabra hace «la ola» (cada letra se levanta y se pone rosa) y vuela confeti */
 .tx-gente{--x1:#3fe0cc;--xo:#06283a;--xh:rgba(255,92,154,.35);--xg:linear-gradient(180deg,#eefffc 22%,#8ff3e5 42%,#2fcab6 62%,#11968a 86%)}
 .tx-gente t-l{animation:txOla 2.8s cubic-bezier(.35,0,.25,1) infinite;animation-delay:calc(var(--i) * .075s)}
 @keyframes txOla{0%,36%,70%,100%{transform:none}48%{transform:translateY(-.22em) scale(1.06)}60%{transform:translateY(.03em)}}
 .tx-gente t-l::before{content:attr(data-c);z-index:2;background:linear-gradient(180deg,#fff0f6 22%,#ff9ccb 42%,#ff4f97 62%,#cc1a62 86%);-webkit-background-clip:text;background-clip:text;opacity:0;animation:txOlaC 2.8s ease-in-out infinite;animation-delay:calc(var(--i) * .075s)}
 @keyframes txOlaC{0%,36%,68%,100%{opacity:0}46%,52%{opacity:1}}
-.tx-gente t-d.q1,.tx-gente t-d.q2{left:.04em;right:0;bottom:.16em;height:.8em;z-index:-1;opacity:.5;transform-origin:50% 100%;background-size:100% 100%,100% 55%;background-position:0 100%,0 100%}
-.tx-gente t-d.q1{background-image:repeating-linear-gradient(90deg,#3fe0cc 0 .1em,rgba(0,0,0,0) .1em .72em),repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 .36em,#3fe0cc .36em .46em,rgba(0,0,0,0) .46em .72em);animation:txEq .62s ease-in-out infinite alternate}
-.tx-gente t-d.q2{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 .18em,#ff5c9a .18em .28em,rgba(0,0,0,0) .28em .72em),repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 .54em,#ff5c9a .54em .64em,rgba(0,0,0,0) .64em .72em);background-size:100% 70%,100% 40%;animation:txEq .5s ease-in-out infinite alternate-reverse}
-@keyframes txEq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
-.tx-gente t-d.c1,.tx-gente t-d.c2,.tx-gente t-d.c3{top:.05em;width:.13em;height:.24em;border-radius:.03em;opacity:0;animation:txConf 2.8s ease-out infinite}
+.tx-gente t-d.c1,.tx-gente t-d.c2,.tx-gente t-d.c3{top:.05em;width:.17em;height:.3em;box-shadow:0 0 0 .03em rgba(6,40,58,.8);border-radius:.03em;opacity:0;animation:txConf 2.8s ease-out infinite}
 .tx-gente t-d.c1{left:16%;background:#ffd23f;--cx:-.32em;animation-delay:calc(var(--n) * .012s)}
 .tx-gente t-d.c2{left:50%;background:#ff5c9a;--cx:.12em;animation-delay:calc(var(--n) * .037s)}
 .tx-gente t-d.c3{left:84%;background:#3fe0cc;--cx:.36em;animation-delay:calc(var(--n) * .063s)}
@@ -2229,8 +2224,8 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .tx-remontada{--x1:#6ee36a;--xo:#05331a;--xh:rgba(34,197,94,.45);--xg:linear-gradient(180deg,#fffbd8 20%,#ffe56a 36%,#a8ec6a 52%,#2fcf62 70%,#13893f 88%)}
 .tx-remontada t-l{transform-origin:50% 100%;animation:txUp 3.6s cubic-bezier(.3,0,.25,1) infinite;animation-delay:calc(var(--i) * .055s)}
 @keyframes txUp{0%,28%{transform:none}36%{transform:translateY(.07em) scaleY(.9)}46%{transform:translateY(-.26em)}56%{transform:translateY(.03em)}62%,100%{transform:none}}
-.tx-remontada t-d.a1,.tx-remontada t-d.a2,.tx-remontada t-d.a3{bottom:0;width:.5em;height:.4em;z-index:-1;opacity:0;animation:txRise 3.6s ease-out infinite;
-  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -8 20 16'><path d='M-7 5L0-3L7 5' fill='none' stroke='%2305331a' stroke-width='5.6' stroke-linecap='round' stroke-linejoin='round'/><path d='M-7 5L0-3L7 5' fill='none' stroke='%23c6f56a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+.tx-remontada t-d.a1,.tx-remontada t-d.a2,.tx-remontada t-d.a3{bottom:.04em;width:.72em;height:.58em;z-index:-1;opacity:0;animation:txRise 3.6s ease-out infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -8 20 16'><path d='M-7 5L0-3L7 5' fill='none' stroke='%2305331a' stroke-width='6.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M-7 5L0-3L7 5' fill='none' stroke='%23c6f56a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
 .tx-remontada t-d.a1{left:10%}.tx-remontada t-d.a2{left:46%;animation-delay:.25s}.tx-remontada t-d.a3{left:80%;animation-delay:.5s}
 @keyframes txRise{0%,28%{opacity:0;transform:translateY(.3em)}34%{opacity:1}56%{opacity:1}70%,100%{opacity:0;transform:translateY(-1.1em)}}
 /* Velocidad luz: blanco al rojo blanco con brillo de oro; destellos de oro corren rapidísimo por las letras y por detrás
@@ -2241,11 +2236,11 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 @keyframes txZipO{0%,100%{opacity:0}12%,46%{opacity:1}60%{opacity:0}}
 .tx-luz t-d.c1,.tx-luz t-d.c2{left:-.4em;right:-.4em;height:.08em;z-index:-1;border-radius:.04em;background:linear-gradient(90deg,rgba(255,210,63,0),rgba(255,210,63,.9) 75%,#fff 97%,rgba(255,255,255,0)) no-repeat 0 0/1.7em 100%;opacity:0;animation:txComet 1.2s cubic-bezier(.4,0,.6,1) infinite}
 .tx-luz t-d.c1{top:.4em}.tx-luz t-d.c2{top:.8em;animation-duration:1.7s;animation-delay:-.6s}
-@keyframes txComet{0%{transform:translateX(-1.7em);opacity:0}15%,80%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+@keyframes txComet{0%{transform:translateX(-.9em);opacity:0}15%,75%{opacity:1}100%{transform:translateX(calc(100% - 1.7em));opacity:0}}
 /* Travieso: rosa bengala con centro amarillo (como Chispita); las letras brincan en fila, pero la segunda siempre se
    adelanta (como en el botón) y al final chisporrotea una bengalita */
 .tx-travieso{--x1:#ff6fb8;--xo:#3a0626;--xh:rgba(255,79,163,.45);--xg:linear-gradient(180deg,#fffbe0 20%,#ffe066 34%,#ff8cc4 52%,#ff2d8a 72%,#c2126a 90%)}
-.tx-travieso t-w{padding-right:.6em}
+.tx-travieso t-w{--pr:.6em}
 .tx-travieso t-l{transform-origin:50% 100%;animation:txHop 3.2s cubic-bezier(.3,0,.3,1) infinite;animation-delay:calc(var(--i) * .07s)}
 .tx-travieso t-l:nth-of-type(2){animation-name:txHop2}
 @keyframes txHop{0%,26%,100%{transform:none}33%{transform:translateY(-.2em) rotate(-7deg)}40%{transform:translateY(.02em) rotate(3deg)}45%{transform:none}}
@@ -2259,10 +2254,10 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .tx-muralla t-w:not(.s)::after{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' preserveAspectRatio='none'><path d='M0 9.5H20M0 19.5H20M5 0V9.5M15 10V19.5' fill='none' stroke='%23461505' stroke-opacity='.55' stroke-width='1.2' vector-effect='non-scaling-stroke'/></svg>") 0 0/.9em .9em repeat,var(--xg)}
 .tx-muralla t-w::before{background-image:linear-gradient(90deg,rgba(255,236,150,0) 40%,rgba(255,236,150,.95) 48%,#fff 50%,rgba(255,236,150,.95) 52%,rgba(255,236,150,0) 60%);background-size:300% 100%;background-position:0 0;animation:txWall 5s ease-out infinite}
 @keyframes txWall{0%,72%{background-position:0 0}88%,100%{background-position:100% 0}}
-.tx-muralla t-d.al{left:-.04em;right:-.04em;top:-.2em;height:.32em;z-index:-1;background:0 100%/.56em .32em repeat-x;
-  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'><path d='M1.6 .8H8.4V5H14V7.4H0V5H1.6Z' fill='%23c9602f' stroke='%23351103' stroke-width='1.1' stroke-linejoin='round'/></svg>")}
-.tx-muralla t-d.al::before{content:'';width:100%;height:100%;background:0 100%/.56em .32em repeat-x;clip-path:inset(0 0 0 0);animation:txStones 5s infinite;
-  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'><path d='M1.6 .8H8.4V5H1.6Z' fill='%23ffd23f' stroke='%23351103' stroke-width='1.1' stroke-linejoin='round'/><path d='M3 2.2H6' stroke='%23fff6c0' stroke-width='.9' stroke-linecap='round'/></svg>")}
+.tx-muralla t-d.al{left:-.04em;right:-.04em;top:-.34em;height:.44em;z-index:-1;background:0 100%/.64em .44em repeat-x;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'><path d='M1.8 1H8.2V5.2H14V7.6H0V5.2H1.8Z' fill='%23c9602f' stroke='%23351103' stroke-width='1.5' stroke-linejoin='round' paint-order='stroke'/></svg>")}
+.tx-muralla t-d.al::before{content:'';width:100%;height:100%;background:0 100%/.64em .44em repeat-x;clip-path:inset(0 0 0 0);animation:txStones 5s infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'><path d='M1.8 1H8.2V5.2H1.8Z' fill='%23ffd23f' stroke='%23351103' stroke-width='1.5' stroke-linejoin='round' paint-order='stroke'/><path d='M3.2 2.4H6' stroke='%23fff6c0' stroke-width='1' stroke-linecap='round'/></svg>")}
 @keyframes txStones{0%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(10,end)}58%,100%{clip-path:inset(0 0 0 0)}}
 .tx-muralla t-d.fb{right:-.24em;top:.32em;width:.9em;height:.45em;opacity:0;animation:txFire 5s cubic-bezier(.4,0,.6,1) infinite;
   background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'><path d='M9 3Q24 2 36 9Q24 16 9 15Z' fill='%23ff8a1a' opacity='.55'/><path d='M9 6Q20 6 30 9Q20 12 9 12Z' fill='%23ffd23f' opacity='.85'/><circle cx='9' cy='9' r='7' fill='%23ff5a00' stroke='%23500f00' stroke-width='1.6'/><circle cx='8' cy='8' r='3.6' fill='%23ffe066'/></svg>")}
@@ -2272,8 +2267,8 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 /* Bicampeón: oro de campeón con brillo rosa (aura «Doble corona»); una coronita a cada lado (una por mes) que se mecen
    por turnos, un brillo que recorre el oro y destellos */
 .tx-bicampeon{--x1:#ffd23f;--xo:#452000;--xh:rgba(255,45,138,.5);--xg:linear-gradient(180deg,#fffcea 18%,#ffe98c 36%,#ffc61f 56%,#e88f00 74%,#ad5c00 90%)}
-.tx-bicampeon t-w{--pl:.64em;padding-right:.64em}
-.tx-bicampeon t-d.c1,.tx-bicampeon t-d.c2{top:.24em;width:.54em;height:.44em;background-image:var(--crw);transform:rotate(var(--r));animation:txBob 2.4s ease-in-out infinite}
+.tx-bicampeon t-w{--pl:.92em;--pr:.92em}
+.tx-bicampeon t-d.c1,.tx-bicampeon t-d.c2{top:.22em;width:.82em;height:.62em;background-image:var(--crw);transform:rotate(var(--r));animation:txBob 2.4s ease-in-out infinite}
 .tx-bicampeon t-d.c1{left:0;--r:-12deg}.tx-bicampeon t-d.c2{right:0;--r:12deg;animation-delay:-1.2s}
 @keyframes txBob{0%,100%{transform:translateY(.05em) rotate(var(--r))}50%{transform:translateY(-.14em) rotate(var(--r))}}
 .tx-bicampeon t-w::before{background-image:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,200,225,.85) 47%,#fff 50%,rgba(255,200,225,.85) 53%,rgba(255,255,255,0) 58%);background-size:300% 100%;background-position:100% 0;animation:txChamp 3.4s cubic-bezier(.45,0,.55,1) infinite}
@@ -2314,16 +2309,18 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 @keyframes txCutH{0%,71%,84.5%,100%{color:var(--xo);-webkit-text-stroke-color:var(--xo)}71.5%,84%{color:rgba(0,0,0,0);-webkit-text-stroke-color:rgba(0,0,0,0)}}
 .tx-filo t-w::after{animation:txCutF 4.8s infinite}
 @keyframes txCutF{0%,71%,84.5%,100%{opacity:1}71.5%,84%{opacity:0}}
-.tx-filo t-w::before,.tx-filo t-d.h::before{content:attr(data-t);z-index:2;background:var(--xg);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.09em var(--xo);opacity:0}
-.tx-filo t-w::before{clip-path:polygon(-10% -40%,110% -40%,110% 36.5%,-10% 64.5%);animation:txCutA 4.8s cubic-bezier(.2,.8,.3,1) infinite}
-.tx-filo t-d.h{left:0;top:0;right:0;bottom:0;z-index:2}
-.tx-filo t-d.h::before{clip-path:polygon(-10% 64.5%,110% 36.5%,110% 140%,-10% 140%);animation:txCutB 4.8s cubic-bezier(.2,.8,.3,1) infinite}
+.tx-filo t-d.h1,.tx-filo t-d.h2{left:0;top:0;right:0;bottom:0;z-index:2;opacity:0}
+.tx-filo t-d.h1::before,.tx-filo t-d.h2::before{content:attr(data-t);right:0;white-space:inherit;color:var(--xo);-webkit-text-stroke:.15em var(--xo);text-shadow:0 .07em 0 var(--xo)}
+.tx-filo t-w.s t-d.h1::before,.tx-filo t-w.s t-d.h2::before{-webkit-text-stroke-width:.12em;text-shadow:0 .05em 0 var(--xo)}
+.tx-filo t-d.h1::after,.tx-filo t-d.h2::after{content:attr(data-t);right:0;white-space:inherit;z-index:1;background:var(--xg);-webkit-background-clip:text;background-clip:text}
+.tx-filo t-d.h1{clip-path:polygon(-10% -40%,110% -40%,110% 36.5%,-10% 64.5%);animation:txCutA 4.8s cubic-bezier(.2,.8,.3,1) infinite}
+.tx-filo t-d.h2{clip-path:polygon(-10% 64.5%,110% 36.5%,110% 140%,-10% 140%);animation:txCutB 4.8s cubic-bezier(.2,.8,.3,1) infinite}
 @keyframes txCutA{0%,71%{opacity:0;transform:none}71.5%{opacity:1;transform:none}74%,79%{opacity:1;transform:translate(-.09em,-.035em)}84%{opacity:1;transform:none}85%,100%{opacity:0;transform:none}}
 @keyframes txCutB{0%,71%{opacity:0;transform:none}71.5%{opacity:1;transform:none}74%,79%{opacity:1;transform:translate(.09em,.035em)}84%{opacity:1;transform:none}85%,100%{opacity:0;transform:none}}
 .tx-filo t-d.bl{left:-.2em;right:-.2em;top:0;bottom:0;z-index:4;background:linear-gradient(90deg,rgba(255,23,68,0),#ff1744 12%,#fff 50%,#ff1744 88%,rgba(255,23,68,0));clip-path:polygon(0 61.5%,100% 33.5%,100% 39.5%,0 67.5%);transform:scaleX(0);transform-origin:0 50%;animation:txBlade 4.8s cubic-bezier(.2,.8,.2,1) infinite}
 @keyframes txBlade{0%,70.5%{transform:scaleX(0);opacity:1}72%{transform:scaleX(1);opacity:1}79%{opacity:.7}86%,100%{transform:scaleX(1);opacity:0}}
-.tx-filo t-d.tk{left:0;right:0;bottom:-.16em;height:.12em;background:linear-gradient(90deg,#e9edf4 0,#e9edf4 .07em,rgba(0,0,0,0) .07em) 0 0/8.3333% 100% repeat-x;clip-path:inset(0 0 0 0);animation:txTick 4.8s infinite}
-.tx-filo t-d.tk::before{content:'';left:75%;width:25%;height:100%;background:linear-gradient(90deg,#ff1744 0,#ff1744 .07em,rgba(0,0,0,0) .07em) 0 0/33.333% 100% repeat-x}
+.tx-filo t-d.tk{left:.02em;right:.02em;bottom:-.22em;height:.16em;background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 14%,#e9edf4 14%,#e9edf4 86%,rgba(0,0,0,0) 86%) 0 0/8.3333% 100% repeat-x;clip-path:inset(0 0 0 0);animation:txTick 4.8s infinite}
+.tx-filo t-d.tk::before{content:'';left:75%;width:25%;height:100%;background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 14%,#ff2b55 14%,#ff2b55 86%,rgba(0,0,0,0) 86%) 0 0/33.333% 100% repeat-x}
 @keyframes txTick{0%{clip-path:inset(0 0 0 0);animation-timing-function:steps(12,end)}70.5%,90%{clip-path:inset(0 0 0 100%)}96%,100%{clip-path:inset(0 0 0 0)}}
 /* Ruleta del destino (aura «Rueda del destino»): lila de noche con estrellitas; una flecha de oro corre sobre las letras
    como la de la ruleta, se va frenando… se detiene al final, la palabra se pinta de oro y sale el «×4» */
@@ -2331,11 +2328,11 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .tx-destino t-w:not(.s)::after{background:radial-gradient(circle,#fff 0,#fff .025em,rgba(255,255,255,0) .045em) .12em .5em/.62em .5em,radial-gradient(circle,#ffe27a 0,#ffe27a .02em,rgba(255,226,122,0) .04em) .4em .7em/.86em .64em,var(--xg)}
 .tx-destino t-w::before{background-image:linear-gradient(180deg,#fffbe6 25%,#ffd23f 60%,#ff9d00 90%);opacity:0;animation:txGold 6s ease-out infinite}
 @keyframes txGold{0%,53%{opacity:0}57%{opacity:1}80%,100%{opacity:0}}
-.tx-destino t-d.pt{left:0;right:0;top:-.36em;height:.32em;background:no-repeat 0 0/.32em .32em;transform:translateX(calc(100% - .32em));animation:txFate 6s infinite;
-  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'><path d='M-8-6H8L0 8Z' fill='%23ffd23f' stroke='%2313002c' stroke-width='2.4' stroke-linejoin='round'/><path d='M-4-3.4H2' stroke='%23fff6c0' stroke-width='1.6' stroke-linecap='round'/></svg>")}
-@keyframes txFate{0%{transform:translateX(0);opacity:0;animation-timing-function:cubic-bezier(.08,.75,.2,1)}4%{opacity:1}50%{transform:translateX(calc(100% - .32em))}53%{transform:translateX(calc(100% - .42em))}56%{transform:translateX(calc(100% - .32em))}86%{opacity:1;transform:translateX(calc(100% - .32em))}92%,100%{opacity:0;transform:translateX(calc(100% - .32em))}}
+.tx-destino t-d.pt{left:0;right:0;top:-.5em;height:.48em;background:no-repeat 0 0/.48em .48em;transform:translateX(calc(100% - .48em));animation:txFate 6s infinite;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'><path d='M-8-6H8L0 8Z' fill='%23ffd23f' stroke='%2313002c' stroke-width='3.6' stroke-linejoin='round' paint-order='stroke'/><path d='M-4-3.4H2' stroke='%23fff6c0' stroke-width='1.6' stroke-linecap='round'/></svg>")}
+@keyframes txFate{0%{transform:translateX(0);opacity:0;animation-timing-function:cubic-bezier(.08,.75,.2,1)}4%{opacity:1}50%{transform:translateX(calc(100% - .48em))}53%{transform:translateX(calc(100% - .6em))}56%{transform:translateX(calc(100% - .48em))}86%{opacity:1;transform:translateX(calc(100% - .48em))}92%,100%{opacity:0;transform:translateX(calc(100% - .48em))}}
 .tx-destino t-d.x4{right:-.52em;top:-.64em;width:1.05em;height:.62em;border-radius:.32em;background:linear-gradient(180deg,#5a1aa8,#2a0b5c);box-shadow:0 0 0 .055em #ffd23f,0 .06em 0 .055em #13002c,0 0 .35em rgba(255,210,63,.55);animation:txX4 6s cubic-bezier(.3,1.5,.5,1) infinite}
-.tx-destino t-d.x4::before{content:'×4';width:100%;height:100%;display:block;text-align:center;font:400 .5em/1.24 'Lilita One',Rubik,sans-serif;width:200%;height:200%;color:#ffd23f}
+.tx-destino t-d.x4::before{content:'×4';width:100%;height:100%;display:block;text-align:center;font:400 .44em/1.41 'Lilita One',Rubik,sans-serif;color:#ffd23f}
 @keyframes txX4{0%,51%{transform:scale(0) rotate(-20deg)}57%{transform:scale(1.15) rotate(6deg)}63%,86%{transform:scale(1) rotate(0)}92%,100%{transform:scale(0)}}
 /* Mente de cien (aura «Cien dijeron»): letras como foquitos del tablero de la encuesta; un «#1» rosa corre arriba y las va
    prendiendo de turquesa; cuando están todas, el «#1» brinca y se apagan en ola */
@@ -2343,12 +2340,15 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .tx-mente t-w:not(.s) t-l::after{background:radial-gradient(circle,rgba(255,255,255,.4) 0,rgba(255,255,255,.4) .025em,rgba(255,255,255,0) .045em) 0 0/.13em .13em,var(--xg)}
 .tx-mente t-l::before{content:attr(data-c);z-index:2;background:linear-gradient(180deg,#ffffff 22%,#c4fff7 40%,#3fe6d4 62%,#12a99a 86%);-webkit-background-clip:text;background-clip:text;animation:txBulb 5s linear infinite backwards;animation-delay:calc(var(--i) * 1.4s / var(--n))}
 @keyframes txBulb{0%{opacity:0}2.5%,52%{opacity:1}55%,100%{opacity:0}}
-.tx-mente t-w::before{content:attr(data-t);z-index:0;text-shadow:0 0 .25em rgba(31,209,193,.95),0 0 .6em rgba(31,209,193,.5);clip-path:inset(-60% -20% -60% -20%);animation:txMGlow 5s linear infinite}
-@keyframes txMGlow{0%{clip-path:inset(-60% 120% -60% -20%)}28%,52%{clip-path:inset(-60% -20% -60% -20%)}80%,100%{clip-path:inset(-60% -20% -60% 120%)}}
+.tx-mente t-w::before{content:attr(data-t);z-index:0;text-shadow:0 0 .25em rgba(31,209,193,.95),0 0 .6em rgba(31,209,193,.5);animation:txMGlow 5s linear infinite}
+@keyframes txMGlow{0%{opacity:0}28%,52%{opacity:1}80%,100%{opacity:0}}
 .tx-mente t-d.n1{left:0;right:0;top:-.66em;height:.58em;transform:translateX(calc(100% - 1.05em));animation:txOne 5s linear infinite}
 .tx-mente t-d.n1::before{content:'#1';width:2.1em;height:1.16em;font:400 .5em/1.16 'Lilita One',Rubik,sans-serif;text-align:center;color:#fff;background:#ff2d8a;border-radius:.58em;box-shadow:0 0 0 .1em #fff,0 .14em 0 .1em #4a0a2c;animation:txOneP 5s ease-out infinite}
 @keyframes txOne{0%{transform:translateX(0)}28%,100%{transform:translateX(calc(100% - 1.05em))}}
 @keyframes txOneP{0%{opacity:0;transform:none}3%{opacity:1}28%{transform:none}31%{transform:scale(1.5) rotate(-8deg)}35%,50%{opacity:1;transform:scale(1.12)}58%,100%{opacity:0;transform:translateY(-.9em) scale(.6)}}
+
+/* el relleno de las letras siempre va recortado a la letra (algunos efectos le ponen su «background:» completo) */
+.tit-x t-w::after,.tit-x t-l::after{-webkit-background-clip:text!important;background-clip:text!important}
 
 /* ---------- si su rareza bajó (lgR): en legendario se queda el tema y el movimiento principal, sin partículas ---------- */
 .tx4.tx-rompe t-d,.tx4.tx-invicto t-d.st,.tx4.tx-perfecto t-d,.tx4.tx-gente t-d,.tx4.tx-remontada t-d,.tx4.tx-luz t-d,.tx4.tx-travieso t-d,
@@ -2361,9 +2361,8 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .tit-x t-w.s{--sm:1}
 .tx-piedad t-w.s t-d.k,.tx-gigantes t-w.s t-d.p,.tx-perfecto t-w.s t-d.r,.tx-gente t-w.s t-d.c1,.tx-gente t-w.s t-d.c2,.tx-gente t-w.s t-d.c3,
 .tx-bicampeon t-w.s t-d.g1,.tx-bicampeon t-w.s t-d.g2,.tx-filo t-w.s t-d.tk,.tx-destino t-w.s t-d.pt,.tx-barrida t-w.s t-d.s2,.tx-muralla t-w.s t-d.fb,.tx-muralla t-w.s t-d.k{display:none}
-.tx-invicto t-w.s t-d.st{top:-.42em;width:1.9em;height:.38em;margin-left:-.95em}
+.tx-invicto t-w.s t-d.st{top:-.5em;width:2.4em;height:.48em;margin-left:-1.2em}
 .tx-mente t-w.s t-d.n1{top:-.56em}
-.tx-gente t-w.s t-d.q1,.tx-gente t-w.s t-d.q2{opacity:.35}
 .tx-destino t-w.s t-d.x4{right:-.4em;top:-.5em;transform:scale(.85)}
 
 /* ---------- quietos: modo ligero, teles viejas y «menos movimiento» (cada adorno se queda en su pose) ---------- */
@@ -3894,20 +3893,25 @@ const titCls=id=>{const si=!LGM[id]&&!TPTIT[id]&&shopIt('ti',id);if(si&&si.c)ret
    (r = la rareza que tiene HOY, lgR: si bajó, el efecto se simplifica solo con .tx4/.tx5; si bajó de legendario queda normal).
    titH(id,s,sm) arma lo de adentro: <t-w> con la palabra (la letra de verdad es el contorno y una copia encima, ::after, el
    relleno), cada letra en su <t-l> si el efecto las mueve (l:1) y los adornos <t-d> (sin texto: textContent sigue igual,
-   las «» quedan afuera). sm = chiquito junto al nombre (sala, marcador, tu barra del celular…): más discreto.
-   titSet(el,id,s,sm) lo pone en un elemento solo si cambió (para no reiniciar la animación). */
+   las «» quedan afuera; si va letra por letra, cada palabra en su <t-g> para que solo se corte el renglón entre palabras).
+   sm = chiquito junto al nombre (sala, marcador, tu barra del celular…): más discreto.
+   titSet(el,id,s,sm) lo pone en un elemento solo si cambió (para no reiniciar la animación); titFit(el) lo achica si no cabe. */
 const TXL={rayo:{d:'b'},guante:{d:'g'},relperf:{d:'s'},piedad:{d:'k'},trueno:{},sabio:{d:'u p'},asalto:{d:'m'},barrida:{d:'s1 s2 s3'},
   helios:{d:'s'},imparable:{},gigantes:{d:'c p f'},
-  rompe:{l:1,d:'f s1 s2 s3 s4'},invicto:{d:'st'},perfecto:{d:'r s1 s2 s3 s4'},gente:{l:1,d:'q1 q2 c1 c2 c3'},remontada:{l:1,d:'a1 a2 a3'},
+  rompe:{l:1,d:'f s1 s2 s3 s4'},invicto:{d:'st'},perfecto:{d:'r s1 s2 s3 s4'},gente:{l:1,d:'c1 c2 c3'},remontada:{l:1,d:'a1 a2 a3'},
   luz:{d:'c1 c2'},travieso:{l:1,d:'sp'},muralla:{d:'al fb k'},bicampeon:{d:'c1 c2 g1 g2'},
-  gemelos:{d:'a b f'},tigres:{d:'z1 z2 z3'},filo:{d:'tk bl h',t:'h'},destino:{d:'pt x4'},mente:{l:1,d:'n1'}};
+  gemelos:{d:'a b f'},tigres:{d:'z1 z2 z3'},filo:{d:'tk bl h1 h2',t:'h1 h2'},destino:{d:'pt x4'},mente:{l:1,d:'n1'}};
 const titEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function titH(id,s,sm){s=String(s==null?'':s);const q=TXL[id];if(!q||!LGM[id]||!(lgR(id)>=4))return titEsc(s);
   let a='',z='';const m=s.match(/^(«?)([\s\S]*?)(»?)$/);if(m&&m[2]){a=m[1];s=m[2];z=m[3]}
   const C=[...s],T=q.t?q.t.split(' '):[];let inner,i=0;
-  if(q.l)inner=C.map(c=>{const k=i++;return c===' '?' ':`<t-l data-c="${titEsc(c)}" style="--i:${k}">${titEsc(c)}</t-l>`}).join('');else inner=titEsc(s);
+  if(q.l)inner=C.map(c=>{const k=i++;return c===' '?'</t-g> <t-g>':`<t-l data-c="${titEsc(c)}" style="--i:${k}">${titEsc(c)}</t-l>`}).join('').replace(/^/,'<t-g>')+'</t-g>';else inner=titEsc(s);
   const d=(q.d||'').split(' ').filter(Boolean).map(k=>`<t-d class="${k}"${T.includes(k)?` data-t="${titEsc(s)}"`:''}></t-d>`).join('');
   return `${a}<t-w class="${q.l?'L':'W'}${sm?' s':''}" data-t="${titEsc(s)}" style="--n:${Math.max(1,C.length)}">${inner}${d}</t-w>${z}`}
+/* si no cabe a lo ancho de su lugar (la sala de la tele, el vestidor), lo achica un poco (hasta 62 %) en vez de cortarlo */
+function titFit(e,a){if(!e||!e.parentElement||!e.querySelector('t-w'))return;e.style.fontSize='';const inl=getComputedStyle(e).display==='inline',
+    r=inl?e.offsetWidth:e.scrollWidth;a=a||(inl?e.parentElement.clientWidth:e.clientWidth);   /* medidas sin la escala (la presentación va escalada) */
+  if(a>0&&r>a+1){const f=parseFloat(getComputedStyle(e).fontSize)||12;e.style.fontSize=(f*Math.max(.62,(a-2)/r)).toFixed(2)+'px'}}
 function titSet(el,id,s,sm){if(!el)return;const h=id?titH(id,s,sm):titEsc(s);if(el.__th!==h||!el.__tc||!el.contains(el.__tc)){el.__th=h;el.innerHTML=h;el.__tc=el.firstChild}}
 
 /* ===================== AURA PROPIA DE CADA LOGRO (legendarios, míticos y secretos) =====================

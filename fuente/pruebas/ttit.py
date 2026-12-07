@@ -51,6 +51,12 @@ async def main():
         # ---- los que bajaron de rareza
         ok('tx5' in cl['tigres'] and 'tx-tigres' in cl['tigres'],'un secreto que bajó a mítico sigue con su efecto, con la rareza de hoy: '+cl['tigres'])
         ok('tx4' in cl['invicto'],'un mítico que bajó a legendario se queda con lo de legendario: '+cl['invicto'])
+        hid=await A.evaluate('''(()=>{const b=document.createElement('div');document.body.appendChild(b);const o={};
+          for(const id of ['invicto','tigres']){const s=document.createElement('span');s.className=titCls(id).trim();s.innerHTML=titH(id,'«'+lgTitle(id)+'»',0);b.appendChild(s);
+            o[id]=[...s.querySelectorAll('t-d')].map(d=>d.className+':'+getComputedStyle(d).display)}
+          b.remove();return o})()''')
+        ok('st:none' in hid['invicto'],'y se le quitan las estrellas de mítico: '+str(hid['invicto']))
+        ok('z3:none' in hid['tigres'] and 'z1:none' not in hid['tigres'],'el secreto que bajó a mítico pierde un zarpazo de adorno: '+str(hid['tigres']))
         x=[y for y in r if y['id']=='sabio'][0]
         ok(x['cls']=='' and not x['tw'],'un legendario que bajó a épico ya no trae efecto (título normal)')
         # ---- los de la tienda siguen igual
@@ -92,7 +98,7 @@ async def main():
         await g.dispatch_event('body','pointerdown')
         P={}
         for n,t,ti in [('Beto',0,'tigres'),('Caro',1,'rompe'),('Dani',1,'helios')]:
-            pr=dict(PROF); pr['nm']=n; pr['eq']={'t':ti}
+            pr=dict(PROF); pr.pop('nm',None); pr['eq']={'t':ti}
             cc=await b.new_context(viewport={'width':390,'height':844},has_touch=True); pg=await cc.new_page(); pg.on('pageerror',lambda e,n=n:errs.append(n+' '+str(e)))
             await pg.add_init_script("if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('bt-prof',JSON.stringify(%s))}"%json.dumps(pr))
             await pg.goto('http://'+link); await pg.fill('#pname',n); await pg.click('#joinf .big'); await until(pg,'!document.querySelector("#pick").hidden',15000); await pg.click(f'#pteams [data-t="{t}"]'); P[n]=pg

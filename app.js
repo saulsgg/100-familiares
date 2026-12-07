@@ -1477,7 +1477,7 @@ $('#vsav').addEventListener('click',()=>{ac();loadSounds();myAvSheet()});
 function profExtra(){try{
   const av=$('#profav');av.className='prof-av'+auraCls(PF.eq.a)+msCls(PF.eq);
   const vs=$('#vsav');morph(vs,avSVG(myAvF()));vs.className='vs-av'+auraCls(PF.eq.a)+msCls(PF.eq);$('#vsnm').textContent=PF.nm||'Tú';
-  const tt=$('#vstt');titSet(tt,PF.eq.t,PF.eq.t?lgTitle(PF.eq.t):'Sin título',0);tt.className=PF.eq.t?titCls(PF.eq.t).trim():'';
+  const tt=$('#vstt');titSet(tt,PF.eq.t,PF.eq.t?lgTitle(PF.eq.t):'Sin título',0);tt.className=PF.eq.t?titCls(PF.eq.t).trim():'';titFit(tt,tt.parentElement.clientWidth);
   const bu=PF.eq.bu;$('#vsbu').innerHTML=bu?`<span class="shop-bu bu-${esc(String(bu).replace(/^bu_/,''))}"><p>¡Ya me la sé!</p></span>`:'<span class="vs-bub">¡Ya me la sé!</span>';
   const got=Object.keys(PF.ach).filter(k=>LGM[k]).length,pc=LOGROS.length?Math.round(got/LOGROS.length*100):0;
   $('#plgbar').style.width=pc+'%';$('#plgn').textContent=`${got} de ${LOGROS.length} ›`;
