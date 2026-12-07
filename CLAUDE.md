@@ -550,6 +550,20 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     (un `background-position` animado) también (15 cps): la nebulosa quieta y lo que se mueve encima con `transform`. Las copias
     caras (`fxClone` del tablero ~110 ms + el filtro) se arman antes, escondidas con `opacity:.01`, y se destapan al momento
     (`boardVoid`, la sala de la entrada, la ruleta); si no, el parpadeo se queda congelado.
+  - 📨 **Atemporal B «Tiempo borrado», 6.ª ronda (la de salida)** (dic 2026; de la 5.ª dijo: aura muy buena pero el marquito muy
+    sencillo; en las letras se veía raro el espacio —el vacío dentro de cada letra—: otra idea; la burbuja excelente, solo afinar los
+    desfases; el fondo bueno; en la entrada, el robo y la ruleta se sentía raro que todo se pintara del color del vacío; quitar la
+    película. «Lo apruebo, solo afínalo todo ya para la salida»): `prop_atm6.js` (set `atm6`) → `atm6.mp4`. Lo nuevo: **el vacío es el
+    FONDO** (`voidL`: degradado carmesí, la nebulosa en grande que se mueve con `transform`, estrellas que se abren desde donde empezó
+    el corte, brillo y orillas oscuras) y las cosas siguen **a color** encima (copias `fxClone` con luz carmesí en la orilla, `addSh`);
+    se entra con el corte que abre el vacío a lo largo (`cutOpen` = `corte` + `inv` + `openCut`) y lo que se mueve brinca en
+    **fotogramas sueltos** (`frm`, transformados alrededor de su centro con `tf`) que dejan una **estela roja** que se apaga (`ghost`,
+    filtro `GF`). Piezas: aura con marco nuevo (anillo de la dimensión roja con máscara, aros, aro en tramos y arcos con estela; todo
+    brinca adelante con el corte, `sk()`), letras A «Fotogramas saltados» / B «El corte» (la mitad de arriba adelantada y la de abajo
+    atrasada, se juntan en dos brincos) —**que escoja**—, título y fondo iguales, burbuja con fotogramas derechos, entrada (el fondo de
+    la sala es el vacío), robo grande (visión del futuro a color y los puntos que brincan), remontada «Las rondas que nadie vio» (sin
+    película: las rondas pasan de un brinco y el marcador sube a saltos), tablero perfecto y rompe ruletas (hueco redondo del vacío
+    alrededor de la ruleta). Caballo: el «Galope congelado» de la A.
   - 📨 **Kaiju volcán (Lava), 2.ª ronda** (dic 2026; el dueño pidió rehacerlo todo con el nivel de Papupistan/Caprini, menos el robo
     que derrite, y que las letras salgan de un «rayo atómico de lava»): `prop_lava2.js` → `lava2.mp4`. A «Aliento atómico» (cristales de
     ámbar que se encienden uno por uno y el rayo de lava) / B «Corazón del volcán» (costra que se rompe, pisadas que agrietan, erupción,
