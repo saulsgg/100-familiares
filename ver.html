@@ -1325,13 +1325,9 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 @keyframes entWt{50%{box-shadow:0 0 0 3px #ff8cc4,0 0 34px rgba(255,45,138,.95)}}
 #lteams li.ent-wait::after{content:'entrando…';position:absolute;right:12px;top:-10px;background:#ff2d8a;color:#fff;border-radius:99px;font:800 12px Rubik,sans-serif;padding:2px 10px;line-height:1.3;z-index:2}
 #lteams li.ent-hide{visibility:hidden}
-/* entrada de Lava (dic 2026): la capa va DENTRO de la fila y DEBAJO de su contenido (isolation), con su misma forma */
+/* entradas con su capa DENTRO de la fila y DEBAJO de su contenido (isolation), con su misma forma (Lava: el calor que le queda adentro; Arcoíris: su marco) */
 #lteams li[data-fxlv],li[data-fxlv]{isolation:isolate}
 .fx-lvb{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;z-index:-1;pointer-events:none;overflow:hidden}
-.fx-lvb .fx-lvr,.fx-lvb .fx-lvg{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;pointer-events:none;box-sizing:border-box}
-/* el aro de lava («Lava viva»): la textura recortada al borde con una máscara (content-box menos todo = solo el padding) */
-.fx-lvb .fx-lvr{padding:1px;opacity:0;background:url(img/kaiju/lava_tex.webp) 0 0/256px 128px,#8a2410;box-shadow:inset 0 0 0 1px rgba(42,12,5,.9);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.fx-lvb .fx-lvg{opacity:0}
 .lite #lteams li.ent-wait{animation:none}
 /* ===================== ENTREGA 2 (v76): PRESENTACIÓN DE EQUIPOS Y FINAL (j_show.js) =====================
    Escenario de 1280×720 que se escala a la pantalla. Sin gap en flex ni inset (Chrome 79). */
@@ -1426,12 +1422,8 @@ svg.l3-svg{clip-path:circle(50% at 50% 50%)}
 .kai-bm2{background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 24px,rgba(255,236,170,.6) 24px 32px,rgba(255,255,255,0) 32px 66px);mix-blend-mode:screen;-webkit-clip-path:polygon(0 44%,100% 22%,100% 78%,0 56%);clip-path:polygon(0 44%,100% 22%,100% 78%,0 56%);animation:kaiFlow .22s linear infinite}
 @keyframes kaiFlow{to{background-position:66px 0}}
 .lite .kai-bm2{animation:none}
-/* Lava: grietas que brillan dentro de la ficha que se derrite (se derriten con ella), los puntos con fuego y la tarjeta
+/* Lava: los puntos con fuego y la tarjeta
    del MVP que se queda brillando */
-#board .tile .fx-crk,.vit .vt-tile .fx-crk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible;mix-blend-mode:screen}
-.fx-crk path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.fx-crk .o{stroke:rgba(255,120,30,.6);stroke-width:5}
-.fx-crk .i{stroke:#fff0c0;stroke-width:1.8}
 .fly.fx-fire{color:#fff3c8!important;text-shadow:0 0 6px #ff9a2a,0 0 16px #ff5a10,0 0 30px #ff3a00;filter:drop-shadow(0 0 10px rgba(255,120,30,.9))}
 .fx-mvl{animation:fxMvl 1.4s ease-in-out infinite}
 @keyframes fxMvl{0%,100%{filter:drop-shadow(0 0 10px #ff8a1a) drop-shadow(0 0 26px rgba(255,90,10,.75))}50%{filter:drop-shadow(0 0 18px #ffc060) drop-shadow(0 0 44px rgba(255,90,10,.95))}}
@@ -2197,9 +2189,16 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 /* letras del kaiju «Lava» (dic 2026): lava viva con costra de roca oscura alrededor que late como magma (antes moradas) */
 @keyframes wrLava{0%,100%{color:#fff1b0;filter:brightness(1)}40%{color:#ffb347;filter:brightness(.88)}62%{color:#ffe27a;filter:brightness(1.22)}}
 .wrp.w-kaiju b{filter:drop-shadow(0 0 5px rgba(255,120,30,.55))}
-.chat-m .bub.bu-kaiju p,.shop-bu.bu-kaiju p{background:linear-gradient(160deg,transparent 46%,rgba(255,107,26,.55) 48%,transparent 52%),linear-gradient(20deg,transparent 60%,rgba(255,107,26,.45) 62%,transparent 65%),#23122e;color:#ffe7d1;box-shadow:inset 0 0 0 2px #ff6b1a,0 0 12px rgba(168,85,247,.7)}
-.chat-m .bub.bu-kaiju p::before,.shop-bu.bu-kaiju p::before{content:'';display:inline-block;width:1.6em;height:1.6em;margin:-.4em .3em -.4em 0;vertical-align:middle;border-radius:50%;background:#1a0b24 url(img/kaiju/lava_head.webp) center/cover;box-shadow:0 0 0 1.5px #ff6b1a,0 0 6px rgba(255,107,26,.7)}
-.chat-m .bub.bu-kaiju p b{color:#ffb38a}
+/* burbuja «Borde de lava» (Lava, dic 2026, aprobada): el borde del globo es lava que corre; al mandar (.tic) se pone al rojo blanco,
+   se enfría y le escurren gotitas (en la tele y la vitrina además FXP.lava.bu le echa gotas de verdad y vapor) */
+.chat-m .bub.bu-kaiju p,.shop-bu.bu-kaiju p{position:relative;border:4px solid transparent!important;background:linear-gradient(180deg,#341006,#1a0603) padding-box,url(img/kaiju/lava_tex.webp) 0 0/120px border-box!important;color:#ffeccc!important;box-shadow:0 0 14px rgba(255,110,20,.5),inset 0 -8px 12px rgba(255,90,10,.18)!important;animation:buLvA 6s linear infinite}
+.chat-m .bub.bu-kaiju p b,.shop-bu.bu-kaiju p b{color:#ffb347!important}
+@keyframes buLvA{from{background-position:0 0,0 0}to{background-position:0 0,120px 0}}
+.chat-m .bub.bu-kaiju.tic p,.shop-bu.bu-kaiju p.tic{animation:buLvA 6s linear infinite,buLvT 1.1s ease-out}
+@keyframes buLvT{0%{filter:brightness(2.6) sepia(1) saturate(4) hue-rotate(-12deg);transform:scale(1.06)}35%{filter:brightness(1.5) sepia(.6) saturate(2.5) hue-rotate(-15deg);transform:scale(1)}100%{filter:brightness(1) sepia(0) saturate(1) hue-rotate(0deg);transform:scale(1)}}
+.chat-m .bub.bu-kaiju.tic p::after,.shop-bu.bu-kaiju p.tic::after{content:'';position:absolute;left:12%;right:12%;top:100%;height:16px;pointer-events:none;opacity:0;background:radial-gradient(circle at 18% 0,#ffb347 0,#ffb347 3px,transparent 4px),radial-gradient(circle at 52% 0,#ff8a1a 0,#ff8a1a 4px,transparent 5px),radial-gradient(circle at 84% 0,#ffd27a 0,#ffd27a 3px,transparent 4px);animation:buLvD 1.2s ease-in .15s}
+@keyframes buLvD{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+.lite .chat-m .bub.bu-kaiju p,.lite .shop-bu.bu-kaiju p{animation:none}.lite .chat-m .bub.bu-kaiju.tic p::after,.lite .shop-bu.bu-kaiju p.tic::after{display:none}
 .kai-tx{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font:400 104px var(--disp,sans-serif);font:400 clamp(34px,8vw,104px) var(--disp,sans-serif);color:#ffe2c4;text-shadow:0 4px 0 #8a2b00,0 0 26px #ff6b1a,0 0 54px #a855f7;white-space:nowrap;animation:kaiTx 2.3s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes kaiTx{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(-3deg)}26%{transform:translate(-50%,-50%) scale(1) rotate(2deg)}32%{transform:translate(-50%,-50%) rotate(-1deg)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
 .lite .aus-kaiju,.lite .j-say.w-kaiju #saytx .l2-c,.lite .wrp.w-kaiju .l2-c{animation:none}
@@ -3672,8 +3671,8 @@ const WRIN={
   mar:{k:[{opacity:0,transform:'translateY(95%) rotate(22deg)'},{opacity:1,transform:'translateY(-28%) rotate(-10deg)',offset:.55},{transform:'translateY(9%) rotate(4deg)',offset:.8},{opacity:1,transform:'translateY(0) rotate(0deg)'}],d:720,s:40,e:'ease-out'},
   sombra:{k:[{opacity:0,transform:'perspective(240px) rotateX(-95deg)'},{opacity:1,transform:'perspective(240px) rotateX(18deg)',offset:.7},{opacity:1,transform:'perspective(240px) rotateX(0deg)'}],d:500,s:50,or:'50% 100%'},
   holo:{k:[{opacity:0,transform:'scaleY(0)',filter:'hue-rotate(0deg) brightness(2.2)'},{opacity:.65,transform:'scaleY(1.25)',filter:'hue-rotate(180deg) brightness(1.6)',offset:.5},{opacity:.4,transform:'scaleY(1.1)',offset:.65},{opacity:1,transform:'scaleY(1)',filter:'hue-rotate(360deg) brightness(1)'}],d:640,s:40,or:'50% 100%',e:'ease-out'},
-  /* kaiju «Lava» (dic 2026): cada letra brota de abajo como lava al rojo blanco, rebota y se enfría a su color; al final pisotón */
-  kaiju:{k:[{opacity:0,transform:'translateY(110%) scale(.45,1.6)',filter:'brightness(3)'},{opacity:1,transform:'translateY(-38%) scale(1.15,.86)',filter:'brightness(2.3)',offset:.5},{transform:'translateY(7%) scale(.94,1.06)',filter:'brightness(1.5)',offset:.74},{opacity:1,transform:'translateY(0) scale(1,1)',filter:'brightness(1)'}],d:560,s:55,o:'rnd',e:'ease-out',or:'50% 100%',sh:1},
+  /* kaiju «Lava», «Salen del rayo» (dic 2026, aprobadas): el rayo de lava barre la palabra y cada letra sale justo por donde pasa (wrLavaIn, abajo) */
+  kaiju:{f:(b,snd)=>wrLavaIn(b,snd)},
   creador:{f:(b,snd)=>wrAtmIn(b,snd)},   /* «Atemporal»: aparecen rebobinando (wrAtmIn, abajo) */
   glitch:{f:(b,snd)=>wrPapuIn(b,snd)},
   capri:{f:(b,snd)=>wrCapIn(b,snd)},   /* «Letras hackeadas» del set «Caprini» (demo, dic 2026; wrCapIn, abajo) */   /* «Papupistan» (v91, antes «glitch»): el poder de cámara lenta con ecos verdes (wrPapuIn, abajo) */
@@ -3799,6 +3798,21 @@ function wrAtmIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));
 const PPSV=[[300,88,60],[274,86,64],[240,90,66],[208,92,66],[188,90,76]];
 function ppSV(u,a,dl){u=Math.max(0,Math.min(1,u));const f=u*(PPSV.length-1),i=Math.min(PPSV.length-2,Math.floor(f)),t=f-i,A=PPSV[i],B=PPSV[i+1];
   const h=Math.round(A[0]+(B[0]-A[0])*t),s=Math.round(A[1]+(B[1]-A[1])*t),l=Math.min(96,Math.round(A[2]+(B[2]-A[2])*t)+(dl||0));return a==null?`hsl(${h},${s}%,${l}%)`:`hsla(${h},${s}%,${l}%,${a})`}
+/* letras de Lava «Salen del rayo» (dic 2026, aprobadas): en la tele, el rayo atómico de lava barre la palabra y cada letra va SALIENDO
+   justo por donde pasa su punta, al rojo blanco, y se enfría escurriendo gotitas (FXP.lava.wr en j_fxp.js, que deja window.__lavaWr).
+   En el celular (no trae ese motor) y en teles viejas, la sencilla: de izquierda a derecha cada letra se destapa al rojo blanco y se
+   enfría a su color. */
+function wrLavaIn(box,snd){const big=window.__lavaWr,dc=document.documentElement.classList,low=dc.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(big&&!low)try{const r=big(box,snd);if(r)return r}catch(e){}
+  let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));cs=cs.filter(c=>(c.textContent||'').trim());const n=cs.length;if(!n)return 0;
+  const st=Math.min(110,n>1?1100/(n-1):110),D=900,F0='inset(-50% 100% -50% -50%)',F1='inset(-50% -50% -50% -50%)';let end=0;
+  cs.forEach((el,i)=>{const dl=Math.round(i*st);
+    try{el.animate([{clipPath:F0,filter:'brightness(3) sepia(0) saturate(0) hue-rotate(0deg) drop-shadow(0 0 6px #ffd27a)'},
+      {clipPath:F1,filter:'brightness(2.2) sepia(1) saturate(5) hue-rotate(-15deg) drop-shadow(0 0 8px #ff8a1a)',offset:.25},
+      {clipPath:F1,filter:'brightness(1.4) sepia(.6) saturate(3) hue-rotate(-15deg) drop-shadow(0 0 4px #e2540f)',offset:.6},
+      {clipPath:F1,filter:'brightness(1) sepia(0) saturate(1) hue-rotate(0deg) drop-shadow(0 0 0 rgba(226,84,15,0))'}],{duration:D,delay:dl,easing:'linear',fill:'backwards'})}catch(e){}
+    if(snd)setTimeout(snd,dl);end=Math.max(end,dl+D)});
+  return end}
 function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
   const old=box.__ppu;if(old){old.a.forEach(a=>{try{a.cancel()}catch(e){}});old.t.forEach(clearTimeout);old.r()}
   [].slice.call(box.querySelectorAll('.ppx')).forEach(e=>e.remove());
@@ -4153,10 +4167,10 @@ AU.creador={n:'Atemporal',k:'creador',t:'Instante detenido',sub:'Aura del set «
   for(let k=0;k<2;k++){const a=k*180+40;i+=`<path d="${ap(126,a,a+110)}" fill="none" stroke="${G}" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>`}
   return{b:`<circle cx="100" cy="100" r="112" fill="none" stroke="${G}" stroke-opacity=".18" stroke-width="14"/><circle cx="100" cy="100" r="108" fill="none" stroke="${G}" stroke-width="2.4"/>${o}`,f:i}}};
 
-/* ===================== «LAVA» (aura del set de temporada «Kaiju volcán», 1.er lugar; dic 2026) =====================
-   Antes era un anillo con franjas que giraba (parecía de tigre). Ahora: un anillo de magma (lava que brilla y corre por
-   debajo de placas de costra oscura), burbujitas que revientan, los rayos morados de siempre que truenan alrededor y
-   brasas que suben; arriba a la derecha su cristal de ámbar, que salta cada 6 s. Va en la clase de siempre (.aus-kaiju). */
+/* ===================== «LAVA» (aura del set de temporada «Kaiju volcán», 1.er lugar) =====================
+   dic 2026, «Magma vivo» (la escogió el dueño en la 5.ª ronda, sin anillos): un anillo de lava viva (tramos de lava que corren a
+   distinto paso sobre costra oscura), un destello que lo recorre, un pulso de calor y brasas que suben. Antes era el «Anillo de
+   magma» con rayos morados y cristales. Va en la clase de siempre (.aus-kaiju). */
 /* la textura de lava, chiquita (la pone fuente/kaiju/aura_tex.py) */
 /* LVT> */const LVT='data:image/webp;base64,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';/* <LVT */
 /* evento Navidad a Reyes (plan grande, dic 2026; dibujo provisional, demo): exclusiva de la ficha de evento */
@@ -4221,52 +4235,23 @@ AU.capri={n:'Campo magnético',k:'capri',shop:1,t:'Campo magnético',sub:'Aura d
   /* chispitas sobre el aro */
   [[40,.3],[150,1.2],[250,2],[330,.8]].forEach(([a,o])=>{const[x,y]=pol(112,a);fr+=`<circle cx="${x}" cy="${y}" r="3.4" fill="${RW}" opacity="0"><animate attributeName="opacity" values="0;1;0;0" dur="1.5s" keyTimes="0;.1;.25;1" begin="-${o}s" repeatCount="indefinite"/></circle>`});
   return{b,f:fr}}};
-AU.kaiju={n:'Lava',k:'kaiju',shop:1,t:'Anillo de magma',sub:'Aura del set «Kaiju volcán»',em:'',snap:1.3,
- g(p,D){const RM=111,OL='#2a0c05';
-  D.push(`<radialGradient id="${p}M" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="${RM+10}"><stop offset="${f((RM-10)/(RM+10))}" stop-color="#c2300a"/><stop offset="${f((RM-3)/(RM+10))}" stop-color="#ff7a14"/><stop offset="${f(RM/(RM+10))}" stop-color="#ffd23f"/><stop offset="${f((RM+3)/(RM+10))}" stop-color="#ff7a14"/><stop offset="1" stop-color="#b0280a"/></radialGradient>`);
-  /* brillo de atrás: naranja que late y un poco de morado de tormenta */
-  let b=`<g>${halo(p,D,'#a855f7',122,160,.38)}</g><g>${halo(p,D,'#ff6a10',116,152,.85)}${A('opacity','.7;1;.7',2.4)}</g>`;
-  /* el anillo de magma: la misma lava del letrero y del borde de la entrada (placas de costra con vetas que brillan),
-     que corre despacio, con su contorno oscuro parejo y la orilla de lava brillante por dentro y por fuera */
-  D.push(`<pattern id="${p}T" patternUnits="userSpaceOnUse" width="150" height="75"><image href="${LVT}" width="150" height="75"/>${AT('translate','0 0;-150 0',9)}</pattern>`.replace('<animateTransform attributeName="transform"','<animateTransform attributeName="patternTransform"'));
-  b+=circ(RM,OL,25)+circ(RM,'#ff7a14',21)+circ(RM,`url(#${p}T)`,21,'stroke-opacity=".78"');
-  b+=`<g>${circ(RM+9.6,'#ffb347',1.8)}${circ(RM-9.6,'#ffb347',1.8)}${A('opacity','.55;1;.55',2.4)}</g>`+circ(RM+11.4,OL,1.6)+circ(RM-11.4,OL,1.6);
-  /* burbujitas que se inflan y revientan sobre la lava */
-  let bb='';[[30,2.2,0],[110,2.8,.9],[205,2.4,1.7],[290,3,.4],[150,2.6,2.3],[350,2.2,1.3]].forEach(([a,d,o])=>{const[x,y]=pol(RM+(a%3)-1,a);
-    bb+=`<g transform="translate(${x} ${y})"><g><circle r="4.2" fill="#ffd23f" stroke="#ff8a1a" stroke-width="1.4"/><circle cx="-1.3" cy="-1.3" r="1.2" fill="#fffbd0"/>${AT('scale','0;0;1;1.25;0',d,`keyTimes="0;.45;.8;.9;1" begin="-${o}s"`)}${A('opacity','1;1;1;.6;0',d,`keyTimes="0;.45;.8;.9;1" begin="-${o}s"`)}</g></g>`});
-  b+=bb;
-  /* los rayos morados (los de siempre): salen disparados del anillo hacia afuera (se dibujan de adentro hacia afuera en
-     un instante), con ramitas, tres capas (brillo morado, violeta y centro blanco) y una chispa donde nacen */
-  const bolt=(a,s,sd)=>{const sa=Math.sin(a*R),ca=Math.cos(a*R),O=pol(RM+12,a),lim=158/Math.max(Math.abs(sa),Math.abs(ca)),L=Math.min(62,lim-RM-16),n=5,
-        at=(t,l)=>[f(O[0]+sa*t+ca*l),f(O[1]-ca*t+sa*l)],P=[];
-      for(let i=0;i<=n;i++){const t=i/n;P.push(at(t*L,i?(rnd(sd+i)-.5)*13+s*t*7:0))}
-      const fk=(k,dir,sd2)=>{const[x0,y0]=P[k],an=Math.atan2(y0-100,x0-100)+dir*.6,q=[P[k]];let x=x0,y=y0;for(let i=1;i<=2;i++){x+=Math.cos(an)*L*.16+(rnd(sd2+i)-.5)*5;y+=Math.sin(an)*L*.16+(rnd(sd2+i+3)-.5)*5;q.push([f(x),f(y)])}return q};
-      const D2=q=>'M'+q.map(v=>v.join(' ')).join('L');return[D2(P),D2(fk(2,s,sd+20)),D2(fk(3,-s,sd+40)),O]};
-  const fk='0;.7;.72;.75;.77;.79;.82;1',fv='0;0;1;.2;0;1;0;0';
-  let ry='';[[318,1,1.8,0],[140,-1,2.5,.7],[228,1,2.1,1.5],[100,-1,3.1,2.2],[185,1,2.8,.3]].forEach(([a,s,d,o],k)=>{const[M,F1,F2,O]=bolt(a,s,k*31+7),bg=`begin="-${o}s"`;
-    const lay=(w,c,op)=>[M,F1,F2].map((q,j)=>`<path d="${q}" pathLength="1" stroke-dasharray="1 1" stroke="${c}" stroke-width="${j?f(w*.6):w}" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="${op}">${A('stroke-dashoffset','1;1;0;0;0;0;0;1',d,`keyTimes="0;.7;${j?.74:.72};.75;.77;.79;.82;1" ${bg}`)}</path>`).join('');
-    ry+=`<g opacity="0">${lay(10,'#7c3aed',.35)}${lay(5.5,'#c084fc',.9)}${lay(2.2,'#fdf4ff',1)}<circle cx="${O[0]}" cy="${O[1]}" r="4" fill="#f3e8ff" opacity=".85">${A('r','0;0;4.5;2;0;4;0;0',d,`keyTimes="${fk}" ${bg}`)}</circle>${A('opacity',fv,d,`keyTimes="${fk}" ${bg}`)}</g>`});
-  /* el anillo también da el destello morado (como antes) */
-  b+=`<g opacity="0">${circ(RM+13,'#c084fc',4)}${circ(RM-13,'#e9d5ff',2)}${A('opacity',fv,1.8,`keyTimes="${fk}"`)}</g>`+ry;
-  /* enfrente: brasas que suben del anillo y sus cristales de la espalda (ámbar), arriba a la derecha */
-  let em='';[[-50,2.2,0],[-20,2.6,.8],[10,2.4,1.6],[35,2.8,.4],[60,2.3,1.2],[-70,2.5,2]].forEach(([a,d,o],i)=>{const[x,y]=pol(RM+6,a);
-    em+=`<circle cx="${x}" cy="${y}" r="${i%2?2.2:2.8}" fill="${i%3?'#ffb347':'#ffe27a'}" opacity="0">${AT('translate',`0 0;${(i%2?-1:1)*6} -26;${(i%2?1:-1)*4} -50`,d,`begin="-${o}s"`)}${A('opacity','0;1;0',d,`begin="-${o}s"`)}</circle>`});
-  /* el cristal: prisma de 3 caras (clara, media y oscura) con punta, contorno parejo y su brillo; 3 cristales sobre un
-     pedazo de roca con una grieta de magma; la luz de adentro late y le salen destellitos en las puntas */
-  D.push(`<radialGradient id="${p}C" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#ffd060" stop-opacity=".75"/><stop offset=".55" stop-color="#ff8a1a" stop-opacity=".3"/><stop offset="1" stop-color="#ff6a10" stop-opacity="0"/></radialGradient>`);
-  const OC='#5a1606',xt=(cx,by,w,h,rot,k)=>{const hw=w/2,sh=h*.2,pt=[cx,by-h],L=[cx-hw,by-h+sh],R=[cx+hw,by-h+sh],BL=[cx-hw,by],BR=[cx+hw,by],MI=[cx-hw*.15,by-h+sh*1.25],MB=[cx-hw*.15,by];
-      const P=q=>q.map(v=>f(v[0])+' '+f(v[1])).join('L');
-      return `<g transform="rotate(${rot} ${cx} ${by})"><path d="M${P([L,pt,MI,MB,BL])}Z" fill="#ffe9a0"/><path d="M${P([pt,R,BR,MB,MI])}Z" fill="#ff9a1f"/><path d="M${P([R,BR,[cx+hw*.55,by],[cx+hw*.55,by-h+sh*.7]])}Z" fill="#e2630f"/>`+
-        `<path d="M${P([[cx-hw*.62,by-h+sh*1.3],[cx-hw*.42,by-h+sh*1.1],[cx-hw*.42,by-h*.25],[cx-hw*.62,by-h*.18]])}Z" fill="#fffbe6"/>`+
-        `<path d="M${P([MI,MB,[cx+hw*.55,by],[cx+hw*.55,by-h+sh*.7],MI])}Z" fill="#fff3b0" opacity="0">${A('opacity','0;.55;0',2.4,`begin="-${k*.6}s"`)}</path>`+
-        `<path d="M${P([BL,L,pt,R,BR])}" fill="none" stroke="${OC}" stroke-width="3" stroke-linejoin="round"/><path d="M${P([pt,MI,MB])}" fill="none" stroke="${OC}" stroke-width="1.6" stroke-linejoin="round" opacity=".7"/></g>`};
-  const tw=(x,y,r,o)=>`<g transform="translate(${x} ${y})"><g>${star4(0,0,r,'#fffbe6')}${AT('scale','0;0;1.2;0;0',2.4,`keyTimes="0;.5;.6;.75;1" begin="-${o}s"`)}</g></g>`;
-  const cr=`<g transform="translate(146 -66) scale(1.22)"><circle cx="34" cy="40" r="40" fill="url(#${p}C)">${A('opacity','.6;1;.6',2.4)}</circle>`+
-    `<g>${AT('rotate','0 34 64;0 34 64;0 34 64;-10 34 64;-7 34 64;0 34 64',6,'keyTimes="0;.33;.66;.7;.86;1"')}`+
-    xt(17,60,13,30,-24,1)+xt(51,60,12,27,22,2)+xt(34,58,17,48,0,0)+
-    `<path d="M8 70C9 60 19 56 27 59C33 53 44 53 50 58C58 55 64 61 62 70Z" fill="#3a1a12" stroke="#2a0c05" stroke-width="3" stroke-linejoin="round"/><path d="M18 64L26 66L33 62L41 66L50 63" fill="none" stroke="#ff8a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${A('stroke','#ff8a1a;#ffd23f;#ff8a1a',2.4)}</path>`+
-    tw(34,8,7,0)+tw(6,30,5,1.1)+tw(63,34,5,1.7)+`</g></g>`;
-  return{b,f:em+cr}}};
+AU.kaiju={n:'Lava',k:'kaiju',shop:1,t:'Magma vivo',sub:'Aura del set «Kaiju volcán»',em:'',snap:1.3,
+ g(p,D){const T=4,rot=(d,rev,fr)=>`<animateTransform attributeName="transform" type="rotate" from="${fr||0} 100 100" to="${(fr||0)+(rev?-360:360)} 100 100" dur="${d}s" ${RG}/>`;
+  D.push(`<radialGradient id="${p}H" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="146"><stop offset=".66" stop-color="#ff5a0a" stop-opacity="0"/><stop offset=".78" stop-color="#ff6a14" stop-opacity=".45"/><stop offset=".9" stop-color="#c2410c" stop-opacity=".16"/><stop offset="1" stop-color="#8a1a04" stop-opacity="0"/></radialGradient>`);
+  /* atrás: el brillo que late, la costra (rojo oscuro) y encima tramos de lava que corren a distinto paso (naranja, ámbar y su
+     centro claro) y placas de costra oscura que pasan despacio */
+  const b=`<circle cx="100" cy="100" r="146" fill="url(#${p}H)">${A('opacity','.75;1;.75',2.2)}</circle>`+circ(112,'#3a0a02',22)+circ(112,'#a8240a',18)+
+    `<g>${rot(9)}${circ(112,'#ff6a14',13,'stroke-dasharray="46 10 22 16 30 12" stroke-linecap="round"')}</g>`+
+    `<g>${rot(6.5,1,40)}${circ(112,'#ffb347',7,'stroke-dasharray="20 34 9 26 14 40" stroke-linecap="round"')}</g>`+
+    `<g>${rot(4,0,80)}${circ(112,'#fff0c0',2.4,'stroke-dasharray="10 50 4 36 7 60" stroke-linecap="round"')}</g>`+
+    `<g>${rot(16,0,15)}${circ(112,'#260602',15,'stroke-dasharray="26 38 14 52 20 46" stroke-linecap="butt" opacity=".82"')}</g>`;
+  /* enfrente: un destello que recorre el anillo, un pulso de calor y brasas que suben de la parte de arriba */
+  let em='';for(let i=0;i<9;i++){const a=(-150+i*15+(i%2)*6)*R,x=f(100+Math.cos(a)*112),y=f(100+Math.sin(a)*112),d=f((i*.37)%1.6),du=f(1.6+(i%3)*.3);
+    em+=`<circle cx="${x}" cy="${y}" r="${f(1.4+(i%3)*.6)}" fill="#ffd27a" opacity="0">${AT('translate',`0 0;${i%2?6:-6} -46`,du,`begin="-${d}s"`)}${A('opacity','0;1;.8;0',du,`keyTimes="0;.15;.6;1" begin="-${d}s"`)}</circle>`}
+  const fr=`<circle cx="100" cy="100" r="112" fill="none" stroke="#fff3c4" stroke-width="8" stroke-dasharray="70 634" stroke-linecap="round" opacity="0">`+
+      `${A('stroke-dashoffset','0;-704',T,'keyTimes="0;1" calcMode="spline" keySplines=".4 0 .2 1"')}${A('opacity','0;0;.95;.95;0',T,'keyTimes="0;.08;.15;.7;.85"')}</circle>`+
+    `<circle cx="100" cy="100" r="112" fill="none" stroke="#ff8a1a" stroke-width="24" opacity="0">${A('opacity','0;0;.35;0;0',T,'keyTimes="0;.1;.2;.5;1"')}</circle>`+em;
+  return{b,f:fr}}};
 
 /* ===================== ARMAR LAS IMÁGENES Y EL CSS ===================== */
 const MIT=['rompe','invicto','perfecto','gente','remontada','luz','travieso','muralla','bicampeon'],SEC=['gemelos','tigres','filo','destino','mente'],LEG=['imparable','gigantes'];
@@ -4366,8 +4351,8 @@ const SHOP=[
   /* pase de temporada (plan grande): títulos de los niveles 10, 20 y 30 */
   {id:'ti_pase1',k:'ti',r:2,n:'Pasajero Frecuente',ns:1,ps:10},{id:'ti_pase2',k:'ti',r:3,n:'Coleccionista de Estrellas',ns:1,ps:20},{id:'ti_pase3',k:'ti',r:4,n:'Leyenda del Pase',ns:1,ps:30},
   /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
-  {id:'au_kaiju',k:'au',r:5,n:'Aura de kaiju volcán',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras de lava',ns:1,tp:1},
-  {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja de kaiju',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: ¡llegó el kaiju!',ns:1,tp:1},
+  {id:'au_kaiju',k:'au',r:5,n:'Aura «Magma vivo»',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras «Salen del rayo»',ns:1,tp:1},
+  {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja «Borde de lava»',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: «Nace del rayo»',ns:1,tp:1},
   /* letras de tus respuestas en la pantalla */
   /* set «Caprini» (regalo, dic 2026; DEMO en rojo): puro efecto de una IA rebelde que controla los campos electromagnéticos
      (rayos rojos, «reinicio» de la pantalla, interferencia), sin personaje. */
@@ -4410,8 +4395,8 @@ const PWM=[{k:'st',e:'💰',n:'Robo grande',d:'Sale cuando tú haces un robo gra
   {k:'rm',e:'🚀',n:'Remontada',d:'Sale cuando tu equipo gana después de ir perdiendo por 100 puntos o más'},
   {k:'br',e:'💥',n:'Rompe ruletas',d:'Sale cuando tú rompes la ruleta al aventarla'},
   {k:'pn',e:'🏇',n:'Por una nariz',d:'Sale cuando ganas el botón en una foto final (por menos de 0.025 s)'}];
-const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'Las fichas robadas se calientan, se derriten y gotean en un charco de lava; se enfrían como costra y se rompen en pedazos, y los puntos vuelan con fuego a tu marcador'},
-  {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
+const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fundición',d:'Un rayo de lava sale del logo de tu equipo y barre las fichas robadas: se vuelven lava, se derriten y gotean en un charco; quedan como letras de lava y el número de tu marcador se funde y se vuelve a forjar con el total nuevo'},
+  {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Corona de magma',d:'Tres anillos de lava suben y giran alrededor de tu tarjeta de MVP, se cierran sobre ella y estalla; te queda una corona de flamitas y tu tarjeta brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
   {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta y todo se pone verde; las fichas robadas viajan a tu marcador dejando sus ecos de colores y, al llegar, sus ecos las alcanzan; luego el tiempo regresa de golpe'},
   {id:'capri_st',m:'st',fx:'capri',r:5,e:'🔄',n:'Reinicio',d:'Al robar, la pantalla se apaga como tele vieja, una terminal roja «reinicia el sistema» y pasa los puntos a tu equipo; al prender, una mira se cierra sobre tu marcador y se queda brillando en rojo'},
@@ -4784,10 +4769,25 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
       [0,1,2].forEach(i=>{const s=mk(c.fx,`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${zz()}" fill="none" stroke="#ff2a3a" stroke-width="6" stroke-opacity=".35" stroke-linejoin="round"/><polyline points="${zz()}" fill="none" stroke="#fff0f2" stroke-width="1.6" stroke-linejoin="round"/></svg>`,`width:${w}px;height:${h}px`);
         an(s,[{opacity:0},{opacity:0,offset:.2+i*.07},{opacity:1,offset:.22+i*.07},{opacity:0,offset:.26+i*.07},{opacity:1,offset:.3+i*.07},{opacity:0,offset:.34+i*.07},{opacity:0}],{duration:ms})});
       const sl=mk(c.fx,'',`width:${w}px;height:${h}px;background:repeating-linear-gradient(0deg,rgba(255,40,60,.3) 0 2px,transparent 2px 5px)`);an(sl,[{opacity:0},{opacity:0,offset:.42},{opacity:1,offset:.46},{opacity:0,offset:.66},{opacity:0}],{duration:ms})},
-    kaiju(el,c,ms){const{w,h}=c,k=sc(c,1);const bg=mk(c.fx,'',`width:${w}px;height:${h}px;background:radial-gradient(${w}px ${h*1.4}px at 50% 120%,#ff5a1f,#7a1408 55%,transparent 90%)`);an(bg,[{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}],{duration:ms});
-      [.1,.35].forEach(t=>tset(()=>elAn(el,[{transform:'translate(0,0)'},{transform:'translate(-4px,3px)'},{transform:'translate(4px,-3px)'},{transform:'translate(-2px,2px)'},{transform:'translate(0,0)'}],{duration:300}),ms*t));
-      for(let i=0;i<18;i++){const e=mk(c.fx,'',`width:${R(3,6)}px;height:${R(3,6)}px;border-radius:50%;background:${['#ffd23f','#ff8a1a','#ff4d1a'][i%3]};box-shadow:0 0 6px #ff8a1a`),x=R(0,w);an(e,[{transform:`translate(${x}px,${h+4}px)`,opacity:1},{transform:`translate(${x+R(-20,20)}px,${R(0,h*.6)}px)`,opacity:0}],{duration:R(ms*.4,ms*.8),delay:R(0,ms*.4)})}
-      const t=mk(c.fx,'🌋',`font-size:${40*k}px`);an(t,[{transform:`translate(${w-70*k}px,${h}px)`,opacity:0},{transform:`translate(${w-70*k}px,${h/2-20*k}px)`,opacity:1,offset:.3},{transform:`translate(${w-70*k}px,${h/2-20*k}px)`,opacity:1,offset:.8},{transform:`translate(${w-70*k}px,${h/2-20*k}px)`,opacity:0}],{duration:ms});bounce(el,ms)},
+    /* Lava «Nace del rayo» en chiquito (celular, probador y vista previa): la tarjeta se oscurece, la luz se carga en la orilla, el
+       rayo la cruza, su cola se recoge de izquierda a derecha y detrás va quedando el borde forjado al rojo vivo (dos puntos de luz
+       lo sueldan) y la tarjeta que sale caliente y se enfría, con unas gotitas; la de la tele es FXP.lava.ent (j_fxp.js) */
+    kaiju(el,c,ms){const{w,h}=c,k=sc(c,1),bh=Math.max(10,h*.42),I=(t,r,b,l)=>`inset(${t}% ${r}% ${b}% ${l}%)`,br=c.fx.style.borderRadius||'14px';
+      const dk=mk(c.fx,'',`width:${w}px;height:${h}px;background:rgba(14,4,2,.74)`);
+      an(dk,[{opacity:0,clipPath:I(0,0,0,0)},{opacity:1,clipPath:I(0,0,0,0),offset:.14},{opacity:1,clipPath:I(0,0,0,0),offset:.42},{opacity:1,clipPath:I(0,0,0,100),offset:.8},{opacity:0,clipPath:I(0,0,0,100)}],{duration:ms,easing:'ease-in-out'});
+      const cg=mk(c.fx,'',`left:${-bh}px;top:${h/2-bh}px;width:${bh*2}px;height:${bh*2}px;border-radius:50%;background:radial-gradient(circle,#fffbe6,#ffd23f 25%,rgba(255,138,26,.6) 50%,rgba(255,80,10,0) 72%)`);
+      an(cg,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.1)',offset:.22},{opacity:.9,transform:'scale(.8)',offset:.36},{opacity:0,transform:'scale(.5)',offset:.5},{opacity:0,transform:'scale(.5)'}],{duration:ms});
+      const bm=mk(c.fx,'',`top:${h/2-bh/2}px;width:${w}px;height:${bh}px;border-radius:${bh/2}px;background:linear-gradient(180deg,rgba(255,80,10,0),#ff6a14 18%,#ffb347 34%,#fff8e0 50%,#ffb347 66%,#ff6a14 82%,rgba(255,80,10,0));box-shadow:0 0 ${(12*k).toFixed(1)}px #ff8a1a`);
+      an(bm,[{opacity:0,clipPath:I(0,100,0,0)},{opacity:0,clipPath:I(0,100,0,0),offset:.22},{opacity:1,clipPath:I(0,0,0,0),offset:.36},{opacity:1,clipPath:I(0,0,0,0),offset:.42},{opacity:1,clipPath:I(0,0,0,100),offset:.8},{opacity:0,clipPath:I(0,0,0,100)}],{duration:ms,easing:'ease-in-out'});
+      const fr=mk(c.fx,'',`width:${w}px;height:${h}px;border-radius:${br};box-shadow:inset 0 0 0 ${(3*k).toFixed(1)}px #fff3c4,inset 0 0 ${(10*k).toFixed(1)}px ${(2*k).toFixed(1)}px rgba(255,138,26,.9)`);
+      an(fr,[{opacity:1,clipPath:I(0,100,0,0),filter:'brightness(1.6) hue-rotate(0deg)'},{opacity:1,clipPath:I(0,100,0,0),filter:'brightness(1.6) hue-rotate(0deg)',offset:.42},{opacity:1,clipPath:I(0,0,0,0),filter:'brightness(1.2) hue-rotate(-10deg)',offset:.8},{opacity:0,clipPath:I(0,0,0,0),filter:'brightness(.7) hue-rotate(-25deg)'}],{duration:ms,easing:'ease-in-out'});
+      const s=Math.max(14,h*.5);[0,h].forEach(y=>{const p=mk(c.fx,'',`width:${s}px;height:${s}px;border-radius:50%;background:radial-gradient(circle,#fffbe6,#ffd23f 35%,rgba(255,138,26,0) 70%)`);
+        an(p,[{opacity:0,transform:`translate(${-s/2}px,${y-s/2}px)`},{opacity:0,transform:`translate(${-s/2}px,${y-s/2}px)`,offset:.42},{opacity:1,transform:`translate(${-s/2}px,${y-s/2}px)`,offset:.44},{opacity:1,transform:`translate(${w-s/2}px,${y-s/2}px)`,offset:.8},{opacity:0,transform:`translate(${w-s/2}px,${y-s/2}px)`}],{duration:ms,easing:'ease-in-out'})});
+      for(let i=0;i<6;i++){const x=R(.08,.92)*w,d=R(3,5)*k,e=mk(c.fx,'',`width:${d.toFixed(1)}px;height:${d.toFixed(1)}px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe0,#ffd23f 40%,#e2480f);box-shadow:0 0 0 1px #7a1604`);
+        an(e,[{opacity:0,transform:`translate(${x}px,${h-d}px)`},{opacity:1,transform:`translate(${x}px,${h-d/2}px)`,offset:.2},{opacity:0,transform:`translate(${x}px,${h+12*k}px)`}],{duration:ms*.3,delay:ms*(.44+.36*x/w),easing:'ease-in',fill:'backwards'})}
+      const bo=mk(c.fx,'',`left:${w-bh}px;top:${h/2-bh}px;width:${bh*2}px;height:${bh*2}px;border-radius:50%;background:radial-gradient(circle,#fffbe6,rgba(255,179,71,.8) 30%,rgba(255,106,20,0) 70%)`);
+      an(bo,[{opacity:0,transform:'scale(.3)'},{opacity:0,transform:'scale(.3)',offset:.78},{opacity:1,transform:'scale(1.2)',offset:.84},{opacity:0,transform:'scale(1.6)'}],{duration:ms});
+      if(el!==document.body&&el!==document.documentElement)tset(()=>elAn(el,[{filter:'brightness(2.4) sepia(0) saturate(0)'},{filter:'brightness(1.6) sepia(1) saturate(4)',offset:.35},{filter:'brightness(1) sepia(0) saturate(1)'}],{duration:ms*.6}),ms*.42)},
     creador(el,c,ms){CARD.corona(el,c,ms);tset(()=>CARD.confeti(el,c,ms*.6),ms*.3)}
   };
   /* ---- mítica: toma toda la sala un instante, con su luz ---- */

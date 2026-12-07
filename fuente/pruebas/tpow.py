@@ -188,7 +188,7 @@ async def main():
         await until(g,LS+'.every(n=>__j.efx.sndBuf[n]&&__j.efx.sndBuf[n].duration>0)',10000); ok(True,'se preparan junto con los demás sonidos de la tele (antes de su momento)')
         r=await g.evaluate("""(async()=>{const F=__j.fxp.lava,L=__j.efx.sndLog,el=document.querySelector('#tm1'),w=(p,ms)=>Promise.race([Promise.resolve(p),new Promise(r=>setTimeout(r,ms))]);
           L.length=0;await w(F.mv({el,t:1}),6000);const mv=L.slice();L.length=0;await w(F.cl({t:1}),4000);return [mv,L.slice()]})()""")
-        ok(r[0]==['lava:carga','lava:rugido','lava:aliento','lava:explosion'],'MVP: carga → rugido → aliento con la explosión donde sale: %s'%r[0])
+        ok(r[0]==['lava:carga','lava:rugido','lava:explosion'],'MVP «Corona de magma»: carga → rugido → explosión al cerrarse los anillos: %s'%r[0])
         ok(r[1][:1]==['lava:pisoton'] and 'lava:explosion' in r[1],'ganar sin robos: pisotón con el temblor: %s'%r[1])
         # ---- el paquete de Lava de verdad (que no truene): sus 3 poderes y su entrada, normales y ligeros
         r=await g.evaluate("""(async()=>{const F=__j.fxp.lava,e=[];const go=async(f,o)=>{try{await Promise.race([Promise.resolve(f(o)),new Promise(r=>setTimeout(r,6000))])}catch(x){e.push(String(x))}};

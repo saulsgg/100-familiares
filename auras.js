@@ -215,10 +215,10 @@ AU.creador={n:'Atemporal',k:'creador',t:'Instante detenido',sub:'Aura del set «
   for(let k=0;k<2;k++){const a=k*180+40;i+=`<path d="${ap(126,a,a+110)}" fill="none" stroke="${G}" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>`}
   return{b:`<circle cx="100" cy="100" r="112" fill="none" stroke="${G}" stroke-opacity=".18" stroke-width="14"/><circle cx="100" cy="100" r="108" fill="none" stroke="${G}" stroke-width="2.4"/>${o}`,f:i}}};
 
-/* ===================== «LAVA» (aura del set de temporada «Kaiju volcán», 1.er lugar; dic 2026) =====================
-   Antes era un anillo con franjas que giraba (parecía de tigre). Ahora: un anillo de magma (lava que brilla y corre por
-   debajo de placas de costra oscura), burbujitas que revientan, los rayos morados de siempre que truenan alrededor y
-   brasas que suben; arriba a la derecha su cristal de ámbar, que salta cada 6 s. Va en la clase de siempre (.aus-kaiju). */
+/* ===================== «LAVA» (aura del set de temporada «Kaiju volcán», 1.er lugar) =====================
+   dic 2026, «Magma vivo» (la escogió el dueño en la 5.ª ronda, sin anillos): un anillo de lava viva (tramos de lava que corren a
+   distinto paso sobre costra oscura), un destello que lo recorre, un pulso de calor y brasas que suben. Antes era el «Anillo de
+   magma» con rayos morados y cristales. Va en la clase de siempre (.aus-kaiju). */
 /* la textura de lava, chiquita (la pone fuente/kaiju/aura_tex.py) */
 /* LVT> */const LVT='data:image/webp;base64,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';/* <LVT */
 /* evento Navidad a Reyes (plan grande, dic 2026; dibujo provisional, demo): exclusiva de la ficha de evento */
@@ -283,52 +283,23 @@ AU.capri={n:'Campo magnético',k:'capri',shop:1,t:'Campo magnético',sub:'Aura d
   /* chispitas sobre el aro */
   [[40,.3],[150,1.2],[250,2],[330,.8]].forEach(([a,o])=>{const[x,y]=pol(112,a);fr+=`<circle cx="${x}" cy="${y}" r="3.4" fill="${RW}" opacity="0"><animate attributeName="opacity" values="0;1;0;0" dur="1.5s" keyTimes="0;.1;.25;1" begin="-${o}s" repeatCount="indefinite"/></circle>`});
   return{b,f:fr}}};
-AU.kaiju={n:'Lava',k:'kaiju',shop:1,t:'Anillo de magma',sub:'Aura del set «Kaiju volcán»',em:'',snap:1.3,
- g(p,D){const RM=111,OL='#2a0c05';
-  D.push(`<radialGradient id="${p}M" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="${RM+10}"><stop offset="${f((RM-10)/(RM+10))}" stop-color="#c2300a"/><stop offset="${f((RM-3)/(RM+10))}" stop-color="#ff7a14"/><stop offset="${f(RM/(RM+10))}" stop-color="#ffd23f"/><stop offset="${f((RM+3)/(RM+10))}" stop-color="#ff7a14"/><stop offset="1" stop-color="#b0280a"/></radialGradient>`);
-  /* brillo de atrás: naranja que late y un poco de morado de tormenta */
-  let b=`<g>${halo(p,D,'#a855f7',122,160,.38)}</g><g>${halo(p,D,'#ff6a10',116,152,.85)}${A('opacity','.7;1;.7',2.4)}</g>`;
-  /* el anillo de magma: la misma lava del letrero y del borde de la entrada (placas de costra con vetas que brillan),
-     que corre despacio, con su contorno oscuro parejo y la orilla de lava brillante por dentro y por fuera */
-  D.push(`<pattern id="${p}T" patternUnits="userSpaceOnUse" width="150" height="75"><image href="${LVT}" width="150" height="75"/>${AT('translate','0 0;-150 0',9)}</pattern>`.replace('<animateTransform attributeName="transform"','<animateTransform attributeName="patternTransform"'));
-  b+=circ(RM,OL,25)+circ(RM,'#ff7a14',21)+circ(RM,`url(#${p}T)`,21,'stroke-opacity=".78"');
-  b+=`<g>${circ(RM+9.6,'#ffb347',1.8)}${circ(RM-9.6,'#ffb347',1.8)}${A('opacity','.55;1;.55',2.4)}</g>`+circ(RM+11.4,OL,1.6)+circ(RM-11.4,OL,1.6);
-  /* burbujitas que se inflan y revientan sobre la lava */
-  let bb='';[[30,2.2,0],[110,2.8,.9],[205,2.4,1.7],[290,3,.4],[150,2.6,2.3],[350,2.2,1.3]].forEach(([a,d,o])=>{const[x,y]=pol(RM+(a%3)-1,a);
-    bb+=`<g transform="translate(${x} ${y})"><g><circle r="4.2" fill="#ffd23f" stroke="#ff8a1a" stroke-width="1.4"/><circle cx="-1.3" cy="-1.3" r="1.2" fill="#fffbd0"/>${AT('scale','0;0;1;1.25;0',d,`keyTimes="0;.45;.8;.9;1" begin="-${o}s"`)}${A('opacity','1;1;1;.6;0',d,`keyTimes="0;.45;.8;.9;1" begin="-${o}s"`)}</g></g>`});
-  b+=bb;
-  /* los rayos morados (los de siempre): salen disparados del anillo hacia afuera (se dibujan de adentro hacia afuera en
-     un instante), con ramitas, tres capas (brillo morado, violeta y centro blanco) y una chispa donde nacen */
-  const bolt=(a,s,sd)=>{const sa=Math.sin(a*R),ca=Math.cos(a*R),O=pol(RM+12,a),lim=158/Math.max(Math.abs(sa),Math.abs(ca)),L=Math.min(62,lim-RM-16),n=5,
-        at=(t,l)=>[f(O[0]+sa*t+ca*l),f(O[1]-ca*t+sa*l)],P=[];
-      for(let i=0;i<=n;i++){const t=i/n;P.push(at(t*L,i?(rnd(sd+i)-.5)*13+s*t*7:0))}
-      const fk=(k,dir,sd2)=>{const[x0,y0]=P[k],an=Math.atan2(y0-100,x0-100)+dir*.6,q=[P[k]];let x=x0,y=y0;for(let i=1;i<=2;i++){x+=Math.cos(an)*L*.16+(rnd(sd2+i)-.5)*5;y+=Math.sin(an)*L*.16+(rnd(sd2+i+3)-.5)*5;q.push([f(x),f(y)])}return q};
-      const D2=q=>'M'+q.map(v=>v.join(' ')).join('L');return[D2(P),D2(fk(2,s,sd+20)),D2(fk(3,-s,sd+40)),O]};
-  const fk='0;.7;.72;.75;.77;.79;.82;1',fv='0;0;1;.2;0;1;0;0';
-  let ry='';[[318,1,1.8,0],[140,-1,2.5,.7],[228,1,2.1,1.5],[100,-1,3.1,2.2],[185,1,2.8,.3]].forEach(([a,s,d,o],k)=>{const[M,F1,F2,O]=bolt(a,s,k*31+7),bg=`begin="-${o}s"`;
-    const lay=(w,c,op)=>[M,F1,F2].map((q,j)=>`<path d="${q}" pathLength="1" stroke-dasharray="1 1" stroke="${c}" stroke-width="${j?f(w*.6):w}" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="${op}">${A('stroke-dashoffset','1;1;0;0;0;0;0;1',d,`keyTimes="0;.7;${j?.74:.72};.75;.77;.79;.82;1" ${bg}`)}</path>`).join('');
-    ry+=`<g opacity="0">${lay(10,'#7c3aed',.35)}${lay(5.5,'#c084fc',.9)}${lay(2.2,'#fdf4ff',1)}<circle cx="${O[0]}" cy="${O[1]}" r="4" fill="#f3e8ff" opacity=".85">${A('r','0;0;4.5;2;0;4;0;0',d,`keyTimes="${fk}" ${bg}`)}</circle>${A('opacity',fv,d,`keyTimes="${fk}" ${bg}`)}</g>`});
-  /* el anillo también da el destello morado (como antes) */
-  b+=`<g opacity="0">${circ(RM+13,'#c084fc',4)}${circ(RM-13,'#e9d5ff',2)}${A('opacity',fv,1.8,`keyTimes="${fk}"`)}</g>`+ry;
-  /* enfrente: brasas que suben del anillo y sus cristales de la espalda (ámbar), arriba a la derecha */
-  let em='';[[-50,2.2,0],[-20,2.6,.8],[10,2.4,1.6],[35,2.8,.4],[60,2.3,1.2],[-70,2.5,2]].forEach(([a,d,o],i)=>{const[x,y]=pol(RM+6,a);
-    em+=`<circle cx="${x}" cy="${y}" r="${i%2?2.2:2.8}" fill="${i%3?'#ffb347':'#ffe27a'}" opacity="0">${AT('translate',`0 0;${(i%2?-1:1)*6} -26;${(i%2?1:-1)*4} -50`,d,`begin="-${o}s"`)}${A('opacity','0;1;0',d,`begin="-${o}s"`)}</circle>`});
-  /* el cristal: prisma de 3 caras (clara, media y oscura) con punta, contorno parejo y su brillo; 3 cristales sobre un
-     pedazo de roca con una grieta de magma; la luz de adentro late y le salen destellitos en las puntas */
-  D.push(`<radialGradient id="${p}C" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#ffd060" stop-opacity=".75"/><stop offset=".55" stop-color="#ff8a1a" stop-opacity=".3"/><stop offset="1" stop-color="#ff6a10" stop-opacity="0"/></radialGradient>`);
-  const OC='#5a1606',xt=(cx,by,w,h,rot,k)=>{const hw=w/2,sh=h*.2,pt=[cx,by-h],L=[cx-hw,by-h+sh],R=[cx+hw,by-h+sh],BL=[cx-hw,by],BR=[cx+hw,by],MI=[cx-hw*.15,by-h+sh*1.25],MB=[cx-hw*.15,by];
-      const P=q=>q.map(v=>f(v[0])+' '+f(v[1])).join('L');
-      return `<g transform="rotate(${rot} ${cx} ${by})"><path d="M${P([L,pt,MI,MB,BL])}Z" fill="#ffe9a0"/><path d="M${P([pt,R,BR,MB,MI])}Z" fill="#ff9a1f"/><path d="M${P([R,BR,[cx+hw*.55,by],[cx+hw*.55,by-h+sh*.7]])}Z" fill="#e2630f"/>`+
-        `<path d="M${P([[cx-hw*.62,by-h+sh*1.3],[cx-hw*.42,by-h+sh*1.1],[cx-hw*.42,by-h*.25],[cx-hw*.62,by-h*.18]])}Z" fill="#fffbe6"/>`+
-        `<path d="M${P([MI,MB,[cx+hw*.55,by],[cx+hw*.55,by-h+sh*.7],MI])}Z" fill="#fff3b0" opacity="0">${A('opacity','0;.55;0',2.4,`begin="-${k*.6}s"`)}</path>`+
-        `<path d="M${P([BL,L,pt,R,BR])}" fill="none" stroke="${OC}" stroke-width="3" stroke-linejoin="round"/><path d="M${P([pt,MI,MB])}" fill="none" stroke="${OC}" stroke-width="1.6" stroke-linejoin="round" opacity=".7"/></g>`};
-  const tw=(x,y,r,o)=>`<g transform="translate(${x} ${y})"><g>${star4(0,0,r,'#fffbe6')}${AT('scale','0;0;1.2;0;0',2.4,`keyTimes="0;.5;.6;.75;1" begin="-${o}s"`)}</g></g>`;
-  const cr=`<g transform="translate(146 -66) scale(1.22)"><circle cx="34" cy="40" r="40" fill="url(#${p}C)">${A('opacity','.6;1;.6',2.4)}</circle>`+
-    `<g>${AT('rotate','0 34 64;0 34 64;0 34 64;-10 34 64;-7 34 64;0 34 64',6,'keyTimes="0;.33;.66;.7;.86;1"')}`+
-    xt(17,60,13,30,-24,1)+xt(51,60,12,27,22,2)+xt(34,58,17,48,0,0)+
-    `<path d="M8 70C9 60 19 56 27 59C33 53 44 53 50 58C58 55 64 61 62 70Z" fill="#3a1a12" stroke="#2a0c05" stroke-width="3" stroke-linejoin="round"/><path d="M18 64L26 66L33 62L41 66L50 63" fill="none" stroke="#ff8a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${A('stroke','#ff8a1a;#ffd23f;#ff8a1a',2.4)}</path>`+
-    tw(34,8,7,0)+tw(6,30,5,1.1)+tw(63,34,5,1.7)+`</g></g>`;
-  return{b,f:em+cr}}};
+AU.kaiju={n:'Lava',k:'kaiju',shop:1,t:'Magma vivo',sub:'Aura del set «Kaiju volcán»',em:'',snap:1.3,
+ g(p,D){const T=4,rot=(d,rev,fr)=>`<animateTransform attributeName="transform" type="rotate" from="${fr||0} 100 100" to="${(fr||0)+(rev?-360:360)} 100 100" dur="${d}s" ${RG}/>`;
+  D.push(`<radialGradient id="${p}H" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="146"><stop offset=".66" stop-color="#ff5a0a" stop-opacity="0"/><stop offset=".78" stop-color="#ff6a14" stop-opacity=".45"/><stop offset=".9" stop-color="#c2410c" stop-opacity=".16"/><stop offset="1" stop-color="#8a1a04" stop-opacity="0"/></radialGradient>`);
+  /* atrás: el brillo que late, la costra (rojo oscuro) y encima tramos de lava que corren a distinto paso (naranja, ámbar y su
+     centro claro) y placas de costra oscura que pasan despacio */
+  const b=`<circle cx="100" cy="100" r="146" fill="url(#${p}H)">${A('opacity','.75;1;.75',2.2)}</circle>`+circ(112,'#3a0a02',22)+circ(112,'#a8240a',18)+
+    `<g>${rot(9)}${circ(112,'#ff6a14',13,'stroke-dasharray="46 10 22 16 30 12" stroke-linecap="round"')}</g>`+
+    `<g>${rot(6.5,1,40)}${circ(112,'#ffb347',7,'stroke-dasharray="20 34 9 26 14 40" stroke-linecap="round"')}</g>`+
+    `<g>${rot(4,0,80)}${circ(112,'#fff0c0',2.4,'stroke-dasharray="10 50 4 36 7 60" stroke-linecap="round"')}</g>`+
+    `<g>${rot(16,0,15)}${circ(112,'#260602',15,'stroke-dasharray="26 38 14 52 20 46" stroke-linecap="butt" opacity=".82"')}</g>`;
+  /* enfrente: un destello que recorre el anillo, un pulso de calor y brasas que suben de la parte de arriba */
+  let em='';for(let i=0;i<9;i++){const a=(-150+i*15+(i%2)*6)*R,x=f(100+Math.cos(a)*112),y=f(100+Math.sin(a)*112),d=f((i*.37)%1.6),du=f(1.6+(i%3)*.3);
+    em+=`<circle cx="${x}" cy="${y}" r="${f(1.4+(i%3)*.6)}" fill="#ffd27a" opacity="0">${AT('translate',`0 0;${i%2?6:-6} -46`,du,`begin="-${d}s"`)}${A('opacity','0;1;.8;0',du,`keyTimes="0;.15;.6;1" begin="-${d}s"`)}</circle>`}
+  const fr=`<circle cx="100" cy="100" r="112" fill="none" stroke="#fff3c4" stroke-width="8" stroke-dasharray="70 634" stroke-linecap="round" opacity="0">`+
+      `${A('stroke-dashoffset','0;-704',T,'keyTimes="0;1" calcMode="spline" keySplines=".4 0 .2 1"')}${A('opacity','0;0;.95;.95;0',T,'keyTimes="0;.08;.15;.7;.85"')}</circle>`+
+    `<circle cx="100" cy="100" r="112" fill="none" stroke="#ff8a1a" stroke-width="24" opacity="0">${A('opacity','0;0;.35;0;0',T,'keyTimes="0;.1;.2;.5;1"')}</circle>`+em;
+  return{b,f:fr}}};
 
 /* ===================== ARMAR LAS IMÁGENES Y EL CSS ===================== */
 const MIT=['rompe','invicto','perfecto','gente','remontada','luz','travieso','muralla','bicampeon'],SEC=['gemelos','tigres','filo','destino','mente'],LEG=['imparable','gigantes'];

@@ -54,8 +54,8 @@ const SHOP=[
   /* pase de temporada (plan grande): títulos de los niveles 10, 20 y 30 */
   {id:'ti_pase1',k:'ti',r:2,n:'Pasajero Frecuente',ns:1,ps:10},{id:'ti_pase2',k:'ti',r:3,n:'Coleccionista de Estrellas',ns:1,ps:20},{id:'ti_pase3',k:'ti',r:4,n:'Leyenda del Pase',ns:1,ps:30},
   /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
-  {id:'au_kaiju',k:'au',r:5,n:'Aura de kaiju volcán',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras de lava',ns:1,tp:1},
-  {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja de kaiju',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: ¡llegó el kaiju!',ns:1,tp:1},
+  {id:'au_kaiju',k:'au',r:5,n:'Aura «Magma vivo»',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras «Salen del rayo»',ns:1,tp:1},
+  {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja «Borde de lava»',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: «Nace del rayo»',ns:1,tp:1},
   /* letras de tus respuestas en la pantalla */
   /* set «Caprini» (regalo, dic 2026; DEMO en rojo): puro efecto de una IA rebelde que controla los campos electromagnéticos
      (rayos rojos, «reinicio» de la pantalla, interferencia), sin personaje. */
@@ -98,8 +98,8 @@ const PWM=[{k:'st',e:'💰',n:'Robo grande',d:'Sale cuando tú haces un robo gra
   {k:'rm',e:'🚀',n:'Remontada',d:'Sale cuando tu equipo gana después de ir perdiendo por 100 puntos o más'},
   {k:'br',e:'💥',n:'Rompe ruletas',d:'Sale cuando tú rompes la ruleta al aventarla'},
   {k:'pn',e:'🏇',n:'Por una nariz',d:'Sale cuando ganas el botón en una foto final (por menos de 0.025 s)'}];
-const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fichas derretidas',d:'Las fichas robadas se calientan, se derriten y gotean en un charco de lava; se enfrían como costra y se rompen en pedazos, y los puntos vuelan con fuego a tu marcador'},
-  {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Aliento de lava',d:'Un aliento de lava entra desde fuera de la pantalla y pega en tu tarjeta de MVP, que se queda brillando'},
+const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fundición',d:'Un rayo de lava sale del logo de tu equipo y barre las fichas robadas: se vuelven lava, se derriten y gotean en un charco; quedan como letras de lava y el número de tu marcador se funde y se vuelve a forjar con el total nuevo'},
+  {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Corona de magma',d:'Tres anillos de lava suben y giran alrededor de tu tarjeta de MVP, se cierran sobre ella y estalla; te queda una corona de flamitas y tu tarjeta brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
   {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta y todo se pone verde; las fichas robadas viajan a tu marcador dejando sus ecos de colores y, al llegar, sus ecos las alcanzan; luego el tiempo regresa de golpe'},
   {id:'capri_st',m:'st',fx:'capri',r:5,e:'🔄',n:'Reinicio',d:'Al robar, la pantalla se apaga como tele vieja, una terminal roja «reinicia el sistema» y pasa los puntos a tu equipo; al prender, una mira se cierra sobre tu marcador y se queda brillando en rojo'},
@@ -472,10 +472,25 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
       [0,1,2].forEach(i=>{const s=mk(c.fx,`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${zz()}" fill="none" stroke="#ff2a3a" stroke-width="6" stroke-opacity=".35" stroke-linejoin="round"/><polyline points="${zz()}" fill="none" stroke="#fff0f2" stroke-width="1.6" stroke-linejoin="round"/></svg>`,`width:${w}px;height:${h}px`);
         an(s,[{opacity:0},{opacity:0,offset:.2+i*.07},{opacity:1,offset:.22+i*.07},{opacity:0,offset:.26+i*.07},{opacity:1,offset:.3+i*.07},{opacity:0,offset:.34+i*.07},{opacity:0}],{duration:ms})});
       const sl=mk(c.fx,'',`width:${w}px;height:${h}px;background:repeating-linear-gradient(0deg,rgba(255,40,60,.3) 0 2px,transparent 2px 5px)`);an(sl,[{opacity:0},{opacity:0,offset:.42},{opacity:1,offset:.46},{opacity:0,offset:.66},{opacity:0}],{duration:ms})},
-    kaiju(el,c,ms){const{w,h}=c,k=sc(c,1);const bg=mk(c.fx,'',`width:${w}px;height:${h}px;background:radial-gradient(${w}px ${h*1.4}px at 50% 120%,#ff5a1f,#7a1408 55%,transparent 90%)`);an(bg,[{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}],{duration:ms});
-      [.1,.35].forEach(t=>tset(()=>elAn(el,[{transform:'translate(0,0)'},{transform:'translate(-4px,3px)'},{transform:'translate(4px,-3px)'},{transform:'translate(-2px,2px)'},{transform:'translate(0,0)'}],{duration:300}),ms*t));
-      for(let i=0;i<18;i++){const e=mk(c.fx,'',`width:${R(3,6)}px;height:${R(3,6)}px;border-radius:50%;background:${['#ffd23f','#ff8a1a','#ff4d1a'][i%3]};box-shadow:0 0 6px #ff8a1a`),x=R(0,w);an(e,[{transform:`translate(${x}px,${h+4}px)`,opacity:1},{transform:`translate(${x+R(-20,20)}px,${R(0,h*.6)}px)`,opacity:0}],{duration:R(ms*.4,ms*.8),delay:R(0,ms*.4)})}
-      const t=mk(c.fx,'🌋',`font-size:${40*k}px`);an(t,[{transform:`translate(${w-70*k}px,${h}px)`,opacity:0},{transform:`translate(${w-70*k}px,${h/2-20*k}px)`,opacity:1,offset:.3},{transform:`translate(${w-70*k}px,${h/2-20*k}px)`,opacity:1,offset:.8},{transform:`translate(${w-70*k}px,${h/2-20*k}px)`,opacity:0}],{duration:ms});bounce(el,ms)},
+    /* Lava «Nace del rayo» en chiquito (celular, probador y vista previa): la tarjeta se oscurece, la luz se carga en la orilla, el
+       rayo la cruza, su cola se recoge de izquierda a derecha y detrás va quedando el borde forjado al rojo vivo (dos puntos de luz
+       lo sueldan) y la tarjeta que sale caliente y se enfría, con unas gotitas; la de la tele es FXP.lava.ent (j_fxp.js) */
+    kaiju(el,c,ms){const{w,h}=c,k=sc(c,1),bh=Math.max(10,h*.42),I=(t,r,b,l)=>`inset(${t}% ${r}% ${b}% ${l}%)`,br=c.fx.style.borderRadius||'14px';
+      const dk=mk(c.fx,'',`width:${w}px;height:${h}px;background:rgba(14,4,2,.74)`);
+      an(dk,[{opacity:0,clipPath:I(0,0,0,0)},{opacity:1,clipPath:I(0,0,0,0),offset:.14},{opacity:1,clipPath:I(0,0,0,0),offset:.42},{opacity:1,clipPath:I(0,0,0,100),offset:.8},{opacity:0,clipPath:I(0,0,0,100)}],{duration:ms,easing:'ease-in-out'});
+      const cg=mk(c.fx,'',`left:${-bh}px;top:${h/2-bh}px;width:${bh*2}px;height:${bh*2}px;border-radius:50%;background:radial-gradient(circle,#fffbe6,#ffd23f 25%,rgba(255,138,26,.6) 50%,rgba(255,80,10,0) 72%)`);
+      an(cg,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.1)',offset:.22},{opacity:.9,transform:'scale(.8)',offset:.36},{opacity:0,transform:'scale(.5)',offset:.5},{opacity:0,transform:'scale(.5)'}],{duration:ms});
+      const bm=mk(c.fx,'',`top:${h/2-bh/2}px;width:${w}px;height:${bh}px;border-radius:${bh/2}px;background:linear-gradient(180deg,rgba(255,80,10,0),#ff6a14 18%,#ffb347 34%,#fff8e0 50%,#ffb347 66%,#ff6a14 82%,rgba(255,80,10,0));box-shadow:0 0 ${(12*k).toFixed(1)}px #ff8a1a`);
+      an(bm,[{opacity:0,clipPath:I(0,100,0,0)},{opacity:0,clipPath:I(0,100,0,0),offset:.22},{opacity:1,clipPath:I(0,0,0,0),offset:.36},{opacity:1,clipPath:I(0,0,0,0),offset:.42},{opacity:1,clipPath:I(0,0,0,100),offset:.8},{opacity:0,clipPath:I(0,0,0,100)}],{duration:ms,easing:'ease-in-out'});
+      const fr=mk(c.fx,'',`width:${w}px;height:${h}px;border-radius:${br};box-shadow:inset 0 0 0 ${(3*k).toFixed(1)}px #fff3c4,inset 0 0 ${(10*k).toFixed(1)}px ${(2*k).toFixed(1)}px rgba(255,138,26,.9)`);
+      an(fr,[{opacity:1,clipPath:I(0,100,0,0),filter:'brightness(1.6) hue-rotate(0deg)'},{opacity:1,clipPath:I(0,100,0,0),filter:'brightness(1.6) hue-rotate(0deg)',offset:.42},{opacity:1,clipPath:I(0,0,0,0),filter:'brightness(1.2) hue-rotate(-10deg)',offset:.8},{opacity:0,clipPath:I(0,0,0,0),filter:'brightness(.7) hue-rotate(-25deg)'}],{duration:ms,easing:'ease-in-out'});
+      const s=Math.max(14,h*.5);[0,h].forEach(y=>{const p=mk(c.fx,'',`width:${s}px;height:${s}px;border-radius:50%;background:radial-gradient(circle,#fffbe6,#ffd23f 35%,rgba(255,138,26,0) 70%)`);
+        an(p,[{opacity:0,transform:`translate(${-s/2}px,${y-s/2}px)`},{opacity:0,transform:`translate(${-s/2}px,${y-s/2}px)`,offset:.42},{opacity:1,transform:`translate(${-s/2}px,${y-s/2}px)`,offset:.44},{opacity:1,transform:`translate(${w-s/2}px,${y-s/2}px)`,offset:.8},{opacity:0,transform:`translate(${w-s/2}px,${y-s/2}px)`}],{duration:ms,easing:'ease-in-out'})});
+      for(let i=0;i<6;i++){const x=R(.08,.92)*w,d=R(3,5)*k,e=mk(c.fx,'',`width:${d.toFixed(1)}px;height:${d.toFixed(1)}px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe0,#ffd23f 40%,#e2480f);box-shadow:0 0 0 1px #7a1604`);
+        an(e,[{opacity:0,transform:`translate(${x}px,${h-d}px)`},{opacity:1,transform:`translate(${x}px,${h-d/2}px)`,offset:.2},{opacity:0,transform:`translate(${x}px,${h+12*k}px)`}],{duration:ms*.3,delay:ms*(.44+.36*x/w),easing:'ease-in',fill:'backwards'})}
+      const bo=mk(c.fx,'',`left:${w-bh}px;top:${h/2-bh}px;width:${bh*2}px;height:${bh*2}px;border-radius:50%;background:radial-gradient(circle,#fffbe6,rgba(255,179,71,.8) 30%,rgba(255,106,20,0) 70%)`);
+      an(bo,[{opacity:0,transform:'scale(.3)'},{opacity:0,transform:'scale(.3)',offset:.78},{opacity:1,transform:'scale(1.2)',offset:.84},{opacity:0,transform:'scale(1.6)'}],{duration:ms});
+      if(el!==document.body&&el!==document.documentElement)tset(()=>elAn(el,[{filter:'brightness(2.4) sepia(0) saturate(0)'},{filter:'brightness(1.6) sepia(1) saturate(4)',offset:.35},{filter:'brightness(1) sepia(0) saturate(1)'}],{duration:ms*.6}),ms*.42)},
     creador(el,c,ms){CARD.corona(el,c,ms);tset(()=>CARD.confeti(el,c,ms*.6),ms*.3)}
   };
   /* ---- mítica: toma toda la sala un instante, con su luz ---- */

@@ -1200,9 +1200,11 @@ html.lite .vt-lane,html.lite .vt-hz,html.lite .vt-hz .hr-f{animation:none!import
 .pd-bd{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-content:center}
 .pd-f{position:relative;display:flex;align-items:center;gap:6px;font:700 12px Rubik,sans-serif;font-style:normal;background:#4a1a63;border:2px solid #ff2d8a;border-radius:8px;padding:5px 7px;transition:background .5s,box-shadow .5s,border-color .5s,filter .6s;transform-origin:50% 0}
 .pd-f u{text-decoration:none;background:#ff2d8a;border-radius:5px;padding:0 5px;font-size:11px}.pd-f b{margin-left:auto;color:#ffd23f}
-.pd-f.pd-hot{background:#ff5a1a;border-color:#ffd23f;box-shadow:0 0 14px #ff7a1a,inset 0 -6px 10px #c0200a;animation:pdMelt 1.4s ease-in-out infinite alternate}
+.pd-f.pd-hot{background:linear-gradient(100deg,#ff7a14,#ffb347 18%,#ff8a1a 36%,#ffd27a 52%,#ff6a10 72%,#ff9a26) 0 0/300% 100%;border-color:#fff0b0;color:#fff3c0;text-shadow:0 1px 0 #4a0e02,0 0 2px #4a0e02;box-shadow:0 0 14px #ff7a1a,inset 0 0 10px 2px rgba(255,236,170,.6);animation:pdMelt 1.1s ease-in-out infinite alternate,pdLv 1.6s linear infinite}
+.pd-f.pd-hot u{background:#a8240a}.pd-f.pd-hot b{color:#fff6c8;text-shadow:0 0 6px #ff8a1a,0 1px 0 #4a0e02}
+@keyframes pdLv{to{background-position:-300% 0}}
 .pd-f.pd-burnt{background:#2a120c;border-color:#5a2a18;filter:saturate(.4)}
-@keyframes pdMelt{0%{transform:none;border-radius:8px}100%{transform:scaleY(1.12) skewX(-4deg);border-radius:8px 8px 14px 18px}}
+@keyframes pdMelt{0%{transform:scaleY(1.04) skewX(0deg);border-radius:8px}100%{transform:scaleY(1.3) skewX(-4deg);border-radius:8px 8px 16px 22px}}
 .pd-card{justify-self:center;display:flex;align-items:center;gap:6px;background:#2a1238;border-radius:12px;padding:4px 10px 4px 4px;font:700 12px Rubik,sans-serif;transition:box-shadow .4s}
 .pd-card em{font:400 11px var(--disp);color:#ffd23f;font-style:normal}
 .pd-card.pd-chg{box-shadow:0 0 0 2px #ffd23f,0 0 22px #ff7a1a}.pd-card.pd-mvl{box-shadow:0 0 0 2px #ffb627,0 0 18px #ff7a1a}
@@ -1216,6 +1218,12 @@ html.lite .vt-lane,html.lite .vt-hz,html.lite .vt-hz .hr-f{animation:none!import
 .pd-pts{font:400 20px var(--disp);color:#fff6c8;text-shadow:0 0 6px #ff7a1a,0 0 12px #ff3a0a;z-index:5}
 .pd-beam{transform-origin:50% 100%;border-radius:40% 40% 8px 8px;background:linear-gradient(90deg,#c0200a,#ff7a1a 22%,#ffd23f 38%,#fff 50%,#ffd23f 62%,#ff7a1a 78%,#c0200a);box-shadow:0 0 18px #ff7a1a}
 .pd-boom{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd23f 40%,rgba(255,122,26,0) 70%)}
+/* set «Kaiju volcán» (dic 2026): el rayo, las gotitas de lava de caricatura, el charco, los anillos y la corona de flamitas */
+.pd-lbm{transform-origin:0 50%;border-radius:999px;background:linear-gradient(180deg,rgba(255,80,10,0),#ff6a14 18%,#ffb347 34%,#fff8e0 50%,#ffb347 66%,#ff6a14 82%,rgba(255,80,10,0));box-shadow:0 0 14px #ff8a1a}
+.pd-blob{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe0,#ffd23f 40%,#e2480f);box-shadow:0 0 0 1px #7a1604,0 0 5px rgba(255,138,26,.7)}
+.pd-pud{border-radius:50%;background:radial-gradient(closest-side,#fff6c8,#ffc23a 40%,#ff6a14 75%,#c42c08);box-shadow:0 0 0 2px #7a1604,0 0 14px #ff7a1a}
+.pd-ring{border-radius:50%;border:3px solid #ffcf7a;box-shadow:0 0 8px #ff6a14,0 0 16px rgba(255,90,10,.6),inset 0 0 6px #ff6a14;box-sizing:border-box}
+.pd-fl{width:9px;height:16px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:radial-gradient(circle at 50% 70%,#fffbe6,#ffd23f 35%,#ff6a14 70%,rgba(255,80,10,0))}
 html.lite .pd-f.pd-hot{animation:none}
 @media (prefers-reduced-motion:reduce){.pd-f.pd-hot{animation:none}}
 @supports not (aspect-ratio:1){.pd{height:58vw;max-height:300px}}

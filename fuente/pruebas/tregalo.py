@@ -35,7 +35,7 @@ async def main():
         r=await q.evaluate("[[...document.querySelectorAll('#csets option')].map(o=>o.value),!!document.querySelector('#csetf #csetm')]")
         ok(all(k in r[0] for k in ['papu','capri','tp202611']) and r[1],'el panel arma solo la lista de sets (también «Kaiju volcán») y trae el mensaje: %s'%r)
         r=await q.evaluate("(()=>{const S=giftSet('tp202611');return[S.n,S.vit,S.items.length,giftPiece('au:au_papu').n,giftPiece('pw:lava_mv').n,giftPiece('av:lava').cat]})()")
-        ok(r[0]=='Kaiju volcán' and r[1]=='lava' and r[2]==8 and r[3]=='Implante de neón' and r[4]=='Aliento de lava' and r[5]=='Animalito','el set de temporada y los nombres de sus piezas: %s'%r)
+        ok(r[0]=='Kaiju volcán' and r[1]=='lava' and r[2]==8 and r[3]=='Implante de neón' and r[4]=='Corona de magma' and r[5]=='Animalito','el set de temporada y los nombres de sus piezas: %s'%r)
         # ===== llega un set con mensaje: la caja =====
         await q.evaluate("__bt.regGive([{id:'g1',f:0,a:['settp202611'],m:'¡Felicidades, campeona! Te lo ganaste',t:1}])")
         await until(q,"!!document.querySelector('#gbox .gb-box')",5000)
