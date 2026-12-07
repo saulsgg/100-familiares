@@ -816,8 +816,8 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   en `eventos.js`) con la ficha 3 veces más fácil (`hotX`) y regalo de 150 🪙 (`hotGift`, en `evGift` de `diario.js`). Como el
   evento es más largo, la ficha bajó a `tok:{g:.005,q:.008,m:.03}` (~55-60 % jugando seguido) y las misiones piden más (5
   Especiales, 40 atinadas, 10 preguntas del día, 12 veces la #1, 8 ganadas, 10 días) y la racha llega a 21 días (+600).
-  **Tienda del evento**: piezas de `SHOP` con `ev:'navidad',evs:1` (gorro navideño, astas de reno, piel de caramelo, fondo noche
-  de posada, burbuja de bastón de caramelo y los títulos «Duende del Tablero» y «Más Calientito que el Ponche»; dibujos
+  **Tienda del evento**: piezas de `SHOP` con `ev:'navidad',evs:1` (gorro navideño, astas de reno, piel de caramelo, fondo
+  de papel picado (`fo_papel`), burbuja de bastón de caramelo y los títulos «Me Tocó el Muñeco» (`ti_rosca`) y «Más Calientito que el Ponche»; dibujos
   provisionales en `ACC`/`SKPAL`/`FOND` de `tienda.js` y `.bu-navidad` en `cmd.css`). Solo se compran mientras dura el evento;
   salen arriba de la tiendita (`#shopev`, se redibuja con un `MutationObserver` de `#shopg`) y en «Hoy → Evento»
   (`evShopHTML`/`evShopDraw` y el clic `[data-evbuy]` en `diario.js`). Prueba: `tdia`.
@@ -831,7 +831,8 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   - «Hoy» en la barra + pase de cada mes (`fuente/rediseno/v91/hoy_pase.html`/`.png`): **aprobado, pero que NO se llame «Hoy»**:
     otro nombre que tenga que ver con lo que trae (pregunta del día, misiones, pase, evento y álbum). Decisión chica: **«Retos»**
     (la pestaña de adentro que decía «Hoy» pasa a «Del día»). Ojo: los premios del pase de diciembre que se repiten con la tienda
-    del evento de la v92 (fondo «Noche de posada», título «Duende del Tablero») se quedan solo en el pase.
+    del evento de la v92 (fondo «Noche de posada», título «Duende del Tablero») se quedan solo en el pase:
+    en la tienda quedaron «Fondo de papel picado» (`fo_papel`) y el título «Me Tocó el Muñeco» (`ti_rosca`).
   - Títulos con efecto propio (`fuente/rediseno/v91/titulos.html`/`.mp4`): **la idea es perfecta, pero esos dibujos se ven feos**:
     la versión del juego tiene que verse mucho mejor (video antes de publicar).
   - Papupistan v9: «ya está bien por ahora».
