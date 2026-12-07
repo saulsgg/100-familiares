@@ -41,7 +41,7 @@ function sayState(cls,st){const s=$('#say');s.classList.remove('typing','hit','m
 function hideSay(){const s=$('#say');if(s.hidden)return;s.hidden=true;s.className='j-say';$('#qp').classList.remove('saying')}
 function sayTyping(k){if(k===SAYW)return;SAYW=k;const w=k?k.split(' ').map(Number):[];$('#saytx').innerHTML=w.map(n=>`<span class="l2-w">${'<span class="l2-c bl"><i></i></span>'.repeat(Math.max(1,Math.min(16,n|0)))}</span>`).join('')}
 const SAYTXT={hit:'¡SÍ ESTÁ!',miss:'NO ESTÁ EN EL TABLERO',dup:'¡ESA YA SALIÓ!',time:'¡SE ACABÓ EL TIEMPO!'};
-function sayTi(t){const e=$('#sayti');if(!e)return;const n=t?lgTitle(t):'';e.hidden=!n;e.textContent=n?'«'+n+'»':'';e.className='j-sayti'+(n?titCls(t):'')}
+function sayTi(t){const e=$('#sayti');if(!e)return;const n=t?lgTitle(t):'';e.hidden=!n;titSet(e,n?t:'',n?'«'+n+'»':'',1);e.className='j-sayti'+(n?titCls(t):'')}
 function saySync(s,v){const t=v.ph==='steal'?1-v.ctl:Math.max(0,v.ctl);
   if(!s){if(VSAY)later(300,()=>{if(!VSAY)hideSay()});VSAY=null;return}
   const p=VSAY||{},team=/^(los|las)\s/i.test(s.who);

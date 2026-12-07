@@ -18,7 +18,7 @@ const nameOf=(g,v)=>{try{if(v===''||v==null||v===-1||v==='-1')return 'Ninguno';i
   if(g==='h'){const h=HORSES.find(x=>x.id===v);if(h)return h.n}if(g==='w'){const w=WRITES.find(x=>x.id===v);if(w)return w.n}
   const k={a:'au',sk:'sk',ac:'ac',fo:'fo',h:'hz',w:'wr',bu:'bu',ce:'ce',t:'ti'}[g];const it=k&&shopIt(k,v);return it?it.n:String(v)}catch(e){return String(v)}};
 /* cómo se ve una cosa puesta, en su contexto */
-function scene(g,e){const av=avOf(e),ac=auraCls(e.a)+msCls(e),nm=esc(PF.nm||B.P.name||'Tú'),tt=e.t?`<small class="${titCls(e.t).trim()}">«${esc(lgTitle(e.t))}»</small>`:'<small class="vt-nt">Sin título</small>';
+function scene(g,e){const av=avOf(e),ac=auraCls(e.a)+msCls(e),nm=esc(PF.nm||B.P.name||'Tú'),tt=e.t?`<small class="${titCls(e.t).trim()}">${titH(e.t,'«'+lgTitle(e.t)+'»',1)}</small>`:'<small class="vt-nt">Sin título</small>';
   const pl=`<div class="vt-pl"><i class="vt-av${ac}">${avSVG(av)}</i><span><b>${nm}</b>${tt}</span></div>`;
   switch(g){
     case 'h':{const a=typeof e.a==='number'&&e.a>=0?RAR[e.a].c:e.a?'#ff2d8a':'';return `<div class="vt-lane${a?' tr':''}" style="--tc:${a||'#fff'}"><i class="vt-hz">${horseSVG(0,e.h||'',1)}</i><span class="vt-fin" aria-hidden="true"></span></div>`}
@@ -160,7 +160,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('.pc-eye');if(b
 window.__vtry=vtry;
 function wear(e){if(e.av&&e.av!==B.P.av)B.myAvSet(e.av);const q=Object.assign({},e);delete q.av;PF.eq=eqClean(Object.assign({},PF.eq,q));B.pfSave();try{B.profDraw()}catch(er){}try{B.drawMe()}catch(er){}try{B.meSend()}catch(er){}}
 /* ===== así me ven los demás ===== */
-function seen(){const e=cur(),av=avOf(e),ac=auraCls(e.a),nm=esc(PF.nm||B.P.name||'Tú'),tt=e.t?`<small class="${titCls(e.t).trim()}">«${esc(lgTitle(e.t))}»</small>`:'';
+function seen(){const e=cur(),av=avOf(e),ac=auraCls(e.a),nm=esc(PF.nm||B.P.name||'Tú'),tt=e.t?`<small class="${titCls(e.t).trim()}">${titH(e.t,'«'+lgTitle(e.t)+'»',1)}</small>`:'';
   const s=sheet('vseen',`<h3>👀 Así me ven los demás</h3><p class="vt-s">Así sales en la tele y en los celulares de los demás.</p>
     <h5>📺 En la sala de espera</h5><div class="vt-row tv">${`<div class="vt-pl"><i class="vt-av${ac}">${avSVG(av)}</i><span><b>${nm}</b>${tt}</span></div>`}</div>
     <h5>🏆 En el marcador</h5><div class="vt-sb"><i class="vt-av sm${ac}">${avSVG(av)}</i><b>${nm}</b><em>120</em></div>

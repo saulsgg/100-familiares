@@ -209,8 +209,31 @@ function mdCard(p,own){const s=mdClean((p.eq&&p.eq.md)||MDDEF)||MDDEF;let L=s.sp
 function mdcClean(a){if(!Array.isArray(a))return null;const o=[];a.slice(0,6).forEach(x=>{if(o.length>=2||!x||typeof x!=='object'||!MDM[x.k]||o.some(y=>y.k===x.k))return;o.push({k:x.k,v:String(x.v==null?'':x.v).slice(0,24)})});return o.length?o:null}
 /* identificador corto y estable de cada pregunta (para recordar cuáles ya vio cada celular) */
 function qid(q){const s=String(q||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
-/* títulos con efecto desde legendario (más raro = más efecto; ver cmd.css) */
-const titCls=id=>{const si=!LGM[id]&&!TPTIT[id]&&shopIt('ti',id);if(si&&si.c)return si.c;const r=LGM[id]?lgR(id):TPTIT[id]?-2:(si||{r:-1}).r;return r===-2?TPTIT[id].c:r>=4?' tit-'+RAR[r].k:''};
+/* títulos con efecto desde legendario (más raro = más efecto; ver cmd.css). Los de la tienda de rareza 4 o más sin clase
+   propia siguen con el de su rareza (.tit-leg/.tit-mit/.tit-sec); los logros traen el suyo (TXL, abajo) */
+const titCls=id=>{const si=!LGM[id]&&!TPTIT[id]&&shopIt('ti',id);if(si&&si.c)return si.c;const r=LGM[id]?lgR(id):TPTIT[id]?-2:(si||{r:-1}).r;
+  return r===-2?TPTIT[id].c:r>=4?(LGM[id]&&TXL[id]?' tit-x tx'+r+' tx-'+id:' tit-'+RAR[r].k):''};
+/* ===================== TÍTULOS CON EFECTO PROPIO (dic 2026) =====================
+   Cada logro legendario, mítico o secreto trae su efecto (estilos «.tx-<id>» al final de cmd.css): legendario = su tema y
+   un movimiento · mítico = dos capas y partículas · secreto = una historia corta. titCls(id) da « tit-x tx<r> tx-<id>»
+   (r = la rareza que tiene HOY, lgR: si bajó, el efecto se simplifica solo con .tx4/.tx5; si bajó de legendario queda normal).
+   titH(id,s,sm) arma lo de adentro: <t-w> con la palabra (la letra de verdad es el contorno y una copia encima, ::after, el
+   relleno), cada letra en su <t-l> si el efecto las mueve (l:1) y los adornos <t-d> (sin texto: textContent sigue igual,
+   las «» quedan afuera). sm = chiquito junto al nombre (sala, marcador, tu barra del celular…): más discreto.
+   titSet(el,id,s,sm) lo pone en un elemento solo si cambió (para no reiniciar la animación). */
+const TXL={rayo:{d:'b'},guante:{d:'g'},relperf:{d:'s'},piedad:{d:'k'},trueno:{},sabio:{d:'u p'},asalto:{d:'m'},barrida:{d:'s1 s2 s3'},
+  helios:{d:'s'},imparable:{},gigantes:{d:'c p f'},
+  rompe:{l:1,d:'f s1 s2 s3 s4'},invicto:{d:'st'},perfecto:{d:'r s1 s2 s3 s4'},gente:{l:1,d:'q1 q2 c1 c2 c3'},remontada:{l:1,d:'a1 a2 a3'},
+  luz:{d:'c1 c2'},travieso:{l:1,d:'sp'},muralla:{d:'al fb k'},bicampeon:{d:'c1 c2 g1 g2'},
+  gemelos:{d:'a b f'},tigres:{d:'z1 z2 z3'},filo:{d:'tk bl h',t:'h'},destino:{d:'pt x4'},mente:{l:1,d:'n1'}};
+const titEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function titH(id,s,sm){s=String(s==null?'':s);const q=TXL[id];if(!q||!LGM[id]||!(lgR(id)>=4))return titEsc(s);
+  let a='',z='';const m=s.match(/^(«?)([\s\S]*?)(»?)$/);if(m&&m[2]){a=m[1];s=m[2];z=m[3]}
+  const C=[...s],T=q.t?q.t.split(' '):[];let inner,i=0;
+  if(q.l)inner=C.map(c=>{const k=i++;return c===' '?' ':`<t-l data-c="${titEsc(c)}" style="--i:${k}">${titEsc(c)}</t-l>`}).join('');else inner=titEsc(s);
+  const d=(q.d||'').split(' ').filter(Boolean).map(k=>`<t-d class="${k}"${T.includes(k)?` data-t="${titEsc(s)}"`:''}></t-d>`).join('');
+  return `${a}<t-w class="${q.l?'L':'W'}${sm?' s':''}" data-t="${titEsc(s)}" style="--n:${Math.max(1,C.length)}">${inner}${d}</t-w>${z}`}
+function titSet(el,id,s,sm){if(!el)return;const h=id?titH(id,s,sm):titEsc(s);if(el.__th!==h||!el.__tc||!el.contains(el.__tc)){el.__th=h;el.innerHTML=h;el.__tc=el.firstChild}}
 
 /* ===================== AURA PROPIA DE CADA LOGRO (legendarios, míticos y secretos) =====================
    c: los dos colores · g: anillo que gira detrás · e: el emoji de la esquina · t: qué tan rápido late */

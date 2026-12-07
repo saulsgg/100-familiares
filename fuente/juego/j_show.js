@@ -37,9 +37,9 @@ function presRun(cb){const o=$('#shw');if(o&&!o.hidden&&SHW.pres)return;let d=nu
   SHW.pres=1;const st=shStage(),run=++SHW.run;longStart('pres',fin);
   presPlay(st,d,run).then(fin,e=>{if(e!==SHSTOP)fin()})}
 function presCard(p,c){const md=(p.md||[]).map(x=>`<div class="sh-d"><strong${String(x.v).length>4?' class="sh-l"':''}>${x.e} ${esc(x.v)}</strong><small>${esc(x.n)}</small></div>`).join('');
-  return `<div class="sh-pc" style="width:${c.w}px;height:${c.h}px">${shAv(p.av,p.au,c.a,p.ms)}<b>${esc(p.n)}</b><span class="sh-tt">${p.ti?`<span class="${p.tc}">«${esc(p.ti)}»</span>`:''}</span>${md}</div>`}
+  return `<div class="sh-pc" style="width:${c.w}px;height:${c.h}px">${shAv(p.av,p.au,c.a,p.ms)}<b>${esc(p.n)}</b><span class="sh-tt">${p.ti?`<span class="${p.tc}">${p.tid?titH(p.tid,'«'+p.ti+'»',c.sm?1:0):'«'+esc(p.ti)+'»'}</span>`:''}</span>${md}</div>`}
 function presSide(tm,k){const P=tm.P.slice(0,8),N=Math.max(1,P.length),cols=N<=3?N:N<=6?Math.ceil(N/2):4,rows=Math.ceil(N/cols),
-    w=Math.min(N===1?220:200,Math.floor(518/cols)-12),h=Math.floor(436/rows)-12,a=rows>1?Math.min(70,w-40):Math.min(126,w-34),c={w,h,a};
+    w=Math.min(N===1?220:200,Math.floor(518/cols)-12),h=Math.floor(436/rows)-12,a=rows>1?Math.min(70,w-40):Math.min(126,w-34),c={w,h,a,sm:rows>1};
   const cards=P.length?P.map(p=>presCard(p,c)).join(''):`<div class="sh-pc" style="width:${w}px;height:${h}px">${shAv(tm.av,-1,a)}<b>${esc(tm.n)}</b><span class="sh-tt"></span></div>`;
   return `<div class="sh-side ${k?'sh-R':'sh-L'}${rows>1?' sh-c2':''}" style="--tc:${tm.c};opacity:0"><h2><i>${avSVG(tm.av)}</i><span>${esc(tm.n)}</span><small>${tm.P.length===1?'1 JUGADOR':tm.P.length+' JUGADORES'}</small></h2><div class="sh-cards">${cards}</div></div>`}
 async function presPlay(st,d,run){const lt=shLite(),t0=performance.now(),at=ms=>shW(run,Math.max(0,ms-(performance.now()-t0)));
@@ -88,7 +88,7 @@ async function finPod(st,d,run){st.innerHTML='';const lt=shLite(),w=d.w,tc=w>=0?
   d.pod.forEach((p,k)=>{const mvp=p.r==='MVP',H=mvp?170:110,sz=mvp?170:128,X=two?(k?300:0):150,tcol=TCOL[p.tm>=0?p.tm:0];
     const stp=shEl(pod,`<div class="sh-step${mvp?' sh-mvp':''}" style="left:${X}px;height:${H}px"><em>${p.r}</em><small>${p.pts} ${p.pts===1?'punto':'puntos'}</small></div>`);
     shAn(stp,lt?[{opacity:0},{opacity:1}]:[{transform:'scaleY(0)'},{transform:'scaleY(1.06)',offset:.7},{transform:'scaleY(1)'}],{duration:500,delay:600+k*200,easing:'cubic-bezier(.2,1,.4,1)'});
-    const pl=shEl(pod,`<div class="sh-pl" style="left:${X}px;top:${648-H-sz-124}px">${shAv(p.av,p.au,sz)}<b>${esc(p.n||d.names[p.tm]||'')}</b><span class="${p.tc||''}">${p.ti?'«'+esc(p.ti)+'»':''}</span><small style="color:${tcol}">${esc(d.names[p.tm]||'')}</small>${p.why?`<i class="sh-why">${esc(p.why)}</i>`:''}</div>`);if(mvp)mpl=pl;
+    const pl=shEl(pod,`<div class="sh-pl" style="left:${X}px;top:${648-H-sz-124}px">${shAv(p.av,p.au,sz)}<b>${esc(p.n||d.names[p.tm]||'')}</b><span class="${p.tc||''}">${p.ti?(p.tid?titH(p.tid,'«'+p.ti+'»',1):'«'+esc(p.ti)+'»'):''}</span><small style="color:${tcol}">${esc(d.names[p.tm]||'')}</small>${p.why?`<i class="sh-why">${esc(p.why)}</i>`:''}</div>`);if(mvp)mpl=pl;
     shAn(pl,lt?[{opacity:0},{opacity:1}]:[{transform:'translateY(-260px)',opacity:0},{transform:'translateY(10px)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:650,delay:1150+k*200,easing:'cubic-bezier(.3,1.2,.5,1)'});
     if(!lt)shAn(pl.querySelector('.sh-av'),[{transform:'none'},{transform:`translateY(${mvp?-18:-10}px) rotate(${k%2?4:-4}deg)`},{transform:'none'}],{duration:mvp?620:760,delay:2000+k*120,iterations:5,easing:'ease-in-out',fill:'none'})});
   setTimeout(()=>{if(SHW.run===run)shConf(st,50,2600)},1800);

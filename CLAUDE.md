@@ -165,10 +165,25 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   le compensó). Si cambias un logro de rareza a mano, ponlo en `OLDR` para que se compense a quien ya lo tenía.
   `cosOrigin()` dice de dónde sale cada cosmético (vestidor, animalitos y tienda). Un logro nuevo necesita su contador en
   `app.js` (`onPe`/`pfRes`) **y** en `fuente/juego/j_me.js` (`__mePe`/`meRes`), y si es legendario o más, su aura en `LGAU`
-  y sus letras en `WRIN` (`lg<id>`; el id solo con letras minúsculas). Contadores que comparten celular y pantalla:
+  y sus letras en `WRIN` (`lg<id>`; el id solo con letras minúsculas) **y su título con efecto** (abajo). Contadores que comparten celular y pantalla:
   `lgCount()` (avisos `spin`, `duel` y `bzrun` de la pantalla) y `lgPhoto()` (ganar el botón en foto final) en `logros.js`.
   Premios de logros que son cosas de la tienda (fondos, celebraciones…): pieza en `SHOP` con `ns:1,lg:'<id>'`; se tiene
   con solo tener el logro (`own()` en `app.js`) y con candado dice de qué logro sale. Caballos: en `HORSES` con `lg`.
+  - **Títulos con efecto propio** (dic 2026, 📨 en la rama esperando su visto bueno; demo `fuente/rediseno/titulos2/`,
+    video `titulos2.mp4` con `grabar.py`): cada logro legendario, mítico o secreto trae el suyo, con el tema de su logro y
+    de su aura (legendario = su tema y un movimiento · mítico = dos capas y partículas · secreto = una historia corta).
+    `titCls(id)` da ` tit-x tx<r> tx-<id>` (r = la rareza de HOY, `lgR`: si bajó, `.tx4`/`.tx5` le quitan capas; si bajó de
+    legendario, título normal). `titH(id,texto,chiquito)` arma lo de adentro (`TXL` en `logros.js` dice qué adornos lleva y
+    si va letra por letra): `<t-w>` con la palabra (su letra de verdad es el CONTORNO y una copia `::after` el RELLENO con
+    degradado, así se lee limpio en grande y en chiquito), `<t-l>` por letra y adornos `<t-d>` vacíos (el `textContent` no
+    cambia y las «» van afuera). `titSet(el,id,texto,chiquito)` lo pone solo si cambió (para que no se reinicie). Estilos al
+    final de los de títulos en `cmd.css` (`.tx-<id>`, variables `--xo` contorno, `--xg` relleno, `--xh` brillo, `--pl`
+    espacio a la izquierda); en `.lite`, `.tvlow` y «menos movimiento» todo quieto en su pose. Dónde se usan: perfil
+    (`#proftt`) y vestidor (`#vstt`) en grande; en chiquito tu barra (`#me`), el inicio (`#hitt`), «Mi tarjeta», el probador
+    (`vest2.js`), la sala de la tele (`j_sala.js`), quien contesta (`sayTi`), la presentación (`presCard`, grande con 1 fila)
+    y el final (`j_show.js`; `presP` manda `tid`). Donde el renglón recorta (`overflow:hidden`) se le da espacio arriba
+    con `padding-top` y `margin-top` negativo (app.css y juego.css). Un logro legendario nuevo necesita su entrada en `TXL`
+    y su `.tx-<id>`. Los títulos de la tienda siguen con `.tit-leg/.tit-mit/.tit-sec` o su clase propia. Prueba: `ttit`.
   - v68 (pedazo A): la pantalla avisa `spin` a quien avienta la ruleta (`wSpinFx` en `j_wheel.js`), `duel` a los dos del
     Cara a cara (`caraPe()` en `j_cara.js`; `giant` si le ganó al campeón de la temporada, `__tempChamp`) y `bzrun`
     con los botones seguidos de la partida (`G.st.bzr` en `j_stats.js`, solo con ronda en curso). Ojo con los perfiles en
@@ -210,7 +225,7 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
    - ✅ v54: cada cosmético dice su origen; 40 logros con las rarezas pedidas; conteo automático que baja de rareza lo
      fácil y compensa. (Falta: la «mejor animación» de los secretos va con el rediseño de auras del punto 4.)
    - ✅ v55: títulos con efectos desde legendario (`.tit-leg/.tit-mit/.tit-sec` en `cmd.css`; también junto al nombre de
-     quien contesta), cada estilo de letras con su propia entrada (`WRIN`/`wrIn()` en `logros.js`; unas letras nuevas
+     quien contesta; dic 2026: los de logros ya traen cada uno el suyo, ver «Títulos con efecto propio»), cada estilo de letras con su propia entrada (`WRIN`/`wrIn()` en `logros.js`; unas letras nuevas
      necesitan su entrada ahí) y el globo de «está escribiendo» con la burbuja del jugador (`#saytb`).
    - ✅ v57: set de temporada «Kaiju volcán» (`TPSET`/`tpSetGive` en `tienda.js`; piezas `ns:1,tp:1` en `SHOP`; estilos en
      `cmd.css`; celebración `ce_kaiju`), animalito mítico «Chispita» (del logro `travieso`; los animalitos con `lg` salen
