@@ -420,7 +420,8 @@ const HSKIN={fuego:['#c2410c','#ffb020'],uni:['#fbf8ff','url(#hrRain)'],fant:['r
   /* del logro «Jinete»: blanco con manchas cafés (HPIN) y crin café */pinto:['#f6f0e4','#5a3418'],
   /* del logro «Bicampeón»: dorado con crin morada, corona con piedras y destellos */corona:['#f5c518','#7b2cbf'],
   /* del set «Papupistan»: cromado oscuro con crin verde; papueco = sus ecos en la carrera (v8: rosa-morado; al irse quedando atrás pasan a cian, hrPe en cmd.css) */papu:['#2c3440','#3dff8a'],papueco:['#f33ff3','#f896f8'],
-  /* del set «Caprini»: casi negro con crin roja; en la carrera lo rodea su campo magnético con rayos (HCPZ) */capri:['#24121a','#ff2a3a']};
+  /* del set «Caprini»: casi negro con crin roja; en la carrera lo rodea su campo magnético con rayos (HCPZ) */capri:['#24121a','#ff2a3a'],
+  /* premio del Pase de Navidad (dic 2026): «Reno», café con crin crema, astas, mantilla roja con orilla de peluche y un cascabel */pnav:['#9a5b32','#f3e6cf']};
 /* oscurece un color #rrggbb (contornos y patas de atrás); si no es un color simple, usa el de repuesto */
 const hxDk=(c,f,d)=>{const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return d;const n=parseInt(m[1],16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*f).toString(16).padStart(2,'0')).join('')};
 /* galope: [rodilla, casco] medidos desde la cadera (h) o el hombro (f); las patas del otro lado van un cuadro adelantadas */
@@ -436,7 +437,7 @@ const HSIL='M118 100 C112 76 140 66 170 70 C200 72 226 74 238 78 C246 62 262 44 
 const HPIN='<path d="M118 96 C126 74 152 70 170 78 C176 96 166 118 146 124 C130 128 118 116 118 96Z M196 120 C206 104 232 104 242 116 C246 132 230 146 210 144 C198 142 192 132 196 120Z M250 70 C258 56 276 52 284 62 C280 78 268 92 256 96 C248 88 246 78 250 70Z M290 32 C298 26 310 28 314 36 C308 42 298 44 290 42Z" fill="#8a5230"/>';
 const HBODY='M118 100 C112 76 140 66 170 70 C200 72 226 74 248 86 C266 96 264 132 244 142 C214 154 160 152 132 146 C112 140 108 118 118 100Z';
 /* i: número de caballo (su pelaje si no trae uno especial) · hz: caballo especial · num: número en la mantilla · vb: recorte (p. ej. solo la cabeza) */
-function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxDk(c,.45,'#2a0f3a'),fc=hxDk(c,.78,c),mo=hxDk(m,.62,'#2a0f3a'),hel=hz==='helios',bt=hel?'#2f5bff':'';
+function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxDk(c,.45,'#2a0f3a'),fc=hxDk(c,.78,c),mo=hxDk(m,.62,'#2a0f3a'),hel=hz==='helios',rn=hz==='pnav',bt=hel?'#2f5bff':'';
   const leg=(f,far)=>{const q=f==='fs'?'fs':far?HK[(HK.indexOf(f)+1)%4]:f,P=HLEG[q];return far?hLeg(150,140,P.h,fc,O,bt)+hLeg(226,138,P.f,fc,O,bt):hLeg(134,138,P.h,c,O,bt)+hLeg(240,134,P.f,c,O,bt)};
   const legs=far=>Object.keys(HLEG).map(f=>`<g class="hr-f ${f}">${leg(f,far)}</g>`).join('');
   const defs=(hz==='uni'?'<linearGradient id="hrRain" x1="0" x2="1"><stop offset="0" stop-color="#ff5ce1"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#3fe0cc"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>':'')+
@@ -456,11 +457,13 @@ function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxD
   <path d="M118 100 C112 76 140 66 170 70 C200 72 226 74 238 78 C246 62 262 44 280 36 C292 24 310 26 320 40 C332 54 342 66 340 76 C338 86 324 88 312 80 C304 76 296 70 292 68 C284 82 274 100 262 120 C266 132 256 140 244 142 C214 154 160 152 132 146 C112 140 108 118 118 100Z" fill="none" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
   ${hz==='noche'?'<g fill="#fff6b0"><circle cx="140" cy="112" r="3.5"/><circle cx="214" cy="128" r="2.6"/><circle cx="232" cy="104" r="2.2"/><circle cx="128" cy="130" r="2"/></g>':''}
   ${legs(0)}
-  <path d="M150 74h56l6 40h-66z" fill="${hel?'#1f3fbf':'currentColor'}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M149 106h63" stroke="${hel||hz==='corona'?'#ffd23f':'rgba(255,255,255,.45)'}" stroke-width="6"/>
+  <path d="M150 74h56l6 40h-66z" fill="${hel?'#1f3fbf':rn?'#c8102e':'currentColor'}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M149 106h63" stroke="${hel||hz==='corona'?'#ffd23f':rn?'#1f8a4c':'rgba(255,255,255,.45)'}" stroke-width="6"/>
+  ${rn?'<path d="M146 115h68" stroke="#fff" stroke-width="10" stroke-linecap="round"/><g fill="#fff" opacity=".9"><circle cx="152" cy="118" r="4"/><circle cx="166" cy="119" r="4"/><circle cx="180" cy="118" r="4"/><circle cx="194" cy="119" r="4"/><circle cx="208" cy="118" r="4"/></g><g transform="translate(160 82)"><path d="M0 0C-6-5-12-3-13 2C-8 1-5 4-4 7C-2 3 1 2 0 0Z" fill="#2fb36a" stroke="#0f4a2a" stroke-width="2"/><path d="M0 0C6-5 12-3 13 2C8 1 5 4 4 7C2 3-1 2 0 0Z" fill="#2fb36a" stroke="#0f4a2a" stroke-width="2"/><circle cy="1" r="3.4" fill="#ff3b5c" stroke="#7a0a1c" stroke-width="1.6"/></g>':''}
   ${hel?sun:num?`<text x="179" y="102" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="30" fill="#fff" stroke="${O}" stroke-width="5" paint-order="stroke">${num}</text>`:''}
   <path d="M166 72C172 62 192 62 198 72" fill="#5a2a14" stroke="${O}" stroke-width="5"/>
   <path class="hr-mane" d="M282 32C266 36 256 48 248 64C242 76 236 88 228 94C232 82 222 84 218 76C228 70 224 62 232 56C222 52 232 40 240 38C234 30 248 26 258 28C254 18 272 16 284 28Z" fill="${m}" stroke="${mo}" stroke-width="5" stroke-linejoin="round"/>
   ${hel?'<path d="M268 34C258 42 250 54 244 66" stroke="#3d6bff" stroke-width="4" fill="none" stroke-linecap="round"/>':''}
+  ${rn?'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M286 30C282 16 276 6 262 -2M279 14L264 14M276 8L280 -4M294 28C298 14 306 6 318 0M300 16L314 18M304 10L304 -2" stroke="#3a1e0c" stroke-width="10"/><path d="M286 30C282 16 276 6 262 -2M279 14L264 14M276 8L280 -4M294 28C298 14 306 6 318 0M300 16L314 18M304 10L304 -2" stroke="#c9915a" stroke-width="5"/></g>':''}
   <path d="M282 30L280 10L294 26Z" fill="${c}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M284 26L283 15L290 24Z" fill="#ffb3c8"/>
   <path d="M286 34C296 28 304 32 304 40C298 38 292 40 288 44Z" fill="${m}" stroke="${mo}" stroke-width="4" stroke-linejoin="round"/>
   ${hz==='uni'?'<path d="M296 30L314 2L305 34Z" fill="#ffe27a" stroke="#c47a00" stroke-width="3" stroke-linejoin="round"/>':''}
@@ -471,7 +474,8 @@ function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxD
   <ellipse cx="331" cy="72" rx="3.4" ry="2.6" fill="${O}"/><path d="M322 83q8 4 14-1" stroke="${O}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
   <ellipse cx="303" cy="65" rx="6" ry="3.6" fill="#ff7aa6" opacity=".5"/>
   <g fill="none" stroke-linecap="round"><path d="M284 40C286 54 290 64 296 72L308 77M323 44L308 77" stroke="${O}" stroke-width="9"/><path d="M284 40C286 54 290 64 296 72L308 77M323 44L308 77" stroke="#ffd23f" stroke-width="5"/></g>
-  <circle cx="296" cy="72" r="4.5" fill="#fff3b0" stroke="${O}" stroke-width="2.5"/></svg>`}
+  <circle cx="296" cy="72" r="4.5" fill="#fff3b0" stroke="${O}" stroke-width="2.5"/>
+  ${rn?'<path d="M246 84C256 96 270 104 284 104" fill="none" stroke="#c8102e" stroke-width="7" stroke-linecap="round"/><g transform="translate(264 104)"><circle r="7.5" fill="#ffd23f" stroke="#8a5a00" stroke-width="2.4"/><path d="M-4 1h8" stroke="#8a5a00" stroke-width="2"/><circle cx="-2.4" cy="-3" r="2" fill="#fff8d0"/></g>':''}</svg>`}
 /* el campo del «Corcel magnético» (set «Caprini»): líneas de campo que corren alrededor y rayos rojos que chisporrotean
    (cambian de forma cada ~80 ms y se prenden a ratos); mismo viewBox que el caballo. Solo SMIL (sirve en Chrome 79). */
 const HCPZ=(function(){let sd=7;const rn=()=>{sd=(sd*9301+49297)%233280;return sd/233280};

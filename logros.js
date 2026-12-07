@@ -13,6 +13,7 @@ const LOGROS=[
   {id:'chismoso',r:0,n:'Chismoso',d:'Manda 10 mensajes en las juntas',k:'msgs',goal:10},
   {id:'giro',r:0,n:'Primer giro',d:'Gira la ruleta por primera vez',k:'spins',goal:1},
   {id:'manoamano',r:0,n:'Mano a mano',d:'Juega tu primer Cara a cara',k:'cara',goal:1},
+  {id:'colocado',r:0,n:'Colocado',d:'Termina tus 5 partidas de colocación de la clasificatoria',k:'rkpl',f:p=>p&&p.rk&&p.rk.pl>=RKPL?1:0,goal:1},
   {id:'veloz',r:1,n:'Dedo veloz',d:'Gana el botón 5 veces',k:'bz',goal:5},
   {id:'ladron',r:1,n:'Ladronzuelo',d:'Atina una respuesta en un robo',k:'steals',goal:1},
   {id:'fiel',r:1,n:'Fiel',d:'Juega 5 partidas',k:'games',goal:5},
@@ -22,6 +23,7 @@ const LOGROS=[
   {id:'ruletero',r:1,n:'Ruletero',d:'Gira la ruleta 25 veces',k:'spins',goal:25},
   {id:'duelista',r:1,n:'Duelista',d:'Gana 3 duelos de Cara a cara',k:'duel',goal:3},
   {id:'doscasas',r:1,n:'Dos casas',d:'Juega en los dos grupos: Familia y Amigos',k:'casas',set:'grp',goal:2},
+  {id:'mancuerna',r:1,n:'Buena mancuerna',d:'Gana 3 partidas en el mismo equipo con la misma persona',k:'dw',f:p=>lgDuo(p,'dw_'),goal:3},
   {id:'cazador',r:2,n:'Cazador de la #1',d:'Atina la respuesta #1 diez veces',k:'ones',goal:10},
   {id:'ganador',r:2,n:'Ganador',d:'Gana 3 partidas',k:'wins',goal:3},
   {id:'colmena',r:2,n:'Mente colmena',d:'Atina justo después de una junta de tu equipo',k:'hive',goal:1},
@@ -31,6 +33,8 @@ const LOGROS=[
   {id:'nariz',r:2,n:'Por una nariz',d:'Gana el botón en una foto final (el 2° llega a menos de 0.025 s)',k:'photo',goal:1,pr:'fondo «Línea de meta»'},
   {id:'racha',r:2,n:'En racha',d:'Gana el botón 3 veces seguidas en una partida',k:'bzrun',goal:3},
   {id:'temporadista',r:2,n:'Temporadista',d:'Juega en 3 temporadas distintas (3 meses diferentes)',k:'temps',set:'tms',goal:3},
+  {id:'pasemagia',r:2,n:'Pase de magia',d:'Tu compañero gana el botón y tú atinas una respuesta en esa ronda (5 veces)',k:'pmag',goal:5},
+  {id:'sangre',r:2,n:'Sangre dorada',d:'Llega a Oro en la clasificatoria',k:'rktop',f:p=>p&&p.rk&&p.rk.top>=2?1:0,goal:1},
   {id:'rey',r:3,n:'Rey del botón',d:'Gana el botón 50 veces',k:'bz',goal:50},
   {id:'maestro',r:3,n:'Robo maestro',d:'Atina 5 robos',k:'steals',goal:5},
   {id:'limpio',r:3,n:'Tablero limpio',d:'Tu equipo destapa todo el tablero sin ninguna ✕',k:'clean',goal:1},
@@ -38,6 +42,8 @@ const LOGROS=[
   {id:'triunfador',r:3,n:'Triunfador',d:'Gana 10 partidas',k:'wins',goal:10},
   {id:'jinete',r:3,n:'Jinete',d:'Gana 5 fotos finales con el botón',k:'photo',goal:5,pr:'caballo «Pinto»'},
   {id:'podio',r:3,n:'Podio',d:'Queda entre los 3 primeros de una temporada',k:'podio',set:'tp',goal:1,pr:'entrada «Podio»'},
+  {id:'unamugre',r:3,n:'Uña y mugre',d:'Juega 25 partidas en el mismo equipo con la misma persona',k:'dg',f:p=>lgDuo(p,'dg_'),goal:25},
+  {id:'escalador',r:3,n:'Escalador',d:'Sube 3 divisiones de la clasificatoria en un mismo mes',k:'rkesc',f:p=>p&&p.rk?Math.max(0,p.rk.esc|0):0,goal:3},
   {id:'rayo',r:4,n:'Rayo',d:'Gana el botón en menos de 0.18 s',k:'rayo',goal:1},
   {id:'guante',r:4,n:'Guante blanco',d:'Atina 3 robos en una sola partida',k:'steal3',goal:1},
   {id:'relperf',r:4,n:'Relámpago perfecto',d:'Haz 150 puntos o más tú solo en la Ronda Relámpago',k:'fm150',goal:1},
@@ -52,6 +58,7 @@ const LOGROS=[
       {n:'El nombre del sol',p:'Helios es el sol en griego. En una junta, escríbele a tu equipo el nombre del sol.'}]},
   {id:'imparable',r:4,n:'Imparable',d:'Gana el botón 5 veces seguidas en una partida',k:'bzrun',goal:5},
   {id:'gigantes',r:4,n:'Mata gigantes',d:'Gana un Cara a cara contra el campeón de la temporada (el de la corona 👑)',k:'giant',goal:1},
+  {id:'rachaliga',r:4,n:'Racha de liga',d:'Gana 5 partidas de clasificatoria seguidas',k:'rkws',f:p=>p&&p.rk?Math.max(0,p.rk.wsm|0):0,goal:5},
   {id:'rompe',r:5,n:'Rompe ruletas',d:'Rompe la ruleta',k:'brk',goal:1},
   {id:'invicto',r:5,n:'Invicto',d:'Gana 5 partidas seguidas',k:'streak',goal:5},
   {id:'perfecto',r:5,n:'Perfecto',d:'Gana una partida sin que tu equipo tenga ni una ✕',k:'perfect',goal:1},
@@ -61,6 +68,8 @@ const LOGROS=[
   {id:'travieso',r:5,n:'Travieso',d:'Tócale al botón antes del ¡YA! 60 veces',k:'fouls',goal:60,pr:'animalito mítico «Chispita», el ayudante travieso'},
   {id:'muralla',r:5,n:'Muralla',d:'Gana 10 Cara a cara seguidos (sin perder ni empatar ninguno)',k:'duelMax',goal:10},
   {id:'bicampeon',r:5,n:'Bicampeón',d:'Queda en 1er lugar de la temporada dos meses seguidos',k:'camps',f:p=>lgCamps(p&&p.tp),goal:2,pr:'caballo «Corona de oro»'},
+  {id:'imbatible',r:5,n:'Dupla imbatible',d:'Gana 5 partidas seguidas en el mismo equipo con la misma persona',k:'dwm',f:p=>lgDuo(p,'dwm_'),goal:5},
+  {id:'mvpliga',r:5,n:'MVP de la liga',d:'Sé el MVP en 15 partidas de clasificatoria',k:'rkmvp',f:p=>p&&p.rk?Math.max(0,p.rk.mvp|0):0,goal:15},
   {id:'gemelos',r:6,n:'Gemelos',d:'Tocar el botón en el mismo milisegundo que alguien del otro equipo',k:'twin',goal:1,
     hi:'Cuentan que la primera noche que se jugó, dos primos tocaron el botón tan al mismo tiempo que la pantalla se quedó pensando quién había ganado. Desde entonces el botón se acuerda de cada pareja que lo vuelve a hacer.'},
   {id:'tigres',r:6,n:'Tres tristes tigres',d:'Tocar el botón en exactamente 0.333 s',k:'t333',goal:1,
@@ -70,7 +79,11 @@ const LOGROS=[
   {id:'destino',r:6,n:'Ruleta del destino',d:'Romper la ruleta y que caiga en ×4',k:'brk4',goal:1,
     hi:'La ruleta guarda un secreto: cuando alguien la rompe, a veces el destino la deja caer en el ×4. Muy poca gente lo ha visto con sus propios ojos.'},
   {id:'mente',r:6,n:'Mente de cien',d:'En la Ronda Relámpago, que todas tus respuestas sean la número 1',k:'mente',goal:1,
-    hi:'Dicen que cuando se levantaron las encuestas de este juego hubo alguien que contestó igualito que la mayoría en todas las preguntas. Nunca se supo quién fue. Si en la Ronda Relámpago todas tus respuestas son la número 1, a lo mejor eras tú.'}];
+    hi:'Dicen que cuando se levantaron las encuestas de este juego hubo alguien que contestó igualito que la mayoría en todas las preguntas. Nunca se supo quién fue. Si en la Ronda Relámpago todas tus respuestas son la número 1, a lo mejor eras tú.'},
+  {id:'almas',r:6,n:'Almas gemelas',d:'En la Ronda Relámpago, tú y tu compañero contestan lo mismo en las 5 preguntas',k:'almas',goal:1,
+    hi:'Cuentan que en una posada dos primos jugaron la Ronda Relámpago lado a lado, cada quien tapando su celular con la mano. Al destapar, sus cinco respuestas eran idénticas, hasta con la misma falta de ortografía. Nadie les creyó que no se habían copiado. Si a ti y a tu compañero les pasa lo mismo, ya saben lo que se siente.'},
+  {id:'seissiete',r:6,n:'Seis siete',d:'En una partida de clasificatoria, en el mismo equipo, uno atina exactamente 6 respuestas y el otro exactamente 7',k:'sxs',goal:1,pr:'título «Six» (al de 6) o «Seven» (al de 7)',
+    hi:'Dicen que el número de la mala suerte no existe para los que juegan en pareja: hubo una vez dos que, sin ponerse de acuerdo, terminaron la partida uno con seis atinadas y el otro con siete. Desde entonces uno es «Six», el otro es «Seven», y cuando juegan juntos se nota.'}];
 /* rareza que tenía un logro antes de cambiarlo de lugar (a quien ya lo tenía se le respeta y se le compensa) */
 const OLDR={remontada:6};
 const LGM={};LOGROS.forEach(l=>LGM[l.id]=l);
@@ -86,7 +99,11 @@ function lgCount(p,e,v){v=v||{};const c=p.c,add=k=>{c[k]=(c[k]||0)+1};
     /* botones ganados seguidos en una partida (se guarda la mejor racha) */
     case 'bzrun':{const n=Math.min(99,Math.floor(+v.n||0));if(n>(c.bzrun||0))c.bzrun=n;return true}
     /* el robo más grande que has contestado (para «Mi tarjeta») */
-    case 'robo':{const n=Math.min(99999,Math.floor(+v.pts||0));if(n>(c.roboMax||0))c.roboMax=n;return true}}
+    case 'robo':{const n=Math.min(99999,Math.floor(+v.pts||0));if(n>(c.roboMax||0))c.roboMax=n;return true}
+    /* «Pase de magia»: tu compañero ganó el botón y tú atinaste en esa ronda */
+    case 'pmag':add('pmag');return true;
+    /* «Seis siete»: tú atinaste 6 (o 7) y alguien de tu equipo 7 (o 6) en una partida de clasificatoria; sx6/sx7 dan el título «Six»/«Seven» */
+    case 'sxs':add('sxs');if(v.n===6||v.n===7)add('sx'+v.n);return true}
   return false}
 /* cuánto llevas de un logro: un contador (k), cuántas cosas distintas (set: grupos, meses, temporadas con premio) o una cuenta (f) */
 function lgVal(p,l){p=p||{};const c=p.c||{};if(l.f)return +l.f(p)||0;if(l.set){const o=p[l.set];return o&&typeof o==='object'?Object.keys(o).length:0}
@@ -96,7 +113,18 @@ function lgCamps(tp){tp=tp&&typeof tp==='object'?tp:{};const M=Object.keys(tp).f
   let best=0,run=0;M.forEach((x,i)=>{run=i&&x===M[i-1]+1?run+1:i&&x===M[i-1]?run:1;best=Math.max(best,run)});return best}
 /* al terminar una partida: en qué grupo (Familia o Amigos) y en qué temporada (mes) jugaste */
 function lgGame(p,v){v=v||{};if(v.grp==='fam'||v.grp==='ami'){p.grp=p.grp&&typeof p.grp==='object'?p.grp:{};p.grp[v.grp]=1}
-  if(typeof v.m==='string'&&/^\d{4}-\d{2}$/.test(v.m)){p.tms=p.tms&&typeof p.tms==='object'?p.tms:{};p.tms[v.m]=1}}
+  if(typeof v.m==='string'&&/^\d{4}-\d{2}$/.test(v.m)){p.tms=p.tms&&typeof p.tms==='object'?p.tms:{};p.tms[v.m]=1}
+  lgPair(p,v)}
+/* parejas (dic 2026): «las mismas dos personas en el mismo equipo». La pantalla manda en gend pu = los id de tus compañeros de
+   equipo (con 3 en el equipo, cada uno cuenta como pareja). Por compañero: partidas juntos c['dg_'+id], ganadas juntos c['dw_'+id]
+   y la mejor racha de ganadas seguidas juntos c['dwm_'+id] (entre aparatos se queda la más alta: psMx en nube.js); la racha que va
+   en curso es de cada aparato (p.dws, como p.drun). Empatar no la corta. */
+const lgPid=x=>typeof x==='string'&&/^[\w-]{3,40}$/.test(x);
+function lgPair(p,v){const L=Array.isArray(v.pu)?v.pu.filter(lgPid).slice(0,7):[];if(!L.length)return;const c=p.c=p.c||{};
+  p.dws=p.dws&&typeof p.dws==='object'&&!Array.isArray(p.dws)?p.dws:{};
+  L.forEach(id=>{c['dg_'+id]=(+c['dg_'+id]||0)+1;if(v.won){c['dw_'+id]=(+c['dw_'+id]||0)+1;p.dws[id]=(+p.dws[id]||0)+1;c['dwm_'+id]=Math.max(+c['dwm_'+id]||0,p.dws[id])}else if(!v.tie)p.dws[id]=0})}
+/* lo más que llevas con una misma pareja (pre = 'dg_', 'dw_' o 'dwm_') */
+function lgDuo(p,pre){const c=p&&p.c||{};let m=0;for(const k in c)if(k.slice(0,pre.length)===pre)m=Math.max(m,+c[k]||0);return m}
 /* ganaste el botón en una foto final: el 2° llegó a menos de 25 ms (igual que la foto de la carrera) */
 const lgPhoto=(list,uid)=>!!(list&&list[0]&&list[1]&&list[0].uid===uid&&list[1].rt-list[0].rt<25);
 /* ===================== RAREZA QUE SE AJUSTA SOLA =====================
@@ -126,7 +154,7 @@ const rarCensus=p=>({a:Object.keys(p&&p.ach||{}).filter(k=>LGM[k]),g:+(p&&p.c&&p
 const HORSES=[{id:'',n:'Normal',r:-1},{id:'fuego',n:'Caballo de fuego',r:4},{id:'uni',n:'Unicornio arcoíris',r:5},{id:'fant',n:'Caballo fantasma',r:6},{id:'helios',n:'Daitaku Helios',r:-1,lg:'helios'},{id:'pinto',n:'Pinto',r:-1,lg:'jinete'},{id:'corona',n:'Corona de oro',r:-1,lg:'bicampeon'}];
 const WRITES=[{id:'',n:'Normales',r:-1},{id:'oro',n:'Letras de oro',r:5},{id:'rayo',n:'Letras de rayo',r:6}];
 /* títulos que no salen de logros: el de campeón de temporada (lo da la pantalla) y los de la tienda */
-const TPTIT={tp_campeon:{n:'Campeón de temporada',r:5,c:' tit-camp'},tp_torneo:{n:'Campeón del torneo',r:5,c:' tit-camp'},tp_creador:{n:'Atemporal',r:6,c:' tit-atm'},tp_diamante:{n:'Diamante',r:5,c:' tit-dia'},tp_67:{n:'6-7',r:6,c:' tit-67'}};
+const TPTIT={tp_campeon:{n:'Campeón de temporada',r:5,c:' tit-camp'},tp_torneo:{n:'Campeón del torneo',r:5,c:' tit-camp'},tp_creador:{n:'Atemporal',r:6,c:' tit-atm'},tp_diamante:{n:'Diamante',r:5,c:' tit-dia'},tp_67:{n:'6-7',r:6,c:' tit-67'},tp_six:{n:'Six',r:6,c:' tit-67'},tp_seven:{n:'Seven',r:6,c:' tit-67'}};
 /* ===== CLASIFICATORIA (plan grande, dic 2026; demo): rangos por puntos de rango (RP). Bronce a Diamante con 3 divisiones
    (III, II, I) de 50 RP cada una y arriba de todo «6-7». Lo comparten el celular (clas.js) y la tele (j_clas.js). ===== */
 const RKT=[{k:'br',n:'Bronce',c:'#d08a4e',e:'🥉'},{k:'pl',n:'Plata',c:'#cfd8e3',e:'🥈'},{k:'or',n:'Oro',c:'#ffd23f',e:'🥇'},{k:'pt',n:'Platino',c:'#5ee0d0',e:'💠'},{k:'di',n:'Diamante',c:'#8fb8ff',e:'💎'},{k:'67',n:'6-7',c:'#ff2d8a',e:'🔥'}];
@@ -142,18 +170,23 @@ function rkBadge(r,sm){if(!r)return '';const t=r.t|0;if(!(t>=0&&t<RKT.length))re
 const RKPRZ=[40,80,120,200,300,500];
 function rkNorm(r,m){r=r&&typeof r==='object'?r:{};r.s=typeof r.s==='string'&&/^\d{4}-\d{2}$/.test(r.s)?r.s:m;r.rp=Math.max(0,Math.floor(+r.rp||0));r.pl=Math.max(0,Math.min(RKPL,r.pl|0));
   r.pr=Math.max(0,Math.min(2,r.pr|0));r.best=Math.max(r.rp,Math.floor(+r.best||0));r.top=r.top==null?-1:Math.max(-1,Math.min(5,r.top|0));r.n=Math.max(0,r.n|0);
-  r.ids=Array.isArray(r.ids)?r.ids.filter(x=>typeof x==='string').slice(-30):[];r.past=r.past&&typeof r.past==='object'&&!Array.isArray(r.past)?r.past:{};return r}
+  r.ids=Array.isArray(r.ids)?r.ids.filter(x=>typeof x==='string').slice(-30):[];
+  /* logros de la clasificatoria: racha de ganadas (ws, la mejor wsm), veces MVP, divisiones que subiste en el mes (esc, la mejor) desde s0 */
+  ['ws','wsm','mvp','esc'].forEach(k=>r[k]=Math.max(0,Math.floor(+r[k]||0)));r.s0=r.s0==null?r.rp:Math.max(0,Math.floor(+r.s0||0));r.past=r.past&&typeof r.past==='object'&&!Array.isArray(r.past)?r.past:{};return r}
 /* cambio de mes: insignia con lo más alto que llegaste y los puntos a la mitad; devuelve {s,b,c} si hubo premio */
 function rkRoll(r,m){if(r.s===m)return null;let o=null;
   if(r.n>0&&r.pl>=RKPL){const b=rkOf(r.best);r.past[r.s]={t:b.t,d:b.d};o={s:r.s,b,c:RKPRZ[b.t]||0}}
-  r.s=m;r.rp=Math.floor(r.rp/2);r.best=r.rp;r.n=0;r.pr=0;return o}
+  r.s=m;r.rp=Math.floor(r.rp/2);r.best=r.rp;r.s0=r.rp;r.n=0;r.pr=0;return o}
 /* lo que una partida le hace al rango: colocación (doble al ganar, mitad al perder), protección al subir y títulos */
-function rkGame(r,cp){const b0=rkOf(r.rp),pl0=r.pl,plc=pl0<RKPL;let d=Math.max(-12,Math.min(40,cp|0)),prot=0;
+function rkGame(r,cp,x){x=x||{};const b0=rkOf(r.rp),pl0=r.pl,plc=pl0<RKPL;let d=Math.max(-12,Math.min(40,cp|0)),prot=0;
   if(plc){d=d>0?d*2:Math.round(d/2);r.pl++}
   let rp=Math.max(0,r.rp+d);
   if(!plc&&d<0&&r.pr>0&&b0.t>0&&rp<rkTierFl(b0.t)){rp=rkTierFl(b0.t);r.pr--;prot=1}
   const a=rkOf(rp);if(!plc&&a.t>b0.t)r.pr=2;
   r.rp=rp;r.n++;r.best=Math.max(r.best,rp);const t0=r.top;if(r.pl>=RKPL)r.top=Math.max(r.top,a.t);
+  /* para los logros: x.w = 1 ganó, 0 empate, -1 perdió · x.mvp = fue el MVP. Las divisiones cuentan desde que terminas la colocación */
+  if(x.w>0){r.ws=(r.ws|0)+1;r.wsm=Math.max(r.wsm|0,r.ws)}else if(x.w<0)r.ws=0;if(x.mvp)r.mvp=(r.mvp|0)+1;
+  const dv=q=>Math.floor(Math.min(q,RKTOP)/RKDIV);if(r.pl>=RKPL){if(plc)r.s0=rp;else r.esc=Math.max(r.esc|0,dv(rp)-dv(r.s0|0))}
   const up=r.pl>=RKPL&&!plc&&(a.t>b0.t||a.t===b0.t&&a.d<b0.d),dn=!plc&&(a.t<b0.t||a.t===b0.t&&a.d>b0.d),done=plc&&r.pl>=RKPL;
   return{d,b0,a,plc,done,up,dn,prot,pl:r.pl,dia:r.top>=4&&t0<4,s67:r.top>=5&&t0<5}}
 /* lo que se enseña de tu rango (en la sala y en la presentación) */
@@ -238,6 +271,11 @@ const LGAU={
   gigantes:{c:['#8b5cf6','#ffd23f'],e:'⚔️',t:1.6,lw:['#d9c2ff','#ffd23f']},
   muralla:{c:['#c2522a','#e8d9c4'],e:'🧱',g:'repeating-conic-gradient(#c2522a 0 13deg,#5a2412 13deg 15deg)',s:7,t:1.8,lw:['#ffb08a','#e8d9c4']},
   bicampeon:{c:['#ffd23f','#ff2d8a'],e:'🏆',g:'conic-gradient(#ffd23f,#fff3a8,#ffb020,#ff2d8a,#ffd23f)',s:2.2,t:1.4,lw:['#ffe27a','#ff8fc4']},
+  rachaliga:{c:['#ff2d8a','#ffd23f'],e:'📈',t:1.1,lw:['#ff8fc4','#ffe27a']},
+  imbatible:{c:['#1fd1c1','#ff2d8a'],e:'🤝',g:'conic-gradient(#1fd1c1 0 25%,#ff2d8a 0 50%,#1fd1c1 0 75%,#ff2d8a 0)',s:2.4,t:1.6,lw:['#9ff3e8','#ff9bd1']},
+  mvpliga:{c:['#ffd23f','#8fb8ff'],e:'🏅',g:'conic-gradient(from 0deg,#ffd23f,#fff3a8 15%,#8fb8ff 35%,#ffd23f 55%,#3b6dff 75%,#ffd23f)',s:2.8,t:1.3,lw:['#ffe27a','#c9dcff']},
+  almas:{c:['#ff9bd1','#9ff3e8'],e:'💞',g:'conic-gradient(#ff9bd1 0 50%,#9ff3e8 0)',s:3.2,t:2.2,lw:['#ffd0e8','#d6fff8']},
+  seissiete:{c:['#ff2d8a','#1fd1c1'],e:'6️⃣',g:'conic-gradient(#ff2d8a 0 46%,#0c0420 0 54%,#1fd1c1 0 100%)',s:1.8,t:.9,lw:['#ff8fc4','#9ff3e8']},
   mente:{c:['#1fd1c1','#ff2d8a'],e:'🧠',g:'conic-gradient(from 0deg,#0c0420,#1fd1c1,#ff2d8a 10%,#0c0420 20%,#1fd1c1)',s:3,lw:['#9ff3e8','#ff9bd1']},
   luz:{c:['#fffbe6','#ffd23f'],e:'💫',g:'conic-gradient(from 0deg,#fffbe6,#ffd23f 12%,#fff0 25%,#fffbe6 37%,#ffd23f 50%,#fff0 62%,#fffbe6 75%,#ffd23f 87%,#fffbe6)',s:1.2,t:.8,lw:['#fffbe6','#ffd23f']}};
 (function(){if(typeof document==='undefined'||!document.head)return;let s='';
@@ -288,12 +326,12 @@ function cosOrigin(g,v,p){if(v===''||v===-1||v==null)return'';const RN=r=>RAR[r]
   if(x.tp)return tpTxt(x.k+':'+x.id);
   if(x.ev){const e=typeof EVM!=='undefined'&&EVM[x.ev];const en=e?e.e+' '+e.n:'evento';if(x.tok)return `🎟️ Exclusivo del evento «${en}»: solo con la ficha de evento (muy rara)`;const m=e&&e.msn&&e.msn.find(z=>z.it===x.k+':'+x.id);if(m)return `${e.e} Misión del evento «${e.n}»: ${m.t}`;const r=e&&e.rch&&e.rch.find(z=>z[2]===x.k+':'+x.id);if(r)return `${e.e} Racha del evento «${e.n}»: juega ${r[0]} días seguidos`;return `${e?e.e:'🎉'} Premio del evento «${e?e.n:''}»`}
   if(x.set&&typeof setTxt==='function')return setTxt(x.k+':'+x.id)||(x.set==='capri'?'🎁 Regalo especial · set «Caprini»':'🎁 Regalo especial · set «Papupistan»');
-  if(x.ps)return `🎫 Pase de temporada: nivel ${x.ps}`;
+  if(x.ps){const t=x.pm&&typeof psTxt==='function'?psTxt(x.k+':'+x.id):'';return t||`🎫 Pase del mes: nivel ${x.ps} (en los meses sin premios propios)`}
   if(x.est){let c=null;try{c=COLS.find(o=>o.it.includes(x.k+':'+x.id))}catch(e){}
     return `🧩 Estampa`+(c?` de la colección «${c.n}» ${c.ic}`:'')+`: ya no se compra, sale de premio en misiones, la racha diaria, la pregunta del día o al terminar una partida`}
   if(x.ns)return'🎁 Compensación: se le dio a quien ya jugaba cuando se reiniciaron las tablas';
   let c=null;try{c=COLS.find(o=>o.it.includes(x.k+':'+x.id))}catch(e){}
-  return `🛒 De la tiendita (${x.p} fichas)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
+  return `🛒 De la tiendita (${x.p} monedas)`+(c?` · pieza de la colección «${c.n}» ${c.ic}`:'')}
 
 /* ===================== CÓMO APARECEN LAS LETRAS DE CADA ESTILO EN EL TABLERO =====================
    Cada estilo tiene su propia entrada (sin estilo se queda el tablero que gira).
@@ -315,6 +353,7 @@ const WRIN={
   holo:{k:[{opacity:0,transform:'scaleY(0)',filter:'hue-rotate(0deg) brightness(2.2)'},{opacity:.65,transform:'scaleY(1.25)',filter:'hue-rotate(180deg) brightness(1.6)',offset:.5},{opacity:.4,transform:'scaleY(1.1)',offset:.65},{opacity:1,transform:'scaleY(1)',filter:'hue-rotate(360deg) brightness(1)'}],d:640,s:40,or:'50% 100%',e:'ease-out'},
   /* kaiju «Lava», «Salen del rayo» (dic 2026, aprobadas): el rayo de lava barre la palabra y cada letra sale justo por donde pasa (wrLavaIn, abajo) */
   kaiju:{f:(b,snd)=>wrLavaIn(b,snd)},
+  pnav:{k:[{opacity:0,transform:'translateY(-95%) rotate(-28deg)'},{opacity:1,transform:'translateY(8%) rotate(12deg)',offset:.55},{transform:'translateY(-3%) rotate(-6deg)',offset:.78},{opacity:1,transform:'translateY(0) rotate(0deg)'}],d:560,s:50,or:'50% 0%',e:'ease-out'},
   creador:{f:(b,snd)=>wrAtmIn(b,snd)},   /* «Atemporal»: aparecen rebobinando (wrAtmIn, abajo) */
   glitch:{f:(b,snd)=>wrPapuIn(b,snd)},
   capri:{f:(b,snd)=>wrCapIn(b,snd)},   /* «Letras hackeadas» del set «Caprini» (demo, dic 2026; wrCapIn, abajo) */   /* «Papupistan» (v91, antes «glitch»): el poder de cámara lenta con ecos verdes (wrPapuIn, abajo) */
@@ -341,6 +380,11 @@ const WRIN={
   lgimparable:{k:[{opacity:0,transform:'translateX(-130%) scale(.6)',filter:'brightness(2.4)'},{opacity:1,transform:'translateX(10%) scale(1.18)',filter:'brightness(1.5)',offset:.6},{opacity:1,transform:'translateX(0) scale(1)',filter:'brightness(1)'}],d:340,s:26,e:'ease-out'},
   lggigantes:{k:[{opacity:0,transform:'scale(.1)'},{opacity:1,transform:'scale(1.75)',offset:.5},{transform:'scale(.88)',offset:.78},{opacity:1,transform:'scale(1)'}],d:620,s:60},
   lgbicampeon:{k:[{opacity:0,transform:'translateY(-90%) rotate(-20deg) scale(.5)'},{opacity:1,transform:'translateY(8%) rotate(6deg) scale(1.15)',offset:.6},{opacity:1,transform:'translateY(0) rotate(0deg) scale(1)'}],d:520,s:50,o:'pair'},
+  lgrachaliga:{k:[{opacity:0,transform:'translateY(90%) scale(.7)'},{opacity:1,transform:'translateY(-18%) scale(1.12)',offset:.6},{opacity:1,transform:'translateY(0) scale(1)'}],d:380,s:38,e:'ease-out'},
+  lgimbatible:{k:[{opacity:0,transform:'translateX(-60%)'},{opacity:1,transform:'translateX(6%)',offset:.7},{opacity:1,transform:'translateX(0)'}],d:420,s:45,o:'pair'},
+  lgmvpliga:{k:[{opacity:0,transform:'scale(.2) rotate(-30deg)',filter:'brightness(3)'},{opacity:1,transform:'scale(1.25) rotate(6deg)',filter:'brightness(1.6)',offset:.6},{opacity:1,transform:'scale(1) rotate(0deg)',filter:'brightness(1)'}],d:480,s:50},
+  lgalmas:{k:[{opacity:0,transform:'translateY(-40%) scale(.8)',filter:'blur(3px)'},{opacity:.7,transform:'translateY(4%) scale(1.04)',filter:'blur(0px)',offset:.7},{opacity:1,transform:'none',filter:'blur(0px)'}],d:600,s:55,o:'pair'},
+  lgseissiete:{k:[{opacity:0,transform:'translateY(-110%) rotate(-12deg)'},{opacity:1,transform:'translateY(8%) rotate(4deg)',offset:.6},{transform:'translateY(-4%) rotate(-2deg)',offset:.8},{opacity:1,transform:'none'}],d:440,s:67,e:'ease-in'},
   lgmente:{k:[{opacity:0,transform:'scale(2.2)',filter:'blur(4px)'},{opacity:.6,transform:'scale(.9)',filter:'blur(0px)',offset:.6},{opacity:1,transform:'scale(1)',filter:'blur(0px)'}],d:520,s:40,o:'rnd'},
   lgmuralla:{k:[{opacity:0,transform:'translateY(-130%)'},{opacity:1,transform:'translateY(0)',offset:.7},{transform:'translateY(-7%)',offset:.85},{opacity:1,transform:'translateY(0)'}],d:420,s:55,o:'pair',e:'ease-in',sh:1},
   lgluz:{k:[{opacity:0,transform:'scale(.15)',filter:'blur(8px) brightness(5)'},{opacity:1,transform:'scale(1.05)',filter:'blur(0px) brightness(2)',offset:.5},{opacity:1,transform:'scale(1)',filter:'blur(0px) brightness(1)'}],d:260,s:18,e:'ease-out'}};

@@ -32,15 +32,18 @@ function clasEnd(){const[a,b]=G.sc,w=a===b?-1:a>b?0:1,L=nhPlayers().filter(p=>(p
   let pod=[];try{pod=finData().pod||[]}catch(e){}const mvp=pod[0]&&pod[0].uid,svp=pod[1]&&pod[1].uid;
   const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),RS=G.st.clasR={id,p:{}};
   const gid=GR.cur,mk=mesKey(),mm=gid?(GD[gid].own.m[mk]||(GD[gid].own.m[mk]={})):null;
-  L.forEach(p=>{const res=w<0?0:w===p.team?1:-1,x=clasCalc(G.st.p[p.uid],res,p.uid===mvp,p.uid===svp);RS.p[p.uid]=Object.assign({w:res},x);
+  L.forEach(p=>{const res=w<0?0:w===p.team?1:-1,x=clasCalc(G.st.p[p.uid],res,p.uid===mvp,p.uid===svp);RS.p[p.uid]=Object.assign({w:res,mvp:p.uid===mvp?1:0},x);
     if(mm){const u=clU(p),r=mm[u]||(mm[u]=[0,0,0,0,0,0]);while(r.length<6)r.push(0);r[4]+=x.sp;r[5]++}});
-  saveG();if(gid){grSave(gid,1);grView()}clasSend(L);toast('🏆 Clasificatoria: ya les llegaron sus puntos de rango')}
-function clasSend(L){const RS=G.st.clasR;if(!RS)return;L.forEach(p=>{const x=RS.p[p.uid];if(!x)return;if(p.local)clasMeGot(RS.id+'-me',x);else nhTo(p,{t:'x',k:'clas',id:RS.id+'-'+p.uid,cp:x.cp,sp:x.sp,w:x.w,why:x.why},1)})}
+  saveG();if(gid){grSave(gid,1);grView()}clasSend(L);toast('🏆 Clasificatoria: ya les llegaron sus puntos de rango');
+  /* «Seis siete»: en el mismo equipo, uno atinó exactamente 6 y otro exactamente 7 (a los dos les llega, con su número) */
+  try{[0,1].forEach(t=>{const T=nhPlayers().filter(p=>p.team===t),h=p=>(G.st.p[p.uid]&&G.st.p[p.uid].hits)|0,six=T.filter(p=>h(p)===6),sev=T.filter(p=>h(p)===7);
+    if(six.length&&sev.length)six.concat(sev).forEach(p=>pe(p,'sxs',{n:h(p)}))})}catch(e){}}
+function clasSend(L){const RS=G.st.clasR;if(!RS)return;L.forEach(p=>{const x=RS.p[p.uid];if(!x)return;if(p.local)clasMeGot(RS.id+'-me',x);else nhTo(p,{t:'x',k:'clas',id:RS.id+'-'+p.uid,cp:x.cp,sp:x.sp,w:x.w,mvp:x.mvp|0,why:x.why},1)})}
 /* el rango de quien juega desde esta pantalla: se guarda en su perfil y se le avisa aquí */
 function clasMeRoll(p){const mk=mesKey();p.rk=rkNorm(p.rk,mk);if(p.rk.s===mk)return false;const o=rkRoll(p.rk,mk);
   if(o){meCoin(p,o.c);later(2200,()=>toast(`${RKT[o.b.t].e} Clasificatoria de ${mesN(o.s)}: te quedas con la insignia de ${rkName(o.b)}${o.c?` · +${o.c} <i class=coin></i>`:''}`))}return true}
 function clasMeGot(id,x){if(!meProf())return;const p=meLoad();clasMeRoll(p);const r=p.rk;if(r.ids.includes(id)){meDone(p);return}r.ids.push(id);
-  const o=rkGame(r,x.cp),a=o.a,nm=ME&&ME.name||'tú',dd=`${o.d>=0?'+':'−'}${Math.abs(o.d)} RP`;meDone(p);
+  const o=rkGame(r,x.cp,{w:x.w,mvp:x.mvp}),a=o.a,nm=ME&&ME.name||'tú',dd=`${o.d>=0?'+':'−'}${Math.abs(o.d)} RP`;meCheck(p);meDone(p);
   const t=o.done?`🎯 ${nm}: ¡ya tienes rango! ${RKT[a.t].e} ${rkName(a)} (${dd})`:o.plc?`🎯 ${nm}: colocación ${o.pl}/${RKPL} (${dd})`
     :o.up?`⬆️ ${nm}: ¡subiste a ${rkName(a)}! (${dd})`:o.dn?`⬇️ ${nm}: bajaste a ${rkName(a)} (${dd})`:`${RKT[a.t].e} ${nm}: ${rkName(a)} (${dd})${o.prot?' · 🛡️ te salvó la protección':''}`;
   later(1800,()=>toast(t));if(o.dia)later(4200,()=>toast('💎 ¡Desbloqueaste el título «Diamante»!'));if(o.s67)later(4200,()=>toast('🔥 ¡Desbloqueaste el título «6-7»!'))}

@@ -22,13 +22,13 @@ function draw(){let c=$('#betc');const v=$('#v-play');if(!v)return;
   const b=PF.bet,on=BS&&BS.on;
   if(!on&&!b){c.hidden=true;return}c.hidden=false;
   if(b){const lk=!on;c.innerHTML=`<b>🎲 Tu apuesta</b><p>${esc(b.n)} · <strong>${b.a} <i class=coin></i></strong> → si le atinas te llevas ${b.a*b.x} <i class=coin></i></p>${lk?'<small>🔒 Ya empezó la partida: se cobra al final.</small>':'<button type="button" class="ghost sm" data-bet="x">Quitar mi apuesta</button>'}`;return}
-  const mx=maxBet();if(mx<10){c.innerHTML='<b>🎲 Apuestas</b><small>Junta por lo menos 50 <i class=coin></i> para poder apostar (hasta el 20 % de tus fichas).</small>';return}
+  const mx=maxBet();if(mx<10){c.innerHTML='<b>🎲 Apuestas</b><small>Junta por lo menos 50 <i class=coin></i> para poder apostar (hasta el 20 % de tus monedas).</small>';return}
   const am=[Math.max(10,Math.floor(mx/4)),Math.max(10,Math.floor(mx/2)),mx].filter((x,i,a)=>a.indexOf(x)===i);const sel=+c.dataset.am||am[0];
-  c.innerHTML=`<b>🎲 ¿Apuestas antes de empezar?</b><small>Hasta el 20 % de tus fichas. Equipo paga ×2 · MVP paga ×3.</small><div class="bet-am">${am.map(x=>`<button type="button" class="ghost sm${x===sel?' on':''}" data-am="${x}">${x} <i class=coin></i></button>`).join('')}</div><div class="bet-o">${opts().map((o,i)=>`<button type="button" class="bet-op" data-bet="${i}">${esc(o.n)}<em>×${o.x}</em></button>`).join('')}</div>`;c.dataset.am=String(sel)}
+  c.innerHTML=`<b>🎲 ¿Apuestas antes de empezar?</b><small>Hasta el 20 % de tus monedas. Equipo paga ×2 · MVP paga ×3.</small><div class="bet-am">${am.map(x=>`<button type="button" class="ghost sm${x===sel?' on':''}" data-am="${x}">${x} <i class=coin></i></button>`).join('')}</div><div class="bet-o">${opts().map((o,i)=>`<button type="button" class="bet-op" data-bet="${i}">${esc(o.n)}<em>×${o.x}</em></button>`).join('')}</div>`;c.dataset.am=String(sel)}
 HX.bet=m=>{if(!m||typeof m!=='object')return;BS={on:!!m.on,tn:Array.isArray(m.tn)?m.tn.map(x=>String(x).slice(0,20)):['',''],pl:Array.isArray(m.pl)?m.pl.slice(0,16):[]};draw()};
 document.addEventListener('click',ev=>{const a=ev.target.closest('#betc [data-am]');if(a){$('#betc').dataset.am=a.dataset.am;draw();return}
   const b=ev.target.closest('#betc [data-bet]');if(!b)return;const k=b.dataset.bet;
-  if(k==='x'){if(PF.bet&&BS&&BS.on){give(PF.bet.a);PF.bet=null;B.pfSave();draw();B.toast('Quitaste tu apuesta: te regresé tus fichas.')}return}
+  if(k==='x'){if(PF.bet&&BS&&BS.on){give(PF.bet.a);PF.bet=null;B.pfSave();draw();B.toast('Quitaste tu apuesta: te regresé tus monedas.')}return}
   if(!BS||!BS.on||PF.bet)return;const o=opts()[+k];if(!o)return;const am=Math.min(+$('#betc').dataset.am||10,maxBet());if(am<10)return;
   pay(am);PF.bet={k:o.k,v:o.v,n:o.n,a:am,x:o.x,ts:Date.now()};B.pfSave();draw();B.toast(`🎲 Apostaste ${am} <i class=coin></i>: ${o.n}`)});
 /* se cobra al final */

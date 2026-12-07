@@ -66,7 +66,10 @@ function flDouble(){if(!FL)return;FL.dbl=true;cinta('¡PUNTOS DOBLES!',`${NAMES[
   try{[0,1].forEach(t=>{const solo=[0,1].map(b=>FL.qs.reduce((s,q,k)=>{const i=FL.mi[t][b][k],dup=b===1&&i>=0&&FL.mi[t][0][k]===i;return s+(i>=0&&!dup?q.a[i][1]:0)},0));
     /* «Mente de cien» (secreto): en tu tanda, las 5 fueron la #1 (en la segunda tanda, sin repetir la de tu compañero) */
     const all1=b=>FL.qs.every((q,k)=>FL.mi[t][b][k]===0&&!(b===1&&FL.mi[t][0][k]===0));
-    flPhones(t).forEach(p=>{const ix=FL.pl[t].indexOf(p.uid),mine=ix<0?0:FL.pl[t][0]===FL.pl[t][1]?Math.max(solo[0],solo[1]):solo[ix];pe(p,'fm',{solo:mine,team:FL.sum[t],all1:[0,1].some(b=>FL.pl[t][b]===p.uid&&all1(b))})})})}catch(e){}
+    /* «Almas gemelas»: los dos (dos personas distintas) contestaron lo mismo en las 5: la misma respuesta del tablero o el mismo texto */
+    const same=k=>{const a=FL.ans[t][0][k]||'',b=FL.ans[t][1][k]||'',i=FL.mi[t][0][k];if(!a||!b)return false;if(i>=0&&FL.mi[t][1][k]===i)return true;const x=mNorm(a);return !!x&&x===mNorm(b)};
+    const almas=FL.pl[t][0]&&FL.pl[t][1]&&FL.pl[t][0]!==FL.pl[t][1]&&FL.qs.length>=5&&FL.qs.every((q,k)=>same(k));
+    flPhones(t).forEach(p=>{const ix=FL.pl[t].indexOf(p.uid),mine=ix<0?0:FL.pl[t][0]===FL.pl[t][1]?Math.max(solo[0],solo[1]):solo[ix];pe(p,'fm',{solo:mine,team:FL.sum[t],all1:[0,1].some(b=>FL.pl[t][b]===p.uid&&all1(b)),almas:!!(almas&&ix>=0)})})})}catch(e){}
   T(5200,()=>flEnd(false))}
 function flEnd(skip){if(!FL)return;clearTimeout(FL.T);const id=FL.id;[0,1].forEach(t=>flPhones(t).forEach(p=>nhTo(p,{t:'fl',id,st:'off'},1)));FL=null;G.flashDone=1;saveG();flDraw(null);
   if(skip)toast('Se saltó la Ronda Relámpago');showEnd()}

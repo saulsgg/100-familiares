@@ -3,6 +3,7 @@
    - el juego (pantalla y celulares) se manda mensajes por aquí, cerca de México y rápido;
    - lo "retenido" (tablas de los grupos, perfiles) se queda guardado de verdad.
    Además: nombres únicos y cuentas (ver Cuentas, más abajo). */
+import Anthropic from '@anthropic-ai/sdk';
 import { DurableObject } from 'cloudflare:workers';
 
 const NS = 'fam100dijeron/';
@@ -372,10 +373,27 @@ async function hmac(sec, msg) {
    solo le llega la pregunta, lo que escribieron y las respuestas del tablero (nunca nombres). Contesta {i, s}: i = número de
    la respuesta (desde 0) o -1 si ninguna, s = 'alto' | 'medio' | 'bajo'. Si algo falla: {e}, y la tele sigue como siempre. */
 const IA_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+/* Listo para cambiar a Claude (lo pidió el dueño: «déjala lista para cambiar a Claude después si se equivoca mucho»). Está APAGADO:
+   solo se usa si en Cloudflare se guarda el secreto ANTHROPIC_API_KEY (npx wrangler secret put ANTHROPIC_API_KEY) Y la variable
+   IA_MOTOR = "claude" (en [vars] de wrangler.toml). Sin las dos, sigue la IA de Cloudflare. Si Claude falla, también la de Cloudflare. */
+const IA_CLAUDE = 'claude-haiku-5-5';
+async function iaPedir(env, sys, user) {
+  if (env.ANTHROPIC_API_KEY && env.IA_MOTOR === 'claude') {
+    try {
+      const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 3500 });
+      const r = await client.messages.create({ model: IA_CLAUDE, max_tokens: 60, system: sys, messages: [{ role: 'user', content: user }] });
+      const out = r.content.filter(b => b.type === 'text').map(b => b.text).join('');
+      if (out) return out;
+    } catch (e) { if (!env.AI) throw e }
+  }
+  if (!env.AI) throw new Error('sin-ia');
+  const r = await env.AI.run(IA_MODEL, { messages: [{ role: 'system', content: sys }, { role: 'user', content: user }], max_tokens: 40, temperature: 0 });
+  return String(r && (r.response != null ? (typeof r.response === 'string' ? r.response : JSON.stringify(r.response)) : '') || '');
+}
 const IAC = new Map(), IAR = new Map();
 const iaClean = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>"\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 async function iaJuzgar(req, env) {
-  if (!env.AI) return json({ e: 'sin-ia' });
+  if (!env.AI && !(env.ANTHROPIC_API_KEY && env.IA_MOTOR === 'claude')) return json({ e: 'sin-ia' });
   let b; try { b = await req.json() } catch (e) { return json({ e: 'mal' }, 400) }
   const q = iaClean(b.q, 160), t = iaClean(b.t, 40), a = Array.isArray(b.a) ? b.a.slice(0, 10).map(x => iaClean(x, 90)) : [];
   if (!q || !t || a.length < 2) return json({ e: 'mal' }, 400);
@@ -395,8 +413,7 @@ async function iaJuzgar(req, env) {
   const user = `Pregunta: ${q}\nRespuestas del tablero:\n${lista}\nEl jugador escribió: «${t}»`;
   let out = '';
   try {
-    const r = await env.AI.run(IA_MODEL, { messages: [{ role: 'system', content: sys }, { role: 'user', content: user }], max_tokens: 40, temperature: 0 });
-    out = String(r && (r.response != null ? (typeof r.response === 'string' ? r.response : JSON.stringify(r.response)) : '') || '');
+    out = await iaPedir(env, sys, user);
   } catch (e) { return json({ e: 'ia', m: String(e && e.message || e).slice(0, 80) }) }
   const mm = out.match(/\{[^{}]*\}/); let o = null; try { o = mm ? JSON.parse(mm[0]) : null } catch (e) { o = null }
   if (!o) return json({ e: 'raro' });

@@ -85,7 +85,7 @@ function grSync(){const n=Object.keys(GD[GR.cur]&&GD[GR.cur].oth||{}).length;ret
 function tempHTML(){tempRoll();const L=tempRank(),d=new Date(),fin=new Date(d.getFullYear(),d.getMonth()+1,1),dias=Math.ceil((fin-d)/864e5);
   let h=`<div class="j-grh"><b>${esc(grpN(GR.cur)||'Sin grupo')}</b><small>${esc(grSync())}</small></div>`;
   h+=`<h3>📅 Temporada de ${esc(mesN(TEMP.m))} <small>· ${dias<=1?'¡último día!':`faltan ${dias} días`}</small></h3>`;
-  const prz=`Al terminar el mes, el 1er lugar se lleva el título <b class="tit-camp">«Campeón de temporada»</b> y fichas: 🥇 ${TPRIZE[0]} · 🥈 ${TPRIZE[1]} · 🥉 ${TPRIZE[2]}, y los 3 su premio del set de temporada.`;
+  const prz=`Al terminar el mes, el 1er lugar se lleva el título <b class="tit-camp">«Campeón de temporada»</b> y monedas: 🥇 ${TPRIZE[0]} · 🥈 ${TPRIZE[1]} · 🥉 ${TPRIZE[2]}, y los 3 su premio del set de temporada.`;
   if(tpNew(TEMP.m)){
     h+=`<p class="j-qc">Cuentan las partidas con <b>🏆 Clasificatoria</b> (se prende en Ajustes): Jugar <b>2</b> · Ganar <b>10</b> · Empate <b>5</b> · Cada atinada <b>1</b> · La #1 <b>+2</b> · Robo <b>+5</b> · MVP <b>+5</b> (máximo ${CLSP} por partida). Para el podio hacen falta <b>${CLMIN} partidas</b>. ${prz}</p>`;
     h+=L.length?'<ol class="j-fl j-tp">'+L.slice(0,10).map((x,k)=>`<li${x.ok&&k===0?' class="top"':''}${x.ok?'':' style="opacity:.55"'}><i class="j-tpav">${avSVG(AVM[x.av]?x.av:AV[0])}</i><b>${x.ok?(['🥇','🥈','🥉'][k]||(k+1)+'°'):'·'} ${esc(x.n)}</b><span>${x.pts} pts</span><small>${x.cg} partida${x.cg===1?'':'s'}${x.ok?'':` · le falta${CLMIN-x.cg===1?'':'n'} ${CLMIN-x.cg}`}</small></li>`).join('')+'</ol>'

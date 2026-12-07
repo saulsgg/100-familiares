@@ -1,5 +1,9 @@
 /* lo nuevo de cada versión (sale una vez en el celular después de actualizarse) */
-const NEWS=[{v:'botones-v94',t:['🕵️ En la junta para robar ya ves en vivo lo que contesta el otro equipo: sus ✕, quién está escribiendo, qué dijo y si estaba en el tablero.',
+const NEWS=[{v:'botones-v95',t:['📱 El juego en tu celular ahora es propio del celular: pregunta, tablero, quién contesta, robos, avisos y la Ronda Relámpago, más ligero y sin trabarse. Si prefieres verlo como en la tele, está en Mi perfil → «El juego en tu celular».',
+ '💻 En la compu, el juego se acomoda solo al tamaño de la ventana: siempre se ve de cuánto es la ronda sin mover nada.',
+ '🎯 «Retos»: la pregunta del día, misiones y el pase del mes en su propia pestaña. ¡Y llegó el Pase de Navidad con premios que solo salen este mes!',
+ '🪙 Ahora les decimos «monedas» a las monedas.','🏅 11 logros nuevos (ya son 68): de pareja (gana y juega con la misma persona, «Pase de magia», «Almas gemelas»…) y de la clasificatoria (Colocado, Oro, Racha de liga, MVP de la liga y el secreto «Seis siete»).']},
+{v:'botones-v94',t:['🕵️ En la junta para robar ya ves en vivo lo que contesta el otro equipo: sus ✕, quién está escribiendo, qué dijo y si estaba en el tablero.',
  '📱 Si el juego en vivo de tu celular se queda trabado en una imagen, ahora se recarga solo sin sacarte de la sala, y si tu botón se queda esperando, se acomoda solo.',
  '🤖 Respuestas parecidas: si lo que escribes significa lo mismo que una respuesta del tablero, una IA lo revisa al momento. Si está segura, cuenta sola; si no, decide el admin.']},
 {v:'botones-v93',t:['🌋 El set «Kaiju volcán» se renovó: un rayo de lava de a de veras, letras que salen del rayo, la entrada «Nace del rayo», el robo «Fundición» (las fichas se derriten en charcos de lava), el MVP «Corona de magma» y aura y burbuja nuevas.',

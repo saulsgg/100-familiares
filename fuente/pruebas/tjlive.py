@@ -49,7 +49,7 @@ async def main():
         W=P[w[0]]
         await W.click('#aski'); await W.keyboard.type('per',delay=60)
         await until(C,f'{LIVE}.textContent.includes("escribiendo")',5000)
-        ok(await C.evaluate(f'{LIVE}.querySelectorAll(".cl-bl i").length')==3,'mientras escribe, Caro ve 3 cuadritos (no ve las letras)')
+        ok(await _u(C,f'{LIVE}.querySelectorAll(".cl-bl i").length===3',3000),'mientras escribe, Caro ve 3 cuadritos (no ve las letras)')
         ok('per' not in (await C.evaluate(f'{LIVE}.textContent')).lower(),'y no se ven las letras')
         await W.keyboard.type('ro',delay=60); await W.keyboard.press('Enter')
         await until(C,f'{LIVE}.textContent.includes("Perro")||{LIVE}.textContent.toLowerCase().includes("perro")',6000)

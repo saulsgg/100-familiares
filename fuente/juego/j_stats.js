@@ -46,6 +46,7 @@ function pe(p,e,v,x){if(!p)return;if(p.local){if(window.__mePe)try{window.__mePe
 const teamPe=(t,e,v)=>NH.P.forEach(p=>{if(p.team===t)pe(p,e,v)});
 /* botones ganados seguidos en la partida («En racha» e «Imparable»): si gana otro, empieza de nuevo */
 {const r0=NH.on.result;NH.on.result=res=>{try{if(R&&res.kind==='ok'&&res.list&&res.list.length){const w=res.list[0],b=G.st.bzr&&G.st.bzr.u===w.uid?G.st.bzr:{u:w.uid,n:0};b.n++;G.st.bzr=b;saveG();
+    {const q=NH.P.get(w.uid);R.bzW=q?{u:w.uid,t:q.team}:null}
     if(b.n>=2){const p=NH.P.get(w.uid);if(p)pe(p,'bzrun',{n:b.n})}}}catch(e){}r0(res)}}
 /* cada celular recuerda las preguntas que ya vio */
 {const q0=qReveal;qReveal=function(){const r=q0.apply(this,arguments);try{if(R&&R.q&&!R.qSent){R.qSent=1;const id=qid(R.q.q);NH.P.forEach(p=>pe(p,'q',null,{id}));
@@ -53,6 +54,8 @@ const teamPe=(t,e,v)=>NH.P.forEach(p=>{if(p.team===t)pe(p,e,v)});
 /* respuestas atinadas: quién, si fue la #1, en un robo, justo después de una junta, o en el último segundo */
 {const r0=stReveal;stReveal=function(i){const by=R&&R.by,steal=R&&R.phase==='steal',t=R?(steal?1-R.ctl:R.ctl):-1,hive=!!(R&&R.hive===t);
   r0.apply(this,arguments);try{if(!by)return;const p=NH.P.get(by.uid);if(!p)return;pe(p,'hit',{i,steal,hive});if(R)R.hive=null;
+    /* «Pase de magia»: tu compañero ganó el botón de esta ronda y tú atinaste (una vez por ronda, no en el robo) */
+    if(!steal&&R&&!R.pmag&&R.bzW&&R.bzW.u!==p.uid&&R.bzW.t===p.team&&p.team===t){R.pmag=1;pe(p,'pmag')}
     if(steal){const s=G.st.p[p.uid];if(s&&s.steals>=3&&!s.st3){s.st3=1;pe(p,'steal3')}}
     if(lastRound()&&by.left!=null&&by.left<=1)R.edge={uid:p.uid,team:t}}catch(e){}}}
 /* después de una junta, la siguiente que atine ese equipo cuenta para "Mente colmena" */
@@ -65,8 +68,10 @@ const teamPe=(t,e,v)=>NH.P.forEach(p=>{if(p.team===t)pe(p,e,v)});
 /* al terminar la partida: a cada celular cómo le fue */
 function peGameEnd(w,a,b){if(G.st.gend)return;G.st.gend=1;saveG();const diff=Math.abs(a-b),cb=G.st.cb;
   [0,1].forEach(t=>{const c=G.cmd&&G.cmd[t]||{};if(c.p&&c.s&&c.c)teamPe(t,'cmd3')});
-  NH.P.forEach(p=>{if(p.team<0)return;const won=w===p.team;
-    pe(p,'gend',{rd:(G.ri|0)+1,won,tie:w<0,diff,perfect:won&&!(G.st.t[p.team].xx>0),comeback:won&&cb!=null&&(p.team===0?cb<=-200:cb>=200),edge:won&&!!(R&&R.edge&&R.edge.uid===p.uid),grp:GR.cur||'',m:mesKey()})})}
+  /* el id con el que cada quien cuenta a su pareja: el del celular, o el del perfil de quien juega desde la pantalla */
+  const pid=q=>q.local?(q.puid||''):q.uid;
+  NH.P.forEach(p=>{if(p.team<0)return;const won=w===p.team,pu=[];NH.P.forEach(q=>{if(q!==p&&q.team===p.team){const id=pid(q);if(id&&id!==pid(p)&&!pu.includes(id))pu.push(id)}});
+    pe(p,'gend',{pu,rd:(G.ri|0)+1,won,tie:w<0,diff,perfect:won&&!(G.st.t[p.team].xx>0),comeback:won&&cb!=null&&(p.team===0?cb<=-200:cb>=200),edge:won&&!!(R&&R.edge&&R.edge.uid===p.uid),grp:GR.cur||'',m:mesKey()})})}
 {const f0=finStart;finStart=function(){try{if(R){const[a,b]=G.sc;peGameEnd(a===b?-1:a>b?0:1,a,b)}}catch(e){}return f0.apply(this,arguments)}}
 
 /* ===================== SALÓN DE LA FAMA (es del grupo: se arma con lo de todas sus pantallas, ver j_temp) ===================== */

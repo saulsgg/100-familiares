@@ -17,7 +17,7 @@ function meRar(){try{if(!meProf())return;const p=meLoad(),r=rarComp(p);if(r.coin
 /* (se arma al usarse: LOCAL y CFURL vienen de archivos que se cargan después de este) */
 const rarApi=()=>LOCAL?(CFLOCAL?'http://127.0.0.1:8787':''):(CFURL?CFURL.replace(/^wss:/,'https:').replace(/\/mq$/,''):'');
 async function meRarSync(){const u=rarApi();if(!u)return;try{const d=await (await fetch(u+'/cuenta/censo')).json();if(d&&d.c&&rarSet(d))meRar()}catch(e){}}
-function meDone(p){meSave(p);clearTimeout(MET);MET=later(1200,()=>{if(MEGAIN>0){toast(`<i class=coin></i> +${MEGAIN} fichas para ${ME&&ME.name||'ti'}`);MEGAIN=0}})}
+function meDone(p){meSave(p);clearTimeout(MET);MET=later(1200,()=>{if(MEGAIN>0){toast(`<i class=coin></i> +${MEGAIN} monedas para ${ME&&ME.name||'ti'}`);MEGAIN=0}})}
 const MEPEN=new Set();
 window.__mePe=(e,v,x)=>{if(!meProf())return;if(x&&x.n!=null){if(MEPEN.has(x.n))return;MEPEN.add(x.n)}const p=meLoad(),c=p.c,add=(k,n)=>{c[k]=(c[k]||0)+(n==null?1:n)};
   switch(e){
@@ -25,7 +25,7 @@ window.__mePe=(e,v,x)=>{if(!meProf())return;if(x&&x.n!=null){if(MEPEN.has(x.n))r
     case 'hit':add('hits');if(v.i===0)add('ones');if(v.steal)add('steals');if(v.hive)add('hive');meCoin(p,COIN.hit+(v.i===0?COIN.one:0)+(v.steal?COIN.steal:0));break;
     case 'gend':add('games');lgGame(p,v);if(v.won){add('wins');add('streak');c.streakMax=Math.max(c.streakMax||0,c.streak);if(v.diff>=300)add('win300');if(v.perfect)add('perfect');if(v.comeback)add('comeback');if(v.edge)add('edge')}
       else if(!v.tie)c.streak=0;{const d=shopDay(),k=v.rd==null||v.rd>=3?1:.5;meCoin(p,k*(COIN.game+(v.won?COIN.win:v.tie?COIN.tie:0))+(p.day!==d?COIN.day:0)+(v.won&&c.streak>=3?COIN.streak:0));p.day=d}break;
-    case 'fm':if(v.solo>0)meCoin(p,Math.min(COIN.flMax,Math.round(v.solo/10)));if(v.solo>=150)add('fm150');if(v.team>=200)add('fm200');if(v.all1)add('mente');break;
+    case 'fm':if(v.solo>0)meCoin(p,Math.min(COIN.flMax,Math.round(v.solo/10)));if(v.solo>=150)add('fm150');if(v.team>=200)add('fm200');if(v.all1)add('mente');if(v.almas)add('almas');break;
     default:if(['steal3','clean','sup','brk','brk4','cmd3'].includes(e))add(e);else if(!lgCount(p,e,v))return}
   meCheck(p);meDone(p)};
 /* botones: lo que cuenta tu celular cuando ganas o empatas el botón */
