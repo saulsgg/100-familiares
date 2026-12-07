@@ -351,6 +351,7 @@
   const ROWBG='rgba(46,24,60,.94)';
   function entB(li,room){return new Promise(res=>{const F=fxLay('pa6'),r=fxRect(li),R=fxRect(room),rad=radOf(room,'18px'),[x,y]=ctr(li),VS=680,GO=VS+60,TO=GO+460,DT=180,CK=TO+3*DT+160,TC=CK+240,END=TC+1500;
     later(F,END,()=>{fxDone(F);res()});setTimeout(res,END+60);
+    li.style.opacity='';const rs=resTop(F,room);li.style.opacity='0';
     vision(F,li,VS);
     const w=voidL(F,R,rad,{cx:x-R.left,cy:y-R.top,ms:3600});w.style.opacity='.01';
     const rc=fxClone(room,{left:0,top:0,width:R.width,height:R.height});rc.style.background='transparent';const oth=[];
@@ -360,13 +361,14 @@
     [-250,-104,-20].forEach((dx,k)=>later(F,TO+k*DT,()=>{ghost(prev,DT*2.4);const c=frm(w,li,rr,`translateX(${dx}px)`);c.style.background=ROWBG;addSh(c,'0 0 22px rgba(227,23,63,.65)');chroma(c,DT*.8,1);prev=c;
       oth.forEach((e,i)=>{const a=e.querySelector('.j-pav');if(!a)return;const g=a.cloneNode(true),ar=rel(fxRect(a),R);Object.assign(g.style,{position:'absolute',left:ar.left+'px',top:ar.top+'px',margin:'0'});w.appendChild(g);ghost(g,DT*2.2);
         a.style.transform=`translateY(${MV[(k+i)%3]}px)`})}));
-    let vc=null,rs=null;later(F,TO+2*DT+50,()=>{li.style.opacity='';rs=resTop(F,room)});later(F,CK,()=>{vc=vcrack(F,w,R,x,y,{n:5})});
+    let vc=null;later(F,TO+2*DT+50,()=>{li.style.opacity=''});later(F,CK,()=>{vc=vcrack(F,w,R,x,y,{n:5})});
     later(F,TC,()=>{rs.show();vc&&vc.go(.9,rs.c);const L2=rs.tw(li);chroma(L2,620,1);
       kA(L2,[{boxShadow:`0 0 0 2px ${CRL},0 0 26px ${CR}`},{boxShadow:'0 0 0 0 rgba(255,107,134,0),0 0 0 rgba(227,23,63,0)'}],{duration:900,fill:'none'});ring(F,x,y,CRL,r.width*1.1,620,60,2);rs.end()})})}
 
   /* ================= PODERES ================= */
   const em=t=>t.querySelector('em');
   const dimTiles=T=>T.forEach(t=>{const e=em(t);if(e)e.style.visibility='hidden';kA(t,[{opacity:.42,filter:'grayscale(.7)'},{opacity:.42,filter:'grayscale(.7)'}],{duration:3000,fill:'forwards'})});
+  const undim=T=>T.forEach(t=>{const e=em(t);if(e)e.style.visibility='';t.getAnimations().forEach(a=>a.cancel())});
   const rivalsHuh=B=>{kA(B.pt[0],[{opacity:1},{opacity:.3},{opacity:1},{opacity:.35},{opacity:1}],{duration:560,easing:'steps(1,end)',fill:'none'})};
   /* el tablero en el tiempo borrado: su fondo se vuelve el vacío y todo lo de encima flota A COLOR (copia armada antes, casi
      invisible, porque copiar el tablero tarda; go() la enseña con el desgarre; crack() corre las grietas; brk() la rompe) */
@@ -384,13 +386,14 @@
      sobre el vacío con el tiempo corriendo; los puntos brincan hacia tu marcador en 3 fotogramas sueltos dejando su estela roja (y el
      otro equipo sigue en lo suyo sin darse cuenta); la dimensión se cuartea y se rompe: YA PASÓ. ~3.4 s */
   function stB(B){return new Promise(res=>{const F=fxLay('pa6'),T=B.tiles,pt=B.pt[1],tm=B.tm[1],[sx,sy]=ctr(pt),VS=900,TO=VS+460,DT=190,CK=TO+3*DT+200,TC=CK+250,END=TC+1600;later(F,END,()=>{fxDone(F);res()});
+    const p0=pt.textContent;B.onBack&&B.onBack();dimTiles(T);const rs=resTop(F,B.gm);pt.textContent=p0;undim(T);
     const V=boardVoid(F,B,sx,sy);vision(F,tm,VS,{pt,n:'125'});later(F,VS,()=>V.go());
     const ER=T.map(t=>fxRect(em(t)));let prev=[];
     [.28,.62,.9].forEach((u,k)=>later(F,TO+k*DT,()=>{if(!V.w)return;const G=V.G;if(!k)V.ems.forEach(e=>{e.style.visibility='hidden'});
       prev.forEach(g=>ghost(g,DT*2.4));unaware(V,k);
       prev=T.map((t,i)=>{const r=rel(ER[i],G),tx=sx-G.left-r.width/2,ty=sy-G.top-r.height/2,s=1-u*.25;
         const g=frm(V.w,em(t),{left:r.left+(tx-r.left)*u,top:r.top+(ty-r.top)*u,width:r.width,height:r.height},`scale(${f2(s)})`);g.style.visibility='visible';addSh(g,'0 0 16px rgba(255,182,39,.7)');chroma(g,DT*.8);return g})}));
-    let rs=null;later(F,TO+2*DT+50,()=>{B.onBack&&B.onBack();dimTiles(T);rs=resTop(F,B.gm)});later(F,CK,()=>V.crack(sx,sy));
+    later(F,TO+2*DT+50,()=>{B.onBack&&B.onBack();dimTiles(T)});later(F,CK,()=>V.crack(sx,sy));
     later(F,TC,()=>{rs.show();V.brk(1.05,rs.c);const P2=rs.tw(pt);rivalsHuh({pt:[rs.tw(B.pt[0])]});chroma(P2,620,1);
       kA(P2,[{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:560,fill:'none'});ring(F,sx,sy,CRL,240,600,80,2);rs.end()})})}
 
@@ -399,6 +402,9 @@
      marcador sube a saltos dejando la estela del número de antes; la dimensión se rompe: YA VAS GANANDO 165 a 120, con corona. ~3.2 s */
   const RD=[['2.ª RONDA','75',[['Playa',34],['Montaña',22],['Pueblo',15],['Ciudad',11]]],['3.ª RONDA','110',[['Tacos',31],['Pozole',24],['Tamales',17],['Mole',12]]],['4.ª RONDA','140',[['Futbol',36],['Box',21],['Beisbol',15],['Lucha',10]]]];
   function rmB(B){return new Promise(res=>{const F=fxLay('pa6'),pt=B.pt[1],tm=B.tm[1],[sx,sy]=ctr(pt),GO=240,TO=GO+460,DT=260,CK=TO+3*DT+120,TC=CK+250,END=TC+1700;later(F,END,()=>{fxDone(F);res()});
+    const fin=()=>{B.tiles.forEach((t,i)=>{const A=RD[2][2][i];if(A){t.querySelector('b').textContent=A[0];t.querySelector('em').textContent=A[1]}});pt.textContent='165'};
+    const sv=B.tiles.map(t=>[t.querySelector('b'),t.querySelector('em')].map(e=>e&&e.textContent)),p0=pt.textContent;fin();const rs=resTop(F,B.gm);
+    B.tiles.forEach((t,i)=>{const b=t.querySelector('b'),e=t.querySelector('em');if(b)b.textContent=sv[i][0];if(e)e.textContent=sv[i][1]});pt.textContent=p0;
     const V=boardVoid(F,B,sx,sy,4000);later(F,GO,()=>V.go());
     const t0=fxRect(B.tm[0]),t1=fxRect(B.tm[1]),G=V.G,lab=kP(V.el,`left:${f2((t0.right+t1.left)/2-G.left)}px;top:${f2(t0.top+t0.height/2-G.top)}px;transform:translate(-50%,-50%);padding:10px 18px;border-radius:999px;background:rgba(26,11,36,.92);box-shadow:0 0 0 2px ${CRL},0 0 18px ${CR};font:900 22px/1 Rubik,sans-serif;color:#fff;letter-spacing:.05em;white-space:nowrap;opacity:0`,'');
     const my=V.pts[1],on=[...V.g.querySelectorAll('.vt-tile.on')],bd=V.g.querySelector('.vt-bd');
@@ -407,7 +413,7 @@
       if(k){const lr=rel(fxRect(lab),G),gl=fxClone(lab,lr);V.w.appendChild(gl);ghost(gl,DT*2)}
       my.textContent=sc;chroma(my,DT*.8,1);lab.textContent=nm;lab.style.opacity='1';chroma(lab,DT*.7);
       on.forEach((t,i)=>{t.querySelector('b').textContent=A[i][0];t.querySelector('em').textContent=A[i][1]});chroma(bd,DT*.6)}));
-    let rs=null;later(F,TO+2*DT+60,()=>{B.tiles.forEach((t,i)=>{const A=RD[2][2][i];if(A){t.querySelector('b').textContent=A[0];t.querySelector('em').textContent=A[1]}});pt.textContent='165';rs=resTop(F,B.gm)});
+    later(F,TO+2*DT+60,fin);
     later(F,CK,()=>V.crack(sx,sy,6));
     later(F,TC,()=>{rs.show();const GK=[{opacity:1,filter:'grayscale(0)'},{opacity:.55,filter:'grayscale(.8)'}];kA(B.tm[0],GK,{duration:420,fill:'forwards'});kA(rs.tw(B.tm[0]),GK,{duration:420,fill:'forwards'});
       V.brk(1.1,rs.c);const P2=rs.tw(pt);chroma(P2,620,1);kA(P2,[{transform:'scale(1.45)'},{transform:'scale(1)'}],{duration:620,fill:'none'});rs.end();
@@ -418,12 +424,13 @@
      se voltea en 3 fotogramas sueltos a color (dejan su estela roja); la dimensión se rompe: YA ESTÁ destapada y todo brilla. ~3 s */
   const PF7=[['Perro',30],['Gato',22],['Pájaro',14],['Pez',10],['Hámster',8],['Conejo',6],['Tortuga',5]];
   function pfB(B){return new Promise(res=>{const F=fxLay('pa6'),all=B.all,last=all[7],bd=B.bd,[lx,ly]=ctr(last),GO=240,TO=GO+440,DT=170,CK=TO+3*DT+160,TC=CK+250,END=TC+1900;later(F,END,()=>{fxDone(F);res()});
+    const fin=()=>{last.className='vt-tile on';last.innerHTML='<i>8</i><b>Iguana</b><em>3</em>'},c0=last.className,h0=last.innerHTML;fin();const rs=resTop(F,B.gm);last.className=c0;last.innerHTML=h0;
     const V=boardVoid(F,B,lx,ly,3400,-14);later(F,GO,()=>V.go());
     let prev=null;
     [['none','scaleY(.5)'],['up','scaleY(.3)'],['up','scaleY(.82)']].forEach(([k,t],i)=>later(F,TO+i*DT,()=>{if(!V.w)return;if(!i)V.tiles[7].style.visibility='hidden';ghost(prev,DT*2.4);
       const lr=rel(fxRect(last),V.G),g=frm(V.w,k==='up'?all[6]:last,lr,t);if(k==='up')[['i','8'],['b','Iguana'],['em','3']].forEach(([s,v])=>{const e=g.querySelector(s);if(e)e.textContent=v});
       addSh(g,'0 0 20px rgba(227,23,63,.7)');chroma(g,DT*.8,1);prev=g}));
-    let rs=null;later(F,TO+2*DT+50,()=>{last.className='vt-tile on';last.innerHTML='<i>8</i><b>Iguana</b><em>3</em>';rs=resTop(F,B.gm)});later(F,CK,()=>V.crack(lx,ly));
+    later(F,TO+2*DT+50,fin);later(F,CK,()=>V.crack(lx,ly));
     later(F,TC,()=>{rs.show();V.brk(1,rs.c);chroma(rs.tw(last),600,1);rs.end(1700);
       all.forEach((t,i)=>{const d=120+((i%4)*2+(i>3?1:0))*70;later(F,d,()=>{const t2=d<1700?rs.tw(t):t;chroma(t2,420);kA(t2,[{boxShadow:`0 0 0 2px ${CRL},0 0 18px ${CR}`},{boxShadow:'0 0 0 0 rgba(255,107,134,0),0 0 0 rgba(227,23,63,0)'}],{duration:700,fill:'none'})})});
       const br=fxRect(bd),fr=kP(F,`left:${br.left-10}px;top:${br.top-10}px;width:${br.width+20}px;height:${br.height+20}px;border-radius:18px;box-shadow:0 0 0 3px ${CRL},0 0 30px ${CR}`);
@@ -442,7 +449,7 @@
     const g0=mk(0,0,0),FR=[mk(0,34,1),mk(24,70,0,1),mk(64,108,0,1)];g0.style.opacity='1';
     later(F,GO,()=>cutOpen(F,w,VR,'50%',cx,cy,-28));
     let prev=g0;FR.forEach((g,k)=>later(F,TO+k*DT,()=>{if(prev===g0){g0.remove()}else ghost(prev,DT*2.4);g.style.opacity='1';chroma(g,DT*.8,1);prev=g}));
-    let vc=null,rs=null;later(F,CK-120,()=>{rs=resTop(F,wh)});later(F,CK,()=>{vc=vcrack(F,w,VR,cx,cy,{n:5})});
+    const rs=resTop(F,wh);let vc=null;later(F,CK,()=>{vc=vcrack(F,w,VR,cx,cy,{n:5})});
     later(F,TC,()=>{rs&&rs.show();vc&&vc.go(1.15,rs&&rs.c);const B2=e=>rs?[e,rs.tw(e)]:[e];rs&&rs.end(1900);const wr=wh.querySelector('.pa6-wr'),ang=(base+130)*Math.PI/180;
       B2(wr).forEach(e=>{e.style.animation='none';e.style.transform=`rotate(${f2(base+130)}deg)`});chroma(B2(wr).pop(),500,1);
       [...wh.querySelectorAll('.pa6-sl')].forEach(sl=>{const a=(+sl.dataset.a)*Math.PI/180,d0=64,d1=d0+kR(140,240),fall=kR(160,300),gx=fall*Math.sin(ang),gy=fall*Math.cos(ang),ro=kR(-160,160);
