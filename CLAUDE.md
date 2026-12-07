@@ -1222,6 +1222,11 @@ están en su carpeta de `fuente/rediseno/` (`titulos2/`, `vitrina/atmb.mp4`, `bu
   (ahora la casilla dice «🏷️ Título» y abajo la lista «Títulos del pase»), la caja de regalo ya no sale a media ronda
   (`gbBusy`), la llave de la tele y la del celular ya no se pisan (`bt-hkey`) y el rescate ya no cobra misiones solas (arriba).
   Después de todo, la ronda completa (106 pruebas, con `tregalo`) salió **toda bien**; `tresc` (servidor) también.
+- Ronda de la v94: `tflw` falló una vez con la máquina ocupada (pasa sola) y `tjlive` revisaba los cuadritos antes de que llegaran
+  (ahora espera hasta 3 s). Después, todo bien y se publicó.
+- Ronda de la v95: 116 bien y `tpapu`, que encontró un error de verdad: con el juego achicado en la compu (`j_big.js`), los efectos
+  que mueven `#game` con `transform` (temblores, brincos) lo regresaban a su tamaño mientras duraban. Se arregló achicando con la
+  propiedad `scale` (ver la v95 arriba).
 
 ## PLAN NUEVO (dic 2026) — orden anterior (ya casi todo hecho)
 Orden general del dueño: **primero todo lo técnico** (errores, mecánicas, sistemas), **después los diseños**
