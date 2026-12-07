@@ -276,7 +276,7 @@ function playStart(code,name,bi){MODE='play';P.code=code;P.name=name;P.st=null;P
 function probe(){if(P.found||MODE!=='play'||!P.net)return;const nb=(P.bi+1)%BROKERS.length;if(BROKERS.length>1){P.net.switchTo(nb)}
   padState('idle',`Buscando la partida ${P.code}…`,'Revisen que la pantalla grande esté abierta y que el código sea el mismo.');
   clearTimeout(P.probeT);P.probeT=later(5000,probe)}
-function hello(){if(P.net)P.net.pub(ptp('h'),{t:'hello',u:P.uid,name:P.name,team:P.team,av:myAvF(),spec:P.spec?1:0,eq:PF.eq,md:mdSend(),seen:SEEN.slice(-400),x:xSend()},1)}
+function hello(){if(P.net)P.net.pub(ptp('h'),{t:'hello',u:P.uid,name:P.name,team:P.team,av:myAvF(),spec:P.spec?1:0,eq:PF.eq,md:mdSend(),dp:dpSend(),seen:SEEN.slice(-400),x:xSend()},1)}
 function xSend(){try{return window.__btX?window.__btX():undefined}catch(e){return undefined}}
 function psend(m,q){if(dcLive()){try{P.dc.send(JSON.stringify(m));return}catch(e){}}if(P.net)P.net.pub(ptp('h'),{...m,u:P.uid},q||0)}
 /* siempre por el servidor (para mandar la foto cuando la conexión directa no contestó) */
@@ -974,7 +974,9 @@ const pfHasR=r=>Object.keys(PF.ach).some(k=>LGM[k]&&lgKept(PF,k)===r);
 /* si un logro bajó de rareza: fichas de compensación y te quedas con lo que te dio */
 function pfRar(){const r=rarComp(PF);pfSave();if(!(r.coin>0))return;coinAdd(r.coin);
   r.L.forEach(x=>UNQ.push({id:'rar',r:x.from,ic:'🎁',lab:'¡Compensación!',n:x.l.n,d:lgR(x.l.id)===x.l.r?`Reacomodamos las rarezas: ahora es ${RAR[x.to].n} (antes era ${RAR[x.from].n}). Te quedas con todo lo que te dio.`:`Este logro ya lo tiene mucha gente, así que bajó de ${RAR[x.from].n} a ${RAR[x.to].n}. Te quedas con todo lo que te dio.`,x:`+${x.n} <i class=coin></i> de compensación`}));unlNext()}
-function meSend(){psend({t:'me',av:myAvF(),eq:PF.eq,n:PF.nm||undefined,md:mdSend(),x:xSend()},1)}
+function meSend(){psend({t:'me',av:myAvF(),eq:PF.eq,n:PF.nm||undefined,md:mdSend(),dp:dpSend(),x:xSend()},1)}
+/* con quién se une tu hilo de luz en la sala (Dupla imbatible / Seis siete; lgDp en logros.js) */
+function dpSend(){try{return lgDp(PF)}catch(e){return undefined}}
 /* v76: los 2 datos de «Mi tarjeta» con su valor, para la presentación de equipos en la tele */
 function mdSend(){try{return mdCard(PF,own).map(x=>({k:x.k,v:x.v}))}catch(e){return undefined}}
 /* avisos de la pantalla grande sobre lo que hiciste */

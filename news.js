@@ -1,5 +1,8 @@
 /* lo nuevo de cada versión (sale una vez en el celular después de actualizarse) */
-const NEWS=[{v:'botones-v95',t:['📱 El juego en tu celular ahora es propio del celular: pregunta, tablero, quién contesta, robos, avisos y la Ronda Relámpago, más ligero y sin trabarse. Si prefieres verlo como en la tele, está en Mi perfil → «El juego en tu celular».',
+const NEWS=[{v:'botones-v96',t:['🏷️ Los títulos de los logros legendarios, míticos y secretos ahora tienen cada uno su propio efecto, con el tema de su logro.',
+ '🫏 El premio del nivel 30 del Pase de Navidad ya llegó: ¡el Burrito de posada! Si ya habías llegado al nivel 30, ya es tuyo.',
+ '🤝 Parejas: si tienes «Dupla imbatible» o «Seis siete» con alguien y quedan en el mismo equipo, en la sala sus animalitos se unen con un hilo de luz y entran juntos.']},
+{v:'botones-v95',t:['📱 El juego en tu celular ahora es propio del celular: pregunta, tablero, quién contesta, robos, avisos y la Ronda Relámpago, más ligero y sin trabarse. Si prefieres verlo como en la tele, está en Mi perfil → «El juego en tu celular».',
  '💻 En la compu, el juego se acomoda solo al tamaño de la ventana: siempre se ve de cuánto es la ronda sin mover nada.',
  '🎯 «Retos»: la pregunta del día, misiones y el pase del mes en su propia pestaña. ¡Y llegó el Pase de Navidad con premios que solo salen este mes!',
  '🪙 Ahora les decimos «monedas» a las monedas.','🏅 11 logros nuevos (ya son 68): de pareja (gana y juega con la misma persona, «Pase de magia», «Almas gemelas»…) y de la clasificatoria (Colocado, Oro, Racha de liga, MVP de la liga y el secreto «Seis siete»).']},

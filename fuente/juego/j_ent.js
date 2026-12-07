@@ -16,7 +16,7 @@
    - Ninguna sale hasta que la tele ya se ve (entTvReady: abierta hace 2.5 s, visible y sin el aviso del sonido o ya con
      15 s abierta); la de quien juega desde la pantalla además espera a que ya se oiga (entMeReady). */
 /* var (no const): la sala se puede dibujar antes de que se lea este archivo (con const sería error de TDZ) */
-var ENTQ={q:[],busy:false,st:{},gen:0,pend:{},cool:{}},ENT_H=3*3600e3;
+var ENTQ={q:[],busy:false,st:{},gen:0,pend:{},cool:{},hold:{},shown:{}},ENT_H=3*3600e3;   /* hold/shown: parejas (j_duo.js) */
 function entDone(){const c=NH.code||'',d=LSx.get('j-entd',null);return d&&d.c===c&&Date.now()-(+d.at||0)<ENT_H?d:{c,at:Date.now(),u:[]}}
 function entOk(p){const r=LSx.get('j-entr',null);if(!r||r.c!==(NH.code||''))return true;if(Date.now()-(+r.at||0)>ENT_H)return true;return (r.u||[]).indexOf(p.uid)<0}
 function entCls(p){if(!ENTQ)return'';const s=ENTQ.st[p.uid];return s==='wait'?'ent-wait':s==='hide'?'ent-hide':s==='play'?'ent-play':''}
@@ -36,6 +36,8 @@ function entScan(){if(!ENTQ||$('#lobby').hidden||$('#tab-eq').hidden||!NH.code||
     /* sin entrada no se apunta: si se la pone ya estando en la sala, le sale (y si se cambia a otra, también) */
     if(t<0)return;const k=p.uid+'|'+ce;if(entHad(d,p,k)||ENTQ.pend[k])return;
     if(!entOk(p)){d.u.push(k);ch=true;return}
+    /* su pareja y él esperan su entrada juntos (j_duo.js): la de cada quien sale después */
+    if(ENTQ.hold&&ENTQ.hold[p.uid]){wait=true;return}
     if(p.local?!entMeReady():!tv){wait=true;return}
     if(ENTQ.cool[k]>now){wait=true;return}
     ENTQ.pend[k]=1;entArrive(p,ce,t,k)});
@@ -53,7 +55,8 @@ async function entPump(){if(ENTQ.busy)return;const it=ENTQ.q.shift();if(!it)retu
   await Promise.race([ENT.wait?ENT.wait(500):new Promise(r=>setTimeout(r,500)),new Promise(r=>setTimeout(r,3000))]);if(g!==ENTQ.gen)return;   /* con el reloj de las entradas: si alguien congela el tiempo, también se espera */
   ENTQ.busy=false;entPump()}
 async function entPlay(it){const p=NH.P.get(it.uid);if(!p||it.gen!==ENTQ.gen){delete ENTQ.st[it.uid];delete ENTQ.pend[it.k];return}
-  ENTQ.st[it.uid]=it.t>=3?'hide':'play';drawLobby();
+  /* si ya salió con su pareja (j_duo.js), su tarjeta no se vuelve a esconder */
+  ENTQ.st[it.uid]=it.t>=3&&!(ENTQ.shown&&ENTQ.shown[it.uid])?'hide':'play';drawLobby();
   const li=$(`#lteams li[data-uid="${CSS&&CSS.escape?CSS.escape(it.uid):it.uid}"]`),show=()=>{if(ENTQ.st[it.uid]==='hide'){ENTQ.st[it.uid]='play';drawLobby()}};
   let seen=false;
   /* a prueba de errores (dic 2026: a una jugadora no se le veía la de Lava): si el efecto truena o se tarda de más, su tarjeta
@@ -67,7 +70,7 @@ async function entPlay(it){const p=NH.P.get(it.uid);if(!p||it.gen!==ENTQ.gen){de
     if(seen)entMark(it.k);else ENTQ.cool[it.k]=Date.now()+3000;
     if(!$('#lobby').hidden){drawLobby();if(!seen)setTimeout(()=>{try{entScan()}catch(e){}},3100)}}}
 /* al arrancar la partida: se saltan las que falten y se anota quiénes juegan (para «la primera partida de la noche») */
-function entSkip(){ENTQ.gen++;ENTQ.q=[];ENTQ.busy=false;ENTQ.st={};ENTQ.pend={};ENTQ.cool={};try{ENT.stop()}catch(e){}}
+function entSkip(){ENTQ.gen++;ENTQ.q=[];ENTQ.busy=false;ENTQ.st={};ENTQ.pend={};ENTQ.cool={};ENTQ.hold={};ENTQ.shown={};try{ENT.stop()}catch(e){}}
 function entStart(){entSkip();const u=nhPlayers().filter(p=>p.team>=0).map(p=>p.uid);if(!u.length)return;
   LSx.set('j-entr',{c:NH.code||'',at:Date.now(),u});LSx.set('j-entd',{c:NH.code||'',at:Date.now(),u:[]})}
 window.ENT=ENT;window.ENTQ=ENTQ;window.__ent={entArrive,entOk,entLive,nhPlayers,entTvReady,entScan};   /* para las pruebas (en la tele todo va dentro de un bloque) */

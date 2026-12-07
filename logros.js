@@ -103,7 +103,9 @@ function lgCount(p,e,v){v=v||{};const c=p.c,add=k=>{c[k]=(c[k]||0)+1};
     /* «Pase de magia»: tu compañero ganó el botón y tú atinaste en esa ronda */
     case 'pmag':add('pmag');return true;
     /* «Seis siete»: tú atinaste 6 (o 7) y alguien de tu equipo 7 (o 6) en una partida de clasificatoria; sx6/sx7 dan el título «Six»/«Seven» */
-    case 'sxs':add('sxs');if(v.n===6||v.n===7)add('sx'+v.n);return true}
+    case 'sxs':add('sxs');if(v.n===6||v.n===7)add('sx'+v.n);
+      /* con quién (dic 2026): para el hilo de luz y la entrada juntos en la sala (lgDp) */
+      if(Array.isArray(v.pu))v.pu.filter(lgPid).slice(0,7).forEach(id=>add('s67_'+id));return true}
   return false}
 /* cuánto llevas de un logro: un contador (k), cuántas cosas distintas (set: grupos, meses, temporadas con premio) o una cuenta (f) */
 function lgVal(p,l){p=p||{};const c=p.c||{};if(l.f)return +l.f(p)||0;if(l.set){const o=p[l.set];return o&&typeof o==='object'?Object.keys(o).length:0}
@@ -123,6 +125,13 @@ const lgPid=x=>typeof x==='string'&&/^[\w-]{3,40}$/.test(x);
 function lgPair(p,v){const L=Array.isArray(v.pu)?v.pu.filter(lgPid).slice(0,7):[];if(!L.length)return;const c=p.c=p.c||{};
   p.dws=p.dws&&typeof p.dws==='object'&&!Array.isArray(p.dws)?p.dws:{};
   L.forEach(id=>{c['dg_'+id]=(+c['dg_'+id]||0)+1;if(v.won){c['dw_'+id]=(+c['dw_'+id]||0)+1;p.dws[id]=(+p.dws[id]||0)+1;c['dwm_'+id]=Math.max(+c['dwm_'+id]||0,p.dws[id])}else if(!v.tie)p.dws[id]=0})}
+/* las parejas con las que tus cosas interactúan (dic 2026): [[id,'imb'|'s67'],…]. «Dupla imbatible» con esa persona (5 ganadas
+   seguidas juntos) o «Seis siete» con ella. Lo manda el celular (dp) y la tele, si los dos están en el mismo equipo en la sala,
+   los une con un hilo de luz y les hace su entrada juntos (j_duo.js). */
+function lgDp(p){const c=p&&p.c||{},o={};for(const k in c){const v=+c[k]||0;
+    if(k.slice(0,4)==='dwm_'&&v>=5&&!o[k.slice(4)])o[k.slice(4)]='imb';else if(k.slice(0,4)==='s67_'&&v>0)o[k.slice(4)]='s67'}
+  return Object.keys(o).filter(lgPid).slice(0,8).map(id=>[id,o[id]])}
+const dpClean=a=>Array.isArray(a)?a.filter(x=>Array.isArray(x)&&lgPid(x[0])&&(x[1]==='imb'||x[1]==='s67')).slice(0,8).map(x=>[x[0],x[1]]):null;
 /* lo más que llevas con una misma pareja (pre = 'dg_', 'dw_' o 'dwm_') */
 function lgDuo(p,pre){const c=p&&p.c||{};let m=0;for(const k in c)if(k.slice(0,pre.length)===pre)m=Math.max(m,+c[k]||0);return m}
 /* ganaste el botón en una foto final: el 2° llegó a menos de 25 ms (igual que la foto de la carrera) */

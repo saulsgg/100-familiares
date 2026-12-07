@@ -36,7 +36,7 @@ async function nhRTC(p,m){if(!RTC_OK||typeof m.sdp!=='string')return;nhDrop(p);c
     if(p.pc===pc&&NH.net)NH.net.pub(NHtp('p/'+p.uid),{t:'rtc-answer',sdp:pc.localDescription.sdp},1)}catch(e){nhDrop(p)}}
 function nhMsg(topic,m){const uid=String(m.u||'').slice(0,40);if(!uid)return;
   if(m.t==='hello'){const old=NH.P.get(uid),tm=old?old.team:NH.mem[uid]!=null?NH.mem[uid]:(m.team===0||m.team===1?m.team:-1);
-    const p={uid,name:String(m.name||'Jugador').slice(0,14),team:tm,spec:tm<0&&!!m.spec,av:AVM[m.av]?String(m.av):old?old.av:null,eq:eqClean(m.eq||(old&&old.eq)),md:mdcClean(m.md)||(old?old.md:null),x:m.x&&typeof m.x==='object'&&!Array.isArray(m.x)?m.x:(old?old.x:null),seen:Array.isArray(m.seen)?new Set(m.seen.filter(x=>typeof x==='string').slice(-500)):old?old.seen:null,ping:old?old.ping:null,rtts:old?old.rtts:[],last:performance.now(),pc:old?old.pc:null,dc:old?old.dc:null,kind:old?old.kind:''};
+    const p={uid,name:String(m.name||'Jugador').slice(0,14),team:tm,spec:tm<0&&!!m.spec,av:AVM[m.av]?String(m.av):old?old.av:null,eq:eqClean(m.eq||(old&&old.eq)),md:mdcClean(m.md)||(old?old.md:null),dp:dpClean(m.dp)||(old?old.dp:null),x:m.x&&typeof m.x==='object'&&!Array.isArray(m.x)?m.x:(old?old.x:null),seen:Array.isArray(m.seen)?new Set(m.seen.filter(x=>typeof x==='string').slice(-500)):old?old.seen:null,ping:old?old.ping:null,rtts:old?old.rtts:[],last:performance.now(),pc:old?old.pc:null,dc:old?old.dc:null,kind:old?old.kind:''};
     NH.P.set(uid,p);NH.mem[uid]=tm;nhTo(p,nhStateMsg(p),1);NH.on.players(!old);if(NH.res&&NH.phase==='res')nhTo(p,{t:'res',r:NH.r,...NH.res});NH.on.hello(p);return}
   const pl=NH.P.get(uid);if(!pl){nhTo({uid},{t:'who'});return}
   pl.last=performance.now();
@@ -46,7 +46,7 @@ function nhMsg(topic,m){const uid=String(m.u||'').slice(0,40);if(!uid)return;
     if(typeof m.pt==='number'&&isFinite(m.pt)){pl.offs=(pl.offs||[]).concat([[v,(+m.ts)+v/2-m.pt]]).slice(-8);let b=pl.offs[0];pl.offs.forEach(o=>{if(o[0]<b[0])b=o});pl.off=b[1];
       /* el celular necesita saber la diferencia para ir al mismo paso que esta pantalla */
       if(pl.offSent==null||Math.abs(pl.offSent-pl.off)>2){pl.offSent=pl.off;nhTo(pl,{t:'off',off:Math.round(pl.off*10)/10},1)}}}NH.on.players();return}
-  if(m.t==='me'){if(AVM[m.av])pl.av=String(m.av);if(typeof m.n==='string'){const v=nmCheck(m.n);if(!v[0])pl.name=v[1]}if(m.eq)pl.eq=eqClean(m.eq);if(m.md)pl.md=mdcClean(m.md)||pl.md;if(m.x&&typeof m.x==='object'&&!Array.isArray(m.x))pl.x=m.x;NH.on.players();return}
+  if(m.t==='me'){if(AVM[m.av])pl.av=String(m.av);if(typeof m.n==='string'){const v=nmCheck(m.n);if(!v[0])pl.name=v[1]}if(m.eq)pl.eq=eqClean(m.eq);if(m.md)pl.md=mdcClean(m.md)||pl.md;if(m.dp)pl.dp=dpClean(m.dp)||pl.dp;if(m.x&&typeof m.x==='object'&&!Array.isArray(m.x))pl.x=m.x;NH.on.players();return}
   if(m.t==='x'){if(NH.on.x)NH.on.x(pl,m);return}
   if(m.t==='bye'){nhDrop(pl);NH.P.delete(uid);NH.on.players();nhState();return}
   if(m.t==='rtc-offer'){nhRTC(pl,m);return}

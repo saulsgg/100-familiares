@@ -172,7 +172,7 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
   `lgCount()` (avisos `spin`, `duel` y `bzrun` de la pantalla) y `lgPhoto()` (ganar el botón en foto final) en `logros.js`.
   Premios de logros que son cosas de la tienda (fondos, celebraciones…): pieza en `SHOP` con `ns:1,lg:'<id>'`; se tiene
   con solo tener el logro (`own()` en `app.js`) y con candado dice de qué logro sale. Caballos: en `HORSES` con `lg`.
-  - **Títulos con efecto propio** (dic 2026, 📨 en la rama esperando su visto bueno; demo `fuente/rediseno/titulos2/`,
+  - **Títulos con efecto propio** (dic 2026, ✅ aprobados y publicados en la v96; demo `fuente/rediseno/titulos2/`,
     video `titulos2.mp4` con `grabar.py`): cada logro legendario, mítico o secreto trae el suyo, con el tema de su logro y
     de su aura (legendario = su tema y un movimiento · mítico = dos capas y partículas · secreto = una historia corta).
     `titCls(id)` da ` tit-x tx<r> tx-<id>` (r = la rareza de HOY, `lgR`: si bajó, `.tx4`/`.tx5` le quitan capas; si bajó de
@@ -620,7 +620,7 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     de r 98 a 118 en vez de 98 a 132, y los aros, el halo, los arcos y los pedacitos que orbitan se acercaron; las animaciones,
     iguales). Lo que vio «lento» en la entrada y el robo es la repetición en cámara lenta de la vitrina y los brincos a propósito
     del tiempo borrado (no es error).
-    ✅ **YA EN EL JUEGO** (dic 2026; en la rama, sin publicar): igual que la propuesta, solo acomodado a lo de verdad. Solo del creador
+    ✅ **YA EN EL JUEGO** (dic 2026; ✅ aprobado y publicado en la v96): igual que la propuesta, solo acomodado a lo de verdad. Solo del creador
     (como la A): en el vestidor cada pieza B va junto a la A como «🕰️ Tiempo borrado» y se escoge pieza por pieza; a quien ya era
     creador no se le cambia nada de lo puesto, solo un aviso una vez (`cre-b1`); al meter el código se le pone la A, como antes.
     Ids: aura `crb` (`AU.creadorb` en `auras.js`, clase `.aus-creadorb`; en grande —perfil, vestidor, vitrina— sus 3 capas con
@@ -640,7 +640,7 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     (`sq` de `voidL` → `q` de `stream`) y las copias de `ATB` (`inl`) no le copian el estilo calculado a lo de adentro de los
     dibujos SVG (los animalitos: la copia de la sala tardaba ~450 ms). Ligero, tele vieja o sin `backdrop-filter`: un destello carmesí
     cortito y lo nuevo ya está. Mini demo del vestidor: `pdAtb` (`vest2.js`). Vitrina `VIT.SETS.atmb` (`?vit=atmb`) → video
-    `fuente/rediseno/vitrina/atmb.mp4`. Prueba: `tatmb` (también `taura`, que ya cuenta 24 auras); mide los cuadros por
+    `fuente/rediseno/vitrina/atmb.mp4`. Prueba: `tatmb` (también `taura`, que ya cuenta 25 auras); mide los cuadros por
     segundo de cada efecto contra la tele sin él en ese momento (el rompe ruletas, también contra el de «Mundo detenido») y, si la
     máquina está tan ocupada que ni sin el efecto llega a 20, lo dice con `AVISO` sin contarlo como falla.
   - 📨 **Kaiju volcán (Lava), 2.ª ronda** (dic 2026; el dueño pidió rehacerlo todo con el nivel de Papupistan/Caprini, menos el robo
@@ -829,6 +829,9 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   así siempre se ven «Vale ×N», el marcador, la pregunta, el tablero y los botones sin mover la barra. No aplica en la tele (`tvlow`)
   ni en `ver.html`. Se achica con la propiedad `scale` (Chrome 104+; si no hay, `transform`): así no se pelea con los efectos que mueven
   `#game` con `transform` (temblores de `kQuake`, brincos de Caprini…), que antes lo regresaban a su tamaño mientras duraban. Ojo: las pruebas a 1280×720 ya corren con el juego achicado (~0.7). Prueba: `tfit`.
+✅ **v96 (dic 2026, el dueño aprobó las 4 demos)**: títulos con efecto propio (ver «Títulos con efecto propio»), Atemporal B
+«Tiempo borrado» para el creador (ver el set «Atemporal»), el burrito de posada del nivel 30 del Pase de Navidad y las parejas en la
+sala (hilo de luz y entrada juntos, ver «Parejas en la sala» en «Logros de dupla»).
 🧩 **v92 (dic 2026, en la rama de trabajo `v92`; sin subir la versión)**: 4 arreglos que pidió el dueño.
 - **Volumen por aparato** (Música y Efectos, de 0 a 100, de entrada 70; la barra va al cuadrado). Tele: `volGet/volSet/volG` en
   `fuente/game/src/new.js` (llaves `j-vmus`/`j-vfx`; en la vitrina dentro del celular, `?vitsolo=1`, las del celular `bt-…`). Las
@@ -857,7 +860,7 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   `finHide` también quita la función. `ver.html` (la pantalla dentro del celular) sigue con su final de antes (`j_fin.js`; su
   `#fin` lo pone `mkver.py`). Pruebas que cambiaron porque esperaban las medallas en la tele: `te2v`, `tskip` (ahora prende el
   final nuevo para votar que se salte) y `tfin` (solo imprime).
-📨 **Burrito de posada (nivel 30 del Pase de Navidad), demo en la rama `burrito`, esperando su visto bueno** (dic 2026): el dueño mandó
+✅ **Burrito de posada (nivel 30 del Pase de Navidad), aprobado y publicado en la v96** (dic 2026): el dueño mandó
 la imagen de Gemini (`fuente/burrito/ref/burrito.jpg`: burrito gris con copete oscuro, nochebuena en la oreja, sarape y farolito). Se
 dibujó como los demás animalitos (`AV1.burrito` en `avatars.js`, estilo 1, con las piezas de siempre: `blob`, `eI`, `ck`, `body`), con la
 forma y los colores de la imagen y de fondo la noche con foquitos de posada; el farolito no se puso (en chiquito no se entendía).
@@ -1241,17 +1244,27 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
     - Auras y letras de los 5 legendarios o más (`rachaliga`, `imbatible`, `mvpliga`, `almas`, `seissiete`): provisionales con
       `LGAU`/`WRIN` (las de siempre: colores y animación de entrada). **Falta (visual, con demo antes)**: su dibujo como las otras 18
       (`AU` en `auras.js`) y las **interacciones de pareja** de «Dupla imbatible» y «Seis siete» (auras unidas con un hilo de luz y
-      entrada juntos; 📨 **demo rápida** en `fuente/rediseno/dupla/`: `dupla.js` = `DPL.link(u1,u2,'imb'|'s67')` hilo de luz turquesa-rosa
-      con un pulso que viaja (o, en «Seis siete», dos hebras que se trenzan con el «6» y el «7») y `DPL.ent()` = las dos tarjetas salen al
-      mismo tiempo cuando el hilo se junta en el centro; video `dupla.mp4` con `grabar.py <puerto>`; esperando su visto bueno). Prueba: `tlgd` (en `correr_todas.sh`; también `tlgn`, `tlgb`, `trar` y `tvest` ya cuentan 68).
+      entrada juntos; la demo rápida está en `fuente/rediseno/dupla/`, `dupla.js` + `dupla.mp4`). Prueba: `tlgd` (en `correr_todas.sh`;
+      también `tlgn`, `tlgb`, `trar` y `tvest` ya cuentan 68).
+    - ✅ **Parejas en la sala (aprobado, publicado en la v96)**: `fuente/juego/j_duo.js` (va después de `j_ent.js`). Cada celular manda
+      `dp` = `[[id de su pareja,'imb'|'s67'],…]` en `hello`/`me` (`dpSend()` en `app.js` → `lgDp(PF)` en `logros.js`: «Dupla imbatible» =
+      `c['dwm_'+id]` ≥ 5; «Seis siete» = `c['s67_'+id]`, que suma `lgCount('sxs')` con el `pu` que ahora manda `clasEnd` en `j_clas.js`);
+      la tele lo limpia con `dpClean` (`nethost.js`) y quien juega desde la pantalla lo saca de su perfil (`me.dp` en `j_me.js`). Basta
+      con que uno de los dos la tenga. Si están en el **mismo equipo** en la sala, un hilo de luz une sus animalitos (capa `#duol`
+      dentro de `#lobby`, grupos `g.dl`; «imb» = turquesa-rosa con 2 pulsos y un nudo; «s67» = dos hebras trenzadas con el «6» y el «7»)
+      y la primera vez de la noche salen **juntos**: las tarjetas que acaban de llegar esperan escondidas, el hilo se dibuja desde los
+      dos lados (1.1 s), destello en medio y salen las dos a la vez; luego sigue la entrada de cada quien (`ENTQ.hold` las detiene
+      mientras tanto; `ENTQ.shown` = ya no se vuelve a esconder su tarjeta). Se anota en `j-entd` como `duo|id|id|tipo` con las reglas de
+      las entradas (`entOk`, se repite si se cortó, a los 5 s sale todo pase lo que pase). Ligero: hilo quieto (se acomoda cada 0.7 s) y
+      la entrada solo con opacidad y transform. Al empezar la partida se quita (`entSkip` → `duoStop`). Quien ya tenía «Seis siete» antes
+      de la v96 no tiene con quién anotado (no se mandaba). Prueba: `tduo`.
   - Historia de «Almas gemelas» (`hi`): «Cuentan que en una posada dos primos jugaron la Ronda Relámpago lado a lado, cada quien
     tapando su celular con la mano. Al destapar, sus cinco respuestas eran idénticas, hasta con la misma falta de ortografía.
     Nadie les creyó que no se habían copiado. Si a ti y a tu compañero les pasa lo mismo, ya saben lo que se siente.»
 
 ### Demos guardadas como parche (dic 2026)
-Las demos que esperan su visto bueno y que tocan el código del juego están en `fuente/rediseno/parches/` (`titulos.patch`,
-`atmb.patch`, `burrito.patch`, ver su `LEEME.txt`): se aplican con `git apply -3` cuando las apruebe. Sus videos e imágenes ya
-están en su carpeta de `fuente/rediseno/` (`titulos2/`, `vitrina/atmb.mp4`, `burrito/`).
+Ya se aplicaron todas (títulos, «Tiempo borrado» y burrito, aprobados y publicados en la v96); los parches de
+`fuente/rediseno/parches/` quedan solo como historia.
 
 ### Lo que falló
 (se va agregando)

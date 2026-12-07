@@ -37,7 +37,7 @@ function meRes(m){if(MERS.has(m.r)||!meProf())return;const p=meLoad();
   if(me.rt===333)p.c.t333=(p.c.t333||0)+1;if(m.list.some(x=>x.uid!=='me'&&x.team!==me.team&&x.rt===me.rt))p.c.twin=(p.c.twin||0)+1;meCheck(p);meDone(p)}
 {const l0=NH.on.local;NH.on.local=m=>{if(m&&m.t==='res')try{meRes(m)}catch(e){}l0(m)}}
 /* el jugador de esta pantalla toma tu perfil (si en este aparato hay uno) */
-{const s0=meSync;meSync=function(){const r=s0.apply(this,arguments);try{const me=NH.P.get('me'),pr=meProf();if(me&&pr){const p=meLoad();me.eq=p.eq;me.av=meAv(p);
+{const s0=meSync;meSync=function(){const r=s0.apply(this,arguments);try{const me=NH.P.get('me'),pr=meProf();if(me&&pr){const p=meLoad();me.eq=p.eq;me.av=meAv(p);try{me.dp=lgDp(p)}catch(e){}
       const S=LSx.get('bt-seen',[]);me.seen=Array.isArray(S)?S:[];const u=LSx.get('bt-uid',null);me.puid=typeof u==='string'?u:null}}catch(e){}return r}}
 /* nombre de tu perfil ya escrito */
 /* temporada: también cuentas tú (con el id de tu celular) y se te paga el premio aquí */
