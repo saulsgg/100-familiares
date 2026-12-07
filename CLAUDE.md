@@ -787,7 +787,8 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
 - **Compu con la ventana bajita** (`j_big.js`, al final): el juego mide ~1030 px de alto (1120 en 1920 de ancho); si no cabe, se
   achica todo junto con `transform` (como la sala) y un margen negativo (con `display:flow-root` en el body para que no se salga),
   así siempre se ven «Vale ×N», el marcador, la pregunta, el tablero y los botones sin mover la barra. No aplica en la tele (`tvlow`)
-  ni en `ver.html`. Ojo: las pruebas a 1280×720 ya corren con el juego achicado (~0.7). Prueba: `tfit`.
+  ni en `ver.html`. Se achica con la propiedad `scale` (Chrome 104+; si no hay, `transform`): así no se pelea con los efectos que mueven
+  `#game` con `transform` (temblores de `kQuake`, brincos de Caprini…), que antes lo regresaban a su tamaño mientras duraban. Ojo: las pruebas a 1280×720 ya corren con el juego achicado (~0.7). Prueba: `tfit`.
 🧩 **v92 (dic 2026, en la rama de trabajo `v92`; sin subir la versión)**: 4 arreglos que pidió el dueño.
 - **Volumen por aparato** (Música y Efectos, de 0 a 100, de entrada 70; la barra va al cuadrado). Tele: `volGet/volSet/volG` en
   `fuente/game/src/new.js` (llaves `j-vmus`/`j-vfx`; en la vitrina dentro del celular, `?vitsolo=1`, las del celular `bt-…`). Las

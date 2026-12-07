@@ -9781,12 +9781,14 @@ window.__j.big={bigApply,set(v){CFG.big=v?1:0;saveCfg();drawCfg();bigApply();big
    no cabe de alto, se achica todo junto (transform, como la sala, para que los efectos midan bien las fichas) y siempre se ve completo sin
    mover la barra. En la tele (tvlow: teles y Chrome viejo) y en ver.html no se toca. */
 (function(){const G=document.getElementById('game');if(!G||document.documentElement.classList.contains('tvlow')||document.body.classList.contains('ver'))return;
-  let K=1,raf=0;
-  function off(){if(K!==1){G.style.transform='';G.style.transformOrigin='';G.style.marginBottom='';G.classList.remove('j-fit');document.body.style.display=''}K=1}
+  /* con la propiedad «scale» (Chrome 104+) el achique no se pelea con los efectos que mueven #game con transform (temblores, brincos);
+     en navegadores sin ella, transform */
+  let K=1,raf=0;const SC=!!(window.CSS&&CSS.supports&&CSS.supports('scale','1'));
+  function off(){if(K!==1){G.style.transform='';G.style.scale='';G.style.transformOrigin='';G.style.marginBottom='';G.classList.remove('j-fit');document.body.style.display=''}K=1}
   function fit(){raf=0;const H=G.offsetHeight,vh=innerHeight;if(!H||!vh)return off();let k=Math.min(1,vh/H);if(k>.985)k=1;k=Math.max(.5,k);
     if(k===1)return off();
     /* el margen negativo quita el alto que sobra; flow-root en el body para que ese margen no se «salga» del body */
-    K=k;G.style.transformOrigin='50% 0';G.style.transform='scale('+k.toFixed(3)+')';G.style.marginBottom=(-Math.round(H*(1-k)))+'px';G.classList.add('j-fit');document.body.style.display='flow-root';
+    K=k;G.style.transformOrigin='50% 0';if(SC)G.style.scale=k.toFixed(3);else G.style.transform='scale('+k.toFixed(3)+')';G.style.marginBottom=(-Math.round(H*(1-k)))+'px';G.classList.add('j-fit');document.body.style.display='flow-root';
     if(scrollY>0&&document.documentElement.scrollHeight<=innerHeight+2)scrollTo(0,0)}
   const go=()=>{if(!raf)raf=requestAnimationFrame(fit)};
   addEventListener('resize',go);try{new ResizeObserver(go).observe(G)}catch(e){setInterval(go,1000)}go();
