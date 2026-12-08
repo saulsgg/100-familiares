@@ -78,8 +78,14 @@ function arbTo(p){const a=R&&R.arb;if(!a||!p||p.local||!p.adm)return;nhTo(p,{t:'
 function arbStart(A,i){A.arb=1;const id=Date.now().toString(36),ans=R.q.a[i][0];R.arb={id,A,i};ckPause();
   sayState('grace','🧑‍⚖️ ¿CUENTA?');sfr('peg',.5);
   let d=$('#arbm');if(!d){d=document.createElement('div');d.id='arbm';d.className='j-arbm';d.setAttribute('role','dialog');document.body.appendChild(d)}
-  d.innerHTML=`<b>🧑‍⚖️ ¿Cuenta?</b><p>«${esc(A.text)}» como <em>«${esc(ans)}»</em></p><small id="arbmv">Decide el admin: en su celular o aquí en la pantalla</small><div><button type="button" class="l2-b l2-gd" data-arb="1">✅ Sí cuenta</button><button type="button" class="l2-b" data-arb="0">❌ No cuenta</button></div>`;d.hidden=false;
+  d.innerHTML=`<b>🧑‍⚖️ ¿Cuenta?</b><p>«${esc(A.text)}» como <em>«${esc(ans)}»</em></p><small id="arbmv">Decide el admin: en su celular o aquí en la pantalla</small><div><button type="button" class="l2-b l2-gd" data-arb="1">✅ Sí cuenta</button><button type="button" class="l2-b" data-arb="0">❌ No cuenta</button></div>`;d.hidden=false;arbPlace(d);
   NH.P.forEach(arbTo)}
+/* v97: antes la ventana iba en medio de la pantalla y tapaba fichas del tablero (quien maneja la pantalla ya no podía destapar
+   esas con el mouse). Ahora va en lo que queda libre debajo del tablero; si ahí no cabe, arriba del tablero (sobre la pregunta). */
+function arbPlace(d){if(!d||d.hidden)return;const m=$('#marq');d.classList.add('dock');d.style.top='';if(!m)return;
+  const H=innerHeight,b=m.getBoundingClientRect(),h=d.offsetHeight,lo=H-b.bottom;
+  d.style.top=Math.round(lo>=h+8?b.bottom+(lo-h)/2:b.top>=h+8?b.top-h-6:Math.max(4,H-h-4))+'px'}
+addEventListener('resize',()=>arbPlace($('#arbm')));
 /* la pantalla ya decidió (destapó una ficha o marcó ✕) o empezó otra ronda: se cancela sin juzgar otra vez.
    adv: lo que contestó ya se usó, así que le toca al siguiente (igual que cuando se juzga normal) */
 function arbCancel(adv){const a=R&&R.arb;if(!a)return;R.arb=null;const d=$('#arbm');if(d)d.hidden=true;
