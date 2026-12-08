@@ -6,7 +6,7 @@ from pinprueba import PIN,CRE
 # después queda el cierre con el marcador, la foto de los campeones y los botones; la foto que llega a media función sale en
 # una esquina. (2) En el celular, al terminar la partida hay «🏠 Volver al inicio» sin salirse de la sala, y si la pantalla
 # empieza otra partida el celular regresa solo al juego.
-import asyncio
+import asyncio,json
 from playwright.async_api import async_playwright
 from tapp import until as _u,hit
 async def until(pg,e,ms=15000):
@@ -27,7 +27,7 @@ async def main():
         await g.click('.j-tabs [data-tab="aj"]'); await g.click('.j-cfg[data-k="wheel"] [data-v="0"]'); await g.click('.j-cfg[data-k="rounds"] [data-v="3"]'); await g.click('.j-tabs [data-tab="eq"]')
         P={}
         for n,t in [('Ana',0),('Beto',1)]:
-            c=await b.new_context(viewport={'width':390,'height':844},has_touch=True); await c.add_init_script("localStorage.setItem('news-seen',JSON.stringify('botones-v99'))"); pg=await c.new_page(); pg.on('pageerror',lambda e,n=n:errs.append(n+' '+str(e)))
+            c=await b.new_context(viewport={'width':390,'height':844},has_touch=True); await c.add_init_script("localStorage.setItem('news-seen',JSON.stringify(%s))"%json.dumps(open(os.path.join(ROOT,'version.txt')).read().strip())); pg=await c.new_page(); pg.on('pageerror',lambda e,n=n:errs.append(n+' '+str(e)))
             await pg.goto('http://'+link); await pg.fill('#pname',n); await pg.click('#joinf .big'); await until(pg,'!document.querySelector("#pick").hidden',15000)
             if n=='Ana':
                 ok(await pg.evaluate('!!document.querySelector("#pick [data-home]")'),'al escoger equipo también hay «🏠 Inicio»')
