@@ -23,3 +23,21 @@ En el juego: FXSND['lava:…'] en fuente/juego/j_fxp.js.
   Robo grande: explosión al prenderse las fichas, llamarada mientras arden y pisotón al llegar los puntos al marcador.
   Ganar sin que les roben: pisotón con el temblor (y una explosión bajita).
   Entrada de Lava: pisotón cuando el borde se vuelve lava.
+
+Set «Holograma» (dic 2026, 2.ª demo; todavía no están en el juego, solo en la propuesta fuente/rediseno/vitrina/prop_holo.js):
+del paquete «SFX Kit» de Wyzowl, CC0 1.0 (bajado de la copia en npm @fastmotion/sfx, que trae su licencia LICENSE-SOUNDS).
+Solo se pasaron a mp3 y se subieron de volumen (pico a -3 dB) para que suenen parejo con los de Lava.
+
+- holo_llegan.mp3    whoosh-medium-soft      (llegan los drones)
+- holo_enciende.mp3  digital-power-up        (se prende el proyector)
+- holo_escaneo.mp3   digital-scan-subtle     (la línea que imprime la tarjeta)
+- holo_escaneo2.mp3  digital-scan-clear      (escaneo de las fichas en el robo)
+- holo_junta.mp3     appear-materialise      (la luz se junta antes del destello)
+- holo_destello.mp3  shimmer-medium-bright   (remate)
+- holo_chispa.mp3    shimmer-short-sparkle   (remate de las letras)
+- holo_golpe.mp3     boom-hit-soft           (el peso del remate)
+- holo_imprime.mp3   digital-decrypt         (las letras se imprimen y suenan como un código que se resuelve)
+- holo_sinsenal.mp3  digital-signal-drop     (la ficha de verdad se queda sin señal)
+- holo_falla.mp3     digital-glitch-subtle   (los parpadeos de mala señal)
+- holo_sale.mp3      zip-out-soft            (sale la copia / se van los drones)
+- holo_llega.mp3     data-number-land        (la copia llega al marcador y suma)

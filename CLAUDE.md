@@ -1309,13 +1309,26 @@ anuncios flotantes; colores **azul eléctrico y amarillo neón**.
   poder de MVP «Espectacular». Animalito solo si manda su imagen de Gemini (opcional).
 - 2.º lugar: burbuja «Ventana flotante» y fondo «Distrito Holograma». 3.er lugar: burbuja «Ventana flotante».
 - Plan: con su visto bueno, demo rápida (entrada, letras y robo en la vitrina, 20 a 30 min) y luego el set completo.
-- ✅ **Lista aprobada** (8 dic 2026; el animalito se deja para después). 📨 **Demo rápida mandada, esperando su opinión**:
-  `fuente/rediseno/vitrina/prop_holo.js` (set `holo`) → `holo.mp4` (`grabar.py holo fuente/rediseno/vitrina/prop_holo.js`): entrada
+- ✅ **Lista aprobada** (8 dic 2026; el animalito se deja para después). **1.ª demo rápida** (la de ese día; ya se reescribió
+  `prop_holo.js`, la de antes está en git) → `holo.mp4` (`grabar.py holo fuente/rediseno/vitrina/prop_holo.js`): entrada
   «Proyección» (sala oscura, 3 drones, conos de luz, la tarjeta se arma por rayitas en azul y un barrido amarillo la deja de su
   color), letras «Impresión holográfica» (cada letra se imprime de abajo arriba con una barrita de luz y rejilla; barrido amarillo) y
   robo «Copia pirata» (2 drones escanean las fichas, copias de holograma vuelan al marcador y las de verdad quedan «SIN SEÑAL»). Ojo
   técnico: no animar `filter` de un tono azul (`sepia+hue-rotate`) a `none`, porque al interpolar pasa por verde y rojo; se cambia de
   golpe con `easing:'steps(1,end)'` en el cuadro de antes.
+- 📨 **2.ª demo mandada (8 dic 2026), esperando su opinión.** De la 1.ª dijo: buenas ideas, pero «muy verdes, como de borrador»; pidió
+  más capas y profundidad, movimiento suave, un remate de luz en cada momento, sonido propio y el nivel de las auras secretas y de Lava;
+  no seguir con las demás piezas hasta que la vea. `prop_holo.js` (set `holo2`) → `holo2.mp4` (`grabar.py holo2 …/prop_holo.js`).
+  Cómo se arma: el **holograma** es una copia (`fxClone`) con el filtro SVG `#hlTint` (pasa la luz de cada punto a azul y respeta lo
+  transparente; con `mix-blend-mode:color` se pintaba de azul todo el cuadro de las tarjetas sin fondo), rayas de escaneo que corren,
+  una banda de luz, brillo alrededor y orillas roja/cian de 1.5 px (`holo()`); el **fondo** de la escena se oscurece y desenfoca con
+  `backdrop-filter` (`dim()`), y lo de verdad que ya quedó va ENCIMA como copia a color (`real()`), si no se ve borroso hasta que el
+  fondo se va; un **lienzo de luz** (`kFx` + partículas azules/amarillas propias, `eng()`) con drones, conos, contornos, la línea que
+  imprime, polvito, chispas y el **remate** (`rem()`: destello, aro amarillo, aro azul, raya de luz y chispas). El **parpadeo** (`flick()`)
+  es una suma de ondas que se va calmando con 2 a 4 caídas cortitas de 40-60 ms donde la imagen se corre 2-3 px. Todo con curvas
+  suaves (`E3io`, `E5o`…). Versiones ligeras simples (`entL`, `wrL`, `stL`). **Sonidos** (`sounds/holo_*.mp3`, 13, del «SFX Kit» de
+  Wyzowl, CC0, copia en npm `@fastmotion/sfx`; créditos en `sounds/LEEME_sonidos.txt`): `FXSND['holo:…']`. **`grabar.py` ya mete el
+  sonido al video**: la página anota cada sonido en `window.__vsnd` (`{n,t:Date.now(),a,r}`; en cámara lenta suenan más graves).
 
 ### Lo que falló
 (se va agregando)
