@@ -834,8 +834,8 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
 sala (hilo de luz y entrada juntos, ver «Parejas en la sala» en «Logros de dupla»).
 🧩 **v97 (dic 2026, lo pidió el dueño con una captura de su Android; antes y después mandados, esperando su visto bueno)**: la vista
 propia del celular (`#v-play.gvn.gvon`) igual que la tele.
-- **Tablero «Rosa mexicano»** (bloque «v97» al final de `app.css`): fichas moradas con su número rosa de orilla dorada, destapadas
-  rosas con letras de aeropuerto (cuadritos `.l2-c`, como la tele) y los puntos en dorado; `gvAfs()` en `app.js` escoge el tamaño de
+- **Tablero «Rosa mexicano»** (bloque «v97» al final de `app.css`): fichas **rosas** (con el visto bueno pidió «rosas, no moradas»;
+  en la tele siguen moradas) con su número rosa de orilla dorada, destapadas de un rosa más claro y con brillo, con letras de aeropuerto (cuadritos `.l2-c`, como la tele) y los puntos en dorado; `gvAfs()` en `app.js` escoge el tamaño de
   letra de cada respuesta (de 10 a 18 px; si es muy larga, en dos renglones).
 - **Pregunta con letras de aeropuerto que giran** (`gvQ`/`gvFlip`/`gvCells` en `app.js`, antes de `gvDraw`): cada letra da de 3 a 5
   vueltas con su sonido (`flap`, bajito y espaciado) y al final `flap2`; las respuestas al destaparse también giran. En modo ligero,
@@ -1291,6 +1291,17 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
 Ya se aplicaron todas (títulos, «Tiempo borrado» y burrito, aprobados y publicados en la v96); los parches de
 `fuente/rediseno/parches/` quedan solo como historia.
 
+### Set cyberpunk de diciembre (propuesta mandada el 8 dic 2026, esperando aprobación)
+Premio del podio de diciembre (sale de la clasificatoria, se reparte al acabar el mes con `TPSETS['2026-12']` y `tpFix`); ocuparía el
+lugar del Mecakaiju, que sigue en pausa. Sin Navidad, sin personajes y sin parecerse a Papupistan (cámara lenta y ecos, verde) ni a
+Caprini (apagones y rayos, rojo). Idea: **«Holograma»**, una ciudad de noche donde todo es luz proyectada: drones, rejillas de luz y
+anuncios flotantes; colores **azul eléctrico y amarillo neón**.
+- 1.er lugar (set completo): aura «Proyector» · letras «Impresión holográfica» · título «Usuario Desconocido» · burbuja «Ventana
+  flotante» · fondo «Distrito Holograma» · caballo «Corcel de luz» · entrada «Proyección» · poder de robo grande «Copia pirata» ·
+  poder de MVP «Espectacular». Animalito solo si manda su imagen de Gemini (opcional).
+- 2.º lugar: burbuja «Ventana flotante» y fondo «Distrito Holograma». 3.er lugar: burbuja «Ventana flotante».
+- Plan: con su visto bueno, demo rápida (entrada, letras y robo en la vitrina, 20 a 30 min) y luego el set completo.
+
 ### Lo que falló
 (se va agregando)
 - Ronda completa de la noche (rama de trabajo, antes de clasificatoria/evolución): 87 bien y 3 que fallaron: `taura` y `tpow`
@@ -1319,7 +1330,9 @@ Ya se aplicaron todas (títulos, «Tiempo borrado» y burrito, aprobados y publi
   relanzarla («ya está corriendo») y la ruta de Pages de la API está cerrada. Lo que sí la relanza: un commit nuevo (con un
   cambio de verdad, nunca vacío) a `main`. Para saber qué está publicado: `gh api repos/<dueño>/<repo>/deployments` (la última
   de `github-pages` y su commit); la página en línea no se puede abrir desde aquí.
-- Un **set cyberpunk original** como premio de diciembre se pidió y luego se descartó (dic 2026, lo dijo el dueño): no proponerlo.
+- Un **set cyberpunk original** como premio de diciembre se pidió, luego dijo «olvida lo de cyberpunk» y el 8 de dic. lo volvió a pedir
+  («ya van varias veces que te la pido»): **lista de piezas mandada, esperando su aprobación** (set «Holograma», ver «Set cyberpunk
+  de diciembre» abajo). No empezar a dibujar hasta que la apruebe; después, demo rápida primero.
 - Ronda de la v95: 116 bien y `tpapu`, que encontró un error de verdad: con el juego achicado en la compu (`j_big.js`), los efectos
   que mueven `#game` con `transform` (temblores, brincos) lo regresaban a su tamaño mientras duraban. Se arregló achicando con la
   propiedad `scale` (ver la v95 arriba).

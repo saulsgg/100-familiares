@@ -99,6 +99,7 @@ async def main():
         r=await _u(po,'window.__sawAbl===1',3000); ok(r,f'{o}: la respuesta se destapa con letras de aeropuerto')
         await until(po,'!document.querySelector("#gvboard li.on .bl")',6000)
         ok(' '.join(A[0].upper().split()) in await po.evaluate('[...document.querySelectorAll("#gvboard li.on .gv-a .l2-w")].map(w=>w.textContent).join(" ")'),f'{o}: la respuesta destapada dice «{A[0]}»')
+        await po.wait_for_timeout(400); await po.screenshot(path=os.path.join(SHOTS,f'tcelv2_{o}_{VP[o]}_destapada.png'))
         for m in range(3):
             await until(pw,'!document.querySelector("#ask").hidden&&!document.querySelector("#aski").disabled',12000); await pw.click('#aski'); await pw.keyboard.type('zzqq'+str(m),delay=15); await pw.keyboard.press('Enter')
             await until(po,f'document.querySelectorAll("#gvx i.on").length==={m+1}',8000)
@@ -107,7 +108,7 @@ async def main():
         # colores del tablero como en la tele
         for n,pg in P.items():
             col=await pg.evaluate('''(()=>{const cs=e=>e?getComputedStyle(e).backgroundImage:'';const B=document.querySelector('#gvboard');return {tapada:cs(B.querySelector('li:not(.on)')),num:cs(B.querySelector('li:not(.on) .gv-n')),destapada:cs(B.querySelector('li.on')),letra:cs(B.querySelector('li.on .l2-c'))}})()''')
-            ok('rgb(90, 37, 128)' in col['tapada'],f'{n}: las fichas tapadas son moradas como en la tele')
+            ok('rgb(200, 24, 122)' in col['tapada'],f'{n}: las fichas tapadas son rosas (el dueño las pidió rosas, no moradas)')
             ok('rgb(255, 122, 184)' in col['num'],f'{n}: el número de las fichas es rosa como en la tele')
             ok('rgb(255, 45, 138)' in col['destapada'],f'{n}: las respuestas destapadas son rosas como en la tele')
             ok('rgb(138, 10, 88)' in col['letra'],f'{n}: las letras de la respuesta van en cuadritos de aeropuerto')
