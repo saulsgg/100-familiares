@@ -23,9 +23,15 @@ async def main():
         A=await c.new_page(); A.on('pageerror',lambda e:errs.append(str(e)))
         await A.goto('http://127.0.0.1:8790/index.html'); await A.wait_for_timeout(2500)
         async def cerrar():
-            for i in range(6):
-                if await A.evaluate('document.querySelector("#unl").hidden'): return
-                await A.click('#unl'); await A.wait_for_timeout(700)
+            # la tarjeta de desbloqueo también se cierra sola: si ya se está cerrando (_hd) no se toca, y si se cierra
+            # justo entre revisar y tocar no se espera 30 s (con la máquina ocupada pasaba)
+            for i in range(12):
+                st=await A.evaluate('(()=>{const b=document.querySelector("#unl");return b.hidden?0:b._hd?1:2})()')
+                if st==0: return
+                if st==2:
+                    try: await A.click('#unl',timeout=3000)
+                    except Exception: pass
+                await A.wait_for_timeout(700)
         await cerrar()
         # ---- Travieso → Chispita
         ok(await A.evaluate('!document.querySelector("#avg")||!document.querySelector("#avg [data-av=chispita]")'),'Chispita no sale antes de tener el logro')

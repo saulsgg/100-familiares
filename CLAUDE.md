@@ -832,7 +832,7 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
 ✅ **v96 (dic 2026, el dueño aprobó las 4 demos)**: títulos con efecto propio (ver «Títulos con efecto propio»), Atemporal B
 «Tiempo borrado» para el creador (ver el set «Atemporal»), el burrito de posada del nivel 30 del Pase de Navidad y las parejas en la
 sala (hilo de luz y entrada juntos, ver «Parejas en la sala» en «Logros de dupla»).
-🧩 **v97 (dic 2026, lo pidió el dueño con una captura de su Android; antes y después mandados, esperando su visto bueno)**: la vista
+✅ **v97 (dic 2026, lo pidió el dueño con una captura de su Android; aprobada y publicada el 8 dic)**: la vista
 propia del celular (`#v-play.gvn.gvon`) igual que la tele.
 - **Tablero «Rosa mexicano»** (bloque «v97» al final de `app.css`): fichas **rosas** (con el visto bueno pidió «rosas, no moradas»;
   en la tele siguen moradas) con su número rosa de orilla dorada, destapadas de un rosa más claro y con brillo, con letras de aeropuerto (cuadritos `.l2-c`, como la tele) y los puntos en dorado; `gvAfs()` en `app.js` escoge el tamaño de
@@ -1351,6 +1351,9 @@ anuncios flotantes; colores **azul eléctrico y amarillo neón**.
   `tmenu` (marcaba como vistas las novedades con un número de versión que no existe, `botones-v99`; ahora lee `version.txt`) y `tlgd`
   (la tarjeta de «¡Subiste de rango!» sale hasta 1.5 s después de quitar el aviso de logro y tapó el perfil; ahora la espera y la
   cierra). Con el arreglo de la ventana se volvió a correr la ronda completa.
+  Segunda ronda: 120 bien y solo `tcos`, que era de la prueba: la tarjeta de desbloqueo también se cierra sola y, con la máquina
+  ocupada, se cerraba justo entre «¿sigue abierta?» y el toque, y la prueba esperaba 30 s a tocar algo que ya no estaba (a un jugador
+  no le pasa). Ahora no la toca si ya se está cerrando. Se publicó la v97.
 - Ronda de la v95: 116 bien y `tpapu`, que encontró un error de verdad: con el juego achicado en la compu (`j_big.js`), los efectos
   que mueven `#game` con `transform` (temblores, brincos) lo regresaban a su tamaño mientras duraban. Se arregló achicando con la
   propiedad `scale` (ver la v95 arriba).
