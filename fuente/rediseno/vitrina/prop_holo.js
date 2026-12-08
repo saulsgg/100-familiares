@@ -22,7 +22,7 @@
   ['llegan','enciende','escaneo','escaneo2','junta','destello','chispa','golpe','imprime','sinsenal','falla','sale','llega'].forEach(n=>{FXSND['holo:'+n]='sounds/holo_'+n+'.mp3'});
   try{if(typeof ac==='function')ac();if(window.fxSndLoad)fxSndLoad()}catch(e){}
   let RATE=1;window.__vsnd=window.__vsnd||[];
-  const SND=(n,ms,a)=>setTimeout(()=>{window.__vsnd.push({n:'holo:'+n,t:Date.now(),a:a||1,r:RATE});kSnd('holo:'+n,0,a||1)},Math.max(0,ms||0));
+  const SND=(n,ms,a)=>setTimeout(()=>kSnd('holo:'+n,0,a||1),Math.max(0,ms||0)); /* kSnd ya lo anota en __vsnd (j_fx.js) */
   /* ===== curvas ===== */
   const E3o=u=>1-Math.pow(1-u,3),E3i=u=>u*u*u,E3io=u=>u<.5?4*u*u*u:1-Math.pow(2-2*u,3)/2,E5o=u=>1-Math.pow(1-u,5),CL01=u=>u<0?0:u>1?1:u;
   const CB={o:'cubic-bezier(.22,1,.36,1)',io:'cubic-bezier(.65,0,.35,1)',i:'cubic-bezier(.55,0,1,.45)',bk:'cubic-bezier(.34,1.56,.64,1)'};

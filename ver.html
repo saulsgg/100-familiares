@@ -2687,6 +2687,55 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .lite .tit-capri,.lite .chat-m .bub.bu-capri p,.lite .chat-m .bub.bu-capri p::after,.lite .shop-bu.bu-capri p,.lite .shop-bu.bu-capri p::after{animation:none}
 .lite .chat-m .bub.bu-capri p::after,.lite .shop-bu.bu-capri p::after{opacity:0}
 .lite .hr-cpz,.lite .hr-cpt{display:none}
+/* ===== set «Holograma» (premio del podio de diciembre 2026): luz proyectada, azul eléctrico y amarillo neón ===== */
+/* letras «Impresión holográfica»: azul claro de luz con rayitas que corren por dentro; cada tanto parpadean y las cruza un brillo amarillo */
+.j-say.w-hologr #saytx .l2-c,.wrp.w-hologr .l2-c{color:#e6f6ff;text-shadow:0 0 .06em #fff,0 0 .22em #9fd4ff,0 0 .5em rgba(47,140,255,.9),0 .08em 0 rgba(47,140,255,.55);animation:wrHlg 3.8s linear infinite}
+.j-say.w-hologr #saytx .l2-c:nth-child(3n+2),.wrp.w-hologr .l2-c:nth-child(3n+2){animation-delay:-.12s}.j-say.w-hologr #saytx .l2-c:nth-child(3n),.wrp.w-hologr .l2-c:nth-child(3n){animation-delay:-.24s}
+@keyframes wrHlg{0%,74%,100%{opacity:1;color:#e6f6ff;text-shadow:0 0 .06em #fff,0 0 .22em #9fd4ff,0 0 .5em rgba(47,140,255,.9),0 .08em 0 rgba(47,140,255,.55)}
+  76%{opacity:.45;text-shadow:.08em 0 0 rgba(255,225,77,.6),-.08em 0 0 rgba(47,140,255,.9),0 0 .4em #2f8cff}78%{opacity:1}
+  84%{color:#fff8d0;text-shadow:0 0 .08em #fff,0 0 .3em #ffe14d,0 0 .6em rgba(255,225,77,.7),0 .08em 0 rgba(47,140,255,.55)}90%{color:#e6f6ff}}
+.wrp.w-hologr b{filter:drop-shadow(0 0 5px rgba(47,140,255,.55))}
+/* título «Usuario Desconocido»: letras de luz azul; cada tanto se cae la señal (parpadea y se desfasa en azul y amarillo) y lo cruza un brillo amarillo */
+.tit-holo{position:relative;color:#e6f6ff!important;text-shadow:0 0 .05em #fff,0 0 .28em rgba(47,140,255,.95),0 0 .7em rgba(47,140,255,.45);animation:titHolo 4.6s linear infinite}
+@keyframes titHolo{0%,60%,100%{opacity:1;text-shadow:0 0 .05em #fff,0 0 .28em rgba(47,140,255,.95),0 0 .7em rgba(47,140,255,.45)}
+  61%{opacity:.3;text-shadow:.12em 0 0 rgba(255,225,77,.75),-.1em 0 0 rgba(47,140,255,.95),0 0 .3em #2f8cff}
+  63%{opacity:1;text-shadow:0 0 .05em #fff,0 0 .28em rgba(47,140,255,.95),0 0 .7em rgba(47,140,255,.45)}
+  64%{opacity:.6;text-shadow:-.08em 0 0 rgba(255,225,77,.6),.06em 0 0 rgba(159,212,255,.9),0 0 .3em #2f8cff}
+  66%{opacity:1;text-shadow:0 0 .05em #fff,0 0 .28em rgba(47,140,255,.95),0 0 .7em rgba(47,140,255,.45)}}
+.tit-holo::after{content:'';position:absolute;left:-.15em;right:-.15em;top:0;bottom:0;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(105deg,rgba(255,225,77,0) 42%,rgba(255,225,77,.55) 48%,rgba(255,250,214,.85) 50%,rgba(255,225,77,.55) 52%,rgba(255,225,77,0) 58%) 120% 0/300% 100% no-repeat;opacity:0;animation:titHoloS 4.6s ease-in-out infinite}
+@keyframes titHoloS{0%,70%{background-position:120% 0;opacity:0}72%{opacity:1}86%{background-position:-20% 0;opacity:1}88%,100%{background-position:-20% 0;opacity:0}}
+/* burbuja «Ventana flotante»: una ventanita de holograma azul con su barra de arriba (3 foquitos), rayitas que corren, esquinas
+   amarillas y que flota; al mandar (.tic) se imprime de abajo arriba con su línea de luz (en la tele, además, chispitas: FXP.holo.bu) */
+.chat-m .bub.bu-holo p,.shop-bu.bu-holo p{position:relative;overflow:visible;padding-top:16px;color:#e6f6ff;
+  background:linear-gradient(#0a2a5c,#0a2a5c) 0 0/100% 9px no-repeat,repeating-linear-gradient(0deg,rgba(159,212,255,.13) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(18,70,150,.92),rgba(6,26,64,.94));
+  box-shadow:inset 0 0 0 1.5px #9fd4ff,0 0 12px rgba(47,140,255,.55),0 0 0 1px rgba(2,8,20,.6);animation:buHolo 3.6s ease-in-out infinite}
+.chat-m .bub.bu-holo p::before,.shop-bu.bu-holo p::before{content:'';position:absolute;left:13px;top:3px;width:4px;height:4px;border-radius:50%;background:#ffe14d;box-shadow:7px 0 0 #9fd4ff,14px 0 0 #e6f6ff,0 0 5px #ffe14d}
+.chat-m .bub.bu-holo p::after,.shop-bu.bu-holo p::after{content:'';position:absolute;left:-4px;right:-4px;top:-4px;bottom:-4px;pointer-events:none;border-radius:0;
+  background:linear-gradient(#ffe14d,#ffe14d) 0 0/9px 2px,linear-gradient(#ffe14d,#ffe14d) 0 0/2px 9px,linear-gradient(#ffe14d,#ffe14d) 100% 0/9px 2px,linear-gradient(#ffe14d,#ffe14d) 100% 0/2px 9px,
+    linear-gradient(#ffe14d,#ffe14d) 0 100%/9px 2px,linear-gradient(#ffe14d,#ffe14d) 0 100%/2px 9px,linear-gradient(#ffe14d,#ffe14d) 100% 100%/9px 2px,linear-gradient(#ffe14d,#ffe14d) 100% 100%/2px 9px;background-repeat:no-repeat;filter:drop-shadow(0 0 3px #ffe14d)}
+@keyframes buHolo{0%,100%{transform:translateY(0);box-shadow:inset 0 0 0 1.5px #9fd4ff,0 0 12px rgba(47,140,255,.55),0 0 0 1px rgba(2,8,20,.6)}
+  50%{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px #c9e8ff,0 4px 18px rgba(47,140,255,.7),0 0 0 1px rgba(2,8,20,.6)}
+  51%{box-shadow:inset 0 0 0 1.5px #ffe14d,0 4px 18px rgba(255,225,77,.5),0 0 0 1px rgba(2,8,20,.6)}53%{box-shadow:inset 0 0 0 1.5px #c9e8ff,0 4px 18px rgba(47,140,255,.7),0 0 0 1px rgba(2,8,20,.6)}}
+.chat-m .bub.bu-holo p b,.shop-bu.bu-holo p b{color:#ffe14d}
+.chat-m .bub.bu-holo.tic p,.shop-bu.bu-holo p.tic{animation:buHoloP .75s cubic-bezier(.4,0,.2,1) both,buHolo 3.6s ease-in-out .75s infinite}
+@keyframes buHoloP{0%{clip-path:inset(100% -6px -6px -6px);filter:brightness(1.8)}70%{clip-path:inset(0 -6px -6px -6px);filter:brightness(1.5)}76%{filter:brightness(.6)}82%{filter:brightness(1.4)}100%{clip-path:inset(-6px -6px -6px -6px);filter:none}}
+/* caballo «Corcel de luz»: caballo de luz azul que brilla y se desfasa a ratos; atrás deja cuadritos de luz y un dron lo proyecta (HHLD) */
+.hr-h.hz-holo{opacity:.92;filter:drop-shadow(0 0 5px rgba(47,140,255,.85))}
+.hr.run .hr-lane:not(.fin) .hr-h.hz-holo{animation:hrBob .36s linear infinite,hrHolF 2.1s steps(1,end) infinite}
+@keyframes hrHolF{0%,80%,100%{filter:drop-shadow(0 0 5px rgba(47,140,255,.85));opacity:.92}82%{filter:drop-shadow(4px 0 0 rgba(255,225,77,.7)) drop-shadow(-4px 0 0 rgba(47,140,255,.9));opacity:.5}
+  84%{filter:drop-shadow(0 0 12px #2f8cff) brightness(1.4);opacity:1}86%{filter:drop-shadow(-3px 0 0 rgba(255,225,77,.6)) drop-shadow(0 0 5px #2f8cff);opacity:.75}}
+.hr-hld{position:absolute;left:0;bottom:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .25s}
+.hr-hld svg{position:absolute;left:0;bottom:0;width:100%;height:100%;overflow:visible}
+.hr.run .hr-lane:not(.fin) .hr-hld{opacity:1}
+.hr-hlt{position:absolute;right:56%;top:22%;width:140%;height:50%;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(2,8,20,.9),rgba(2,8,20,0) 70%),repeating-linear-gradient(90deg,transparent 0 3px,rgba(2,8,20,.85) 3px 6px),repeating-linear-gradient(0deg,rgba(159,212,255,.85) 0 4px,rgba(47,140,255,.3) 4px 7px,transparent 7px 9px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);border-radius:40% 0 0 40%}
+.hr.run .hr-lane:not(.fin) .hr-hlt{opacity:.8;animation:hrHlt .3s steps(1,end) infinite}
+@keyframes hrHlt{0%{transform:none;opacity:.8}33%{transform:translateX(-4%) scaleY(.8);opacity:.6}66%{transform:translateX(2%) scaleY(1.1);opacity:.9}}
+.lite .j-say.w-hologr #saytx .l2-c,.lite .wrp.w-hologr .l2-c,.lite .tit-holo,.lite .chat-m .bub.bu-holo p,.lite .shop-bu.bu-holo p,.lite .chat-m .bub.bu-holo.tic p,.lite .shop-bu.bu-holo p.tic{animation:none}
+.lite .tit-holo::after{display:none}
+.lite .hr-hld,.lite .hr-hlt{display:none}
 /* ===================== PASE DE NAVIDAD (dic 2026; premios grandes del pase de diciembre, dibujos provisionales) ===================== */
 /* letras «Bastón de caramelo»: blancas con orilla roja y rojas con orilla blanca, que se van turnando como bastón */
 .j-say.w-pnav #saytx .l2-c,.wrp.w-pnav .l2-c{color:#fff;text-shadow:-1px -1px 0 #c8102e,1px -1px 0 #c8102e,-1px 1px 0 #c8102e,1px 1px 0 #c8102e,0 2px 0 #7a0a1c,0 0 10px rgba(255,59,92,.55);animation:wrPnav 1.6s steps(1,end) infinite}
@@ -3562,6 +3611,8 @@ const HSKIN={fuego:['#c2410c','#ffb020'],uni:['#fbf8ff','url(#hrRain)'],fant:['r
   /* del logro «Bicampeón»: dorado con crin morada, corona con piedras y destellos */corona:['#f5c518','#7b2cbf'],
   /* del set «Papupistan»: cromado oscuro con crin verde; papueco = sus ecos en la carrera (v8: rosa-morado; al irse quedando atrás pasan a cian, hrPe en cmd.css) */papu:['#2c3440','#3dff8a'],papueco:['#f33ff3','#f896f8'],
   /* del set «Caprini»: casi negro con crin roja; en la carrera lo rodea su campo magnético con rayos (HCPZ) */capri:['#24121a','#ff2a3a'],
+  /* del set «Holograma» («Corcel de luz»): caballo de luz azul con crin de neón amarillo, rayitas que le corren por dentro (HHLS) y un dron
+     que lo va proyectando desde arriba (HHLD) */holo:['#2f8cff','#ffe14d'],
   /* premio del Pase de Navidad (dic 2026): «Reno», café con crin crema, astas, mantilla roja con orilla de peluche y un cascabel */pnav:['#9a5b32','#f3e6cf']};
 /* oscurece un color #rrggbb (contornos y patas de atrás); si no es un color simple, usa el de repuesto */
 const hxDk=(c,f,d)=>{const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return d;const n=parseInt(m[1],16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*f).toString(16).padStart(2,'0')).join('')};
@@ -3577,6 +3628,17 @@ const hLeg=(x,y,p,c,o,bt)=>{const k=[x+p[0][0],y+p[0][1]],e=[x+p[1][0],y+p[1][1]
 const HSIL='M118 100 C112 76 140 66 170 70 C200 72 226 74 238 78 C246 62 262 44 280 36 C292 24 310 26 320 40 C332 54 342 66 340 76 C338 86 324 88 312 80 C304 76 296 70 292 68 C284 82 274 100 262 120 C266 132 256 140 244 142 C214 154 160 152 132 146 C112 140 108 118 118 100Z';
 const HPIN='<path d="M118 96 C126 74 152 70 170 78 C176 96 166 118 146 124 C130 128 118 116 118 96Z M196 120 C206 104 232 104 242 116 C246 132 230 146 210 144 C198 142 192 132 196 120Z M250 70 C258 56 276 52 284 62 C280 78 268 92 256 96 C248 88 246 78 250 70Z M290 32 C298 26 310 28 314 36 C308 42 298 44 290 42Z" fill="#8a5230"/>';
 const HBODY='M118 100 C112 76 140 66 170 70 C200 72 226 74 248 86 C266 96 264 132 244 142 C214 154 160 152 132 146 C112 140 108 118 118 100Z';
+/* «Corcel de luz» (set «Holograma»): por dentro le corren rayitas de luz (patrón que se mueve) y una banda clara lo recorre de abajo
+   arriba, como si lo estuvieran proyectando; solo SMIL */
+const HHLP='<pattern id="hrHls" width="8" height="7" patternUnits="userSpaceOnUse"><rect width="8" height="2.4" fill="#e6f6ff" opacity=".55"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="0 -7" dur=".5s" repeatCount="indefinite"/></pattern>'+
+  '<linearGradient id="hrHlb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f6ff" stop-opacity="0"/><stop offset=".5" stop-color="#e6f6ff" stop-opacity=".9"/><stop offset="1" stop-color="#e6f6ff" stop-opacity="0"/></linearGradient>';
+const HHLS='<g clip-path="url(#hrSil)"><rect x="100" y="20" width="250" height="140" fill="url(#hrHls)"/><rect x="100" y="150" width="250" height="26" fill="url(#hrHlb)"><animate attributeName="y" values="150;0;0" keyTimes="0;.45;1" dur="1.9s" repeatCount="indefinite"/></rect></g>';
+/* el dron que lo proyecta desde arriba: su cono de luz le cae encima y una línea de luz lo barre (mismo viewBox que el caballo) */
+const HHLD=(function(){const D='<g fill="#0b1830" stroke="#9fd4ff" stroke-width="3" stroke-linecap="round"><path d="M-30 -6h16M14 -6h16"/><rect x="-15" y="-8" width="30" height="16" rx="8"/></g><ellipse cx="-24" cy="-9" rx="13" ry="3" fill="#9fd4ff" opacity=".8"/><ellipse cx="24" cy="-9" rx="13" ry="3" fill="#9fd4ff" opacity=".8"/><circle cy="9" r="5" fill="#e6f6ff"/><circle cx="7" cy="-2" r="2.4" fill="#ffe14d"><animate attributeName="opacity" values="1;.1;1" dur=".7s" repeatCount="indefinite"/></circle>';
+  return '<svg viewBox="0 -6 360 230" aria-hidden="true"><defs><linearGradient id="hrHlc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f6ff" stop-opacity=".7"/><stop offset=".35" stop-color="#9fd4ff" stop-opacity=".3"/><stop offset="1" stop-color="#2f8cff" stop-opacity=".04"/></linearGradient></defs>'+
+    '<g><animateTransform attributeName="transform" type="translate" values="0 0;-10 5;6 -3;0 0" dur="1.3s" repeatCount="indefinite"/>'+
+    '<path d="M222 -46L104 150L330 150Z" fill="url(#hrHlc)"><animate attributeName="opacity" values="1;1;.45;1;.8;1" keyTimes="0;.6;.63;.66;.7;1" dur="2.3s" repeatCount="indefinite"/></path>'+
+    '<g transform="translate(222 -56)">'+D+'</g></g></svg>'})();
 /* i: número de caballo (su pelaje si no trae uno especial) · hz: caballo especial · num: número en la mantilla · vb: recorte (p. ej. solo la cabeza) */
 function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxDk(c,.45,'#2a0f3a'),fc=hxDk(c,.78,c),mo=hxDk(m,.62,'#2a0f3a'),hel=hz==='helios',rn=hz==='pnav',bt=hel?'#2f5bff':'';
   const leg=(f,far)=>{const q=f==='fs'?'fs':far?HK[(HK.indexOf(f)+1)%4]:f,P=HLEG[q];return far?hLeg(150,140,P.h,fc,O,bt)+hLeg(226,138,P.f,fc,O,bt):hLeg(134,138,P.h,c,O,bt)+hLeg(240,134,P.f,c,O,bt)};
@@ -3584,7 +3646,7 @@ function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxD
   const defs=(hz==='uni'?'<linearGradient id="hrRain" x1="0" x2="1"><stop offset="0" stop-color="#ff5ce1"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#3fe0cc"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>':'')+
     (hel?'<linearGradient id="hrHel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b3a1e"/><stop offset=".58" stop-color="#6b3a1e"/><stop offset=".61" stop-color="#2f5bff"/><stop offset="1" stop-color="#2f5bff"/></linearGradient>':'')+
     (hz==='cebra'?'<pattern id="hrZeb" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="22" height="22" fill="#f4f1ea"/><rect width="9" height="22" fill="#1d1d1d"/></pattern>':'')+
-    `<clipPath id="hrBd"><path d="${HBODY}"/></clipPath>`+(hz==='pinto'?`<clipPath id="hrSil"><path d="${HSIL}"/></clipPath>`:'');
+    `<clipPath id="hrBd"><path d="${HBODY}"/></clipPath>`+(hz==='pinto'||hz==='holo'?`<clipPath id="hrSil"><path d="${HSIL}"/></clipPath>`:'')+(hz==='holo'?HHLP:'');
   const sun=`<g class="hr-sun"><g stroke="#ffd23f" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<path d="M${(180+14*Math.cos(r)).toFixed(1)} ${(90+14*Math.sin(r)).toFixed(1)}L${(180+19*Math.cos(r)).toFixed(1)} ${(90+19*Math.sin(r)).toFixed(1)}"/>`}).join('')}</g><circle cx="180" cy="90" r="11" fill="#ffd23f" stroke="#c47a00" stroke-width="3"/></g>`;
   return `<svg class="hr-h${hz?' hz-'+hz:''}" viewBox="${vb||'0 -6 360 230'}" aria-hidden="true"><defs>${defs}</defs>
   <ellipse cx="190" cy="212" rx="104" ry="9" fill="#000" opacity=".22"/>
@@ -3595,6 +3657,7 @@ function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxD
   <path d="M236 92 C246 66 262 46 282 38 L302 58 C290 72 276 94 262 120Z" fill="${c}"/>
   <path d="M276 36 C288 24 308 24 320 40 C332 54 342 66 340 76 C338 86 324 88 312 80 C302 74 290 68 282 62Z" fill="${c}"/>
   ${hz==='pinto'?`<g clip-path="url(#hrSil)">${HPIN}</g>`:''}
+  ${hz==='holo'?HHLS:''}
   <path d="M118 100 C112 76 140 66 170 70 C200 72 226 74 238 78 C246 62 262 44 280 36 C292 24 310 26 320 40 C332 54 342 66 340 76 C338 86 324 88 312 80 C304 76 296 70 292 68 C284 82 274 100 262 120 C266 132 256 140 244 142 C214 154 160 152 132 146 C112 140 108 118 118 100Z" fill="none" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
   ${hz==='noche'?'<g fill="#fff6b0"><circle cx="140" cy="112" r="3.5"/><circle cx="214" cy="128" r="2.6"/><circle cx="232" cy="104" r="2.2"/><circle cx="128" cy="130" r="2"/></g>':''}
   ${legs(0)}
@@ -3632,7 +3695,7 @@ const HCPZ=(function(){let sd=7;const rn=()=>{sd=(sd*9301+49297)%233280;return s
   return s+'</g></svg>'})();
 function raceHTML(L,av,col,me){const A=p=>p.av&&AVM[p.av]?p.av:av[p.team],E=s=>String(s).replace(/[<>"&]/g,'');
   return `<div class="hr" role="img" aria-label="Carrera: ${L.map((p,i)=>`${i+1}. ${E(p.name)}`).join(', ')}">`+
-  L.map((p,i)=>{let a=null;try{a=p.au!=null&&p.au!==-1&&p.hz!=='creador'&&p.hz!=='papu'&&p.hz!=='capri'&&auraCol(p.au)}catch(e){}
+  L.map((p,i)=>{let a=null;try{a=p.au!=null&&p.au!==-1&&p.hz!=='creador'&&p.hz!=='papu'&&p.hz!=='capri'&&p.hz!=='holo'&&auraCol(p.au)}catch(e){}
     /* el caballo «Atemporal» no lleva la estela del aura: su efecto es el «Galope congelado» (raceRun) */
     const ec='';
     /* el «Corcel cromado» (set «Papupistan») deja atrás 8 ecos (uno cada 90 ms, cada uno congelado en su paso del galope y de otro
@@ -3640,8 +3703,10 @@ function raceHTML(L,av,col,me){const A=p=>p.av&&AVM[p.av]?p.av:av[p.team],E=s=>S
     const ep=p.hz==='papu'?[1,2,3,4,5,6,7,8].map(k=>`<span class="hr-echo hr-pe p${k}">${horseSVG(i,'papueco',0)}</span>`).join(''):'';
     /* el «Corcel magnético» (set «Caprini») corre dentro de su campo, con rayos rojos y una estela de interferencia */
     const ez=p.hz==='capri'?'<i class="hr-cpt"></i>':'',ez2=p.hz==='capri'?'<span class="hr-cpz">'+HCPZ+'</span>':'';
+    /* el «Corcel de luz» (set «Holograma») deja atrás una estela de cuadritos de luz y lo proyecta un dron desde arriba */
+    const eh=p.hz==='holo'?'<i class="hr-hlt"></i>':'',eh2=p.hz==='holo'?'<span class="hr-hld">'+HHLD+'</span>':'';
     return `<div class="hr-lane${me&&p.uid===me?' me':''}${a?' au':''}${p.hz==='papu'?' hz-pp':''}" style="--c:${col[p.team]}${a?`;--a1:${a[0]};--a2:${a[1]}`:''}"><span class="hr-nm">${avSVG(A(p),'hr-av')}<span>${E(p.name)}</span></span>`+
-    `<span class="hr-trk"><i class="hr-gate"></i><span class="hr-go"><i class="hr-tr"></i><span class="hr-run${a?' hra':''}"><i class="hr-dust"></i><i class="hr-aur"></i>${ec}${ep}${ez}${horseSVG(i,p.hz,i+1)}${ez2}</span></span><u class="hr-meta"></u></span>`+
+    `<span class="hr-trk"><i class="hr-gate"></i><span class="hr-go"><i class="hr-tr"></i><span class="hr-run${a?' hra':''}"><i class="hr-dust"></i><i class="hr-aur"></i>${ec}${ep}${ez}${eh}${horseSVG(i,p.hz,i+1)}${ez2}${eh2}</span></span><u class="hr-meta"></u></span>`+
     `<span class="hr-t"><em>${i+1}°</em>${(p.rt/1000).toFixed(2)} s</span></div>`}).join('')+`<span class="hr-flash"></span><span class="hr-slowt">📸 FOTO FINISH</span><span class="hr-photo">¡Por una nariz!</span></div>`}
 /* foto final: si los dos primeros llegaron casi juntos, sale una foto con las dos cabezas en la meta y sus tiempos */
 function racePhoto(hr,L){if(!hr||!L[1]||hr.querySelector('.hr-pf'))return;const H=hr.clientHeight;if(H<70)return;
@@ -4194,6 +4259,7 @@ const WRIN={
   creador:{f:(b,snd)=>wrAtmIn(b,snd)},   /* «Atemporal»: aparecen rebobinando (wrAtmIn, abajo) */
   creadorb:{f:(b,snd)=>wrAtbIn(b,snd)},   /* «Atemporal» B «Tiempo borrado»: «El corte» (ATB.wr, abajo) */
   glitch:{f:(b,snd)=>wrPapuIn(b,snd)},
+  hologr:{f:(b,snd)=>wrHoloIn(b,snd)},   /* «Impresión holográfica» del set «Holograma» (dic 2026; FXP.holo.wr en j_fxp.js, wrHoloIn abajo) */
   capri:{f:(b,snd)=>wrCapIn(b,snd)},   /* «Letras hackeadas» del set «Caprini» (demo, dic 2026; wrCapIn, abajo) */   /* «Papupistan» (v91, antes «glitch»): el poder de cámara lenta con ecos verdes (wrPapuIn, abajo) */
   /* letras propias de los logros legendarios, míticos y secretos */
   lgrayo:{k:[{opacity:0,transform:'scale(1.8)',filter:'brightness(4)'},{opacity:1,transform:'scale(1)',filter:'brightness(2.5)',offset:.15},{opacity:.2,offset:.3},{opacity:1,filter:'brightness(1.5)',offset:.45},{transform:'translateX(2px)',offset:.6},{transform:'translateX(-2px)',offset:.75},{opacity:1,transform:'translateX(0)',filter:'brightness(1)'}],d:420,s:28,e:'linear'},
@@ -4615,6 +4681,23 @@ function wrLavaIn(box,snd){const big=window.__lavaWr,dc=document.documentElement
       {clipPath:F1,filter:'brightness(2.2) sepia(1) saturate(5) hue-rotate(-15deg) drop-shadow(0 0 8px #ff8a1a)',offset:.25},
       {clipPath:F1,filter:'brightness(1.4) sepia(.6) saturate(3) hue-rotate(-15deg) drop-shadow(0 0 4px #e2540f)',offset:.6},
       {clipPath:F1,filter:'brightness(1) sepia(0) saturate(1) hue-rotate(0deg) drop-shadow(0 0 0 rgba(226,84,15,0))'}],{duration:D,delay:dl,easing:'linear',fill:'backwards'})}catch(e){}
+    if(snd)setTimeout(snd,dl);end=Math.max(end,dl+D)});
+  return end}
+/* «Impresión holográfica» (set «Holograma», dic 2026): en la tele la de verdad es FXP.holo.wr (j_fxp.js, window.__holoWr: cada letra
+   se imprime de abajo arriba en holograma azul con su barrita de luz, parpadea, se queda de su color y un barrido amarillo la remata).
+   Aquí la sencilla (celular, tele vieja, «menos movimiento»): cada letra sube impresa por una línea de luz, azul, y se queda de su color */
+function wrHoloIn(box,snd){const big=window.__holoWr,dc=document.documentElement.classList,low=dc.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(big&&!low)try{const r=big(box,snd);if(r)return r}catch(e){}
+  let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));cs=cs.filter(c=>(c.textContent||'').trim());const n=cs.length;if(!n)return 0;
+  const st=Math.min(70,n>1?900/(n-1):70),D=620;let end=0;
+  cs.forEach((el,i)=>{const dl=Math.round(i*st);
+    try{el.animate([{clipPath:'inset(100% -30% -30% -30%)',filter:'brightness(1.8) sepia(1) saturate(4) hue-rotate(170deg)',opacity:.9},
+      {clipPath:'inset(0% -30% -30% -30%)',filter:'brightness(1.6) sepia(1) saturate(4) hue-rotate(170deg)',opacity:.85,offset:.45},
+      {clipPath:'inset(0% -30% -30% -30%)',filter:'brightness(1.6) sepia(1) saturate(4) hue-rotate(170deg)',opacity:.35,offset:.55},
+      {clipPath:'inset(0% -30% -30% -30%)',filter:'brightness(1.6) sepia(1) saturate(4) hue-rotate(170deg)',opacity:.9,offset:.62},
+      {clipPath:'inset(0% -30% -30% -30%)',filter:'brightness(1.6) sepia(1) saturate(4) hue-rotate(170deg)',opacity:1,offset:.8,easing:'steps(1,end)'},
+      {clipPath:'inset(0% -30% -30% -30%)',filter:'brightness(1.25) sepia(0) saturate(1) hue-rotate(0deg)',opacity:1,offset:.81},
+      {clipPath:'inset(-30% -30% -30% -30%)',filter:'brightness(1) sepia(0) saturate(1) hue-rotate(0deg)',opacity:1}],{duration:D,delay:dl,easing:'linear',fill:'backwards'})}catch(e){}
     if(snd)setTimeout(snd,dl);end=Math.max(end,dl+D)});
   return end}
 function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
@@ -5126,6 +5209,42 @@ AU.capri={n:'Campo magnético',k:'capri',shop:1,t:'Campo magnético',sub:'Aura d
   /* chispitas sobre el aro */
   [[40,.3],[150,1.2],[250,2],[330,.8]].forEach(([a,o])=>{const[x,y]=pol(112,a);fr+=`<circle cx="${x}" cy="${y}" r="3.4" fill="${RW}" opacity="0"><animate attributeName="opacity" values="0;1;0;0" dur="1.5s" keyTimes="0;.1;.25;1" begin="-${o}s" repeatCount="indefinite"/></circle>`});
   return{b,f:fr}}};
+/* «Proyector» del set «Holograma» (premio del podio de diciembre 2026): tu animalito es un holograma. Abajo, un proyector con orilla
+   de neón amarillo le echa un cono de luz azul por donde suben rayitas; dos aros de luz inclinados giran alrededor (la mitad de atrás
+   pasa detrás de él) con un dron que le da la vuelta; cada 4 s una línea de luz lo vuelve a «imprimir» de abajo arriba, una mira de
+   neón amarillo se cierra sobre él y parpadea una etiqueta «ID ???». */
+AU.holo={n:'Proyector',k:'holo',shop:1,t:'Proyector',sub:'Aura del set «Holograma»',em:'',snap:1.25,
+ d:'Tu animalito es un <b>holograma</b>: un <b>proyector</b> le echa un cono de luz azul, dos <b>aros de luz</b> giran con un <b>dron</b> que le da la vuelta y cada tanto una línea de luz lo <b>vuelve a imprimir</b> y una mira amarilla se cierra sobre él.',
+ g(p,D){const B='#2f8cff',BL='#9fd4ff',BW='#e6f6ff',Y='#ffe14d',T=4;
+  D.push(`<linearGradient id="${p}C" gradientUnits="userSpaceOnUse" x1="0" y1="214" x2="0" y2="-30"><stop offset="0" stop-color="${BL}" stop-opacity=".5"/><stop offset=".45" stop-color="${B}" stop-opacity=".16"/><stop offset="1" stop-color="${B}" stop-opacity="0"/></linearGradient>`);
+  D.push(`<linearGradient id="${p}S" x1="0" x2="1"><stop offset="0" stop-color="${BW}" stop-opacity="0"/><stop offset=".5" stop-color="${BW}"/><stop offset="1" stop-color="${BW}" stop-opacity="0"/></linearGradient>`);
+  /* atrás: el resplandor, el cono de luz que parpadea y las rayitas que suben por él */
+  let b=`<g>${halo(p,D,B,106,150,.7)}${A('opacity','.7;1;.7',2.4)}</g>`;
+  b+=`<path d="M48 212L152 212L236 -26L-36 -26Z" fill="url(#${p}C)">${A('opacity','1;1;.55;1;.8;1;1',3.2,'keyTimes="0;.55;.57;.6;.63;.66;1"')}</path>`;
+  for(let i=0;i<5;i++){const d=f(i*.5);b+=`<line x1="40" x2="160" y1="210" y2="210" stroke="${BL}" stroke-width="1.6" opacity="0">${A('y1','210;-10',2.5,`begin="-${d}s"`)}${A('y2','210;-10',2.5,`begin="-${d}s"`)}${A('x1','46;-20',2.5,`begin="-${d}s"`)}${A('x2','154;220',2.5,`begin="-${d}s"`)}${A('opacity','0;.6;0',2.5,`begin="-${d}s"`)}</line>`}
+  /* la mitad de atrás de los dos aros inclinados (con rayitas que corren) */
+  const ring=(rx,ry,rot,c,w,da,du,half)=>`<g transform="rotate(${rot} 100 100)"><path d="M${100+rx} 100A${rx} ${ry} 0 0 ${half?1:0} ${100-rx} 100" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${da?`stroke-dasharray="${da}"`:''}>${da?A('stroke-dashoffset','0;-120',du):''}</path></g>`;
+  b+=ring(146,38,-12,B,7,'',0,0).replace('stroke-width="7"','stroke-width="7" opacity=".35"')+ring(146,38,-12,BL,2.2,'34 8 6 12',1.6,0)+ring(132,30,14,Y,1.6,'4 10',2.4,0).replace('<path','<path opacity=".8"');
+  /* el dron que le da la vuelta (mitad de atrás: se ve detrás del animalito) */
+  const drone=`<g><ellipse cx="-9" cy="-6" rx="6" ry="1.6" fill="${BL}" opacity=".75"/><ellipse cx="9" cy="-6" rx="6" ry="1.6" fill="${BL}" opacity=".75"/><g fill="#0b1830" stroke="${BL}" stroke-width="1.6" stroke-linecap="round"><path d="M-14 -4.4h8M6 -4.4h8"/><rect x="-7" y="-5" width="14" height="9" rx="4.5"/></g><circle cy="3.4" r="2.6" fill="${BW}"/><circle cx="3.2" cy="-1.4" r="1.2" fill="${Y}">${A('opacity','1;.1;1',.8)}</circle></g>`;
+  const OP='M240 100A140 34 0 0 1 -40 100A140 34 0 0 1 240 100';
+  b+=`<g transform="rotate(-12 100 100)"><g opacity="0">${A('opacity','0;1;0',5,'keyTimes="0;.5;1" calcMode="discrete"')}<g transform="scale(.82)">${drone}</g><animateMotion path="${OP}" dur="5s" ${RG}/></g></g>`;
+  /* enfrente: el proyector de abajo (su orilla de neón amarillo late) */
+  let fr=`<ellipse cx="100" cy="214" rx="60" ry="13" fill="#071a3d" stroke="${BL}" stroke-width="2"/><ellipse cx="100" cy="214" rx="60" ry="13" fill="none" stroke="${Y}" stroke-width="6" opacity=".25">${A('opacity','.15;.45;.15',1.6)}</ellipse>`+
+    `<ellipse cx="100" cy="212" rx="44" ry="8" fill="${BL}" opacity=".5">${A('opacity','.35;.7;.35',1.6)}</ellipse><ellipse cx="100" cy="211" rx="22" ry="4" fill="${BW}"/>`+
+    [-42,-24,24,42].map((x,i)=>`<circle cx="${100+x}" cy="${f(214+Math.abs(x)*.05)}" r="2.2" fill="${Y}">${A('opacity','1;.2;1',1.2,`begin="-${f(i*.3)}s"`)}</circle>`).join('');
+  /* la mitad de enfrente de los aros y el dron cuando pasa por delante */
+  fr+=ring(146,38,-12,B,7,'',0,1).replace('stroke-width="7"','stroke-width="7" opacity=".35"')+ring(146,38,-12,BL,2.2,'34 8 6 12',1.6,1)+ring(132,30,14,Y,1.6,'4 10',2.4,1).replace('<path','<path opacity=".8"');
+  fr+=`<g transform="rotate(-12 100 100)"><g>${A('opacity','1;0;1',5,'keyTimes="0;.5;1" calcMode="discrete"')}${drone}<animateMotion path="${OP}" dur="5s" ${RG}/></g></g>`;
+  /* cada 4 s la línea de luz lo vuelve a imprimir de abajo arriba (con un destello en cada orilla) */
+  fr+=`<g opacity="0">${A('opacity','0;1;1;0;0',T,'keyTimes="0;.02;.3;.34;1"')}<g>${AT('translate','0 0;0 -232;0 -232',T,'keyTimes="0;.32;1"')}<rect x="-8" y="208" width="216" height="3" rx="1.5" fill="url(#${p}S)"/><rect x="-8" y="206" width="216" height="7" rx="3.5" fill="${B}" opacity=".35"/><circle cx="-6" cy="209.5" r="3" fill="${BW}"/><circle cx="206" cy="209.5" r="3" fill="${BW}"/></g></g>`;
+  /* la mira de neón amarillo: 4 esquinas que se cierran sobre él justo después de imprimir y parpadean */
+  const cor=(sx,sy)=>`<path d="M${100+sx*128} ${100+sy*104}v${-sy*22}M${100+sx*128} ${100+sy*104}h${-sx*22}" fill="none" stroke="${Y}" stroke-width="4" stroke-linecap="round"/>`;
+  fr+=`<g opacity="0">${A('opacity','0;0;1;.3;1;1;0',T,'keyTimes="0;.3;.34;.37;.4;.85;.92"')}`+
+    `<g>${[[-1,-1],[1,-1],[-1,1],[1,1]].map(([sx,sy])=>`<g>${AT('translate',`${f(sx*22)} ${f(sy*18)};${f(sx*22)} ${f(sy*18)};0 0;0 0`,T,'keyTimes="0;.3;.38;1"')}${cor(sx,sy)}</g>`).join('')}</g></g>`;
+  /* la etiqueta «ID ???» que parpadea arriba a la derecha */
+  fr+=`<g font-family="monospace" font-weight="800" font-size="13" fill="${Y}"><rect x="160" y="-34" width="62" height="18" rx="3" fill="#071a3d" stroke="${BL}" stroke-width="1.4" opacity=".9"/><text x="167" y="-21">ID ???</text>${A('opacity','1;1;0;1;.3;1;1',3.4,'keyTimes="0;.6;.62;.65;.67;.7;1"')}</g>`;
+  return{b,f:fr}}};
 AU.kaiju={n:'Lava',k:'kaiju',shop:1,t:'Magma vivo',sub:'Aura del set «Kaiju volcán»',em:'',snap:1.3,
  g(p,D){const T=4,rot=(d,rev,fr)=>`<animateTransform attributeName="transform" type="rotate" from="${fr||0} 100 100" to="${(fr||0)+(rev?-360:360)} 100 100" dur="${d}s" ${RG}/>`;
   D.push(`<radialGradient id="${p}H" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="146"><stop offset=".66" stop-color="#ff5a0a" stop-opacity="0"/><stop offset=".78" stop-color="#ff6a14" stop-opacity=".45"/><stop offset=".9" stop-color="#c2410c" stop-opacity=".16"/><stop offset="1" stop-color="#8a1a04" stop-opacity="0"/></radialGradient>`);
@@ -5274,6 +5393,12 @@ const SHOP=[
   /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
   {id:'au_kaiju',k:'au',r:5,n:'Aura «Magma vivo»',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras «Salen del rayo»',ns:1,tp:1},
   {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja «Borde de lava»',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: «Nace del rayo»',ns:1,tp:1},
+  /* set de temporada «Holograma» (premio del podio de diciembre 2026, ver TPSETS; dic 2026): una ciudad de noche donde todo es luz
+     proyectada (drones, rejillas de luz y anuncios flotantes), azul eléctrico y amarillo neón. Efectos en FXP.holo (j_fxp.js) */
+  {id:'au_holo',k:'au',r:5,n:'Aura «Proyector»',ns:1,tp:1},{id:'hologr',k:'wr',r:5,n:'Letras «Impresión holográfica»',ns:1,tp:1},
+  {id:'ti_holo',k:'ti',r:5,n:'Usuario Desconocido',ns:1,tp:1,c:' tit-holo'},{id:'bu_holo',k:'bu',r:5,n:'Burbuja «Ventana flotante»',ns:1,tp:1},
+  {id:'fo_holo',k:'fo',r:5,n:'Fondo «Distrito Holograma»',ns:1,tp:1},{id:'holo',k:'hz',r:5,n:'Corcel de luz',ns:1,tp:1},
+  {id:'ce_holo',k:'ce',r:5,n:'Entrada: «Proyección»',ns:1,tp:1},
   /* letras de tus respuestas en la pantalla */
   /* set «Caprini» (regalo, dic 2026; DEMO en rojo): puro efecto de una IA rebelde que controla los campos electromagnéticos
      (rayos rojos, «reinicio» de la pantalla, interferencia), sin personaje. */
@@ -5320,6 +5445,9 @@ const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fundición',d:'Un rayo
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Corona de magma',d:'Tres anillos de lava suben y giran alrededor de tu tarjeta de MVP, se cierran sobre ella y estalla; te queda una corona de flamitas y tu tarjeta brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
   {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta y todo se pone verde; las fichas robadas viajan a tu marcador dejando sus ecos de colores y, al llegar, sus ecos las alcanzan; luego el tiempo regresa de golpe'},
+  /* set «Holograma» (1.er lugar de la temporada de diciembre 2026) */
+  {id:'holo_st',m:'st',fx:'holo',r:5,e:'📡',n:'Copia pirata',d:'Al robar, dos drones salen de tu marcador, escanean las fichas robadas y se llevan sus copias de holograma a tu marcador; las de verdad se quedan «SIN SEÑAL» un momento'},
+  {id:'holo_mv',m:'mv',fx:'holo',r:5,e:'📡',n:'Espectacular',d:'Detrás de tu tarjeta de MVP se prende un espectacular de holograma con tu animalito en grande, «MVP» en neón amarillo y tu nombre, con drones, reflectores y focos; al final se dobla y se guarda en tu tarjeta'},
   {id:'capri_st',m:'st',fx:'capri',r:5,e:'🔄',n:'Reinicio',d:'Al robar, la pantalla se apaga como tele vieja, una terminal roja «reinicia el sistema» y pasa los puntos a tu equipo; al prender, una mira se cierra sobre tu marcador y se queda brillando en rojo'},
   /* set «Atemporal» («Mundo detenido»), solo del creador (cre:1; no salen en la lista de nadie más) */
   {id:'atm_pf',m:'pf',fx:'atm',r:6,cre:1,e:'🕰️',n:'Todo en un instante',d:'El tiempo se detiene y no se ve nada; al regresar, todo el tablero ya es de oro, se apaga ficha por ficha y un marco de oro lo rodea'},
@@ -5389,7 +5517,8 @@ function giftPiece(key){const i=String(key).indexOf(':'),k=String(key).slice(0,i
    «fx» = su paquete de efectos (FXP en j_fxp.js); sus poderes («pw:…») van en la lista del lugar que los gana.
    Si a un mes se le agregan piezas después, a quien ya lo ganó se le dan solas (tpFix; los poderes se ponen solos si su
    casilla está vacía). */
-const TPSETS={'2026-11':{n:'Kaiju volcán',e:'🌋',vit:'lava',fx:'lava',1:['av:lava','au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju','pw:lava_st','pw:lava_mv','pw:lava_cl'],2:[],3:['bu:bu_kaiju']}};
+const TPSETS={'2026-11':{n:'Kaiju volcán',e:'🌋',vit:'lava',fx:'lava',1:['av:lava','au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju','pw:lava_st','pw:lava_mv','pw:lava_cl'],2:[],3:['bu:bu_kaiju']},
+  '2026-12':{n:'Holograma',e:'📡',vit:'holo',fx:'holo',1:['au:au_holo','wr:hologr','ti:ti_holo','bu:bu_holo','fo:fo_holo','hz:holo','ce:ce_holo','pw:holo_st','pw:holo_mv'],2:['bu:bu_holo','fo:fo_holo'],3:['bu:bu_holo']}};
 const TPM=Object.keys(TPSETS).sort();
 function tpSetOf(m){m=typeof m==='string'?m:'';let k=TPM[0];TPM.forEach(x=>{if(x<=m)k=x});return TPSETS[k]}
 const TPSET=TPSETS[TPM[TPM.length-1]];
@@ -5532,6 +5661,47 @@ FOND.fo_capri=['<linearGradient id="fg-capri" x1="0" y1="0" x2="0" y2="1"><stop 
   /* lluvia fina */
   let rain='<g stroke="#ffc2c8" stroke-width=".6" opacity=".35">';for(let i=0;i<22;i++){const rx=Math.round(r(i+40)*130),ry=Math.round(r(i+70)*120);rain+=`<line x1="${rx}" y1="${ry}" x2="${rx-2}" y2="${ry+6}"><animateTransform attributeName="transform" type="translate" from="0 -120" to="-12 120" dur="${(.75+r(i)*.5).toFixed(2)}s" begin="-${r(i+9).toFixed(2)}s" repeatCount="indefinite"/></line>`}
   return s+rain+'</g><rect y="112" width="120" height="8" fill="#050001" opacity=".8"/>'})()];
+/* «Distrito Holograma» (set «Holograma», dic 2026): la ciudad de noche donde todo es luz proyectada. Edificios oscuros con ventanitas
+   que se prenden, dos anuncios de holograma flotando a los lados (uno con un globo de luz que gira, otro con letreros de neón amarillo)
+   que parpadean y les corren sus rayitas, un dron que cruza arriba barriendo con su cono de luz, una rejilla de luz en el piso que
+   avanza y lucecitas que suben. Lo del centro queda libre para el animalito. Solo SMIL (sirve en Chrome 79). */
+FOND.fo_holo=['<linearGradient id="fg-holo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#01040f"/><stop offset=".55" stop-color="#06183a"/><stop offset=".8" stop-color="#0b2d63"/><stop offset="1" stop-color="#020611"/></linearGradient>'+
+  '<pattern id="fg-hlsc" width="6" height="2.6" patternUnits="userSpaceOnUse"><rect width="6" height=".9" fill="#cfeaff" opacity=".45"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="0 2.6" dur=".6s" repeatCount="indefinite"/></pattern>'+
+  '<radialGradient id="fg-hlcn" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#e6f6ff" stop-opacity=".55"/><stop offset=".5" stop-color="#9fd4ff" stop-opacity=".18"/><stop offset="1" stop-color="#2f8cff" stop-opacity="0"/></radialGradient>','url(#fg-holo)',(function(){
+  const r=i=>{const x=Math.sin(i*57.3+3.1)*9173.1;return x-Math.floor(x)},f=v=>(+v).toFixed(1);
+  /* resplandor azul del horizonte */
+  let s='<ellipse cx="60" cy="92" rx="80" ry="22" fill="#2f8cff" opacity=".16"/>';
+  /* edificios del fondo (más claros) y de enfrente (más oscuros), con ventanitas que se prenden y apagan */
+  const B1=[[0,58,14],[12,66,12],[26,52,10],[86,50,11],[96,62,13],[108,56,12]],B2=[[-2,72,16],[16,80,10],[94,78,12],[104,70,18]];
+  s+='<g fill="#081a3a">'+B1.map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${96-y}"/>`).join('')+'</g>';
+  s+='<g fill="#030b1d">'+B2.map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${100-y}"/>`).join('')+'</g>';
+  let wn='';B1.concat(B2).forEach(([x,y,w],b)=>{for(let j=0;j<4;j++){const wx=x+2+Math.floor(r(b*7+j)*(w-4)),wy=y+4+Math.floor(r(b*11+j*3)*(26));if(wy>94)continue;
+    const c=r(b+j*5)<.3?'#ffe14d':'#9fd4ff',d=(2.4+r(b*3+j)*3).toFixed(1),k=r(b*9+j).toFixed(2);
+    wn+=`<rect x="${wx}" y="${wy}" width="1.6" height="1.2" fill="${c}" opacity=".85"><animate attributeName="opacity" values=".85;.85;.1;.85" keyTimes="0;.6;.7;1" dur="${d}s" begin="-${k}s" repeatCount="indefinite"/></rect>`}});
+  s+=wn;
+  /* la orilla de neón amarillo de un edificio */
+  s+='<path d="M104 100V70h18" fill="none" stroke="#ffe14d" stroke-width="2.4" opacity=".25"/><path d="M104 100V70h18" fill="none" stroke="#fff6c0" stroke-width=".8"><animate attributeName="opacity" values="1;1;.2;1;.6;1" keyTimes="0;.7;.72;.75;.78;1" dur="4.1s" repeatCount="indefinite"/></path>';
+  /* anuncio de la izquierda: panel de luz con un globo que gira (la elipse se aplana y se abre) */
+  const fl=(d,k)=>`<animate attributeName="opacity" values="1;1;.25;1;.7;1;1" keyTimes="0;${k};${(k+.02).toFixed(2)};${(k+.04).toFixed(2)};${(k+.07).toFixed(2)};${(k+.09).toFixed(2)};1" dur="${d}s" repeatCount="indefinite"/>`;
+  s+=`<g>${fl(3.6,.48)}<path d="M15 64L15 72" stroke="#9fd4ff" stroke-width=".6" opacity=".6"/><rect x="3" y="24" width="24" height="40" rx="1.6" fill="#2f8cff" opacity=".2"/><rect x="3" y="24" width="24" height="40" rx="1.6" fill="url(#fg-hlsc)" opacity=".5"/><rect x="3" y="24" width="24" height="40" rx="1.6" fill="none" stroke="#9fd4ff" stroke-width=".9"/>`+
+    `<g fill="none" stroke="#e6f6ff" stroke-width=".8"><circle cx="15" cy="40" r="8"/><ellipse cx="15" cy="40" rx="8" ry="2.6"/><ellipse cx="15" cy="40" rx="8" ry="8"><animate attributeName="rx" values="8;.6;8" dur="2.2s" repeatCount="indefinite"/></ellipse><ellipse cx="15" cy="40" rx="4" ry="8"><animate attributeName="rx" values="4;8;4;.6;4" dur="2.2s" repeatCount="indefinite"/></ellipse></g>`+
+    `<g fill="#ffe14d"><rect x="7" y="53" width="16" height="2" rx="1"/><rect x="9" y="57" width="12" height="1.6" rx=".8" opacity=".7"/></g><rect x="3" y="24" width="24" height="3" fill="#e6f6ff" opacity=".5"><animate attributeName="y" values="24;61;24" dur="2.8s" repeatCount="indefinite"/></rect></g>`;
+  /* anuncio de la derecha: letreros de neón amarillo que se prenden uno por uno */
+  s+=`<g>${fl(4.4,.2)}<path d="M106 54L106 62" stroke="#9fd4ff" stroke-width=".6" opacity=".6"/><rect x="91" y="30" width="28" height="24" rx="1.6" fill="#2f8cff" opacity=".18"/><rect x="91" y="30" width="28" height="24" rx="1.6" fill="url(#fg-hlsc)" opacity=".45"/><rect x="91" y="30" width="28" height="24" rx="1.6" fill="none" stroke="#9fd4ff" stroke-width=".9"/>`+
+    [[95,35,20],[95,41,14],[95,47,18]].map(([x,y,w],i)=>`<rect x="${x}" y="${y}" width="${w}" height="3" rx="1.5" fill="#ffe14d" opacity=".2"><animate attributeName="opacity" values=".2;.2;1;1;.2" keyTimes="0;${(i*.22).toFixed(2)};${(i*.22+.04).toFixed(2)};.86;1" dur="3s" repeatCount="indefinite"/></rect>`).join('')+'</g>';
+  /* el dron que cruza arriba con su cono de luz que barre */
+  s+='<g><animateTransform attributeName="transform" type="translate" values="-20 0;140 0" dur="9s" repeatCount="indefinite"/>'+
+    '<path d="M0 12L-12 44L12 44Z" fill="url(#fg-hlcn)" opacity=".8"><animateTransform attributeName="transform" type="rotate" values="-18 0 12;18 0 12;-18 0 12" dur="3s" repeatCount="indefinite"/></path>'+
+    '<g fill="#0b1830" stroke="#9fd4ff" stroke-width=".7"><rect x="-4" y="8" width="8" height="4.4" rx="2.2"/><path d="M-8 8.4h4M4 8.4h4" stroke-linecap="round"/></g><ellipse cx="-8" cy="7.6" rx="3" ry=".7" fill="#9fd4ff" opacity=".7"/><ellipse cx="8" cy="7.6" rx="3" ry=".7" fill="#9fd4ff" opacity=".7"/>'+
+    '<circle cy="12.6" r="1.2" fill="#e6f6ff"/><circle cx="2" cy="9.6" r=".6" fill="#ffe14d"><animate attributeName="opacity" values="1;.1;1" dur=".9s" repeatCount="indefinite"/></circle></g>';
+  /* la rejilla de luz del piso: líneas que salen del horizonte y rayas que avanzan hacia acá */
+  let g='<g stroke="#2f8cff" stroke-width=".6" opacity=".55">';[-80,-40,-15,0,15,40,80].forEach(dx=>{g+=`<line x1="${60+dx*.18}" y1="100" x2="${60+dx}" y2="120"/>`});
+  [0,1,2,3].forEach(i=>{g+=`<line x1="0" x2="120" y1="100" y2="100"><animate attributeName="y1" values="100;121" keySplines=".6 0 1 1" keyTimes="0;1" calcMode="spline" dur="2.4s" begin="-${(i*.6).toFixed(1)}s" repeatCount="indefinite"/><animate attributeName="y2" values="100;121" keySplines=".6 0 1 1" keyTimes="0;1" calcMode="spline" dur="2.4s" begin="-${(i*.6).toFixed(1)}s" repeatCount="indefinite"/></line>`});
+  s+=g+'</g><rect y="99.4" width="120" height="1.2" fill="#9fd4ff" opacity=".6"/>';
+  /* lucecitas que suben */
+  for(let i=0;i<10;i++){const x=f(r(i+30)*120),d=(3+r(i+50)*3).toFixed(1),c=i%3?'#9fd4ff':'#ffe14d';
+    s+=`<circle cx="${x}" cy="0" r="${f(.5+r(i)*.6)}" fill="${c}"><animate attributeName="cy" values="104;20" dur="${d}s" begin="-${f(r(i+70)*d)}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="${d}s" begin="-${f(r(i+70)*d)}s" repeatCount="indefinite"/></circle>`}
+  return s})()];
 /* el mismo fondo con su «efecto especial» prendido (opción del vestidor, PF.eq.fg): el animalito se glitchea con los rayos.
    Viaja dentro del id del animalito (…~fo_caprig) para que la tele lo vea igual. */
 FOND.fo_caprig=FOND.fo_capri.concat(['g']);
@@ -5642,7 +5812,7 @@ function celebFx(kind,el){if(!el||!document.body)return;const rm=window.matchMed
       P(`<b class="pod" style="height:${Math.round(34+46*h)}px;--pc:${c}"><i>${ic}</i></b>`,x,r.bottom,[{transform:'translate(-50%,0)',opacity:0},{transform:'translate(-50%,-100%)',opacity:1,offset:.25},{transform:'translate(-50%,-100%)',opacity:1,offset:.85},{transform:'translate(-50%,-100%)',opacity:0}],2600)},[200,0,400][j]));
     setTimeout(()=>{for(let i=0;i<30*N;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,v=90+Math.random()*170;P(`<b style="background:${cols[i%6]}"></b>`,cx,r.bottom-60,[{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v+150}px)) rotate(${Math.random()*720}deg)`,opacity:0}],1500+Math.random()*500)}},650)}
   setTimeout(()=>lay.remove(),3400)}
-const CEIC={ce_creador:'🕰️',ce_creadorb:'🕰️',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'<i class=coin></i>',ce_pinata:'🪅',ce_kaiju:'🌋',ce_podio:'🏆',ce_pnav:'❄️'};
+const CEIC={ce_creador:'🕰️',ce_creadorb:'🕰️',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'<i class=coin></i>',ce_pinata:'🪅',ce_kaiju:'🌋',ce_podio:'🏆',ce_pnav:'❄️',ce_holo:'📡'};
 /* ===================== ENTRADAS (v75) =====================
    Lo que antes eran las celebraciones del botón (mismos id «ce_…»: nadie pierde nada) ahora son entradas: salen en la sala
    de espera de la tele cuando llegas (nunca durante el juego; la fila y cuándo hay entrada están en fuente/juego/j_ent.js).
@@ -5848,7 +6018,34 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     tset(()=>S.back(BK,()=>{try{ATM.pop(S.F,el,{rk:1.02})}catch(e){}}),T0+HOLD);tset(()=>S.kill(),ms+40)};
   /* «Tiempo borrado» (la B del set del creador) en chiquito: el corte, el vacío y la fila que llega en 2 fotogramas (ATB.entS en logros.js) */
   CARD.creadorb=function(el){try{ATB.entS(el,{})}catch(e){}};
-  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'<i class=coin></i>',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',creadorb:'🕰️',papu:'🟢',capri:'🔴',pnav:'❄️'};
+  /* «Proyección» (set «Holograma», dic 2026) en chiquito (celular, probador y vista previa): la tarjeta se apaga, un dron arriba
+     proyecta su cono de luz y la tarjeta se imprime de abajo arriba en holograma azul (línea de luz), parpadea, un barrido amarillo la
+     deja de su color y remata con un destello y dos aros; la de la tele es FXP.holo.ent (j_fxp.js) */
+  CARD.holo=function(el,c,ms){const{w,h}=c,k=sc(c,1),br=c.fx.style.borderRadius||'14px',I=t=>`inset(${t}% -6px -6px -6px)`,P0=.14,P1=.46,SW=.62,HIT=.74;
+    const TB='brightness(1.6) sepia(1) saturate(4) hue-rotate(170deg)';
+    const dk=mk(c.fx,'',`width:${w}px;height:${h}px;background:rgba(3,8,20,.84)`);
+    an(dk,[{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:SW},{opacity:0,offset:HIT+.06},{opacity:0}],{duration:ms,easing:'ease-in-out'});
+    const gr=mk(c.fx,'',`width:${w}px;height:${h}px;background:linear-gradient(90deg,rgba(47,140,255,.22) 1px,transparent 1px) 0 0/${(14*k).toFixed(1)}px 100%,linear-gradient(0deg,rgba(47,140,255,.22) 1px,transparent 1px) 0 0/100% ${(14*k).toFixed(1)}px`);
+    an(gr,[{opacity:0},{opacity:0,offset:.08},{opacity:.9,offset:.2},{opacity:.5,offset:SW},{opacity:0,offset:HIT}],{duration:ms});
+    const dx=w*.5,dy=Math.max(4,h*.08),dw=30*k;
+    const dr=mk(c.fx,`<svg width="${dw.toFixed(1)}" height="${(dw*.45).toFixed(1)}" viewBox="0 0 28 12.6"><ellipse cx="4" cy="2" rx="4" ry="1.2" fill="#9fd4ff" opacity=".7"/><ellipse cx="24" cy="2" rx="4" ry="1.2" fill="#9fd4ff" opacity=".7"/><g fill="#0b1830" stroke="#9fd4ff" stroke-width="1.2" stroke-linecap="round"><path d="M4 3.4h6M18 3.4h6"/><rect x="9" y="3" width="10" height="6.4" rx="3.2"/></g><circle cx="14" cy="9.6" r="2" fill="#e6f6ff"/><circle cx="16.2" cy="5.6" r=".9" fill="#ffe14d"/></svg>`,'filter:drop-shadow(0 0 4px #2f8cff)');
+    an(dr,[{opacity:0,transform:`translate(${dx-dw/2}px,${-dw*.5}px)`},{opacity:1,transform:`translate(${dx-dw/2}px,${dy-dw*.3}px)`,offset:.13},{opacity:1,transform:`translate(${dx-dw/2-3*k}px,${dy-dw*.3+1.5*k}px)`,offset:.4},{opacity:1,transform:`translate(${dx-dw/2+2*k}px,${dy-dw*.3}px)`,offset:SW},{opacity:0,transform:`translate(${dx-dw/2+w*.3}px,${-dw}px)`,offset:HIT+.08},{opacity:0,transform:`translate(${dx-dw/2+w*.3}px,${-dw}px)`}],{duration:ms,easing:'ease-in-out'});
+    const cn=mk(c.fx,'',`top:${dy.toFixed(1)}px;width:${w}px;height:${(h-dy).toFixed(1)}px;clip-path:polygon(${(dx/w*100).toFixed(1)}% 0,104% 100%,-4% 100%);background:linear-gradient(180deg,rgba(230,246,255,.55),rgba(159,212,255,.22) 40%,rgba(47,140,255,.08))`);
+    an(cn,[{opacity:0},{opacity:0,offset:P0-.02},{opacity:1,offset:P0+.04},{opacity:.8,offset:P1},{opacity:.65,offset:SW},{opacity:0,offset:HIT}],{duration:ms});
+    const hb=mk(c.fx,'',`width:${w}px;height:${h}px;border-radius:${br};background:repeating-linear-gradient(0deg,rgba(159,212,255,.3) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(47,140,255,.3),rgba(47,140,255,.12));box-shadow:inset 0 0 0 1.5px #9fd4ff,inset 0 0 ${(10*k).toFixed(1)}px rgba(47,140,255,.7)`);
+    an(hb,[{clipPath:I(100),opacity:1},{clipPath:I(100),opacity:1,offset:P0},{clipPath:I(0),opacity:1,offset:P1},{clipPath:I(0),opacity:.35,offset:P1+.03},{clipPath:I(0),opacity:1,offset:P1+.05},{clipPath:I(0),opacity:.75,offset:SW-.06},{clipPath:I(0),opacity:1,offset:SW},{clipPath:I(0),opacity:0,offset:HIT},{clipPath:I(0),opacity:0}],{duration:ms,easing:'linear'});
+    if(el!==document.body&&el!==document.documentElement)elAn(el,[{clipPath:I(100),filter:TB,opacity:.9},{clipPath:I(100),filter:TB,opacity:.9,offset:P0},{clipPath:I(0),filter:TB,opacity:.9,offset:P1},{clipPath:I(0),filter:TB,opacity:.4,offset:P1+.03},{clipPath:I(0),filter:TB,opacity:.95,offset:P1+.05},{clipPath:I(0),filter:TB,opacity:1,offset:SW+.05,easing:'steps(1,end)'},{clipPath:I(0),filter:'brightness(1.45) sepia(0) saturate(1) hue-rotate(0deg)',opacity:1,offset:SW+.06},{clipPath:'inset(-6px -6px -6px -6px)',filter:'brightness(1) sepia(0) saturate(1) hue-rotate(0deg)',opacity:1}],{duration:ms,easing:'linear'});
+    const ln=mk(c.fx,'',`left:-4px;width:${w+8}px;height:2px;border-radius:1px;background:#e6f6ff;box-shadow:0 0 ${(6*k).toFixed(1)}px ${(2*k).toFixed(1)}px #2f8cff`);
+    an(ln,[{opacity:0,transform:`translateY(${h-1}px)`},{opacity:0,transform:`translateY(${h-1}px)`,offset:P0-.01},{opacity:1,transform:`translateY(${h-1}px)`,offset:P0},{opacity:1,transform:'translateY(0px)',offset:P1},{opacity:0,transform:'translateY(-2px)',offset:P1+.04},{opacity:0}],{duration:ms,easing:'linear'});
+    const bw=Math.max(30,w*.3),sw=mk(c.fx,'',`width:${bw.toFixed(1)}px;height:${h}px;background:linear-gradient(90deg,rgba(255,225,77,0),rgba(255,225,77,.45) 35%,rgba(255,250,214,.9) 50%,rgba(255,225,77,.45) 65%,rgba(255,225,77,0));mix-blend-mode:screen`);
+    an(sw,[{opacity:0,transform:`translateX(${-bw}px) skewX(-14deg)`},{opacity:0,transform:`translateX(${-bw}px) skewX(-14deg)`,offset:SW-.03},{opacity:1,transform:`translateX(${-bw*.6}px) skewX(-14deg)`,offset:SW},{opacity:1,transform:`translateX(${w-bw*.4}px) skewX(-14deg)`,offset:HIT},{opacity:0,transform:`translateX(${w}px) skewX(-14deg)`,offset:HIT+.04},{opacity:0}],{duration:ms,easing:'ease-in-out'});
+    const fl=mk(c.fx,'',`width:${w}px;height:${h}px;background:radial-gradient(70% 90% at 50% 50%,rgba(255,252,230,.85),rgba(255,225,77,.25) 60%,rgba(255,225,77,0))`);
+    an(fl,[{opacity:0},{opacity:0,offset:HIT-.01},{opacity:1,offset:HIT},{opacity:0,offset:HIT+.12},{opacity:0}],{duration:ms});
+    [['#ffe14d',2.2,.0],['#9fd4ff',1.4,.03]].forEach(([col,bw2,dl])=>{const r=mk(c.fx,'',`width:${w}px;height:${h}px;border-radius:${br};box-shadow:0 0 0 ${bw2*k}px ${col} inset,0 0 ${(8*k).toFixed(1)}px ${col}`);
+      an(r,[{opacity:0,transform:'scale(1)'},{opacity:0,transform:'scale(1)',offset:HIT+dl-.005},{opacity:1,transform:'scale(1)',offset:HIT+dl},{opacity:0,transform:'scale(.9)',offset:Math.min(.99,HIT+dl+.16)},{opacity:0,transform:'scale(.9)'}],{duration:ms,easing:'ease-out'})});
+    for(let i=0;i<10;i++){const x=R(.05,.95)*w,y=R(.1,.9)*h,d=R(2,3.4)*k,e=mk(c.fx,'',`width:${d.toFixed(1)}px;height:${d.toFixed(1)}px;border-radius:50%;background:${i%3?'#e6f6ff':'#ffe14d'};box-shadow:0 0 ${(4*k).toFixed(1)}px ${i%3?'#2f8cff':'#ffe14d'}`);
+      an(e,[{opacity:0,transform:`translate(${x}px,${y}px) scale(.4)`},{opacity:1,transform:`translate(${x}px,${y}px) scale(1.2)`,offset:.2},{opacity:0,transform:`translate(${x+R(-10,10)*k}px,${y-R(8,18)*k}px) scale(.5)`}],{duration:ms*.3,delay:ms*(HIT-.02+R(0,.06)),easing:'ease-out',fill:'backwards'})}};
+  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'<i class=coin></i>',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',creadorb:'🕰️',papu:'🟢',capri:'🔴',pnav:'❄️',holo:'📡'};
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
     if(t===4&&!o.prev)return atm(el,o,lite);

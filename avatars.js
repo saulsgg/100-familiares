@@ -447,6 +447,8 @@ const HSKIN={fuego:['#c2410c','#ffb020'],uni:['#fbf8ff','url(#hrRain)'],fant:['r
   /* del logro «Bicampeón»: dorado con crin morada, corona con piedras y destellos */corona:['#f5c518','#7b2cbf'],
   /* del set «Papupistan»: cromado oscuro con crin verde; papueco = sus ecos en la carrera (v8: rosa-morado; al irse quedando atrás pasan a cian, hrPe en cmd.css) */papu:['#2c3440','#3dff8a'],papueco:['#f33ff3','#f896f8'],
   /* del set «Caprini»: casi negro con crin roja; en la carrera lo rodea su campo magnético con rayos (HCPZ) */capri:['#24121a','#ff2a3a'],
+  /* del set «Holograma» («Corcel de luz»): caballo de luz azul con crin de neón amarillo, rayitas que le corren por dentro (HHLS) y un dron
+     que lo va proyectando desde arriba (HHLD) */holo:['#2f8cff','#ffe14d'],
   /* premio del Pase de Navidad (dic 2026): «Reno», café con crin crema, astas, mantilla roja con orilla de peluche y un cascabel */pnav:['#9a5b32','#f3e6cf']};
 /* oscurece un color #rrggbb (contornos y patas de atrás); si no es un color simple, usa el de repuesto */
 const hxDk=(c,f,d)=>{const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return d;const n=parseInt(m[1],16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*f).toString(16).padStart(2,'0')).join('')};
@@ -462,6 +464,17 @@ const hLeg=(x,y,p,c,o,bt)=>{const k=[x+p[0][0],y+p[0][1]],e=[x+p[1][0],y+p[1][1]
 const HSIL='M118 100 C112 76 140 66 170 70 C200 72 226 74 238 78 C246 62 262 44 280 36 C292 24 310 26 320 40 C332 54 342 66 340 76 C338 86 324 88 312 80 C304 76 296 70 292 68 C284 82 274 100 262 120 C266 132 256 140 244 142 C214 154 160 152 132 146 C112 140 108 118 118 100Z';
 const HPIN='<path d="M118 96 C126 74 152 70 170 78 C176 96 166 118 146 124 C130 128 118 116 118 96Z M196 120 C206 104 232 104 242 116 C246 132 230 146 210 144 C198 142 192 132 196 120Z M250 70 C258 56 276 52 284 62 C280 78 268 92 256 96 C248 88 246 78 250 70Z M290 32 C298 26 310 28 314 36 C308 42 298 44 290 42Z" fill="#8a5230"/>';
 const HBODY='M118 100 C112 76 140 66 170 70 C200 72 226 74 248 86 C266 96 264 132 244 142 C214 154 160 152 132 146 C112 140 108 118 118 100Z';
+/* «Corcel de luz» (set «Holograma»): por dentro le corren rayitas de luz (patrón que se mueve) y una banda clara lo recorre de abajo
+   arriba, como si lo estuvieran proyectando; solo SMIL */
+const HHLP='<pattern id="hrHls" width="8" height="7" patternUnits="userSpaceOnUse"><rect width="8" height="2.4" fill="#e6f6ff" opacity=".55"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="0 -7" dur=".5s" repeatCount="indefinite"/></pattern>'+
+  '<linearGradient id="hrHlb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f6ff" stop-opacity="0"/><stop offset=".5" stop-color="#e6f6ff" stop-opacity=".9"/><stop offset="1" stop-color="#e6f6ff" stop-opacity="0"/></linearGradient>';
+const HHLS='<g clip-path="url(#hrSil)"><rect x="100" y="20" width="250" height="140" fill="url(#hrHls)"/><rect x="100" y="150" width="250" height="26" fill="url(#hrHlb)"><animate attributeName="y" values="150;0;0" keyTimes="0;.45;1" dur="1.9s" repeatCount="indefinite"/></rect></g>';
+/* el dron que lo proyecta desde arriba: su cono de luz le cae encima y una línea de luz lo barre (mismo viewBox que el caballo) */
+const HHLD=(function(){const D='<g fill="#0b1830" stroke="#9fd4ff" stroke-width="3" stroke-linecap="round"><path d="M-30 -6h16M14 -6h16"/><rect x="-15" y="-8" width="30" height="16" rx="8"/></g><ellipse cx="-24" cy="-9" rx="13" ry="3" fill="#9fd4ff" opacity=".8"/><ellipse cx="24" cy="-9" rx="13" ry="3" fill="#9fd4ff" opacity=".8"/><circle cy="9" r="5" fill="#e6f6ff"/><circle cx="7" cy="-2" r="2.4" fill="#ffe14d"><animate attributeName="opacity" values="1;.1;1" dur=".7s" repeatCount="indefinite"/></circle>';
+  return '<svg viewBox="0 -6 360 230" aria-hidden="true"><defs><linearGradient id="hrHlc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f6ff" stop-opacity=".7"/><stop offset=".35" stop-color="#9fd4ff" stop-opacity=".3"/><stop offset="1" stop-color="#2f8cff" stop-opacity=".04"/></linearGradient></defs>'+
+    '<g><animateTransform attributeName="transform" type="translate" values="0 0;-10 5;6 -3;0 0" dur="1.3s" repeatCount="indefinite"/>'+
+    '<path d="M222 -46L104 150L330 150Z" fill="url(#hrHlc)"><animate attributeName="opacity" values="1;1;.45;1;.8;1" keyTimes="0;.6;.63;.66;.7;1" dur="2.3s" repeatCount="indefinite"/></path>'+
+    '<g transform="translate(222 -56)">'+D+'</g></g></svg>'})();
 /* i: número de caballo (su pelaje si no trae uno especial) · hz: caballo especial · num: número en la mantilla · vb: recorte (p. ej. solo la cabeza) */
 function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxDk(c,.45,'#2a0f3a'),fc=hxDk(c,.78,c),mo=hxDk(m,.62,'#2a0f3a'),hel=hz==='helios',rn=hz==='pnav',bt=hel?'#2f5bff':'';
   const leg=(f,far)=>{const q=f==='fs'?'fs':far?HK[(HK.indexOf(f)+1)%4]:f,P=HLEG[q];return far?hLeg(150,140,P.h,fc,O,bt)+hLeg(226,138,P.f,fc,O,bt):hLeg(134,138,P.h,c,O,bt)+hLeg(240,134,P.f,c,O,bt)};
@@ -469,7 +482,7 @@ function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxD
   const defs=(hz==='uni'?'<linearGradient id="hrRain" x1="0" x2="1"><stop offset="0" stop-color="#ff5ce1"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#3fe0cc"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>':'')+
     (hel?'<linearGradient id="hrHel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b3a1e"/><stop offset=".58" stop-color="#6b3a1e"/><stop offset=".61" stop-color="#2f5bff"/><stop offset="1" stop-color="#2f5bff"/></linearGradient>':'')+
     (hz==='cebra'?'<pattern id="hrZeb" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="22" height="22" fill="#f4f1ea"/><rect width="9" height="22" fill="#1d1d1d"/></pattern>':'')+
-    `<clipPath id="hrBd"><path d="${HBODY}"/></clipPath>`+(hz==='pinto'?`<clipPath id="hrSil"><path d="${HSIL}"/></clipPath>`:'');
+    `<clipPath id="hrBd"><path d="${HBODY}"/></clipPath>`+(hz==='pinto'||hz==='holo'?`<clipPath id="hrSil"><path d="${HSIL}"/></clipPath>`:'')+(hz==='holo'?HHLP:'');
   const sun=`<g class="hr-sun"><g stroke="#ffd23f" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<path d="M${(180+14*Math.cos(r)).toFixed(1)} ${(90+14*Math.sin(r)).toFixed(1)}L${(180+19*Math.cos(r)).toFixed(1)} ${(90+19*Math.sin(r)).toFixed(1)}"/>`}).join('')}</g><circle cx="180" cy="90" r="11" fill="#ffd23f" stroke="#c47a00" stroke-width="3"/></g>`;
   return `<svg class="hr-h${hz?' hz-'+hz:''}" viewBox="${vb||'0 -6 360 230'}" aria-hidden="true"><defs>${defs}</defs>
   <ellipse cx="190" cy="212" rx="104" ry="9" fill="#000" opacity=".22"/>
@@ -480,6 +493,7 @@ function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxD
   <path d="M236 92 C246 66 262 46 282 38 L302 58 C290 72 276 94 262 120Z" fill="${c}"/>
   <path d="M276 36 C288 24 308 24 320 40 C332 54 342 66 340 76 C338 86 324 88 312 80 C302 74 290 68 282 62Z" fill="${c}"/>
   ${hz==='pinto'?`<g clip-path="url(#hrSil)">${HPIN}</g>`:''}
+  ${hz==='holo'?HHLS:''}
   <path d="M118 100 C112 76 140 66 170 70 C200 72 226 74 238 78 C246 62 262 44 280 36 C292 24 310 26 320 40 C332 54 342 66 340 76 C338 86 324 88 312 80 C304 76 296 70 292 68 C284 82 274 100 262 120 C266 132 256 140 244 142 C214 154 160 152 132 146 C112 140 108 118 118 100Z" fill="none" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
   ${hz==='noche'?'<g fill="#fff6b0"><circle cx="140" cy="112" r="3.5"/><circle cx="214" cy="128" r="2.6"/><circle cx="232" cy="104" r="2.2"/><circle cx="128" cy="130" r="2"/></g>':''}
   ${legs(0)}
@@ -517,7 +531,7 @@ const HCPZ=(function(){let sd=7;const rn=()=>{sd=(sd*9301+49297)%233280;return s
   return s+'</g></svg>'})();
 function raceHTML(L,av,col,me){const A=p=>p.av&&AVM[p.av]?p.av:av[p.team],E=s=>String(s).replace(/[<>"&]/g,'');
   return `<div class="hr" role="img" aria-label="Carrera: ${L.map((p,i)=>`${i+1}. ${E(p.name)}`).join(', ')}">`+
-  L.map((p,i)=>{let a=null;try{a=p.au!=null&&p.au!==-1&&p.hz!=='creador'&&p.hz!=='papu'&&p.hz!=='capri'&&auraCol(p.au)}catch(e){}
+  L.map((p,i)=>{let a=null;try{a=p.au!=null&&p.au!==-1&&p.hz!=='creador'&&p.hz!=='papu'&&p.hz!=='capri'&&p.hz!=='holo'&&auraCol(p.au)}catch(e){}
     /* el caballo «Atemporal» no lleva la estela del aura: su efecto es el «Galope congelado» (raceRun) */
     const ec='';
     /* el «Corcel cromado» (set «Papupistan») deja atrás 8 ecos (uno cada 90 ms, cada uno congelado en su paso del galope y de otro
@@ -525,8 +539,10 @@ function raceHTML(L,av,col,me){const A=p=>p.av&&AVM[p.av]?p.av:av[p.team],E=s=>S
     const ep=p.hz==='papu'?[1,2,3,4,5,6,7,8].map(k=>`<span class="hr-echo hr-pe p${k}">${horseSVG(i,'papueco',0)}</span>`).join(''):'';
     /* el «Corcel magnético» (set «Caprini») corre dentro de su campo, con rayos rojos y una estela de interferencia */
     const ez=p.hz==='capri'?'<i class="hr-cpt"></i>':'',ez2=p.hz==='capri'?'<span class="hr-cpz">'+HCPZ+'</span>':'';
+    /* el «Corcel de luz» (set «Holograma») deja atrás una estela de cuadritos de luz y lo proyecta un dron desde arriba */
+    const eh=p.hz==='holo'?'<i class="hr-hlt"></i>':'',eh2=p.hz==='holo'?'<span class="hr-hld">'+HHLD+'</span>':'';
     return `<div class="hr-lane${me&&p.uid===me?' me':''}${a?' au':''}${p.hz==='papu'?' hz-pp':''}" style="--c:${col[p.team]}${a?`;--a1:${a[0]};--a2:${a[1]}`:''}"><span class="hr-nm">${avSVG(A(p),'hr-av')}<span>${E(p.name)}</span></span>`+
-    `<span class="hr-trk"><i class="hr-gate"></i><span class="hr-go"><i class="hr-tr"></i><span class="hr-run${a?' hra':''}"><i class="hr-dust"></i><i class="hr-aur"></i>${ec}${ep}${ez}${horseSVG(i,p.hz,i+1)}${ez2}</span></span><u class="hr-meta"></u></span>`+
+    `<span class="hr-trk"><i class="hr-gate"></i><span class="hr-go"><i class="hr-tr"></i><span class="hr-run${a?' hra':''}"><i class="hr-dust"></i><i class="hr-aur"></i>${ec}${ep}${ez}${eh}${horseSVG(i,p.hz,i+1)}${ez2}${eh2}</span></span><u class="hr-meta"></u></span>`+
     `<span class="hr-t"><em>${i+1}°</em>${(p.rt/1000).toFixed(2)} s</span></div>`}).join('')+`<span class="hr-flash"></span><span class="hr-slowt">📸 FOTO FINISH</span><span class="hr-photo">¡Por una nariz!</span></div>`}
 /* foto final: si los dos primeros llegaron casi juntos, sale una foto con las dos cabezas en la meta y sus tiempos */
 function racePhoto(hr,L){if(!hr||!L[1]||hr.querySelector('.hr-pf'))return;const H=hr.clientHeight;if(H<70)return;

@@ -1329,6 +1329,34 @@ anuncios flotantes; colores **azul eléctrico y amarillo neón**.
   suaves (`E3io`, `E5o`…). Versiones ligeras simples (`entL`, `wrL`, `stL`). **Sonidos** (`sounds/holo_*.mp3`, 13, del «SFX Kit» de
   Wyzowl, CC0, copia en npm `@fastmotion/sfx`; créditos en `sounds/LEEME_sonidos.txt`): `FXSND['holo:…']`. **`grabar.py` ya mete el
   sonido al video**: la página anota cada sonido en `window.__vsnd` (`{n,t:Date.now(),a,r}`; en cámara lenta suenan más graves).
+- ✅ **Le gustó la 2.ª demo** (8 dic 2026: «haz el set completo con ese mismo nivel de pulido en todas las piezas»).
+- 🧩 **Set completo, YA EN EL JUEGO en la rama `holo-set`** (noche del 8 dic 2026; **sin publicar**: video `fuente/rediseno/vitrina/holo.mp4`
+  esperando su visto bueno; lo graba `PORT=… python3 fuente/rediseno/vitrina/grabar.py holo`). Ids (`set` del 1.er lugar de diciembre,
+  `TPSETS['2026-12']` en `tienda.js`, todas `r:5,ns:1,tp:1`; 2.º lugar burbuja y fondo; 3.º burbuja):
+  - **Entrada** `ce_holo` «Proyección» = `FXP.holo.ent` (`j_fxp.js`, 3.9 s; ligera `entLite` 3.2 s) y la versión chica `CARD.holo`
+    (`tienda.js`: dron, cono, la fila se imprime en azul, barrido amarillo y destello).
+  - **Letras** `hologr` «Impresión holográfica»: `WRIN.hologr` → `wrHoloIn` (`logros.js`), que en la tele usa `window.__holoWr` (lo pone
+    `FXP.holo`) y si no, la versión sencilla (cada letra se imprime de abajo arriba en azul y queda de su color). Estilo `.w-hologr` (`cmd.css`).
+  - **Robo grande** `holo_st` «Copia pirata» y **MVP** `holo_mv` «Espectacular» (`PWR`, `fx:'holo'`): `FXP.holo.st` (2 drones escanean
+    las fichas robadas, sus copias de holograma vuelan al marcador y las de verdad quedan «SIN SEÑAL») y `FXP.holo.mv` (detrás de la
+    tarjeta del MVP se imprime un espectacular de holograma: tu animalito en grande, «MVP» en neón amarillo, tu nombre que se escribe,
+    4 drones que dibujan el marco, reflectores, barrido amarillo, remate y se dobla en una raya). Ligeros: `stL`, `mvL`.
+  - **Aura** `au_holo` «Proyector» (`AU.holo` en `auras.js`, `shop:1`): cono de luz desde una base proyectora, 2 aros inclinados con un dron
+    que pasa por detrás y por delante, línea que te reimprime cada 4 s, esquinas amarillas que se cierran y «ID ???».
+  - **Título** `ti_holo` «Usuario Desconocido» (`.tit-holo`: luz azul que se cae a ratos y un brillo amarillo que la cruza).
+  - **Burbuja** `bu_holo` «Ventana flotante» (`.bu-holo`: ventanita de holograma con 3 puntitos, rayas, esquinas amarillas y flota; al
+    mandar se imprime de abajo arriba con `.tic`, `chatAdd` en `app.js`; en la vitrina además `FXP.holo.bu`).
+  - **Fondo** `fo_holo` «Distrito Holograma» (`FOND` en `tienda.js`: ciudad de noche con ventanas que parpadean, anuncios de holograma, un dron
+    que barre con su luz, rejilla de luz en el piso y polvito).
+  - **Caballo** `hz:holo` «Corcel de luz» (`HSKIN.holo`; en `horseSVG` rayas de escaneo recortadas a su silueta `hrSil`; en `raceHTML` un dron
+    que lo va proyectando `.hr-hld` y una estela de cuadritos de luz `.hr-hlt`, sin estela de aura).
+  - Mini demos del vestidor (`pdPlay` en `vest2.js`, clases `.pd-hlg`/`.pd-hlo` en `app.css`) y vitrina `VIT.SETS.holo` (`?vit=holo`).
+  - `kSnd` (`j_fx.js`) anota solo cada sonido en `window.__vsnd` cuando la vitrina está abierta (así el video lleva sonido sin que cada set lo
+    tenga que anotar). `taura` ya cuenta 26 auras.
+- 📨 **Sonidos de los otros sets, para que escoja el dueño** (8 dic 2026: «sobre los sonidos va, yo escojo»): video
+  `fuente/rediseno/sonidos/opciones.mp4` (15 momentos de Papupistan, Caprini y Atemporal A y B, cada uno con un pedazo de su vitrina y la
+  opción A y luego la B; todos del «SFX Kit» de Wyzowl, CC0). Qué sonido es cada opción: `fuente/rediseno/sonidos/LEEME.txt` (y cómo
+  ponerlos en el juego cuando escoja). Lo arma `armar.py` con `segs.py`.
 
 ### Lo que falló
 (se va agregando)

@@ -1226,6 +1226,9 @@ html.lite .vt-lane,html.lite .vt-hz,html.lite .vt-hz .hr-f{animation:none!import
 .pd-card.pd-cpg{box-shadow:0 0 0 2px #ff2a3a,0 0 18px #ff2a3a,0 0 34px rgba(255,20,45,.6)}.pd-t.pd-cpg b{box-shadow:0 0 0 2px #ff2a3a,0 0 14px #ff2a3a,0 0 26px rgba(255,20,45,.6);color:#ffe6e9}.pd-rs{background:#ff5a68!important;box-shadow:0 0 6px #ff2a3a!important}.pd-cpb{width:30px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,242,.9),rgba(255,40,60,.5) 60%,rgba(255,0,30,0))}
 .pd-tint{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:0;mix-blend-mode:screen;z-index:3}
 .pd-b{position:absolute;pointer-events:none;z-index:4}
+/* set «Holograma» en la mini tele: la tarjeta del MVP se queda brillando en azul y amarillo; en ligero las fichas robadas «SIN SEÑAL» */
+.pd-hlg{box-shadow:0 0 0 2px #9fd4ff,0 0 0 4px rgba(255,225,77,.7),0 0 18px #2f8cff,0 0 30px rgba(47,140,255,.55)}
+.pd-hlo{filter:grayscale(1) brightness(.5)}
 .pd-em{width:5px;height:5px;border-radius:50%;background:#ffd23f;box-shadow:0 0 6px #ff7a1a}
 .pd-psc{width:5px;background:linear-gradient(90deg,rgba(61,255,138,0),#efffd8 45%,#3dff8a 60%,rgba(61,255,138,0));box-shadow:0 0 18px #3dff8a}
 .pd-drop{width:5px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ff7a1a;box-shadow:0 0 6px #ff5a1a}

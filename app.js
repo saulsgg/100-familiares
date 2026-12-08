@@ -593,7 +593,7 @@ function chatPop(){if(!AC||MUTED)return;try{const t=AC.currentTime,o=AC.createOs
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(OUT);o.start(t);o.stop(t+.18)}catch(e){}}
 function chatAdd(m){if(m.id&&m.id!==CH.id)return;const box=$('#chatm'),d=document.createElement('div'),me=m.uid===P.uid;
   if(m.sys){d.className='sys';d.textContent=m.text}
-  else{d.className='bub'+(me?' me':'')+(typeof m.bu==='string'&&/^bu_[a-z]+$/.test(m.bu)?' bu-'+m.bu.slice(3)+((m.bu==='bu_creador'||m.bu==='bu_kaiju')&&!RM()?' tic':''):'');d.innerHTML=(me?'':`<i class="${auraCls(m.au==null?-1:m.au)}">${avSVG(AVM[m.av]?m.av:'ajolote')}</i>`)+`<p>${me?'':`<b>${esc(m.from)}</b>`}${esc(m.text)}</p>`;if(m.uid)delete CH.ty[m.uid];
+  else{d.className='bub'+(me?' me':'')+(typeof m.bu==='string'&&/^bu_[a-z]+$/.test(m.bu)?' bu-'+m.bu.slice(3)+((m.bu==='bu_creador'||m.bu==='bu_kaiju'||m.bu==='bu_holo')&&!RM()?' tic':''):'');d.innerHTML=(me?'':`<i class="${auraCls(m.au==null?-1:m.au)}">${avSVG(AVM[m.av]?m.av:'ajolote')}</i>`)+`<p>${me?'':`<b>${esc(m.from)}</b>`}${esc(m.text)}</p>`;if(m.uid)delete CH.ty[m.uid];
     CH.last=(me?'Tú':m.from)+': '+m.text;if($('#chat').classList.contains('min'))$('#chatsub').textContent=CH.last}
   /* la burbuja «Tiempo borrado» (set B del creador) llega con su efecto en lugar de la entrada de siempre (ATB.bu en logros.js) */
   const atb=!m.sys&&m.bu==='bu_creadorb'&&!RM()&&typeof ATB!=='undefined';

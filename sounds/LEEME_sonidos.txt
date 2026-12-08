@@ -24,7 +24,7 @@ En el juego: FXSND['lava:…'] en fuente/juego/j_fxp.js.
   Ganar sin que les roben: pisotón con el temblor (y una explosión bajita).
   Entrada de Lava: pisotón cuando el borde se vuelve lava.
 
-Set «Holograma» (dic 2026, 2.ª demo; todavía no están en el juego, solo en la propuesta fuente/rediseno/vitrina/prop_holo.js):
+Set «Holograma» (dic 2026; en el juego desde el set completo, FXSND['holo:…'] en fuente/juego/j_fxp.js):
 del paquete «SFX Kit» de Wyzowl, CC0 1.0 (bajado de la copia en npm @fastmotion/sfx, que trae su licencia LICENSE-SOUNDS).
 Solo se pasaron a mp3 y se subieron de volumen (pico a -3 dB) para que suenen parejo con los de Lava.
 

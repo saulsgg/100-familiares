@@ -1,0 +1,36 @@
+Opciones de sonidos para Papupistan, Caprini y Atemporal (dic 2026). Video: opciones.mp4 (lo arma armar.py con segs.py:
+cada momento con un pedazo silencioso de la vitrina del set y el sonido encima; las rutas del paquete y de los videos están al principio de los dos archivos).
+Todos son del paquete «SFX Kit» de Wyzowl, CC0 1.0 (copia en npm @fastmotion/sfx), igual que los de Holograma.
+Cuando el dueño escoja: pasar a mp3 con el pico a -3 dB, nombrarlos <set>_<momento>.mp3 en sounds/, anotarlos en
+sounds/LEEME_sonidos.txt y ponerlos en FXSND['<set>:…'] (j_fxp.js) donde pasa cada momento.
+
+1A  Papupistan · Se frena el tiempo (empieza la cámara lenta): bass-sub-drop-medium
+1B  Papupistan · Se frena el tiempo (empieza la cámara lenta): faller-2s-soft
+2A  Papupistan · Los ecos que pasan: whoosh-fast-soft
+2B  Papupistan · Los ecos que pasan: swish-soft
+3A  Papupistan · El tiempo regresa (los ecos se recogen): reverse-whoosh-medium-strong
+3B  Papupistan · El tiempo regresa (los ecos se recogen): riser-1s-strong
+4A  Caprini · Entrada «Apagón»: los rayos: cinematic-thunder-big
+4B  Caprini · Entrada «Apagón»: los rayos: digital-corrupt
+5A  Caprini · «> ROBO DETECTADO»: digital-denied
+5B  Caprini · «> ROBO DETECTADO»: notification-alert-clear
+6A  Caprini · Se apaga la pantalla: digital-power-down
+6B  Caprini · Se apaga la pantalla: bass-sub-drop-short
+7A  Caprini · La terminal escribe: keyboard-typing-quick-medium
+7B  Caprini · La terminal escribe: digital-process-clear
+8A  Caprini · Prende otra vez: «¡SISTEMA REINICIADO!»: sting-tech-short
+8B  Caprini · Prende otra vez: «¡SISTEMA REINICIADO!»: digital-static
+9A  Atemporal A «Mundo detenido» · Se detiene el tiempo (la esfera dorada): cinematic-metal-big
+9B  Atemporal A «Mundo detenido» · Se detiene el tiempo (la esfera dorada): reverse-whoosh-long-soft
+10A  Atemporal A «Mundo detenido» · Mientras el tiempo está detenido: time-clock
+10B  Atemporal A «Mundo detenido» · Mientras el tiempo está detenido: time-stopwatch
+11A  Atemporal A «Mundo detenido» · Regresa el tiempo y ya está: shimmer-long-bright
+11B  Atemporal A «Mundo detenido» · Regresa el tiempo y ya está: appear-burst
+12A  Atemporal A «Mundo detenido» · La ruleta se rompe: impact-heavy-hard
+12B  Atemporal A «Mundo detenido» · La ruleta se rompe: cinematic-slam-big
+13A  Atemporal B «Tiempo borrado» · El corte que abre el vacío: swipe-fast-firm
+13B  Atemporal B «Tiempo borrado» · El corte que abre el vacío: zip-in-hard
+14A  Atemporal B «Tiempo borrado» · Dentro del vacío: bass-rumble-long
+14B  Atemporal B «Tiempo borrado» · Dentro del vacío: digital-interference
+15A  Atemporal B «Tiempo borrado» · La dimensión se rompe en pedazos: cinematic-slam-massive
+15B  Atemporal B «Tiempo borrado» · La dimensión se rompe en pedazos: impact-heavy-firm

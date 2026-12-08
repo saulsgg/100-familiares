@@ -370,6 +370,42 @@ AU.capri={n:'Campo magnético',k:'capri',shop:1,t:'Campo magnético',sub:'Aura d
   /* chispitas sobre el aro */
   [[40,.3],[150,1.2],[250,2],[330,.8]].forEach(([a,o])=>{const[x,y]=pol(112,a);fr+=`<circle cx="${x}" cy="${y}" r="3.4" fill="${RW}" opacity="0"><animate attributeName="opacity" values="0;1;0;0" dur="1.5s" keyTimes="0;.1;.25;1" begin="-${o}s" repeatCount="indefinite"/></circle>`});
   return{b,f:fr}}};
+/* «Proyector» del set «Holograma» (premio del podio de diciembre 2026): tu animalito es un holograma. Abajo, un proyector con orilla
+   de neón amarillo le echa un cono de luz azul por donde suben rayitas; dos aros de luz inclinados giran alrededor (la mitad de atrás
+   pasa detrás de él) con un dron que le da la vuelta; cada 4 s una línea de luz lo vuelve a «imprimir» de abajo arriba, una mira de
+   neón amarillo se cierra sobre él y parpadea una etiqueta «ID ???». */
+AU.holo={n:'Proyector',k:'holo',shop:1,t:'Proyector',sub:'Aura del set «Holograma»',em:'',snap:1.25,
+ d:'Tu animalito es un <b>holograma</b>: un <b>proyector</b> le echa un cono de luz azul, dos <b>aros de luz</b> giran con un <b>dron</b> que le da la vuelta y cada tanto una línea de luz lo <b>vuelve a imprimir</b> y una mira amarilla se cierra sobre él.',
+ g(p,D){const B='#2f8cff',BL='#9fd4ff',BW='#e6f6ff',Y='#ffe14d',T=4;
+  D.push(`<linearGradient id="${p}C" gradientUnits="userSpaceOnUse" x1="0" y1="214" x2="0" y2="-30"><stop offset="0" stop-color="${BL}" stop-opacity=".5"/><stop offset=".45" stop-color="${B}" stop-opacity=".16"/><stop offset="1" stop-color="${B}" stop-opacity="0"/></linearGradient>`);
+  D.push(`<linearGradient id="${p}S" x1="0" x2="1"><stop offset="0" stop-color="${BW}" stop-opacity="0"/><stop offset=".5" stop-color="${BW}"/><stop offset="1" stop-color="${BW}" stop-opacity="0"/></linearGradient>`);
+  /* atrás: el resplandor, el cono de luz que parpadea y las rayitas que suben por él */
+  let b=`<g>${halo(p,D,B,106,150,.7)}${A('opacity','.7;1;.7',2.4)}</g>`;
+  b+=`<path d="M48 212L152 212L236 -26L-36 -26Z" fill="url(#${p}C)">${A('opacity','1;1;.55;1;.8;1;1',3.2,'keyTimes="0;.55;.57;.6;.63;.66;1"')}</path>`;
+  for(let i=0;i<5;i++){const d=f(i*.5);b+=`<line x1="40" x2="160" y1="210" y2="210" stroke="${BL}" stroke-width="1.6" opacity="0">${A('y1','210;-10',2.5,`begin="-${d}s"`)}${A('y2','210;-10',2.5,`begin="-${d}s"`)}${A('x1','46;-20',2.5,`begin="-${d}s"`)}${A('x2','154;220',2.5,`begin="-${d}s"`)}${A('opacity','0;.6;0',2.5,`begin="-${d}s"`)}</line>`}
+  /* la mitad de atrás de los dos aros inclinados (con rayitas que corren) */
+  const ring=(rx,ry,rot,c,w,da,du,half)=>`<g transform="rotate(${rot} 100 100)"><path d="M${100+rx} 100A${rx} ${ry} 0 0 ${half?1:0} ${100-rx} 100" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${da?`stroke-dasharray="${da}"`:''}>${da?A('stroke-dashoffset','0;-120',du):''}</path></g>`;
+  b+=ring(146,38,-12,B,7,'',0,0).replace('stroke-width="7"','stroke-width="7" opacity=".35"')+ring(146,38,-12,BL,2.2,'34 8 6 12',1.6,0)+ring(132,30,14,Y,1.6,'4 10',2.4,0).replace('<path','<path opacity=".8"');
+  /* el dron que le da la vuelta (mitad de atrás: se ve detrás del animalito) */
+  const drone=`<g><ellipse cx="-9" cy="-6" rx="6" ry="1.6" fill="${BL}" opacity=".75"/><ellipse cx="9" cy="-6" rx="6" ry="1.6" fill="${BL}" opacity=".75"/><g fill="#0b1830" stroke="${BL}" stroke-width="1.6" stroke-linecap="round"><path d="M-14 -4.4h8M6 -4.4h8"/><rect x="-7" y="-5" width="14" height="9" rx="4.5"/></g><circle cy="3.4" r="2.6" fill="${BW}"/><circle cx="3.2" cy="-1.4" r="1.2" fill="${Y}">${A('opacity','1;.1;1',.8)}</circle></g>`;
+  const OP='M240 100A140 34 0 0 1 -40 100A140 34 0 0 1 240 100';
+  b+=`<g transform="rotate(-12 100 100)"><g opacity="0">${A('opacity','0;1;0',5,'keyTimes="0;.5;1" calcMode="discrete"')}<g transform="scale(.82)">${drone}</g><animateMotion path="${OP}" dur="5s" ${RG}/></g></g>`;
+  /* enfrente: el proyector de abajo (su orilla de neón amarillo late) */
+  let fr=`<ellipse cx="100" cy="214" rx="60" ry="13" fill="#071a3d" stroke="${BL}" stroke-width="2"/><ellipse cx="100" cy="214" rx="60" ry="13" fill="none" stroke="${Y}" stroke-width="6" opacity=".25">${A('opacity','.15;.45;.15',1.6)}</ellipse>`+
+    `<ellipse cx="100" cy="212" rx="44" ry="8" fill="${BL}" opacity=".5">${A('opacity','.35;.7;.35',1.6)}</ellipse><ellipse cx="100" cy="211" rx="22" ry="4" fill="${BW}"/>`+
+    [-42,-24,24,42].map((x,i)=>`<circle cx="${100+x}" cy="${f(214+Math.abs(x)*.05)}" r="2.2" fill="${Y}">${A('opacity','1;.2;1',1.2,`begin="-${f(i*.3)}s"`)}</circle>`).join('');
+  /* la mitad de enfrente de los aros y el dron cuando pasa por delante */
+  fr+=ring(146,38,-12,B,7,'',0,1).replace('stroke-width="7"','stroke-width="7" opacity=".35"')+ring(146,38,-12,BL,2.2,'34 8 6 12',1.6,1)+ring(132,30,14,Y,1.6,'4 10',2.4,1).replace('<path','<path opacity=".8"');
+  fr+=`<g transform="rotate(-12 100 100)"><g>${A('opacity','1;0;1',5,'keyTimes="0;.5;1" calcMode="discrete"')}${drone}<animateMotion path="${OP}" dur="5s" ${RG}/></g></g>`;
+  /* cada 4 s la línea de luz lo vuelve a imprimir de abajo arriba (con un destello en cada orilla) */
+  fr+=`<g opacity="0">${A('opacity','0;1;1;0;0',T,'keyTimes="0;.02;.3;.34;1"')}<g>${AT('translate','0 0;0 -232;0 -232',T,'keyTimes="0;.32;1"')}<rect x="-8" y="208" width="216" height="3" rx="1.5" fill="url(#${p}S)"/><rect x="-8" y="206" width="216" height="7" rx="3.5" fill="${B}" opacity=".35"/><circle cx="-6" cy="209.5" r="3" fill="${BW}"/><circle cx="206" cy="209.5" r="3" fill="${BW}"/></g></g>`;
+  /* la mira de neón amarillo: 4 esquinas que se cierran sobre él justo después de imprimir y parpadean */
+  const cor=(sx,sy)=>`<path d="M${100+sx*128} ${100+sy*104}v${-sy*22}M${100+sx*128} ${100+sy*104}h${-sx*22}" fill="none" stroke="${Y}" stroke-width="4" stroke-linecap="round"/>`;
+  fr+=`<g opacity="0">${A('opacity','0;0;1;.3;1;1;0',T,'keyTimes="0;.3;.34;.37;.4;.85;.92"')}`+
+    `<g>${[[-1,-1],[1,-1],[-1,1],[1,1]].map(([sx,sy])=>`<g>${AT('translate',`${f(sx*22)} ${f(sy*18)};${f(sx*22)} ${f(sy*18)};0 0;0 0`,T,'keyTimes="0;.3;.38;1"')}${cor(sx,sy)}</g>`).join('')}</g></g>`;
+  /* la etiqueta «ID ???» que parpadea arriba a la derecha */
+  fr+=`<g font-family="monospace" font-weight="800" font-size="13" fill="${Y}"><rect x="160" y="-34" width="62" height="18" rx="3" fill="#071a3d" stroke="${BL}" stroke-width="1.4" opacity=".9"/><text x="167" y="-21">ID ???</text>${A('opacity','1;1;0;1;.3;1;1',3.4,'keyTimes="0;.6;.62;.65;.67;.7;1"')}</g>`;
+  return{b,f:fr}}};
 AU.kaiju={n:'Lava',k:'kaiju',shop:1,t:'Magma vivo',sub:'Aura del set «Kaiju volcán»',em:'',snap:1.3,
  g(p,D){const T=4,rot=(d,rev,fr)=>`<animateTransform attributeName="transform" type="rotate" from="${fr||0} 100 100" to="${(fr||0)+(rev?-360:360)} 100 100" dur="${d}s" ${RG}/>`;
   D.push(`<radialGradient id="${p}H" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="146"><stop offset=".66" stop-color="#ff5a0a" stop-opacity="0"/><stop offset=".78" stop-color="#ff6a14" stop-opacity=".45"/><stop offset=".9" stop-color="#c2410c" stop-opacity=".16"/><stop offset="1" stop-color="#8a1a04" stop-opacity="0"/></radialGradient>`);

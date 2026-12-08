@@ -33,7 +33,11 @@ function kLoad(n){const u=FXSND[n];if(!u||KBUF[n]||!AC)return;KBUF[n]=1;
   fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(x=>new Promise((ok,no)=>AC.decodeAudioData(x,ok,no))).then(x=>{KBUF[n]=x}).catch(()=>{delete KBUF[n]})}
 function fxSndLoad(){try{if(!AC)return;for(const n in FXSND)kLoad(n)}catch(e){}}
 window.fxSndLoad=fxSndLoad;
-function kSnd(n,d,a){try{const u=FXSND[n];if(!u||S.mute||!ac())return;const t=AC.currentTime+.02+(d||0)/1000,b=KBUF[n];
+/* en la vitrina (videos de los sets) cada sonido se anota en window.__vsnd para que grabar.py los meta al video: el video se graba sin
+   sonido. r = la velocidad de la cámara lenta en ese momento (en cámara lenta suenan más graves) */
+function kSndLog(n,d,a){try{if(!FXSND[n]||!document.body||!document.body.classList.contains('vit-on'))return;const L=window.__vsnd=window.__vsnd||[];if(L.length>3000)return;
+  const ts=window.__j&&__j.vit&&__j.vit.TS;L.push({n,t:Date.now()+(d||0),a:a>0?a:1,r:ts?ts.rate():1})}catch(e){}}
+function kSnd(n,d,a){kSndLog(n,d,a);try{const u=FXSND[n];if(!u||S.mute||!ac())return;const t=AC.currentTime+.02+(d||0)/1000,b=KBUF[n];
   if(b&&b.duration){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=.5*(a>0?Math.min(1.5,a):1);s.connect(g);out(g,.2);s.start(t);KSN.push(n);if(KSN.length>40)KSN.shift();return}
   kLoad(n)}catch(e){}}
 /* los últimos que sonaron (para las pruebas) */

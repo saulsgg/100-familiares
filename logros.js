@@ -396,6 +396,7 @@ const WRIN={
   creador:{f:(b,snd)=>wrAtmIn(b,snd)},   /* «Atemporal»: aparecen rebobinando (wrAtmIn, abajo) */
   creadorb:{f:(b,snd)=>wrAtbIn(b,snd)},   /* «Atemporal» B «Tiempo borrado»: «El corte» (ATB.wr, abajo) */
   glitch:{f:(b,snd)=>wrPapuIn(b,snd)},
+  hologr:{f:(b,snd)=>wrHoloIn(b,snd)},   /* «Impresión holográfica» del set «Holograma» (dic 2026; FXP.holo.wr en j_fxp.js, wrHoloIn abajo) */
   capri:{f:(b,snd)=>wrCapIn(b,snd)},   /* «Letras hackeadas» del set «Caprini» (demo, dic 2026; wrCapIn, abajo) */   /* «Papupistan» (v91, antes «glitch»): el poder de cámara lenta con ecos verdes (wrPapuIn, abajo) */
   /* letras propias de los logros legendarios, míticos y secretos */
   lgrayo:{k:[{opacity:0,transform:'scale(1.8)',filter:'brightness(4)'},{opacity:1,transform:'scale(1)',filter:'brightness(2.5)',offset:.15},{opacity:.2,offset:.3},{opacity:1,filter:'brightness(1.5)',offset:.45},{transform:'translateX(2px)',offset:.6},{transform:'translateX(-2px)',offset:.75},{opacity:1,transform:'translateX(0)',filter:'brightness(1)'}],d:420,s:28,e:'linear'},
@@ -817,6 +818,23 @@ function wrLavaIn(box,snd){const big=window.__lavaWr,dc=document.documentElement
       {clipPath:F1,filter:'brightness(2.2) sepia(1) saturate(5) hue-rotate(-15deg) drop-shadow(0 0 8px #ff8a1a)',offset:.25},
       {clipPath:F1,filter:'brightness(1.4) sepia(.6) saturate(3) hue-rotate(-15deg) drop-shadow(0 0 4px #e2540f)',offset:.6},
       {clipPath:F1,filter:'brightness(1) sepia(0) saturate(1) hue-rotate(0deg) drop-shadow(0 0 0 rgba(226,84,15,0))'}],{duration:D,delay:dl,easing:'linear',fill:'backwards'})}catch(e){}
+    if(snd)setTimeout(snd,dl);end=Math.max(end,dl+D)});
+  return end}
+/* «Impresión holográfica» (set «Holograma», dic 2026): en la tele la de verdad es FXP.holo.wr (j_fxp.js, window.__holoWr: cada letra
+   se imprime de abajo arriba en holograma azul con su barrita de luz, parpadea, se queda de su color y un barrido amarillo la remata).
+   Aquí la sencilla (celular, tele vieja, «menos movimiento»): cada letra sube impresa por una línea de luz, azul, y se queda de su color */
+function wrHoloIn(box,snd){const big=window.__holoWr,dc=document.documentElement.classList,low=dc.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(big&&!low)try{const r=big(box,snd);if(r)return r}catch(e){}
+  let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));cs=cs.filter(c=>(c.textContent||'').trim());const n=cs.length;if(!n)return 0;
+  const st=Math.min(70,n>1?900/(n-1):70),D=620;let end=0;
+  cs.forEach((el,i)=>{const dl=Math.round(i*st);
+    try{el.animate([{clipPath:'inset(100% -30% -30% -30%)',filter:'brightness(1.8) sepia(1) saturate(4) hue-rotate(170deg)',opacity:.9},
+      {clipPath:'inset(0% -30% -30% -30%)',filter:'brightness(1.6) sepia(1) saturate(4) hue-rotate(170deg)',opacity:.85,offset:.45},
+      {clipPath:'inset(0% -30% -30% -30%)',filter:'brightness(1.6) sepia(1) saturate(4) hue-rotate(170deg)',opacity:.35,offset:.55},
+      {clipPath:'inset(0% -30% -30% -30%)',filter:'brightness(1.6) sepia(1) saturate(4) hue-rotate(170deg)',opacity:.9,offset:.62},
+      {clipPath:'inset(0% -30% -30% -30%)',filter:'brightness(1.6) sepia(1) saturate(4) hue-rotate(170deg)',opacity:1,offset:.8,easing:'steps(1,end)'},
+      {clipPath:'inset(0% -30% -30% -30%)',filter:'brightness(1.25) sepia(0) saturate(1) hue-rotate(0deg)',opacity:1,offset:.81},
+      {clipPath:'inset(-30% -30% -30% -30%)',filter:'brightness(1) sepia(0) saturate(1) hue-rotate(0deg)',opacity:1}],{duration:D,delay:dl,easing:'linear',fill:'backwards'})}catch(e){}
     if(snd)setTimeout(snd,dl);end=Math.max(end,dl+D)});
   return end}
 function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;

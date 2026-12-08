@@ -68,6 +68,12 @@ const SHOP=[
   /* set de temporada «Kaiju volcán» (no se venden: son el premio de la temporada, ver TPSET) */
   {id:'au_kaiju',k:'au',r:5,n:'Aura «Magma vivo»',ns:1,tp:1},{id:'kaiju',k:'wr',r:5,n:'Letras «Salen del rayo»',ns:1,tp:1},
   {id:'bu_kaiju',k:'bu',r:5,n:'Burbuja «Borde de lava»',ns:1,tp:1},{id:'ce_kaiju',k:'ce',r:5,n:'Entrada: «Nace del rayo»',ns:1,tp:1},
+  /* set de temporada «Holograma» (premio del podio de diciembre 2026, ver TPSETS; dic 2026): una ciudad de noche donde todo es luz
+     proyectada (drones, rejillas de luz y anuncios flotantes), azul eléctrico y amarillo neón. Efectos en FXP.holo (j_fxp.js) */
+  {id:'au_holo',k:'au',r:5,n:'Aura «Proyector»',ns:1,tp:1},{id:'hologr',k:'wr',r:5,n:'Letras «Impresión holográfica»',ns:1,tp:1},
+  {id:'ti_holo',k:'ti',r:5,n:'Usuario Desconocido',ns:1,tp:1,c:' tit-holo'},{id:'bu_holo',k:'bu',r:5,n:'Burbuja «Ventana flotante»',ns:1,tp:1},
+  {id:'fo_holo',k:'fo',r:5,n:'Fondo «Distrito Holograma»',ns:1,tp:1},{id:'holo',k:'hz',r:5,n:'Corcel de luz',ns:1,tp:1},
+  {id:'ce_holo',k:'ce',r:5,n:'Entrada: «Proyección»',ns:1,tp:1},
   /* letras de tus respuestas en la pantalla */
   /* set «Caprini» (regalo, dic 2026; DEMO en rojo): puro efecto de una IA rebelde que controla los campos electromagnéticos
      (rayos rojos, «reinicio» de la pantalla, interferencia), sin personaje. */
@@ -114,6 +120,9 @@ const PWR=[{id:'lava_st',m:'st',fx:'lava',r:5,e:'🌋',n:'Fundición',d:'Un rayo
   {id:'lava_mv',m:'mv',fx:'lava',r:5,e:'🌋',n:'Corona de magma',d:'Tres anillos de lava suben y giran alrededor de tu tarjeta de MVP, se cierran sobre ella y estalla; te queda una corona de flamitas y tu tarjeta brillando'},
   {id:'lava_cl',m:'cl',fx:'lava',r:5,e:'🌋',n:'Lluvia de brasas',d:'Lluvia de brasas, un destello y un temblor corto'},
   {id:'papu_st',m:'st',fx:'papu',r:5,e:'🟢',n:'Robo en cámara lenta',d:'Se activa el poder: el tiempo se alenta y todo se pone verde; las fichas robadas viajan a tu marcador dejando sus ecos de colores y, al llegar, sus ecos las alcanzan; luego el tiempo regresa de golpe'},
+  /* set «Holograma» (1.er lugar de la temporada de diciembre 2026) */
+  {id:'holo_st',m:'st',fx:'holo',r:5,e:'📡',n:'Copia pirata',d:'Al robar, dos drones salen de tu marcador, escanean las fichas robadas y se llevan sus copias de holograma a tu marcador; las de verdad se quedan «SIN SEÑAL» un momento'},
+  {id:'holo_mv',m:'mv',fx:'holo',r:5,e:'📡',n:'Espectacular',d:'Detrás de tu tarjeta de MVP se prende un espectacular de holograma con tu animalito en grande, «MVP» en neón amarillo y tu nombre, con drones, reflectores y focos; al final se dobla y se guarda en tu tarjeta'},
   {id:'capri_st',m:'st',fx:'capri',r:5,e:'🔄',n:'Reinicio',d:'Al robar, la pantalla se apaga como tele vieja, una terminal roja «reinicia el sistema» y pasa los puntos a tu equipo; al prender, una mira se cierra sobre tu marcador y se queda brillando en rojo'},
   /* set «Atemporal» («Mundo detenido»), solo del creador (cre:1; no salen en la lista de nadie más) */
   {id:'atm_pf',m:'pf',fx:'atm',r:6,cre:1,e:'🕰️',n:'Todo en un instante',d:'El tiempo se detiene y no se ve nada; al regresar, todo el tablero ya es de oro, se apaga ficha por ficha y un marco de oro lo rodea'},
@@ -183,7 +192,8 @@ function giftPiece(key){const i=String(key).indexOf(':'),k=String(key).slice(0,i
    «fx» = su paquete de efectos (FXP en j_fxp.js); sus poderes («pw:…») van en la lista del lugar que los gana.
    Si a un mes se le agregan piezas después, a quien ya lo ganó se le dan solas (tpFix; los poderes se ponen solos si su
    casilla está vacía). */
-const TPSETS={'2026-11':{n:'Kaiju volcán',e:'🌋',vit:'lava',fx:'lava',1:['av:lava','au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju','pw:lava_st','pw:lava_mv','pw:lava_cl'],2:[],3:['bu:bu_kaiju']}};
+const TPSETS={'2026-11':{n:'Kaiju volcán',e:'🌋',vit:'lava',fx:'lava',1:['av:lava','au:au_kaiju','wr:kaiju','bu:bu_kaiju','ce:ce_kaiju','pw:lava_st','pw:lava_mv','pw:lava_cl'],2:[],3:['bu:bu_kaiju']},
+  '2026-12':{n:'Holograma',e:'📡',vit:'holo',fx:'holo',1:['au:au_holo','wr:hologr','ti:ti_holo','bu:bu_holo','fo:fo_holo','hz:holo','ce:ce_holo','pw:holo_st','pw:holo_mv'],2:['bu:bu_holo','fo:fo_holo'],3:['bu:bu_holo']}};
 const TPM=Object.keys(TPSETS).sort();
 function tpSetOf(m){m=typeof m==='string'?m:'';let k=TPM[0];TPM.forEach(x=>{if(x<=m)k=x});return TPSETS[k]}
 const TPSET=TPSETS[TPM[TPM.length-1]];
@@ -326,6 +336,47 @@ FOND.fo_capri=['<linearGradient id="fg-capri" x1="0" y1="0" x2="0" y2="1"><stop 
   /* lluvia fina */
   let rain='<g stroke="#ffc2c8" stroke-width=".6" opacity=".35">';for(let i=0;i<22;i++){const rx=Math.round(r(i+40)*130),ry=Math.round(r(i+70)*120);rain+=`<line x1="${rx}" y1="${ry}" x2="${rx-2}" y2="${ry+6}"><animateTransform attributeName="transform" type="translate" from="0 -120" to="-12 120" dur="${(.75+r(i)*.5).toFixed(2)}s" begin="-${r(i+9).toFixed(2)}s" repeatCount="indefinite"/></line>`}
   return s+rain+'</g><rect y="112" width="120" height="8" fill="#050001" opacity=".8"/>'})()];
+/* «Distrito Holograma» (set «Holograma», dic 2026): la ciudad de noche donde todo es luz proyectada. Edificios oscuros con ventanitas
+   que se prenden, dos anuncios de holograma flotando a los lados (uno con un globo de luz que gira, otro con letreros de neón amarillo)
+   que parpadean y les corren sus rayitas, un dron que cruza arriba barriendo con su cono de luz, una rejilla de luz en el piso que
+   avanza y lucecitas que suben. Lo del centro queda libre para el animalito. Solo SMIL (sirve en Chrome 79). */
+FOND.fo_holo=['<linearGradient id="fg-holo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#01040f"/><stop offset=".55" stop-color="#06183a"/><stop offset=".8" stop-color="#0b2d63"/><stop offset="1" stop-color="#020611"/></linearGradient>'+
+  '<pattern id="fg-hlsc" width="6" height="2.6" patternUnits="userSpaceOnUse"><rect width="6" height=".9" fill="#cfeaff" opacity=".45"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="0 2.6" dur=".6s" repeatCount="indefinite"/></pattern>'+
+  '<radialGradient id="fg-hlcn" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#e6f6ff" stop-opacity=".55"/><stop offset=".5" stop-color="#9fd4ff" stop-opacity=".18"/><stop offset="1" stop-color="#2f8cff" stop-opacity="0"/></radialGradient>','url(#fg-holo)',(function(){
+  const r=i=>{const x=Math.sin(i*57.3+3.1)*9173.1;return x-Math.floor(x)},f=v=>(+v).toFixed(1);
+  /* resplandor azul del horizonte */
+  let s='<ellipse cx="60" cy="92" rx="80" ry="22" fill="#2f8cff" opacity=".16"/>';
+  /* edificios del fondo (más claros) y de enfrente (más oscuros), con ventanitas que se prenden y apagan */
+  const B1=[[0,58,14],[12,66,12],[26,52,10],[86,50,11],[96,62,13],[108,56,12]],B2=[[-2,72,16],[16,80,10],[94,78,12],[104,70,18]];
+  s+='<g fill="#081a3a">'+B1.map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${96-y}"/>`).join('')+'</g>';
+  s+='<g fill="#030b1d">'+B2.map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${100-y}"/>`).join('')+'</g>';
+  let wn='';B1.concat(B2).forEach(([x,y,w],b)=>{for(let j=0;j<4;j++){const wx=x+2+Math.floor(r(b*7+j)*(w-4)),wy=y+4+Math.floor(r(b*11+j*3)*(26));if(wy>94)continue;
+    const c=r(b+j*5)<.3?'#ffe14d':'#9fd4ff',d=(2.4+r(b*3+j)*3).toFixed(1),k=r(b*9+j).toFixed(2);
+    wn+=`<rect x="${wx}" y="${wy}" width="1.6" height="1.2" fill="${c}" opacity=".85"><animate attributeName="opacity" values=".85;.85;.1;.85" keyTimes="0;.6;.7;1" dur="${d}s" begin="-${k}s" repeatCount="indefinite"/></rect>`}});
+  s+=wn;
+  /* la orilla de neón amarillo de un edificio */
+  s+='<path d="M104 100V70h18" fill="none" stroke="#ffe14d" stroke-width="2.4" opacity=".25"/><path d="M104 100V70h18" fill="none" stroke="#fff6c0" stroke-width=".8"><animate attributeName="opacity" values="1;1;.2;1;.6;1" keyTimes="0;.7;.72;.75;.78;1" dur="4.1s" repeatCount="indefinite"/></path>';
+  /* anuncio de la izquierda: panel de luz con un globo que gira (la elipse se aplana y se abre) */
+  const fl=(d,k)=>`<animate attributeName="opacity" values="1;1;.25;1;.7;1;1" keyTimes="0;${k};${(k+.02).toFixed(2)};${(k+.04).toFixed(2)};${(k+.07).toFixed(2)};${(k+.09).toFixed(2)};1" dur="${d}s" repeatCount="indefinite"/>`;
+  s+=`<g>${fl(3.6,.48)}<path d="M15 64L15 72" stroke="#9fd4ff" stroke-width=".6" opacity=".6"/><rect x="3" y="24" width="24" height="40" rx="1.6" fill="#2f8cff" opacity=".2"/><rect x="3" y="24" width="24" height="40" rx="1.6" fill="url(#fg-hlsc)" opacity=".5"/><rect x="3" y="24" width="24" height="40" rx="1.6" fill="none" stroke="#9fd4ff" stroke-width=".9"/>`+
+    `<g fill="none" stroke="#e6f6ff" stroke-width=".8"><circle cx="15" cy="40" r="8"/><ellipse cx="15" cy="40" rx="8" ry="2.6"/><ellipse cx="15" cy="40" rx="8" ry="8"><animate attributeName="rx" values="8;.6;8" dur="2.2s" repeatCount="indefinite"/></ellipse><ellipse cx="15" cy="40" rx="4" ry="8"><animate attributeName="rx" values="4;8;4;.6;4" dur="2.2s" repeatCount="indefinite"/></ellipse></g>`+
+    `<g fill="#ffe14d"><rect x="7" y="53" width="16" height="2" rx="1"/><rect x="9" y="57" width="12" height="1.6" rx=".8" opacity=".7"/></g><rect x="3" y="24" width="24" height="3" fill="#e6f6ff" opacity=".5"><animate attributeName="y" values="24;61;24" dur="2.8s" repeatCount="indefinite"/></rect></g>`;
+  /* anuncio de la derecha: letreros de neón amarillo que se prenden uno por uno */
+  s+=`<g>${fl(4.4,.2)}<path d="M106 54L106 62" stroke="#9fd4ff" stroke-width=".6" opacity=".6"/><rect x="91" y="30" width="28" height="24" rx="1.6" fill="#2f8cff" opacity=".18"/><rect x="91" y="30" width="28" height="24" rx="1.6" fill="url(#fg-hlsc)" opacity=".45"/><rect x="91" y="30" width="28" height="24" rx="1.6" fill="none" stroke="#9fd4ff" stroke-width=".9"/>`+
+    [[95,35,20],[95,41,14],[95,47,18]].map(([x,y,w],i)=>`<rect x="${x}" y="${y}" width="${w}" height="3" rx="1.5" fill="#ffe14d" opacity=".2"><animate attributeName="opacity" values=".2;.2;1;1;.2" keyTimes="0;${(i*.22).toFixed(2)};${(i*.22+.04).toFixed(2)};.86;1" dur="3s" repeatCount="indefinite"/></rect>`).join('')+'</g>';
+  /* el dron que cruza arriba con su cono de luz que barre */
+  s+='<g><animateTransform attributeName="transform" type="translate" values="-20 0;140 0" dur="9s" repeatCount="indefinite"/>'+
+    '<path d="M0 12L-12 44L12 44Z" fill="url(#fg-hlcn)" opacity=".8"><animateTransform attributeName="transform" type="rotate" values="-18 0 12;18 0 12;-18 0 12" dur="3s" repeatCount="indefinite"/></path>'+
+    '<g fill="#0b1830" stroke="#9fd4ff" stroke-width=".7"><rect x="-4" y="8" width="8" height="4.4" rx="2.2"/><path d="M-8 8.4h4M4 8.4h4" stroke-linecap="round"/></g><ellipse cx="-8" cy="7.6" rx="3" ry=".7" fill="#9fd4ff" opacity=".7"/><ellipse cx="8" cy="7.6" rx="3" ry=".7" fill="#9fd4ff" opacity=".7"/>'+
+    '<circle cy="12.6" r="1.2" fill="#e6f6ff"/><circle cx="2" cy="9.6" r=".6" fill="#ffe14d"><animate attributeName="opacity" values="1;.1;1" dur=".9s" repeatCount="indefinite"/></circle></g>';
+  /* la rejilla de luz del piso: líneas que salen del horizonte y rayas que avanzan hacia acá */
+  let g='<g stroke="#2f8cff" stroke-width=".6" opacity=".55">';[-80,-40,-15,0,15,40,80].forEach(dx=>{g+=`<line x1="${60+dx*.18}" y1="100" x2="${60+dx}" y2="120"/>`});
+  [0,1,2,3].forEach(i=>{g+=`<line x1="0" x2="120" y1="100" y2="100"><animate attributeName="y1" values="100;121" keySplines=".6 0 1 1" keyTimes="0;1" calcMode="spline" dur="2.4s" begin="-${(i*.6).toFixed(1)}s" repeatCount="indefinite"/><animate attributeName="y2" values="100;121" keySplines=".6 0 1 1" keyTimes="0;1" calcMode="spline" dur="2.4s" begin="-${(i*.6).toFixed(1)}s" repeatCount="indefinite"/></line>`});
+  s+=g+'</g><rect y="99.4" width="120" height="1.2" fill="#9fd4ff" opacity=".6"/>';
+  /* lucecitas que suben */
+  for(let i=0;i<10;i++){const x=f(r(i+30)*120),d=(3+r(i+50)*3).toFixed(1),c=i%3?'#9fd4ff':'#ffe14d';
+    s+=`<circle cx="${x}" cy="0" r="${f(.5+r(i)*.6)}" fill="${c}"><animate attributeName="cy" values="104;20" dur="${d}s" begin="-${f(r(i+70)*d)}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="${d}s" begin="-${f(r(i+70)*d)}s" repeatCount="indefinite"/></circle>`}
+  return s})()];
 /* el mismo fondo con su «efecto especial» prendido (opción del vestidor, PF.eq.fg): el animalito se glitchea con los rayos.
    Viaja dentro del id del animalito (…~fo_caprig) para que la tele lo vea igual. */
 FOND.fo_caprig=FOND.fo_capri.concat(['g']);
@@ -436,7 +487,7 @@ function celebFx(kind,el){if(!el||!document.body)return;const rm=window.matchMed
       P(`<b class="pod" style="height:${Math.round(34+46*h)}px;--pc:${c}"><i>${ic}</i></b>`,x,r.bottom,[{transform:'translate(-50%,0)',opacity:0},{transform:'translate(-50%,-100%)',opacity:1,offset:.25},{transform:'translate(-50%,-100%)',opacity:1,offset:.85},{transform:'translate(-50%,-100%)',opacity:0}],2600)},[200,0,400][j]));
     setTimeout(()=>{for(let i=0;i<30*N;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,v=90+Math.random()*170;P(`<b style="background:${cols[i%6]}"></b>`,cx,r.bottom-60,[{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v+150}px)) rotate(${Math.random()*720}deg)`,opacity:0}],1500+Math.random()*500)}},650)}
   setTimeout(()=>lay.remove(),3400)}
-const CEIC={ce_creador:'🕰️',ce_creadorb:'🕰️',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'<i class=coin></i>',ce_pinata:'🪅',ce_kaiju:'🌋',ce_podio:'🏆',ce_pnav:'❄️'};
+const CEIC={ce_creador:'🕰️',ce_creadorb:'🕰️',ce_confeti:'🎊',ce_globos:'🎈',ce_fuegos:'🎆',ce_rayo:'⚡',ce_corona:'👑',ce_arcoiris:'🌈',ce_corazones:'💖',ce_monedas:'<i class=coin></i>',ce_pinata:'🪅',ce_kaiju:'🌋',ce_podio:'🏆',ce_pnav:'❄️',ce_holo:'📡'};
 /* ===================== ENTRADAS (v75) =====================
    Lo que antes eran las celebraciones del botón (mismos id «ce_…»: nadie pierde nada) ahora son entradas: salen en la sala
    de espera de la tele cuando llegas (nunca durante el juego; la fila y cuándo hay entrada están en fuente/juego/j_ent.js).
@@ -642,7 +693,34 @@ const ENT=(()=>{const R=(a,b)=>a+Math.random()*(b-a),RC=['#ff2d8a','#1fd1c1','#f
     tset(()=>S.back(BK,()=>{try{ATM.pop(S.F,el,{rk:1.02})}catch(e){}}),T0+HOLD);tset(()=>S.kill(),ms+40)};
   /* «Tiempo borrado» (la B del set del creador) en chiquito: el corte, el vacío y la fila que llega en 2 fotogramas (ATB.entS en logros.js) */
   CARD.creadorb=function(el){try{ATB.entS(el,{})}catch(e){}};
-  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'<i class=coin></i>',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',creadorb:'🕰️',papu:'🟢',capri:'🔴',pnav:'❄️'};
+  /* «Proyección» (set «Holograma», dic 2026) en chiquito (celular, probador y vista previa): la tarjeta se apaga, un dron arriba
+     proyecta su cono de luz y la tarjeta se imprime de abajo arriba en holograma azul (línea de luz), parpadea, un barrido amarillo la
+     deja de su color y remata con un destello y dos aros; la de la tele es FXP.holo.ent (j_fxp.js) */
+  CARD.holo=function(el,c,ms){const{w,h}=c,k=sc(c,1),br=c.fx.style.borderRadius||'14px',I=t=>`inset(${t}% -6px -6px -6px)`,P0=.14,P1=.46,SW=.62,HIT=.74;
+    const TB='brightness(1.6) sepia(1) saturate(4) hue-rotate(170deg)';
+    const dk=mk(c.fx,'',`width:${w}px;height:${h}px;background:rgba(3,8,20,.84)`);
+    an(dk,[{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:SW},{opacity:0,offset:HIT+.06},{opacity:0}],{duration:ms,easing:'ease-in-out'});
+    const gr=mk(c.fx,'',`width:${w}px;height:${h}px;background:linear-gradient(90deg,rgba(47,140,255,.22) 1px,transparent 1px) 0 0/${(14*k).toFixed(1)}px 100%,linear-gradient(0deg,rgba(47,140,255,.22) 1px,transparent 1px) 0 0/100% ${(14*k).toFixed(1)}px`);
+    an(gr,[{opacity:0},{opacity:0,offset:.08},{opacity:.9,offset:.2},{opacity:.5,offset:SW},{opacity:0,offset:HIT}],{duration:ms});
+    const dx=w*.5,dy=Math.max(4,h*.08),dw=30*k;
+    const dr=mk(c.fx,`<svg width="${dw.toFixed(1)}" height="${(dw*.45).toFixed(1)}" viewBox="0 0 28 12.6"><ellipse cx="4" cy="2" rx="4" ry="1.2" fill="#9fd4ff" opacity=".7"/><ellipse cx="24" cy="2" rx="4" ry="1.2" fill="#9fd4ff" opacity=".7"/><g fill="#0b1830" stroke="#9fd4ff" stroke-width="1.2" stroke-linecap="round"><path d="M4 3.4h6M18 3.4h6"/><rect x="9" y="3" width="10" height="6.4" rx="3.2"/></g><circle cx="14" cy="9.6" r="2" fill="#e6f6ff"/><circle cx="16.2" cy="5.6" r=".9" fill="#ffe14d"/></svg>`,'filter:drop-shadow(0 0 4px #2f8cff)');
+    an(dr,[{opacity:0,transform:`translate(${dx-dw/2}px,${-dw*.5}px)`},{opacity:1,transform:`translate(${dx-dw/2}px,${dy-dw*.3}px)`,offset:.13},{opacity:1,transform:`translate(${dx-dw/2-3*k}px,${dy-dw*.3+1.5*k}px)`,offset:.4},{opacity:1,transform:`translate(${dx-dw/2+2*k}px,${dy-dw*.3}px)`,offset:SW},{opacity:0,transform:`translate(${dx-dw/2+w*.3}px,${-dw}px)`,offset:HIT+.08},{opacity:0,transform:`translate(${dx-dw/2+w*.3}px,${-dw}px)`}],{duration:ms,easing:'ease-in-out'});
+    const cn=mk(c.fx,'',`top:${dy.toFixed(1)}px;width:${w}px;height:${(h-dy).toFixed(1)}px;clip-path:polygon(${(dx/w*100).toFixed(1)}% 0,104% 100%,-4% 100%);background:linear-gradient(180deg,rgba(230,246,255,.55),rgba(159,212,255,.22) 40%,rgba(47,140,255,.08))`);
+    an(cn,[{opacity:0},{opacity:0,offset:P0-.02},{opacity:1,offset:P0+.04},{opacity:.8,offset:P1},{opacity:.65,offset:SW},{opacity:0,offset:HIT}],{duration:ms});
+    const hb=mk(c.fx,'',`width:${w}px;height:${h}px;border-radius:${br};background:repeating-linear-gradient(0deg,rgba(159,212,255,.3) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(47,140,255,.3),rgba(47,140,255,.12));box-shadow:inset 0 0 0 1.5px #9fd4ff,inset 0 0 ${(10*k).toFixed(1)}px rgba(47,140,255,.7)`);
+    an(hb,[{clipPath:I(100),opacity:1},{clipPath:I(100),opacity:1,offset:P0},{clipPath:I(0),opacity:1,offset:P1},{clipPath:I(0),opacity:.35,offset:P1+.03},{clipPath:I(0),opacity:1,offset:P1+.05},{clipPath:I(0),opacity:.75,offset:SW-.06},{clipPath:I(0),opacity:1,offset:SW},{clipPath:I(0),opacity:0,offset:HIT},{clipPath:I(0),opacity:0}],{duration:ms,easing:'linear'});
+    if(el!==document.body&&el!==document.documentElement)elAn(el,[{clipPath:I(100),filter:TB,opacity:.9},{clipPath:I(100),filter:TB,opacity:.9,offset:P0},{clipPath:I(0),filter:TB,opacity:.9,offset:P1},{clipPath:I(0),filter:TB,opacity:.4,offset:P1+.03},{clipPath:I(0),filter:TB,opacity:.95,offset:P1+.05},{clipPath:I(0),filter:TB,opacity:1,offset:SW+.05,easing:'steps(1,end)'},{clipPath:I(0),filter:'brightness(1.45) sepia(0) saturate(1) hue-rotate(0deg)',opacity:1,offset:SW+.06},{clipPath:'inset(-6px -6px -6px -6px)',filter:'brightness(1) sepia(0) saturate(1) hue-rotate(0deg)',opacity:1}],{duration:ms,easing:'linear'});
+    const ln=mk(c.fx,'',`left:-4px;width:${w+8}px;height:2px;border-radius:1px;background:#e6f6ff;box-shadow:0 0 ${(6*k).toFixed(1)}px ${(2*k).toFixed(1)}px #2f8cff`);
+    an(ln,[{opacity:0,transform:`translateY(${h-1}px)`},{opacity:0,transform:`translateY(${h-1}px)`,offset:P0-.01},{opacity:1,transform:`translateY(${h-1}px)`,offset:P0},{opacity:1,transform:'translateY(0px)',offset:P1},{opacity:0,transform:'translateY(-2px)',offset:P1+.04},{opacity:0}],{duration:ms,easing:'linear'});
+    const bw=Math.max(30,w*.3),sw=mk(c.fx,'',`width:${bw.toFixed(1)}px;height:${h}px;background:linear-gradient(90deg,rgba(255,225,77,0),rgba(255,225,77,.45) 35%,rgba(255,250,214,.9) 50%,rgba(255,225,77,.45) 65%,rgba(255,225,77,0));mix-blend-mode:screen`);
+    an(sw,[{opacity:0,transform:`translateX(${-bw}px) skewX(-14deg)`},{opacity:0,transform:`translateX(${-bw}px) skewX(-14deg)`,offset:SW-.03},{opacity:1,transform:`translateX(${-bw*.6}px) skewX(-14deg)`,offset:SW},{opacity:1,transform:`translateX(${w-bw*.4}px) skewX(-14deg)`,offset:HIT},{opacity:0,transform:`translateX(${w}px) skewX(-14deg)`,offset:HIT+.04},{opacity:0}],{duration:ms,easing:'ease-in-out'});
+    const fl=mk(c.fx,'',`width:${w}px;height:${h}px;background:radial-gradient(70% 90% at 50% 50%,rgba(255,252,230,.85),rgba(255,225,77,.25) 60%,rgba(255,225,77,0))`);
+    an(fl,[{opacity:0},{opacity:0,offset:HIT-.01},{opacity:1,offset:HIT},{opacity:0,offset:HIT+.12},{opacity:0}],{duration:ms});
+    [['#ffe14d',2.2,.0],['#9fd4ff',1.4,.03]].forEach(([col,bw2,dl])=>{const r=mk(c.fx,'',`width:${w}px;height:${h}px;border-radius:${br};box-shadow:0 0 0 ${bw2*k}px ${col} inset,0 0 ${(8*k).toFixed(1)}px ${col}`);
+      an(r,[{opacity:0,transform:'scale(1)'},{opacity:0,transform:'scale(1)',offset:HIT+dl-.005},{opacity:1,transform:'scale(1)',offset:HIT+dl},{opacity:0,transform:'scale(.9)',offset:Math.min(.99,HIT+dl+.16)},{opacity:0,transform:'scale(.9)'}],{duration:ms,easing:'ease-out'})});
+    for(let i=0;i<10;i++){const x=R(.05,.95)*w,y=R(.1,.9)*h,d=R(2,3.4)*k,e=mk(c.fx,'',`width:${d.toFixed(1)}px;height:${d.toFixed(1)}px;border-radius:50%;background:${i%3?'#e6f6ff':'#ffe14d'};box-shadow:0 0 ${(4*k).toFixed(1)}px ${i%3?'#2f8cff':'#ffe14d'}`);
+      an(e,[{opacity:0,transform:`translate(${x}px,${y}px) scale(.4)`},{opacity:1,transform:`translate(${x}px,${y}px) scale(1.2)`,offset:.2},{opacity:0,transform:`translate(${x+R(-10,10)*k}px,${y-R(8,18)*k}px) scale(.5)`}],{duration:ms*.3,delay:ms*(HIT-.02+R(0,.06)),easing:'ease-out',fill:'backwards'})}};
+  const ICO={confeti:'🎊',globos:'🎈',fuegos:'🎆',rayo:'⚡',corona:'👑',arcoiris:'🌈',corazones:'💖',monedas:'<i class=coin></i>',pinata:'🪅',kaiju:'🌋',podio:'🏆',creador:'🕰️',creadorb:'🕰️',papu:'🟢',capri:'🔴',pnav:'❄️',holo:'📡'};
   async function fx(id,el,o){o=o||{};const t=tier(id),k=String(id||'').replace(/^ce_/,'');if(t<0||!el||!document.body||!CARD[k])return;
     const lite=o.lite!=null?!!o.lite:(document.documentElement.classList.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
     if(t===4&&!o.prev)return atm(el,o,lite);

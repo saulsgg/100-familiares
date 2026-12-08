@@ -5,6 +5,7 @@
 # Sonido (dic 2026): el video de Playwright no graba audio; si la página anota sus sonidos en window.__vsnd ({n: nombre en FXSND,
 # t: Date.now() al sonar, a: volumen, r: velocidad de la cámara lenta}), aquí se meten al video en su momento (en cámara lenta, más graves).
 import asyncio,sys,os,glob,shutil,subprocess,time,json
+PORT=os.environ.get('PORT','8790')   # otra copia del juego: PORT=8791
 from playwright.async_api import async_playwright
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(os.path.join(HERE,'..','..','..'));SET=sys.argv[1] if len(sys.argv)>1 else 'papu';JS=sys.argv[2] if len(sys.argv)>2 else ''
 W=os.path.join(os.environ.get('OUT','/tmp'),'vit_'+SET);shutil.rmtree(W,ignore_errors=True);os.makedirs(W)
@@ -15,9 +16,9 @@ async def main():
         t0=time.time();g=await c.new_page();errs=[];g.on('pageerror',lambda e:errs.append(str(e)))
         await g.add_init_script("localStorage.setItem('lite','off')")
         if JS:
-            await g.goto('http://127.0.0.1:8790/juego.html?nueva=1&vitjs=1');await g.wait_for_function('!!(window.__j&&__j.vit)',timeout=20000);await g.wait_for_timeout(800)
+            await g.goto(f'http://127.0.0.1:{PORT}/juego.html?nueva=1&vitjs=1');await g.wait_for_function('!!(window.__j&&__j.vit)',timeout=20000);await g.wait_for_timeout(800)
             await g.add_script_tag(path=JS);await g.evaluate(f"window.__vitDone=0;void __j.vit.play('{SET}',{{keep:1}}).then(()=>{{window.__vitDone=1}})")
-        else: await g.goto(f'http://127.0.0.1:8790/juego.html?vit={SET}&nueva=1')
+        else: await g.goto(f'http://127.0.0.1:{PORT}/juego.html?vit={SET}&nueva=1')
         await g.wait_for_function('!!document.getElementById("vit")',timeout=20000);ts=time.time()-t0
         await g.wait_for_function('window.__vitDone===1',timeout=240000,polling=500);await g.wait_for_timeout(300);te=time.time()-t0
         snd=await g.evaluate('window.__vsnd||[]');files=await g.evaluate('window.FXSND||{}')

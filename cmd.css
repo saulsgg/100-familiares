@@ -748,6 +748,55 @@ button.ctk:active .ctk-d{transform:scale(.88)}
 .lite .tit-capri,.lite .chat-m .bub.bu-capri p,.lite .chat-m .bub.bu-capri p::after,.lite .shop-bu.bu-capri p,.lite .shop-bu.bu-capri p::after{animation:none}
 .lite .chat-m .bub.bu-capri p::after,.lite .shop-bu.bu-capri p::after{opacity:0}
 .lite .hr-cpz,.lite .hr-cpt{display:none}
+/* ===== set «Holograma» (premio del podio de diciembre 2026): luz proyectada, azul eléctrico y amarillo neón ===== */
+/* letras «Impresión holográfica»: azul claro de luz con rayitas que corren por dentro; cada tanto parpadean y las cruza un brillo amarillo */
+.j-say.w-hologr #saytx .l2-c,.wrp.w-hologr .l2-c{color:#e6f6ff;text-shadow:0 0 .06em #fff,0 0 .22em #9fd4ff,0 0 .5em rgba(47,140,255,.9),0 .08em 0 rgba(47,140,255,.55);animation:wrHlg 3.8s linear infinite}
+.j-say.w-hologr #saytx .l2-c:nth-child(3n+2),.wrp.w-hologr .l2-c:nth-child(3n+2){animation-delay:-.12s}.j-say.w-hologr #saytx .l2-c:nth-child(3n),.wrp.w-hologr .l2-c:nth-child(3n){animation-delay:-.24s}
+@keyframes wrHlg{0%,74%,100%{opacity:1;color:#e6f6ff;text-shadow:0 0 .06em #fff,0 0 .22em #9fd4ff,0 0 .5em rgba(47,140,255,.9),0 .08em 0 rgba(47,140,255,.55)}
+  76%{opacity:.45;text-shadow:.08em 0 0 rgba(255,225,77,.6),-.08em 0 0 rgba(47,140,255,.9),0 0 .4em #2f8cff}78%{opacity:1}
+  84%{color:#fff8d0;text-shadow:0 0 .08em #fff,0 0 .3em #ffe14d,0 0 .6em rgba(255,225,77,.7),0 .08em 0 rgba(47,140,255,.55)}90%{color:#e6f6ff}}
+.wrp.w-hologr b{filter:drop-shadow(0 0 5px rgba(47,140,255,.55))}
+/* título «Usuario Desconocido»: letras de luz azul; cada tanto se cae la señal (parpadea y se desfasa en azul y amarillo) y lo cruza un brillo amarillo */
+.tit-holo{position:relative;color:#e6f6ff!important;text-shadow:0 0 .05em #fff,0 0 .28em rgba(47,140,255,.95),0 0 .7em rgba(47,140,255,.45);animation:titHolo 4.6s linear infinite}
+@keyframes titHolo{0%,60%,100%{opacity:1;text-shadow:0 0 .05em #fff,0 0 .28em rgba(47,140,255,.95),0 0 .7em rgba(47,140,255,.45)}
+  61%{opacity:.3;text-shadow:.12em 0 0 rgba(255,225,77,.75),-.1em 0 0 rgba(47,140,255,.95),0 0 .3em #2f8cff}
+  63%{opacity:1;text-shadow:0 0 .05em #fff,0 0 .28em rgba(47,140,255,.95),0 0 .7em rgba(47,140,255,.45)}
+  64%{opacity:.6;text-shadow:-.08em 0 0 rgba(255,225,77,.6),.06em 0 0 rgba(159,212,255,.9),0 0 .3em #2f8cff}
+  66%{opacity:1;text-shadow:0 0 .05em #fff,0 0 .28em rgba(47,140,255,.95),0 0 .7em rgba(47,140,255,.45)}}
+.tit-holo::after{content:'';position:absolute;left:-.15em;right:-.15em;top:0;bottom:0;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(105deg,rgba(255,225,77,0) 42%,rgba(255,225,77,.55) 48%,rgba(255,250,214,.85) 50%,rgba(255,225,77,.55) 52%,rgba(255,225,77,0) 58%) 120% 0/300% 100% no-repeat;opacity:0;animation:titHoloS 4.6s ease-in-out infinite}
+@keyframes titHoloS{0%,70%{background-position:120% 0;opacity:0}72%{opacity:1}86%{background-position:-20% 0;opacity:1}88%,100%{background-position:-20% 0;opacity:0}}
+/* burbuja «Ventana flotante»: una ventanita de holograma azul con su barra de arriba (3 foquitos), rayitas que corren, esquinas
+   amarillas y que flota; al mandar (.tic) se imprime de abajo arriba con su línea de luz (en la tele, además, chispitas: FXP.holo.bu) */
+.chat-m .bub.bu-holo p,.shop-bu.bu-holo p{position:relative;overflow:visible;padding-top:16px;color:#e6f6ff;
+  background:linear-gradient(#0a2a5c,#0a2a5c) 0 0/100% 9px no-repeat,repeating-linear-gradient(0deg,rgba(159,212,255,.13) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(18,70,150,.92),rgba(6,26,64,.94));
+  box-shadow:inset 0 0 0 1.5px #9fd4ff,0 0 12px rgba(47,140,255,.55),0 0 0 1px rgba(2,8,20,.6);animation:buHolo 3.6s ease-in-out infinite}
+.chat-m .bub.bu-holo p::before,.shop-bu.bu-holo p::before{content:'';position:absolute;left:13px;top:3px;width:4px;height:4px;border-radius:50%;background:#ffe14d;box-shadow:7px 0 0 #9fd4ff,14px 0 0 #e6f6ff,0 0 5px #ffe14d}
+.chat-m .bub.bu-holo p::after,.shop-bu.bu-holo p::after{content:'';position:absolute;left:-4px;right:-4px;top:-4px;bottom:-4px;pointer-events:none;border-radius:0;
+  background:linear-gradient(#ffe14d,#ffe14d) 0 0/9px 2px,linear-gradient(#ffe14d,#ffe14d) 0 0/2px 9px,linear-gradient(#ffe14d,#ffe14d) 100% 0/9px 2px,linear-gradient(#ffe14d,#ffe14d) 100% 0/2px 9px,
+    linear-gradient(#ffe14d,#ffe14d) 0 100%/9px 2px,linear-gradient(#ffe14d,#ffe14d) 0 100%/2px 9px,linear-gradient(#ffe14d,#ffe14d) 100% 100%/9px 2px,linear-gradient(#ffe14d,#ffe14d) 100% 100%/2px 9px;background-repeat:no-repeat;filter:drop-shadow(0 0 3px #ffe14d)}
+@keyframes buHolo{0%,100%{transform:translateY(0);box-shadow:inset 0 0 0 1.5px #9fd4ff,0 0 12px rgba(47,140,255,.55),0 0 0 1px rgba(2,8,20,.6)}
+  50%{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px #c9e8ff,0 4px 18px rgba(47,140,255,.7),0 0 0 1px rgba(2,8,20,.6)}
+  51%{box-shadow:inset 0 0 0 1.5px #ffe14d,0 4px 18px rgba(255,225,77,.5),0 0 0 1px rgba(2,8,20,.6)}53%{box-shadow:inset 0 0 0 1.5px #c9e8ff,0 4px 18px rgba(47,140,255,.7),0 0 0 1px rgba(2,8,20,.6)}}
+.chat-m .bub.bu-holo p b,.shop-bu.bu-holo p b{color:#ffe14d}
+.chat-m .bub.bu-holo.tic p,.shop-bu.bu-holo p.tic{animation:buHoloP .75s cubic-bezier(.4,0,.2,1) both,buHolo 3.6s ease-in-out .75s infinite}
+@keyframes buHoloP{0%{clip-path:inset(100% -6px -6px -6px);filter:brightness(1.8)}70%{clip-path:inset(0 -6px -6px -6px);filter:brightness(1.5)}76%{filter:brightness(.6)}82%{filter:brightness(1.4)}100%{clip-path:inset(-6px -6px -6px -6px);filter:none}}
+/* caballo «Corcel de luz»: caballo de luz azul que brilla y se desfasa a ratos; atrás deja cuadritos de luz y un dron lo proyecta (HHLD) */
+.hr-h.hz-holo{opacity:.92;filter:drop-shadow(0 0 5px rgba(47,140,255,.85))}
+.hr.run .hr-lane:not(.fin) .hr-h.hz-holo{animation:hrBob .36s linear infinite,hrHolF 2.1s steps(1,end) infinite}
+@keyframes hrHolF{0%,80%,100%{filter:drop-shadow(0 0 5px rgba(47,140,255,.85));opacity:.92}82%{filter:drop-shadow(4px 0 0 rgba(255,225,77,.7)) drop-shadow(-4px 0 0 rgba(47,140,255,.9));opacity:.5}
+  84%{filter:drop-shadow(0 0 12px #2f8cff) brightness(1.4);opacity:1}86%{filter:drop-shadow(-3px 0 0 rgba(255,225,77,.6)) drop-shadow(0 0 5px #2f8cff);opacity:.75}}
+.hr-hld{position:absolute;left:0;bottom:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .25s}
+.hr-hld svg{position:absolute;left:0;bottom:0;width:100%;height:100%;overflow:visible}
+.hr.run .hr-lane:not(.fin) .hr-hld{opacity:1}
+.hr-hlt{position:absolute;right:56%;top:22%;width:140%;height:50%;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(2,8,20,.9),rgba(2,8,20,0) 70%),repeating-linear-gradient(90deg,transparent 0 3px,rgba(2,8,20,.85) 3px 6px),repeating-linear-gradient(0deg,rgba(159,212,255,.85) 0 4px,rgba(47,140,255,.3) 4px 7px,transparent 7px 9px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);border-radius:40% 0 0 40%}
+.hr.run .hr-lane:not(.fin) .hr-hlt{opacity:.8;animation:hrHlt .3s steps(1,end) infinite}
+@keyframes hrHlt{0%{transform:none;opacity:.8}33%{transform:translateX(-4%) scaleY(.8);opacity:.6}66%{transform:translateX(2%) scaleY(1.1);opacity:.9}}
+.lite .j-say.w-hologr #saytx .l2-c,.lite .wrp.w-hologr .l2-c,.lite .tit-holo,.lite .chat-m .bub.bu-holo p,.lite .shop-bu.bu-holo p,.lite .chat-m .bub.bu-holo.tic p,.lite .shop-bu.bu-holo p.tic{animation:none}
+.lite .tit-holo::after{display:none}
+.lite .hr-hld,.lite .hr-hlt{display:none}
 /* ===================== PASE DE NAVIDAD (dic 2026; premios grandes del pase de diciembre, dibujos provisionales) ===================== */
 /* letras «Bastón de caramelo»: blancas con orilla roja y rojas con orilla blanca, que se van turnando como bastón */
 .j-say.w-pnav #saytx .l2-c,.wrp.w-pnav .l2-c{color:#fff;text-shadow:-1px -1px 0 #c8102e,1px -1px 0 #c8102e,-1px 1px 0 #c8102e,1px 1px 0 #c8102e,0 2px 0 #7a0a1c,0 0 10px rgba(255,59,92,.55);animation:wrPnav 1.6s steps(1,end) infinite}
