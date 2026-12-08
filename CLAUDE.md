@@ -840,6 +840,7 @@ sala (hilo de luz y entrada juntos, ver «Parejas en la sala» en «Logros de du
 tablero «🤔 Pensando…» sin robot (ver «IA para respuestas parecidas» en la v94). Ronda completa: 121 bien.
 ✅ **v99 (8 dic 2026, lo pidió el dueño: «vamos a quitarle sonido a todos los sets, no me gustaron»)**: ningún set suena
 (se quitaron `FXSND['lava:…']` y `sounds/lava_*.mp3`; los `kSnd` se quedan, callados). `tpow` revisa que no haya sonidos de sets.
+Publicada el 8 dic (solo el commit de la v99, sin Holograma). Ronda completa: todo bien (ver «Lo que falló»).
 ⚠️ **Ojo al publicar desde la rama de trabajo**: desde la noche del 8 dic trae el set «Holograma» **sin aprobar** (ver «Set cyberpunk de
 diciembre»). Mientras no lo apruebe, publicar solo el commit de lo aprobado (`git push origin <commit>:main`), no la punta de la rama.
 ✅ **v97 (dic 2026, lo pidió el dueño con una captura de su Android; aprobada y publicada el 8 dic)**: la vista
@@ -1371,6 +1372,10 @@ anuncios flotantes; colores **azul eléctrico y amarillo neón**.
 
 ### Lo que falló
 (se va agregando)
+- Ronda de la v99 (8 dic 2026): se corrió desde una copia aparte del repo (`git worktree`) y desde `tredo` fallaron todas: esa prueba
+  apaga el servidor de mensajes de prueba y lo vuelve a prender desde la carpeta `broker` de la copia, que no tenía `node_modules`. **Al
+  probar desde otra copia**: antes, `ln -s <repo>/fuente/pruebas/broker/node_modules <copia>/fuente/pruebas/broker/node_modules`. Con eso
+  se repitieron las que fallaron y salieron todas bien; se publicó la v99.
 - Ronda completa de la noche (rama de trabajo, antes de clasificatoria/evolución): 87 bien y 3 que fallaron: `taura` y `tpow`
   esperaban lo de antes (el aura de Navidad es la 21 y tiene una sola capa; en el vestidor, tocar un poder con candado ahora abre
   el probador): se actualizaron las pruebas. `tw` (aventar la ruleta) falló por «el gesto salió flojo»: pasa sola cuando la
