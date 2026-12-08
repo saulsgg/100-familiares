@@ -82,9 +82,11 @@ function arbStart(A,i){A.arb=1;const id=Date.now().toString(36),ans=R.q.a[i][0];
   NH.P.forEach(arbTo)}
 /* v97: antes la ventana iba en medio de la pantalla y tapaba fichas del tablero (quien maneja la pantalla ya no podía destapar
    esas con el mouse). Ahora va en lo que queda libre debajo del tablero; si ahí no cabe, arriba del tablero (sobre la pregunta). */
-function arbPlace(d){if(!d||d.hidden)return;const m=$('#marq');d.classList.add('dock');d.style.top='';if(!m)return;
+function arbPlace(d){if(!d)return;clearTimeout(d._pt);if(d.hidden)return;const m=$('#marq');d.classList.add('dock');if(!m)return;
   const H=innerHeight,b=m.getBoundingClientRect(),h=d.offsetHeight,lo=H-b.bottom;
-  d.style.top=Math.round(lo>=h+8?b.bottom+(lo-h)/2:b.top>=h+8?b.top-h-6:Math.max(4,H-h-4))+'px'}
+  d.style.top=Math.round(lo>=h+8?b.bottom+(lo-h)/2:b.top>=h+8?b.top-h-6:Math.max(4,H-h-4))+'px';
+  /* mientras esté abierta se vuelve a acomodar (el juego se reacomoda al cambiar de tamaño un poco después) */
+  d._pt=setTimeout(()=>arbPlace(d),500)}
 addEventListener('resize',()=>arbPlace($('#arbm')));
 /* la pantalla ya decidió (destapó una ficha o marcó ✕) o empezó otra ronda: se cancela sin juzgar otra vez.
    adv: lo que contestó ya se usó, así que le toca al siguiente (igual que cuando se juzga normal) */
