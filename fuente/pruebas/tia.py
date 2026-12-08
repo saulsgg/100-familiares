@@ -44,7 +44,7 @@ async def main():
         await g.goto('http://127.0.0.1:8790/juego.html?modo=pantalla&nueva=1'); await until(g,'__j.NH.net&&__j.NH.net.up',10000); link=await g.text_content('#qrlink')
         await g.dispatch_event('body','pointerdown')
         await g.click('.j-tabs [data-tab="aj"]'); await g.click('.j-cfg[data-k="wheel"] [data-v="0"]')
-        ok(await g.evaluate('document.querySelector(\'.j-cfg[data-k="ia"] [data-v="1"]\').getAttribute("aria-pressed")')=='true','en Ajustes, «La IA revisa…» viene prendida')
+        ok(await g.evaluate('!document.querySelector(\'.j-cfg[data-k="ia"]\')&&__j.CFG.ia===1'),'la IA siempre está prendida (ya no hay opción en Ajustes)')
         await g.click('.j-tabs [data-tab="eq"]')
         P={}
         for n,t in [('Ana',0),('Beto',1)]:
@@ -62,13 +62,15 @@ async def main():
         # 1) «alto»: cuenta sola
         await answer(g,[A],'xoloitzcuintle')
         await until(g,'__j.R.rev[0]',10000); ok(True,'«xoloitzcuintle»: la IA está segura → se destapa «Perro» sola')
-        ok('🤖' in (await g.text_content('#note') or ''),'la tele avisa que lo dijo la IA')
+        nt=await g.text_content('#note') or ''
+        ok('Perro' in nt and '🤖' not in nt and 'IA' not in nt,'la tele avisa que contó, sin robot ni «IA»: '+nt)
         ok(len(SEEN)>=1 and set(SEEN[-1].keys())<={'q','t','a'} and 'Ana' not in json.dumps(SEEN[-1]) and 'Perro' in SEEN[-1]['a'][0],'a la IA solo le llega la pregunta, lo que escribieron y las respuestas (nada de nombres)')
         # 2) «medio»: decide el admin
         await g.wait_for_timeout(2500)
         await answer(g,[A],'felino')
         await until(g,"!!document.querySelector('#arbm')&&!document.querySelector('#arbm').hidden",10000)
-        ok('IA' in (await g.text_content('#arbmv')),'«felino»: la IA no está segura → pregunta «¿Cuenta?» y decide el admin')
+        mv=await g.text_content('#arbmv')
+        ok('duda' in mv and 'IA' not in mv and '🤖' not in mv,'«felino»: la IA no está segura → pregunta «¿Cuenta?» y decide el admin (sin robot): '+mv)
         await g.click('#arbm [data-arb="1"]'); await until(g,'__j.R.rev[1]',6000); ok(True,'el admin dijo que sí → «Gato»')
         # 3) una que ya salió: «ya salió»
         await g.wait_for_timeout(2500); x0=await g.evaluate('__j.R.x||0')

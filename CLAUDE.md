@@ -799,11 +799,12 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   y por qué. Prueba: `tvigil`.
 - **IA para respuestas parecidas** (`fuente/juego/j_ia.js`, envuelve `judge`; servidor `/ia/juzgar` en `servidor/src/index.js`
   con Workers AI `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, binding `AI` en `wrangler.toml`): cuando lo que escribieron no sale
-  igual en el tablero, la tele pregunta (4 s máx.). «alto» = cuenta sola (o «ya salió» si esa ya estaba) y la tele avisa «🤖 …»;
-  «medio» = decide el admin («¿Cuenta?» con el texto de la IA); «bajo», sin internet, sin IA o tarda = como siempre. Solo se manda
+  igual en el tablero, la tele pregunta (4 s máx.). «alto» = cuenta sola (o «ya salió» si esa ya estaba) y la tele avisa ««x» cuenta como «y»»;
+  «medio» = decide el admin («¿Cuenta?» con «Parece que sí, pero hay duda»); «bajo», sin internet, sin IA o tarda = como siempre. Solo se manda
   la pregunta, lo que escribieron y las respuestas (con 2 formas de cada una), nunca nombres. El servidor limita a 40 por minuto
-  por lugar y recuerda lo ya preguntado. No aplica en el Cara a cara ni en la Ronda Relámpago. Opción en Ajustes «🤖 La IA revisa
-  las respuestas parecidas» (`CFG.ia`, prendida de entrada). Gratis con lo del día de Workers AI (10 000 «neuronas» al día, unas
+  por lugar y recuerda lo ya preguntado. No aplica en el Cara a cara ni en la Ronda Relámpago. **v98 (lo pidió el
+  dueño)**: siempre prendida (ya no hay opción en Ajustes; `CFG.ia=1` fijo) y en el tablero no se ve que es una máquina: mientras
+  pregunta, «🤔 Pensando…» (antes «🤖 Revisando…») y los avisos sin robot ni «IA». Gratis con lo del día de Workers AI (10 000 «neuronas» al día, unas
   mil preguntas; en el plan gratis, si se acaba, solo deja de contestar). **Ojo**: la IA no corre en `wrangler dev` sin la llave
   de la cuenta; para las pruebas del servidor usar `npx wrangler dev -c wrangler.local.toml` (igual, sin la IA). Prueba: `tia`
   (imita al servidor).
