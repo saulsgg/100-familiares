@@ -857,6 +857,13 @@ propia del celular (`#v-play.gvn.gvon`) igual que la tele.
   copia para las capturas de «antes» y con `VIDEO=<carpeta>` graba lo que ve cada celular). Ojo: el celular se pasa solo a modo
   ligero si va lento (`avatars.js`, `lite-auto`), y en ligero a propósito no gira nada; por eso la prueba pone `lite=off`. `taura2` ahora espera el aura completa en tu barra. Se quitó el nombre real del dueño de
   `tme`, `tme2`, `tme3`, `taura2` y `fuente/rediseno/v91/neon.html`.
+- **Ventana «¿Cuenta?» de la tele** (8 dic 2026; `tarb` falló dos rondas seguidas y el dueño pidió revisar si a un jugador de verdad
+  también le tapaba: sí, iba en medio de la pantalla y tapaba hasta 4 fichas y la pregunta, y quien maneja la tele no podía destapar
+  esas con el mouse). Ahora va en una tira debajo del tablero (`arbPlace` en `j_ask.js`, clase `.dock` en `juego.css`): mide `#marq`
+  y se pone en lo que queda libre abajo; si ahí no cabe, arriba del tablero; se vuelve a acomodar cada 0.5 s mientras está abierta
+  (el juego se reacomoda un poco después de cambiar de tamaño). Revisado en 1280×720, 1920×1080, 1366×768, 1024×768, 800×600 y con
+  letra grande: no tapa ninguna ficha. **Regla del dueño**: si una prueba falla porque algo tapa un botón, primero revisar si a un
+  jugador de verdad también le tapa; si sí, se arregla el juego, no la prueba.
 🧩 **v92 (dic 2026, en la rama de trabajo `v92`; sin subir la versión)**: 4 arreglos que pidió el dueño.
 - **Volumen por aparato** (Música y Efectos, de 0 a 100, de entrada 70; la barra va al cuadrado). Tele: `volGet/volSet/volG` en
   `fuente/game/src/new.js` (llaves `j-vmus`/`j-vfx`; en la vitrina dentro del celular, `?vitsolo=1`, las del celular `bt-…`). Las
@@ -1301,6 +1308,13 @@ anuncios flotantes; colores **azul eléctrico y amarillo neón**.
   poder de MVP «Espectacular». Animalito solo si manda su imagen de Gemini (opcional).
 - 2.º lugar: burbuja «Ventana flotante» y fondo «Distrito Holograma». 3.er lugar: burbuja «Ventana flotante».
 - Plan: con su visto bueno, demo rápida (entrada, letras y robo en la vitrina, 20 a 30 min) y luego el set completo.
+- ✅ **Lista aprobada** (8 dic 2026; el animalito se deja para después). 📨 **Demo rápida mandada, esperando su opinión**:
+  `fuente/rediseno/vitrina/prop_holo.js` (set `holo`) → `holo.mp4` (`grabar.py holo fuente/rediseno/vitrina/prop_holo.js`): entrada
+  «Proyección» (sala oscura, 3 drones, conos de luz, la tarjeta se arma por rayitas en azul y un barrido amarillo la deja de su
+  color), letras «Impresión holográfica» (cada letra se imprime de abajo arriba con una barrita de luz y rejilla; barrido amarillo) y
+  robo «Copia pirata» (2 drones escanean las fichas, copias de holograma vuelan al marcador y las de verdad quedan «SIN SEÑAL»). Ojo
+  técnico: no animar `filter` de un tono azul (`sepia+hue-rotate`) a `none`, porque al interpolar pasa por verde y rojo; se cambia de
+  golpe con `easing:'steps(1,end)'` en el cuadro de antes.
 
 ### Lo que falló
 (se va agregando)
@@ -1333,6 +1347,10 @@ anuncios flotantes; colores **azul eléctrico y amarillo neón**.
 - Un **set cyberpunk original** como premio de diciembre se pidió, luego dijo «olvida lo de cyberpunk» y el 8 de dic. lo volvió a pedir
   («ya van varias veces que te la pido»): **lista de piezas mandada, esperando su aprobación** (set «Holograma», ver «Set cyberpunk
   de diciembre» abajo). No empezar a dibujar hasta que la apruebe; después, demo rápida primero.
+- Ronda de la v97 (8 dic 2026): 118 bien y 3 que fallaron: `tarb` (la ventana «¿Cuenta?» tapaba fichas: era del juego, ver la v97),
+  `tmenu` (marcaba como vistas las novedades con un número de versión que no existe, `botones-v99`; ahora lee `version.txt`) y `tlgd`
+  (la tarjeta de «¡Subiste de rango!» sale hasta 1.5 s después de quitar el aviso de logro y tapó el perfil; ahora la espera y la
+  cierra). Con el arreglo de la ventana se volvió a correr la ronda completa.
 - Ronda de la v95: 116 bien y `tpapu`, que encontró un error de verdad: con el juego achicado en la compu (`j_big.js`), los efectos
   que mueven `#game` con `transform` (temblores, brincos) lo regresaban a su tamaño mientras duraban. Se arregló achicando con la
   propiedad `scale` (ver la v95 arriba).
