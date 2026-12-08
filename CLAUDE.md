@@ -841,8 +841,9 @@ tablero «🤔 Pensando…» sin robot (ver «IA para respuestas parecidas» en 
 ✅ **v99 (8 dic 2026, lo pidió el dueño: «vamos a quitarle sonido a todos los sets, no me gustaron»)**: ningún set suena
 (se quitaron `FXSND['lava:…']` y `sounds/lava_*.mp3`; los `kSnd` se quedan, callados). `tpow` revisa que no haya sonidos de sets.
 Publicada el 8 dic (solo el commit de la v99, sin Holograma). Ronda completa: todo bien (ver «Lo que falló»).
-⚠️ **Ojo al publicar desde la rama de trabajo**: desde la noche del 8 dic trae el set «Holograma» **sin aprobar** (ver «Set cyberpunk de
-diciembre»). Mientras no lo apruebe, publicar solo el commit de lo aprobado (`git push origin <commit>:main`), no la punta de la rama.
+✅ **v100 (8 dic 2026)**: el set «Holograma» (premio del 1.er lugar de diciembre), aprobado por el dueño con el video sin sonido
+(«está perfecto»). Ver «Set cyberpunk de diciembre». Ojo: es la primera versión de 3 cifras; el juego solo compara versiones con
+igual/distinto (`updCheck`, `newsShow`, caché del `sw.js`), así que no importa el orden.
 ✅ **v97 (dic 2026, lo pidió el dueño con una captura de su Android; aprobada y publicada el 8 dic)**: la vista
 propia del celular (`#v-play.gvn.gvon`) igual que la tele.
 - **Tablero «Rosa mexicano»** (bloque «v97» al final de `app.css`): fichas **rosas** (con el visto bueno pidió «rosas, no moradas»;
@@ -1309,7 +1310,7 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
 Ya se aplicaron todas (títulos, «Tiempo borrado» y burrito, aprobados y publicados en la v96); los parches de
 `fuente/rediseno/parches/` quedan solo como historia.
 
-### Set cyberpunk de diciembre (propuesta mandada el 8 dic 2026, esperando aprobación)
+### Set cyberpunk de diciembre (✅ «Holograma», aprobado y publicado en la v100, 8 dic 2026)
 Premio del podio de diciembre (sale de la clasificatoria, se reparte al acabar el mes con `TPSETS['2026-12']` y `tpFix`); ocuparía el
 lugar del Mecakaiju, que sigue en pausa. Sin Navidad, sin personajes y sin parecerse a Papupistan (cámara lenta y ecos, verde) ni a
 Caprini (apagones y rayos, rojo). Idea: **«Holograma»**, una ciudad de noche donde todo es luz proyectada: drones, rejillas de luz y
@@ -1340,8 +1341,7 @@ anuncios flotantes; colores **azul eléctrico y amarillo neón**.
   Wyzowl, CC0, copia en npm `@fastmotion/sfx`; créditos en `sounds/LEEME_sonidos.txt`): `FXSND['holo:…']`. **`grabar.py` ya mete el
   sonido al video**: la página anota cada sonido en `window.__vsnd` (`{n,t:Date.now(),a,r}`; en cámara lenta suenan más graves).
 - ✅ **Le gustó la 2.ª demo** (8 dic 2026: «haz el set completo con ese mismo nivel de pulido en todas las piezas»).
-- 🧩 **Set completo, YA EN EL JUEGO en la rama de trabajo (y en `holo-set`)** (noche del 8 dic 2026; **sin publicar**: video `fuente/rediseno/vitrina/holo.mp4`
-  esperando su visto bueno; lo graba `PORT=… python3 fuente/rediseno/vitrina/grabar.py holo`). Ids (`set` del 1.er lugar de diciembre,
+- ✅ **Set completo, publicado en la v100** (8 dic 2026: «está perfecto», con el video `fuente/rediseno/vitrina/holo.mp4` ya sin sonido; lo graba `PORT=… python3 fuente/rediseno/vitrina/grabar.py holo`). Ids (`set` del 1.er lugar de diciembre,
   `TPSETS['2026-12']` en `tienda.js`, todas `r:5,ns:1,tp:1`; 2.º lugar burbuja y fondo; 3.º burbuja):
   - **Entrada** `ce_holo` «Proyección» = `FXP.holo.ent` (`j_fxp.js`, 3.9 s; ligera `entLite` 3.2 s) y la versión chica `CARD.holo`
     (`tienda.js`: dron, cono, la fila se imprime en azul, barrido amarillo y destello).
@@ -1403,8 +1403,8 @@ anuncios flotantes; colores **azul eléctrico y amarillo neón**.
   cambio de verdad, nunca vacío) a `main`. Para saber qué está publicado: `gh api repos/<dueño>/<repo>/deployments` (la última
   de `github-pages` y su commit); la página en línea no se puede abrir desde aquí.
 - Un **set cyberpunk original** como premio de diciembre se pidió, luego dijo «olvida lo de cyberpunk» y el 8 de dic. lo volvió a pedir
-  («ya van varias veces que te la pido»): **lista de piezas mandada, esperando su aprobación** (set «Holograma», ver «Set cyberpunk
-  de diciembre» abajo). No empezar a dibujar hasta que la apruebe; después, demo rápida primero.
+  («ya van varias veces que te la pido»): ✅ quedó como el set «Holograma», aprobado y publicado en la v100 (ver «Set cyberpunk
+  de diciembre» abajo).
 - Ronda de la v97 (8 dic 2026): 118 bien y 3 que fallaron: `tarb` (la ventana «¿Cuenta?» tapaba fichas: era del juego, ver la v97),
   `tmenu` (marcaba como vistas las novedades con un número de versión que no existe, `botones-v99`; ahora lee `version.txt`) y `tlgd`
   (la tarjeta de «¡Subiste de rango!» sale hasta 1.5 s después de quitar el aviso de logro y tapó el perfil; ahora la espera y la

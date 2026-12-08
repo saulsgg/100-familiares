@@ -1,5 +1,6 @@
 /* lo nuevo de cada versión (sale una vez en el celular después de actualizarse) */
-const NEWS=[{v:'botones-v99',t:['🔇 Los efectos de los sets (Lava y los demás) ya no tienen sonido: se ven igual, pero en silencio.']},
+const NEWS=[{v:'botones-v100',t:['📡 Nuevo set «Holograma», el premio del 1.er lugar de la clasificatoria de diciembre: aura, letras, título, burbuja, fondo, caballo, entrada y 2 poderes. El 2.º lugar se lleva la burbuja y el fondo, y el 3.º la burbuja. Ya lo puedes ver con candado en el vestidor.']},
+{v:'botones-v99',t:['🔇 Los efectos de los sets (Lava y los demás) ya no tienen sonido: se ven igual, pero en silencio.']},
 {v:'botones-v98',t:['🤔 Cuando escriben algo parecido a una respuesta, la tele lo piensa un momento y, si significa lo mismo, cuenta solo. Ahora siempre está prendido.']},
 {v:'botones-v97',t:['📱 El juego en tu celular ahora se ve como en la tele: tablero rosa con su número de orilla dorada y las respuestas con letras de aeropuerto.',
  '✈️ La pregunta llega girando letra por letra, como los letreros de los aeropuertos.',
