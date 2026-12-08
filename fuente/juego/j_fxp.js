@@ -8,9 +8,8 @@
    tarjetas; teles viejas y modo ligero: versión simple. */
 
 /* ===================== LAVA (set «Kaiju volcán», 1.er lugar de noviembre 2026): fuego y lava ===================== */
-/* sus sonidos (dic 2026, los escogió el dueño entre 2 opciones de cada uno; todos CC0, autores en sounds/LEEME_sonidos.txt):
-   carga (sube 1.6 s), rugido, aliento (llamarada), pisotón (golpe grave) y explosión de fuego */
-['carga','rugido','aliento','pisoton','explosion'].forEach(n=>{FXSND['lava:'+n]='sounds/lava_'+n+'.mp3'});
+/* SIN SONIDOS (dic 2026, v99: el dueño quitó los sonidos de todos los sets: «no me gustaron»). Los kSnd('lava:…') de abajo
+   se quedan, pero como ya no hay archivo en FXSND van callados. */
 FXP.lava=(()=>{
   /* EL SET APROBADO (5.ª ronda, dic 2026: «excelente, ya quedó el kaiju»; la propuesta está en fuente/rediseno/vitrina/prop_lava5.js).
      Todo sale del mismo RAYO ATÓMICO DE LAVA (beam): las letras salen de él, la entrada nace de él y el robo grande es su barrido.
@@ -1324,7 +1323,7 @@ FXP.atmb=(()=>{const A=ATB,{CR,CRL,kA,kP,kC,f2,later,fxRect,ctr,pad,rel,ring,chr
    «Copia pirata» (st), MVP «Espectacular» (mv) y la burbuja «Ventana flotante» al mandar (bu). */
 FXP.holo=(()=>{
   const C='#2f8cff',CL='#9fd4ff',CW='#e6f6ff',Y='#ffe14d';
-  ['llegan','enciende','escaneo','escaneo2','junta','destello','chispa','golpe','imprime','sinsenal','falla','sale','llega'].forEach(n=>{FXSND['holo:'+n]='sounds/holo_'+n+'.mp3'});
+  /* sin sonidos (v99: el dueño quitó los de todos los sets): los SND('holo:…') de abajo van callados (no hay archivo en FXSND) */
   /* curvas */
   const E3o=u=>1-Math.pow(1-u,3),E3i=u=>u*u*u,E3io=u=>u<.5?4*u*u*u:1-Math.pow(2-2*u,3)/2,E5o=u=>1-Math.pow(1-u,5),CL01=u=>u<0?0:u>1?1:u;
   const CB={o:'cubic-bezier(.22,1,.36,1)',io:'cubic-bezier(.65,0,.35,1)',i:'cubic-bezier(.55,0,1,.45)',bk:'cubic-bezier(.34,1.56,.64,1)'};

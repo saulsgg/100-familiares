@@ -1,5 +1,6 @@
 /* lo nuevo de cada versión (sale una vez en el celular después de actualizarse) */
-const NEWS=[{v:'botones-v98',t:['🤔 Cuando escriben algo parecido a una respuesta, la tele lo piensa un momento y, si significa lo mismo, cuenta solo. Ahora siempre está prendido.']},
+const NEWS=[{v:'botones-v99',t:['🔇 Los efectos de los sets (Lava y los demás) ya no tienen sonido: se ven igual, pero en silencio.']},
+{v:'botones-v98',t:['🤔 Cuando escriben algo parecido a una respuesta, la tele lo piensa un momento y, si significa lo mismo, cuenta solo. Ahora siempre está prendido.']},
 {v:'botones-v97',t:['📱 El juego en tu celular ahora se ve como en la tele: tablero rosa con su número de orilla dorada y las respuestas con letras de aeropuerto.',
  '✈️ La pregunta llega girando letra por letra, como los letreros de los aeropuertos.',
  '😺 Tu animalito de arriba a la izquierda ya sale centrado y con su aura completa, del mismo tamaño que cuando vas a contestar.',

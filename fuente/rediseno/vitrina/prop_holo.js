@@ -19,7 +19,7 @@
 (()=>{const VIT=__j.vit,K=__j.fxk,{kR,kP,kA,kFx,kNow,kSnd,fxLay,fxDone,fxRect,fxClone}=K;
   const C='#2f8cff',CL='#9fd4ff',CW='#e6f6ff',Y='#ffe14d';
   /* ===== sonidos ===== */
-  ['llegan','enciende','escaneo','escaneo2','junta','destello','chispa','golpe','imprime','sinsenal','falla','sale','llega'].forEach(n=>{FXSND['holo:'+n]='sounds/holo_'+n+'.mp3'});
+  /* (v99) el dueño quitó los sonidos de todos los sets: ya no se registran ni existen los sounds/holo_*.mp3 */
   try{if(typeof ac==='function')ac();if(window.fxSndLoad)fxSndLoad()}catch(e){}
   let RATE=1;window.__vsnd=window.__vsnd||[];
   const SND=(n,ms,a)=>setTimeout(()=>kSnd('holo:'+n,0,a||1),Math.max(0,ms||0)); /* kSnd ya lo anota en __vsnd (j_fx.js) */

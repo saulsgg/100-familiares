@@ -23,8 +23,9 @@ function kQuake(sh,amp,dur,bl,lit,fl){sh=sh.filter(Boolean);fl=(fl||[]).filter(B
 
 
 /* ===== sonidos: SOLO archivos de verdad (dic 2026: los hechos con código se quitaron porque sonaban mal).
-   Cada paquete pone los suyos con su nombre propio, p. ej. FXSND['lava:rugido']='sounds/lava_rugido.mp3' (en j_fxp.js),
+   Cada paquete pondría los suyos con su nombre propio, p. ej. FXSND['lava:rugido']='sounds/lava_rugido.mp3' (en j_fxp.js),
    así dos sets en la misma partida no se pisan. Un nombre sin archivo va callado.
+   Dic 2026 (v99): el dueño quitó los sonidos de TODOS los sets («no me gustaron»): hoy FXSND va vacío y todo va callado.
    Se bajan y preparan con fxSndLoad() junto con los demás sonidos de la tele (loadSounds en new.js), para que suenen
    desde la primera vez (antes se bajaban al pedirlos y la primera vez iba callado). ===== */
 const KBUF={};
