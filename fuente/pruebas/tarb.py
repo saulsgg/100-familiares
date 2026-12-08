@@ -63,9 +63,7 @@ async def main():
         await g.wait_for_timeout(2500); x0=await g.evaluate('__j.R.x||0')
         await until(A,OPEN,15000); await A.click('#aski'); await A.keyboard.type('tomar',delay=20); await A.keyboard.press('Enter')
         await until(g,"!!document.querySelector('#arbm')&&!document.querySelector('#arbm').hidden",8000)
-        # la ventana «¿Cuenta?» va en medio de la pantalla y, según la pregunta que salga, puede quedar encima de esa ficha:
-        # se toca con un clic directo a la ficha (como el anfitrión con el mouse si la alcanzara)
-        await g.evaluate(f'document.querySelector(\'#board .tile[data-i="{n-2}"]\').click()'); await g.wait_for_timeout(600)
+        await g.click(f'#board .tile[data-i="{n-2}"]'); await g.wait_for_timeout(600)
         ok(await g.evaluate("document.querySelector('#arbm').hidden") and await g.evaluate(f'__j.R.rev[{n-2}]'),'si la pantalla destapa la ficha mientras espera, la pregunta se quita')
         await until(C,"!document.querySelector('#arbm')||document.querySelector('#arbm').hidden",4000); ok(True,'y también del celular del admin')
         await g.wait_for_timeout(3000)
