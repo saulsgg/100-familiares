@@ -78,7 +78,7 @@ async def main():
         # (desde el vestidor 2 de dic 2026, tocar algo con candado abre el probador, que dice qué hace y de dónde sale)
         await A.click('#profeq [data-cat=pw] .pw-lk'); await A.wait_for_timeout(400)
         ts=await A.evaluate('(document.querySelector("#vtry")||document.querySelector("#toast")||{}).textContent||""')
-        ok(n==5 and 'noviembre 2026' in ts,'lo que no tiene sale con candado (los 3 de Lava, el de «Papupistan» y el de «Caprini») y al tocarlo dice de dónde sale (%d): %s'%(n,ts[:80]))
+        ok(n==7 and 'noviembre 2026' in ts,'lo que no tiene sale con candado (los 3 de Lava, el de «Papupistan», el de «Caprini» y los 2 de «Holograma») y al tocarlo dice de dónde sale (%d): %s'%(n,ts[:80]))
         await A.evaluate("(()=>{const s=document.querySelector('#vtry');if(s)s.remove()})()")
         lk=await A.evaluate("(document.querySelector('#profeq [data-cat=pw] .pw-lk[data-pwid=papu_st]')||{}).textContent||''")
         ok('Papupistan' in lk and 'Regalo especial' in lk,'el de «Papupistan» dice que es regalo especial del set: '+lk[:90])
@@ -195,6 +195,13 @@ async def main():
           const el=document.querySelector('#tm1');for(const lite of [false,true]){await go(F.cl,{t:1,lite});await go(F.mv,{el,t:1,lite});}
           return [e,document.querySelectorAll('.kai-l').length,typeof ENT.X.kaiju,ENT.X.kaiju&&ENT.X.kaiju.ms]})()""")
         ok(r[0]==[] and r[1]==0 and r[2]=='function' and r[3]>=3600,'los efectos de Lava corren sin errores, se limpian solos y la entrada con marco está registrada: %s'%r)
+        # ---- el set «Holograma» (dic 2026): sus 13 sonidos y sus 2 poderes y su entrada corren sin errores, normales y ligeros
+        H=await g.evaluate('Object.keys(__j.efx.files).filter(n=>n.startsWith("holo:")).length')
+        ok(H==13,'Holograma trae sus 13 sonidos: %s'%H)
+        r=await g.evaluate("""(async()=>{const F=__j.fxp.holo,e=[];const go=async(f,o)=>{try{await Promise.race([Promise.resolve(f(o)),new Promise(r=>setTimeout(r,9000))])}catch(x){e.push(String(x))}};
+          const el=document.querySelector('#tm1');for(const lite of [false,true]){await go(F.st,{t:1,lite});await go(F.mv,{el,t:1,lite});}
+          return [e,document.querySelectorAll('.kai-l').length,typeof ENT.X.holo,ENT.X.holo&&ENT.X.holo.ms,typeof window.__holoWr,__j.pow.pwr.holo_st.fx+__j.pow.pwr.holo_mv.fx]})()""")
+        ok(r[0]==[] and r[1]==0 and r[2]=='function' and r[3]>=3600 and r[4]=='function' and r[5]=='holoholo','los efectos de Holograma corren sin errores, se limpian solos, y la entrada, las letras y los 2 poderes están registrados: %s'%r)
         print('errores',errs); await b.close()
     if bad: print('NO PASÓ:',bad)
 asyncio.run(main())
