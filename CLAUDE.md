@@ -58,6 +58,9 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 - **Demo rápida primero (regla del dueño, dic 2026; vale para todo)**: antes de hacer algo visual grande, mandarle una
   **demo rápida y sencilla** (máximo 20 a 30 minutos de trabajo, aunque se vea a medio hacer) solo para ver si se entendió
   la idea. Con su luz verde, se termina y se pule. **Nunca tardar horas en una demo antes de que él la vea.**
+- **Sin sonidos en los sets** (dic 2026, v99: «vamos a quitarle sonido a todos los sets, no me gustaron»): los poderes,
+  entradas, letras y demás piezas de los sets no suenan (Lava, Papupistan, Caprini, Atemporal, Holograma y los que vengan).
+  No agregarles sonidos salvo que él lo pida.
 - El juego tiene que seguir funcionando en teles viejas (LG con Chrome 79): nada de sintaxis/APIs nuevas sin respaldo
   (`fuente/juego/errbox.js` trae los parches) y el modo ligero (`lite.css`) apaga animaciones pesadas.
   - **Revisión dic 2026 (v82)**: se probó con un «modo Chrome 79» (en la carpeta de borradores: quita del Chromium de
@@ -419,7 +422,7 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
   (Ya no: ahora es regalo, ver «Sets de regalo» abajo.) **Cómo se ganaba**: `SETCH` en `eventos.js` = cadena de 7 misiones (una nueva cada 3 días desde el 6 de dic.; cuentan desde que
   se abren; lógica `ch…` en `diario.js`, tarjeta en «Hoy», guardado en `PF.mi.ch` y `PF.rw['ch:papu:i']`); del 27 al 31 de dic.
   las piezas 1 a 5 se compran a 1500 🪙; el aura y el poder solo con misiones. `setTxt()` dice de dónde sale cada pieza.
-  Sin sonidos todavía (se escogen como los de Lava). Prueba: `tpapu` (también `taura`, que ya cuenta 24 auras con la de Caprini y la del pase de Navidad; la versión quieta de las auras quita también `animateMotion`).
+  Sin sonidos (desde la v99 ningún set suena). Prueba: `tpapu` (también `taura`, que ya cuenta 24 auras con la de Caprini y la del pase de Navidad; la versión quieta de las auras quita también `animateMotion`).
   🔁 **Papupistan v2 (dic 2026, lo pidió el dueño: «más fotogramas, alineados, fluidos, como el Sandevistan»)**: los ecos ya no son
   copias rellenas (se amontonaban como un bloque verde) sino **ecos de luz** (`wire()` en `FXP.papu`, `j_fxp.js`: solo contorno de
   color, letras y dibujos teñidos, del aguamarina al amarillo con `EC(u)`). Robo: 12 ecos por ficha dibujan el camino al marcador
@@ -726,7 +729,7 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     hace `tic` como la del creador; en la vitrina además gotea y echa vapor con `FXP.lava.bu`). `cl` (ganar sin robos) se quedó igual. Mini demos
     del vestidor (`pdPlay` en `vest2.js`) y vitrina `VIT.SETS.lava` (`?vit=lava`) con lo nuevo → `fuente/rediseno/vitrina/lava.mp4`.
     Sonidos: solo los `FXSND['lava:…']` de siempre (el MVP ya no usa `lava:aliento`). Ligero/tele vieja: las versiones simples de antes.
-    Pruebas: `tpow` (sonidos del MVP), `tregalo` (nombre del MVP), más las de siempre.
+    Pruebas: `tpow` (que ningún set suene, desde la v99), `tregalo` (nombre del MVP), más las de siempre.
     ✅ **También en la v93: «¿Cuenta?» solo lo decide el admin** (dic 2026, lo pidió el dueño: votaron dos jugadores y se
     decidió solo sin que él votara). Cuando lo que escribieron «casi» es una respuesta (`arbStart` en `j_ask.js`), la pregunta solo
     le llega al celular con la llave de anfitrión (`arbTo`; si ese celular se reconecta o se vuelve admin a media pregunta, se le
@@ -833,6 +836,8 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
 ✅ **v96 (dic 2026, el dueño aprobó las 4 demos)**: títulos con efecto propio (ver «Títulos con efecto propio»), Atemporal B
 «Tiempo borrado» para el creador (ver el set «Atemporal»), el burrito de posada del nivel 30 del Pase de Navidad y las parejas en la
 sala (hilo de luz y entrada juntos, ver «Parejas en la sala» en «Logros de dupla»).
+✅ **v99 (8 dic 2026, lo pidió el dueño: «vamos a quitarle sonido a todos los sets, no me gustaron»)**: ningún set suena
+(se quitaron `FXSND['lava:…']` y `sounds/lava_*.mp3`; los `kSnd` se quedan, callados). `tpow` revisa que no haya sonidos de sets.
 ✅ **v97 (dic 2026, lo pidió el dueño con una captura de su Android; aprobada y publicada el 8 dic)**: la vista
 propia del celular (`#v-play.gvn.gvon`) igual que la tele.
 - **Tablero «Rosa mexicano»** (bloque «v97» al final de `app.css`): fichas **rosas** (con el visto bueno pidió «rosas, no moradas»;
@@ -1467,7 +1472,8 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
   - **Ganar sin que les roben**: lluvia de brasas, destello y temblor corto.
 - **Paquete de efectos por set**: todo en un solo lugar del código; cada set futuro solo define sus efectos (Lava: fuego
   y lava; otros: hielo, rayo, etc.).
-- Teles viejas y modo ligero: versión simple. Sonidos: ✅ **v84** (dic 2026): el dueño pidió buscarlos y escogió de 2
+- Teles viejas y modo ligero: versión simple. Sonidos: ❌ **quitados en la v99** (dic 2026: «vamos a quitarle sonido a todos
+  los sets, no me gustaron»; ya no hay `FXSND` ni `sounds/lava_*.mp3`, todo va callado). Lo de antes: ✅ **v84** (dic 2026): el dueño pidió buscarlos y escogió de 2
   opciones cada uno (paquetes CC0 de OpenGameArt, Kenney y lentikula, bajados de copias en GitHub porque esos sitios están
   bloqueados en el entorno; autores en `sounds/LEEME_sonidos.txt`): `sounds/lava_{carga,rugido,aliento,pisoton,explosion}.mp3`,
   en `FXSND['lava:…']` (`j_fxp.js`; cada set con su prefijo para no pisarse). MVP: carga → rugido → aliento con la
@@ -1520,7 +1526,7 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
     fila aunque cambie de tamaño).
     `domMorph` (`j_sala.js`) no toca los hijos con `data-fxk` ni los atributos `data-fx…` al redibujar. En ligero, solo
     un brillo naranja por dentro del borde. Las entradas propias (`XFX`) ya no llevan el destello de afuera al terminar.
-    Sus sonidos (v84) van en `FXSND['lava:…']` (ver «Sonidos» arriba). El aura de Lava es `AU.kaiju` en `auras.js`
+    Sus sonidos (v84) iban en `FXSND['lava:…']`; desde la v99 ya no suena (ver «Sonidos» arriba). El aura de Lava es `AU.kaiju` en `auras.js`
     (v80, aprobada: «se ve maravilloso»; anillo de magma con rayos morados y 3 cristales de ámbar de su espalda en la
     insignia; antes era un aro con franjas que «parecía el de tres tristes tigres»). Todo con su versión ligera. Para otro set solo se agrega su objeto
     `FXP.hielo={…}`.

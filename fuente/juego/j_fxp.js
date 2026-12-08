@@ -8,9 +8,8 @@
    tarjetas; teles viejas y modo ligero: versión simple. */
 
 /* ===================== LAVA (set «Kaiju volcán», 1.er lugar de noviembre 2026): fuego y lava ===================== */
-/* sus sonidos (dic 2026, los escogió el dueño entre 2 opciones de cada uno; todos CC0, autores en sounds/LEEME_sonidos.txt):
-   carga (sube 1.6 s), rugido, aliento (llamarada), pisotón (golpe grave) y explosión de fuego */
-['carga','rugido','aliento','pisoton','explosion'].forEach(n=>{FXSND['lava:'+n]='sounds/lava_'+n+'.mp3'});
+/* SIN SONIDOS (dic 2026, v99: el dueño quitó los sonidos de todos los sets: «no me gustaron»). Los kSnd('lava:…') de abajo
+   se quedan, pero como ya no hay archivo en FXSND van callados. */
 FXP.lava=(()=>{
   /* EL SET APROBADO (5.ª ronda, dic 2026: «excelente, ya quedó el kaiju»; la propuesta está en fuente/rediseno/vitrina/prop_lava5.js).
      Todo sale del mismo RAYO ATÓMICO DE LAVA (beam): las letras salen de él, la entrada nace de él y el robo grande es su barrido.

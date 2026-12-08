@@ -89,6 +89,7 @@ referencia que hace el dueño en Gemini, se calca a vector y se lleva al estilo 
    - SONIDO PROPIO (nada de películas): carga, rugido, disparo, pisotón y golpe. Volumen moderado y se calla con el modo
      silencio del juego. Dic 2026: los sintetizados con código se QUITARON (sonaban mal); solo suenan los archivos que
      mande el dueño (de Pixabay), en FXSND de j_fx.js ({nombre: url}). Sin archivo, ese momento va callado.
+     Dic 2026 (v99): el dueño quitó los sonidos de TODOS los sets; hoy no suena ninguno (FXSND vacío).
    - TELES VIEJAS Y MODO LIGERO: versión simple (silueta quieta, rayo de CSS, sin temblor ni partículas).
    Cómo está hecho en j_kai.js (para copiarlo a otro kaiju):
    - kHead(): tres canvas: la silueta (las piezas pintadas de oscuro, cuello que se desvanece y desenfoque que baja al
