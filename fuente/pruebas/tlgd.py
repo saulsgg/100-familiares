@@ -121,7 +121,10 @@ async def main():
         await pe(D,'sxs','{n:7}'); await pe(C,'sxs','{n:6}')
         ok(await D.evaluate('!!__pf.PF.ach.seissiete&&__pf.PF.c.sx7===1') and await C.evaluate('!!__pf.PF.ach.seissiete&&__pf.PF.c.sx6===1'),'6 y 7 atinadas en el mismo equipo → «Seis siete» a los dos')
         for q in (C,D):
-            await q.evaluate("document.querySelector('#unl').hidden=true"); await q.wait_for_timeout(200)
+            # la tarjeta del rango (clas.js) espera a que se quite el aviso de logro y sale hasta 1.5 s después: se espera y se cierra
+            # (un jugador la cierra con «¡Va!»)
+            await q.evaluate("document.querySelector('#unl').hidden=true"); await q.wait_for_timeout(1700)
+            await q.evaluate("(()=>{const v=document.querySelector('#rkres');if(v)v.hidden=true})()"); await q.wait_for_timeout(200)
             await q.evaluate("document.querySelector('#v-home [data-prof]').click()"); await q.wait_for_timeout(300); await q.click('[data-ptab=v]'); await q.wait_for_timeout(200)
             await q.evaluate("document.querySelector('#vslots [data-vcat=t]').click()"); await q.wait_for_timeout(200)
         ok(await D.evaluate("!!document.querySelector('#profeq [data-g=t][data-v=tp_seven]')&&!document.querySelector('#profeq [data-g=t][data-v=tp_six]')"),'a Dani (el de 7) le sale el título «Seven»')
