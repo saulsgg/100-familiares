@@ -833,6 +833,10 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
 ✅ **v96 (dic 2026, el dueño aprobó las 4 demos)**: títulos con efecto propio (ver «Títulos con efecto propio»), Atemporal B
 «Tiempo borrado» para el creador (ver el set «Atemporal»), el burrito de posada del nivel 30 del Pase de Navidad y las parejas en la
 sala (hilo de luz y entrada juntos, ver «Parejas en la sala» en «Logros de dupla»).
+✅ **v98 (8 dic 2026, publicada; lo pidió el dueño)**: la IA de respuestas parecidas siempre prendida (sin opción en Ajustes) y en el
+tablero «🤔 Pensando…» sin robot (ver «IA para respuestas parecidas» en la v94). Ronda completa: 121 bien.
+⚠️ **Ojo al publicar desde la rama de trabajo**: desde la noche del 8 dic trae el set «Holograma» **sin aprobar** (ver «Set cyberpunk de
+diciembre»). Mientras no lo apruebe, publicar solo el commit de lo aprobado (`git push origin <commit>:main`), no la punta de la rama.
 ✅ **v97 (dic 2026, lo pidió el dueño con una captura de su Android; aprobada y publicada el 8 dic)**: la vista
 propia del celular (`#v-play.gvn.gvon`) igual que la tele.
 - **Tablero «Rosa mexicano»** (bloque «v97» al final de `app.css`): fichas **rosas** (con el visto bueno pidió «rosas, no moradas»;
@@ -1330,7 +1334,7 @@ anuncios flotantes; colores **azul eléctrico y amarillo neón**.
   Wyzowl, CC0, copia en npm `@fastmotion/sfx`; créditos en `sounds/LEEME_sonidos.txt`): `FXSND['holo:…']`. **`grabar.py` ya mete el
   sonido al video**: la página anota cada sonido en `window.__vsnd` (`{n,t:Date.now(),a,r}`; en cámara lenta suenan más graves).
 - ✅ **Le gustó la 2.ª demo** (8 dic 2026: «haz el set completo con ese mismo nivel de pulido en todas las piezas»).
-- 🧩 **Set completo, YA EN EL JUEGO en la rama `holo-set`** (noche del 8 dic 2026; **sin publicar**: video `fuente/rediseno/vitrina/holo.mp4`
+- 🧩 **Set completo, YA EN EL JUEGO en la rama de trabajo (y en `holo-set`)** (noche del 8 dic 2026; **sin publicar**: video `fuente/rediseno/vitrina/holo.mp4`
   esperando su visto bueno; lo graba `PORT=… python3 fuente/rediseno/vitrina/grabar.py holo`). Ids (`set` del 1.er lugar de diciembre,
   `TPSETS['2026-12']` en `tienda.js`, todas `r:5,ns:1,tp:1`; 2.º lugar burbuja y fondo; 3.º burbuja):
   - **Entrada** `ce_holo` «Proyección» = `FXP.holo.ent` (`j_fxp.js`, 3.9 s; ligera `entLite` 3.2 s) y la versión chica `CARD.holo`
