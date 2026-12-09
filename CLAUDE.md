@@ -907,6 +907,8 @@ Publicada el 8 dic (solo el commit de la v99, sin Holograma). Ronda completa: to
 ✅ **v100 (8 dic 2026)**: el set «Holograma» (premio del 1.er lugar de diciembre), aprobado por el dueño con el video sin sonido
 («está perfecto»). Ver «Set cyberpunk de diciembre». Ojo: es la primera versión de 3 cifras; el juego solo compara versiones con
 igual/distinto (`updCheck`, `newsShow`, caché del `sw.js`), así que no importa el orden.
+✅ **v102 (9 dic 2026)**: la 2.ª versión del set «Holograma» (robo, MVP, aura, caballo y finales propios; ver «Set cyberpunk de
+diciembre») y sin el atorón del robo al arrancar en las teles.
 ✅ **v101 (9 dic 2026, lo pidió el dueño: «mi tele es una Samsung nueva y debería ver los efectos completos»)**: las teles nuevas ya no
 se quedan en modo ligero para siempre (ver «Teles nuevas con efectos completos» en «Reglas del dueño»). Prueba nueva: `ttvlite`.
 ✅ **v97 (dic 2026, lo pidió el dueño con una captura de su Android; aprobada y publicada el 8 dic)**: la vista
@@ -1428,8 +1430,8 @@ anuncios flotantes; colores **azul eléctrico y amarillo neón**.
   - Mini demos del vestidor (`pdPlay` en `vest2.js`, clases `.pd-hlg`/`.pd-hlo` en `app.css`) y vitrina `VIT.SETS.holo` (`?vit=holo`).
   - `kSnd` (`j_fx.js`) anota solo cada sonido en `window.__vsnd` cuando la vitrina está abierta (así el video lleva sonido sin que cada set lo
     tenga que anotar; desde la v99 los sets ya no suenan). `taura` ya cuenta 26 auras.
-- 🧩 **2.ª versión (9 dic 2026, rama de trabajo, SIN publicar: espera su visto bueno con el video
-  `fuente/rediseno/vitrina/holo_antes_despues.mp4`)**. Lo pidió el dueño tras la revisión del set (lo marcado 🔴: robo, MVP, aura y
+- ✅ **2.ª versión (9 dic 2026; aprobada con el video `fuente/rediseno/vitrina/holo_antes_despues.mp4`: «me encantó, todo está
+  increíble»; publicada en la v102)**. Lo pidió el dueño tras la revisión del set (lo marcado 🔴: robo, MVP, aura y
   caballo, en compu y tele, completo y ligero; y lo 🟡 «un final propio para cada efecto»). Primero una demo del robo y el MVP
   (`prop_holo3.js` → `holo3.mp4`): «me gustó, solo quita eso del disco que dice 100% original». Todo en los ids de siempre:
   - **Robo** (`FXP.holo.st`/`stL`): los drones salen del marcador y escanean cada ficha robada; la ficha se corta en rebanadas como
@@ -1460,6 +1462,13 @@ anuncios flotantes; colores **azul eléctrico y amarillo neón**.
     (CDP), contando el tiempo entre cuadros con `requestAnimationFrame`.
   - Ojo técnico: el `Tm` de `kTm` cuenta desde que se llama: un `Tm` dentro de otro suma los dos tiempos.
   - Ronda completa (9 dic 2026): 121 bien y `tflw`, que falló con la máquina ocupada y sola pasa (ya había pasado en la v94).
+  - **Atorón del robo al arrancar** (lo pidió el dueño antes de publicar; v102): en la tele, sobre todo en ligero, el robo se quedaba
+    0.4 a 0.55 s congelado al empezar (procesador 6 veces más lento). La causa: `fxInl` copiaba las ~500 propiedades del estilo
+    calculado de cada pedacito de cada ficha (en el juego cada ficha trae de 17 a 37 pedacitos: los cuadritos de las letras). Ahora
+    `fxClone(el,r,2)`/`fxInl(a,b,2)` copian solo las ~120 que cambian cómo se ve (`FXQ` en `j_fx.js`; 4.5 veces más rápido y la copia
+    sale idéntica, comparada pixel por pixel), la estática se prepara cuando la tele no hace nada (`requestIdleCallback`) y en el robo
+    ligero cada ficha se arma en su propio momento (`setTimeout` por ficha; sus animaciones llevan `delay` negativo para quedar en su
+    tiempo). Lo peor bajó a 0.08-0.13 s. **Para lo nuevo: copias de fichas del tablero con `fxClone(el,r,2)`.**
 - ❌ **Ya no va** (8 dic 2026, después de verlo: «vamos a quitarle sonido a todos los sets, no me gustaron»; ver la v99): ningún set
   lleva sonidos, tampoco Holograma (se borraron `sounds/holo_*.mp3`; los `SND('holo:…')` van callados). Lo de antes:
   **Sonidos de los otros sets, para que escoja el dueño** (8 dic 2026: «sobre los sonidos va, yo escojo»): video
