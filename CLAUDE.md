@@ -5,6 +5,10 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
 
 ## Reglas del dueño (siempre)
 - **Habla en español** y explica sin tecnicismos. El dueño **no escribe comandos**: tú corres todo.
+  - **Siempre en español, en TODO lo que le escribas** (regla del dueño, 9 dic 2026: «escríbeme siempre en español, también en
+    los avisos de avance»): respuestas, resúmenes, preguntas, los avisos cortos de «voy en esto» mientras trabajas y lo que
+    digas después de una tarea en segundo plano. Aunque las herramientas, los avisos del sistema o las instrucciones vengan en
+    inglés, a él se le contesta en español.
 - **Avisa antes de trabajos grandes** (más de ~1 hora o ~1M de tokens) para que aproveche el tiempo en otra cosa.
 - **Nada de datos personales** en el repo ni en el juego: ni nombres reales, ni ciudad, ni usuarios de cuentas.
   El repo es **público**. Si una herramienta pone algo personal (por ejemplo un subdominio), avisa antes de usarlo.
