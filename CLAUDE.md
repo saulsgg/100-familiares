@@ -1428,6 +1428,37 @@ anuncios flotantes; colores **azul eléctrico y amarillo neón**.
   - Mini demos del vestidor (`pdPlay` en `vest2.js`, clases `.pd-hlg`/`.pd-hlo` en `app.css`) y vitrina `VIT.SETS.holo` (`?vit=holo`).
   - `kSnd` (`j_fx.js`) anota solo cada sonido en `window.__vsnd` cuando la vitrina está abierta (así el video lleva sonido sin que cada set lo
     tenga que anotar; desde la v99 los sets ya no suenan). `taura` ya cuenta 26 auras.
+- 🧩 **2.ª versión (9 dic 2026, rama de trabajo, SIN publicar: espera su visto bueno con el video
+  `fuente/rediseno/vitrina/holo_antes_despues.mp4`)**. Lo pidió el dueño tras la revisión del set (lo marcado 🔴: robo, MVP, aura y
+  caballo, en compu y tele, completo y ligero; y lo 🟡 «un final propio para cada efecto»). Primero una demo del robo y el MVP
+  (`prop_holo3.js` → `holo3.mp4`): «me gustó, solo quita eso del disco que dice 100% original». Todo en los ids de siempre:
+  - **Robo** (`FXP.holo.st`/`stL`): los drones salen del marcador y escanean cada ficha robada; la ficha se corta en rebanadas como
+    tele sin señal (`slices`/`sliceGo`), su copia de holograma se despega y vuela al marcador llenando un pedazo de su aro, y la de
+    verdad queda «SIN SEÑAL» con estática (`noiseURL`). Final propio: el aro se cierra con una onda amarilla, una línea de luz vuelve
+    a imprimir el marcador y salen cuadritos de luz. Ya sin el sello «100% ORIGINAL» de la demo. La ficha de los puntos vuela
+    escondida y llega en el final; el letrero (`.rib.fx-holo`) sale después.
+  - **MVP** (`FXP.holo.mv`/`mvL`, `mvLay`): 4 drones dibujan un espectacular en el cielo, detrás de tu tarjeta se levanta tu animalito
+    GIGANTE de holograma (`artOnly`: solo el dibujo, sin placa), arriba «★ ESTRELLA DE LA NOCHE ★» en neón (sin repetir MVP ni el
+    nombre), aplausómetros, reflectores y, de final, flashes de estreno; se dobla en una raya que se mete a tu tarjeta (`.fx-hlmv`).
+  - **Aura** `AU.holo` (2.ª): aros más gruesos, aro punteado azul y otro amarillo que giran al revés, el dron que pasa por detrás y
+    por delante, esquinas amarillas SIEMPRE a la vista (se abren al reimprimir y se cierran parpadeando) y cada 4 s una línea que te
+    reimprime con velo azul y rayitas de holograma (recortado al círculo, `pK`). La versión quieta: lo que empieza escondido empieza
+    en 0 (`still()` toma el primer valor).
+  - **Caballo**: `hrHolo()` en `avatars.js` (envuelve a `horseSVG0`): transparente como vidrio con la orilla clara; estela `.hr-hlt`
+    de 12 cuadritos de luz que se quedan atrás (`cmd.css`) y sin polvito; en ligero 6 cuadritos y sin el dron.
+  - **Finales propios** (antes todos usaban el mismo destello con marco amarillo, `rem()`): entrada = la mira amarilla del aura se
+    cierra sobre tu tarjeta (`lockOn`) y su luz sube en cuadritos a los drones, que se van con ella (ligera: 4 esquinas y 12 cuadritos
+    de `div`); letras = la línea del proyector se pone amarilla y se recoge al centro, y la palabra da un brinquito de señal letra por
+    letra (con los colores separados un instante) soltando un cuadrito de luz; la sencilla (`wrHoloIn` en `logros.js`, que ahora
+    también usa el modo ligero) hace el brinquito.
+  - **Que no se trabe en la tele**: el brillo del holograma (4 sombras) va en una capa quieta y la copia va congelada (`.hl-frz`,
+    `pauseAnimations`); antes se recalculaba cada cuadro porque las rayitas se movían debajo. `fxClone(el,r,1)`/`fxInl(a,b,1)` no
+    copian el estilo de lo de adentro de los dibujos SVG (el MVP ligero se congelaba 1.3 s al empezar en un procesador lento; ahora
+    0.17 s) y el robo hace una sola copia por ficha. Medido en la vitrina con el procesador 4 veces más lento (cuadros por segundo):
+    entrada 45, letras 48, robo 41, MVP 38, aura 51, caballo 57 (como referencia, Lava robo 33 y MVP 41, Atemporal B robo 43); la
+    ligera con el procesador 6 veces más lento, de 52 a 59. Cómo se midió: la vitrina con un solo paso y `Emulation.setCPUThrottlingRate`
+    (CDP), contando el tiempo entre cuadros con `requestAnimationFrame`.
+  - Ojo técnico: el `Tm` de `kTm` cuenta desde que se llama: un `Tm` dentro de otro suma los dos tiempos.
 - ❌ **Ya no va** (8 dic 2026, después de verlo: «vamos a quitarle sonido a todos los sets, no me gustaron»; ver la v99): ningún set
   lleva sonidos, tampoco Holograma (se borraron `sounds/holo_*.mp3`; los `SND('holo:…')` van callados). Lo de antes:
   **Sonidos de los otros sets, para que escoja el dueño** (8 dic 2026: «sobre los sonidos va, yo escojo»): video
