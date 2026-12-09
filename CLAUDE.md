@@ -909,6 +909,11 @@ Publicada el 8 dic (solo el commit de la v99, sin Holograma). Ronda completa: to
 igual/distinto (`updCheck`, `newsShow`, caché del `sw.js`), así que no importa el orden.
 ✅ **v102 (9 dic 2026)**: la 2.ª versión del set «Holograma» (robo, MVP, aura, caballo y finales propios; ver «Set cyberpunk de
 diciembre») y sin el atorón del robo al arrancar en las teles. Ronda completa: 122 bien, ninguna falla.
+✅ **v103 (9 dic 2026, lo pidió el dueño antes de dejar el juego en pausa; «no hagas nada más»)**: las apuestas de los de «Solo
+ver» ya se cobran al terminar. Antes la tele mandaba el «fin» solo a quien tenía equipo (`j_ev.js`), así que al espectador nunca le
+llegaba y solo se le devolvía a las 6 h. Ahora a los que no tienen equipo les manda `{t:'x',k:'betfin',w,pod:[{uid,r}]}` y `grupo.js`
+cobra con `settle()` (lo mismo que hace con «fin»; sin anotar la partida como jugada). `tbet` ya revisa a un espectador que apuesta.
+**En pausa por ahora** (lo dijo el dueño): las mejoras de Papupistan (la revisión con 🔴/🟡 ya se le dio) y las funciones a medias.
 ✅ **v101 (9 dic 2026, lo pidió el dueño: «mi tele es una Samsung nueva y debería ver los efectos completos»)**: las teles nuevas ya no
 se quedan en modo ligero para siempre (ver «Teles nuevas con efectos completos» en «Reglas del dueño»). Prueba nueva: `ttvlite`.
 ✅ **v97 (dic 2026, lo pidió el dueño con una captura de su Android; aprobada y publicada el 8 dic)**: la vista
@@ -1219,7 +1224,8 @@ imagen de 3 animalitos para adjuntar están en `fuente/conductor/`) y qué **log
   (`#wkbtn` en la sala). En el celular: «📜 Mis partidas» (`PF.hist`, 20 últimas, y torneos) en el perfil. Prueba: `tgrp2`.
 - **Apuestas** (`grupo.js` en el celular, `betOk/betSend` en la tele; demo): antes de la 1.ª ronda, hasta el 20 % de tus
   fichas (mín. 10); equipo ganador paga ×2, MVP ×3; con empate se devuelve; si en 6 h no hay final, se devuelve. **Quien
-  juega solo puede apostar por su equipo y por alguien de su equipo** (para que nadie gane dejándose perder). Prueba: `tbet`.
+  juega solo puede apostar por su equipo y por alguien de su equipo** (para que nadie gane dejándose perder); quien solo ve
+  apuesta a lo que quiera y cobra con el aviso `betfin` (v103). Prueba: `tbet`.
 - **Torneo** (`fuente/juego/j_tor.js`, demo): el anfitrión lo empieza (panel 🎛 del celular o botones de la sala) de 3, 4
   o 5 partidas; puntos por jugador: ganar 3, empate 1, MVP +2, SVP +1 (desempate: ganadas, luego atinadas). Tabla en la
   sala, chip en el marcador y ceremonia con podio; 1.º título «Campeón del torneo» (`tp_torneo`) y 500 🪙, 2.º 250,
