@@ -1365,15 +1365,19 @@ FXP.holo=(()=>{
     kA(e,[{opacity:0},{opacity:1,offset:o.i},{opacity:1,offset:o.o},{opacity:0}],{duration:o.ms,easing:CB.io,fill:'both'});return e};
   /* ===== el holograma: copia teñida de azul, con rayas, banda de luz, brillo alrededor y orillas de color ===== */
   const tint=()=>{if(document.getElementById('hlTint'))return;const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','0');s.setAttribute('height','0');s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0';
-    s.innerHTML='<filter id="hlTint" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".202 .679 .069 0 -.15  .191 .644 .065 0 .05  .149 .501 .051 0 .4  0 0 0 1 0"/></filter>';document.body.appendChild(s)};
+    s.innerHTML='<filter id="hlTint" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".202 .679 .069 0 -.15  .191 .644 .065 0 .05  .149 .501 .051 0 .4  0 0 0 1 0"/></filter>';document.body.appendChild(s);const st=document.createElement('style');st.textContent='.hl-frz,.hl-frz *,.hl-frz *::before,.hl-frz *::after{animation:none!important;transition:none!important}';document.head.appendChild(st)};
   function holo(F,el,o){tint();o=o||{};const r=o.r||fxRect(el),cs=getComputedStyle(el),k=r.width/(el.offsetWidth||r.width||1),rad=o.rad!=null?o.rad:(parseFloat(cs.borderTopLeftRadius)||0)*k;
-    const w=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;isolation:isolate;opacity:0;will-change:opacity,clip-path,transform;transform-origin:50% 50%;
-      filter:drop-shadow(1.5px 0 0 rgba(255,80,150,.32)) drop-shadow(-1.5px 0 0 rgba(80,235,255,.42)) drop-shadow(0 0 3px rgba(140,200,255,.85)) drop-shadow(0 0 12px rgba(47,140,255,.5))`);
+    /* (dic 2026, para que no se trabe en la tele) el brillo (4 sombras de luz) va en una capa QUIETA (g): se dibuja una sola vez y luego
+       solo se mueve; antes iba sobre todo el holograma y, como las rayitas se mueven debajo, se volvía a calcular en cada cuadro.
+       Por lo mismo, la copia va congelada (sin sus animaciones). */
+    const w=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;isolation:isolate;opacity:0;will-change:opacity,transform;transform-origin:50% 50%`);
     if(o.before)F.insertBefore(w,o.before);
-    const inn=kP(w,'left:0;top:0;width:100%;height:100%');
-    if(!o.nobg)kP(inn,`left:0;top:0;width:100%;height:100%;border-radius:${rad}px;background:linear-gradient(180deg,rgba(90,170,255,.12),rgba(47,140,255,.04))`);
-    const c=fxClone(el,r);c.style.left='0';c.style.top='0';c.style.filter='url(#hlTint)';inn.appendChild(c);
-    const sl=kP(inn,`left:0;top:0;width:100%;height:100%;border-radius:${rad}px;overflow:hidden;mix-blend-mode:screen`);
+    const inn=kP(w,'left:0;top:0;width:100%;height:100%'),g=kP(inn,`left:0;top:0;width:100%;height:100%;
+      filter:drop-shadow(1.5px 0 0 rgba(255,80,150,.32)) drop-shadow(-1.5px 0 0 rgba(80,235,255,.42)) drop-shadow(0 0 3px rgba(140,200,255,.85)) drop-shadow(0 0 12px rgba(47,140,255,.5))`);
+    if(!o.nobg)kP(g,`left:0;top:0;width:100%;height:100%;border-radius:${rad}px;background:linear-gradient(180deg,rgba(90,170,255,.12),rgba(47,140,255,.04))`);
+    const c=o.cl?o.cl.cloneNode(true):fxClone(el,r,1);c.style.left='0';c.style.top='0';c.style.filter='url(#hlTint)';c.classList.add('hl-frz');g.appendChild(c);
+    try{(c.tagName==='svg'?[c]:[]).concat([].slice.call(c.querySelectorAll('svg'))).forEach(v=>{try{v.pauseAnimations()}catch(e){}})}catch(e){}
+    const sl=kP(inn,`left:0;top:0;width:100%;height:100%;border-radius:${rad}px;overflow:hidden`);
     const ln=kP(sl,`left:0;top:-8px;width:100%;height:calc(100% + 16px);background:repeating-linear-gradient(0deg,rgba(170,220,255,.2) 0 1px,transparent 1px 4px)`);
     kA(ln,[{transform:'translateY(0)'},{transform:'translateY(4px)'}],{duration:260,iterations:Infinity,easing:'linear'});
     const bh=Math.max(14,r.height*.35),bd=kP(sl,`left:0;top:0;width:100%;height:${bh}px;background:linear-gradient(180deg,transparent,rgba(200,235,255,.34),transparent)`);
@@ -1387,7 +1391,7 @@ FXP.holo=(()=>{
       if(i===n)op=o.base||.92;K.push({opacity:+op.toFixed(3),offset:u});J.push({transform:`translateX(${jx.toFixed(1)}px)`,offset:u})}
     kA(H.w,K,{duration:ms,delay:o.d||0,easing:'linear',fill:'both'});kA(H.inn,J,{duration:ms,delay:o.d||0,easing:'steps(1,end)',fill:'none'})};
   /* la cosa de verdad, a color, ENCIMA del fondo oscuro (lo de verdad queda debajo hasta que el fondo se va) */
-  const real=(F,el,before,par,ox,oy)=>{const r=fxRect(el),w=kP(par||F,`left:${r.left-(ox||0)}px;top:${r.top-(oy||0)}px;width:${r.width}px;height:${r.height}px;transform-origin:50% 50%`),c=fxClone(el,r);
+  const real=(F,el,before,par,ox,oy)=>{const r=fxRect(el),w=kP(par||F,`left:${r.left-(ox||0)}px;top:${r.top-(oy||0)}px;width:${r.width}px;height:${r.height}px;transform-origin:50% 50%`),c=fxClone(el,r,1);
     c.style.left='0';c.style.top='0';w.appendChild(c);if(before&&!par)F.insertBefore(w,before);return w};
   const pop=(el,k,ms)=>{kA(el,[{transform:'scale(1)',filter:'brightness(1)'},{transform:`scale(${k})`,filter:'brightness(1.9) saturate(1.2)',offset:.22},{transform:'scale(1)',filter:'brightness(1)'}],{duration:ms||560,easing:CB.o,fill:'none'})};
   /* remate de luz sobre un rectángulo: destello, aro amarillo y aro azul que se abren, raya de luz de lado a lado y chispas */
@@ -1580,7 +1584,7 @@ FXP.holo=(()=>{
       K.push({transform:`translate(${px.toFixed(1)}px,${py.toFixed(1)}px) rotate(${ro.toFixed(2)}deg) scale(${s.toFixed(3)})`,offset:u})}
     return K};
   /* la ficha en rebanadas (copias a color), lista y escondida: lo caro se arma al principio, no cuando se ve */
-  const slices=(F,el,r,before,n,cs)=>{const w=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;opacity:0`),c0=fxClone(el,r),S=[];c0.style.left='0';c0.style.top='0';
+  const slices=(F,el,r,before,n,cs,cl)=>{const w=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;opacity:0`),c0=cl?cl.cloneNode(true):fxClone(el,r,1),S=[];c0.style.left='0';c0.style.top='0';
     if(before)F.insertBefore(w,before);
     for(let k=0;k<n;k++){const s=kP(w,`left:0;top:0;width:100%;height:100%;clip-path:inset(${(k/n*100).toFixed(2)}% -40px ${(100-(k+1)/n*100).toFixed(2)}% -40px)${cs?';filter:drop-shadow(3px 0 0 rgba(255,70,140,.8)) drop-shadow(-3px 0 0 rgba(70,230,255,.85))':''}`);
       s.appendChild(k?c0.cloneNode(true):c0);S.push(s)}
@@ -1603,7 +1607,7 @@ FXP.holo=(()=>{
     const E=eng(F),RT=tiles.map(fxRect),val=el=>{const e=vit?el.querySelector('em'):el.querySelector('.ap');return parseInt((e&&e.textContent)||'0',10)||0};
     motes(E,bdR,40,END);
     /* lo caro se arma ya, escondido: la copia de holograma y la ficha en rebanadas de cada una */
-    const HS=tiles.map((el,i)=>holo(F,el,{before:E.c,band:600,r:RT[i]})),SL=tiles.map((el,i)=>slices(F,el,RT[i],E.c,6,1));
+    const CLN=tiles.map((el,i)=>fxClone(el,RT[i],1)),HS=tiles.map((el,i)=>holo(F,el,{before:E.c,band:600,r:RT[i],cl:CLN[i]})),SL=tiles.map((el,i)=>slices(F,el,RT[i],E.c,6,1,CLN[i]));
     /* los dos drones (más grandes que antes, para que se vean desde el sillón): salen de tu marcador y se turnan las fichas */
     const D=[0,1].map(k=>{const W=[{t:0,x:M[0],y:M[1]},{t:300,x:M[0]+(k?50:-50),y:mr.top-60,e:E3o}];
       tiles.forEach((el,i)=>{if(i%2!==k)return;const r=RT[i],d0=T.D0[i],hx=r.left+r.width/2,hy=r.top-38;W.push({t:d0-60,x:hx,y:hy,cx:(W[W.length-1].x+hx)/2,cy:Math.min(W[W.length-1].y,hy)-70});W.push({t:d0+T.SC+T.GL*.4,x:hx,y:hy})});
@@ -1669,9 +1673,9 @@ FXP.holo=(()=>{
     const mr=fxRect(tm),M=[mr.left+mr.width/2,mr.top+mr.height/2],RT=tiles.map(fxRect),N=tiles.length,val=el=>{const e=vit?el.querySelector('em'):el.querySelector('.ap');return parseInt((e&&e.textContent)||'0',10)||0};
     if(bd){const b=fxRect(bd),dk=kP(F,`left:${b.left-12}px;top:${b.top-12}px;width:${b.width+24}px;height:${b.height+24}px;border-radius:20px;background:rgba(0,8,30,.5)`);kA(dk,[{opacity:0},{opacity:1,offset:.07},{opacity:1,offset:.84},{opacity:0}],{duration:END,easing:'linear'})}
     /* lo que va a salir, armado desde ahora y escondido */
-    const CP=tiles.map((el,i)=>{const r=RT[i],w=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;opacity:0;transform-origin:50% 50%`),c=fxClone(el,r);c.style.left='0';c.style.top='0';w.appendChild(c);
+    const CLN=tiles.map((el,i)=>fxClone(el,RT[i],1)),CP=tiles.map((el,i)=>{const r=RT[i],w=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;opacity:0;transform-origin:50% 50%`),c=CLN[i].cloneNode(true);c.style.left='0';c.style.top='0';w.appendChild(c);
       kP(w,`left:0;top:0;width:100%;height:100%;box-sizing:border-box;border-radius:10px;border:2px solid ${CL};background:repeating-linear-gradient(0deg,rgba(200,235,255,.22) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(60,150,255,.76),rgba(25,80,210,.72));box-shadow:0 0 14px rgba(47,140,255,.95)`);return w});
-    const SL=tiles.map((el,i)=>slices(F,el,RT[i],null,3,0)),NU=noiseURL();
+    const SL=tiles.map((el,i)=>slices(F,el,RT[i],null,3,0,CLN[i])),NU=noiseURL();
     const drone=()=>{const d=kP(F,'left:0;top:0;width:58px;height:22px;margin:-11px 0 0 -29px;border-radius:50%;background:#08142c;box-shadow:0 0 0 2px #2f8cff,0 0 16px rgba(47,140,255,.9)');kP(d,`left:24px;top:6px;width:10px;height:10px;border-radius:50%;background:${Y};box-shadow:0 0 10px ${Y}`);return d};
     [0,1].forEach(k=>{const W=[{t:0,x:M[0],y:M[1]},{t:300,x:M[0]+(k?50:-50),y:mr.top-60,e:E3o}];
       tiles.forEach((el,i)=>{if(i%2!==k)return;const r=RT[i],d0=T.D0[i],hx=r.left+r.width/2,hy=r.top-34;W.push({t:d0-60,x:hx,y:hy,cx:(W[W.length-1].x+hx)/2,cy:Math.min(W[W.length-1].y,hy)-70});W.push({t:d0+T.SC+T.GL*.4,x:hx,y:hy})});
@@ -1839,7 +1843,7 @@ FXP.holo=(()=>{
       for(let i=0;i<n;i++){const b=kP(g,`left:${p.l-B.left+i*(bw+gp)}px;top:${B.bottom-18-mh-B.top}px;width:${bw}px;height:${mh}px;transform-origin:50% 100%;background:repeating-linear-gradient(0deg,#5aa8ff 0 6px,transparent 6px 9px);box-shadow:0 -3px 0 ${Y}`),h1=.25+.2*Math.random(),h2=.45+.3*Math.random();
         ok(b,[{transform:'scaleY(0)'},{transform:'scaleY(0)',offset:1800/END},{transform:`scaleY(${h1.toFixed(2)})`,offset:2200/END},{transform:`scaleY(${h2.toFixed(2)})`,offset:2700/END},{transform:`scaleY(${h1.toFixed(2)})`,offset:3000/END},{transform:'scaleY(1)',offset:REM/END},{transform:'scaleY(.9)',offset:(REM+300)/END},{transform:'scaleY(1)',offset:(REM+600)/END},{transform:'scaleY(.3)',offset:FOLD/END},{transform:'scaleY(.3)'}],{easing:'ease-in-out'})}});
     /* el holograma gigante detrás de tu tarjeta (copia con velo azul de rayitas) */
-    const hw=r.width*L.k,hh=r.height*L.k,ho=kP(F,`left:${cx-hw/2}px;top:${L.hy-hh/2}px;width:${hw}px;height:${hh}px;border-radius:50%;overflow:hidden;transform-origin:50% 100%;filter:drop-shadow(0 0 10px rgba(47,140,255,.8))`),hc=fxClone(av,r);
+    const hw=r.width*L.k,hh=r.height*L.k,ho=kP(F,`left:${cx-hw/2}px;top:${L.hy-hh/2}px;width:${hw}px;height:${hh}px;border-radius:50%;overflow:hidden;transform-origin:50% 100%;filter:drop-shadow(0 0 10px rgba(47,140,255,.8))`),hc=fxClone(av,r,1);
     hc.style.left='0';hc.style.top='0';hc.style.transform=`scale(${L.k.toFixed(3)})`;hc.style.transformOrigin='0 0';hc.style.filter='grayscale(1) brightness(1.15) sepia(1) hue-rotate(178deg) saturate(3.2)';artOnly(hc);ho.appendChild(hc);
     kP(ho,`left:0;top:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,rgba(200,235,255,.22) 0 2px,transparent 2px 6px)`);
     ok(ho,[{opacity:0,transform:'translateY(30px) scaleY(.2)'},{opacity:0,transform:'translateY(30px) scaleY(.2)',offset:1500/END},{opacity:.7,transform:'translateY(0) scaleY(1)',offset:2300/END},{opacity:.45,offset:2400/END},{opacity:.7,offset:2480/END},{opacity:.7,transform:'translateY(0) scaleY(1)',offset:FOLD/END},{opacity:0,transform:'translateY(0) scaleY(1)',offset:(FOLD+300)/END},{opacity:0}]);
