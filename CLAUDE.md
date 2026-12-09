@@ -903,6 +903,8 @@ Publicada el 8 dic (solo el commit de la v99, sin Holograma). Ronda completa: to
 ✅ **v100 (8 dic 2026)**: el set «Holograma» (premio del 1.er lugar de diciembre), aprobado por el dueño con el video sin sonido
 («está perfecto»). Ver «Set cyberpunk de diciembre». Ojo: es la primera versión de 3 cifras; el juego solo compara versiones con
 igual/distinto (`updCheck`, `newsShow`, caché del `sw.js`), así que no importa el orden.
+✅ **v101 (9 dic 2026, lo pidió el dueño: «mi tele es una Samsung nueva y debería ver los efectos completos»)**: las teles nuevas ya no
+se quedan en modo ligero para siempre (ver «Teles nuevas con efectos completos» en «Reglas del dueño»). Prueba nueva: `ttvlite`.
 ✅ **v97 (dic 2026, lo pidió el dueño con una captura de su Android; aprobada y publicada el 8 dic)**: la vista
 propia del celular (`#v-play.gvn.gvon`) igual que la tele.
 - **Tablero «Rosa mexicano»** (bloque «v97» al final de `app.css`): fichas **rosas** (con el visto bueno pidió «rosas, no moradas»;
