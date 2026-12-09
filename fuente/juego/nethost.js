@@ -3,10 +3,16 @@ const NH={net:null,code:'',bi:0,P:new Map(),mem:{},av:['ajolote','jaguar'],foul:
   on:{players(){},status(){},press(){},result(){},late(){},msg(){},hello(){},local(){},wthrow(){},cmdmsg(){}}};
 const NHtp=k=>NS+NH.code+'/'+k;
 function nhCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
+/* qué efectos lleva esta pantalla (dic 2026): sale en el registro de red de la sala (tocar el estado de conexión), así se puede
+   ver si una tele va con efectos completos o en modo ligero, y por qué (ver errbox.js y liteWatch en avatars.js) */
+function scrMode(){const c=document.documentElement.classList,i=window.__tvInf||{},man=typeof LITE!=='undefined'&&LITE.mode==='on';
+  return 'Esta pantalla: '+(i.tv?'tele':'compu o celular')+(i.v?' (Chromium '+i.v+')':'')+' · '+(c.contains('tvlow')?'modo ligero (tele o navegador viejo)':
+    c.contains('lite')?'modo ligero'+(man?' (puesto a mano)':' (iba lenta)'):'efectos completos')}
+addEventListener('litechange',()=>{if(NH.net)NH.net.note(scrMode())});
 function nhOpen(){const code=LSN.get('bt-code',null)||nhCode();NH.code=code;NH.on.status('Buscando el servidor más rápido…','');
   fastestBroker().then(bi=>{NH.net=Net({id:'h'+code,bi,rotate:true,subs:[NHtp('h')],onMsg:nhMsg,
     onUp:b=>{NH.bi=b;LSN.set('bt-code',code);LSN.set('bt-bi',b);NH.on.status('Listos para jugadores','ok');nhUp();NH.on.players()},
-    onDown:w=>NH.on.status(w==='fail'?'Buscando servidor…':'Reconectando…','bad')})});
+    onDown:w=>NH.on.status(w==='fail'?'Buscando servidor…':'Reconectando…','bad')});NH.net.note(scrMode())});
   clearInterval(NH.pingT);NH.pingT=setInterval(nhPing,2000)}
 /* aviso guardado en el servidor: "aquí hay pantalla grande" */
 function nhUp(){if(NH.net)NH.net.pub(NHtp('up'),{t:'up',at:Date.now()},1,true);nhState()}

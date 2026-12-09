@@ -22,9 +22,20 @@ if(!window.ResizeObserver)window.ResizeObserver=function(cb){var els=[];this.obs
   function prune(){L=L.filter(function(x){return x.e.isConnected!==false&&live(x)})}
   Element.prototype.animate=function(k,o){var a=an.call(this,k,o);try{var f=o&&typeof o==='object'?o.fill:'';L.push({e:this,a:a,f:f==='forwards'||f==='both'});if(L.length>200)prune()}catch(e){}return a};
   Element.prototype.getAnimations=function(o){prune();var me=this,sub=o&&o.subtree;return L.filter(function(x){return x.e===me||(sub&&me!==x.e&&me.contains(x.e))}).map(function(x){return x.a})}})();
-/* teles: siempre en modo ligero (sus procesadores son lentos para tanto efecto) */
-(function(){var ua=navigator.userAgent,m=ua.match(/Chrome\/(\d+)/),tv=/Web0S|webOS|Tizen|SmartTV|SMART-TV|NetCast|HbbTV|BRAVIA|AFT[A-Z]|CrKey|GoogleTV|Android TV/i.test(ua),old=m&&+m[1]<88;
-  if(tv||old){document.documentElement.className+=' tvlow';try{if((localStorage.getItem('lite')||'auto')==='auto')localStorage.setItem('lite-auto','1')}catch(e){}}})();
+/* teles (dic 2026, lo pidió el dueño: «mi tele es una Samsung nueva y debería ver los efectos completos»). Antes TODA tele iba en modo
+   ligero para siempre, aunque fuera nueva. Ahora:
+   - «tv» = es una tele (solo cambia cosas de acomodo y de red, no los efectos).
+   - «tvlow» = tele o navegador VIEJO (Chromium menor que 88, como la LG con Chrome 79, o una tele de la que no se sabe la versión):
+     modo ligero siempre, como antes.
+   - Tele nueva: efectos completos; si se traba, el vigilante de avatars.js (liteWatch) la pasa solo a ligero.
+   La versión sale de «Chrome/NN» o, en las Samsung (Tizen), de «…like Gecko) 94.0.4606.31/7.0 TV Safari» (no traen «Chrome/»).
+   «lite-v»: una sola vez, a las teles nuevas se les borra el «lite-auto» que les dejó la regla de antes. */
+(function(){var ua=navigator.userAgent,m=ua.match(/Chrome\/(\d+)/)||ua.match(/\)\s(\d+)\.\d+\.\d+\.\d+\/\d/),v=m?+m[1]:0,de=document.documentElement,
+  tv=/Web0S|webOS|Tizen|SmartTV|SMART-TV|NetCast|HbbTV|BRAVIA|AFT[A-Z]|CrKey|GoogleTV|Android TV/i.test(ua),old=v?v<88:tv;
+  if(tv)de.className+=' tv';
+  if(old){de.className+=' tvlow';try{if((localStorage.getItem('lite')||'auto')==='auto')localStorage.setItem('lite-auto','1')}catch(e){}}
+  else if(tv){try{if(localStorage.getItem('lite-v')!=='2'){localStorage.removeItem('lite-auto');localStorage.setItem('lite-v','2')}}catch(e){}}
+  window.__tvInf={tv:tv,v:v,old:!!old}})();
 /* teles viejas: «aspect-ratio» (Chrome 88) y «gap» en flex (Chrome 84) no existen y sin ellos las cúpulas del botón
    quedan aplastadas y la pregunta sale sin espacios. Aquí se imitan: alto = ancho ÷ proporción, y márgenes en vez de gap */
 (function(){var m=navigator.userAgent.match(/Chrome\/(\d+)/),cv=m?+m[1]:999,noAR=!(window.CSS&&CSS.supports&&CSS.supports('aspect-ratio','1')),noFG=cv<84;

@@ -14,8 +14,8 @@ window.__j.big={bigApply,set(v){CFG.big=v?1:0;saveCfg();drawCfg();bigApply();big
 /* Compu con la ventana bajita (lo pidió el dueño, dic 2026: «tengo que mover la barra y a veces no veo de cuánto es la ronda»): el juego
    mide ~1030 px de alto y, si la ventana es más bajita, la página se recorría al tablero y se escondían el marcador y «Vale ×N». Ahora, si
    no cabe de alto, se achica todo junto (transform, como la sala, para que los efectos midan bien las fichas) y siempre se ve completo sin
-   mover la barra. En la tele (tvlow: teles y Chrome viejo) y en ver.html no se toca. */
-(function(){const G=document.getElementById('game');if(!G||document.documentElement.classList.contains('tvlow')||document.body.classList.contains('ver'))return;
+   mover la barra. En la tele («tv» o «tvlow»: teles y Chrome viejo) y en ver.html no se toca. */
+(function(){const G=document.getElementById('game'),dc=document.documentElement.classList;if(!G||dc.contains('tv')||dc.contains('tvlow')||document.body.classList.contains('ver'))return;
   /* con la propiedad «scale» (Chrome 104+) el achique no se pelea con los efectos que mueven #game con transform (temblores, brincos);
      en navegadores sin ella, transform */
   let K=1,raf=0;const SC=!!(window.CSS&&CSS.supports&&CSS.supports('scale','1'));

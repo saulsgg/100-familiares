@@ -1,7 +1,7 @@
 #!/bin/bash
 # Corre todas las pruebas (unos 60 min). Antes: ./servidores.sh  ·  ya no hace falta el PIN real: usan el de pinprueba.py
 cd "$(dirname "$0")"
-for t in tj ta tb1 tc tm ts tv tw tq tx tfin tcmd tlag tsync tsp trace tsave3 tsync2 tf1 tupd tadm tdup tlite tlite2 thud twl tf3 tf4 tsd tfl tfl2 trx tnarrow tshop1 tshop2 tshop3 tshop4 tsolo tsame tredo tme tme2 tcre tme3 told told2 tme4 tfam tdrop taul taul2 tnm tgrp tps tarb tenc tletras tcos tcara tbrk tlgn tlgb taura tani tfoto trobo tskip tabrir tvest tent tent2 tent3 tcelv tfit tarc te2d te2v tpow tentme tatm tatm2 tflp tev tdia tvest2 trx2 tgrp2 tbet ttor toro tc2 tpub tbzst tbig ttuto tclas tclas2 tevo tprev tnubeok taura2 tflw tc2v tpapu tregalo tvol tmenu tjlive tvigil tia tpase tlgd ttit tatmb tduo tcelv2; do
+for t in tj ta tb1 tc tm ts tv tw tq tx tfin tcmd tlag tsync tsp trace tsave3 tsync2 tf1 tupd tadm tdup tlite tlite2 thud twl tf3 tf4 tsd tfl tfl2 trx tnarrow tshop1 tshop2 tshop3 tshop4 tsolo tsame tredo tme tme2 tcre tme3 told told2 tme4 tfam tdrop taul taul2 tnm tgrp tps tarb tenc tletras tcos tcara tbrk tlgn tlgb taura tani tfoto trobo tskip tabrir tvest tent tent2 tent3 tcelv tfit tarc te2d te2v tpow tentme tatm tatm2 tflp tev tdia tvest2 trx2 tgrp2 tbet ttor toro tc2 tpub tbzst tbig ttuto tclas tclas2 tevo tprev tnubeok taura2 tflw tc2v tpapu tregalo tvol tmenu tjlive tvigil tia tpase tlgd ttit tatmb tduo tcelv2 ttvlite; do
   a=""; [ $t = tj ] && a="1280 720 r"; out=$(timeout 300 python3 $t.py $a 2>&1 | grep -v proxy)
   rc=$?
   bad=$(echo "$out" | grep -E "NO PASÓ|Traceback|Error:|FALLA|errores \[[^]]|^MAL " | head -3)

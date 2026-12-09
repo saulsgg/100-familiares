@@ -3788,9 +3788,14 @@ function liteMode(m){LITE.mode=m;try{localStorage.setItem('lite',m);if(m!=='auto
 function liteNote(){if(window.top!==window||!document.body)return;const d=document.createElement('div');d.className='lite-note';d.innerHTML='<span>🐢 Este aparato iba lento: activé el <b>modo ligero</b>.</span><button type="button">Quitarlo</button>';
   d.querySelector('button').onclick=()=>{liteMode('off');d.remove()};document.body.appendChild(d);setTimeout(()=>d.remove(),12000)}
 liteApply();addEventListener('storage',e=>{if(e.key==='lite'||e.key==='lite-auto'){LITE.mode=(()=>{try{return localStorage.getItem('lite')||'auto'}catch(x){return'auto'}})();liteApply()}});
-(function liteWatch(){if(window.top!==window)return;let last=performance.now(),t0=last,n=0,slow=0;
-  const f=t=>{const d=t-last;last=t;if(!document.hidden&&d<500){n++;if(d>34)slow++}
-    if(t-t0>4000){if(n>40&&slow/n>.45){LITE.bad++;if(LITE.bad>=2&&LITE.mode==='auto'&&!LITE.on){try{localStorage.setItem('lite-auto','1')}catch(e){}liteApply();liteNote()}}else LITE.bad=0;n=0;slow=0;t0=t}
+/* En una tele nueva (clase «tv» sin «tvlow», ver errbox.js) basta con 4 s seguidos de trabarse (no 8): sus momentos pesados (entradas,
+   poderes) duran 4 o 5 s y con 8 nunca se pasaba a ligero. Los primeros 8 s después de abrir no cuentan (mientras carga todo).
+   Se mide por TIEMPO (dic 2026): cuánto de esos 4 s se fue en cuadros lentos (de más de 34 ms). Antes se contaban cuadros y los de
+   más de medio segundo no contaban: una tele que iba a 2 cuadros por segundo nunca se pasaba a ligero. Un cuadro de más de 2 s
+   (la pantalla estaba escondida o se durmió) no cuenta. */
+(function liteWatch(){if(window.top!==window)return;const TV=document.documentElement.classList.contains('tv');let last=performance.now(),t0=last,n=0,slow=0;
+  const f=t=>{const d=t-last;last=t;if(TV&&t<8000){t0=t;n=0;slow=0;requestAnimationFrame(f);return}if(document.hidden||d>2000){t0=t;n=0;slow=0;requestAnimationFrame(f);return}n++;if(d>34)slow+=d;
+    if(t-t0>4000){if(n>=6&&slow/(t-t0)>.45){LITE.bad++;if(LITE.bad>=(TV?1:2)&&LITE.mode==='auto'&&!LITE.on){try{localStorage.setItem('lite-auto','1')}catch(e){}liteApply();liteNote()}}else LITE.bad=0;n=0;slow=0;t0=t}
     if(!LITE.on)requestAnimationFrame(f)};requestAnimationFrame(f)})();
 
 /* ===================== JUNTAS: reloj redondo y "quién está platicando" (pantalla, vista del celular y celular) ===================== */

@@ -73,6 +73,18 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
     `animate()`); en `lab3.css` un bloque `@supports not (rotate:0deg)` con lo mismo en `transform`, y `rotTo()` en
     `lab3.js`. **Para lo nuevo**: si usas `rotate:`/`scale:`/`translate:` sueltos, pon su respaldo en un
     `@supports not (rotate:0deg)`; `color-mix()` siempre con un color normal antes; `inset` y `dvh` los arregla `build.py`.
+  - **Teles nuevas con efectos completos** (9 dic 2026, lo pidió el dueño: «mi tele es una Samsung nueva y debería ver los efectos
+    completos»). Antes `errbox.js` ponía `tvlow` y `lite-auto=1` a **toda** tele (aunque fuera nueva) y así se quedaba para siempre;
+    además «Modo ligero: No» en Ajustes no servía en las teles (muchos efectos miran `tvlow`). Ahora: **`tv`** = es una tele (solo
+    cambia acomodo y red: `j_big.js` no la achica, `j_cel.js` manda la vista cada 150 ms) y **`tvlow`** = tele o navegador **viejo**
+    (Chromium menor que 88, o una tele de la que no se sabe la versión): modo ligero siempre, como antes. La versión sale de
+    `Chrome/NN` o, en las Samsung (Tizen, no traen «Chrome/»), de `…like Gecko) 94.0.4606.31/7.0 TV Safari` (Tizen 6.5 = 85,
+    7.0 = 94, 8.0 = 108, 9.0 = 120: **Samsung de 2023 en adelante va completa**). `window.__tvInf = {tv,v,old}`. `lite-v=2`: una
+    sola vez se le borra a las teles nuevas el `lite-auto` que les dejó la regla de antes. Si una tele nueva se traba, el vigilante
+    `liteWatch` (`avatars.js`) la pasa a ligero con el aviso «🐢 … Quitarlo» (en tele basta 1 ventana de 4 s, sin contar los
+    primeros 8 s; se mide por tiempo en cuadros de más de 34 ms, así una que va a 2 cuadros por segundo también cuenta). El
+    registro de red de la sala dice qué lleva esa pantalla (`scrMode()` en `nethost.js`: «Esta pantalla: tele (Chromium 94) ·
+    efectos completos» o «modo ligero (iba lenta)» o «(tele o navegador viejo)»). Prueba: `ttvlite`.
 
 ## Cómo está armado
 - `index.html` + `app.js` (+ `app.css`): app del **celular** (unirse, botón, perfil, tienda, logros, chat). El código va
@@ -746,7 +758,7 @@ quitar la app de la pantalla de inicio **borra sus datos**, así que el icono nu
     ✅ **Lava quedó APROBADO completo** (dic 2026: «excelente, ya quedó el kaiju»). Falta pasarlo al juego con los ids de siempre
     (`WRIN.kaiju`, `ENT.X.kaiju`/`FXP.lava.ent`, `AU.kaiju`, `bu_kaiju`, `FXP.lava.mv`, `FXP.lava.st`) y rehacer la vitrina `lava`.
     ✅ **Publicado en la v93** (dic 2026; el dueño avisó que a la 1.ª de noviembre «no se le ha visto» su entrada desde hace varios
-    parches). La causa: la tele siempre va en modo ligero (`errbox.js` pone `tvlow` y `lite-auto`) y en ligero la entrada de Lava era
+    parches). La causa: la tele siempre iba en modo ligero (entonces `errbox.js` ponía `tvlow` y `lite-auto` a toda tele; desde el 9 dic 2026 solo a las viejas, ver «Teles nuevas con efectos completos») y en ligero la entrada de Lava era
     solo un brillito dentro de su renglón (2.2 s): desde el sillón no se notaba. Arreglo: **entrada ligera propia** `entLite` en
     `FXP.lava` (`j_fxp.js`): la sala se oscurece, se carga la luz en la orilla, un rayo (barra con el degradado de la lava) cruza la
     sala a la altura de su fila con un golpe de luz donde pega, late, se recoge sobre su fila y detrás sale su tarjeta con el borde al
