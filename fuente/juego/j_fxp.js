@@ -1353,7 +1353,7 @@ FXP.holo=(()=>{
     E.at=f=>{const t0=kNow();E.d((x,t,dt)=>f(x,t-t0,dt))};
     E.d((x,t,dt)=>{let j=0;for(let i=0;i<P.length;i++){const p=P[i];p.age+=dt*1000;if(p.age>=p.life)continue;P[j++]=p;const u=p.age/p.life;
       p.vy+=p.g*dt;if(p.dr){const k=Math.exp(-p.dr*dt);p.vx*=k;p.vy*=k}p.x+=p.vx*dt;p.y+=p.vy*dt;
-      const s=p.s1==null?p.s:p.s+(p.s1-p.s)*u;let a=p.a*Math.pow(1-u,1.3);if(u<p.fi)a*=u/p.fi;if(p.tw)a*=.5+.5*Math.sin(p.age*p.tw+p.ph);
+      const s=p.s1==null?p.s:p.s+(p.s1-p.s)*u;let a=p.hd?p.a*Math.min(1,(1-u)/.18):p.a*Math.pow(1-u,1.3);if(u<p.fi)a*=u/p.fi;if(p.tw)a*=.5+.5*Math.sin(p.age*p.tw+p.ph);
       if(p.st)star(x,p.x,p.y,s,a,p.c);else if(p.sq){x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,a);x.fillStyle=p.c==='y'?'#ffe680':'#8fd0ff';x.fillRect(p.x-s,p.y-s,s*2,s*2);if(s>1.4)sprAt(x,p.c,p.x,p.y,s*2.2,a*.35)}else sprAt(x,p.c,p.x,p.y,s*2.6,a)}P.length=j;return true});
     return E}
   const burst=(E,cx,cy,n,o)=>{o=o||{};for(let i=0;i<n;i++){const an=kR(0,6.283),v=kR(o.v0||90,o.v1||280),c=Math.random()<(o.yy==null?.45:o.yy)?'y':'b';
@@ -1422,11 +1422,20 @@ FXP.holo=(()=>{
     x.globalCompositeOperation='lighter';x.globalAlpha=1;x.fillStyle=g;x.beginPath();x.moveTo(bx-w*.66,T);x.lineTo(bx+w*1.33,T);x.lineTo(bx+w*.66,B);x.lineTo(bx-w*1.33,B);x.closePath();x.fill();x.restore()};
   const ROOM=o=>o.room?fxRect(o.room):{left:0,top:0,width:innerWidth,height:innerHeight,right:innerWidth,bottom:innerHeight};
 
+  /* la mira amarilla (la misma de tu aura «Proyector»): 4 esquinas que llegan de afuera y se cierran sobre la tarjeta, una luz que le
+     da la vuelta a su orilla y un parpadeo de «fijado» */
+  function lockOn(E,r,rad){const cx=r.left+r.width/2,cy=r.top+r.height/2,hw=r.width/2,hh=r.height/2,Lr=Math.max(10,Math.min(24,r.height*.32)),per=2*(r.width+r.height);
+    E.at((x,t)=>{if(t>1000)return false;const u=E5o(CL01(t/300)),d=4+30*(1-u),a=(t<330?CL01(t/80):t<360?.25:t<400?1:t<430?.35:1)*(t>760?Math.max(0,1-(t-760)/240):1);
+      if(a>0)glow(x,()=>{x.beginPath();[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const qx=cx+sx*(hw+d),qy=cy+sy*(hh+d);x.moveTo(qx,qy-sy*Lr);x.lineTo(qx,qy);x.lineTo(qx-sx*Lr,qy)})},2,a,'y');
+      if(t<420){const v=E3io(t/420);x.save();x.setLineDash([per*.14,per]);x.lineDashOffset=-per*v;glow(x,()=>rrp(x,r.left-2,r.top-2,r.width+4,r.height+4,rad+2),1.6,1-CL01((t-300)/120),'b');x.restore()}
+      if(t>330&&t<560){const v=(t-330)/230;sprAt(x,'w',cx,cy,Math.max(r.width,r.height)*.35,(1-v)*.35)}
+      return true})}
   /* ============ ENTRADA «Proyección» (ce_holo) ============
      La sala se oscurece y se desenfoca; tres drones llegan en curva y frenan sobre tu lugar; prenden su lente y proyectan conos de
      luz con polvito; se dibuja el contorno de tu tarjeta con su rejilla y una línea de luz la imprime de arriba abajo en azul (con su
-     parpadeo que se va calmando); un barrido amarillo la fija y ¡destello! (aros, raya de luz y chispas): queda tu tarjeta de verdad,
-     a color, y los drones se van. Todo con el reloj de las entradas (se congela con «Atemporal»); a la fila solo se le ponen
+     parpadeo que se va calmando); un barrido amarillo la fija y queda tu tarjeta de verdad, a color. Su final propio (dic 2026; antes
+     era el mismo destello con marco amarillo que las letras y el robo): la mira amarilla de tu aura se cierra sobre tu tarjeta con un
+     parpadeo y los drones recogen su luz: la tarjeta suelta cuadritos de luz que suben a los drones, y se van con ellos. Todo con el reloj de las entradas (se congela con «Atemporal»); a la fila solo se le ponen
      animaciones (la sala borra los estilos al redibujar). */
   function ent(F,el,ms,o,lite){F.classList.add('kai-ent');const Tm=kTm(F),SND=SNDF(Tm);
     const reg=a=>{try{if(a&&window.ENT&&ENT.reg)ENT.reg(a)}catch(e){}return a};
@@ -1447,7 +1456,7 @@ FXP.holo=(()=>{
     const xs=[r.left+r.width*.17,r.left+r.width*.5,r.left+r.width*.83],hy=Math.max(R.top+18,r.top-86);
     const D=xs.map((x,i)=>{const sx=R.right+70+i*36,sy=R.top-50-i*18,ex=i===1?x:x+(i?160:-160),ph=kR(0,6);
       return{f:path([{t:0,x:sx,y:sy},{t:(880+i*110)*z,x,y:hy+(i===1?-8:0),cx:(sx+x)/2+40,cy:sy+120,e:E3o},{t:HIT+(160+i*60)*z,x,y:hy+(i===1?-8:0)},{t:END-260*z,x:ex,y:R.top-90,e:E3i,cx:x,cy:hy-70}],ph)}});
-    E.at((x,t)=>{if(t>END)return false;const lens=CL01((t-720*z)/(260*z))*(t<HIT?1:Math.max(0,1-(t-HIT)/160)),blink=t>HIT&&t<HIT+300?1-(t-HIT)/300:0;
+    E.at((x,t)=>{if(t>END)return false;const lens=CL01((t-720*z)/(260*z))*(t<HIT+650*z?1:Math.max(0,1-(t-HIT-650*z)/220)),blink=t>HIT&&t<HIT+300?1-(t-HIT)/300:0;
       const cOn=CL01((t-900*z)/240)*(t<HIT?1:Math.max(0,1-(t-HIT)/90));
       if(cOn>0)D.forEach((d,i)=>{const[px,py]=d.f(t),a=cOn*(.82+.18*Math.sin(t*.011+i*2));cone(x,px,py,r.left+r.width*i/3-18,r.left+r.width*(i+1)/3+18,r.bottom+6,a)});
       const oU=CL01((t-950*z)/(380*z)),oA=t<HIT?1:Math.max(0,1-(t-HIT)/200);
@@ -1459,7 +1468,12 @@ FXP.holo=(()=>{
       const SW0=HIT-420*z;if(t>SW0&&t<HIT){const u=E3io((t-SW0)/(HIT-SW0));sweep(x,()=>rrp(x,r.left,r.top,r.width,r.height,H.rad),r.left-60+(r.width+120)*u,r.top,r.bottom,1)}
       D.forEach((d,i)=>{const[px,py]=d.f(t);drawDrone(x,px,py,t+i*300,lens,blink);if(t>HIT+160&&t<END-200&&Math.random()<.5)E.q({x:px,y:py,vx:kR(-10,10),vy:kR(-5,15),dr:1.5,life:380,s:.9,a:.6,c:'b'})});
       return true});
-    Tm(HIT,()=>{const rc=real(F,el,E.c);pop(rc,1.045,620);rem(E,r,{rad:H.rad,ring:30,ring2:70,n:30})});
+    /* ¡el final! la mira amarilla se cierra sobre tu tarjeta y su luz sube a los drones en cuadritos, renglón por renglón */
+    Tm(HIT,()=>{const rc=real(F,el,E.c);pop(rc,1.035,560);lockOn(E,r,H.rad);
+      const cell=Math.max(9,Math.min(16,r.height/4.5)),nx=Math.max(4,Math.round(r.width/cell)),ny=Math.max(2,Math.round(r.height/cell));
+      for(let j=0;j<ny;j++){const tj=HIT+(120+j*60)*z;Tm(tj-HIT,()=>{for(let i=0;i<nx;i++){if(Math.random()<.22)continue;const px=r.left+(i+kR(.2,.8))*r.width/nx,py=r.top+(j+kR(.2,.8))*r.height/ny,
+        k=Math.min(2,Math.floor((px-r.left)/r.width*3)),fl=kR(.42,.62),[dx,dy]=D[k].f(tj+fl*1000);
+        E.q({x:px,y:py,vx:(dx-px)/fl,vy:(dy+6-py)/fl,life:fl*1000,s:kR(2.6,3.8),s1:1,a:1,fi:.08,hd:1,c:Math.random()<.18?'y':'b',sq:1})}})}});
     SND('llegan',120*z,.8);SND('enciende',720*z,.7);SND('escaneo',PS-40,.55);SND('falla',PS+330*z,.35);SND('falla',PS+690*z,.3);SND('junta',HIT-950,.7);
     SND('destello',HIT,1);SND('golpe',HIT,.55);SND('sale',HIT+300,.4)}
   /* versión ligera (tele y modo ligero): lo mismo con puras piezas que se mueven con transform y opacity */
@@ -1486,17 +1500,20 @@ FXP.holo=(()=>{
     const sw=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${rad}px;overflow:hidden`),bw=Math.max(40,r.width*.22),
       bnd=kP(sw,`left:0;top:-20%;width:${bw}px;height:140%;background:linear-gradient(90deg,rgba(255,225,77,0),rgba(255,240,170,.85),rgba(255,225,77,0))`);
     kA(bnd,[{transform:`translateX(${-bw*1.4}px) skewX(-24deg)`,opacity:0},{transform:`translateX(${-bw*1.4}px) skewX(-24deg)`,opacity:0,offset:HT-.1},{transform:`translateX(${-bw}px) skewX(-24deg)`,opacity:1,offset:HT-.095},{transform:`translateX(${r.width+bw*.4}px) skewX(-24deg)`,opacity:1,offset:HT},{transform:`translateX(${r.width+bw*.4}px) skewX(-24deg)`,opacity:0}],{duration:ms,easing:'linear'});
-    /* el remate: destello y dos aros (amarillo y azul) */
-    const q=Math.max(r.width,r.height)*.7,fl=kP(F,`left:${r.left+r.width/2-q}px;top:${r.top+r.height/2-q}px;width:${q*2}px;height:${q*2}px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(159,212,255,.6) 30%,rgba(47,140,255,0) 68%)`);
-    kA(fl,[{opacity:0,transform:'scale(.4)'},{opacity:0,transform:'scale(.4)',offset:HT},{opacity:1,transform:'scale(.9)',offset:M(HT+.03)},{opacity:0,transform:'scale(1.3)',offset:M(HT+.16)},{opacity:0,transform:'scale(1.3)'}],{duration:ms,easing:'ease-out'});
-    [[Y,1.06,1.22],[C,1.1,1.45]].forEach(([c,a,b],i)=>{const g=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;box-sizing:border-box;border-radius:${rad}px;border:3px solid ${c};box-shadow:0 0 14px ${c}`);
-      kA(g,[{opacity:0,transform:`scale(${a})`},{opacity:0,transform:`scale(${a})`,offset:HT+i*.02},{opacity:1,transform:`scale(${a})`,offset:M(HT+i*.02+.01)},{opacity:0,transform:`scale(${b})`,offset:M(HT+.18+i*.03)},{opacity:0,transform:`scale(${b})`}],{duration:ms,easing:'ease-out'})});
+    /* el final propio: la mira amarilla se cierra sobre tu tarjeta con un parpadeo y su luz sube en cuadritos a los drones */
+    const Lr=Math.max(10,Math.min(24,r.height*.32));[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const g=kP(F,`left:${sx<0?r.left-4:r.right+4-Lr}px;top:${sy<0?r.top-4:r.bottom+4-Lr}px;width:${Lr}px;height:${Lr}px;box-sizing:border-box;border-${sy<0?'top':'bottom'}:3px solid ${Y};border-${sx<0?'left':'right'}:3px solid ${Y};filter:drop-shadow(0 0 4px ${Y})`);
+      kA(g,[{opacity:0,transform:`translate(${sx*30}px,${sy*30}px)`},{opacity:0,transform:`translate(${sx*30}px,${sy*30}px)`,offset:HT},{opacity:1,transform:`translate(${sx*30}px,${sy*30}px)`,offset:M(HT+.01)},{opacity:1,transform:'translate(0,0)',offset:M(HT+.08)},{opacity:.25,offset:M(HT+.09)},{opacity:1,offset:M(HT+.105)},{opacity:.3,offset:M(HT+.115)},{opacity:1,offset:M(HT+.13)},{opacity:1,transform:'translate(0,0)',offset:M(HT+.2)},{opacity:0,transform:'translate(0,0)',offset:M(HT+.27)},{opacity:0,transform:'translate(0,0)'}],{duration:ms,easing:'linear'})});
+    for(let k=0;k<12;k++){const px=r.left+r.width*kR(.08,.92),py=r.top+r.height*kR(.15,.85),tx=xs[Math.min(2,Math.floor((px-r.left)/r.width*3))]-px,ty=hy+6-py,t0=HT+.03+k*.006,sq=kR(5,8),
+        q=kP(F,`left:${px-sq/2}px;top:${py-sq/2}px;width:${sq}px;height:${sq}px;background:${k%5?'#bfe4ff':'#ffe680'};box-shadow:0 0 6px ${k%5?C:Y}`);
+      kA(q,[{opacity:0,transform:'translate(0,0) scale(1)'},{opacity:0,transform:'translate(0,0) scale(1)',offset:t0},{opacity:1,transform:'translate(0,0) scale(1)',offset:M(t0+.005)},{opacity:.9,transform:`translate(${tx}px,${ty}px) scale(.4)`,offset:M(t0+.13)},{opacity:0,transform:`translate(${tx}px,${ty}px) scale(.4)`,offset:M(t0+.14)},{opacity:0,transform:`translate(${tx}px,${ty}px) scale(.4)`}],{duration:ms,easing:'linear'})}
     SND('llegan',ms*.03,.8);SND('enciende',ms*TA,.7);SND('escaneo',ms*PS,.55);SND('falla',ms*(PE+.03),.35);SND('junta',ms*HT-950,.7);SND('destello',ms*HT,1);SND('golpe',ms*HT,.55);SND('sale',ms*(HT+.06),.4)}
 
   /* ============ LETRAS «Impresión holográfica» (WRIN.hologr → wrHoloIn en logros.js) ============
      Debajo de la palabra se prende una línea de luz (el proyector). Cada letra sube de esa línea: una columna de luz y una cabeza
      que la imprime de abajo arriba en azul con chispitas; parpadea tantito, da su destello chiquito y queda de su color. Ya todas:
-     barrido amarillo por la palabra y ¡destello! con raya de luz, chispas y la palabra que brinca. Devuelve lo que dura. */
+     barrido amarillo por la palabra y su final propio (dic 2026; antes era el mismo destello con marco amarillo que la entrada): la
+     palabra da un brinquito de señal letra por letra (con los colores separados un instante), a cada letra le salta un cuadrito de luz
+     y la línea del proyector se pone amarilla y se recoge al centro. Devuelve lo que dura. */
   function wr(box){if(!box)return 0;const old=box.__hlw;if(old)try{old()}catch(e){}
     const cs=[].slice.call(box.querySelectorAll('.l2-c')).filter(c=>(c.textContent||'').trim()),N=cs.length;if(!N)return 0;
     const F=fxLay('pw-holo'),Tm=kTm(F),SND=SNDF(Tm),RS=cs.map(fxRect),L=Math.min.apply(null,RS.map(r=>r.left)),T=Math.min.apply(null,RS.map(r=>r.top)),Rr=Math.max.apply(null,RS.map(r=>r.right)),B=Math.max.apply(null,RS.map(r=>r.bottom));
@@ -1504,17 +1521,19 @@ FXP.holo=(()=>{
     const W0={left:L,top:T,right:Rr,bottom:B,width:Rr-L,height:B-T},STEP=Math.min(70,900/Math.max(1,N-1)),PR=280,LK=PR+200,S0=200,LAST=S0+(N-1)*STEP+LK,SW=LAST+60,REM=SW+340,END=REM+950,EY=B+7;
     let fin=false;const done=()=>{if(fin)return;fin=true;cs.forEach(c=>{c.style.opacity=''});fxDone(F);if(box.__hlw===done)box.__hlw=null};box.__hlw=done;
     dim(F,{left:L-30,top:T-24,width:W0.width+60,height:W0.height+52},{ms:END,i:.1,o:.8,rad:16,bl:2});
-    const HS=cs.map((c,i)=>holo(F,c,{band:700,r:RS[i]})),E=eng(F),WC=kP(F,`left:${L}px;top:${T}px;width:${W0.width}px;height:${W0.height}px;transform-origin:50% 50%`);F.insertBefore(WC,E.c);
+    const HS=cs.map((c,i)=>holo(F,c,{band:700,r:RS[i]})),E=eng(F),RC=[],WC=kP(F,`left:${L}px;top:${T}px;width:${W0.width}px;height:${W0.height}px;transform-origin:50% 50%`);F.insertBefore(WC,E.c);
     cs.forEach(c=>{c.style.opacity='0'});
     HS.forEach((H,i)=>{const d=S0+i*STEP;
       kA(H.w,[{clipPath:'inset(100% -20px -20px -20px)'},{clipPath:'inset(-20px -20px -20px -20px)'}],{duration:PR,delay:d,easing:CB.io,fill:'both'});
       flick(H,LK,{d,a0:.35,dips:i%3===1?[PR*.6]:[]});
-      Tm(d+LK,()=>{const rc=real(F,cs[i],null,WC,L,T);rc.firstChild.style.opacity='1';kA(rc,[{filter:'brightness(2.2) saturate(.6)',transform:'scale(1.12)'},{filter:'brightness(1)',transform:'scale(1)'}],{duration:320,easing:CB.o,fill:'none'});
+      Tm(d+LK,()=>{const rc=real(F,cs[i],null,WC,L,T);RC[i]=rc;rc.firstChild.style.opacity='1';kA(rc,[{filter:'brightness(2.2) saturate(.6)',transform:'scale(1.12)'},{filter:'brightness(1)',transform:'scale(1)'}],{duration:320,easing:CB.o,fill:'none'});
         kA(H.w,[{opacity:.92},{opacity:0}],{duration:160,easing:CB.o,fill:'forwards'})})});
     motes(E,{left:L-20,top:T-20,right:Rr+20,bottom:B+10},Math.round(N*3),END);
     E.at((x,t)=>{if(t>END)return false;
-      const eU=E3o(CL01(t/240)),eA=t<REM?1:Math.max(0,1-(t-REM)/420);
-      if(eA>0)glow(x,()=>{x.beginPath();x.moveTo(L-14,EY);x.lineTo(L-14+(W0.width+28)*eU,EY)},1.3,.8*eA,'b');
+      const eU=E3o(CL01(t/240));
+      if(t<REM)glow(x,()=>{x.beginPath();x.moveTo(L-14,EY);x.lineTo(L-14+(W0.width+28)*eU,EY)},1.3,.8,'b');
+      else if(t<REM+620){const cxw=L+W0.width/2,hl=(W0.width/2+14)*(1-E3i(CL01((t-REM-120)/420))),a=t<REM+500?1:1-(t-REM-500)/120;
+        glow(x,()=>{x.beginPath();x.moveTo(cxw-hl,EY);x.lineTo(cxw+hl,EY)},1.6,a,'y');sprAt(x,'y',cxw-hl,EY,10,a*.8);sprAt(x,'y',cxw+hl,EY,10,a*.8);if(hl<8)sprAt(x,'w',cxw,EY,16,a)}
       RS.forEach((r,i)=>{const d=S0+i*STEP,u=(t-d)/PR;if(u<0)return;const cx=r.left+r.width/2;
         if(u<=1.15){const p=E3io(CL01(u)),y=r.bottom-r.height*p,a=u>1?1-(u-1)/.15:1;
           const g=x.createLinearGradient(0,EY,0,y);g.addColorStop(0,`rgba(120,190,255,${.32*a})`);g.addColorStop(1,`rgba(200,235,255,${.12*a})`);
@@ -1524,7 +1543,10 @@ FXP.holo=(()=>{
         const lu=(t-d-LK)/320;if(lu>=0&&lu<1){sprAt(x,'w',cx,r.top+r.height*.45,r.height*(.5+.4*E5o(lu)),(1-lu)*.8);star(x,cx+r.width*.32,r.top+3,1.6*(1-lu)+.4,(1-lu),'y')}});
       if(t>SW&&t<REM+80){const u=E3io(CL01((t-SW)/(REM-SW))),a=Math.min(1,(REM+80-t)/120);sweep(x,()=>{x.beginPath();RS.forEach(r=>{x.rect(r.left,r.top,r.width,r.height)})},L-40+(W0.width+80)*u,T,B,a*.83,34)}
       return true});
-    Tm(REM,()=>{rem(E,W0,{rad:8,ring:18,ring2:40,n:22});pop(WC,1.06,520)});
+    /* ¡el final! brinquito de señal letra por letra con su cuadrito de luz (la línea de abajo se recoge en E.at) */
+    Tm(REM,()=>{const hp=-Math.max(3,W0.height*.12);RC.forEach((rc,i)=>{if(!rc)return;
+      kA(rc,[{transform:'translateY(0)',filter:'brightness(1)'},{transform:`translateY(${hp}px)`,filter:'brightness(1.5) drop-shadow(2px 0 0 rgba(255,80,150,.75)) drop-shadow(-2px 0 0 rgba(80,235,255,.85))',offset:.35},{transform:'translateY(0)',filter:'brightness(1)'}],{duration:300,delay:i*38,easing:CB.o,fill:'none'});
+      Tm(i*38+80,()=>{const r=RS[i];for(let k=0;k<3;k++)E.q({x:r.left+r.width*kR(.25,.75),y:r.top-2,vx:kR(-30,30),vy:kR(-150,-70),dr:2.2,life:kR(380,620),s:kR(1.3,2.2),c:k?'b':'y',sq:1})})})});
     SND('imprime',Math.max(0,REM-700),.85);SND('chispa',REM,1);SND('golpe',REM,.4);
     setTimeout(done,END+100);return END}
   window.__holoWr=wr;

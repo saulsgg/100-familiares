@@ -45,15 +45,15 @@ const VIT=(()=>{
     /* el set del 1.er lugar de diciembre 2026 («Holograma», dic 2026; efectos en FXP.holo de j_fxp.js) */
     holo:{n:'Holograma',e:'📡',c:'#2f8cff',c2:'#ffe14d',bg:'#020611',bg2:'#0b2350',
       steps:[
-        {k:'ce',id:'ce_holo',hide:1,d:'La sala se apaga, llegan tres drones y con sus conos de luz imprimen tu tarjeta de abajo arriba en holograma azul; parpadea, un barrido amarillo la deja de su color y remata con un destello',slow:.5},
-        {k:'au',id:'au_holo',d:'Un proyector te echa un cono de luz azul; dos aros de luz giran con un dron y cada tanto una línea de luz te vuelve a imprimir y una mira amarilla se cierra sobre ti'},
-        {k:'wr',id:'hologr',d:'Cada letra se imprime de abajo arriba con su barrita de luz, parpadea como holograma y un barrido amarillo la deja de su color',words:['Tortuga','Mi abuelita'],slow:.45},
+        {k:'ce',id:'ce_holo',hide:1,d:'La sala se apaga, llegan tres drones y con sus conos de luz imprimen tu tarjeta de abajo arriba en holograma azul; parpadea, un barrido amarillo la deja de su color, una mira amarilla la fija y los drones recogen su luz en cuadritos',slow:.5},
+        {k:'au',id:'au_holo',d:'Un proyector te echa un cono de luz azul; dos aros de luz giran con un dron, una mira amarilla te sigue y cada tanto una línea de luz te vuelve a imprimir en azul, con rayitas de holograma'},
+        {k:'wr',id:'hologr',d:'Cada letra se imprime de abajo arriba con su barrita de luz, parpadea como holograma y un barrido amarillo la deja de su color; al final la palabra da un brinquito de señal letra por letra',words:['Tortuga','Mi abuelita'],slow:.45},
         {k:'ti',id:'ti_holo',d:'«Usuario Desconocido» en letras de luz azul: a ratos se cae la señal y lo cruza un brillo amarillo'},
         {k:'bu',id:'bu_holo',d:'Tus mensajes en una ventanita de holograma que flota; al mandar, se imprime de abajo arriba',msg:['Señal capturada','Nadie sabe quién soy']},
         {k:'fo',id:'fo_holo',d:'Tu animalito en una ciudad de noche con anuncios de holograma, un dron que barre con su luz y una rejilla de luz en el piso'},
-        {k:'hz',id:'holo',d:'Un caballo de luz azul con crin de neón: lo va proyectando un dron desde arriba y deja una estela de cuadritos de luz'},
-        {k:'pw',id:'holo_st',d:'Robo grande: dos drones salen de tu marcador, escanean las fichas robadas y se llevan sus copias de holograma; las de verdad se quedan «SIN SEÑAL»',slow:.45,lift:40},
-        {k:'pw',id:'holo_mv',d:'MVP: detrás de tu tarjeta se prende un espectacular de holograma con tu animalito en grande, «MVP» en neón, drones y reflectores; al final se dobla y se guarda en tu tarjeta',slow:.5}]}
+        {k:'hz',id:'holo',d:'Un caballo de luz transparente, como de vidrio, con la orilla brillante: lo va proyectando un dron desde arriba y deja una estela de cuadritos de luz'},
+        {k:'pw',id:'holo_st',d:'Robo grande: dos drones salen de tu marcador y escanean las fichas robadas; cada una se corta como tele sin señal, su copia de holograma vuela a tu marcador y llena su aro; al final una línea de luz vuelve a imprimir tu marcador',slow:.45,lift:40},
+        {k:'pw',id:'holo_mv',d:'MVP: cuatro drones dibujan un espectacular en el cielo, detrás de tu tarjeta se levanta tu animalito gigante de holograma, «Estrella de la noche» en neón, aplausómetros, reflectores y flashes de estreno; al final se dobla y se guarda en tu tarjeta',slow:.5}]}
   };
   const $v=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const LITE=()=>{const c=document.documentElement.classList;return c.contains('lite')||c.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};

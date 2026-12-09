@@ -4712,7 +4712,7 @@ function wrLavaIn(box,snd){const big=window.__lavaWr,dc=document.documentElement
 /* «Impresión holográfica» (set «Holograma», dic 2026): en la tele la de verdad es FXP.holo.wr (j_fxp.js, window.__holoWr: cada letra
    se imprime de abajo arriba en holograma azul con su barrita de luz, parpadea, se queda de su color y un barrido amarillo la remata).
    Aquí la sencilla (celular, tele vieja, «menos movimiento»): cada letra sube impresa por una línea de luz, azul, y se queda de su color */
-function wrHoloIn(box,snd){const big=window.__holoWr,dc=document.documentElement.classList,low=dc.contains('tvlow')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function wrHoloIn(box,snd){const big=window.__holoWr,dc=document.documentElement.classList,low=dc.contains('tvlow')||dc.contains('lite')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   if(big&&!low)try{const r=big(box,snd);if(r)return r}catch(e){}
   let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));cs=cs.filter(c=>(c.textContent||'').trim());const n=cs.length;if(!n)return 0;
   const st=Math.min(70,n>1?900/(n-1):70),D=620;let end=0;
@@ -4725,7 +4725,9 @@ function wrHoloIn(box,snd){const big=window.__holoWr,dc=document.documentElement
       {clipPath:'inset(0% -30% -30% -30%)',filter:'brightness(1.25) sepia(0) saturate(1) hue-rotate(0deg)',opacity:1,offset:.81},
       {clipPath:'inset(-30% -30% -30% -30%)',filter:'brightness(1) sepia(0) saturate(1) hue-rotate(0deg)',opacity:1}],{duration:D,delay:dl,easing:'linear',fill:'backwards'})}catch(e){}
     if(snd)setTimeout(snd,dl);end=Math.max(end,dl+D)});
-  return end}
+  /* su final propio: un brinquito de señal letra por letra */
+  cs.forEach((el,i)=>{try{el.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-14%)',opacity:.55,offset:.3},{transform:'translateY(0)',opacity:1}],{duration:280,delay:end+60+i*38,easing:'cubic-bezier(.22,1,.36,1)'})}catch(e){}});
+  return end+60+n*38+280}
 function wrPapuIn(box,snd){let cs=[].slice.call(box.querySelectorAll('.l2-c i'));if(!cs.length)cs=[].slice.call(box.querySelectorAll('.l2-c'));const n=cs.length;if(!n)return 0;
   const old=box.__ppu;if(old){old.a.forEach(a=>{try{a.cancel()}catch(e){}});old.t.forEach(clearTimeout);old.r()}
   [].slice.call(box.querySelectorAll('.ppx')).forEach(e=>e.remove());
