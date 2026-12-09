@@ -1534,13 +1534,13 @@ FXP.holo=(()=>{
      un poco más seguido) «escaneo» (cono, contorno, rejilla y una barra que baja y sube) → «corte»: la ficha se desarma en rebanadas
      que se corren de lado con los colores separados, como tele sin señal → su copia de holograma «se despega» (se levanta y se ladea)
      y debajo queda la de verdad «SIN SEÑAL» con estática que rueda → la copia vuela a tu marcador dejando cuadritos de luz y al
-     llegar llena un pedazo del aro de tu marcador → «sello»: cuando llega la última, el aro se cierra y se estampa en tu marcador un
-     sello holográfico de garantía «✔ 100% ORIGINAL» (de una copia pirata) que brilla con su reflejo; las fichas recuperan la señal.
-     En el juego los puntos de verdad llegan con el sello (la ficha de los puntos vuela escondida) y el letrero sale después
-     (.rib.fx-holo). La versión ligera (stL) cuenta lo mismo con piezas que solo se mueven con transform y opacity. */
+     llegar llena un pedazo del aro de tu marcador → «remate»: cuando llega la última, el aro se cierra con una onda amarilla, una
+     línea de luz vuelve a imprimir tu marcador y salen cuadritos de luz; las fichas recuperan la señal (el dueño pidió quitar el
+     sello «100% ORIGINAL» de la demo, 9 dic 2026). En el juego los puntos de verdad llegan en el remate (la ficha de los puntos
+     vuela escondida) y el letrero sale después (.rib.fx-holo). La versión ligera (stL) cuenta lo mismo con piezas que solo se mueven con transform y opacity. */
   /* tiempos de la línea (los dos lo usan): entre una ficha y otra cada vez un poco menos (no parejo, para que no se sienta de máquina) */
   const stT=N=>{const S0=700,SC=560,GL=420,FLY=900,D0=[];let a=S0;for(let i=0;i<N;i++){D0.push(a);a+=Math.max(380,Math.round(600*Math.pow(.9,i)))}
-    const LA=D0[N-1]+SC+GL+FLY,REM=LA+80;return{S0,SC,GL,FLY,D0,LA,REM,REC:REM+380,END:REM+2050}};
+    const LA=D0[N-1]+SC+GL+FLY,REM=LA+80;return{S0,SC,GL,FLY,D0,LA,REM,REC:REM+380,END:REM+1650}};
   /* estática de tele sin señal: ruido con semilla, hecho una sola vez (4 cuadros de 128×48 en azul grisáceo con rayitas y
      renglones que se embarran de lado, como la señal que no agarra) */
   let NZ=null,NZU='';
@@ -1570,19 +1570,6 @@ FXP.holo=(()=>{
   const noSig=(F,r,ms)=>{const h=Math.max(22,Math.min(42,r.height*.58)),fs=Math.max(13,Math.min(30,r.height*.42))|0;
     const lb=kP(F,`left:${r.left}px;top:${r.top+r.height/2-h/2}px;width:${r.width}px;height:${h}px;display:flex;align-items:center;justify-content:center;background:rgba(4,10,26,.84);box-sizing:border-box;border-top:1.5px solid rgba(255,225,77,.8);border-bottom:1.5px solid rgba(255,225,77,.8);color:${Y};font:800 ${fs}px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;white-space:nowrap;text-shadow:0 0 8px rgba(255,200,40,.75)`,'SIN SEÑAL');
     kA(lb,[{opacity:0,transform:'scaleY(.1)'},{opacity:1,transform:'scaleY(1)',offset:Math.min(.2,120/ms)},{opacity:.3,offset:Math.min(.24,170/ms)},{opacity:1,offset:Math.min(.28,220/ms)},{opacity:1,offset:.9},{opacity:0,transform:'scaleY(.1)'}],{duration:ms,easing:'linear',fill:'both'});return lb};
-  /* el final propio del robo: el sello holográfico de garantía que se estampa en tu marcador y su reflejo de colores */
-  function seal(F,mr,ms,lite){const s=Math.round(Math.max(72,Math.min(128,mr.height*1.4))),cx=mr.left+mr.width/2,cy=mr.top+mr.height/2;
-    const w=kP(F,`left:${cx-s/2}px;top:${cy-s/2}px;width:${s}px;height:${s}px;border-radius:50%;overflow:hidden;opacity:0;text-align:center;color:#04204c;
-      background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.3) 0 1px,transparent 1px 5px),conic-gradient(#8fdcff,#2f8cff,#c9f4ff,#ffe14d,#fff6c8,#9fd4ff,#2f8cff,#ffe14d,#8fdcff);
-      box-shadow:0 0 0 3px #e6f6ff,0 0 0 6px rgba(47,140,255,.95),0 0 ${lite?14:30}px rgba(255,225,77,.85),0 10px 22px rgba(0,0,0,.55)`);
-    const t=kP(w,`left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:0 1px 0 rgba(255,255,255,.6)`);
-    t.innerHTML=`<b style="display:block;font:900 ${s*.15|0}px/1 Rubik,sans-serif;letter-spacing:.06em">100%</b><b style="display:block;font:900 ${s*.38|0}px/1 Rubik,sans-serif;margin:${s*.01|0}px 0 ${s*.02|0}px">✔</b><b style="display:block;font:900 ${s*.135|0}px/1 Rubik,sans-serif;letter-spacing:.05em">ORIGINAL</b>`;
-    const sh=kP(w,'left:-70%;top:-10%;width:60%;height:120%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);mix-blend-mode:screen');
-    kA(w,[{opacity:0,transform:'scale(2.6) rotate(-30deg)'},{opacity:1,transform:'scale(.88) rotate(3deg)',offset:.1},{opacity:1,transform:'scale(1.05) rotate(-9deg)',offset:.15},{opacity:1,transform:'scale(1) rotate(-7deg)',offset:.2},
-      {opacity:1,transform:'scale(1) rotate(-7deg)',offset:.82},{opacity:0,transform:'scale(.55) rotate(-7deg)'}],{duration:ms,easing:'linear',fill:'both'});
-    kA(sh,[{transform:'translateX(0)'},{transform:'translateX(330%)'}],{duration:520,delay:ms*.18,easing:CB.io,fill:'both'});
-    kA(sh,[{transform:'translateX(0)'},{transform:'translateX(330%)'}],{duration:620,delay:ms*.5,easing:CB.io,fill:'none'});
-    return w}
   function st(o){return new Promise(res=>{const t=o.t===1?1:0,vit=!!o.vit,bd=o.bd||$('#board'),pt=o.sc||$('#ts'+t),tm=pt&&pt.closest&&pt.closest('.vt-tm')||$('#tm'+t);
     const tiles=(o.tiles?o.tiles.slice(0,6):typeof R!=='undefined'&&R&&bd?R.rev.slice(0,R.n).map((v,i)=>v?tile(i):null):[]).filter(e=>e&&e.offsetWidth>0).slice(0,6);
     if(o.lite||!bd||!tm||!tiles.length){stL(o,t,vit,bd,tm,pt,tiles,res);return}
@@ -1642,8 +1629,10 @@ FXP.holo=(()=>{
       ring(x,tt,dt||.016);
       D.forEach(d=>{const[px,py]=d.f(tt),busy=tiles.some((el,i)=>i%2===d.k&&tt>T.D0[i]-60&&tt<T.D0[i]+T.SC+60);drawDrone(x,px,py,tt+d.k*400,busy?1:.3,0,2.1)});
       return true});
-    /* ¡el sello! el aro se cierra con una onda amarilla y se estampa la garantía holográfica en tu marcador */
-    Tm(T.REM,()=>{seal(F,mr,END-T.REM-40,0);pop(tm,1.08,600);
+    /* ¡el remate! el aro se cierra con una onda amarilla, una línea de luz vuelve a imprimir tu marcador y salen cuadritos de luz */
+    Tm(T.REM,()=>{pop(tm,1.08,600);
+      E.at((x,tt)=>{if(tt>520)return false;const u=E3io(CL01(tt/420)),y=mr.top-6+(mr.height+12)*u,a=1-CL01((tt-420)/100);
+        glow(x,()=>{x.beginPath();x.moveTo(mr.left-14,y);x.lineTo(mr.right+14,y)},2,a,'y');sprAt(x,'w',mr.left-10,y,16,a*.8);sprAt(x,'w',mr.right+10,y,16,a*.8);return true});
       E.at((x,tt)=>{if(tt>760)return false;const u=tt/760,d=9+64*E5o(u);glow(x,()=>rrp(x,mr.left-d,mr.top-d,mr.width+d*2,mr.height+d*2,18+d),2.2*(1-u)+.4,(1-u)*.95,'y');
         if(tt<180){x.globalCompositeOperation='lighter';x.globalAlpha=.4*(1-tt/180);x.fillStyle='#fff6c8';rrp(x,mr.left-9,mr.top-9,mr.width+18,mr.height+18,18);x.fill()}return true});
       for(let k=0;k<30;k++){const an=kR(0,6.283),vv=kR(90,330);E.q({x:M[0],y:M[1],vx:Math.cos(an)*vv,vy:Math.sin(an)*vv*.8,dr:2.6,life:kR(500,1000),s:kR(1.4,3.2),c:k%3?'b':'y',sq:k%2,st:k%2?0:1})}
@@ -1651,7 +1640,7 @@ FXP.holo=(()=>{
     SND('llegan',60,.6);SND('destello',T.REM,1);SND('golpe',T.REM,.6)})}
   /* robo ligero (teles viejas y modo ligero): la misma historia con piezas que solo se mueven con transform y opacity (sin lienzo
      ni filtros): drones, cono y barra del escaneo, la ficha que brinca en rebanadas, su copia azul que se despega y vuela dejando
-     cuadritos, la de verdad «SIN SEÑAL» con estática (una imagen que brinca) y el mismo sello al final */
+     cuadritos, la de verdad «SIN SEÑAL» con estática (una imagen que brinca) y el mismo remate al final */
   function stL(o,t,vit,bd,tm,pt,tiles,res){const F=fxLay('pw-holo'),SND=SNDF(kTm(F)),ok=!!(tm&&tiles.length),T=stT(Math.max(1,tiles.length)),END=ok?T.END:1800;setTimeout(()=>{fxDone(F);res()},END);
     if(!vit){fxHoldCinta(ok?T.REM+1100:400,'fx-holo');if(ok)fxHoldFly(Math.max(0,T.REM-760),ch=>{if(ch)ch.style.visibility='hidden'})}
     if(!ok){tiles.forEach((el,i)=>kA(el,[{opacity:1},{opacity:.4,offset:.3},{opacity:1}],{duration:1200,delay:i*90,fill:'none'}));return}
@@ -1693,10 +1682,12 @@ FXP.holo=(()=>{
           kA(pl,[{opacity:0,transform:'translate(-50%,0) scale(.6)'},{opacity:1,transform:'translate(-50%,-20px) scale(1.1)',offset:.25},{opacity:1,transform:'translate(-50%,-32px) scale(1)',offset:.7},{opacity:0,transform:'translate(-50%,-42px) scale(1)'}],{duration:900,easing:CB.o})}
         kA(tm,[{transform:'scale(1)'},{transform:'scale(1.05)',offset:.3},{transform:'scale(1)'}],{duration:340,easing:CB.o,fill:'none'});SND('llega',0,.8)},A)});
     CP.forEach(w=>F.appendChild(w));
-    /* el aro del marcador (4 lados que se prenden uno por copia) y el sello */
+    /* el aro del marcador (se prende con la primera copia y al final se abre en una onda) y la línea que reimprime el marcador */
     const rg=kP(F,`left:${mr.left-9}px;top:${mr.top-9}px;width:${mr.width+18}px;height:${mr.height+18}px;box-sizing:border-box;border-radius:20px;border:3px solid ${Y};box-shadow:0 0 14px rgba(255,225,77,.8)`);
     kA(rg,[{opacity:0,transform:'scale(1)'},{opacity:0,transform:'scale(1)',offset:(T.D0[0]+T.SC+T.GL+T.FLY)/END},{opacity:.6,transform:'scale(1)',offset:(T.D0[0]+T.SC+T.GL+T.FLY+80)/END},{opacity:.6,transform:'scale(1)',offset:T.REM/END},{opacity:1,transform:'scale(1.06)',offset:(T.REM+80)/END},{opacity:0,transform:'scale(1.5)',offset:Math.min(1,(T.REM+700)/END)},{opacity:0,transform:'scale(1.5)'}],{duration:END,easing:'linear',fill:'both'});
-    setTimeout(()=>{if(!F.isConnected)return;seal(F,mr,END-T.REM-40,1);kA(tm,[{transform:'scale(1)'},{transform:'scale(1.08)',offset:.3},{transform:'scale(1)'}],{duration:600,easing:CB.o,fill:'none'})},T.REM);
+    const pl2=kP(F,`left:${mr.left-14}px;top:${mr.top-6}px;width:${mr.width+28}px;height:4px;border-radius:2px;background:#fff6c8;box-shadow:0 0 10px ${Y},0 0 22px rgba(255,190,40,.8)`);
+    kA(pl2,[{opacity:0,transform:'translateY(0)'},{opacity:0,transform:'translateY(0)',offset:T.REM/END},{opacity:1,transform:'translateY(0)',offset:(T.REM+40)/END},{opacity:1,transform:`translateY(${mr.height+12}px)`,offset:(T.REM+420)/END},{opacity:0,transform:`translateY(${mr.height+12}px)`,offset:(T.REM+520)/END},{opacity:0,transform:`translateY(${mr.height+12}px)`}],{duration:END,easing:'linear',fill:'both'});
+    setTimeout(()=>{if(!F.isConnected)return;kA(tm,[{transform:'scale(1)'},{transform:'scale(1.08)',offset:.3},{transform:'scale(1)'}],{duration:600,easing:CB.o,fill:'none'})},T.REM);
     SND('escaneo2',T.D0[0],.55);SND('destello',T.REM,.8)}
   /* ============ MVP «Espectacular» (holo_mv; 2.ª versión, dic 2026) ============
      Línea de tiempo: todo se oscurece → «llegan» cuatro drones grandes a las esquinas de un espectacular en el cielo, ancho y arriba,

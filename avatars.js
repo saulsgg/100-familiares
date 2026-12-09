@@ -475,8 +475,15 @@ const HHLD=(function(){const D='<g fill="#0b1830" stroke="#9fd4ff" stroke-width=
     '<g><animateTransform attributeName="transform" type="translate" values="0 0;-10 5;6 -3;0 0" dur="1.3s" repeatCount="indefinite"/>'+
     '<path d="M222 -46L104 150L330 150Z" fill="url(#hrHlc)"><animate attributeName="opacity" values="1;1;.45;1;.8;1" keyTimes="0;.6;.63;.66;.7;1" dur="2.3s" repeatCount="indefinite"/></path>'+
     '<g transform="translate(222 -56)">'+D+'</g></g></svg>'})();
-/* i: número de caballo (su pelaje si no trae uno especial) · hz: caballo especial · num: número en la mantilla · vb: recorte (p. ej. solo la cabeza) */
-function horseSVG(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxDk(c,.45,'#2a0f3a'),fc=hxDk(c,.78,c),mo=hxDk(m,.62,'#2a0f3a'),hel=hz==='helios',rn=hz==='pnav',bt=hel?'#2f5bff':'';
+/* i: número de caballo (su pelaje si no trae uno especial) · hz: caballo especial · num: número en la mantilla · vb: recorte (p. ej. solo la cabeza)
+   «Corcel de luz» 2.ª versión (dic 2026, de la revisión del dueño: «es azul sólido»): medio transparente (se le ven las patas de atrás
+   a través del cuerpo, como holograma), con la orilla de luz clara en vez del contorno oscuro, cascos de luz y en el piso un reflejo
+   azul en vez de sombra (hrHolo) */
+const hrHolo=s=>{const O=hxDk('#2f8cff',.45,''),fc=hxDk('#2f8cff',.78,'');return s.split(`stroke="${O}"`).join('stroke="#cfeaff"').split(`fill="${fc}"`).join(`fill="${fc}" fill-opacity=".42"`).split(`stroke="${fc}"`).join(`stroke="${fc}" stroke-opacity=".5"`)
+  .split('fill="#2f8cff"').join('fill="#2f8cff" fill-opacity=".5"').split('stroke="#2f8cff"').join('stroke="#2f8cff" stroke-opacity=".5"').split('stroke="#3a2016"').join('stroke="#e6f6ff" stroke-opacity=".85"')
+  .replace('fill="#000" opacity=".22"','fill="#2f8cff" opacity=".42"')};
+function horseSVG(i,hz,num,vb){const s=horseSVG0(i,hz,num,vb);return hz==='holo'?hrHolo(s):s}
+function horseSVG0(i,hz,num,vb){const[c,m]=HSKIN[hz]||COATS[i%COATS.length],O=hxDk(c,.45,'#2a0f3a'),fc=hxDk(c,.78,c),mo=hxDk(m,.62,'#2a0f3a'),hel=hz==='helios',rn=hz==='pnav',bt=hel?'#2f5bff':'';
   const leg=(f,far)=>{const q=f==='fs'?'fs':far?HK[(HK.indexOf(f)+1)%4]:f,P=HLEG[q];return far?hLeg(150,140,P.h,fc,O,bt)+hLeg(226,138,P.f,fc,O,bt):hLeg(134,138,P.h,c,O,bt)+hLeg(240,134,P.f,c,O,bt)};
   const legs=far=>Object.keys(HLEG).map(f=>`<g class="hr-f ${f}">${leg(f,far)}</g>`).join('');
   const defs=(hz==='uni'?'<linearGradient id="hrRain" x1="0" x2="1"><stop offset="0" stop-color="#ff5ce1"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#3fe0cc"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>':'')+
@@ -539,9 +546,10 @@ function raceHTML(L,av,col,me){const A=p=>p.av&&AVM[p.av]?p.av:av[p.team],E=s=>S
     const ep=p.hz==='papu'?[1,2,3,4,5,6,7,8].map(k=>`<span class="hr-echo hr-pe p${k}">${horseSVG(i,'papueco',0)}</span>`).join(''):'';
     /* el «Corcel magnético» (set «Caprini») corre dentro de su campo, con rayos rojos y una estela de interferencia */
     const ez=p.hz==='capri'?'<i class="hr-cpt"></i>':'',ez2=p.hz==='capri'?'<span class="hr-cpz">'+HCPZ+'</span>':'';
-    /* el «Corcel de luz» (set «Holograma») deja atrás una estela de cuadritos de luz y lo proyecta un dron desde arriba */
-    const eh=p.hz==='holo'?'<i class="hr-hlt"></i>':'',eh2=p.hz==='holo'?'<span class="hr-hld">'+HHLD+'</span>':'';
-    return `<div class="hr-lane${me&&p.uid===me?' me':''}${a?' au':''}${p.hz==='papu'?' hz-pp':''}" style="--c:${col[p.team]}${a?`;--a1:${a[0]};--a2:${a[1]}`:''}"><span class="hr-nm">${avSVG(A(p),'hr-av')}<span>${E(p.name)}</span></span>`+
+    /* el «Corcel de luz» (set «Holograma») deja atrás una estela de cuadritos de luz azul (y unos amarillos) que se quedan donde pasó y
+       se apagan, y lo proyecta un dron desde arriba; no levanta polvo (hz-hl) */
+    const eh=p.hz==='holo'?'<span class="hr-hlt">'+'<i></i>'.repeat(12)+'</span>':'',eh2=p.hz==='holo'?'<span class="hr-hld">'+HHLD+'</span>':'';
+    return `<div class="hr-lane${me&&p.uid===me?' me':''}${a?' au':''}${p.hz==='papu'?' hz-pp':''}${p.hz==='holo'?' hz-hl':''}" style="--c:${col[p.team]}${a?`;--a1:${a[0]};--a2:${a[1]}`:''}"><span class="hr-nm">${avSVG(A(p),'hr-av')}<span>${E(p.name)}</span></span>`+
     `<span class="hr-trk"><i class="hr-gate"></i><span class="hr-go"><i class="hr-tr"></i><span class="hr-run${a?' hra':''}"><i class="hr-dust"></i><i class="hr-aur"></i>${ec}${ep}${ez}${eh}${horseSVG(i,p.hz,i+1)}${ez2}${eh2}</span></span><u class="hr-meta"></u></span>`+
     `<span class="hr-t"><em>${i+1}°</em>${(p.rt/1000).toFixed(2)} s</span></div>`}).join('')+`<span class="hr-flash"></span><span class="hr-slowt">📸 FOTO FINISH</span><span class="hr-photo">¡Por una nariz!</span></div>`}
 /* foto final: si los dos primeros llegaron casi juntos, sale una foto con las dos cabezas en la meta y sus tiempos */
