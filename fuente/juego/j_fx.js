@@ -192,7 +192,26 @@ function fxTrail(E,el,f){let lx=null,ly=null;E.d((x,t,dt)=>{if(!el||!el.isConnec
    de donde está (si la página está escalada, la copia lleva la misma escala: transform-origin arriba a la izquierda) */
 /* nsv: no copiar el estilo de lo de adentro de los dibujos SVG (los animalitos tienen cientos de piezas: en una tele lenta la copia
    tardaba más de 1 s; lo de adentro se dibuja con sus atributos) */
-function fxInl(a,b,nsv){const cs=getComputedStyle(a);let t='';for(let i=0;i<cs.length;i++){const p=cs[i];if(/^(transition|animation)/.test(p))continue;t+=p+':'+cs.getPropertyValue(p)+';'}
+/* nsv===2 (copia rápida, dic 2026): solo las propiedades que cambian cómo se ve (FXQ) en vez de las ~500 que trae el estilo calculado;
+   leerlas todas era lo que atoraba medio segundo el arranque del robo de Holograma en una tele lenta (cada ficha del tablero trae
+   sus cuadritos de letras) */
+const FXQ=('display position top right bottom left width height min-width min-height max-width max-height box-sizing margin-top margin-right '+
+  'margin-bottom margin-left padding-top padding-right padding-bottom padding-left overflow-x overflow-y z-index vertical-align float flex-direction '+
+  'flex-wrap flex-grow flex-shrink flex-basis order align-items align-self align-content justify-content justify-items justify-self row-gap column-gap '+
+  'grid-template-columns grid-template-rows grid-auto-flow grid-auto-columns grid-auto-rows grid-column-start grid-column-end grid-row-start grid-row-end '+
+  'border-top-width border-right-width border-bottom-width border-left-width border-top-style border-right-style border-bottom-style border-left-style '+
+  'border-top-color border-right-color border-bottom-color border-left-color border-top-left-radius border-top-right-radius border-bottom-right-radius '+
+  'border-bottom-left-radius background-color background-image background-size background-position-x background-position-y background-repeat '+
+  'background-clip -webkit-background-clip background-origin background-blend-mode box-shadow outline-width outline-style outline-color outline-offset '+
+  'opacity visibility transform transform-origin transform-style backface-visibility perspective perspective-origin filter mix-blend-mode isolation '+
+  'clip-path -webkit-mask-image -webkit-mask-size -webkit-mask-position -webkit-mask-repeat color font-family font-size font-weight font-style '+
+  'font-stretch font-variant-numeric font-variant-caps font-feature-settings line-height letter-spacing word-spacing text-align text-transform '+
+  'text-decoration-line text-decoration-color text-shadow text-indent text-overflow white-space word-break overflow-wrap -webkit-text-stroke-width '+
+  '-webkit-text-stroke-color -webkit-text-fill-color -webkit-line-clamp -webkit-box-orient direction writing-mode fill stroke stroke-width '+
+  'object-fit object-position image-rendering list-style-type').split(' ');
+function fxInl(a,b,nsv){const cs=getComputedStyle(a);let t='';
+  if(nsv===2){for(let i=0;i<FXQ.length;i++){const v=cs.getPropertyValue(FXQ[i]);if(v)t+=FXQ[i]+':'+v+';'}}
+  else for(let i=0;i<cs.length;i++){const p=cs[i];if(/^(transition|animation)/.test(p))continue;t+=p+':'+cs.getPropertyValue(p)+';'}
   b.style.cssText=t+'transition:none;animation:none';if(nsv&&a.tagName.toLowerCase()==='svg')return;for(let i=0;i<a.children.length&&i<b.children.length;i++)fxInl(a.children[i],b.children[i],nsv)}
 function fxClone(el,r,nsv){const c=el.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(z=>z.removeAttribute('id'));fxInl(el,c,nsv);
   if(r){const w=el.offsetWidth||r.width,h=el.offsetHeight||r.height,k=w?r.width/w:1;c.style.position='absolute';c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=w+'px';c.style.height=h+'px';

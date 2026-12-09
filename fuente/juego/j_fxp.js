@@ -1576,6 +1576,8 @@ FXP.holo=(()=>{
         for(let i=0;i<128;i++){v=v*sm+rnd()*(1-sm);const g=Math.min(255,v*row*ln*290),p=(y*128+i)*4;D[p]=g*.58;D[p+1]=g*.78;D[p+2]=Math.min(255,g*1.02+24);D[p+3]=255}}
       x.putImageData(d,0,0);return c});return NZ};
   const noiseURL=()=>{if(!NZU)try{NZU=noiseF()[0].toDataURL()}catch(e){}return NZU};
+  /* la estática se prepara cuando la tele no está haciendo nada (al arrancar el robo costaba un pedacito del atorón) */
+  try{(window.requestIdleCallback||(f=>setTimeout(f,6000)))(()=>{try{noiseURL()}catch(e){}},{timeout:9000})}catch(e){}
   /* la copia: de la ficha (lo de arriba de r) a tu marcador; primero se despega (se levanta y se ladea) y luego vuela en curva y se achica */
   const flyK=(r,M,mr,i,n)=>{const cx=r.left+r.width/2,cy=r.top+r.height/2,qx=(cx+M[0])/2,qy=Math.max(20,Math.min(cy,M[1])-50-i*10),K=[],sE=Math.max(.16,Math.min(.4,mr.height*.8/(r.height||1)));n=n||30;
     for(let j=0;j<=n;j++){const u=j/n;let px=0,py=0,s=1,ro=0;
@@ -1607,7 +1609,7 @@ FXP.holo=(()=>{
     const E=eng(F),RT=tiles.map(fxRect),val=el=>{const e=vit?el.querySelector('em'):el.querySelector('.ap');return parseInt((e&&e.textContent)||'0',10)||0};
     motes(E,bdR,40,END);
     /* lo caro se arma ya, escondido: la copia de holograma y la ficha en rebanadas de cada una */
-    const CLN=tiles.map((el,i)=>fxClone(el,RT[i],1)),HS=tiles.map((el,i)=>holo(F,el,{before:E.c,band:600,r:RT[i],cl:CLN[i]})),SL=tiles.map((el,i)=>slices(F,el,RT[i],E.c,6,1,CLN[i]));
+    const CLN=tiles.map((el,i)=>fxClone(el,RT[i],2)),HS=tiles.map((el,i)=>holo(F,el,{before:E.c,band:600,r:RT[i],cl:CLN[i]})),SL=tiles.map((el,i)=>slices(F,el,RT[i],E.c,6,1,CLN[i]));
     /* los dos drones (más grandes que antes, para que se vean desde el sillón): salen de tu marcador y se turnan las fichas */
     const D=[0,1].map(k=>{const W=[{t:0,x:M[0],y:M[1]},{t:300,x:M[0]+(k?50:-50),y:mr.top-60,e:E3o}];
       tiles.forEach((el,i)=>{if(i%2!==k)return;const r=RT[i],d0=T.D0[i],hx=r.left+r.width/2,hy=r.top-38;W.push({t:d0-60,x:hx,y:hy,cx:(W[W.length-1].x+hx)/2,cy:Math.min(W[W.length-1].y,hy)-70});W.push({t:d0+T.SC+T.GL*.4,x:hx,y:hy})});
@@ -1673,45 +1675,49 @@ FXP.holo=(()=>{
     const mr=fxRect(tm),M=[mr.left+mr.width/2,mr.top+mr.height/2],RT=tiles.map(fxRect),N=tiles.length,val=el=>{const e=vit?el.querySelector('em'):el.querySelector('.ap');return parseInt((e&&e.textContent)||'0',10)||0};
     if(bd){const b=fxRect(bd),dk=kP(F,`left:${b.left-12}px;top:${b.top-12}px;width:${b.width+24}px;height:${b.height+24}px;border-radius:20px;background:rgba(0,8,30,.5)`);kA(dk,[{opacity:0},{opacity:1,offset:.07},{opacity:1,offset:.84},{opacity:0}],{duration:END,easing:'linear'})}
     /* lo que va a salir, armado desde ahora y escondido */
-    const CLN=tiles.map((el,i)=>fxClone(el,RT[i],1)),CP=tiles.map((el,i)=>{const r=RT[i],w=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;opacity:0;transform-origin:50% 50%`),c=CLN[i].cloneNode(true);c.style.left='0';c.style.top='0';w.appendChild(c);
-      kP(w,`left:0;top:0;width:100%;height:100%;box-sizing:border-box;border-radius:10px;border:2px solid ${CL};background:repeating-linear-gradient(0deg,rgba(200,235,255,.22) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(60,150,255,.76),rgba(25,80,210,.72));box-shadow:0 0 14px rgba(47,140,255,.95)`);return w});
-    const SL=tiles.map((el,i)=>slices(F,el,RT[i],null,3,0,CLN[i])),NU=noiseURL();
+    const CP=[],SL=[],mkCP=(i,cl)=>{const r=RT[i],w=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;opacity:0;transform-origin:50% 50%`),c=cl.cloneNode(true);c.style.left='0';c.style.top='0';w.appendChild(c);
+      kP(w,`left:0;top:0;width:100%;height:100%;box-sizing:border-box;border-radius:10px;border:2px solid ${CL};background:repeating-linear-gradient(0deg,rgba(200,235,255,.22) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(60,150,255,.76),rgba(25,80,210,.72));box-shadow:0 0 14px rgba(47,140,255,.95)`);return w};
+    const NU=noiseURL();
     const drone=()=>{const d=kP(F,'left:0;top:0;width:58px;height:22px;margin:-11px 0 0 -29px;border-radius:50%;background:#08142c;box-shadow:0 0 0 2px #2f8cff,0 0 16px rgba(47,140,255,.9)');kP(d,`left:24px;top:6px;width:10px;height:10px;border-radius:50%;background:${Y};box-shadow:0 0 10px ${Y}`);return d};
     [0,1].forEach(k=>{const W=[{t:0,x:M[0],y:M[1]},{t:300,x:M[0]+(k?50:-50),y:mr.top-60,e:E3o}];
       tiles.forEach((el,i)=>{if(i%2!==k)return;const r=RT[i],d0=T.D0[i],hx=r.left+r.width/2,hy=r.top-34;W.push({t:d0-60,x:hx,y:hy,cx:(W[W.length-1].x+hx)/2,cy:Math.min(W[W.length-1].y,hy)-70});W.push({t:d0+T.SC+T.GL*.4,x:hx,y:hy})});
       const z=W[W.length-1];W.push({t:T.REM+120,x:z.x,y:z.y});W.push({t:T.REM+760,x:z.x+(k?140:-140),y:-80,e:E3i});const f=path(W,k*2),K=[];
       for(let tt=0;tt<=END;tt+=80){const[px,py]=f(tt);K.push({transform:`translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`,offset:Math.min(1,tt/END)})}K[K.length-1].offset=1;kA(drone(),K,{duration:END,easing:'linear',fill:'both'})});
-    tiles.forEach((el,i)=>{const r=RT[i],d0=T.D0[i],c0=d0+T.SC,P=c0+T.GL*.5,A=c0+T.GL+T.FLY,v=val(el),hx=r.left+r.width/2,hy=r.top-28;
+    /* (dic 2026) cada ficha se arma en su propio momento y no todas al arrancar: armar las 4 juntas (copias y ~60 animaciones) atoraba
+       el arranque en una tele lenta. z = cuánto se atrasó ese momento; kAz y Tz corren sus tiempos para que todo pase cuando debe */
+    const T0=performance.now(),CPL=kP(F,'left:0;top:0;width:100%;height:100%;z-index:2');
+    tiles.forEach((el,i)=>setTimeout(()=>{if(!F.isConnected)return;const z=performance.now()-T0,kAz=(e,K,q)=>kA(e,K,Object.assign({},q,{delay:(q.delay||0)-z})),Tz=(f,ms)=>setTimeout(f,Math.max(0,ms-z));
+      const cl=fxClone(el,RT[i],2);CP[i]=mkCP(i,cl);CPL.appendChild(CP[i]);SL[i]=slices(F,el,RT[i],null,3,0,cl);
+      const r=RT[i],d0=T.D0[i],c0=d0+T.SC,P=c0+T.GL*.5,A=c0+T.GL+T.FLY,v=val(el),hx=r.left+r.width/2,hy=r.top-28;
       /* escaneo: cono, contorno y barra */
       const cn=kP(F,`left:${r.left-6}px;top:${hy}px;width:${r.width+12}px;height:${r.bottom-hy}px;clip-path:polygon(${(r.width/2+4)}px 0,${(r.width/2+8)}px 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(190,228,255,.42),rgba(47,140,255,.08))`);
-      kA(cn,[{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}],{duration:T.SC+120,delay:d0-60,easing:'linear',fill:'both'});
+      kAz(cn,[{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}],{duration:T.SC+120,delay:d0-60,easing:'linear',fill:'both'});
       const ol=kP(F,`left:${r.left-3}px;top:${r.top-3}px;width:${r.width+6}px;height:${r.height+6}px;box-sizing:border-box;border-radius:11px;border:2px solid ${CL};box-shadow:0 0 12px rgba(47,140,255,.85),inset 0 0 10px rgba(47,140,255,.5)`);
-      kA(ol,[{opacity:0},{opacity:1,offset:.15},{opacity:.6,offset:.5},{opacity:1,offset:.8},{opacity:0}],{duration:T.SC+180,delay:d0,easing:'linear',fill:'both'});
+      kAz(ol,[{opacity:0},{opacity:1,offset:.15},{opacity:.6,offset:.5},{opacity:1,offset:.8},{opacity:0}],{duration:T.SC+180,delay:d0,easing:'linear',fill:'both'});
       const sb=kP(F,`left:${r.left-10}px;top:${r.top}px;width:${r.width+20}px;height:4px;margin-top:-2px;border-radius:2px;background:${CW};box-shadow:0 0 10px ${C},0 0 3px #fff`);
-      kA(sb,[{opacity:0,transform:'translateY(0)'},{opacity:1,transform:'translateY(0)',offset:.08},{opacity:1,transform:`translateY(${r.height}px)`,offset:.5},{opacity:1,transform:'translateY(0)',offset:.92},{opacity:0,transform:'translateY(0)'}],{duration:T.SC,delay:d0,easing:'ease-in-out',fill:'both'});
+      kAz(sb,[{opacity:0,transform:'translateY(0)'},{opacity:1,transform:'translateY(0)',offset:.08},{opacity:1,transform:`translateY(${r.height}px)`,offset:.5},{opacity:1,transform:'translateY(0)',offset:.92},{opacity:0,transform:'translateY(0)'}],{duration:T.SC,delay:d0,easing:'ease-in-out',fill:'both'});
       /* el corte y la ficha sin señal (estática que brinca + letrero) */
-      setTimeout(()=>{if(!F.isConnected)return;sliceGo(SL[i],r,T.GL);kA(el,[{opacity:1},{opacity:.35,offset:.04},{opacity:.35,offset:.9},{opacity:1}],{duration:T.REC+300-c0,easing:'linear',fill:'none'})},c0);
+      Tz(()=>{if(!F.isConnected)return;sliceGo(SL[i],r,T.GL);kA(el,[{opacity:1},{opacity:.35,offset:.04},{opacity:.35,offset:.9},{opacity:1}],{duration:T.REC+300-c0,easing:'linear',fill:'none'})},c0);
       if(NU){const ns=kP(F,`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:10px;overflow:hidden`),im=kP(ns,`left:0;top:0;width:200%;height:200%;background:url(${NU}) 0 0/${(r.width*.5)|0}px ${r.height|0}px;opacity:.6`),K=[];
         for(let j=0;j<=24;j++)K.push({transform:`translate(${(-kR(0,r.width*.5)).toFixed(0)}px,${(-kR(0,r.height)).toFixed(0)}px)`,offset:j/24,easing:'steps(1,end)'});
         kA(im,K,{duration:1440,iterations:Infinity,easing:'linear'});
-        kA(ns,[{opacity:0},{opacity:0,offset:(P-0)/T.REC},{opacity:1,offset:(P+120)/T.REC},{opacity:1}],{duration:T.REC,easing:'linear',fill:'forwards'});setTimeout(()=>kA(ns,[{opacity:1},{opacity:0}],{duration:260,fill:'forwards'}),T.REC)}
-      setTimeout(()=>{if(F.isConnected)noSig(F,r,T.REC+80-(c0+T.GL*.55))},c0+T.GL*.55);
+        kAz(ns,[{opacity:0},{opacity:0,offset:(P-0)/T.REC},{opacity:1,offset:(P+120)/T.REC},{opacity:1}],{duration:T.REC,easing:'linear',fill:'forwards'});Tz(()=>kA(ns,[{opacity:1},{opacity:0}],{duration:260,fill:'forwards'}),T.REC)}
+      Tz(()=>{if(F.isConnected)noSig(F,r,T.REC+80-(c0+T.GL*.55)).style.zIndex=3},c0+T.GL*.55);
       /* la copia se despega y vuela; detrás, cuadritos de luz que la siguen */
       const K=flyK(r,M,mr,i,24),DUR=A-P;
-      kA(CP[i],[{opacity:0},{opacity:0,offset:.001},{opacity:1,offset:Math.min(.12,110/DUR)},{opacity:1,offset:.97},{opacity:0}],{duration:DUR,delay:P,easing:'linear',fill:'both'});
-      kA(CP[i],K,{duration:DUR,delay:P,easing:'linear',fill:'both'});
+      kAz(CP[i],[{opacity:0},{opacity:0,offset:.001},{opacity:1,offset:Math.min(.12,110/DUR)},{opacity:1,offset:.97},{opacity:0}],{duration:DUR,delay:P,easing:'linear',fill:'both'});
+      kAz(CP[i],K,{duration:DUR,delay:P,easing:'linear',fill:'both'});
       for(let k=1;k<=4;k++){const q=kP(F,`left:${hx-5}px;top:${r.top+r.height/2-5}px;width:10px;height:10px;background:${k%2?CL:Y};box-shadow:0 0 8px ${k%2?C:Y}`),Kq=K.map(f=>({transform:f.transform.replace(/ rotate\([^)]*\) scale\([^)]*\)/,''),offset:f.offset}));
-        kA(q,[{opacity:0},{opacity:0,offset:.2},{opacity:.9,offset:.26},{opacity:.6,offset:.9},{opacity:0}],{duration:DUR,delay:P+k*55,easing:'linear',fill:'both'});kA(q,Kq,{duration:DUR,delay:P+k*55,easing:'linear',fill:'both'})}
-      setTimeout(()=>{if(!F.isConnected)return;
+        kAz(q,[{opacity:0},{opacity:0,offset:.2},{opacity:.9,offset:.26},{opacity:.6,offset:.9},{opacity:0}],{duration:DUR,delay:P+k*55,easing:'linear',fill:'both'});kAz(q,Kq,{duration:DUR,delay:P+k*55,easing:'linear',fill:'both'})}
+      Tz(()=>{if(!F.isConnected)return;
         if(vit&&pt){const a=parseInt(pt.textContent,10)||0;pt.textContent=a+v}
-        else if(v>0){const pl=kP(F,`left:${M[0]}px;top:${mr.top-4}px;color:${Y};font:900 ${Math.max(18,mr.height*.46)|0}px/1 Rubik,sans-serif;text-shadow:0 0 8px rgba(255,225,77,.9);white-space:nowrap`,'+'+v);
+        else if(v>0){const pl=kP(F,`z-index:3;left:${M[0]}px;top:${mr.top-4}px;color:${Y};font:900 ${Math.max(18,mr.height*.46)|0}px/1 Rubik,sans-serif;text-shadow:0 0 8px rgba(255,225,77,.9);white-space:nowrap`,'+'+v);
           kA(pl,[{opacity:0,transform:'translate(-50%,0) scale(.6)'},{opacity:1,transform:'translate(-50%,-20px) scale(1.1)',offset:.25},{opacity:1,transform:'translate(-50%,-32px) scale(1)',offset:.7},{opacity:0,transform:'translate(-50%,-42px) scale(1)'}],{duration:900,easing:CB.o})}
-        kA(tm,[{transform:'scale(1)'},{transform:'scale(1.05)',offset:.3},{transform:'scale(1)'}],{duration:340,easing:CB.o,fill:'none'});SND('llega',0,.8)},A)});
-    CP.forEach(w=>F.appendChild(w));
+        kA(tm,[{transform:'scale(1)'},{transform:'scale(1.05)',offset:.3},{transform:'scale(1)'}],{duration:340,easing:CB.o,fill:'none'});SND('llega',0,.8)},A)},i?16+i*60:0));
     /* el aro del marcador (se prende con la primera copia y al final se abre en una onda) y la línea que reimprime el marcador */
-    const rg=kP(F,`left:${mr.left-9}px;top:${mr.top-9}px;width:${mr.width+18}px;height:${mr.height+18}px;box-sizing:border-box;border-radius:20px;border:3px solid ${Y};box-shadow:0 0 14px rgba(255,225,77,.8)`);
+    const rg=kP(F,`z-index:3;left:${mr.left-9}px;top:${mr.top-9}px;width:${mr.width+18}px;height:${mr.height+18}px;box-sizing:border-box;border-radius:20px;border:3px solid ${Y};box-shadow:0 0 14px rgba(255,225,77,.8)`);
     kA(rg,[{opacity:0,transform:'scale(1)'},{opacity:0,transform:'scale(1)',offset:(T.D0[0]+T.SC+T.GL+T.FLY)/END},{opacity:.6,transform:'scale(1)',offset:(T.D0[0]+T.SC+T.GL+T.FLY+80)/END},{opacity:.6,transform:'scale(1)',offset:T.REM/END},{opacity:1,transform:'scale(1.06)',offset:(T.REM+80)/END},{opacity:0,transform:'scale(1.5)',offset:Math.min(1,(T.REM+700)/END)},{opacity:0,transform:'scale(1.5)'}],{duration:END,easing:'linear',fill:'both'});
-    const pl2=kP(F,`left:${mr.left-14}px;top:${mr.top-6}px;width:${mr.width+28}px;height:4px;border-radius:2px;background:#fff6c8;box-shadow:0 0 10px ${Y},0 0 22px rgba(255,190,40,.8)`);
+    const pl2=kP(F,`z-index:3;left:${mr.left-14}px;top:${mr.top-6}px;width:${mr.width+28}px;height:4px;border-radius:2px;background:#fff6c8;box-shadow:0 0 10px ${Y},0 0 22px rgba(255,190,40,.8)`);
     kA(pl2,[{opacity:0,transform:'translateY(0)'},{opacity:0,transform:'translateY(0)',offset:T.REM/END},{opacity:1,transform:'translateY(0)',offset:(T.REM+40)/END},{opacity:1,transform:`translateY(${mr.height+12}px)`,offset:(T.REM+420)/END},{opacity:0,transform:`translateY(${mr.height+12}px)`,offset:(T.REM+520)/END},{opacity:0,transform:`translateY(${mr.height+12}px)`}],{duration:END,easing:'linear',fill:'both'});
     setTimeout(()=>{if(!F.isConnected)return;kA(tm,[{transform:'scale(1)'},{transform:'scale(1.08)',offset:.3},{transform:'scale(1)'}],{duration:600,easing:CB.o,fill:'none'})},T.REM);
     SND('escaneo2',T.D0[0],.55);SND('destello',T.REM,.8)}
