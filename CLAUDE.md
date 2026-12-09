@@ -202,6 +202,37 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
     lugar). `grp` y `tms` los llena `lgGame()` con lo que manda la pantalla al terminar la partida (`gend` con `grp` y `m`)
     y se juntan entre aparatos (`PSSETS`). La Ronda Relámpago manda `all1` en `fm` («Mente de cien», `j_flash.js`).
 
+## Herramientas de diseño y animación (9 dic 2026, las pidió el dueño)
+Van **solo en este proyecto** (no son globales) y cargan solas en cada chat nuevo: `.claude/skills/` (una carpeta por
+herramienta), `.claude/agents/impeccable-*.md` y `.claude/settings.json`. Son copias fijas, revisadas antes de instalarlas
+(licencia libre, sin datos personales, sin nada que mande datos). Para actualizarlas: bajar otra vez su repositorio,
+revisarlo y volver a copiar. Úsalas para **revisar y pulir**; lo que manda sigue siendo este archivo: el diseño aprobado
+(«Rosa mexicano», animalitos estilo 1, los sets ya aprobados), «Arte provisional», «Demo rápida primero» y Chrome 79.
+- **Frontend Design** (`frontend-design`, oficial de Anthropic, Apache 2.0): consejos para que lo nuevo tenga personalidad y
+  no se vea genérico. Aquí no se inventa un estilo nuevo: se sigue el aprobado, y lo visual nuevo va con demo.
+- **Animación de Emil Kowalski** (MIT): `emil-design-eng` (la principal), `animate` (hacer una animación paso a paso),
+  `review-animations` (revisión estricta; solo si se pide: `/review-animations`), `improve-animations` (revisa todas y hace
+  un plan), `find-animation-opportunities`, `choreograph` (varias cosas que se mueven juntas), `animation-performance`
+  (que no se trabe), `animation-vocabulary` (el nombre de cada efecto) e `interrupt-ui` (que no brinque si se interrumpe).
+  No se instalaron `remove-animations` (quita animaciones) ni las de React Native, Swift, librerías y demás.
+  **Regla del dueño**: sirven para pulir curvas, fluidez, que no brinque y que no se trabe, pero **nunca se recorta la
+  duración** de entradas, poderes, efectos de sets, vitrina, presentación ni final: son de juego, no de app (sus reglas de
+  «menos de 300 ms» valen para botones y menús). Nada de librerías nuevas: todo es JS sin librerías para teles viejas.
+- **Impeccable** (`impeccable`, de Paul Bakaus, Apache 2.0, v4.13.1): `/impeccable audit`, `critique`, `layout`, `adapt` y
+  `polish` para revisar que el celular no se vea chueco ni encimado (revisar a 320, 390 y 412 de ancho). Va **sin sus
+  hooks** (revisaría cada archivo editado y cada fin de turno: mucho ruido con los archivos del juego) y con sus datos
+  anónimos apagados (`.impeccable/config.json` con `"telemetry": false` e `IMPECCABLE_NO_TELEMETRY=1`). Su motor es un
+  programa que se baja de GitHub la primera vez (versión fija, revisada con la huella de `scripts/engine-checksums.txt`):
+  el 9 dic 2026 la revisión de seguridad de este entorno **no dejó correrlo**, así que se usa en su modo «sin motor» (sus
+  guías + capturas con Playwright). Si el dueño da permiso: `.claude/skills/impeccable/scripts/impeccable detect
+  http://127.0.0.1:8790/index.html`. No crear `PRODUCT.md` ni `DESIGN.md` en la raíz sin preguntar: la guía es este archivo.
+- **Nano Banana (imágenes con Gemini)**: **pendiente, no instalado** (el dueño pidió explicación antes). Opción escogida:
+  la extensión oficial de Google (`gemini-cli-extensions/nanobanana`, Apache 2.0) como servidor MCP. La llave va como
+  secreto de red del entorno «100-familiares» para `generativelanguage.googleapis.com` (encabezado `x-goog-api-key`):
+  nunca en el repo ni en el chat. Ojo (dic 2026): sacar la llave es gratis, pero **en la API los modelos de imagen no tienen
+  nivel gratis**: solo hacen imágenes con la facturación activada (unos 0.04 a 0.07 dólares por imagen). Lo gratis sigue
+  siendo la app de Gemini, como hasta ahora (kaijus, burrito).
+
 ## Armar, probar y publicar
 1. Cambia fuentes. Si tocaste preguntas: `python3 fuente/juego/merge.py`.
 2. Arma: `python3 fuente/juego/build.py` (escribe `juego.html` y `ver.html` en la raíz).

@@ -4,3 +4,8 @@ fuente/pruebas/*.png
 fuente/pruebas/*.log
 servidor/.wrangler/
 .wrangler/
+# herramientas de diseño (Impeccable y Nano Banana): lo que generan en cada chat
+.impeccable/config.local.json
+.impeccable/live/
+**/.impeccable/hook.cache.json
+nanobanana-output/
