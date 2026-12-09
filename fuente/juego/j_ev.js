@@ -43,4 +43,7 @@ window.__j.ev={evEsp,evRow,evTvInit,evGrk,evBday,DB,evQOk,peGameEnd:(...a)=>peGa
 {const f0=finStart;finStart=function(){const r=f0.apply(this,arguments);try{const d=(typeof SHW!=='undefined'&&SHW.fin)||finData(),ev=evNow();
   const cut=o=>({uid:o.uid,n:o.n,av:o.av,au:o.au,tm:o.tm,r:o.r,pts:o.pts,why:o.why,k:o.k,ms:o.ms,by:o.by,txt:o.txt,q:o.q,m:o.m,flip:o.flip,ans:o.ans?String(o.ans).slice(0,40):undefined});
   const msg={t:'x',k:'fin',w:d.w,sc:d.sc,names:d.names,pod:(d.pod||[]).map(cut),hl:(d.hl||[]).map(cut),ev:ev&&ev.deco?ev.e+' '+ev.n:'',esp:evEsp()?1:0};
-  NH.P.forEach(p=>{if(!p.local&&p.team>=0)try{nhTo(p,msg,1)}catch(e){}})}catch(e){}return r}}
+  NH.P.forEach(p=>{if(!p.local&&p.team>=0)try{nhTo(p,msg,1)}catch(e){}});
+  /* los de «Solo ver» (sin equipo) también pudieron apostar: les llega solo lo que hace falta para cobrar (grupo.js) */
+  const bm={t:'x',k:'betfin',w:d.w,pod:(d.pod||[]).map(o=>({uid:o.uid,r:o.r}))};
+  NH.P.forEach(p=>{if(!p.local&&!(p.team>=0))try{nhTo(p,bm,1)}catch(e){}})}catch(e){}return r}}

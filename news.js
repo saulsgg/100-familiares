@@ -1,5 +1,6 @@
 /* lo nuevo de cada versión (sale una vez en el celular después de actualizarse) */
-const NEWS=[{v:'botones-v102',t:['📡 Set «Holograma» mejorado: el robo grande y el MVP son nuevos (los drones escanean las fichas robadas y tu animalito sale gigante en un espectacular), el aura y el caballo de luz se ven mejor, y cada efecto tiene su propio final.',
+const NEWS=[{v:'botones-v103',t:['🎲 Si solo estás viendo la partida y apostaste, ahora sí cobras tu apuesta al terminar (antes solo se te regresaba después de 6 horas).']},
+{v:'botones-v102',t:['📡 Set «Holograma» mejorado: el robo grande y el MVP son nuevos (los drones escanean las fichas robadas y tu animalito sale gigante en un espectacular), el aura y el caballo de luz se ven mejor, y cada efecto tiene su propio final.',
  '📺 En las teles, los efectos de Holograma ya no se atoran al empezar.']},
 {v:'botones-v101',t:['📺 Las teles nuevas (Samsung de 2023 en adelante, LG nuevas) ya ven los efectos completos de los sets, las entradas y los poderes. Las teles viejas siguen con la versión ligera, y si una tele nueva se traba, se pasa sola a ligero.']},
 {v:'botones-v100',t:['📡 Nuevo set «Holograma», el premio del 1.er lugar de la clasificatoria de diciembre: aura, letras, título, burbuja, fondo, caballo, entrada y 2 poderes. El 2.º lugar se lleva la burbuja y el fondo, y el 3.º la burbuja. Ya lo puedes ver con candado en el vestidor.']},
