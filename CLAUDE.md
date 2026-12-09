@@ -202,7 +202,7 @@ Juego tipo «100 Mexicanos Dijeron» para jugar en familia y con amigos. Es una 
     lugar). `grp` y `tms` los llena `lgGame()` con lo que manda la pantalla al terminar la partida (`gend` con `grp` y `m`)
     y se juntan entre aparatos (`PSSETS`). La Ronda Relámpago manda `all1` en `fm` («Mente de cien», `j_flash.js`).
 
-## Herramientas de diseño y animación (9 dic 2026, las pidió el dueño)
+## Herramientas de diseño y animación (9 dic 2026, las pidió el dueño; GSAP y Algorithmic Art, ese mismo día)
 Van **solo en este proyecto** (no son globales) y cargan solas en cada chat nuevo: `.claude/skills/` (una carpeta por
 herramienta), `.claude/agents/impeccable-*.md` y `.claude/settings.json`. Son copias fijas, revisadas antes de instalarlas
 (licencia libre, sin datos personales, sin nada que mande datos). Para actualizarlas: bajar otra vez su repositorio,
@@ -226,6 +226,22 @@ revisarlo y volver a copiar. Úsalas para **revisar y pulir**; lo que manda sigu
   el 9 dic 2026 la revisión de seguridad de este entorno **no dejó correrlo**, así que se usa en su modo «sin motor» (sus
   guías + capturas con Playwright). Si el dueño da permiso: `.claude/skills/impeccable/scripts/impeccable detect
   http://127.0.0.1:8790/index.html`. No crear `PRODUCT.md` ni `DESIGN.md` en la raíz sin preguntar: la guía es este archivo.
+- **GSAP** (las oficiales de GreenSock, `greensock/gsap-skills`, MIT, copiadas del commit `aed9cfd`): `gsap-timeline` (la
+  principal: líneas de tiempo con etiquetas y «posiciones» para ordenar qué se mueve cuándo), `gsap-core` (curvas, escalonado),
+  `gsap-performance`, `gsap-utils` (`mapRange`, `random`, `snap`, `distribute`…) y `gsap-plugins` (ideas de SplitText, DrawSVG,
+  MotionPath, CustomEase). No se instalaron las de React, frameworks ni ScrollTrigger (aquí no hay nada de eso). **Sirven para
+  PLANEAR la coreografía** (escribir la línea de tiempo de un efecto: qué empieza en 0, qué en «remate−0.2 s»…); **el código se
+  escribe sin la librería**, con lo de siempre (`Tm(ms,…)`, `kA`/`animate()`, los relojes de `ENT`/`kNow`). Se revisó (9 dic 2026):
+  la librería (`gsap` 3.15.1) sí se puede leer en Chrome 79 (sin sintaxis nueva; lo único nuevo de SplitText va con respaldo), pero
+  **no se mete al juego**: mueve las cosas desde JavaScript en cada cuadro (en una tele lenta se traba más que `animate()`/CSS, que el
+  navegador mueve aparte), pesa 73 KB, no sigue el reloj de las entradas que congela «Atemporal» y la regla es «nada de librerías».
+  Ojo: `gsap-core` dice «recomienda GSAP»; aquí no.
+- **Algorithmic Art** (`algorithmic-art` de `anthropics/skills`, Apache 2.0, copiada del commit `c82f95b`): ideas para efectos
+  generados con números al azar con semilla: estática, partículas, estelas, rejillas, ruido y «campos de flujo». Está hecha para
+  obras sueltas con p5.js y el estilo de Anthropic: **en el juego no se usa su plantilla ni p5**; se toma el algoritmo y se escribe en
+  canvas sin librerías, con los colores del set, y se prueba en la carpeta de borradores (su `templates/viewer.html`, si se abre,
+  baja p5.js de cdnjs y dos tipos de letra de Google; no manda datos de nadie). Nada de su «filosofía» `.md` en el repo.
+- Con todas sigue valiendo: **no se acorta la duración de entradas, poderes ni efectos de sets**, aunque alguna guía lo sugiera.
 - **Nano Banana (imágenes con Gemini)**: **pendiente, no instalado** (el dueño pidió explicación antes). Opción escogida:
   la extensión oficial de Google (`gemini-cli-extensions/nanobanana`, Apache 2.0) como servidor MCP. La llave va como
   secreto de red del entorno «100-familiares» para `generativelanguage.googleapis.com` (encabezado `x-goog-api-key`):
