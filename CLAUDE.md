@@ -1459,6 +1459,7 @@ anuncios flotantes; colores **azul eléctrico y amarillo neón**.
     ligera con el procesador 6 veces más lento, de 52 a 59. Cómo se midió: la vitrina con un solo paso y `Emulation.setCPUThrottlingRate`
     (CDP), contando el tiempo entre cuadros con `requestAnimationFrame`.
   - Ojo técnico: el `Tm` de `kTm` cuenta desde que se llama: un `Tm` dentro de otro suma los dos tiempos.
+  - Ronda completa (9 dic 2026): 121 bien y `tflw`, que falló con la máquina ocupada y sola pasa (ya había pasado en la v94).
 - ❌ **Ya no va** (8 dic 2026, después de verlo: «vamos a quitarle sonido a todos los sets, no me gustaron»; ver la v99): ningún set
   lleva sonidos, tampoco Holograma (se borraron `sounds/holo_*.mp3`; los `SND('holo:…')` van callados). Lo de antes:
   **Sonidos de los otros sets, para que escoja el dueño** (8 dic 2026: «sobre los sonidos va, yo escojo»): video
