@@ -895,3 +895,12 @@ body.vit-on #toast,body.vit-on .toast,body.vit-on .unl,body.vit-on .lite-note{di
 .vit .j-pl li{position:relative}
 /* la vitrina que abre el celular ya trae su ✕ afuera (#gvit .gv-x) */
 .vitsolo .vt-x{display:none}
+/* Holograma: la tarjeta del MVP se queda brillando (azul con un brillo amarillo que late) y el letrero del robo
+   (fxHoldCinta(…,'fx-holo') en j_fxp.js) es una ventana de holograma: azul con rayitas, orillas de color y letras de luz */
+.fx-hlmv{animation:fxHlmv 1.6s ease-in-out infinite}
+@keyframes fxHlmv{0%,100%{filter:drop-shadow(0 0 8px #2f8cff) drop-shadow(0 0 22px rgba(47,140,255,.7))}50%{filter:drop-shadow(0 0 12px #9fd4ff) drop-shadow(0 0 34px rgba(255,225,77,.55))}}
+.lite .fx-hlmv{animation:none;filter:drop-shadow(0 0 10px #2f8cff) drop-shadow(0 0 22px rgba(47,140,255,.6))}
+.rib.fx-holo{background:repeating-linear-gradient(0deg,rgba(170,220,255,.14) 0 1px,transparent 1px 4px),linear-gradient(180deg,#14409a,#0a1f5c);border-color:#9fd4ff;
+  box-shadow:0 0 0 3px rgba(47,140,255,.65),0 0 0 6px rgba(255,225,77,.35),0 0 44px rgba(47,140,255,.6),0 18px 40px rgba(0,0,0,.5)}
+.rib.fx-holo b{color:#eef8ff;text-shadow:2px 0 0 rgba(255,80,150,.45),-2px 0 0 rgba(80,235,255,.55),0 0 8px #9fd4ff,0 0 22px #2f8cff}
+.rib.fx-holo small{color:#ffe680;text-shadow:0 0 8px rgba(255,190,40,.7)}
