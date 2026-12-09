@@ -908,7 +908,7 @@ Publicada el 8 dic (solo el commit de la v99, sin Holograma). Ronda completa: to
 («está perfecto»). Ver «Set cyberpunk de diciembre». Ojo: es la primera versión de 3 cifras; el juego solo compara versiones con
 igual/distinto (`updCheck`, `newsShow`, caché del `sw.js`), así que no importa el orden.
 ✅ **v102 (9 dic 2026)**: la 2.ª versión del set «Holograma» (robo, MVP, aura, caballo y finales propios; ver «Set cyberpunk de
-diciembre») y sin el atorón del robo al arrancar en las teles.
+diciembre») y sin el atorón del robo al arrancar en las teles. Ronda completa: 122 bien, ninguna falla.
 ✅ **v101 (9 dic 2026, lo pidió el dueño: «mi tele es una Samsung nueva y debería ver los efectos completos»)**: las teles nuevas ya no
 se quedan en modo ligero para siempre (ver «Teles nuevas con efectos completos» en «Reglas del dueño»). Prueba nueva: `ttvlite`.
 ✅ **v97 (dic 2026, lo pidió el dueño con una captura de su Android; aprobada y publicada el 8 dic)**: la vista
