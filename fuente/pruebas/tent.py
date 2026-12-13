@@ -92,15 +92,12 @@ async def main():
         await g.click('#lobok'); await g.wait_for_timeout(200)
         ok(await g.evaluate('!ENTQ.q.length&&!document.querySelector(".ent-l")&&!Object.keys(ENTQ.st).length'),'al arrancar la partida se saltan las que faltaban')
         uids=await g.evaluate('__ent.nhPlayers().filter(p=>p.team>=0).map(p=>p.uid)')
-        rr=await g.evaluate('JSON.parse(localStorage.getItem("j-entr")||"null")'); ok(rr and sorted(rr['u'])==sorted(uids),'se anota quiénes jugaron esta partida')
-        # ---- cuándo hay entrada: primera partida de la noche
+        # ---- cuándo hay entrada (v104, lo pidió el dueño): SIEMPRE que alguien entra a la sala
+        ok(await g.evaluate('(()=>{const d=JSON.parse(localStorage.getItem("j-entd")||"null");return !!d&&__ent.nhPlayers().filter(p=>p.team>=0&&p.eq&&p.eq.ce).every(p=>d.u.indexOf(p.uid+"|"+p.eq.ce)>=0)})()'),'al empezar, a los que están se les anota (con «Jugar otra vez» no se repite: siguieron en la sala)')
         u0=uids[0]
-        ok(not await g.evaluate(f'__ent.entOk({{uid:{json.dumps(u0)}}})'),'«Jugar otra vez» con la misma gente: no hay')
-        ok(await g.evaluate('__ent.entOk({uid:"alguien-nuevo"})'),'si no estuvo en la anterior: sí hay')
-        await g.evaluate('(()=>{const r=JSON.parse(localStorage.getItem("j-entr"));r.at-=3*3600e3+60e3;localStorage.setItem("j-entr",JSON.stringify(r))})()')
-        ok(await g.evaluate(f'__ent.entOk({{uid:{json.dumps(u0)}}})'),'más de 3 horas después: sí hay')
-        await g.evaluate('(()=>{const r=JSON.parse(localStorage.getItem("j-entr"));r.at=Date.now();r.c="OTRA";localStorage.setItem("j-entr",JSON.stringify(r))})()')
-        ok(await g.evaluate(f'__ent.entOk({{uid:{json.dumps(u0)}}})'),'primera partida de otra sala: sí hay')
+        ok(await g.evaluate(f'''(()=>{{const d=JSON.parse(localStorage.getItem("j-entd"));d.v[{json.dumps(u0)}]=Date.now()-31000;localStorage.setItem("j-entd",JSON.stringify(d));
+          return !__ent.entDone().u.some(x=>String(x).indexOf({json.dumps(u0)}+"|")===0)}})()'''),'si se va y vuelve a entrar: le sale otra vez')
+        ok(await g.evaluate('__ent.entOk({uid:"alguien-nuevo"})'),'alguien nuevo: sí hay')
         ok(await g.evaluate('__ent.entLive()'),'con la partida en curso no se revisan entradas (nunca durante el juego)')
         # ---- ya no hay celebración al ganar el botón
         await g.evaluate('__j.G.ri=2')

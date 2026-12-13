@@ -42,9 +42,8 @@ async def main():
         await until(g,'!document.querySelector(".ent-l")',4000); await g.wait_for_timeout(1500)
         r=await g.evaluate('__rec'); ok(r[-1]['done'],'y queda anotada (no se repite)')
         n=sum(1 for i in range(len(r)) if r[i]['l'] and (i==0 or not r[i-1]['l'])); ok(n==1,'sale una sola vez: %d'%n)   # (con la máquina ocupada puede empezar en la primera medición)
-        # mismas reglas: «Jugar otra vez» con la misma gente no tiene entrada
-        await g.evaluate("localStorage.setItem('j-entr',JSON.stringify({c:__j.NH.code,at:Date.now(),u:['me']}))")
-        ok(not await g.evaluate("__ent.entOk({uid:'me'})"),'mismas reglas: si jugó la partida anterior en esta sala, no hay')
+        # mismas reglas (v104): si se va y vuelve a entrar, le sale otra vez
+        ok(await g.evaluate("(()=>{const d=JSON.parse(localStorage.getItem('j-entd'));d.v.me=Date.now()-31000;localStorage.setItem('j-entd',JSON.stringify(d));return !__ent.entDone().u.some(x=>String(x).indexOf('me|')===0)})()"),'mismas reglas: si se va y vuelve a entrar, le sale otra vez')
         await g.context.close()
         # ---- de pantalla completa (kaiju): su tarjeta aparece al final, como la de los celulares
         g=await tele(b,'ce_kaiju',errs=errs); await g.wait_for_timeout(2600)

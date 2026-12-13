@@ -914,6 +914,13 @@ ver» ya se cobran al terminar. Antes la tele mandaba el «fin» solo a quien te
 llegaba y solo se le devolvía a las 6 h. Ahora a los que no tienen equipo les manda `{t:'x',k:'betfin',w,pod:[{uid,r}]}` y `grupo.js`
 cobra con `settle()` (lo mismo que hace con «fin»; sin anotar la partida como jugada). `tbet` ya revisa a un espectador que apuesta.
 **En pausa por ahora** (lo dijo el dueño): las mejoras de Papupistan (la revisión con 🔴/🟡 ya se le dio) y las funciones a medias.
+✅ **v104 (13 dic 2026, lo pidió el dueño: «ya estoy harto de las animaciones de entrada que no salen, ya pon para que siempre salgan
+al entrar»)**: las entradas salen SIEMPRE que alguien entra a la sala (`j_ent.js`). Antes no salían si esa persona jugó la partida
+anterior en esa sala en las últimas 3 h (`j-entr`, ya no se usa), si salía y volvía a entrar (`j-entd` duraba 3 h por sala) ni si la
+tele tenía una partida guardada a medias (`entLive` miraba `hasSaved`). Ahora `j-entd = {u, v}`: `v[uid]` = última vez que se le vio
+(se revisa cada 2 s, también durante la partida); si no estaba o se fue hace más de 30 s (`ENT_GONE`), es una visita nueva y se le
+borra lo ya hecho (también las de pareja). Quien se queda en la sala entre partidas no la repite (`entStart` anota las de todos al
+empezar), ni si la tele se recarga rápido. `entOk` ya siempre dice que sí. Pruebas: `tent`, `tentme` (y siguen `tent2`, `tduo`).
 ✅ **v101 (9 dic 2026, lo pidió el dueño: «mi tele es una Samsung nueva y debería ver los efectos completos»)**: las teles nuevas ya no
 se quedan en modo ligero para siempre (ver «Teles nuevas con efectos completos» en «Reglas del dueño»). Prueba nueva: `ttvlite`.
 ✅ **v97 (dic 2026, lo pidió el dueño con una captura de su Android; aprobada y publicada el 8 dic)**: la vista

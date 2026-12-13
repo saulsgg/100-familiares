@@ -4,11 +4,13 @@
      las que se estén reproduciendo (se pausan y luego siguen en el mismo cuadro: reloj CK de ENT en tienda.js). Míticas y de pantalla completa: en fila, por orden de llegada, una por una
      con medio segundo entre cada una. Las que esperan brillan con «entrando…» (sin decir qué entrada traen) y, si hay más de
      2 esperando, van en versión corta (1.5 s). Al arrancar la partida se saltan las que falten (entSkip).
-   - Solo en «la primera partida de la noche» (j-entr = {c: código de la sala, at, u: quiénes jugaron la última partida}):
-     primera partida de esa sala, más de 3 h desde la última, o si no estuvo en la anterior. Con «Jugar otra vez» con la
-     misma gente no hay. Nunca con una partida en curso o guardada (retomar tras una desconexión no cuenta como nueva).
-   - j-entd = {c, at, u}: a quién ya se le hizo en esta sala desde la última partida (para que no se repita si se
-     desconecta un rato o se recarga la tele). Se vacía al empezar cada partida. Desde dic 2026 se anota «uid|entrada» y
+   - v104 (13 dic 2026, lo pidió el dueño: «ya pon para que siempre salgan al entrar»): SIEMPRE que alguien entra a la sala
+     le sale su entrada. Antes solo salía en «la primera partida de la noche» (no si había jugado la partida anterior en esa
+     sala en las últimas 3 h), no se repetía si salía y volvía a entrar, y no salía si la tele tenía una partida guardada a
+     medias. Ahora cuenta cada «visita»: j-entd.v = {uid: última vez que se le vio en la sala}; si no estaba (o se fue hace
+     más de ENT_GONE = 30 s), es una visita nueva y se le borra lo que ya se le había hecho. Quien se queda en la sala entre
+     partidas («Jugar otra vez») no la repite, y si la tele se recarga rápido tampoco. Nunca durante una ronda.
+   - j-entd = {u, v}: lo que ya se le hizo a cada quien en esta visita. Desde dic 2026 se anota «uid|entrada» y
      SOLO cuando la entrada de verdad terminó de verse (arreglo: al 1.° de noviembre no le salía la de Lava): antes se
      anotaba en cuanto llegaba, así que si la tele se recargaba (p. ej. al actualizarse sola) o se estaba abriendo con su
      celular ya conectado, se cortaba sin que nadie la viera y ya no volvía a salir; y si ya en la sala se cambiaba de
@@ -16,11 +18,20 @@
    - Ninguna sale hasta que la tele ya se ve (entTvReady: abierta hace 2.5 s, visible y sin el aviso del sonido o ya con
      15 s abierta); la de quien juega desde la pantalla además espera a que ya se oiga (entMeReady). */
 /* var (no const): la sala se puede dibujar antes de que se lea este archivo (con const sería error de TDZ) */
-var ENTQ={q:[],busy:false,st:{},gen:0,pend:{},cool:{},hold:{},shown:{}},ENT_H=3*3600e3;   /* hold/shown: parejas (j_duo.js) */
-function entDone(){const c=NH.code||'',d=LSx.get('j-entd',null);return d&&d.c===c&&Date.now()-(+d.at||0)<ENT_H?d:{c,at:Date.now(),u:[]}}
-function entOk(p){const r=LSx.get('j-entr',null);if(!r||r.c!==(NH.code||''))return true;if(Date.now()-(+r.at||0)>ENT_H)return true;return (r.u||[]).indexOf(p.uid)<0}
+var ENTQ={q:[],busy:false,st:{},gen:0,pend:{},cool:{},hold:{},shown:{}},ENT_GONE=30e3;   /* hold/shown: parejas (j_duo.js) */
+/* lo que ya se le hizo a cada quien en esta visita; quien acaba de llegar (o regresó) empieza de cero */
+function entDone(){const now=Date.now();let d=LSx.get('j-entd',null);if(!d||!Array.isArray(d.u))d={u:[]};if(!d.v||typeof d.v!=='object')d.v={};
+  let ch=false;
+  try{nhPlayers().forEach(p=>{const u=p.uid;if(!u)return;if(!(now-(+d.v[u]||0)<=ENT_GONE)){
+      const n=d.u.length;d.u=d.u.filter(x=>{const a=String(x).split('|');return a[0]==='duo'?a.indexOf(u)<0:a[0]!==u});if(d.u.length!==n)ch=true}
+    if(now-(+d.v[u]||0)>2000){d.v[u]=now;ch=true}})}catch(e){}
+  for(const u in d.v)if(now-d.v[u]>864e5){delete d.v[u];ch=true}
+  if(ch){d.at=now;LSx.set('j-entd',d)}return d}
+/* se revisa seguido aunque la sala no se vea (durante la partida también), así se sabe quién sigue y quién llegó */
+setInterval(()=>{try{entDone()}catch(e){}},2000);
+function entOk(p){return true}
 function entCls(p){if(!ENTQ)return'';const s=ENTQ.st[p.uid];return s==='wait'?'ent-wait':s==='hide'?'ent-hide':s==='play'?'ent-play':''}
-function entLive(){return !!R&&R.phase!=='end'||(!R&&typeof hasSaved==='function'&&hasSaved())}
+function entLive(){return !!R&&R.phase!=='end'}
 /* quien juega desde esta pantalla (uid 'me', con el perfil de este aparato): con las mismas reglas, pero su entrada espera
    a que la tele ya se vea y se oiga (v79). Antes le salía al abrir la página, a escondidas y sin sonido. */
 function entMeReady(){try{if(performance.now()<2500)return false;const g=$('#sndg');if(g&&!g.hidden)return false;
@@ -35,7 +46,6 @@ function entScan(){if(!ENTQ||$('#lobby').hidden||$('#tab-eq').hidden||!NH.code||
   nhPlayers().filter(p=>p.team>=0).forEach(p=>{const ce=p.eq&&p.eq.ce,t=ce?ENT.tier(ce):-1;
     /* sin entrada no se apunta: si se la pone ya estando en la sala, le sale (y si se cambia a otra, también) */
     if(t<0)return;const k=p.uid+'|'+ce;if(entHad(d,p,k)||ENTQ.pend[k])return;
-    if(!entOk(p)){d.u.push(k);ch=true;return}
     /* su pareja y él esperan su entrada juntos (j_duo.js): la de cada quien sale después */
     if(ENTQ.hold&&ENTQ.hold[p.uid]){wait=true;return}
     if(p.local?!entMeReady():!tv){wait=true;return}
@@ -69,8 +79,8 @@ async function entPlay(it){const p=NH.P.get(it.uid);if(!p||it.gen!==ENTQ.gen){de
     /* se anota hasta que de verdad se vio; si no se pudo (no estaba su tarjeta o se tapó la sala), se intenta otra vez luego */
     if(seen)entMark(it.k);else ENTQ.cool[it.k]=Date.now()+3000;
     if(!$('#lobby').hidden){drawLobby();if(!seen)setTimeout(()=>{try{entScan()}catch(e){}},3100)}}}
-/* al arrancar la partida: se saltan las que falten y se anota quiénes juegan (para «la primera partida de la noche») */
+/* al arrancar la partida: se saltan las que falten (quien ya estaba en la sala no la repite al regresar a ella) */
 function entSkip(){ENTQ.gen++;ENTQ.q=[];ENTQ.busy=false;ENTQ.st={};ENTQ.pend={};ENTQ.cool={};ENTQ.hold={};ENTQ.shown={};try{ENT.stop()}catch(e){}}
-function entStart(){entSkip();const u=nhPlayers().filter(p=>p.team>=0).map(p=>p.uid);if(!u.length)return;
-  LSx.set('j-entr',{c:NH.code||'',at:Date.now(),u});LSx.set('j-entd',{c:NH.code||'',at:Date.now(),u:[]})}
-window.ENT=ENT;window.ENTQ=ENTQ;window.__ent={entArrive,entOk,entLive,nhPlayers,entTvReady,entScan};   /* para las pruebas (en la tele todo va dentro de un bloque) */
+function entStart(){entSkip();try{const d=entDone();nhPlayers().forEach(p=>{const ce=p.eq&&p.eq.ce;if(ce&&ENT.tier(ce)>=0){const k=p.uid+'|'+ce;if(d.u.indexOf(k)<0)d.u.push(k)}});
+  d.at=Date.now();LSx.set('j-entd',d)}catch(e){}}
+window.ENT=ENT;window.ENTQ=ENTQ;window.__ent={entArrive,entOk,entLive,nhPlayers,entTvReady,entScan,entDone};   /* para las pruebas (en la tele todo va dentro de un bloque) */
