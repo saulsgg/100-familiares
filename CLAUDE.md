@@ -1754,9 +1754,8 @@ Orden (lo actualizó el dueño, dic 2026: «primero quiero terminar el juego»):
   - Fila: por orden de llegada, una por una, con medio segundo entre cada una. Mientras esperan, su tarjeta brilla con
     «entrando…». Si hay más de 2 en fila, las que esperan usan versión corta de 1.5 s. Si se arranca la partida antes de
     que terminen, se saltan las que falten.
-  - Solo en la primera partida de la noche: hay entrada si es la primera partida de esa sala, si pasaron más de 3 horas
-    desde la última o si el jugador no estuvo en la anterior. No hay entrada con «Jugar otra vez» con la misma gente.
-    Retomar una partida tras una desconexión no cuenta como nueva.
+  - ~~Solo en la primera partida de la noche~~: desde la v104 sale SIEMPRE que alguien entra a la sala (quien se queda
+    entre partidas no la repite; ver la v104 arriba).
   ✅ v75: los efectos están en `ENT` de `tienda.js` (`ENT.fx(id,tarjeta,o)`, `ENT.tier()`; mismos id `ce_…`, así que
   nadie pierde nada: en la tienda y el vestidor ahora se llaman «Entrada») y la fila en `fuente/juego/j_ent.js`
   (`entScan()` desde `drawLobby()`, `entArrive`/`entPump`/`entPlay`, `entStart()` al tocar «¡Listo, a jugar!»; guarda
